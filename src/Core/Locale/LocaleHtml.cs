@@ -4,8 +4,8 @@ namespace Anomaly.Core.Locale;
 
 /// <summary>
 /// Translates the text inside a line of the game's HTML by whole-text lookup (docs/ai/specs/localization.md 4.4,
-/// level 1): the line itself, else the inside of each element, else each run of text between tags, whichever is a
-/// key of the language. Tags are never changed, and text that is no key stays English.
+/// level 1): the line itself, else each of the lines a <c>&lt;br&gt;</c>, a line feed or a box's title parts it into, else the inside of
+/// each element, else each run of text between tags, whichever is a key of the language. Tags are never changed, and text that is no key stays English.
 /// </summary>
 public static class LocaleHtml
 {
@@ -23,7 +23,77 @@ public static class LocaleHtml
         if (html.IndexOf('<') < 0) return Text(html, lookup, missed);
         string whole = Lookup(html, lookup);
         if (whole != null) return whole;
+        return LineEnd(html, 0) < html.Length ? Lines(html, lookup, missed) : Elements(html, lookup, missed);
+    }
 
+    // A block of several lines (an examine box: a title and sentences joined by <br>; a job's greeting: a list joined by line feeds): each line is a text of its own.
+    static string Lines(string html, Func<string, string> lookup, Action<string> missed)
+    {
+        var sb = new StringBuilder(html.Length + 16);
+        for (int i = 0; i < html.Length;)
+        {
+            int end = LineEnd(html, i);
+            if (end == i) // the break itself
+            {
+                end = BreakEnd(html, i);
+                sb.Append(html, i, end - i);
+                i = end;
+                continue;
+            }
+            if (end < html.Length && (html[end] == '\n' || TagName(html, end) == "br"))
+            {
+                // one text may hold a <br> itself ("It contains:<br>Nothing."): two lines are asked for together first
+                int both = LineEnd(html, BreakEnd(html, end));
+                if (Lookup(html.Substring(i, both - i), lookup) is { } pair)
+                {
+                    sb.Append(pair);
+                    i = both;
+                    continue;
+                }
+            }
+            string line = html.Substring(i, end - i);
+            // what is one element is asked for by its inside only: "<i>description</i>" as a text would hide the description's own
+            sb.Append(IsOneElement(line) ? Elements(line, lookup, missed) : Translate(line, lookup, missed));
+            i = end;
+        }
+        return sb.ToString();
+    }
+
+    // Where the line that starts at <from> ends: at the next <br> or line feed outside any element, or after a box's title (<legend>).
+    static int LineEnd(string html, int from)
+    {
+        int i = NextMark(html, from);
+        while (i >= 0)
+        {
+            if (html[i] == '\n') return i;
+            int tagEnd = html.IndexOf('>', i);
+            if (tagEnd < 0) break;
+            string name = TagName(html, i);
+            if (name == "br") return i;
+            int close = name == null || html[tagEnd - 1] == '/' ? -1 : MatchingClose(html, tagEnd + 1, name);
+            int next = close < 0 ? tagEnd + 1 : html.IndexOf('>', close) + 1;
+            if (next == 0) break; // the closing tag is cut off
+            if (name == "legend" && close >= 0) return next;
+            i = NextMark(html, next);
+        }
+        return html.Length;
+    }
+
+    static int NextMark(string html, int from) => from < html.Length ? html.AsSpan(from).IndexOfAny('<', '\n') is var at and >= 0 ? from + at : -1 : -1;
+
+    static int BreakEnd(string html, int at) => html[at] == '\n' ? at + 1 : html.IndexOf('>', at) + 1;
+
+    static bool IsOneElement(string html)
+    {
+        if (html[0] != '<' || TagName(html, 0) is not { } name) return false;
+        int tagEnd = html.IndexOf('>');
+        int close = tagEnd < 0 || html[tagEnd - 1] == '/' ? -1 : MatchingClose(html, tagEnd + 1, name);
+        return close >= 0 && html.IndexOf('>', close) == html.Length - 1;
+    }
+
+    // The inside of each element and each run of text between them.
+    static string Elements(string html, Func<string, string> lookup, Action<string> missed)
+    {
         var sb = new StringBuilder(html.Length + 16);
         int i = 0;
         while (i < html.Length)
@@ -60,6 +130,9 @@ public static class LocaleHtml
         return text;
     }
 
+    // what the game puts before each item of a list
+    const string Bullet = "&bull; ";
+
     static string Lookup(string text, Func<string, string> lookup)
     {
         int start = 0, end = text.Length;
@@ -68,6 +141,7 @@ public static class LocaleHtml
         if (start == end) return null;
         string core = start == 0 && end == text.Length ? text : text.Substring(start, end - start);
         string found = lookup(core);
+        if (found == null && core.StartsWith(Bullet, StringComparison.Ordinal) && lookup(core.Substring(Bullet.Length)) is { } item) found = Bullet + item;
         if (found == null && core.IndexOf('&') >= 0)
         {
             // the line writes some characters as references (&#39;): the key has the characters themselves

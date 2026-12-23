@@ -222,3 +222,45 @@ turf-open-misc-snow = снег
     .ins = снегом
     .pre = снеге
     .gender = male
+# machine draft
+turf-open-misc-ashplanet--desc = Земля покрыта вулканическим пеплом.
+# machine draft
+turf-open-misc-asteroid--desc = Грубый, жёсткий и лезет повсюду.
+# machine draft
+turf-open-misc-asteroid-plasma--desc = Грубый, жёсткий и лезет повсюду.
+# machine draft
+turf-open-misc-asteroid-snow--desc = Выглядит холодным.
+# machine draft
+turf-open-misc-asteroid-snow-ice--desc = Выглядит ещё холоднее.
+# machine draft
+turf-open-misc-basalt--desc = Грубый вулканический пол, из которого можно накопать базальт.
+# machine draft
+turf-open-misc-beach--desc = Песчано.
+# machine draft
+turf-open-misc-beach-coast--desc = Сегодня высокий прилив. Заряжайте дубинки.
+# machine draft
+turf-open-misc-beach-sand--desc = Волна пошла.
+# machine draft
+turf-open-misc-dirt--desc = При ближайшем рассмотрении это всё ещё грязь.
+# machine draft
+turf-open-misc-dirt-jungle-wasteland--desc = Выглядит суховато.
+# machine draft
+turf-open-misc-dirt-station--desc = Вы слышали, что здесь грязно, но это уже просто абсурд.
+# machine draft
+turf-open-misc-grass--desc = Участок травы.
+# machine draft
+turf-open-misc-grass-jungle--desc = По ту сторону зеленее.
+# machine draft
+turf-open-misc-hay--desc = Для таких коней и коров, как вы.
+# machine draft
+turf-open-misc-ice--desc = Пласт сплошного льда. Выглядит скользко.
+# machine draft
+turf-open-misc-ice-coldroom--desc = Почему-то он не тает в этих условиях. Должно быть, лёд очень толстый. И такой же скользкий.
+# machine draft
+turf-open-misc-ice-temperate--desc = Почему-то он не тает в этих условиях. Должно быть, лёд очень толстый. И такой же скользкий.
+# machine draft
+turf-open-misc-ironsand--desc = Как песок, только <i>железнее</i>.
+# machine draft
+turf-open-misc-sandy_dirt--desc = При ближайшем рассмотрении это всё ещё грязь.
+# machine draft
+turf-open-misc-snow--desc = Выглядит холодным.

@@ -122,3 +122,9 @@ moderator = Модератор
 coolant = Хладагент
 # machine draft
 output = Выход
+# machine draft
+moles = { $a1 } моль
+# machine draft
+tier = Уровень { $a1 }
+# machine draft
+maximum-k = Максимум: { $a1 } К

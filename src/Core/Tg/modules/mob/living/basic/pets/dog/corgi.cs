@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_dog_corgi;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (access_card != null)
-            Dm.append(ref dot, Dm.text("There appears to be [] \\a [] pinned to [].", icon2html(access_card, user), access_card, p_them()));
+            Dm.append(ref dot, I18n.T(Tx.there_appears_to_be_pinned_to, icon2html(access_card, user), access_card, p_them()));
         return dot;
     }
 

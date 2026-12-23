@@ -26,3 +26,5 @@ filled-with-scoops-of-ice-cream-thats = { CAPITALIZE(CASE($a1, "nom")) } нап�
     }!
 # machine draft
 too-many-scoops = слишком много порций!
+# machine draft
+a-delicious-filled-with-scoops-of-ice = Вкуснейшее угощение: { CASE($a1, "nom") } с шариками мороженого: { $a2 }. Всего шариков: { $a3 }!

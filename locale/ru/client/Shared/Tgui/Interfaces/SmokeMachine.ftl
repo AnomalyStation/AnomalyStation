@@ -10,3 +10,5 @@ range = Дальность
 contents = Содержимое
 # machine draft
 purge = Очистить
+# machine draft
+units-of = { $a2 }: { $a1 } ед.

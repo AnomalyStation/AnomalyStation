@@ -38,3 +38,7 @@ arm-it = Взвести?
 choose-a-recipient = Выберите получателя
 # machine draft
 enter-mail-title-or-leave-it-blank = Введите заголовок письма или оставьте пустым
+# machine draft
+distribute-by-hand-or-via-destination-ta = Доставляйте вручную или через маркировщик назначения, используя сертифицированную NT систему мусоропровода.
+# machine draft
+you-notice-the-manufacturer-information = <i>Вы замечаете на боку устройства информацию о производителе...</i>

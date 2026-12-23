@@ -41,3 +41,5 @@ the-is-secured-unsecure-it-first = { CAPITALIZE(CASE($a1, "nom")) } закреп
 there-is-already-a-device-attached-to = К клапану уже подключено устройство, сначала снимите его!
 # machine draft
 you-attach-the-to-the-valve-controls = Вы прикрепляете { CASE($a1, "acc") } к управлению клапаном и закрепляете.
+# machine draft
+you-add-some-cables-not-being-really = Вы добавляете кабели, сами не зная зачем. Похоже на лямки <i>рюкзака</i>.

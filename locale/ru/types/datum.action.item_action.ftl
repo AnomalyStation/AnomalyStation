@@ -694,3 +694,73 @@ datum-action-item_action-zoom_speed_action = переключить скорос
     .ins = переключить скорость приближения
     .pre = переключить скорость приближения
     .gender = neuter
+# machine draft
+datum-action-item_action-activate_remote_view--desc = Включает удалённый обзор ваших шпионских солнцезащитных очков.
+# machine draft
+datum-action-item_action-agent_box--desc = Обретите внутренний покой — здесь, в коробке.
+# machine draft
+datum-action-item_action-berserk_mode--desc = Ненадолго повышает скорость передвижения и ближнего боя, а также защиту от ближних атак.
+# machine draft
+datum-action-item_action-bhop--desc = Включает внутреннюю двигательную систему прыжковых ботинок, позволяя перемахивать провалы шириной в 4 клетки.
+# machine draft
+datum-action-item_action-bhop-brocket--desc = Включает реактивную тягу ботинок, позволяя швырять себя на большие расстояния.
+# machine draft
+datum-action-item_action-camouflage--desc = Активируйте камуфляжный имплант и слейтесь с окружением...
+# machine draft
+datum-action-item_action-cult_dagger--desc = Начертить ритуальным кинжалом могущественную кровавую руну.
+# machine draft
+datum-action-item_action-fortify--desc = Встать в защитную стойку: вы замедлитесь, но будете давать отпор любым толчкам.
+# machine draft
+datum-action-item_action-hands_free-memento_mori--desc = Привязать свою жизнь к кулону.
+# machine draft
+datum-action-item_action-hands_free-moth_googles--desc = Смотреть дальше с помощью ваших мольих очков.
+# machine draft
+datum-action-item_action-instrument--desc = Играть на указанном инструменте.
+# machine draft
+datum-action-item_action-kindle_kicks--desc = Стукните ногами друг о друга, чтобы зажечь огоньки в своих светящихся кедах.
+# machine draft
+datum-action-item_action-lightreplacer_scan--desc = Сканирует местность в поисках светильников с разбитыми лампами и отмечает их.
+# machine draft
+datum-action-item_action-mod-activate--desc = ЛКМ: включить или выключить скафандр с подтверждением. ПКМ: включить или выключить скафандр без подтверждения.
+# machine draft
+datum-action-item_action-mod-deploy--desc = ЛКМ: развернуть или свернуть часть. ПКМ: развернуть или свернуть весь скафандр.
+# machine draft
+datum-action-item_action-mod-module--desc = Включить или выключить модуль МОД-скафандра.
+# machine draft
+datum-action-item_action-mod-panel--desc = Открыть панель МОД-скафандра.
+# machine draft
+datum-action-item_action-mod-pinnable-module--desc = Активировать модуль.
+# machine draft
+datum-action-item_action-mod_recall--desc = Вызовите МОД-скафандр где угодно и когда угодно.
+# machine draft
+datum-action-item_action-organ_action-dullahan--desc = Переключаться между обычным зрением из головы и слепотой из тела.
+# machine draft
+datum-action-item_action-organ_action-toggle-toolkit--desc = Чтобы открыть радиальное меню инструментов, можно также активировать пустую руку или инструмент в руке.
+# machine draft
+datum-action-item_action-organ_action-toggle_hud--desc = Отключает изображение вашего HUD-импланта. Информация при осмотре по-прежнему доступна.
+# machine draft
+datum-action-item_action-organ_action-vampire--desc = Высасывать кровь из любой углеродной жертвы, которую вы держите в пассивном захвате.
+# machine draft
+datum-action-item_action-pray_refill--desc = Помолиться, чтобы перезарядить оружие.
+# machine draft
+datum-action-item_action-rcd_scan--desc = Сканирует местность в поисках разрушений. Отсканированные конструкции восстанавливаются значительно быстрее.
+# machine draft
+datum-action-item_action-reload_rebar--desc = Перезаряжает арбалет в руках.
+# machine draft
+datum-action-item_action-skybulge--desc = Подпрыгнуть в небеса и обрушиться на противников, нанося двойной урон.
+# machine draft
+datum-action-item_action-stealth_mode--desc = Делает вас невидимым для невооружённого глаза.
+# machine draft
+datum-action-item_action-stickmen--desc = Позволяет призывать верных союзников-человечков из палочек, чтобы они помогали вам в бою.
+# machine draft
+datum-action-item_action-storage_gather_mode--desc = Переключает режим сбора предметов хранилища.
+# machine draft
+datum-action-item_action-toggle_flight--desc = Включает миниатюрные ракетные двигатели реактивных ботинок, позволяя летать продолжительное время.
+# machine draft
+datum-action-item_action-toggle_wearable_hud--desc = Включает и выключает носимый HUD. Информация при осмотре доступна и когда он выключен.
+# machine draft
+datum-action-item_action-vortex_recall--desc = В любой момент вернуть себя и всех поблизости к настроенному маяку иерофанта.<br>Если маяк всё ещё прикреплён, открепит его.
+# machine draft
+datum-action-item_action-wheelys--desc = Выдвигает или убирает колёсики ваших ботинок.
+# machine draft
+datum-action-item_action-zipper--desc = Расстегнуть надетый вещмешок, чтобы добраться до его содержимого.

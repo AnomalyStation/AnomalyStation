@@ -62,3 +62,7 @@ write-a-title-and-what-happened = Напишите заголовок и что 
 the-report-could-not-be-sent-a = Не удалось отправить отчёт: поле слишком длинное или игра не подключена.
 # machine draft
 an-admin-is-trying-to-talk-to = Админ пытается с вами поговорить!
+# machine draft
+round-id-server-time-shift-time-map = ID раунда: { $a1 }{"\u000A"}Время сервера: { $a2 }{"\u000A"}Время смены: { $a3 }{"\u000A"}Карта: { $a4 }{"\u000A"}Замедление времени: { $a5 }%
+# machine draft
+you-can-send-another-report-in-seconds = Следующий отчёт можно отправить через { $a1 } сек.

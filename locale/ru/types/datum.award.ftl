@@ -992,3 +992,257 @@ datum-award-score-wendigo_score = Убитые вендиго
     .ins = Убитыми вендиго
     .pre = Убитых вендиго
     .gender = plural
+# machine draft
+datum-award--desc = Вы это сделали.
+# machine draft
+datum-award-achievement--desc = Достижение для эпичных людей.
+# machine draft
+datum-award-achievement-boss-blood_miner_crusher--desc = Похоже, выпивка оказалась ему не по силам.
+# machine draft
+datum-award-achievement-boss-blood_miner_kill--desc = Похоже, выпивка оказалась ему не по силам.
+# machine draft
+datum-award-achievement-boss-boss_killer--desc = Вы прошли долгий путь с тех пор, как спрашивали, как сменить руку.
+# machine draft
+datum-award-achievement-boss-bubblegum_crusher--desc = Похоже, он всё-таки был не из конфет.
+# machine draft
+datum-award-achievement-boss-bubblegum_kill--desc = Похоже, он всё-таки был не из конфет.
+# machine draft
+datum-award-achievement-boss-colossus_crusher--desc = Чем крупнее они... тем лучше добыча.
+# machine draft
+datum-award-achievement-boss-colossus_kill--desc = Чем крупнее они... тем лучше добыча.
+# machine draft
+datum-award-achievement-boss-demonic_miner_crusher--desc = Определённо труднее, чем с опьянённым кровью шахтёром.
+# machine draft
+datum-award-achievement-boss-demonic_miner_kill--desc = Определённо труднее, чем с опьянённым кровью шахтёром.
+# machine draft
+datum-award-achievement-boss-drake_crusher--desc = Теперь я могу носить рунные латы!
+# machine draft
+datum-award-achievement-boss-drake_kill--desc = Теперь я могу носить рунные латы!
+# machine draft
+datum-award-achievement-boss-hierophant_crusher--desc = Иерофант, да не триумфант.
+# machine draft
+datum-award-achievement-boss-hierophant_kill--desc = Иерофант, да не триумфант.
+# machine draft
+datum-award-achievement-boss-king_goat_crusher--desc = Король умер, да здравствует король!
+# machine draft
+datum-award-achievement-boss-king_goat_kill--desc = Король умер, да здравствует король!
+# machine draft
+datum-award-achievement-boss-legion_crusher--desc = Нас было много... теперь нас нет.
+# machine draft
+datum-award-achievement-boss-legion_kill--desc = Нас было много... теперь нас нет.
+# machine draft
+datum-award-achievement-boss-tendril_exterminator--desc = Смотрите под ноги.
+# machine draft
+datum-award-achievement-boss-thething_crusher--desc = Макриди бы гордился.
+# machine draft
+datum-award-achievement-boss-thething_kill--desc = Слава богу, оно было не заразным. Наверное.
+# machine draft
+datum-award-achievement-boss-wendigo_crusher--desc = Вы только что испортили многолетнее мифотворчество.
+# machine draft
+datum-award-achievement-boss-wendigo_kill--desc = Вы только что испортили многолетнее мифотворчество.
+# machine draft
+datum-award-achievement-jobs-bag_of_holding--desc = Причините значительный ущерб имуществу своей экспериментальной технологией.
+# machine draft
+datum-award-achievement-jobs-feat_of_strength--desc = Если стержень неостановим, это он проходит сквозь вас или вы пропускаете его?
+# machine draft
+datum-award-achievement-jobs-frenching--desc = Только попробовать, ради науки!
+# machine draft
+datum-award-achievement-jobs-helbitaljanken--desc = Вы знатно вмазались.
+# machine draft
+datum-award-achievement-jobs-sandman--desc = С точки зрения механики от потери сознания во время операции никакой пользы. Странно, однако, что этот врач так настаивает на N2O, а?
+# machine draft
+datum-award-achievement-jobs-service_bad--desc = Что ж, вы хотя бы попытались. Может, попытаться получше?
+# machine draft
+datum-award-achievement-jobs-service_good--desc = Центком в восторге от вашего отдела!
+# machine draft
+datum-award-achievement-jobs-service_okay--desc = Что ж, сойдёт! Вы и ваш отдел справились вполне неплохо.
+# machine draft
+datum-award-achievement-jobs-snail--desc = Вы были чуточку слишком амбициозны, но, эй, вы ведь всё ещё живы?
+# machine draft
+datum-award-achievement-jobs-theoretical_limits--desc = Не думал, что когда-нибудь увижу резонансный каскад, не говоря уже о том, чтобы его предотвратить...
+# machine draft
+datum-award-achievement-mafia-assistant--desc = Если убили вас вместо кого-то поважнее, вы только что показали истинную силу своей """"роли"""".
+# machine draft
+datum-award-achievement-mafia-changeling--desc = По-моему, генокрады пользуются метаобщением.
+# machine draft
+datum-award-achievement-mafia-chaplain--desc = Проклятие наконец снято.
+# machine draft
+datum-award-achievement-mafia-clown--desc = А вы знали, что это действует на предателей, несмотря на их неуязвимость? Если сорвёте джекпот и прикончите одного, его соли хватит до соседнего измерения. Клоунские советы!
+# machine draft
+datum-award-achievement-mafia-coroner--desc = Бесполезен... до той самой ночи, когда пожиратель мыслей уверенно объявит себя детективом. Настоящий детектор вранья в мафии.
+# machine draft
+datum-award-achievement-mafia-detective--desc = Если вы сделали это, когда в игре был врач, то я не особо впечатлён.
+# machine draft
+datum-award-achievement-mafia-fugitive--desc = Я всего лишь описание достижения, но если придётся выбирать между городом и генокрадами, выбирайте генокрадов.
+# machine draft
+datum-award-achievement-mafia-hop--desc = Король ассистентов, растратчик одной ночи мафии, сливатель игр.
+# machine draft
+datum-award-achievement-mafia-hos--desc = Сертифицированно не говнобезопасность.
+# machine draft
+datum-award-achievement-mafia-lawyer--desc = Ой, не обращайте внимания, я всего лишь худшая рол... Упс, я только что мгновенно закончил игру.
+# machine draft
+datum-award-achievement-mafia-md--desc = Поздравляем, вы научились не болтать!
+# machine draft
+datum-award-achievement-mafia-nightmare--desc = У ВАС МИГНУЛ СВЕТ?!
+# machine draft
+datum-award-achievement-mafia-obsessed--desc = Вы добились, чтобы вашу цель линчевали, и теперь вы не злобный и надоедливый, а самодовольный и надоедливый.
+# machine draft
+datum-award-achievement-mafia-officer--desc = Не волнуйтесь, вы можете победить, если вы мертвы! Вы ведь... использовали свою способность стать мёртвым, верно?
+# machine draft
+datum-award-achievement-mafia-psychologist--desc = Вы научились не разоблачать кого попало в первую ночь! Или... может, вам просто чертовски повезло.
+# machine draft
+datum-award-achievement-mafia-thoughtfeeder--desc = Лучший друг клоуна. И одержимого. И беглеца? Да на чьей вы стороне?!
+# machine draft
+datum-award-achievement-mafia-traitor--desc = Ребята, нам ещё надо убить двух генокра-!! ПОБЕДА ПРЕДАТЕЛЯ !!
+# machine draft
+datum-award-achievement-mafia-universally_hated--desc = Умудрились получить больше 12 голосов на суде, господи боже.
+# machine draft
+datum-award-achievement-mafia-warden--desc = Убедите генокрадов, что вы детектив, объявите изоляцию — настоящий детектив придёт проверить вас и умрёт. Ча-ча, как по маслу!
+# machine draft
+datum-award-achievement-misc-ash_ascension--desc = Вы поднялись над пламенем и слились с пеплом. Вы переродились единым с Ночным Стражем.
+# machine draft
+datum-award-achievement-misc-blade_ascension--desc = Вы стали мастером всех дуэлянтов — образцом клинка.
+# machine draft
+datum-award-achievement-misc-cayenne_disk--desc = Теперь вы можете спать спокойно.
+# machine draft
+datum-award-achievement-misc-cigarettes--desc = Вам было любопытно попробовать. А потом ещё одну. Вам нужно больше!
+# machine draft
+datum-award-achievement-misc-cleanboss--desc = Каково это — знать, что на работе ведро со шваброй на колёсах ценят больше, чем вас?
+# machine draft
+datum-award-achievement-misc-clever_girl--desc = Жизнь найдёт дорогу.
+# machine draft
+datum-award-achievement-misc-clickbait--desc = Где мой бесплатный смартфон?!?
+# machine draft
+datum-award-achievement-misc-cosmic_ascension--desc = Вам удалось телепортировать на станцию сущность, которой там быть совсем не должно.
+# machine draft
+datum-award-achievement-misc-cult_shuttle_omfg--desc = Будучи кровавым культистом, окажитесь в команде, насылающей на шаттл 3 проклятия за 10 секунд. Представьте, каково за ними убирать, ф-у-у!
+# machine draft
+datum-award-achievement-misc-debt_extinguished--desc = Я заплатил по долгам, смена за сменой... Отсидел свой срок, но грифа не чинил...
+# machine draft
+datum-award-achievement-misc-desensitized--desc = Вы за одну смену повидали больше смерти и отчаяния, чем большинство морпехов ТерраГов за всю службу. Может, когда-нибудь вы обретёте покой. Но не сегодня.
+# machine draft
+datum-award-achievement-misc-down_low_too_slow--desc = Перехитрите ближнего своего так, что любой школьник бы гордился.
+# machine draft
+datum-award-achievement-misc-earthquake_victim--desc = ...И разверзла земля уста свои и поглотила их и станцию их — всех людей главы персонала и всё имущество их.
+# machine draft
+datum-award-achievement-misc-flesh_ascension--desc = Вы стали чем-то большим, чем-то более великим. Частица императора обитает в вас, а вы — в нём.
+# machine draft
+datum-award-achievement-misc-gamer--desc = Возможно, вы считаете, что жестокие видеоигры — безобидное развлечение, но охрана и медики, сбегающиеся к вам с дубинками и усыпляющим газом, похоже, не согласны.
+# machine draft
+datum-award-achievement-misc-getting_an_upgrade--desc = Изготовьте свой первый предмет из уникального материала!
+# machine draft
+datum-award-achievement-misc-gods_wrath--desc = Думали, сможете безнаказанно осквернить слово Божье?
+# machine draft
+datum-award-achievement-misc-gottem--desc = Заставил посмотреть!
+# machine draft
+datum-award-achievement-misc-grand_ritual_finale--desc = Вы произвели на станцию большое впечатление своей феноменальной космической силой.
+# machine draft
+datum-award-achievement-misc-healthy--desc = Не будьте таким ребёнком, это всего лишь сердечный приступ. Вы и не из такого выкарабкивались!
+# machine draft
+datum-award-achievement-misc-hot_damn--desc = Иногда, чтобы донести мысль, надо пошуметь.
+# machine draft
+datum-award-achievement-misc-kong--desc = Я король джунглей, детка!!
+# machine draft
+datum-award-achievement-misc-lock_ascension--desc = Вам удалось открыть врата в Мансус.
+# machine draft
+datum-award-achievement-misc-lookoutsir--desc = Присуждается за высшую жертву ради товарищей или за очень глупую попытку запрыгнуть на гранату.
+# machine draft
+datum-award-achievement-misc-meteor_examine--desc = Рассмотрите поближе несущийся космический мусор.
+# machine draft
+datum-award-achievement-misc-meteor_punch--desc = Выскажите космическому мусору всё, что о нём думаете.
+# machine draft
+datum-award-achievement-misc-moon_ascension--desc = Вам удалось стать конферансье и убить ложь.
+# machine draft
+datum-award-achievement-misc-narsupreme--desc = Даже межпространственным космическим божествам нужен друг.
+# machine draft
+datum-award-achievement-misc-no_parking--desc = Попытались припарковаться на чужом зарезервированном месте.
+# machine draft
+datum-award-achievement-misc-pulse--desc = Выиграйте импульсную винтовку в игровом автомате.
+# machine draft
+datum-award-achievement-misc-red_pill--desc = Посмотрим, насколько глубока кроличья нора.
+# machine draft
+datum-award-achievement-misc-rocket_holdup--desc = Неужели человек, целящийся вам в голову в упор из заряженной ракетницы, настолько туп, чтобы нажать на спуск? Вы правда хотите это узнать?
+# machine draft
+datum-award-achievement-misc-round_and_full--desc = Что ж, хотя бы вас не сплавили вниз по реке — говорят, там людей едят.
+# machine draft
+datum-award-achievement-misc-rule8--desc = Позовите админа, это НЕЗАКОННО!!
+# machine draft
+datum-award-achievement-misc-rust_ascension--desc = Вы призвали частицу Холма ржавчины, и Холмы приветствуют вас.
+# machine draft
+datum-award-achievement-misc-samaritan--desc = Спасите жизнь своевременным вмешательством.
+# machine draft
+datum-award-achievement-misc-selfouch--desc = Если бы где угодно в галактике, кроме этого места, вы увидели, как кто-то запросто лупит себя по башке ящиком с инструментами, вы бы за него изрядно забеспокоились.
+# machine draft
+datum-award-achievement-misc-sharkdragon--desc = Диетологи часто советуют сбалансированное и разнообразное питание. Однако некоторым существам это явно не указ.
+# machine draft
+datum-award-achievement-misc-sisyphus--desc = Донесите валун от Лаваленда до самого Центкома, ни разу его не уронив. Следует представлять, что вы счастливы получить это.
+# machine draft
+datum-award-achievement-misc-souvenir--desc = Привезите домой сувенир.
+# machine draft
+datum-award-achievement-misc-speed_round--desc = Что ж, это было недолго.
+# machine draft
+datum-award-achievement-misc-spicy_handshake--desc = Предайте чьё-то доверие так, чтобы этого не забыли никогда.
+# machine draft
+datum-award-achievement-misc-springlock--desc = Проигнорируйте предупреждающую наклейку на МОД-скафандре с пружинными фиксаторами.
+# machine draft
+datum-award-achievement-misc-swirlie--desc = На Спинвардской периферии есть много жутких способов отдать концы, но захлебнуться в унитазе — вы вряд ли это планировали. Вряд ли.
+# machine draft
+datum-award-achievement-misc-the_best_driver--desc = 100 хонков спустя.
+# machine draft
+datum-award-achievement-misc-time_waste--desc = Не говорить зла, не слышать зла, видеть одни ошибки.
+# machine draft
+datum-award-achievement-misc-toolbox_soul--desc = Мою бессмертную душу уничтожили, чтобы ящик с инструментами смешно выглядел, а я получил только это достижение...
+# machine draft
+datum-award-achievement-misc-tram_surfer--desc = Гасите свет, партизанское радио!
+# machine draft
+datum-award-achievement-misc-vendor_squish--desc = Вы отлично боролись с системой, пока тот торговый автомат не решил дать сдачи.
+# machine draft
+datum-award-achievement-misc-void_ascension--desc = Место иного существа, иное время. Всё кончается там... но, может, это лишь начало?
+# machine draft
+datum-award-achievement-skill-legendary_fisher--desc = Дай космонавту рыбу — и он будет сыт некоторое время; научи космонавта рыбачить — и он будет сыт до прибытия шаттла.
+# machine draft
+datum-award-achievement-skill-legendary_miner--desc = Никакой булыжник меня не остановит!
+# machine draft
+datum-award-score--desc = Вы делали это тааак много раз.
+# machine draft
+datum-award-score-achievements_score--desc = Не волнуйтесь, метагейминг — это всё, что важно.
+# machine draft
+datum-award-score-bartender_tourist_score--desc = Ваш рекорд обслуживания ботов-туристов в роли бармена.
+# machine draft
+datum-award-score-blood_miner_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-boss_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-bubblegum_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-chef_tourist_score--desc = Ваш рекорд обслуживания ботов-туристов в роли повара.
+# machine draft
+datum-award-score-colussus_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-demonic_miner_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-drake_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-hardcore_random--desc = Что ж, может, я слепой, глухой калека, но, эй, хотя бы живой.
+# machine draft
+datum-award-score-hierophant_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-intento_score--desc = Привет из будущего?
+# machine draft
+datum-award-score-legion_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-maintenance_pill--desc = Погодите, зачем?
+# machine draft
+datum-award-score-progress-fish--desc = Сколько разных видов рыб вы уже поймали. Надо выловить их всех.
+# machine draft
+datum-award-score-progress-pda_themes--desc = Любая особая тема КПК, установленная на ваш КПК, будет добавлена и на ваш стартовый КПК в следующих раундах.
+# machine draft
+datum-award-score-style_score--desc = Может, вы и не робот, но были чертовски близки.
+# machine draft
+datum-award-score-swarmer_beacon_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-tendril_score--desc = Смотрите под ноги.
+# machine draft
+datum-award-score-thething_score--desc = Вы убили СКОЛЬКО?
+# machine draft
+datum-award-score-wendigo_score--desc = Вы убили СКОЛЬКО?

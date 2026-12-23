@@ -30,3 +30,11 @@ volume = Громкость
 pressure = Давление
 # machine draft
 active-reactions = Активные реакции
+# machine draft
+the-amount-of-gained-per-mol-of = Сколько ({ $a1 }) приносит каждый моль экспортированного газа.
+# machine draft
+mol = { $a1 }/моль
+# machine draft
+mol-2 = { $a1 } моль ({ $a2 } %)
+# machine draft
+kpa = { $a1 } кПа

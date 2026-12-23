@@ -36,3 +36,5 @@ no-brain-computer-interface-inserted-and = Нейрокомпьютерный и
 it-wont-budge = оно не поддаётся!
 # machine draft
 you-dont-have-the-energy = у вас нет сил!
+# machine draft
+implanted-in = Внутри есть <a href='byond://?src={ $a3 };open_bci=1'>имплантат: { $a4 }</a>.

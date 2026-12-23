@@ -16,3 +16,5 @@ you-have-been-banned-from-deadchat = Вы были забанены от чат�
 you-cannot-talk-in-deadchat-muted = Вы не можете говорить в чате мертвых (мут).
 # BandaStation: code/modules/mob/mob_say.dm
 message-not-sent-due-to-slowmode-please = Сообщение не было отправлено из-за слоумода. Пожалуйста, ждите { $a1 } секунд между сообщениями.{"\u000A"}"{ $a2 }"
+# machine draft
+that-message-contained-a-word-prohibited = Это сообщение содержит слово, запрещённое в IC-чате! Ознакомьтесь с правилами сервера.

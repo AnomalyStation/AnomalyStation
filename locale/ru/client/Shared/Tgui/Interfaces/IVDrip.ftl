@@ -28,3 +28,5 @@ no-object-attached = Объект не прикреплён.
 drag-the-cursor-from-the-drip-and = Перетащите курсор от капельницы и бросьте на объект, чтобы подключить.
 # machine draft
 disconnect = Отключиться
+# machine draft
+of-units = { $a1 } из { $a2 } ед.

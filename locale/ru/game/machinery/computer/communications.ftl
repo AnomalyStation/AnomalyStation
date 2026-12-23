@@ -44,3 +44,15 @@ attention-crew-sector-monitoring-reports = Внимание экипажу, си
 high-priority-update = { $a1 }: Высокоприоритетное оповещение
 # BandaStation: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm
 attention-crew-it-appears-that-someone-o = Внимание, экипаж! Похоже, кто‑то на вашей станции захватил системы связи и транслирует неизвестный сигнал.
+# machine draft
+you-get-the-feeling-this-is-a = Вам кажется, что это плохая идея.
+# machine draft
+the-card-reports-a-long-range-message = Карта сообщает, что дальнее сообщение флоту Синдиката уже отправлено...?
+# machine draft
+has-changed-the-security-level-to-with = {" "}меняет уровень угрозы на { $a1 } через { CASE($a2, "acc") } в зоне { $a3 }.
+# machine draft
+the-safe-code-has-already-been-requested = Код от сейфа уже запрошен и доставляется на вашу станцию!
+# machine draft
+the-safe-code-has-already-been-requested-2 = Код от сейфа уже запрошен и доставлен на вашу станцию!
+# machine draft
+due-to-unforseen-circumstances-shuttle-p = В связи с непредвиденными обстоятельствами покупка шаттлов больше недоступна.

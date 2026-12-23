@@ -54,3 +54,11 @@ cancel = Отмена
 local-drive = Локальный диск
 # machine draft
 data-disk = Диск данных
+# machine draft
+undo = Отменить { $a1 }
+# machine draft
+redo = Повторить { $a1 }
+# machine draft
+layer = Слой { $a1 }
+# machine draft
+delete = Удалить

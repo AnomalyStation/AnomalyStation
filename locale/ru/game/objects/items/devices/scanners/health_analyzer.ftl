@@ -221,3 +221,11 @@ scans-for = { $a1 } сканирует { CASE($a2, "acc") } на { $a3 }.
 you-scan-for = Вы сканируете { CASE($a1, "acc") } на { $a2 }.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 makes-a-sad-buzz-and-briefly-displays = { CAPITALIZE(CASE($a1, "nom")) } издает печальное жужжание и на короткое время показывает грустное лицо, показывая, что не может выполнить сканирование { $a2 }.
+# machine draft
+level = <span class='{ $a1 } ml-1'>{ $a2 }, уровень: { $a3 }</span> <span class='info'>{ $a4 }</span><br>
+# machine draft
+alcohol-content-critical = <span class='alert ml-1'>Содержание алкоголя ({ $a1 }): <b>КРИТИЧЕСКОЕ { $a2 }%</b></span><br>
+# machine draft
+subject-contains-no-reagents-in-their-st = <span class='notice ml-1'>В кровотоке пациента нет реагентов.</span><br>
+# machine draft
+warning-physical-trauma-detected-in = <span class='alert ml-1'><b>Внимание: обнаружены физические травмы: { $a2 }</b>

@@ -64,3 +64,23 @@ eject = Извлечь
 stored-data = Сохранённые данные
 # machine draft
 contains-the-design-for = Содержит чертёж:{" "}
+# machine draft
+sec = {" "}(+{ $a1 }/с)
+# machine draft
+added-by = Добавил: { $a1 }
+# machine draft
+tech = Технологии ({ $a1 }/{ $a2 })
+# machine draft
+experiments = Эксперименты ({ $a1 }/{ $a2 })
+# machine draft
+provides-a-discount-of-points-to-all = Даёт скидку на все требуемые виды очков: { $a1 }.
+# machine draft
+required = Требуется ({ $a1 }/{ $a2 })
+# machine draft
+unlocks = Открывает ({ $a1 })
+# machine draft
+home = Главная
+# machine draft
+disk = Диск: { $a1 }
+# machine draft
+slot = Слот { $a1 }

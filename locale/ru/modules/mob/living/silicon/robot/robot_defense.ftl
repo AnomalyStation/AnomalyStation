@@ -153,3 +153,7 @@ not-enough-energy = не хватает энергии!
 the-shield-didnt-absorb-the-damage = щит не поглотил урон!
 # BandaStation: code/modules/antagonists/heretic/magic/mansus_grasp.dm
 absorbed = поглощено!
+# machine draft
+seems-to-be-controlled-remotely-emagging = Похоже, { CASE($a1, "nom") } управляется удалённо! Взлом интерфейса емагом может сработать не так, как ожидалось.
+# machine draft
+is-remotely-controlled-your-emag-attempt = { CAPITALIZE(CASE($a1, "nom")) } управляется удалённо! Ваша попытка взлома емагом вместо этого вызвала сброс системы!

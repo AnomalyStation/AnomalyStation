@@ -10,3 +10,5 @@ turned = повёрнуто { $a1 }
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
 off = выключается
+# machine draft
+all-scrubbers-has-been-disconnected-from = Все скрубберы отключены от приёмника.

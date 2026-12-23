@@ -38,3 +38,7 @@ area = Область
 eqp = Обор.
 # machine draft
 lgt = Свет
+# machine draft
+copyright-2526-nanotrasen = © 2526 Nanotrasen
+# machine draft
+env = Окр.

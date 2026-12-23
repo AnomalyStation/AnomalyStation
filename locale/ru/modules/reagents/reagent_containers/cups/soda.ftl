@@ -56,3 +56,5 @@ you-shake-up = Вы встряхиваете { CASE($a1, "acc") }!
 you-examine-closer-and-note-the-followin = <i>Вы рассматриваете { CASE($a1, "acc") } ближе, и подмечаете...</i>
 # machine draft
 you-get-a-menacing-aura-of-fizziness = От него исходит угрожающая аура шипучести...
+# machine draft
+takes-a-big-sip-from-it-looks = { CAPITALIZE(CASE($a1, "nom")) } делает большой глоток из { CASE($a2, "gen") }! Похоже на попытку самоубийства!

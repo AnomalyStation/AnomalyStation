@@ -16,3 +16,7 @@ cant-eat-while-disguised = нельзя есть в маскировке!
 eating = поедание...
 # BandaStation: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm
 swallows-whole = { CAPITALIZE(CASE($a1, "nom")) } поглощает { CASE($a2, "acc") } целиком!
+# machine draft
+your-skin-ruptures-your-flesh-breaks-apa = Ваша кожа лопается! Ваша плоть разрывается! Никакая маскировка не спасёт от сме--
+# machine draft
+suddenly-collapses-in-on-itself-dissolvi = { CAPITALIZE(CASE($a1, "nom")) } внезапно схлопывается, растворяясь в груду зелёной плоти!

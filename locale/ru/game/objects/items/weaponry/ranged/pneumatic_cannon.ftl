@@ -51,3 +51,14 @@ you-detach-from = Вы отсоединяете { CASE($a1, "acc") } от { CASE
 already-has-a-tank = В { CASE($a1, "pre") } уже есть баллон.
 # machine draft
 you-hook-up-to = Вы подключаете { CASE($a1, "acc") } к { CASE($a2, "dat") }.
+# machine draft
+it-has-mounted-onto-it-it-could = Сверху закреплён { CASE($a1, "nom") }. Его можно снять <b>отвёрткой</b>.
+# machine draft
+use-a-wrench-to-change-the-pressure = Используйте <b>гаечный ключ</b>, чтобы изменить уровень давления. Текущий уровень: <b>{ $a1 ->
+        [low] низкий
+        [medium] средний
+        [high] высокий
+       *[other] { $a1 }
+    }</b>.
+# machine draft
+you-cant-bring-yourself-to-fire-you = Вы не можете заставить себя выстрелить из { CASE($a1, "gen") }! Вы не хотите никому навредить...

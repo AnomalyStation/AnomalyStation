@@ -14,3 +14,5 @@ responding-to-its-masters-touch-disengag = Реагируя на прикосн�
 promptly-scoops-up-pais-card = { CAPITALIZE(CASE($a1, "nom")) } тут же подбирает карту пИИ { CASE($a2, "gen") }.
 # machine draft
 the-impact-degrades-your-holochassis = Удар повреждает ваше голошасси!
+# machine draft
+the-electrically-charged-projectile-disr = Электрически заряженный снаряд нарушает голоматрицу { CASE($a1, "gen") }, вынуждая свернуться!

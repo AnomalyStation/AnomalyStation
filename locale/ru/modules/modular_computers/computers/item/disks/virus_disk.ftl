@@ -15,3 +15,5 @@ is-out-of-charges-its-refusing-to = У { CASE($a1, "gen") } закончилис
     } отказывается принимать { CASE($a2, "acc") }.
 # machine draft
 success-the-unlock-code-to-the-target = Успех! Код разблокировки цели: { $a1 }
+# machine draft
+you-slot-into-the-next-time-its = Вы вставляете { CASE($a1, "acc") } в { CASE($a2, "acc") }. При следующем использовании диск также выдаст телекристаллы.

@@ -34,3 +34,4 @@ unlinked = unlinked { $a1 }
 linked-silicon = linked silicon
 rack-connection-lost-recalculating-direc = Rack connection lost. Recalculating directives...
 this-is-your-module-rack = This is <b>your</b> module rack.
+slot = Slot { $a1 }

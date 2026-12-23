@@ -30,3 +30,7 @@ do-you-want-to-play-as-a = Хотите играть за виртуальног
 not-enough-candidates-for-aborting-missi = Недостаточно кандидатов для { CASE($a1, "gen") }! Миссия прерывается!
 # BandaStation: code/game/gamemodes/objective.dm
 success = Успех!
+# machine draft
+advanced-npc-algorithms-resetting-please = Сброс продвинутых алгоритмов NPC, подождите { $a1 } или загрузите другой домен.
+# machine draft
+error-unable-to-load-advanced-npcs-pleas = Ошибка! Не удалось загрузить продвинутых NPC. Повторите попытку или выберите другой домен.

@@ -37,3 +37,7 @@ you-switch-setting-to-mode = Вы переключаете настройку { 
 is-locked-wait-for-fire-signal-before = { CAPITALIZE(CASE($a1, "nom")) } заблокирован. Дождитесь сигнала ОГОНЬ перед стрельбой.
 # machine draft
 you-confirm-your-readiness = Вы подтверждаете свою готовность.
+# machine draft
+to-begin-the-duel-both-participants-need = Чтобы начать дуэль, оба участника должны держать парные дуэльные пистолеты.
+# machine draft
+safety-system-prevents-shooting-anyone-b = Система безопасности { CASE($a1, "gen") } не даёт стрелять ни в кого, кроме назначенного противника.

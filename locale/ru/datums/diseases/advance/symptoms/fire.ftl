@@ -12,3 +12,9 @@ you-feel-hot = Твое тело окутывает жар.
 s-sweat-sizzles-and-pops-on-contact = Пот { CASE($a1, "gen") } шипит и трещит при контакте с водой!
 # machine draft
 your-sweat-bursts-into-flames = Ваш пот вспыхивает пламенем!
+# machine draft
+you-smell-smoke = Вы чувствуете запах дыма.
+# machine draft
+your-veins-boil = Кровь в венах кипит.
+# machine draft
+you-smell-meat-cooking = Вы чувствуете запах жареного мяса.

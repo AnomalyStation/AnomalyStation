@@ -32,3 +32,11 @@ unknown-transmission = Неизвестная радиопередача
 santa-is-coming-to-town-do-you = Санта приезжает в город! Хотите стать { CASE($a1, "ins") }?
 # machine draft
 santa = Санта
+# machine draft
+what-did-one-snowman-say-to-the = Что один снеговик сказал другому?{"\u000A"}{"\u000A"}<i>«Мне кажется, или пахнет морковкой?»</i>
+# machine draft
+where-are-santas-helpers-educated-nowher = Где учатся помощники Санты?{"\u000A"}{"\u000A"}<i>Нигде, они эльфоучки.</i>
+# machine draft
+what-happened-to-the-man-who-stole = Что стало с человеком, укравшим адвент-календарь?{"\u000A"}{"\u000A"}<i>Ему дали 25 дней.</i>
+# machine draft
+what-does-santa-get-when-he-gets = Что бывает с Сантой, когда он застревает в дымоходе?{"\u000A"}{"\u000A"}<i>Клаус-трофобия.</i>

@@ -12,3 +12,5 @@ set-for-seconds = установлено на { $a1 } { $a1 ->
     }
 # machine draft
 beep-beep-beep = *бип* *бип* *бип*
+# machine draft
+looks-at-the-timer-and-decides-fate = { CAPITALIZE(CASE($a1, "nom")) } смотрит на таймер и решает свою судьбу! Это похоже на попытку самоубийства!

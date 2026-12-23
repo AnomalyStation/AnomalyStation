@@ -14,3 +14,9 @@ you-can-right-click-to-scan-for = Вы можете щёлкнуть право�
 an-ai-is-probably-looking-at-you = ИИ (вероятно) смотрит на вас. Вам, пожалуй, стоит это спрятать.
 # machine draft
 you-toggle-the-ai-detection-feature-on = Вы переключаете функцию обнаружения ИИ на { $a1 } { $a2 }.
+# machine draft
+puts-the-to-chest-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } приставляет { CASE($a2, "acc") } к своей груди. Похоже, это попытка отключить себе сердце импульсом!
+# machine draft
+no-ai-should-be-currently-looking-at = Сейчас на вас не должен смотреть ни один ИИ. Продолжайте свои тайные дела.
+# machine draft
+an-ai-is-getting-uncomfortably-close-may = ИИ подбирается неприятно близко. Возможно, пора бросить то, чем вы заняты.

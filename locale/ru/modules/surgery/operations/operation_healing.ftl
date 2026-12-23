@@ -109,3 +109,5 @@ you-screwed-up = Вы ошибаетесь!
 screws-up = { $a1 } совершает ошибку!
 # BandaStation: code/modules/surgery/operations/operation_healing.dm
 fixes-some-of-s-wounds-2 = { $a1 } залечивает некоторые раны { CASE($a2, "gen") }.
+# machine draft
+though-you-feel-like-youre-barely-making = , хотя кажется, что вы едва продвинулись в лечении { $a2 } тела

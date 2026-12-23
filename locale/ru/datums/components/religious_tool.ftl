@@ -18,3 +18,5 @@ this-looks-like-it-can-be-used = Похоже, этим можно выбрат�
 desired-items-can-be-used-on-this = Нужные предметы можно использовать на этом, чтобы повысить благосклонность.
 # machine draft
 you-can-invoke-rites-from-this = Вы можете проводить обряды с помощью этого.
+# machine draft
+you-are-not-the-high-priest-and = Вы не верховный жрец и потому не можете выбрать религиозную секту.

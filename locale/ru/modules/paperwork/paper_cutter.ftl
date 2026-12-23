@@ -36,3 +36,9 @@ nothing-to-cut = нечего резать!
 you-neatly-cut = Вы аккуратно разрезаете { $a1 }{ $a2 }
 # machine draft
 and-your-finger-in-the-process = ... и заодно в вашем пальце!
+# machine draft
+tries-to-behead-self-with-but-already = { CAPITALIZE(CASE($a1, "nom")) } пытается отрубить себе голову с помощью { CASE($a3, "gen") }, но головы уже нет! Какая неловкость!
+# machine draft
+is-beheading-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } отрубает себе голову с помощью { CASE($a3, "gen") }! Похоже на попытку самоубийства!
+# machine draft
+repeatedly-bashes-against-self-it-looks = { CAPITALIZE(CASE($a1, "nom")) } раз за разом бьёт себя { CASE($a2, "ins") }! Похоже на попытку самоубийства!

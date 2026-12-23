@@ -250,3 +250,21 @@ destruction-scan = Скан разрушения
 deconstructing = Разборка
 # machine draft
 construction-mode = Режим строительства
+# machine draft
+of = { $a1 } из { $a2 }
+# machine draft
+air-temperature-c = Температура воздуха: { $a1 }°C
+# machine draft
+air-pressure-kpa = Давление воздуха: { $a1 } кПа
+# machine draft
+key-enzyme = Ключевой фермент: { $a1 }
+# machine draft
+slot = Слот: { $a1 }
+# machine draft
+uses-left = { $a1 }, осталось применений: { $a2 }
+# machine draft
+cm = { $a1 } см³
+# machine draft
+of-units = { $a1 } из { $a2 } ед.
+# machine draft
+abled = { $a1 }

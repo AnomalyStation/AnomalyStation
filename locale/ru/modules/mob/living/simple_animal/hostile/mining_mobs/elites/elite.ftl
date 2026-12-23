@@ -59,3 +59,9 @@ you-have-been-revived-by-while-you = Вас оживил{ GENDER($a1) ->
     } целей, невзирая на риск.
 # machine draft
 note-that-you-now-share-the-loyalties = Учтите, теперь вы разделяете лояльность { CASE($a1, "gen") }.  От вас ожидается, что вы не будете намеренно саботировать их фракцию, если не получите приказа!
+# machine draft
+convulses-as-your-arm-enters-its-radius = { CAPITALIZE(CASE($a1, "nom")) } бьётся в конвульсиях, когда ваша рука оказывается рядом. Инстинкты велят вам отступить.
+# machine draft
+it-appears-is-unable-to-be-revived = Похоже, { CASE($a1, "acc") } сейчас не получится воскресить. Возможно, стоит попробовать позже.
+# machine draft
+however-this-one-appears-to-be-less = { $a1 } Однако этот экземпляр выглядит не таким диким и спокойнее ведёт себя с людьми.

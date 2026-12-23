@@ -12,3 +12,7 @@ you-insert-into = Вы вставляете { CASE($a1, "acc") } в { CASE($a2, 
 there-is-no-card-in = В { CASE($a1, "pre") } нет карты.
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
+# machine draft
+it-has-a-slot-installed-for-an-3 = Имеется слот для интелкарты, и он, похоже, занят.
+# machine draft
+safeties-prevent-you-from-removing-the-c = Предохранители не дают извлечь карту, пока не завершится восстановление...

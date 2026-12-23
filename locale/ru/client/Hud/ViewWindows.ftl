@@ -8,3 +8,5 @@ bigger = Больше
 smaller = Меньше
 # machine draft
 pop-out = Открепить
+# machine draft
+ai-eye = ГЛАЗ ИИ

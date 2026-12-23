@@ -20,3 +20,5 @@ you-feel-nothing-but-a-terrible-aftertas = <i>Вы не чувствуете н�
 a-terrible-pain-travels-down-your-back = Ужасная боль пронзает вашу спину, пока ваши крылья меняют форму!
 # machine draft
 a-terrible-pain-travels-down-your-back-2 = Ужасная боль пробегает по вашей спине, пока прорываются крылья!
+# machine draft
+you-unfold-the-ladder-it-extends-much = Вы раскладываете лестницу. Она оказывается намного длиннее, чем вы ожидали.

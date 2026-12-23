@@ -12,3 +12,19 @@ you-suddenly-feel-like-your-skin-is = Вы вдруг чувствуете, чт
 faint = слабость
 # BandaStation: code/modules/mob/living/blood.dm
 dizzy = головокружение
+# machine draft
+sick-and-tired = тошноту и усталость
+# machine draft
+disoriented = дезориентацию
+# machine draft
+tired-and-confused = усталость и растерянность
+# machine draft
+nauseated = тошноту
+# machine draft
+nothings-worth-it-anymore = будто больше ничто не имеет смысла
+# machine draft
+nobody-ever-needed-your-help = будто ваша помощь никогда никому не была нужна
+# machine draft
+nothing-you-did-mattered = будто всё, что вы делали, не имело значения
+# machine draft
+everything-you-tried-to-do-was-worthless = будто всё, что вы пытались сделать, было бесполезно

@@ -38,3 +38,5 @@ mark-detonation-to-gain-a-slight-speed = пометка детонации да�
 mark-detonation-to-attack-twice-if-you = детонация метки позволит атаковать дважды, если у вас меньше половины здоровья
 # machine draft
 your-shots-to-go-through-your-allies = чтобы ваши выстрелы проходили сквозь союзников
+# machine draft
+mark-detonation-to-create-visual-and-aud = детонация метки создаёт визуальные и звуковые эффекты у цели

@@ -568,3 +568,111 @@ obj-item-stack-sheet-wethide = мокрая шкура
     .ins = мокрой шкурой
     .pre = мокрой шкуре
     .gender = female
+# machine draft
+obj-item-stack-sheet-animalhide-ashdrake--desc = Прочная чешуйчатая шкура пепельного дракона.
+# machine draft
+obj-item-stack-sheet-animalhide-bear--desc = Пушистые медвежьи шкуры. Представьте, как тепло было бы в шубе из такого.
+# machine draft
+obj-item-stack-sheet-animalhide-bileworm--desc = Склизкая, мягкая и чуть блестящая кожа посмертного билворма.
+# machine draft
+obj-item-stack-sheet-animalhide-carbon-human--desc = Побочный продукт разведения людей.
+# machine draft
+obj-item-stack-sheet-animalhide-carbon-lizard--desc = Шшшшшш...
+# machine draft
+obj-item-stack-sheet-animalhide-carbon-monkey--desc = Побочный продукт разведения обезьян.
+# machine draft
+obj-item-stack-sheet-animalhide-carp--desc = Чешуйчатая кожа космического карпа. Она довольно красива, когда отделена от мерзкой твари, что её носила.
+# machine draft
+obj-item-stack-sheet-animalhide-carp-fish--desc = Чешуя рыбы или рыболюда. Напоминает о том, как важно делиться.
+# machine draft
+obj-item-stack-sheet-animalhide-cat--desc = Побочный продукт разведения кошек.
+# machine draft
+obj-item-stack-sheet-animalhide-corgi--desc = Побочный продукт разведения корги.
+# machine draft
+obj-item-stack-sheet-animalhide-generic--desc = Кусок кожи.
+# machine draft
+obj-item-stack-sheet-animalhide-goliath_hide--desc = Куски каменистой шкуры голиафа; возможно, они сделают ваш костюм чуть прочнее против местной фауны.
+# machine draft
+obj-item-stack-sheet-animalhide-goliath_hide-polar_bear_hide--desc = Куски меха белого медведя; возможно, они сделают ваш костюм чуть прочнее против местной фауны.
+# machine draft
+obj-item-stack-sheet-animalhide-gondola--desc = Чрезвычайно ценный трофей охоты на гондол.
+# machine draft
+obj-item-stack-sheet-animalhide-mothroach--desc = Тонкий слой шкуры мотылька-таракана.
+# machine draft
+obj-item-stack-sheet-animalhide-xeno--desc = Кожа ужасного создания.
+# machine draft
+obj-item-stack-sheet-bluespace_crystal--desc = Устойчивый поликристалл из сплавленных блюспейс кристаллов. Наверное, один можно отломить.
+# machine draft
+obj-item-stack-sheet-bone--desc = Кто-то пил много молока.
+# machine draft
+obj-item-stack-sheet-bronze--desc = При ближайшем рассмотрении то, что казалось совершенно негодной для стройки латунью, оказывается более конструктивно прочной бронзой.
+# machine draft
+obj-item-stack-sheet-cardboard--desc = Большие листы картона, словно сложенные плоские коробки.
+# machine draft
+obj-item-stack-sheet-cloth--desc = Хлопок? Лён? Деним? Мешковина? Парусина? Не разобрать.
+# machine draft
+obj-item-stack-sheet-cotton--desc = Связка сырого хлопка, готовая к прядению на ткацком станке.
+# machine draft
+obj-item-stack-sheet-cotton-durathread--desc = Связка сырой дюраткани, готовая к прядению на ткацком станке.
+# machine draft
+obj-item-stack-sheet-cotton-wool--desc = Связка сырой шерсти, готовая к прядению на ткацком станке.
+# machine draft
+obj-item-stack-sheet-durathread--desc = Ткань, сшитая из невероятно прочных нитей, известная своей пользой в производстве брони.
+# machine draft
+obj-item-stack-sheet-glass--desc = СВЯТОЙ ЛИСТ! Вот это много стекла.
+# machine draft
+obj-item-stack-sheet-greatergem--desc = Редкий вид самоцветов, добываемых лишь кровавыми жертвами младшим божествам. Нужны для создания могущественных предметов.
+# machine draft
+obj-item-stack-sheet-hairlesshide--desc = Эту шкуру очистили от шерсти, но её ещё нужно вымыть и выдубить.
+# machine draft
+obj-item-stack-sheet-hauntium--desc = Эти листы кажутся проклятыми.
+# machine draft
+obj-item-stack-sheet-iron--desc = Листы из железа.
+# machine draft
+obj-item-stack-sheet-leather--desc = Побочный продукт фарма мобов.
+# machine draft
+obj-item-stack-sheet-lessergem--desc = Редкий вид самоцветов, добываемых лишь кровавыми жертвами младшим божествам. Нужны для создания могущественных предметов.
+# machine draft
+obj-item-stack-sheet-meat--desc = Чьё-то кровавое мясо, спрессованное в славный плотный лист.
+# machine draft
+obj-item-stack-sheet-mineral-bamboo--desc = Тонко нарезанные бамбуковые палки.
+# machine draft
+obj-item-stack-sheet-mineral-coal--desc = Кто-то попал в список непослушных.
+# machine draft
+obj-item-stack-sheet-mineral-runite--desc = Редкий материал из дальних земель.
+# machine draft
+obj-item-stack-sheet-mineral-sandstone--desc = Похоже, это смесь песка и камня.
+# machine draft
+obj-item-stack-sheet-mineral-wood--desc = Остаётся лишь догадываться, что это куча дерева.
+# machine draft
+obj-item-stack-sheet-paperframes--desc = Тонкая деревянная рама с натянутой бумагой.
+# machine draft
+obj-item-stack-sheet-pizza--desc = Аппетитно прямоугольный лист пиццы!
+# machine draft
+obj-item-stack-sheet-plasmaglass--desc = Лист стекла из плазменно-силикатного сплава. Выглядит чрезвычайно прочным и очень огнестойким.
+# machine draft
+obj-item-stack-sheet-plasmarglass--desc = Лист стекла из плазменно-силикатного сплава с решёткой из прутьев. Выглядит безнадёжно прочным и почти несгораемым!
+# machine draft
+obj-item-stack-sheet-plasteel--desc = Этот лист — сплав железа и плазмы.
+# machine draft
+obj-item-stack-sheet-plastic--desc = Сожмите динозавра за миллионы лет, затем очистите, расщепите, отлейте — и вуаля! У вас пластик.
+# machine draft
+obj-item-stack-sheet-plastitaniumglass--desc = Лист стекла из плазменно-титаново-силикатного сплава.
+# machine draft
+obj-item-stack-sheet-rglass--desc = Стекло, в котором, похоже, застряли прутья или что-то такое.
+# machine draft
+obj-item-stack-sheet-runed_metal--desc = Листы холодного металла с изменчивыми надписями.
+# machine draft
+obj-item-stack-sheet-sinew--desc = Длинные жилистые волокна, по-видимому, из крыльев наблюдателя.
+# machine draft
+obj-item-stack-sheet-sinew-icewing--desc = Ледяные волокна, по-видимому, из крыльев ледяного наблюдателя.
+# machine draft
+obj-item-stack-sheet-sinew-magmawing--desc = Огненные волокна, по-видимому, из крыльев магмового наблюдателя.
+# machine draft
+obj-item-stack-sheet-sinew-wolf--desc = Длинные жилистые волокна из внутренностей волка.
+# machine draft
+obj-item-stack-sheet-telepolycrystal--desc = «Отчасти» стабильный кусок телекристалла. В нём нет точно вырезанных настроечных каналов, поэтому для дальней телепортации материи он бесполезен.
+# machine draft
+obj-item-stack-sheet-titaniumglass--desc = Лист стекла из титаново-силикатного сплава.
+# machine draft
+obj-item-stack-sheet-wethide--desc = Эту шкуру очистили, но её ещё нужно высушить.

@@ -89,3 +89,15 @@ lifts-to-the-which-miraculously-lights = { CAPITALIZE(CASE($a1, "nom")) } под
         [neuter] оно
         [plural] они
     } чудесным образом загорается!
+# machine draft
+begins-whacking-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает колотить себя { CASE($a3, "ins") }! Похоже, это попытка покончить с собой!
+# machine draft
+with-a-single-flick-of-wrist-smoothly = Одним щелчком запястья { CASE($a2, "nom") } плавно поджигает { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }. Чертовски круто.
+# machine draft
+you-quietly-shut-off-without-even-lookin = Вы тихо гасите { CASE($a1, "acc") }, даже не глядя, что делаете. Вау.
+# machine draft
+without-even-breaking-stride-flips-open = Даже не сбавляя шага, { CASE($a1, "nom") } одним плавным движением откидывает крышку и зажигает { CASE($a2, "acc") }.
+# machine draft
+without-even-breaking-stride-you-flip-op = Даже не сбавляя шага, вы одним плавным движением откидываете крышку и зажигаете { CASE($a1, "acc") }.
+# machine draft
+lifts-the-to-the-igniting-it-with = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к { CASE($a3, "dat") } и поджигает яркой вспышкой!

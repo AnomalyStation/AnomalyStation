@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_goose_goose;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class mob_living_basic_goose_vomit : mob_living_basic_goose
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice("Somehow, it still looks hungry."));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.somehow_it_still_looks_hungry)));
         return dot;
     }
 

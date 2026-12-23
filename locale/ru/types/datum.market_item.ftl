@@ -540,3 +540,143 @@ datum-market_item-weapon-switchblade = Выкидной нож
     .ins = Выкидным ножом
     .pre = Выкидном ноже
     .gender = male
+# machine draft
+datum-market_item-clothing-anti_sec_pin--desc = Эксклюзивный стильный красный значок из ограниченной серии, заявляющий о вашей верности врагам корпорации Nanotrasen. Внутри RFID-чип, создающий помехи обычному сканирующему оборудованию, чтобы они знали: вы настроены серьёзно. Поделитесь с друзьями!
+# machine draft
+datum-market_item-clothing-chameleon_hat--desc = Выберите любую шляпу с помощью этого удобного устройства. Качество не проверялось.
+# machine draft
+datum-market_item-clothing-collar_bomb--desc = Незапатентованный и этически сомнительный набор: маломощный взрывной ошейник и пульт для его подрыва.
+# machine draft
+datum-market_item-clothing-durathread_helmet--desc = Покупатели спрашивают, почему это называется шлемом, если сделан он всего лишь из бронированной ткани, а я всегда отвечаю одно: возврата нет.
+# machine draft
+datum-market_item-clothing-durathread_vest--desc = Не верьте, будто эта штука «вроде асбеста» или «снята с продажи из соображений безопасности». От неё может зависеть, вас отробастят или вы дадите сдачи.
+# machine draft
+datum-market_item-clothing-floortileset--desc = Привет! Хотите кого-нибудь удивить? Пошпионить? Украсть? Тогда вам повезло: встречайте наш новейший камуфляжный комбинезон под напольную плитку «NT SCUM». Это абсолютная шпионская форма, которой пользуются лучшие. Максимальная гибкость благодаря нашим новейшим камуфляжным нитям. Идеален для рискованных шпионских вылазок в коридорах. Наслаждайтесь нашим товаром!
+# machine draft
+datum-market_item-clothing-full_spacesuit_set--desc = Пара ящиков скафандров «старого образца» свалилась с кузова космического грузовика.
+# machine draft
+datum-market_item-clothing-ninja_mask--desc = Кроме того, что она не боится кислоты, лавы и огня и её трудно с кого-то снять, сама по себе она ничего особенного не делает.
+# machine draft
+datum-market_item-clothing-rocket_boots--desc = Мы нашли пару прыжковых ботинок и разогнали их до чёртиков. За тяжкий вред телу или телом ответственности не несём.
+# machine draft
+datum-market_item-clothing-totally_normal_pet_collar--desc = Мы нашли их в кузове военизированного шаттла, направлявшегося в Новую Осаку. Кто, чёрт возьми, возит ошейники для питомцев в бронированном судне? Неважно: раз Cybersun Industries не хотела, чтобы они достались вам, значит, они ОСОБЕННЫЕ! Поэтому мы берём за них дороже.
+# machine draft
+datum-market_item-consumable-clown_tears--desc = Гарантированно свежие, прямо с «Трагической кухни Плаксы Боггинса»
+# machine draft
+datum-market_item-consumable-donk_pocket_box--desc = Добротно упакованная коробка с любимым перекусом каждого космического странника.
+# machine draft
+datum-market_item-consumable-floor_pill--desc = Русская рулетка технических туннелей.
+# machine draft
+datum-market_item-consumable-heroin--desc = Гонитесь за драконом.
+# machine draft
+datum-market_item-consumable-kronkaine--desc = Шар весом в восьмую с восьмёркой, его почти не бывает в продаже!
+# machine draft
+datum-market_item-consumable-kronkshipment--desc = Внимание! Служба безопасности может всерьёз заинтересоваться этим!
+# machine draft
+datum-market_item-consumable-methaphetamine--desc = Большой камень для тех, кому просто нужна доза.
+# machine draft
+datum-market_item-consumable-methshipment--desc = Дилерский объём! Не употребляйте свой же товар. Или употребляйте. Вы его уже купили.
+# machine draft
+datum-market_item-consumable-opiumshipment--desc = Коллеги в стрессе? У нас порок оптом.
+# machine draft
+datum-market_item-consumable-pumpup--desc = Сопротивляйтесь оглушению любой дубинкой с помощью этого удобного устройства!
+# machine draft
+datum-market_item-consumable-suspicious_pills--desc = Случайный коктейль из элитных наркотиков, который наверняка вызовет улыбку на вашем лице!
+# machine draft
+datum-market_item-misc-atrocinator--desc = Мы нашли этот модуль в техническом туннеле за несколькими предупреждающими конусами и знаками опасности, без маркировки. Наверное, он безопасен.
+# machine draft
+datum-market_item-misc-cap_gun--desc = Разыграйте друзей этим безобидным пистолетом! Безобидность гарантирована.
+# machine draft
+datum-market_item-misc-clear_pda--desc = Блесните стилем с прозрачным ПДА ограниченной серии!
+# machine draft
+datum-market_item-misc-donk_recycler--desc = Если вы любите игрушечное оружие, ненавидите уборку и у вас есть МОД-костюм, этот модуль вам просто необходим.
+# machine draft
+datum-market_item-misc-fish--desc = Рыба! Свежая рыба! Рыбу можно резать, молоть и даже держать в аквариуме, если хотите! Берите, пока в моей деревне не началась очередная драка!
+# machine draft
+datum-market_item-misc-fishing_capsule--desc = Переделанная шахтёрская капсула, связанная с подборкой эксклюзивных рыболовных мест. Одобрено Межгалактической ассоциацией ННН-рыболовства.
+# machine draft
+datum-market_item-misc-girlypop--desc = Коллекция милых и очаровательных постеров. Девичья сила!
+# machine draft
+datum-market_item-misc-hat_stabilizer--desc = С этим модулем не нужно жертвовать стилем ради практичности! Шляпы не прилагаются.
+# machine draft
+datum-market_item-misc-hexacrete--desc = Нужно срочно построить секретную тюрьму? Обойдитесь без хлопот с этой канистрой на 200u гексабетона!
+# machine draft
+datum-market_item-misc-holywater--desc = Готовая святая вода собственной марки отца Лутиуса.
+# machine draft
+datum-market_item-misc-jade_lantern--desc = Найден в коробке с надписью «Опасно: радиоактивно». Наверное, безопасен.
+# machine draft
+datum-market_item-misc-jawed_hook--desc = Штука для тех, у кого с рыбой не клюёт. Только не забудь вовремя дёрнуть удочку, а то эта хреновина пырнёт их не хуже арканзасского тесака.
+# machine draft
+datum-market_item-misc-jazz_tape--desc = Из-за межзвёздных норм о свободном джазе нынче трудно найти что-то стоящее. А вот это, друг мой, настоящий джаз в исполнении печально известного «Фрэнки Бумера». Бумбокс не прилагается.
+# machine draft
+datum-market_item-misc-nutrient_pump--desc = Мы выкрутили эту штуку на максимум и ещё чуть-чуть. Гарантированно всегда будете сыты.
+# machine draft
+datum-market_item-misc-roulette--desc = Откройте своё подпольное казино где угодно. Только один раз. Возврата нет.
+# machine draft
+datum-market_item-misc-self_surgery_skillchip--desc = Мужик, страховые компании это НЕНАВИДЯТ. Жирные коты терпеть не могут, когда люди лечат себя сами: им надо, чтобы вы ходили к ИХ врачам, которых ОНИ же уговорили брать ГРАБИТЕЛЬСКИЕ деньги, неподъёмные для простого Джо, чтобы вы подписались на ИХ тарифы. Большинство ГОДАМИ платит НИ ЗА ЧТО ради одного лишь ШАНСА оплатить лечение, когда оно и правда ПОНАДОБИТСЯ. {"\u000A"}{"\u000A"} А, о чём это я... А, да. Вот этот чип навыка позволит вам самому лечь под свой же нож. Незаменим для тех, кому не на кого положиться.
+# machine draft
+datum-market_item-misc-shoulder_holster--desc = Йи-ха, крутые ребята! Эта кобура - первый шаг к вашей мечте стать детективом и получить право стрелять из настоящих пушек!
+# machine draft
+datum-market_item-misc-shove_blocker--desc = Вы не представляете, каких трудов нам стоило вытащить этот модуль из того проклятого защитного МОД-костюма в прошлую смену.
+# machine draft
+datum-market_item-misc-smugglers_satchel--desc = Эта легко прячущаяся сумка станет универсальным инструментом для всякого, кто хочет держать кое-какие вещи с глаз долой. Сканеры контрабанды не видят её содержимого.
+# machine draft
+datum-market_item-misc-strange_seed--desc = Экзотический сорт семян, способный содержать что угодно - от свечения до кислоты.
+# machine draft
+datum-market_item-misc-tanner--desc = Всегда мечтали быть и на пляже, И на работе? С этим шикарным модулем для загара это возможно!
+# machine draft
+datum-market_item-misc-tricktrickcigarettes--desc = Сигареты, набитые вспышечным порохом. Отличный розыгрыш!
+# machine draft
+datum-market_item-misc-v8_engine--desc = Эй, мазутчики, готовы завести моторы? Хотите гонять по коридорам и закладывать виражи покруче на межзвёздной кольцевой? Тогда вам нужен этот классический двигатель.
+# machine draft
+datum-market_item-tool-binoculars--desc = Увеличьте дальность зрения на 150% с этим удобным инструментом!
+# machine draft
+datum-market_item-tool-blackmarket_telepad--desc = Нужен способ побыстрее и получше возить нелегальный товар на станцию и обратно? Не бойтесь, блюспейс-приёмопередатчик «от дальней до ближней связи» поможет вам. Внутри плата LTSRBT. Блюспейс-кристаллы и ансибл не прилагаются.
+# machine draft
+datum-market_item-tool-caravan_crowbar--desc = Сверхбыстрый и удобный лом, о котором вы всегда мечтали!
+# machine draft
+datum-market_item-tool-caravan_screwdriver--desc = Сверхбыстрая и удобная отвёртка, о которой вы всегда мечтали!
+# machine draft
+datum-market_item-tool-caravan_wirecutters--desc = Сверхбыстрые и удобные кусачки, о которых вы всегда мечтали!
+# machine draft
+datum-market_item-tool-caravan_wrench--desc = Сверхбыстрый и удобный гаечный ключ, о котором вы всегда мечтали!
+# machine draft
+datum-market_item-tool-medsechud--desc = Почти нерабочее сочетание охранного и медицинского визоров. Таких больше не выпускают.
+# machine draft
+datum-market_item-tool-program_disk--desc = Диск с ЭКСКЛЮЗИВНЫМИ и ОГРАНИЧЕННЫМИ модульными программами. По закону нам запрещено рассказывать, как мы их раздобыли.
+# machine draft
+datum-market_item-tool-riot_shield--desc = Защитите себя от внезапного бунта в местном отделении полиции!
+# machine draft
+datum-market_item-tool-thermite_bottle--desc = 50u термита, чтобы устроить быстрый проход или побег!
+# machine draft
+datum-market_item-weapon-bear_trap--desc = Отплатите уборщику его же монетой с этим доступным набором для розыгрышей.
+# machine draft
+datum-market_item-weapon-bone_spear--desc = Подлинное племенное копьё из настоящих костей! Выгодно по любой цене, особенно если вы пещерный человек.
+# machine draft
+datum-market_item-weapon-buckshot--desc = Это было непросто, ведь нынче картечь обложена огромными налогами, но мы раздобыли большой тайник с ней... где-то. Предупреждаем: товар может быть слегка староват.
+# machine draft
+datum-market_item-weapon-carpenter_hammer--desc = Когда очень хочется выглядеть психом...
+# machine draft
+datum-market_item-weapon-chainsaw--desc = Лучший друг дровосека, отлично подходит для эффективной резки деревьев или конечностей.
+# machine draft
+datum-market_item-weapon-dimensional_bomb--desc = Особое ядро бомбы, единственное в своём роде, для всех ваших нужд из разряда «терраформирование пошло не так».
+# machine draft
+datum-market_item-weapon-earthcracker--desc = Списанное шахтёрское оборудование одной из многочисленных безымянных астероидных компаний, скупленных Nanotrasen в этом секторе. Астероиды они добывали вполне сносно, но по-настоящему блещут тем, что оставляют огромные трещины в корпусах станционного класса.
+# machine draft
+datum-market_item-weapon-emp_grenade--desc = Используйте эту гранату для ПОТРЯСАЮЩИХ результатов!
+# machine draft
+datum-market_item-weapon-fisher--desc = Компактный самозаряжающийся пистолет, выводящий из строя светильники, камеры, ЛКП, турели и прочее, пусть и временно. Годится и в ближнем бою.
+# machine draft
+datum-market_item-weapon-giant_wrench_parts--desc = Дешёвые нелегальные детали Big Slappy. Самый быстрый и статистически самый опасный гаечный ключ.
+# machine draft
+datum-market_item-weapon-liberator--desc = Чертежи дешёвого, как грязь, пистолета для 3D-печати, прославившегося тем, что взрывается в руках у невезучих ассистентов.
+# machine draft
+datum-market_item-weapon-shotgun_dart--desc = Эти удобные дротики можно заправить любым химикатом и выстрелить ими из дробовика! Разыграйте друзей, стреляя в них смехом! Не рекомендуется для коммерческого использования.
+# machine draft
+datum-market_item-weapon-sks_kit--desc = Точно, детка, это набор деталей СКС! Ладно, не из тех древних оригиналов, но на сегодняшний день он вполне может сойти за древность. Собери его где-нибудь в уголке техтуннелей - и вот у тебя полностью готовый СКС! Даже не клинит! На кой хрен вообще солдат Третьего Советского заставляли брать армейский Сахно М2442? Вот эта штука - полный отпад! То есть хорошая. БЕРИ.
+# machine draft
+datum-market_item-weapon-strilka--desc = Слушайте, «стрилка» .310 не такая уж редкость, но если брать её не у упёртых из Третьего Советского, то берите что дают. Часть - хороший товар. Часть - списанный. Ничего не обещаем, ясно?
+# machine draft
+datum-market_item-weapon-surplus_esword--desc = Энергетический меч массового производства. Функционально хуже армейского энергомеча, обычного у военизированных организаций. Но всё лучше, чем ничего. Есть проблемы с питанием, но ничего, что не лечится лёгким постукиванием.
+# machine draft
+datum-market_item-weapon-switchblade--desc = Туннельные змеи рулят!

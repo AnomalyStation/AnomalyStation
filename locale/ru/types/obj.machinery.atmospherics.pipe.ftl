@@ -38,3 +38,13 @@ obj-machinery-atmospherics-pipe-heat_exchanging-simple = труба
     .ins = трубой
     .pre = трубе
     .gender = female
+# machine draft
+obj-machinery-atmospherics-pipe-color_adapter--desc = Метровый отрезок обычной трубы для соединения труб разных цветов.
+# machine draft
+obj-machinery-atmospherics-pipe-heat_exchanging-junction--desc = Метровый переходник, соединяющий обычную и теплообменную трубы.
+# machine draft
+obj-machinery-atmospherics-pipe-heat_exchanging-manifold--desc = Коллектор из обычных труб.
+# machine draft
+obj-machinery-atmospherics-pipe-heat_exchanging-manifold4w--desc = Коллектор из теплообменных труб.
+# machine draft
+obj-machinery-atmospherics-pipe-heat_exchanging-simple--desc = Метровый отрезок теплообменной трубы.

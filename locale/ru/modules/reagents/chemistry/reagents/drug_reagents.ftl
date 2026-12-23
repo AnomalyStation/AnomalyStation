@@ -104,3 +104,5 @@ oh-yeah-thats-the-stuff-thats-gore = ДА! ВОТ ЭТО ДА! ВОТ ЭТО Г�
 explodes-in-a-shower-of-gore = { CAPITALIZE(CASE($a1, "nom")) } взрывается фонтаном кровавых ошмётков!
 # machine draft
 gore-gore-gore-youre-gore-too-much = ГОР! ГОР! ГОР! ТЫ - ГОР! СЛИШКОМ МНОГО ГОРА! ТЫ - ГОР! ГОР! ЭТО КОНЕЦ! ГОР! ГОР! ТЫ - ГОР! СЛИШКОМ МНОГО Г-
+# machine draft
+suddenly-tenses-up-it-looks-like-the = { CAPITALIZE($a1) } внезапно напрягается: похоже, шок вызывает отказ организма!

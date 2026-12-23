@@ -81,3 +81,14 @@ a-nuclear-device-has-been-armed-in = Ядерное устройство при�
 nuke-armed = Бомба активирована
 # machine draft
 you-are-shredded-to-atoms-by = { CAPITALIZE(CASE($a1, "nom")) } разрывает вас на атомы!
+# machine draft
+it-is-in-the-process-of-exploding = Идёт процесс взрыва. Пожалуй, самое время привести дела в порядок.
+# machine draft
+you-pry-off-s-inner-plate-the = Вы отдираете внутреннюю пластину { CASE($a1, "gen") }. Внутренняя камера пуста, не считая пивных пятен.
+# machine draft
+you-hold-onto-as-goes-off-luckily = Вы держитесь за { CASE($a1, "acc") }, когда взрывается { CASE($a2, "nom") }. К счастью, { CASE($a3, "nom") } { GENDER($a3) ->
+        [female] обшита
+        [neuter] обшито
+        [plural] обшиты
+       *[other] обшит
+    } свинцом, и вы выживаете.

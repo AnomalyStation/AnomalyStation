@@ -14,3 +14,13 @@ on-station = на станции!
 below-you = под вами!
 # BandaStation: code/modules/antagonists/heretic/heretic_living_heart.dm
 above-you = над вами!
+# machine draft
+what-cruel-fate-your-master-is-gone = какая жестокая судьба, ваш хозяин покинул вас...
+# machine draft
+is-dead-weep-for-the-lie-has = { CAPITALIZE(CASE($a1, "nom")) } мёртв. Плачьте, ибо ложь нанесла удар.
+# machine draft
+theyre-dead = мёртв,{" "}
+# machine draft
+on-lavaland = на Лаваленде!
+# machine draft
+beyond-the-gateway = за вратами!

@@ -347,10 +347,10 @@ public partial class obj_item_ammo_box : obj_item
         if (top_round == null)
             return dot;
 
-        Dm.append(ref dot, Dm.text("It has <b>[]</b> []\\s remaining.", shells_left, casing_phrasing));
+        Dm.append(ref dot, I18n.T(Tx.it_has_remaining, shells_left, casing_phrasing));
         // this is kind of awkward phrasing, but it's the top/ready ammo in the box
         // intended for people who have like three mislabeled magazines
-        Dm.append(ref dot, span_notice(Dm.text("\\A <b>[]</b> is ready.", top_round)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_ready, top_round)));
         return dot;
     }
 

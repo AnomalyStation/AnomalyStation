@@ -7,3 +7,4 @@ you-start-climbing-onto = You start climbing onto { $a1 }...
 climbs-onto = { $a1 } climbs onto { $a2 }.
 you-climb-onto = You climb onto { $a1 }.
 you-fail-to-climb-onto = You fail to climb onto { $a1 }.
+climbable = climbable

@@ -62,3 +62,7 @@ pried-off = отодрано
 welding-back-on = приваривание обратно...
 # machine draft
 welded-back-on = приварено обратно
+# machine draft
+there-are-a-few-attachment-holes-for = Тут есть несколько отверстий для крепления новой <i>плитки</i> или укрепляющих <i>стержней</i>.
+# machine draft
+you-could-probably-make-this-plating-mor = Пожалуй, это покрытие можно сделать прочнее с помощью пластали.

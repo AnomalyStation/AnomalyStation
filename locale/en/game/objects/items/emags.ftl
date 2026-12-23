@@ -16,3 +16,4 @@ you-use-and-it-interfaces-with-the = You use { $a1 }, and it interfaces with the
 it-can-only-be-used-on-the = It can only be used on the communications console.
 is-used-up = { $a1 } is used up.
 is-unable-to-interface-with-this-it-2 = { $a1 } is unable to interface with this. It only seems to interface with the communication console.
+charge = <b>CHARGE #{ $a1 }: { $a2 } ({ $a3 })</b>

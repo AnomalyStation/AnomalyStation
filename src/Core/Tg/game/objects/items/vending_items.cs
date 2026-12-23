@@ -31,9 +31,9 @@ public partial class obj_item_vending_refill : obj_item
 
         object num = get_part_rating();
         if (!Dm.truthy(num))
-            Dm.append(ref dot, span_notice("It's empty!"));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_empty)));
         else if (Dm.eq(num, INFINITY))
-            Dm.append(ref dot, span_notice("It's full of supplies!"));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_full_of_supplies)));
         else
             Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_restock_item, num)));
         return dot;

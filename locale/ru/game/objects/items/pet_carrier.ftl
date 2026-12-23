@@ -77,3 +77,5 @@ loads-into = { CAPITALIZE(CASE($a1, "nom")) } загружает { CASE($a2, "ac
 you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # machine draft
 loads-you-into = { CAPITALIZE(CASE($a1, "nom")) } загружает вас в { CASE($a2, "acc") } { CASE($a3, "acc") }.
+# machine draft
+youd-need-a-lot-of-catnip-and = Чтобы это сработало, понадобится куча кошачьей мяты и лакомств, а ещё, пожалуй, лазерная указка.

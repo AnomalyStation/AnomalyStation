@@ -20,3 +20,5 @@ incorporeal = Бестелесный
 ghost-are-able-to-control-their-body = Призраки способны управлять своим телом так, что могут по желанию проходить сквозь что угодно, включая собственное снаряжение.
 # BandaStation: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm
 holy-energies-block-your-path = Святая энергия преграждают вам путь!
+# machine draft
+ghosts-lack-legs-and-float-preventing-yo = У призраков нет ног, и они парят, поэтому не падают в дыры в полу.

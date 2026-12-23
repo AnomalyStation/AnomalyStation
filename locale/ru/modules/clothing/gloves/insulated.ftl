@@ -6,3 +6,7 @@ sprays-glittery-rubber-on-the-hands-of = { CAPITALIZE(CASE($a1, "nom")) } обр
 the-rubber-fails-to-stick-to-s = Резина не прилипает к рукам { CASE($a1, "gen") }!
 # machine draft
 crumble-away-into-nothing = { CAPITALIZE(CASE($a1, "nom")) } рассыпается в ничто.
+# machine draft
+insulated = изолированный
+# machine draft
+it-is-made-from-a-robust-electrical = Сделано из прочного электроизолятора и не пропустит через себя электричество!

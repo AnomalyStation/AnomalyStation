@@ -66,3 +66,7 @@ crashes-into-but-was-able-to-stay = { CAPITALIZE(CASE($a1, "nom")) } вреза�
 you-violently-crash-into-but-managed-to-2 = Вы с силой врезаетесь в { CASE($a1, "acc") }{ $a2 }, но { CAPITALIZE(CASE($a3, "nom")) } удаётся устоять на ногах!
 # machine draft
 crashes-into-knocking-them-both-over = { CAPITALIZE(CASE($a1, "nom")) } врезается в { $a2 }{ $a3 }, сбивая обоих с ног!
+# machine draft
+you-violently-crash-into-but-managed-to = Вы{ $a2 } врезаетесь в { CASE($a1, "acc") }, но { CASE($a3, "nom") } смягчает удар!
+# machine draft
+you-retrieve-some-of-s-internal-organs = Вы достаёте часть внутренних органов { CASE($a1, "gen") }!

@@ -2810,3 +2810,703 @@ datum-supply_pack-vending-wardrobes-security = Ящик с припасами д
     .ins = Ящиком с припасами для гардероба службы безопасности
     .pre = Ящике с припасами для гардероба службы безопасности
     .gender = male
+# machine draft
+datum-supply_pack-costumes_toys-balloons--desc = В этом ящике коробка длинных воздушных шаров и чип навыка для не-клоунов, чтобы и они присоединились к веселью! Дополнительный слой защиты, чтобы до них не добрались клоуны ЦентКома.
+# machine draft
+datum-supply_pack-costumes_toys-christmas--desc = В этом ящике уже упакованные подарки для сотрудников станции, набранные наугад из излишков Nanotrasen в рамках программы поднятия боевого духа.
+# machine draft
+datum-supply_pack-costumes_toys-clownpin--desc = Я, э-э... если честно, не уверен, что это делает. Купите?
+# machine draft
+datum-supply_pack-costumes_toys-costume--desc = Снабдите артистов станции орудиями их ремесла: костюмы, одобренные Nanotrasen! Внутри полные наряды клоуна и мима, а также велосипедный гудок и бутылка ничего.
+# machine draft
+datum-supply_pack-costumes_toys-costume_original--desc = Разыграйте пьесы Шекспира с этим набором нарядов. Внутри восемь разных костюмов!
+# machine draft
+datum-supply_pack-costumes_toys-formalwear--desc = Вам понравится, как вы выглядите, гарантирую. Внутри до чёрта нарядной одежды.
+# machine draft
+datum-supply_pack-costumes_toys-knucklebones--desc = Весёлая игра в кости, которую уж точно придумал не культ. Об одобренных религиозных занятиях справьтесь у местного капеллана. Внутри восемнадцать d6, один кусочек мела и инструкция по игре.
+# machine draft
+datum-supply_pack-costumes_toys-lasertag--desc = Foam Force для мальчиков. Лазертаг для мужчин. Внутри три комплекта красных костюмов, синих костюмов, шлемы в тон и лазертаг-пушки в тон.
+# machine draft
+datum-supply_pack-costumes_toys-lasertag-pins--desc = Три лазертаг-бойка, которые ставят в лазертаг-оружие, чтобы игроки обязательно носили жилеты.
+# machine draft
+datum-supply_pack-costumes_toys-mech_suits--desc = Костюмы для пилотирования больших роботов. Внутри их четыре!
+# machine draft
+datum-supply_pack-costumes_toys-pinata--desc = В этом ящике пиньята, набитая конфетами, повязка на глаза и бита, чтобы её разнести.
+# machine draft
+datum-supply_pack-costumes_toys-randomised--desc = Щегольните своим статусом тремя уникальными, весьма коллекционными шляпами!
+# machine draft
+datum-supply_pack-costumes_toys-randomised-tcg--desc = Увесистая партия бустеров NT TCG разных серий. Соберите их все!
+# machine draft
+datum-supply_pack-costumes_toys-randomised-toys--desc = Кому нужны гордость и чувство достижения? Пропустите игру и переходите сразу к сладким наградам с этим товаром! Внутри пять случайных игрушек. Гарантия аннулируется при розыгрышах над директорами исследований.
+# machine draft
+datum-supply_pack-costumes_toys-stickers--desc = В этом ящике случайный набор наклеек.
+# machine draft
+datum-supply_pack-costumes_toys-trekkie--desc = Носите забракованные концепты двенадцати комбинезонов Nanotrasen по мотивам популярных земных медиа конца XX века! Использовать их для официальной формы не вышло из-за нарушения авторских прав, но нас заверили, что их по-прежнему законно продавать под маркой «неудачных дизайнов».
+# machine draft
+datum-supply_pack-costumes_toys-wizard--desc = Притворитесь, что вступили в Федерацию волшебников, с этим полным нарядом волшебника! Nanotrasen напоминает сотрудникам, что настоящее вступление в Федерацию волшебников влечёт прекращение работы и жизни.
+# machine draft
+datum-supply_pack-critter-amphibians--desc = Два отвратительно милых склизких друга. Цитологи их обожают! Внутри одна лягушка и один аксолотль. Внимание: лягушка может обладать галлюциногенными свойствами.
+# machine draft
+datum-supply_pack-critter-bullterrier--desc = Как обычная собака, только с головой в форме яйца. Внутри один бультерьер. В комплекте симпатичный ошейник!
+# machine draft
+datum-supply_pack-critter-butterfly--desc = Не слишком опасное насекомое, но впечатление производит получше, чем, скажем, мухи или тараканы.
+# machine draft
+datum-supply_pack-critter-cat--desc = Котик говорит «мяу»! В комплекте ошейник и милая кошачья игрушка! Чизбургер не прилагается.
+# machine draft
+datum-supply_pack-critter-chick--desc = Курочка говорит «ко-ко»!
+# machine draft
+datum-supply_pack-critter-corgi--desc = Этот корги, которого тысячи учёных считают идеальной породой, — лишь один из миллионов потомков благородного рода Иана. В комплекте милый ошейник!
+# machine draft
+datum-supply_pack-critter-corgis-exotic--desc = Корги, достойный короля: он необычного цвета, что подчёркивает его превосходство. В комплекте милый ошейник!
+# machine draft
+datum-supply_pack-critter-cow--desc = Корова говорит «му»! Внутри одна корова.
+# machine draft
+datum-supply_pack-critter-crab--desc = КРАААААААБОВАЯ РАКЕТА. КРАБОВАЯ РАКЕТА. КРАБОВАЯ РАКЕТА. КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБОВАЯ РАКЕТА. КРАФТ. РАКЕТА. КУПИ. КРАФТ РАКЕТА. КРАБОВАЯ РАКЕЕЕТА. КРАБОВАЯ РАКЕЕЕЕТА. КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ КРАБ РААААААААААААААААААААКЕЕЕ ЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕ ЕЕЕЕТТТТТТТТТТТТААААААААА ААААХХХХХХХХХХХХХ. КРАБОВАЯ РАКЕТА. КРАААБОВАЯ РАКЕЕЕЕЕЕЕЕЕГГГГХХХХТТ КРАБ КРАБ КРААБОРАКЕТА КРАБОВАЯ РАКЕЕЕЕТА.
+# machine draft
+datum-supply_pack-critter-fish-aquarium_fish--desc = Набор аквариумных рыбок, отобранных обезьянами из нашей коллекции. Внутри две случайные рыбы.
+# machine draft
+datum-supply_pack-critter-fish-freshwater_fish--desc = Аквариумные рыбки, с которых отмыли большую часть ила.
+# machine draft
+datum-supply_pack-critter-fish-saltwater_fish--desc = Аквариумные рыбки, наполняющие комнату запахом соли.
+# machine draft
+datum-supply_pack-critter-fish-tiziran_fish--desc = Тизиранские морские рыбы, ввезённые из моря Загос.
+# machine draft
+datum-supply_pack-critter-fox--desc = Что говорит лисичка...? Внутри одна лиса. В комплекте ошейник!
+# machine draft
+datum-supply_pack-critter-garden_gnome--desc = Соберите их всех для своего сада. В комплекте три штуки!
+# machine draft
+datum-supply_pack-critter-goat--desc = Козочка говорит «бе-е»! Внутри одна коза. Гарантия аннулируется при использовании в качестве замены Пита.
+# machine draft
+datum-supply_pack-critter-lizard--desc = Ш-ш-ш! Внутри с-с-симпатичная ящерица. Не пу-с-с-стать с людоящ-щ-щерами.
+# machine draft
+datum-supply_pack-critter-monkey--desc = Хватит обезьянничать! Внутри семь кубов обезьян. Просто добавьте воды!
+# machine draft
+datum-supply_pack-critter-mothroach--desc = Посадите мольтаракана себе на голову и узнайте, что такое настоящая милота. Внутри один мольтаракан.
+# machine draft
+datum-supply_pack-critter-parrot--desc = Внутри пять опытнейших телекоммуникационных птиц.
+# machine draft
+datum-supply_pack-critter-pig--desc = Свинка говорит «хрю»! Внутри одна свинья.
+# machine draft
+datum-supply_pack-critter-pony--desc = Пони, ура! (Всего один.)
+# machine draft
+datum-supply_pack-critter-pug--desc = Как обычная собака, только... приплюснутая. Внутри один мопс. В комплекте симпатичный ошейник!
+# machine draft
+datum-supply_pack-critter-rabbit--desc = А какие звуки вообще издают кролики? Внутри один кролик.
+# machine draft
+datum-supply_pack-critter-sheep--desc = Овечка говорит «БЕ-Е-Е-Е»! Внутри одна овца.
+# machine draft
+datum-supply_pack-critter-snake--desc = Достали эти ГРЁБАНЫЕ змеи на этой ГРЁБАНОЙ космической станции? Тогда этот ящик не для вас. Внутри три ядовитые змеи.
+# machine draft
+datum-supply_pack-critter-stasis-turtle--desc = Милые флористические черепашки, излучающие добрые вибрации на растения поблизости!
+# machine draft
+datum-supply_pack-emergency-atmostank--desc = Косите пожары этим вместительным противопожарным ранцем.
+# machine draft
+datum-supply_pack-emergency-bio--desc = В этом ящике 2 полных биокостюма и коробка стерильных масок и латексных перчаток, надёжно защищающих от вирусов.
+# machine draft
+datum-supply_pack-emergency-bomb--desc = Наука сошла с ума? Что-то пищит за шлюзом? Купите сейчас и станьте героем, которого станция заслу... то есть которого она ждёт! (Время не прилагается.) Внутри один сапёрный костюм с капюшоном, противогаз и инструменты для разминирования.
+# machine draft
+datum-supply_pack-emergency-equipment--desc = Взрывы достали? Эти припасы гарантированно залатают дыры и в станциях, и в людях! В комплекте два напольных бота, два медбота, пять кислородных масок и пять маленьких кислородных баллонов.
+# machine draft
+datum-supply_pack-emergency-firefighting--desc = Только вы можете предотвратить пожары на станции. Возьмите в напарники два костюма пожарного, противогазы, фонарики, большие кислородные баллоны, огнетушители и каски!
+# machine draft
+datum-supply_pack-emergency-internals--desc = Овладейте своей жизненной энергией и управляйте дыханием с тремя дыхательными масками, тремя аварийными кислородными баллонами и тремя большими воздушными баллонами.
+# machine draft
+datum-supply_pack-emergency-metalfoam--desc = Залатайте эти досадные пробоины в корпусе семью гранатами с металлической пеной.
+# machine draft
+datum-supply_pack-emergency-mothic_rations--desc = Экипаж голодает? Повар бездельничает? Кормите всех самым минимумом того, что можно считать едой, с излишками пайков прямиком из Флота молей! В наборе 3 упаковки по 3 батончика.
+# machine draft
+datum-supply_pack-emergency-plasma_spacesuit--desc = Внутри два годных для космоса защитных костюма для плазмаменов. Закажите сейчас, и мы добавим два бесплатных шлема!
+# machine draft
+datum-supply_pack-emergency-plasmaman--desc = Поддержите жизнь своих плазмаменов двумя комплектами их одежды. В каждом комбинезон плазмамена, перчатки, дыхательный баллон и шлем.
+# machine draft
+datum-supply_pack-emergency-radiation--desc = Переживите и ядерный апокалипсис, и двигатель на суперматерии с двумя комплектами радиационных костюмов. В каждом шлем, костюм и счётчик Гейгера. Мы даже добавим бутылку водки и пару стаканов, учитывая продолжительность жизни тех, кто это заказывает.
+# machine draft
+datum-supply_pack-emergency-spacesuit--desc = Внутри один ветхий скафандр из космического секонд-хенда и реактивный ранец.
+# machine draft
+datum-supply_pack-emergency-weedcontrol--desc = Не пускайте эти инвазивные виды К СЕБЕ. Внутри коса, кожаные перчатки, противогаз и две противосорняковые химические гранаты. Гарантия аннулируется при применении на амброзии.
+# machine draft
+datum-supply_pack-engine-emitter--desc = Пригодятся для питания генераторов силовых полей и заодно для уничтожения запертых ящиков и незваных гостей. Внутри два мощных энергетических эмиттера.
+# machine draft
+datum-supply_pack-engine-field_gen--desc = Обычно единственное, что стоит между станцией и мучительной гибелью. Питаются от эмиттеров. Внутри два генератора поля.
+# machine draft
+datum-supply_pack-engine-solar--desc = Перейдите на зелёную энергию с этой самосборной продвинутой солнечной батареей. Внутри двадцать одна заготовка солнечной панели, плата управления солнечными панелями и трекер. Если остались вопросы, загляните в приложенную инструкцию.
+# machine draft
+datum-supply_pack-engine-tesla_coils--desc = Высоковольтные казни, получение очков исследований или старое доброе электропрожаривание ассистентов: этот набор из четырёх катушек Теслы умеет всё!
+# machine draft
+datum-supply_pack-engineering-bsa--desc = Гордость Военно-космического командования Nanotrasen. Легендарное блюспейс-артиллерийское орудие — сокрушительное достижение человеческой инженерии и свидетельство военной решимости. Для правильной постройки нужны весьма продвинутые исследования.
+# machine draft
+datum-supply_pack-engineering-concrete_mix--desc = Лень? Нужна постройка, и быстро? Используйте почти мгновенную бетонную смесь! Просто добавьте воды.
+# machine draft
+datum-supply_pack-engineering-conveyor--desc = Не останавливайте производство с тридцатью конвейерными лентами. Переключатель конвейера прилагается. Если остались вопросы, загляните в приложенную инструкцию.
+# machine draft
+datum-supply_pack-engineering-dna_vault--desc = Обеспечьте долговечность нынешнего состояния человечества в этой огромной библиотеке научных знаний, способной даровать сверхчеловеческие силы и способности. Для правильной постройки нужны весьма продвинутые исследования. Также внутри пять ДНК-зондов.
+# machine draft
+datum-supply_pack-engineering-engiequipment--desc = Снарядитесь тремя поясами для инструментов, сигнальными жилетами, сварочными масками, касками и двумя парами мезонных очков!
+# machine draft
+datum-supply_pack-engineering-golfcart--desc = Внутри детали для сборки тележки, предназначенной для перевозки тяжёлой техники и грузов по станции. Nanotrasen не несёт ответственности за тележки, используемые как «вагоны для вечеринок».
+# machine draft
+datum-supply_pack-engineering-inducers--desc = Нет зарядников? Не беда: с NT-75 EPI вы зарядите любое стандартное оборудование на элементах питания когда и где угодно. Внутри два индуктора.
+# machine draft
+datum-supply_pack-engineering-pacman--desc = Инженеры не могут запустить двигатель? Для вас это не проблема, как только вы заполучите этот генератор P.A.C.M.A.N.! Принимает плазму и выдаёт сладкую-сладкую энергию.
+# machine draft
+datum-supply_pack-engineering-portapump--desc = Кто-то опять выпустил воздух из шаттла? Мы прикроем. Внутри два переносных воздушных насоса.
+# machine draft
+datum-supply_pack-engineering-powergamermitts--desc = Основа современного общества. Почти никогда не заказывается ради настоящей инженерии. Внутри три пары изолирующих перчаток.
+# machine draft
+datum-supply_pack-engineering-ripley--desc = Набор «сделай сам» для постройки ALPU MK-I «Рипли», предназначенного для подъёма и переноски тяжёлого оборудования и других работ на станции. Батарейки не прилагаются.
+# machine draft
+datum-supply_pack-engineering-shield_sat--desc = Защитите само существование этой станции этими противометеорными средствами. Внутри три спутника-генератора щита.
+# machine draft
+datum-supply_pack-engineering-shieldgen--desc = Опять пробоины в корпусе? Ни слова больше: противопробоинный щитовой проектор Nanotrasen! Технология силового поля удерживает воздух внутри, а космос снаружи. Внутри два щитовых проектора.
+# machine draft
+datum-supply_pack-engineering-shuttle_engine--desc = Путём передовых блюспейс-махинаций наши инженеры умудрились уместить целый двигатель шаттла в крошечную коробочку.
+# machine draft
+datum-supply_pack-engineering-tools--desc = Крепкий космонавт никогда не уходит далеко от верного ящика для инструментов. Внутри три электрических и три механических ящика для инструментов.
+# machine draft
+datum-supply_pack-exploration-catering--desc = Нет повара? Не беда! Качество еды зависит от поставщика.
+# machine draft
+datum-supply_pack-exploration-scrapyard--desc = Ящик со всяким хламом от стороннего подрядчика.
+# machine draft
+datum-supply_pack-exploration-shrubbery--desc = Ящик, полный кустов для живой изгороди.
+# machine draft
+datum-supply_pack-goody-Survivalknives_single--desc = Внутри один заточенный нож выживания. Гарантированно помещается в любой ботинок стандарта Nanotrasen.
+# machine draft
+datum-supply_pack-goody-aquarium_props--desc = Коробка с обычными аквариумными декорациями. Аквариум для них всё равно понадобится.
+# machine draft
+datum-supply_pack-goody-autolatheboard--desc = Одна плата автолата для ваших строительных нужд.
+# machine draft
+datum-supply_pack-goody-ballistic_single--desc = Когда врага совершенно необходимо заменить свинцом. Внутри один боевой дробовик конструкции Aussec и один дробовой патронташ.
+# machine draft
+datum-supply_pack-goody-bandagebox_singlepack--desc = Одна коробка бинтов марки DeForest. Для тех, кто не хочет видеться со своим врачом.
+# machine draft
+datum-supply_pack-goody-beeplush--desc = Самое важное, на что вы только могли бы потратить свои кровно заработанные.
+# machine draft
+datum-supply_pack-goody-blahaj--desc = Мягкий тёплый товарищ для дневного сна.
+# machine draft
+datum-supply_pack-goody-camera--desc = Одна телевизионная камера, вещающая на развлекательные мониторы станции, для всех ваших театральных нужд.
+# machine draft
+datum-supply_pack-goody-carbine_single--desc = Внутри один лазерный карабин. Стреляет быстрой очередью чуть ослабленных лазерных зарядов.
+# machine draft
+datum-supply_pack-goody-clear_pda--desc = В идеальном состоянии, заново упакован! Ценный коллекционный предмет, обычно оцениваемый в 2,5 миллиона кредитов с лишним, теперь почти даром!
+# machine draft
+datum-supply_pack-goody-climbing_hook--desc = Импортный крюк-кошка, не такой уж и дешёвый. Совершенно бесполезен вне многоэтажных станций.
+# machine draft
+datum-supply_pack-goody-coffee_cartridge--desc = Обычный картридж для кофеварки. Хватает на 4 кофейника.
+# machine draft
+datum-supply_pack-goody-coffee_cartridge_fancy--desc = Изысканный картридж для кофеварки. Хватает на 4 кофейника.
+# machine draft
+datum-supply_pack-goody-coffee_mug--desc = Самая заурядная кофейная кружка, чтобы пить кофе.
+# machine draft
+datum-supply_pack-goody-coffeepot--desc = Кофейник стандартного размера для кофеварки.
+# machine draft
+datum-supply_pack-goody-disabler_single--desc = Внутри один дизейблер — нелетальная рабочая лошадка службы безопасности Nanotrasen повсюду. Поставляется в энергетической кобуре, на случай, если у вас завалялся лишний дизейблер.
+# machine draft
+datum-supply_pack-goody-dog_bone--desc = Лучшая собачья кость, какую только можно за деньги доставить на космическую станцию. Отличный подарок для собаки.
+# machine draft
+datum-supply_pack-goody-double_barrel--desc = Потеряли любимого зайчика в демоническом вторжении? Клоун вломился и украл ваше любимое ружьё? Не беда! Получите новое ружьё, если сможете заплатить абсурдные сборы.
+# machine draft
+datum-supply_pack-goody-dumdum38--desc = Внутри один ускоритель заряжания с патронами .38 DumDum, хорошо застревающими в мягких целях.
+# machine draft
+datum-supply_pack-goody-dumdum38br--desc = Внутри один магазин патронов .38 DumDum, хорошо застревающих в мягких целях.
+# machine draft
+datum-supply_pack-goody-dyespray--desc = Крутой спрей, чтобы покрасить волосы в потрясные цвета!
+# machine draft
+datum-supply_pack-goody-energy_single--desc = Внутри один энергетический карабин, стреляющий как нелетальными, так и летальными сгустками света.
+# machine draft
+datum-supply_pack-goody-experimental_medication--desc = Один флакон экспериментального лекарства марки Interdyne для больных наследственной болезнью многообразия.
+# machine draft
+datum-supply_pack-goody-firstaid_single--desc = Один меднабор для лечения большинства телесных повреждений.
+# machine draft
+datum-supply_pack-goody-firstaidbruises_single--desc = Один меднабор от ушибов, идеальный, чтобы оправиться после того, как вас раздавило шлюзом. Знали, что людей постоянно давит шлюзами? Занятно...
+# machine draft
+datum-supply_pack-goody-firstaidburns_single--desc = Один меднабор от ожогов. На рекламе подмигивающий атмосферный техник показывает большой палец и говорит: «Всякое бывает!»
+# machine draft
+datum-supply_pack-goody-firstaidoxygen_single--desc = Один меднабор от кислородного голодания, усиленно навязываемый людям с парализующим страхом удушья.
+# machine draft
+datum-supply_pack-goody-firstaidtoxins_single--desc = Одна аптечка для лечения повреждений от тяжёлых токсинов.
+# machine draft
+datum-supply_pack-goody-fish_analyzer--desc = Один анализатор, чтобы следить за состоянием и признаками рыб, если у вас нет технологии, чтобы его напечатать.
+# machine draft
+datum-supply_pack-goody-fish_catalog--desc = Каталог со всей рыбьей информацией, какая вам когда-либо понадобится.
+# machine draft
+datum-supply_pack-goody-fish_feed--desc = Чтобы ваши маленькие друзья были сыты и живы.
+# machine draft
+datum-supply_pack-goody-fishing_hook_rescue--desc = Когда ваш товарищ-шахтёр неизбежно свалился в пропасть и спасать его вам.
+# machine draft
+datum-supply_pack-goody-fishing_hook_set--desc = Набор разных рыболовных крючков.
+# machine draft
+datum-supply_pack-goody-fishing_line_set--desc = Набор разных лесок.
+# machine draft
+datum-supply_pack-goody-fishing_lure_set--desc = Набор стойких к укусам блёсен, чтобы выловить всех (почти всех) рыб. Дайте случайности по зубам уже сегодня!
+# machine draft
+datum-supply_pack-goody-fishing_toolbox--desc = Полный ящик снаряжения для вашего рыболовного приключения. Внутри ценный совет. Продвинутые крючки и лески продаются отдельно.
+# machine draft
+datum-supply_pack-goody-golfcart_key--desc = Если вы по беспечности потеряли ключ от тележки, можете купить новый. Увы, гарантией не покрывается.
+# machine draft
+datum-supply_pack-goody-gorilla_single--desc = Запасная пара горилльих перчаток. Для захватов они лучше цепких перчаток из автомата СБ.
+# machine draft
+datum-supply_pack-goody-handheld_crew_monitor--desc = Ящик с портативным монитором экипажа.
+# machine draft
+datum-supply_pack-goody-hell_single--desc = Внутри один комплект деградации «Адское пламя», превращающий обычные лазерные карабины в старую модель, печально известную тем, что ужасно уродует цели ожогами. Формально нарушает Космическую Женевскую конвенцию при применении на гуманоидах.
+# machine draft
+datum-supply_pack-goody-hiphop_tape--desc = Модный хип-хоп-трек Ф'норкиза Гаммы «Groovepad». Для прослушивания нужен бумбокс.
+# machine draft
+datum-supply_pack-goody-horseplush--desc = Конь-друг, чтобы вам не было одиноко. Теперь вы, считай, ковбой.
+# machine draft
+datum-supply_pack-goody-laser_pistol_single--desc = Внутри один лазерный пистолет Тип 5C в энергетической наплечной кобуре. Шик.
+# machine draft
+datum-supply_pack-goody-laser_single--desc = Внутри один лазерный карабин Тип 5 — летальная рабочая лошадка службы безопасности Nanotrasen повсюду.
+# machine draft
+datum-supply_pack-goody-laser_single_soul--desc = Внутри один лазерный карабин Тип 3. Таких больше не делают.
+# machine draft
+datum-supply_pack-goody-mars_single--desc = ГСБ отобрал у вас оружие и значок? Не беда! Заплатите абсурдную пошлину, и вы тоже воссоединитесь с летальной мощью .38!
+# machine draft
+datum-supply_pack-goody-match38--desc = Внутри один ускоритель заряжания с высокоточными патронами .38, идеальными для эффектных трюковых выстрелов.
+# machine draft
+datum-supply_pack-goody-match38br--desc = Внутри один магазин высокоточных патронов .38, идеальных для эффектных трюковых выстрелов.
+# machine draft
+datum-supply_pack-goody-medipen_twopak--desc = Внутри один стандартный медавтоинъектор эпинефрина и один стандартный медавтоинъектор из аварийной аптечки. Для тех, кто хочет готовиться к худшему.
+# machine draft
+datum-supply_pack-goody-mothic_rations--desc = Один излишек пайка Флота молей. В комплекте 3 случайных питательных батончика и пачка жвачки Activin.
+# machine draft
+datum-supply_pack-goody-naturalbait--desc = Домашнего производства из Спинвардского сектора.
+# machine draft
+datum-supply_pack-goody-nt_mug--desc = Синяя кружка с логотипом ваших корпоративных хозяев. Обычно выдаётся на вводном инструктаже или мероприятиях, но за символическую плату мы вышлем её персонально.
+# machine draft
+datum-supply_pack-goody-pet_mouse--desc = Многие считают мышей вредителями, или грязными лабораторными животными для опытов, или деликатесом. Поэтому вопросов мы тут не задаём.
+# machine draft
+datum-supply_pack-goody-pill_mutadone--desc = Одна таблетка для лечения генетических дефектов. Пригодится, когда не добыть её в медотсеке.
+# machine draft
+datum-supply_pack-goody-pilotsuit--desc = Чтобы выглядеть как надо во время предполётных проверок. Внешний вид меняется Alt-кликом.
+# machine draft
+datum-supply_pack-goody-premium_bait--desc = Когда стандартного сорта вам мало.
+# machine draft
+datum-supply_pack-goody-rapid_lighting_device--desc = Устройство для быстрой установки источников света. Перезаряжается железом, пласталью, стеклом или картриджами сжатой материи.
+# machine draft
+datum-supply_pack-goody-ready_donk--desc = Полноценный обед для безнадёжно ленивых. Внутри одно блюдо Ready-Donk.
+# machine draft
+datum-supply_pack-goody-rock_tape--desc = Классический рок-трек Джорджа Пателя «Bainrock». Для прослушивания нужен бумбокс.
+# machine draft
+datum-supply_pack-goody-rubber--desc = Внутри один магазин прыгучих резиновых патронов .38 для тех, кто хочет рикошетить выстрелами от чего угодно.
+# machine draft
+datum-supply_pack-goody-shuttle_construction_kit--desc = Внутри комплект чертежей шаттла и платы, нужные для постройки собственного шаттла. Ну, по крайней мере те, что вы сами не добудете без помощи научного отдела.
+# machine draft
+datum-supply_pack-goody-smg_single--desc = Внутри один дизейблер-ПП, способный быстро стрелять слабыми лучами дизейблера.
+# machine draft
+datum-supply_pack-goody-sologamermitts--desc = Основа современного общества. Почти никогда не заказывается ради настоящей инженерии.
+# machine draft
+datum-supply_pack-goody-stingbang--desc = Внутри одна граната «Stingbang», идеальная для злых розыгрышей.
+# machine draft
+datum-supply_pack-goody-syringegun_single--desc = Внутри один шприцемёт.
+# machine draft
+datum-supply_pack-goody-telescopic_fishing_rod--desc = Складная удочка, помещающаяся в рюкзак.
+# machine draft
+datum-supply_pack-goody-thermal_single--desc = Внутри парные термальные пистолеты в кобуре, готовые к работе в поле.
+# machine draft
+datum-supply_pack-goody-toolbox--desc = Полностью укомплектованный механический ящик для инструментов, когда лень просто напечатать их самому.
+# machine draft
+datum-supply_pack-goody-unicornplush--desc = Хороший подарок тому, кто любит единорогов. Погодите, это же все!
+# machine draft
+datum-supply_pack-goody-valentine--desc = Произведите впечатление на того самого человека! В комплекте одна валентинка и бесплатное конфетное сердечко!
+# machine draft
+datum-supply_pack-imports-abandoned--desc = ...погодите, как это тут оказалось?
+# machine draft
+datum-supply_pack-imports-angry_mob--desc = Иногда нужно помочь организовать энтузиастов «садоводства», и вам просто не хватает инструментов! Запаситесь «садовым» снаряжением с этим полезным ящиком припасов.
+# machine draft
+datum-supply_pack-imports-bamboo50--desc = Вы понятия не имеете, скольких панд пришлось убить ради этого бамбука.
+# machine draft
+datum-supply_pack-imports-bananium--desc = Не говорите клоуну, что он может это заказать. Даже столько стоит целое состояние.
+# machine draft
+datum-supply_pack-imports-blackmarket_telepad--desc = Нужен способ быстрее и лучше перевозить нелегальный товар на станцию и обратно? Не бойтесь, на помощь придёт приёмопередатчик блюспейса дальнего и ближнего действия (сокращённо LTSRBT). Внутри плата LTSRBT, два блюспейс-кристалла и один ансибл.
+# machine draft
+datum-supply_pack-imports-contraband--desc = Пс-с... друг... контрабанду не желаешь? Могу достать постер, хорошие сигареты, травку, даже кое-что спонсорское... ну, ты понял, годный товар. Только не свети копам, лады?
+# machine draft
+datum-supply_pack-imports-dreadnog--desc = У меня есть эгг-ног, и я должен газировать.
+# machine draft
+datum-supply_pack-imports-duct_spider--desc = Ой, какая прелесть! Прямиком из сектора Австраликус в вентиляцию вашей станции!
+# machine draft
+datum-supply_pack-imports-duct_spider-dangerous--desc = Погодите, это точно тот ящик? На нём грустная рожица, что это значит?
+# machine draft
+datum-supply_pack-imports-dumpstercorpse--desc = Почему так воняет....
+# machine draft
+datum-supply_pack-imports-dumpsterloot--desc = Не пойму, зачем вы вообще это купили... и почему это так дорого?
+# machine draft
+datum-supply_pack-imports-error--desc = (*!&@#ЛАДНО, ОПЕРАТИВНИК, МЫ ВИДИМ, СКОЛЬКО У ТЕБЯ ДЕНЕГ НАПОКАЗ. ХОРОШО. ДЕРЖИ, И УДАЧИ ЭТО СОБРАТЬ!#@*$
+# machine draft
+datum-supply_pack-imports-fan_upgrade--desc = Вы или ваши коллеги вечно оставляете заслонки грузового шаттла открытыми в холодный-холодный вакуум космоса? С этим удобным инженерным дооснащением ваш шаттл получит несколько удобных пластиковых шторок и подписку на пополнение воздуха.
+# machine draft
+datum-supply_pack-imports-floortilecamo--desc = Эй, хотите кого-нибудь удивить? Пошпионить? Украсть? Тогда вам повезло: встречайте наш новейший камуфляж в стиле напольной плитки «NT SCUM». Это лучшая шпионская форма, которой пользуются самые лучшие. Обеспечивает максимальную гибкость благодаря нашим новейшим камуфляжным нитям. Идеален для рискованных шпионских операций в коридорах. Наслаждайтесь!
+# machine draft
+datum-supply_pack-imports-foamforce--desc = Доставайте большие пушки: восемь дробовиков Foam Force!
+# machine draft
+datum-supply_pack-imports-foamforce-bonus--desc = Пс-с... эй, дружище... помнишь те старые пистолеты Foam Force, которые сняли с производства за излишнюю крутость? Так вот, у меня тут два таких с твоим именем. Даже по запасному магазину добавлю, что скажешь?
+# machine draft
+datum-supply_pack-imports-giant_wrench_parts--desc = Нелегальные детали «Большого шлепка». Самый быстрый и статистически самый опасный гаечный ключ.
+# machine draft
+datum-supply_pack-imports-hide--desc = Не хотите забивать кучу невинных созданий? Вот вам звериные шкуры! Только не спрашивайте, откуда они...
+# machine draft
+datum-supply_pack-imports-hydro_vaporizers--desc = Лазурные испарители для всех ваших нужд жидкостного дыхания.
+# machine draft
+datum-supply_pack-imports-jet_boots--desc = В наше время и личный крейсер-то добыть непросто, не говоря о личном гиперпространственном туннеле. Почему бы не путешествовать стильно? Представляем совершенно новые реактивные ботинки nuVoid. Гладкая отделка цвета слоновой кости. Самоходные мини-ионные двигатели. Настоящие карботопливные микрожиклёры для того самого старомодного шика. Не просто прибывайте — прибывайте стильно. Рассрочка не требуется и не предоставляется.
+# machine draft
+datum-supply_pack-imports-mafia--desc = В этом ящике всё, что нужно, чтобы наладить собственный рэкет на этнической основе.
+# machine draft
+datum-supply_pack-imports-materials_market--desc = Плата для постройки собственной биржи материалов для сертифицированных трейдеров. Внимание: убытки страховкой не покрываются.
+# machine draft
+datum-supply_pack-imports-meatmeatmeatmeat--desc = МЯСО МЯСО МЯСО МЯСО МЯСО МЯСО
+# machine draft
+datum-supply_pack-imports-moistnuggets--desc = Здравствуй, товарищ оперативник. Нужна пушка? Ненавидишь мусор, который мы обычно продаём на станцию? Тогда у нас есть идеальное оружие для тебя! Особая цена для хороших друзей! Запасных патронов у нас маловато, так что, когда кончатся, подберёшь оружие павшего товарища.
+# machine draft
+datum-supply_pack-imports-russian--desc = Здравствуйте, <;~вставить подходящее приветствие: «Товарищ»|«Империалистическая мразь»|«Квартирмейстер уважаемой станции»~;>, у нас есть самое современное русское военное снаряжение, какое только может предложить чёрный рынок, по подходящей цене, конечно. Без замка, лучшая цена.
+# machine draft
+datum-supply_pack-imports-shambler_evil--desc = ~С'О'К!~
+# machine draft
+datum-supply_pack-imports-shells--desc = Внутри три коробки картечных патронов для дробовика. Из-за того что Nanotrasen не сумела получить эксклюзивные права на производство на слушаниях по Спинвардской политике охоты и стрельбы, этот импорт облагается большим налогом, несмотря на то что он «легальный». Надеюсь, оно того стоит.
+# machine draft
+datum-supply_pack-imports-shocktrooper--desc = (*!&@#ХОЧЕШЬ ВСЕЛИТЬ СТРАХ СМЕРТИ В СВОИХ ВРАГОВ? ЭТОТ ЯЩИК ГОСТИНЦЕВ ПОМОЖЕТ ВОПЛОТИТЬ ЭТО В ЖИЗНЬ. ВНУТРИ БРОНЕЖИЛЕТ И ШЛЕМ, КОРОБКА ИЗ ПЯТИ ЭМИ-ГРАНАТ, ТРИ ДЫМОВЫЕ БОМБЫ, ДВЕ ГЛЮОННЫЕ ГРАНАТЫ И ДВЕ ОСКОЛОЧНЫЕ!#@*$
+# machine draft
+datum-supply_pack-imports-specialops--desc = (*!&@#СВИНЬИ НА ХВОСТЕ? МОЖЕТ, С ЭТИМ ЯЩИКОМ ВЫ ВЫИГРАЕТЕ ВРЕМЯ! ВНУТРИ МАСКА, ПОЯС И КОМБИНЕЗОН ХАМЕЛЕОНА, ГРАНАТЫ «МИРАЖ» И КАРТА АГЕНТА! И НОЖ!!#@*$
+# machine draft
+datum-supply_pack-imports-vehicle--desc = ЗМЕИ ИЗ ТУННЕЛЕЙ ПРАВЯТ ЭТИМ ГОРОДОМ. Внутри безымянный вездеход и полный прикид банды: чёрные перчатки, грозная бандана с черепом и КЛАССНОЕ кожаное пальто!
+# machine draft
+datum-supply_pack-imports-wind_turbine--desc = Внутри переносной ветрогенератор для зарядки мелких устройств и приборов. На фронтире считается устаревшим, но идеален для офицеров, которые полагают, что нарезать круги по станции — это «новаторская инженерия».
+# machine draft
+datum-supply_pack-imports-wt550--desc = (*!&@#ХОРОШИЕ НОВОСТИ, ОПЕРАТИВНИК! АВТОМАТИЧЕСКОЕ ОРУЖИЕ ВЫСШЕЙ ЛИГИ НАМ ДЛЯ ТЕБЯ НЕ ДОСТАТЬ. НО, ПРОТАЩИВ ЭТОТ ЯЩИК ЧЕРЕЗ ПАРУ УСТАРЕВШИХ ТАМОЖЕННЫХ ПОСТОВ, МЫ РАЗДОБЫЛИ СЛЕДУЮЩЕЕ ПО КРУТОСТИ! СЛУЖЕБНЫЕ АВТОМАТЫ. НЕ ВОЛНУЙСЯ, СЛУХИ О ТОМ, ЧТО ОРУЖИЕ ТЕБЯ РАСПЛАВИТ, — ВСЕГО ЛИШЬ СЛУХИ! ШТУКИ РАБОТАЮТ ОТЛИЧНО! МОЖЕТ, СЛЕГКА ГРЯЗНОВАТЫЕ.!#@*$
+# machine draft
+datum-supply_pack-imports-wt550ammo--desc = (*!&@#ОПЕРАТИВНИК, ПОНРАВИЛСЯ WT-550? ТОГДА ПОЧЕМУ БЫ НЕ ЗАПАСТИСЬ ЕЩЁ ПАТРОНАМИ!!#@*$
+# machine draft
+datum-supply_pack-materials-wood50--desc = Превратите скучную металлическую основу карго в красивые паркетные полы и многое другое с пятьюдесятью деревянными досками!
+# machine draft
+datum-supply_pack-medical-arm_implants--desc = Ящик с двумя имплантами, которые можно хирургически вживить, чтобы усилить мощь рук гуманоида. Гарантия аннулируется при воздействии электромагнитных импульсов.
+# machine draft
+datum-supply_pack-medical-bloodpacks--desc = Внутри десять разных пакетов крови для восполнения крови у пациентов.
+# machine draft
+datum-supply_pack-medical-chemical--desc = Внутри тринадцать разных химикатов для всех весёлых опытов, какие вы только сможете поставить.
+# machine draft
+datum-supply_pack-medical-chiral_inversing_buffer--desc = Ящик с редким образцом обращающего буфера. При подходящих условиях он превращает нечистые реагенты в их обратные аналоги.
+# machine draft
+datum-supply_pack-medical-cmoturtlenecks--desc = Внутри водолазка и водолазка-юбка главного врача.
+# machine draft
+datum-supply_pack-medical-coroner_crate--desc = Внутри сканер для вскрытия — на случай, когда вы потеряли свой, а опыты с препарированием очень нужно закончить.
+# machine draft
+datum-supply_pack-medical-defibs--desc = Внутри два дефибриллятора для возвращения к жизни недавно скончавшихся.
+# machine draft
+datum-supply_pack-medical-experimentalmedicine--desc = Ящик с лекарством, необходимым для жизни с наследственной болезнью многообразия, — сансуфентанилом.
+# machine draft
+datum-supply_pack-medical-first_aid_board--desc = Ящик с платой для постройки пункта первой помощи DeForest — аппарата для лечения мелких травм и недомоганий. Компоненты не прилагаются.
+# machine draft
+datum-supply_pack-medical-handheld_crew_monitor--desc = Ящик с тремя портативными мониторами экипажа
+# machine draft
+datum-supply_pack-medical-iv_drip--desc = Внутри одна капельница для переливания крови пациентам.
+# machine draft
+datum-supply_pack-medical-lost_crew--desc = У нас нет условий, чтобы их оживить, может, отправим их вам? Пожалуйста, оживите их и возьмите на работу. Цена — это задаток, мы возместим расходы из медицинского бюджета, когда наш сотрудник некоторое время пробудет живым.
+# machine draft
+datum-supply_pack-medical-medipen_variety--desc = Внутри восемь разных медавтоинъекторов трёх видов для быстрой помощи тяжело раненым пациентам.
+# machine draft
+datum-supply_pack-medical-organ_growing--desc = Все инструменты для выращивания органов на дому! Кроме стандартных органов из образцов тканей, вы можете найти мутантные клетки, которые можно размножить дальше и вырастить странные свойства.
+# machine draft
+datum-supply_pack-medical-paperwork_implants--desc = Ящик с двумя имплантами, которые можно хирургически вживить, чтобы члены экипажа эффективнее возились с бумагами. Гарантия аннулируется при воздействии электромагнитных импульсов.
+# machine draft
+datum-supply_pack-medical-salglucanister--desc = Внутри оптовый запас физраствора с глюкозой в одной канистре, которого должно хватить на несколько дней, с большим насосом для наполнения ёмкостей. Прямые инъекции физраствора лучше оставить медикам: насос способен вызвать у пациента передозировку.
+# machine draft
+datum-supply_pack-medical-supplies--desc = Внутри случайный набор медицинских припасов. Немецкий доктор не прилагается.
+# machine draft
+datum-supply_pack-medical-surgery--desc = Хотите оперировать, но нет этих ваших модных дипломов? Начните с этого ящика: хирургический лоток DeForest, спрей стерилизина и складная каталка.
+# machine draft
+datum-supply_pack-medical-virus--desc = Внутри двенадцать флаконов с разными вирусными образцами для вирусологических исследований. Также семь мензурок и шприцы. Скомканные джинсы не прилагаются.
+# machine draft
+datum-supply_pack-misc-artsupply--desc = Наделайте счастливых маленьких случайностей: быстрый укладчик ёршиков, три баллончика краски и уйма мелков!
+# machine draft
+datum-supply_pack-misc-bicycle--desc = Nanotrasen напоминает всем сотрудникам: никогда не играйте с силами, вам не подвластными.
+# machine draft
+datum-supply_pack-misc-bigband--desc = Расшевелите свою унылую станцию этой прекрасной коллекцией! Внутри девять разных инструментов!
+# machine draft
+datum-supply_pack-misc-book_crate--desc = Излишки из архивов Nanotrasen: эти семь книг наверняка окажутся отличным чтивом.
+# machine draft
+datum-supply_pack-misc-candles_bulk--desc = Пусть в вашей часовне всегда горит свет: три коробки свечей!
+# machine draft
+datum-supply_pack-misc-commandkeys--desc = Набор ключей шифрования с доступом к командной радиосети. Nanotrasen напоминает посторонним сотрудникам не подслушивать защищённые каналы связи или хотя бы свести издевательства над командованием к минимуму.
+# machine draft
+datum-supply_pack-misc-empty--desc = Представляем новую блюспейс-капсулу снабжения марки Nanotrasen! Перевозите грузы изящно и легко! Звоните сегодня, и мы пришлём демонстрационный образец всего за 300 кредитов!
+# machine draft
+datum-supply_pack-misc-exploration_drone--desc = Запасной дрон дальней разведки.
+# machine draft
+datum-supply_pack-misc-exploration_fuel--desc = Свежий бак топлива для разведывательного дрона.
+# machine draft
+datum-supply_pack-misc-fountainpens--desc = Подписывайте смертные приговоры стильно этими семью представительскими перьевыми ручками.
+# machine draft
+datum-supply_pack-misc-funeral--desc = Рано или поздно кому-то захочется чьей-то смерти. Проводите их достойно с этими похоронными принадлежностями! Внутри гроб с погребальными одеждами и цветами.
+# machine draft
+datum-supply_pack-misc-paper--desc = Горы бумаг на столе — большая проблема; сделайте её размером с горошину с этими бюрократическими принадлежностями! Внутри шесть ручек, фотоплёнка, расходники для этикет-пистолета, лоток бумаги, лоток копировальной бумаги, три папки, лазерная указка, два планшета и два штампа.
+# machine draft
+datum-supply_pack-misc-papercutter--desc = Внутри 3 офисных резака для бумаги с острыми лезвиями, разрежут любой лист на две тонкие полоски. В комплекте одно запасное лезвие.
+# machine draft
+datum-supply_pack-misc-punch_cooler--desc = Кулер с экзотическим фруктовым пуншем, который лечит раны! Ради своего здоровья и безопасности оставайтесь рядом с кулером, пока пьёте. Серьёзно, НЕ пейте эту штуку вдали от кулера.
+# machine draft
+datum-supply_pack-misc-religious_supplies--desc = Пусть ваш капеллан будет доволен и ни в чём не нуждается, а то призовёт кару на ваш грузовой отсек. Внутри две бутылки святой воды, библии, облачения капеллана и погребальные одежды.
+# machine draft
+datum-supply_pack-misc-syndicate--desc = Внутри случайный набор снаряжения Синдиката.
+# machine draft
+datum-supply_pack-misc-tattoo_kit--desc = Набор для татуировок с небольшим запасом чернил для начала.
+# machine draft
+datum-supply_pack-misc-toner--desc = Извели слишком много тонера на снимки задниц? Не беда: с этими шестью заправками тонера вы будете печатать задницы до морковкиного заговенья!
+# machine draft
+datum-supply_pack-misc-toner_large--desc = Надоело менять картриджи? В этих шести сверхувеличенных заправках примерно впятеро больше тонера, чем в обычных!
+# machine draft
+datum-supply_pack-misc-training_toolbox--desc = Отточите боевые навыки с двумя тренировочными ящиками для инструментов марки AURUMILL! Гарантированно считают удары по живым существам!
+# machine draft
+datum-supply_pack-misc-water_cooler--desc = Кулер с самой свежей водой во всей Периферии. Идеален, чтобы бездельничать в офисе!
+# machine draft
+datum-supply_pack-misc-wrapping_paper--desc = Хотите отправить близким почтой конфеты в подарочной упаковке, плюшевых зверей, отрубленную голову клоуна? Всё это возможно с этим ящиком обёрточной бумаги.
+# machine draft
+datum-supply_pack-organic-beer_keg--desc = Идеальный способ начать смену... или закончить её. Внутри полная бочка дешёвого пойла производства Nanotrasen — самое то, чтобы расслабиться после тяжёлого дня без смерти.
+# machine draft
+datum-supply_pack-organic-cooking_oil--desc = С этим высококачественным кулинарным маслом съедобным станет почти всё. От плазменного резака до бомбы Синдиката: если влезает во фритюрницу — это закуска. Внутри чан кулинарного масла.
+# machine draft
+datum-supply_pack-organic-cream_piee--desc = Разработанные отделом передовых военных исследований Aussec, эти мощные торты с кремом клоунского класса работают на синергии эффективности и производительности. Максимальный результат гарантирован.
+# machine draft
+datum-supply_pack-organic-exoticseeds--desc = Мечта любого предприимчивого ботаника. Внутри двенадцать разных семян, включая одно семя репликанта и два загадочных семени!
+# machine draft
+datum-supply_pack-organic-food--desc = Разогрейте кухню этим ящиком полезных ингредиентов! Внутри дюжина яиц, три банана, а также мука, рис, молоко, соевое молоко, соль, перец, энзим, сахар и обезьянье мясо.
+# machine draft
+datum-supply_pack-organic-grill--desc = Пап, я хочу есть. Привет, Хочу Есть, я — НОВЫЙ СТАРТОВЫЙ НАБОР ДЛЯ ГРИЛЯ ВСЕГО 5000 БАКСОВ БЕРИ СЕЙЧАС! Внутри гриль и топливо.
+# machine draft
+datum-supply_pack-organic-grillfuel--desc = Внутри пропан и принадлежности для пропана. (Примечание: самого пропана внутри нет.)
+# machine draft
+datum-supply_pack-organic-hydroponics-beekeeping_fullkit--desc = ПЧЁЛЫ ПЧЁЛЫ ПЧЁЛЫ. Внутри три медовые рамки, костюм и шлем пчеловода, мухобойка, улей и, конечно же, чистопородная пчелиная матка по стандартам Nanotrasen!
+# machine draft
+datum-supply_pack-organic-hydroponics-beekeeping_suits--desc = Бизнес на пчёлах бурлит? Благоволите благодеяниям ботаники: берите бинарные пчеловодные облачения! Внутри два костюма пчеловода и головные уборы к ним.
+# machine draft
+datum-supply_pack-organic-hydroponics-hydrotank--desc = Устройте потоп с этим вместительным ранцем в ящике. Внутри 500 единиц живительной H2O.
+# machine draft
+datum-supply_pack-organic-hydroponics-soil_coir--desc = Ящик с мешками кокосового волокна из корня корты. Хорош для начала грибной фермы!
+# machine draft
+datum-supply_pack-organic-hydroponics-soil_gel--desc = Ящик с мешками предварительно увлажнённых суперабсорбирующих гелевых шариков. Все любят красивые шарики.
+# machine draft
+datum-supply_pack-organic-hydroponics-soil_normal--desc = Ящик с мешками обычной коммерческой почвы.
+# machine draft
+datum-supply_pack-organic-hydroponics-soil_vermaculite--desc = Ящик с мешками вермикулита NT-Ag. Ваш любимый вспученный минерал!
+# machine draft
+datum-supply_pack-organic-hydroponics-soil_worm--desc = Ящик с мешками вермикомпоста. Черви не прилагаются! Или?..
+# machine draft
+datum-supply_pack-organic-hydroponics-supplies--desc = Припасы для отличного сада! Внутри две бутылки аммиака, два пульверизатора Plant-B-Gone, топорик, культиватор, анализатор растений, а также пара кожаных перчаток и фартук ботаника.
+# machine draft
+datum-supply_pack-organic-mothic_supply--desc = Упакованная коробка излишков из Флота молей. Внутри набор мольских ингредиентов и базовых продуктов.
+# machine draft
+datum-supply_pack-organic-nutraslop--desc = Кулинарный шедевр из всех предыдущих кулинарных... новшеств Nanotrasen. Один укус перенесёт вас к вкусу вчерашней тюремной пайки. Внутри блюдо для подачи, полное нутрапомоев.
+# machine draft
+datum-supply_pack-organic-pizza--desc = Зачем идти на кухню, если можно получить пять случайных пицц за малую долю времени? Лучшие цены по эту сторону галактики! Все доставки гарантированно на 99% свободны от аномалий.
+# machine draft
+datum-supply_pack-organic-potted_plants--desc = Украсьте станцию этими прелестными растениями! Внутри случайный набор из пяти растений в горшках из отдела горшечных исследований Nanotrasen. Гарантия аннулируется при бросании.
+# machine draft
+datum-supply_pack-organic-randomized-chef--desc = Лучшие куски во всей галактике. Внутри случайный набор экзотического мяса.
+# machine draft
+datum-supply_pack-organic-randomized-fruits--desc = Богаты витаминами. Внутри лайм, апельсин, арбуз, яблоко, ягоды и лимон.
+# machine draft
+datum-supply_pack-organic-randomized-vegetables--desc = Выращены в чанах. Внутри чили, кукуруза, помидор, картошка, морковь, лисичка, лук, тыква и огурец.
+# machine draft
+datum-supply_pack-organic-seeds--desc = Большое начинается с малого. Внутри пятнадцать разных семян.
+# machine draft
+datum-supply_pack-organic-syrup--desc = Упакованная коробка разных сиропов, идеальных, чтобы сделать ваш вкусный кофе ещё более диабетическим.
+# machine draft
+datum-supply_pack-organic-syrup_contraband--desc = Упакованная коробка с нелегальными кофейными сиропами. За их хранение предусмотрено наказание по галактическому уголовному кодексу.
+# machine draft
+datum-supply_pack-organic-tiziran_supply--desc = Упакованная коробка припасов из сердца Империи ящеров. Внутри набор тизиранских ингредиентов и базовых продуктов.
+# machine draft
+datum-supply_pack-science-cytology--desc = Неуправляемые образцы разнесли ксенобиологию? Вот ещё припасы для дальнейших испытаний. Внутри микроскоп, инструмент для биопсии, две чашки Петри и коробка ватных палочек.
+# machine draft
+datum-supply_pack-science-mod_core--desc = Три ядра, идеальных для сборки любого МОД-костюма! Разумеется, Naturally Harvested™.
+# machine draft
+datum-supply_pack-science-monkey_helmets--desc = Некоторые исследования лучше проводить на обезьянах, но порой они слишком глупы для сложных задач. Эти два шлема должны помочь.
+# machine draft
+datum-supply_pack-science-plasma--desc = Всё, чтобы сжечь что-нибудь дотла: внутри три набора плазменных сборок. В каждом плазменный баллон, воспламенитель, датчик приближения и таймер! Гарантия аннулируется при воздействии высоких температур.
+# machine draft
+datum-supply_pack-science-robotics--desc = Инструменты, чтобы заменить этих капризных людей верной армией роботов! Внутри четыре датчика приближения, две пустые аптечки, два анализатора здоровья, две красные каски, два ящика для инструментов и две заготовки клинботов!
+# machine draft
+datum-supply_pack-science-rped--desc = Нужно восстановить рудный перерабатыватель, а научный отдел разнесло после испытаний бомбы? Купите это и получите самые продвинутые детали, какие может дать NT.
+# machine draft
+datum-supply_pack-science-shieldwalls--desc = Эти мощные генераторы щитовых стен гарантированно удержат всю нежелательную живность снаружи, где ей и место! Внутри четыре генератора щитовых стен.
+# machine draft
+datum-supply_pack-science-transfer_valves--desc = Ключевой ингредиент, чтобы очень быстро очень сильно разозлить очень много народу. Внутри два клапана переноса для баллонов.
+# machine draft
+datum-supply_pack-security-ammo--desc = Внутри три коробки травматических патронов для дробовика, три коробки патронов с резиновой дробью и по одному особому ускорителю заряжания .38 каждого вида.
+# machine draft
+datum-supply_pack-security-armor--desc = Три добротных, прилично защищающих бронежилета.
+# machine draft
+datum-supply_pack-security-armory-ballistic--desc = Когда врага совершенно необходимо заменить свинцом. Внутри три боевых дробовика конструкции Aussec и три дробовых патронташа.
+# machine draft
+datum-supply_pack-security-armory-battle_rifle--desc = Экспериментальная боевая винтовка на энергетически-баллистическом принципе разработки Nanotrasen. Доступна только станциям Nanotrasen в целях безопасности. НЕ ПЕРЕПРОДАВАТЬ СТОРОННИМ КОМПАНИЯМ. Внутри три винтовки NT BR-38 и 6 магазинов с патронами .38 Standard.
+# machine draft
+datum-supply_pack-security-armory-br_mag--desc = Шесть магазинов .38 для NT BR-38. Внутри два стандартных, два с Hot Shot и два с Iceblox.
+# machine draft
+datum-supply_pack-security-armory-bulletarmor--desc = Внутри три комплекта пуленепробиваемой брони. Гарантированно снижает останавливающее действие пули более чем вдвое.
+# machine draft
+datum-supply_pack-security-armory-bullethelmets--desc = Внутри три пуленепробиваемых шлема.
+# machine draft
+datum-supply_pack-security-armory-chemimp--desc = Внутри пять имплантов дистанционного впрыска химикатов.
+# machine draft
+datum-supply_pack-security-armory-disabler_smg--desc = Внутри три дизейблер-ПП, способных быстро стрелять слабыми лучами дизейблера.
+# machine draft
+datum-supply_pack-security-armory-dragnet--desc = Внутри два телепортирующих дробовика «Динамическая сеть скоростного задержания виновных», недавний прорыв в технологии обращения с задержанными. В комплекте маяк DRAGnet.
+# machine draft
+datum-supply_pack-security-armory-energy--desc = Внутри три энергетических карабина, стреляющих как нелетальными, так и летальными сгустками света.
+# machine draft
+datum-supply_pack-security-armory-exileimp--desc = Внутри пять имплантов изгнания.
+# machine draft
+datum-supply_pack-security-armory-fire--desc = Гори, детка, гори. Внутри три зажигательные гранаты, три канистры плазмы и огнемёт.
+# machine draft
+datum-supply_pack-security-armory-laser--desc = Внутри три лазерных карабина Тип 5 разработки Nanotrasen. Когда становится туго, поднажмите с системой доставки тепла Тип 5. Разработки Nanotrasen.
+# machine draft
+datum-supply_pack-security-armory-laser_carbine--desc = Внутри три лазерных карабина Тип 5R разработки Nanotrasen. Стреляют быстрой очередью чуть ослабленных лазерных зарядов.
+# machine draft
+datum-supply_pack-security-armory-laserarmor--desc = Внутри два жилета из высокоотражающего материала. Каждый рассеивает энергию лазера более чем вдвое и имеет хороший шанс отразить его целиком.
+# machine draft
+datum-supply_pack-security-armory-mechthermal--desc = Внутри две экспериментальные термальные пушки для мехов. При одновременном использовании их избыточная энергия нагревает и охлаждает противоположное орудие, ускоряя перезарядку.
+# machine draft
+datum-supply_pack-security-armory-mindshield--desc = Предотвратите радикальные мысли тремя имплантами защиты разума.
+# machine draft
+datum-supply_pack-security-armory-riotarmor--desc = Внутри три комплекта тяжёлой брони. Усиленная набивка защищает от оружия ближнего боя, так что удары ощущаются вдвое слабее.
+# machine draft
+datum-supply_pack-security-armory-riothelmets--desc = Внутри три противоударных шлема.
+# machine draft
+datum-supply_pack-security-armory-riotshields--desc = Для тех случаев, когда серый прилив совсем обнаглел. Внутри три противоударных щита.
+# machine draft
+datum-supply_pack-security-armory-swat--desc = Внутри два полных комплекта прочных огнестойких костюмов, созданных совместно IS-ERI и Nanotrasen. В каждом костюм, шлем, маска, боевой пояс и горильи перчатки.
+# machine draft
+datum-supply_pack-security-armory-thermal--desc = Внутри пара кобур, в каждой по два экспериментальных термальных пистолета, заряжающихся нанитами. Чтобы перезарядить, потрясите.
+# machine draft
+datum-supply_pack-security-armory-trackingimp--desc = Внутри четыре импланта слежения и три ускорителя заряжания с трассирующими патронами .38.
+# machine draft
+datum-supply_pack-security-baton--desc = Вооружите силы гражданской защиты тремя оглушающими дубинками. Батарейки в комплекте.
+# machine draft
+datum-supply_pack-security-blood_worm_testers--desc = Внутри четыре одноразовых теста на гемопаразитов. Эти устройства точно сообщают, обитает ли в пациенте гемопаразит, например печально известный космический кровяной червь. Медицинская корпорация DeForest не несёт ответственности за психические и/или физические травмы пациентов от неправильного использования этих устройств.
+# machine draft
+datum-supply_pack-security-constable--desc = Запасное снаряжение, найденное на складе. Внутри форма констебля, свисток и комплект переделки.
+# machine draft
+datum-supply_pack-security-disabler--desc = Три дизейблера, высасывающих выносливость.
+# machine draft
+datum-supply_pack-security-firingpins--desc = Обновите арсенал 10 стандартными бойками.
+# machine draft
+datum-supply_pack-security-firingpins-paywall--desc = Специальные бойки со встроенной настраиваемой платной стеной.
+# machine draft
+datum-supply_pack-security-forensics--desc = Не давайте преступнику уйти с набором «Всё необходимое детективу™» от Nanotrasen. Внутри криминалистический сканер, шесть пакетов для улик, камера, особая доска для улик, диктофон, кусочек мела и, конечно же, федора.
+# machine draft
+datum-supply_pack-security-helmets--desc = Внутри три стандартных казённых черепка.
+# machine draft
+datum-supply_pack-security-justiceinbound--desc = Вот оно. Самое то. Сливки сливок. Лучшее из помёта. Лучшее из лучшего из лучшего. Жемчужина короны Nanotrasen. Альфа и омега головных уборов СБ. Гарантированно вселяет страх в сердце каждого преступника на станции. В комплекте также противогаз СБ.
+# machine draft
+datum-supply_pack-security-maintenance_kits--desc = Три ремонтных набора для ремонта и обслуживания огнестрельного оружия.
+# machine draft
+datum-supply_pack-security-modsuit_plating--desc = Одна пластина МОД-костюма СБ
+# machine draft
+datum-supply_pack-security-securitybarriers--desc = Остановите натиск четырьмя гранатами «Охранный барьер».
+# machine draft
+datum-supply_pack-security-securityclothes--desc = Внутри подобающая одежда для частной охраны станции: для смотрителя, главы службы безопасности и двух офицеров СБ. Каждый комплект — комбинезон по рангу, костюм и берет.
+# machine draft
+datum-supply_pack-security-stingpack--desc = Внутри пять гранат «stingbang», идеальных для подавления беспорядков и морально немыслимых розыгрышей.
+# machine draft
+datum-supply_pack-security-sunglasses--desc = Одни солнцезащитные очки, защищающие от вспышек.
+# machine draft
+datum-supply_pack-security-supplies--desc = Внутри семь светошумовых гранат, семь гранат со слезоточивым газом, шесть вспышек и семь пар наручников.
+# machine draft
+datum-supply_pack-security-wall_flash--desc = Внутри четыре настенные вспышки.
+# machine draft
+datum-supply_pack-service-bar_sign--desc = Запасная вывеска бара — идеальна, чтобы заманивать клиентов в бар, таверну, трактир, ночной клуб или даже кофейню!
+# machine draft
+datum-supply_pack-service-boombox--desc = Первоклассный бумбокс Nanomusic. Проигрывает специальные музыкальные кассеты на радость вам, а может, и коллегам. В комплекте бесплатная демо-кассета.
+# machine draft
+datum-supply_pack-service-bowmaking--desc = Порядком устаревший экземпляр книги «Обстругай меня: изготовление стрел для современного космонавта» и кое-какие полезные материалы. Если хотите заняться луками или придать своим ролевым играм чуть больше остроты, не прогадаете. Есть и инструкция по изготовлению скрипок.
+# machine draft
+datum-supply_pack-service-cargo_supples--desc = Распродали всё, что не прикручено? Вернитесь к работе с этим ящиком: штампы, сканер экспорта, этикировщик направлений, этикет-пистолет и упаковочная бумага.
+# machine draft
+datum-supply_pack-service-carpet--desc = Железная плитка действует на нервы? Эти стопки сверхмягких ковров объединят любую комнату. Внутри по 100 плиток обычного и чёрного ковра.
+# machine draft
+datum-supply_pack-service-carpet_exotic--desc = Экзотические ковры прямиком из Космической России для всех ваших дизайнерских нужд. Внутри по 100 плиток 8 разных узоров.
+# machine draft
+datum-supply_pack-service-carpet_neon--desc = Простые резиновые маты со светящейся окантовкой. Внутри по 120 плиток 13 расцветок. Ограниченный выпуск.
+# machine draft
+datum-supply_pack-service-coffeekit--desc = Полный набор для собственной уютной кофейни; кофеварка почему-то не прилагается.
+# machine draft
+datum-supply_pack-service-coffeemaker--desc = Собранная кофеварка модели Impressa.
+# machine draft
+datum-supply_pack-service-emptycrate--desc = Пустой ящик для всех ваших нужд хранения.
+# machine draft
+datum-supply_pack-service-greyidbox--desc = Удобный ящик с коробкой из семи дешёвых ID-карт в удобном формате под кошелёк. Карты всех цветов, какие только можно вообразить, лишь бы серые.
+# machine draft
+datum-supply_pack-service-janitor--desc = Дайте отпор грязи и нечистотам с набором «Всё необходимое уборщику™» от Nanotrasen! Внутри три ведра, предупреждающие знаки и чистящие гранаты. А ещё швабра, метла, пульверизатор с чистящим средством, тряпка и мешок для мусора.
+# machine draft
+datum-supply_pack-service-janitor-janicart--desc = Краеугольный камень любого успешного уборщика. Пока у вас есть ноги, эти галоши будут крепко держать их на земле. Также внутри тележка уборщика.
+# machine draft
+datum-supply_pack-service-janitor-janitank--desc = Призовите божественную кару на грязь этим вместительным ранцем уборщика. Внутри 500 единиц очищающего станцию средства.
+# machine draft
+datum-supply_pack-service-lightbulbs--desc = Да озарит эту станцию свет Эфира! Ну или хотя бы свет сорока двух ламп дневного света и двадцати одной лампочки.
+# machine draft
+datum-supply_pack-service-minerkit--desc = Все шахтёры слишком быстро поумирали? Ассистенту захотелось хлебнуть жизни вне станции? В любом случае этот набор — лучший способ превратить обычного члена экипажа в машину по добыче руды и убийству монстров. Внутри мезонные очки, кирка, продвинутый шахтёрский сканер, гарнитура карго, сумка для руды, противогаз, костюм исследователя и апгрейд шахтёрской ID-карты.
+# machine draft
+datum-supply_pack-service-mousetraps--desc = Три коробки удобных пружинных ловушек для надоедливых грызунов. Беречь от детей!
+# machine draft
+datum-supply_pack-service-mule--desc = Розоволосая квартирмейстерша не делает свою работу? Замените её этим неутомимым тружеником уже сегодня! Внутри один МУЛбот.
+# machine draft
+datum-supply_pack-service-noslipfloor--desc = Оставьте скольжение в прошлом с тридцатью промышленными противоскользящими плитками!
+# machine draft
+datum-supply_pack-service-party--desc = Празднуйте и жизнь, и смерть на станции с набором «Всё необходимое для вечеринки™» от Nanotrasen! Внутри семь цветных светящихся палочек, шесть пив, шесть газировок, два эля и бутылка «патрона», гольдшлягера и шейкер!
+# machine draft
+datum-supply_pack-service-randomized-donkpockets--desc = Представляем самую популярную выпечку Donk Co.! Внутри случайный набор коробок донк-покетов.
+# machine draft
+datum-supply_pack-service-randomized-ready_donk--desc = Представляем любимое фанатами блюдо для микроволновки от Donk Co.! Внутри случайный набор продукции Ready Donk.
+# machine draft
+datum-supply_pack-service-silverid--desc = Мы забыли нанять глав отделов? Наберите своих с этой ценной ID-картой в удобном формате под кошелёк, вмещающей высокие уровни доступа.
+# machine draft
+datum-supply_pack-service-survivalknives--desc = Внутри три заточенных ножа выживания. Каждый гарантированно помещается в любой ботинок стандарта Nanotrasen.
+# machine draft
+datum-supply_pack-service-wedding--desc = Всё для свадьбы! Теперь нужен только регистратор. Внутри свадебное платье, смокинг, камербанд, фата, три букета и бутылка шампанского.
+# machine draft
+datum-supply_pack-vending-bartending--desc = Подавайте пополнения для автоматов с выпивкой и кофе.
+# machine draft
+datum-supply_pack-vending-cigarette--desc = Не верьте сообщениям — курите сегодня! Внутри пополнение для сигаретного автомата.
+# machine draft
+datum-supply_pack-vending-clothesmate--desc = Кончились ковбойские сапоги? Купите этот ящик.
+# machine draft
+datum-supply_pack-vending-cola--desc = Получили по лицу ящиком для инструментов, а эти надоедливые зубы всё ещё при вас? Избавьтесь от этих жемчужин с пополнением для автомата с газировкой уже сегодня!
+# machine draft
+datum-supply_pack-vending-dinnerware--desc = Побольше ножей повару.
+# machine draft
+datum-supply_pack-vending-engivend--desc = У инженеров кончились гранаты с металлической пеной? Это должно помочь.
+# machine draft
+datum-supply_pack-vending-games--desc = Включайтесь в игру с этим пополнением для игрового автомата.
+# machine draft
+datum-supply_pack-vending-hydro_refills--desc = Когда клоун забрал все банановые семена. Внутри пополнения для NutriMax и MegaSeed Servitor.
+# machine draft
+datum-supply_pack-vending-imported--desc = Торговые автоматы, знаменитые в других частях галактики.
+# machine draft
+datum-supply_pack-vending-medical--desc = Внутри одно пополнение NanoMed Plus, одно NanoDrug Plus и одно для настенного NanoMed.
+# machine draft
+datum-supply_pack-vending-ptech--desc = Картриджей не хватает после того, как половина экипажа лишилась КПК во взрывах? Это может помочь.
+# machine draft
+datum-supply_pack-vending-science-cytopro--desc = Для всех ваших нужд выращивания в чанах! Внутри пополнение для автомата CytoPro.
+# machine draft
+datum-supply_pack-vending-science-modularpc--desc = Что такое компьютер? Внутри блок пополнения Deluxe Silicate Selections.
+# machine draft
+datum-supply_pack-vending-sectech--desc = Офицер Пол скупил все пончики? Тогда пополните автомат СБ этим ящиком.
+# machine draft
+datum-supply_pack-vending-snack--desc = Одно пополнение автомата со сладостями, несущими кариес! Заказ номер один по мнению стоматологов!
+# machine draft
+datum-supply_pack-vending-vendomat--desc = Ещё инструменты для вашего испытательного полигона самодельных бомб.
+# machine draft
+datum-supply_pack-vending-wardrobes-autodrobe--desc = В Autodrobe нет вашего любимого платья? Решите проблему уже сегодня с этим пополнением Autodrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-cargo--desc = В этом ящике пополнение для CargoDrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-engineering--desc = В этом ящике пополнения для EngiDrobe и AtmosDrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-general--desc = В этом ящике пополнения для CuraDrobe, BarDrobe, ChefDrobe и ChapDrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-hydroponics--desc = В этом ящике пополнение для Hydrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-janitor--desc = В этом ящике пополнение для JaniDrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-medical--desc = В этом ящике пополнения для MediDrobe, ChemDrobe, ViroDrobe и MortiDrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-science--desc = В этом ящике пополнения для SciDrobe, GeneDrobe и RoboDrobe.
+# machine draft
+datum-supply_pack-vending-wardrobes-security--desc = В этом ящике пополнения для SecDrobe, DetDrobe и LawDrobe.

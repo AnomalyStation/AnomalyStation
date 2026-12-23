@@ -18,3 +18,5 @@ new-area-name = Новое название зоны
 blueprint-editing = Редактирование чертежа
 # machine draft
 you-have-created-a-new-area-named = Вы создали новую зону под названием { $a1 }. Теперь она защищена от погоды, а постройка ЛКП позволит её запитать.
+# machine draft
+selected-choice-is-same-as-the-area = Выбрана та же зона, в которой вы стоите. Изменения зон не запрошены.

@@ -18,3 +18,7 @@ teaches-by-beating-over-the-head-with = { CAPITALIZE(CASE($a1, "nom")) } учи�
 as-hits-you-with = Когда { $a1 } бьёт вас с помощью { CASE($a2, "gen") }, { $a3 }.
 # machine draft
 you-beat-yourself-over-the-head-with = Вы бьёте себя по голове { CASE($a1, "ins") }!
+# machine draft
+the-cover-of-s-book-start-shifting = Обложка книги { CASE($a1, "gen") } начинает меняться и преображаться! Книга выпадает из рук!
+# machine draft
+the-cover-and-contents-of-start-shifting = Обложка и содержимое { CASE($a1, "gen") } начинают меняться и преображаться! Предмет выскальзывает у вас из рук!

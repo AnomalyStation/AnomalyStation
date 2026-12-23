@@ -58,3 +58,5 @@ the-are-too-old-to-extract-sap = { CAPITALIZE(CASE($a1, "nom")) } слишком
 the-have-already-been-harvested-for-sap = Сок из { CASE($a1, "gen") } уже собран!
 # machine draft
 carefully-slices-open-a-pod-extracting-a = { CAPITALIZE(CASE($a1, "nom")) } осторожно вскрывает стручок { CASE($a2, "gen") }, добывая сок.
+# machine draft
+you-carefully-slice-the-s-pod-collecting = Вы аккуратно надрезаете стручок растения { $a1 }, собирая душистый, манящий сок.

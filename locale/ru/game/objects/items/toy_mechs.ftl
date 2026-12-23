@@ -151,3 +151,5 @@ i-forgot-my-special-attack = Я ЗАБЫЛ СВОЮ СПЕЦАТАКУ...
 does-a-cool-flip = { CAPITALIZE(CASE($a1, "nom")) } делает крутой кувырок.
 # machine draft
 execute = ПРИВЕСТИ В ИСПОЛНЕНИЕ!!
+# machine draft
+begins-a-fight-cant-win-with-it = { CAPITALIZE(CASE($a1, "nom")) } начинает бой с { CASE($a3, "ins") }, в котором не победить! Похоже на попытку самоубийства!

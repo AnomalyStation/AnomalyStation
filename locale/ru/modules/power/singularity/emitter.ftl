@@ -72,3 +72,9 @@ you-update-the-s-diode-configuration-wit = Вы обновляете конфи�
 wont-fit = { CAPITALIZE(CASE($a1, "nom")) } не влезет!
 # machine draft
 id-lock-shorted-out = замок ID замкнуло
+# machine draft
+its-moored-firmly-to-the-floor-you = Прочно закреплён на полу. Крепления можно снять <b>сварочным аппаратом</b>.
+# machine draft
+its-not-anchored-to-the-floor-you = Не закреплён на полу. Его можно зафиксировать <b>гаечным ключом</b>.
+# machine draft
+its-status-display-reads-emitting-one-be = Дисплей состояния гласит: испускается один луч с интервалом от <b>{ $a1 }</b> до <b>{ $a2 }</b>.

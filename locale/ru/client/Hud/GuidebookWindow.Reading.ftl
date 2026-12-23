@@ -12,3 +12,5 @@ remove-the-bookmark = Убрать закладку
 bookmark-this-page = Добавить страницу в закладки
 # machine draft
 bookmarks = Закладки
+# machine draft
+click-or-esc-to-close = { $a1 }  ·  { $a2 } × { $a3 }  ·  щёлкните или нажмите Esc, чтобы закрыть

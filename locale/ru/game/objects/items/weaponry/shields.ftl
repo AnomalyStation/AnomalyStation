@@ -28,3 +28,5 @@ activated = активирован
 deactivated = деактивирован
 # BandaStation: code/game/objects/items/weaponry/shields.dm
 activate-it-first = сначала активируйте!
+# machine draft
+the-mounted-bulb-has-burnt-out-you = Установленная лампа перегорела. Можно попробовать заменить её новой <b>вспышкой</b>.

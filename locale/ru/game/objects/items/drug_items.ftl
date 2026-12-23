@@ -6,3 +6,5 @@ this-chunk-cant-hold-any-more = Этот кусок больше ничего н
 you-press-the-chunks-of-opium-together = Вы прижимаете куски опиума друг к другу, обогащая их.
 # machine draft
 the-opium-cannot-be-pressed-together-fur = Опиум нельзя прессовать сильнее.
+# machine draft
+the-opium-is-large-and-rich-in = Опиум крупный и ароматный; дальнейшая очистка не нужна.

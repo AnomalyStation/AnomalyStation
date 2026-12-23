@@ -22,3 +22,5 @@ you-recycle-into-it-now-has-material = Вы перерабатываете { CAS
        *[few] схемы
         [many] схем
     }.
+# machine draft
+you-need-more-material-use-on-existing = Вам нужно больше материала. Примените { CASE($a1, "acc") } на имеющиеся простые схемы, чтобы разобрать их.

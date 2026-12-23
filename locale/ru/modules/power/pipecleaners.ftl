@@ -20,3 +20,7 @@ you-cant-lay-pipe-cleaner-at-a = Вы не можете проложить оч�
 theres-already-a-pipe-cleaner-at-that = В этом месте уже есть очиститель труб!
 # machine draft
 you-can-only-lay-pipe-cleaners-on-2 = Вы можете прокладывать уборочные кабели только на мостках и обшивке!
+# machine draft
+is-making-a-noose-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } делает петлю из { CASE($a2, "gen") }! Похоже на попытку самоубийства!
+# machine draft
+is-strangling-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя с помощью { CASE($a3, "gen") }! Похоже на попытку самоубийства!

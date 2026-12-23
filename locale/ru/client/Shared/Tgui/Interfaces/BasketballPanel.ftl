@@ -10,3 +10,5 @@ start = Старт
 status = Состояние:
 # machine draft
 basketball = Баскетбол
+# machine draft
+the-lobby-has-players-signed-up-the = Игроков в лобби: { $a1 }. Для мини-игры нужно от { $a2 } до { $a3 } игроков.

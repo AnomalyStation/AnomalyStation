@@ -94,3 +94,27 @@ obj-structure-sign-directions-vault = табличка «Хранилище»
     .ins = табличкой «Хранилище»
     .pre = табличке «Хранилище»
     .gender = female
+# machine draft
+obj-structure-sign-directions-arrival--desc = Указатель направления, показывающий, где находится док шаттла прибытия.
+# machine draft
+obj-structure-sign-directions-command--desc = Указатель направления, показывающий, где находится отдел командования.
+# machine draft
+obj-structure-sign-directions-dorms--desc = Указатель направления, показывающий, где находятся дормитории.
+# machine draft
+obj-structure-sign-directions-engineering--desc = Указатель направления, показывающий, где находится инженерный отдел.
+# machine draft
+obj-structure-sign-directions-evac--desc = Указатель направления, показывающий, где находится док эвакуационного шаттла.
+# machine draft
+obj-structure-sign-directions-lavaland--desc = Указатель направления, показывающий, где находится всё горячее.
+# machine draft
+obj-structure-sign-directions-medical--desc = Указатель направления, показывающий, где находится медотсек.
+# machine draft
+obj-structure-sign-directions-science--desc = Указатель направления, показывающий, где находится научный отдел.
+# machine draft
+obj-structure-sign-directions-security--desc = Указатель направления, показывающий, где находится служба безопасности.
+# machine draft
+obj-structure-sign-directions-supply--desc = Указатель направления, показывающий, где находится грузовой отсек.
+# machine draft
+obj-structure-sign-directions-upload--desc = Указатель направления, показывающий, где находится загрузка ИИ станции.
+# machine draft
+obj-structure-sign-directions-vault--desc = Указатель направления, показывающий, где находится хранилище станции.

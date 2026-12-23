@@ -8,3 +8,5 @@ you-can-attach-an-oar-to-it = Вы можете прикрепить к { CASE($
 alt-click-to-detach = Alt-клик по { CASE($a1, "dat") }, чтобы отсоединить { CASE($a2, "acc") }.
 # machine draft
 youre-not-sure-how-they-get-the = Вы не уверены, как корабли попадают в такие штуки, но почти уверены, что знаете, как достать его.
+# machine draft
+you-can-reform-into-its-bottled-shape = Вы можете вернуть { CASE($a1, "dat") } форму бутылки, потерев нос дракона ({ $a2 }).

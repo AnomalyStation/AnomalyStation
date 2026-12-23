@@ -12,3 +12,5 @@ floor = Этаж
 no-elevator-connected = Лифт не подключён.
 # machine draft
 moving = Движение...
+# machine draft
+the-station-is-only-at-alert = На станции всего лишь код тревоги «{ $a1 }».

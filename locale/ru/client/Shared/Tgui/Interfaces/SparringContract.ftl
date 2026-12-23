@@ -66,3 +66,5 @@ chaplain = Капеллан
 at-least-one-chaplain-is-present-holy = Присутствует хотя бы один капеллан. Святые поединки разрешены.
 # machine draft
 no-chaplain-present-for-this-fight-no = Капеллана на этом бою нет. Святые поединки запрещены!
+# machine draft
+both-participants-are-present-in-the = Оба участника находятся в зоне «{ $a1 }».

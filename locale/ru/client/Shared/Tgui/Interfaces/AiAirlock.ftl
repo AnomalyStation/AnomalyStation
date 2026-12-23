@@ -56,3 +56,11 @@ door-control = Управление дверью
 open = Открыть
 # machine draft
 closed = Закрыто
+# machine draft
+door-is = [Дверь { $a1 ->
+        [bolted] заболтирована
+       *[other] {""}
+    }{ $a2 }{ $a3 ->
+        [welded] заварена
+       *[other] {""}
+    }!]

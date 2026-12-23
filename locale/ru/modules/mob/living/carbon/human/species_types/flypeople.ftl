@@ -22,3 +22,5 @@ flypeople-can-be-flashed-from-all-angles = Мухолюдей можно осл�
 weird-organs = Странные органы
 # machine draft
 flypeople-take-specialized-medical-knowl = Мухолюдей лечить могут только специалисты с медицинскими знаниями. Их органы изуродованы, и манипуляции с органами могут быть интересными...
+# machine draft
+fly-swatters-will-deal-significantly-hig = Мухобойки наносят людям-мухам значительно больший урон.

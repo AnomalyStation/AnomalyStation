@@ -60,3 +60,5 @@ the-unfamiliar-person = неизвестная персона
 text = { $a1 }
 # machine draft
 text-2 = { $a1 }
+# machine draft
+is-uninterested = не проявляет интереса

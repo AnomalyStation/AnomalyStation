@@ -40,3 +40,5 @@ has-disconnected = {" "}отключился.
 someone-awarded-you-a-heart = Кто-то наградил вас сердечком!
 # machine draft
 statpanel-failed-to-load-click-here-to = Панель статистики не загрузилась, нажмите <a href='byond://?src={ $a1 };reload_statbrowser=1'>здесь</a>, чтобы перезагрузить панель{" "}
+# machine draft
+byond-build-has-been-blacklisted-for-the = Сборка BYOND { $a1 } ({ $a2 }.{ $a3 }) занесена в чёрный список по следующей причине: { $a4 }.

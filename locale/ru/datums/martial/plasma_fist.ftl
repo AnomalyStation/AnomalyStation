@@ -32,3 +32,7 @@ each-kill-with-this-grows-your-explosion = {" "}Каждое убийство э
 use-on-yourself-sends-you-away-in = { CAPITALIZE(CASE($a1, "nom")) }: Используйте { CASE($a2, "acc") } на себе. Отправляет вас прочь в славном взрыве.
 # machine draft
 fades-away = { CAPITALIZE(CASE($a1, "nom")) } исчезает...
+# machine draft
+power-increasing-your-is-now-at-power = Сила растёт! Ваш приём </span>{ $a1 }<span class='nicegreen'> теперь на уровне силы { $a2 }!
+# machine draft
+you-clench-your-fists-and-have-a = <b><i>Вы сжимаете кулаки, и на вас накатывают воспоминания о былых знаниях...</i></b>

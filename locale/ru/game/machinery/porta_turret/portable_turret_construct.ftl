@@ -52,3 +52,5 @@ you-open-the-internal-access-hatch = Вы открываете внутренн�
 you-remove-from-the-turret-frame = Вы вынимаете { CASE($a1, "acc") } из каркаса турели.
 # machine draft
 you-remove-the-prox-sensor-from-the = Вы снимаете датчик движения с каркаса турели.
+# machine draft
+the-external-bolts-are-unwrenched-and-th = Внешние болты <b>откручены</b>, и каркас можно <i>разобрать</i> монтировкой.

@@ -44,3 +44,5 @@ blanks = Бланки
 close-selected-blank-category = Закрыть выбранную категорию бланков
 # machine draft
 search-blank = Поиск бланка...
+# machine draft
+amount-is = { $a1 }: количество - { $a2 }

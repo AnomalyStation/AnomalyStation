@@ -468,3 +468,7 @@ only-endless-conflict-and-suffering = лишь бесконечные конфл
 nothing-of-note = ничего примечательного
 # machine draft
 but-have-a-lingering-feeling-of-unease = но остаётся смутное чувство тревоги за будущее
+# machine draft
+your-mind-wanders-yet-you-receive-no = Ваш разум блуждает, но ясного видения нет... Попробуйте позже.
+# machine draft
+beyond-it-you-see-the-birth-and = за ним вы видите рождение и смерть звёзд, столкновения галактик в космическом танце

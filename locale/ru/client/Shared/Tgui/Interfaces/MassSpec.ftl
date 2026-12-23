@@ -30,3 +30,9 @@ beaker-is-empty = Мензурка пуста.
 absorbance-au = Поглощение (ед.)
 # machine draft
 mass-g = Масса (г)
+# machine draft
+units = { $a1 } / { $a2 } ед.{" "}
+# machine draft
+eta-of-selection-seconds = Расчётное время выборки, секунд: { $a1 }
+# machine draft
+purifying-s = {" "}Очистка... { $a1 } с

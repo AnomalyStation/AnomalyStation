@@ -8,3 +8,5 @@ clear-logs = Очистить журналы
 print-report = Напечатать отчёт
 # machine draft
 no-forensic-traces-found = Криминалистические следы не найдены.
+# machine draft
+scan-at = Сканирование: { $a1 }, { $a2 }{" "}

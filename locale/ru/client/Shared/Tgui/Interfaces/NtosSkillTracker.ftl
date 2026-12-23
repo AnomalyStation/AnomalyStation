@@ -6,3 +6,5 @@ level-progress = Прогресс уровня
 overall-progress = Общий прогресс
 # machine draft
 skill-tracker = Трекер навыков
+# machine draft
+contact-the-professional-association = Связаться с профессиональной ассоциацией: { $a1 }

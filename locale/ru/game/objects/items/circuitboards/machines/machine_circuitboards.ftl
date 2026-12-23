@@ -75,3 +75,13 @@ disabled = выключено
 enable = включить
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 disable = выключить
+# machine draft
+no-room-3x3 = нет места! (3x3)
+# machine draft
+its-suction-function-is-use-it-in = Функция всасывания: { $a1 }. Используйте в руке, чтобы переключить.
+# machine draft
+its-disposal-auto-transmit-function-is-a = Функция автопередачи в мусоропровод: { $a1 }. Alt-ЛКМ, чтобы переключить.
+# machine draft
+you-the-boards-suction-function = Вы выбираете «{ $a1 }» для функции всасывания платы.
+# machine draft
+you-the-boards-automatic-disposal-transm = Вы выбираете «{ $a1 }» для автоматической передачи платы в мусоропровод.

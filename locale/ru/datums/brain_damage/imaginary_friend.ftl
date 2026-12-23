@@ -26,3 +26,7 @@ all-hope-is-lost-for-you-but = Для вас всё потеряно, но по 
 you-cannot-directly-influence-the-world-2 = Вы не можете напрямую влиять на окружающий мир, но видите то, чего не видит хозяин.
 # machine draft
 text = { $a1 }?
+# machine draft
+you-cannot-send-custom-emotes-banned = Вы не можете отправлять свои эмоции (бан).
+# machine draft
+you-have-managed-to-hold-on-as = Вам удалось уцелеть в виде плода воображения нового носителя!

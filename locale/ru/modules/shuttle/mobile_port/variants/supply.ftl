@@ -20,3 +20,5 @@ nobody-department-order = никто (заказ отдела)
 goody-crate-purchased-by = ящик с подарками — куплен: { $a1 }
 # machine draft
 goody-case-purchased-by = кейс с подарками — куплен: { $a1 }
+# machine draft
+order-was-cancelled-due-to-insufficient = Заказ №{ $a1 } ({ $a2 }) отменён из-за нехватки материалов на рынке!

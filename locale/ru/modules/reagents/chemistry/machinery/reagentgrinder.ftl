@@ -69,3 +69,9 @@ you-dumped-items-from-into = Вы высыпаете { $a1 } { $a1 ->
     } из { CASE($a2, "gen") } в { CASE($a3, "acc") }.
 # machine draft
 attempts-to-grind-as-many-pieces-of = { CAPITALIZE(CASE($a1, "nom")) } пытается перемолоть как можно больше кусков { CASE($a2, "gen") }.
+# machine draft
+drag-this-item-onto-to-dump-its = Перетащите этот предмет на { CASE($a1, "acc") }, чтобы высыпать содержимое, или опустошите его, чтобы измельчить сам контейнер.
+# machine draft
+shorts-out-as-it-tries-to-juice = { CAPITALIZE(CASE($a1, "nom")) } коротит при попытке выжать сок из { CASE($a2, "gen") } и возвращает всё обратно в хранилище.
+# machine draft
+shorts-out-as-it-tries-to-grind = { CAPITALIZE(CASE($a1, "nom")) } коротит при попытке измельчить { CASE($a2, "acc") } и возвращает всё обратно в хранилище.

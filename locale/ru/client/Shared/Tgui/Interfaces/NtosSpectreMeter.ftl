@@ -10,3 +10,5 @@ toggle-automatic-scanning-can-be-noisy = Включить автосканиро
 scan = Сканировать
 # machine draft
 has-cooldown-of-about-2-seconds = Перезарядка около 2 секунд
+# machine draft
+spookiness = {" "}Жуткость: { $a1 }%{" "}

@@ -124,3 +124,22 @@ enter-an-alias = Введите псевдоним:
 enter-a-description = Введите описание:
 # machine draft
 cancel = Отмена
+# machine draft
+delete = Удалить
+# machine draft
+voice = Голос
+# machine draft
+crimes = Преступления: { $a1 }
+# machine draft
+citations = Штрафы: { $a1 }
+# machine draft
+no-found = { $a1 ->
+        [crimes] Преступления не найдены.
+       *[other] Штрафы не найдены.
+    }
+# machine draft
+cr = { $a1 } кр.
+# machine draft
+prints-a-standard-paper-with-the-record = Печатает обычный лист с этой записью.{ $a1 }
+# machine draft
+prints-a-poster-with-mugshot-and-crimes = Печатает плакат с фото и преступлениями.{ $a1 }

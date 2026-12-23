@@ -3844,3 +3844,127 @@ datum-outfit-yourmother = Твоя мама
     .ins = Твоей мамой
     .pre = Твоей маме
     .gender = female
+# machine draft
+datum-outfit-deathmatch_loadout-abductor--desc = Мы пришли с миром.
+# machine draft
+datum-outfit-deathmatch_loadout-assistant--desc = Простое снаряжение ассистента: серая рубашка и ящик с инструментами
+# machine draft
+datum-outfit-deathmatch_loadout-assistant-instagib--desc = Ассистент с винтовкой мгновенного убийства.
+# machine draft
+datum-outfit-deathmatch_loadout-assistant-weaponless--desc = Что такое ассистент без ящика с инструментами? Ничто!
+# machine draft
+datum-outfit-deathmatch_loadout-battler--desc = Что такое боец без оружия?
+# machine draft
+datum-outfit-deathmatch_loadout-battler-bloodminer--desc = Рвать и метать!!!
+# machine draft
+datum-outfit-deathmatch_loadout-battler-clown--desc = Кто позвал этого хонкающего клоуна
+# machine draft
+datum-outfit-deathmatch_loadout-battler-clown-upgraded--desc = Рано или поздно они должны были явиться.
+# machine draft
+datum-outfit-deathmatch_loadout-battler-cowboy--desc = Йи-ха, напарник
+# machine draft
+datum-outfit-deathmatch_loadout-battler-druid--desc = Чем вам помогут растения?
+# machine draft
+datum-outfit-deathmatch_loadout-battler-enginer--desc = Знакомьтесь: инженер
+# machine draft
+datum-outfit-deathmatch_loadout-battler-janitor--desc = Обычная работа
+# machine draft
+datum-outfit-deathmatch_loadout-battler-northstar--desc = флип флип флип
+# machine draft
+datum-outfit-deathmatch_loadout-battler-raider--desc = Не из Shadow Legends
+# machine draft
+datum-outfit-deathmatch_loadout-battler-ripper--desc = Умри умри умри!!!
+# machine draft
+datum-outfit-deathmatch_loadout-battler-scientist--desc = Ну и ботан
+# machine draft
+datum-outfit-deathmatch_loadout-battler-soldier--desc = Готов к бою.
+# machine draft
+datum-outfit-deathmatch_loadout-battler-surgeon--desc = Лечение прибыло
+# machine draft
+datum-outfit-deathmatch_loadout-battler-tgcoder--desc = Чё
+# machine draft
+datum-outfit-deathmatch_loadout-captain--desc = Обнажите саблю и не давайте пощады синдикатской мрази.
+# machine draft
+datum-outfit-deathmatch_loadout-cargo_spaceman--desc = Космонавт с космической станции 13, снаряжённый для космоса.
+# machine draft
+datum-outfit-deathmatch_loadout-chef--desc = Он люби пиццу.
+# machine draft
+datum-outfit-deathmatch_loadout-chef-upgraded--desc = Пусть готовит.
+# machine draft
+datum-outfit-deathmatch_loadout-clock_cult--desc = Вы в бою между слугами богов, и ваш бог мёртв. Удачи?
+# machine draft
+datum-outfit-deathmatch_loadout-cultish-artificer--desc = Докажите превосходство Нар'Си своей сбалансированной магией крови.
+# machine draft
+datum-outfit-deathmatch_loadout-cultish-invoker--desc = Докажите превосходство Нар'Си своим сбалансированным набором снаряжения.
+# machine draft
+datum-outfit-deathmatch_loadout-ethereal--desc = Приготовьтесь быть ПОТРЯСЁННЫМ, вспомнив, что этот вид вообще существует.
+# machine draft
+datum-outfit-deathmatch_loadout-felinid--desc = Во всём строго уступают людям.
+# machine draft
+datum-outfit-deathmatch_loadout-head_of_security--desc = Наконец-то никто не помешает власти ударить вам в голову.
+# machine draft
+datum-outfit-deathmatch_loadout-heresy-scribe--desc = Откройте забытые знания Мансуса.
+# machine draft
+datum-outfit-deathmatch_loadout-heresy-warrior--desc = Докажите яростную мощь Мансуса!
+# machine draft
+datum-outfit-deathmatch_loadout-holy_crusader--desc = Сокрушите язычников!!
+# machine draft
+datum-outfit-deathmatch_loadout-humanity--desc = Самый амбициозный и успешный вид. Или просто самый алчный - смотря кого спросить.
+# machine draft
+datum-outfit-deathmatch_loadout-lattice_battles--desc = Перерезайте мостки под остальными и побеждайте! Вы пацифист, так что никаких кулаков.
+# machine draft
+datum-outfit-deathmatch_loadout-lizardkind--desc = Пусть их сильно притесняют, пусть чаще всего они заняты чёрной работой, но зато они, э-э, эээ...
+# machine draft
+datum-outfit-deathmatch_loadout-mothman--desc = Невинный и пушистый облик скрывает боевые способности особо волосатого котёнка.
+# machine draft
+datum-outfit-deathmatch_loadout-naked--desc = Голый человек жаждет кровопролития.
+# machine draft
+datum-outfit-deathmatch_loadout-nukie--desc = Снаряжение, выдаваемое оперативникам-одиночкам. Ваше задание простое.
+# machine draft
+datum-outfit-deathmatch_loadout-operative--desc = Оперативник Синдиката.
+# machine draft
+datum-outfit-deathmatch_loadout-operative-melee--desc = Оперативник Синдиката с несколькими ножами.
+# machine draft
+datum-outfit-deathmatch_loadout-operative-ranged--desc = Оперативник Синдиката с огнестрелом и ножом.
+# machine draft
+datum-outfit-deathmatch_loadout-operative-sniper--desc = Вы знаете, что вам нужно делать
+# machine draft
+datum-outfit-deathmatch_loadout-pete--desc = Вы взяли урок у Кубинца Пита.
+# machine draft
+datum-outfit-deathmatch_loadout-plasmamen--desc = Гори, детка, гори!
+# machine draft
+datum-outfit-deathmatch_loadout-samurai--desc = Босоногий человек жаждет кровопролития.
+# machine draft
+datum-outfit-deathmatch_loadout-securing_sec--desc = Офицер охраны.
+# machine draft
+datum-outfit-deathmatch_loadout-spacetider--desc = Ассистент-грейтайдер.
+# machine draft
+datum-outfit-deathmatch_loadout-syndicate_spaceman--desc = Оперативник Синдиката, снарядившийся для космической разведки.
+# machine draft
+datum-outfit-deathmatch_loadout-tider--desc = Ассистент с очень высоким уровнем силы.
+# machine draft
+datum-outfit-deathmatch_loadout-traitor--desc = Классика: энергомеч и энергетический лук, плюс отражающий плащ (краденый).
+# machine draft
+datum-outfit-deathmatch_loadout-wizard--desc = Настало время волшебства, мать вашу! ОГНЕННЫЙ ШАР!!
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-apprentice--desc = Вы чувствуете, что ваш уровень для этой стычки сильно маловат...
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-battle--desc = Слыхали о Высших эльфах?
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-chaos--desc = ТОЛЬКО хардкорное случайное тело!
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-chuuni--desc = Тьма чернее чёрного и темнее тёмного, молю тебя...
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-clown--desc = Хонк НАТ!
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-electro--desc = Дубинки - это прошлый век.
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-gunmancer--desc = Магия - отстой.
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-larp--desc = Удар молнии! Удар молнии! Удар молнии!
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-monkey--desc = Уук иик ааа ууу иии!
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-necromancer--desc = У меня к вам КОСТь... да, извините.
+# machine draft
+datum-outfit-deathmatch_loadout-wizard-pyro--desc = Сожгу всю станцию! Сожгу всех волшебников!

@@ -29,3 +29,5 @@ decayed = разложилось { $a1 }
 theyre-dead = они мертвы!
 # machine draft
 applied-organ = орган применён
+# machine draft
+signs-of-decay-are-starting-to-set = Появляются признаки разложения. Возможно, это скоро испортится.

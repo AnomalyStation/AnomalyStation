@@ -68,3 +68,5 @@ reg-514-forbids-sending-messages-to-a = Пункт №514 запрещает о�
 server-not-found-click-button-to-scan = Сервер не найден, нажмите кнопку для сканирования сети
 # machine draft
 connect-to-server = Подключиться к серверу
+# machine draft
+delete = Удалить

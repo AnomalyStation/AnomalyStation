@@ -24,3 +24,7 @@ code-phrases = Кодовые фразы:
 code-responses = Кодовые ответы:
 # machine draft
 codewords = Кодовые слова
+# machine draft
+code = Код: { $a1 }
+# machine draft
+failsafe = Аварийный код: { $a1 }

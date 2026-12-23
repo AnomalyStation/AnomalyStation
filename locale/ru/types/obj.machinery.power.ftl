@@ -472,3 +472,97 @@ obj-machinery-power-weather_tower = башня доплеровского рад
     .ins = башней доплеровского радара
     .pre = башне доплеровского радара
     .gender = female
+# machine draft
+obj-machinery-power-emitter--desc = Сверхмощный промышленный лазер, часто используемый в сдерживающих полях и выработке энергии.
+# machine draft
+obj-machinery-power-emitter-energycannon--desc = Сверхмощный промышленный лазер.
+# machine draft
+obj-machinery-power-emitter-energycannon-magical--desc = Кто я? В чём смысл моей жизни? Что я имею в виду под «кто я»?
+# machine draft
+obj-machinery-power-energy_accumulator-grounding_rod--desc = Не даёт «Погибели Эдисона» поджарить всё вокруг.
+# machine draft
+obj-machinery-power-energy_accumulator-tesla_coil--desc = За профсоюз!
+# machine draft
+obj-machinery-power-floodlight--desc = Мачта с мощными прожекторами. Из-за большого энергопотребления должна питаться напрямую от узла проводов.
+# machine draft
+obj-machinery-power-manufacturing-crafter--desc = Собирает (крафтит) заданный рецепт, пока не кончатся ресурсы. Использует только то, что лежит на нём.
+# machine draft
+obj-machinery-power-manufacturing-crafter-cooker--desc = Готовит заданный рецепт, пока не кончатся ресурсы. Всё, что не относится к рецепту, игнорируется.
+# machine draft
+obj-machinery-power-manufacturing-crusher--desc = Дробит всё, что в него кладут, валуны и прочее. Материалы меньше листа остаются в машине.
+# machine draft
+obj-machinery-power-manufacturing-lathe--desc = Обрабатывает заданный рецепт, пока не кончатся ресурсы. Принимает только листы и другие стопки материалов.
+# machine draft
+obj-machinery-power-manufacturing-router--desc = Поровну распределяет поступающее на 3 выхода. Стопки делятся, выходы можно переключать мультитулом. Не может принимать от других маршрутизаторов.
+# machine draft
+obj-machinery-power-manufacturing-smelter--desc = Попросту испепеляет всё, что в неё кладут. Очищает руду (но не валуны).
+# machine draft
+obj-machinery-power-manufacturing-sorter--desc = Выталкивает лежащее на нём в стороны по заданным критериям, настраиваемым мультитулом.
+# machine draft
+obj-machinery-power-manufacturing-storagebox--desc = По сути, коробка. Принимает ресурсы (если закреплена). Чтобы доставать их, не вываливая всё, нужна машина.
+# machine draft
+obj-machinery-power-manufacturing-unloader--desc = Разгружает попадающие в него ящики (и ящики с рудой): пустой ящик выбрасывает вбок, а содержимое вперёд. Мультитулом можно поменять сторону выхода ящика.
+# machine draft
+obj-machinery-power-port_gen--desc = Переносной генератор для аварийного резервного питания.
+# machine draft
+obj-machinery-power-port_gen-pacman-wood--desc = Сжигает дерево, вырабатывая немного энергии. Не трогать во время работы.
+# machine draft
+obj-machinery-power-rtg--desc = Простой ядерный генератор, применяемый на малых аванпостах для надёжного питания десятилетиями.
+# machine draft
+obj-machinery-power-rtg-abductor--desc = Инопланетный источник энергии, берущий её будто из ниоткуда.
+# machine draft
+obj-machinery-power-rtg-advanced--desc = Продвинутый РИТЭГ, способный управлять распадом изотопов, повышая мощность, но сокращая срок службы. Для ещё большей выработки использует радиационные коллекторы на плазме.
+# machine draft
+obj-machinery-power-rtg-lavaland--desc = Генератор, вырабатывающий энергию из жара и атмосферы Лаваленда. Больше нигде ни черта не выработает.
+# machine draft
+obj-machinery-power-rtg-old_station--desc = Очень старый радиоизотопный термоэлектрический генератор. Похоже, он на грани разрушения.
+# machine draft
+obj-machinery-power-shieldwallgen--desc = Генератор щита.
+# machine draft
+obj-machinery-power-shieldwallgen-xenobiologyaccess--desc = Генератор щита, предназначенный для ксенобиологии.
+# machine draft
+obj-machinery-power-shuttle_engine--desc = Блюспейс-двигатель, приводящий в движение шаттлы.
+# machine draft
+obj-machinery-power-shuttle_engine-heater--desc = Направляет энергию в сжатые частицы для питания двигателей.
+# machine draft
+obj-machinery-power-shuttle_engine-huge--desc = Чрезвычайно большой блюспейс-двигатель для чрезвычайно больших кораблей.
+# machine draft
+obj-machinery-power-shuttle_engine-large--desc = Очень большой блюспейс-двигатель для очень больших кораблей.
+# machine draft
+obj-machinery-power-shuttle_engine-propulsion--desc = Стандартный надёжный блюспейс-двигатель, применяемый на многих видах шаттлов.
+# machine draft
+obj-machinery-power-shuttle_engine-propulsion-burst--desc = Двигатель, выпускающий для движения мощный блюспейс-импульс.
+# machine draft
+obj-machinery-power-singularity_beacon--desc = Выглядит подозрительно...
+# machine draft
+obj-machinery-power-smes--desc = Сверхпроводящий магнитный накопитель энергии (СКАН) большой ёмкости.
+# machine draft
+obj-machinery-power-smes-connector--desc = Безопасный для пользователя сильноточный контактный порт для подключения переносных накопителей энергии. Без них практически бесполезен.
+# machine draft
+obj-machinery-power-smes-magical--desc = Сверхпроводящий магнитный накопитель энергии (СКАН) большой ёмкости. Волшебным образом производит энергию.
+# machine draft
+obj-machinery-power-smes-magical-cybersun--desc = Сверхпроводящий магнитный накопитель энергии (СКАН) большой ёмкости. Выглядит как любой другой СКАН, только на этом написано «Cybersun».
+# machine draft
+obj-machinery-power-smes-super--desc = Сверхпроводящий магнитный накопитель энергии (СКАН) сверхъёмкости. Сравнительно редок и обычно ставится на дальних аванпостах, где обслуживание ожидается минимальным.
+# machine draft
+obj-machinery-power-solar--desc = Солнечная панель. Вырабатывает электричество под солнечным светом.
+# machine draft
+obj-machinery-power-solar_control--desc = Контроллер массивов солнечных панелей.
+# machine draft
+obj-machinery-power-supermatter_crystal-shard--desc = Странно полупрозрачный радужный кристалл, похожий на часть чего-то большего.
+# machine draft
+obj-machinery-power-supermatter_crystal-shard-syndicate--desc = Ваши благодетели любезно забыли упомянуть, что он уже собран.
+# machine draft
+obj-machinery-power-supermatter_crystal-small--desc = Странно полупрозрачный радужный кристалл на адамантиновом постаменте. Кажется, ему следовало бы быть побольше...
+# machine draft
+obj-machinery-power-thermoelectric_generator--desc = Высокоэффективный термоэлектрический генератор.
+# machine draft
+obj-machinery-power-tracker--desc = Трекер направления на солнце.
+# machine draft
+obj-machinery-power-turbine-core_rotor--desc = Средняя часть турбогенератора с ротором и главным компьютером.
+# machine draft
+obj-machinery-power-turbine-inlet_compressor--desc = Входная часть турбогенератора с компрессором.
+# machine draft
+obj-machinery-power-turbine-turbine_outlet--desc = Выходная часть турбогенератора с турбиной и статором.
+# machine draft
+obj-machinery-power-weather_tower--desc = Башня, следящая за атмосферными данными в местах добычи. Предупреждает о надвигающихся погодных фронтах.

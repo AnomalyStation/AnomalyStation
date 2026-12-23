@@ -49,3 +49,5 @@ you-begin-the-ejection-procedure-equipme = Вы начинаете процед�
 you-exit-the-mech = Вы выходите из меха.
 # machine draft
 you-stop-exiting-the-mech-weapons-are = Вы прекращаете выход из меха. Оружие снова включено.
+# machine draft
+zzuzulu-err-errr-neurolog-percep-dist-b = ZZUZULU.ERR--ERRR-НЕВРОЛОГ-- ВОСПРИЯТ--- РАССТ-Б**@

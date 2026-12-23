@@ -63,3 +63,7 @@ not-ready = не готово!
 created-a-security-hologram = { CAPITALIZE(CASE($a1, "nom")) } создаёт голограмму службы безопасности!
 # machine draft
 its-an-expensive-fountain-pen-the-nib = Это дорогая { $a1 } перьевая ручка. Перо довольно острое.
+# machine draft
+is-holding-a-pen-up-to-their = { CAPITALIZE(CASE($a1, "nom")) } подносит ручку ко рту! Похоже на попытку самоубийства!
+# machine draft
+requests-your-immediate-surrender-you-ar = { CAPITALIZE(CASE($a1, "nom")) } требует вашей немедленной капитуляции! У вас 30 секунд, чтобы подчиниться!

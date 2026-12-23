@@ -10,3 +10,17 @@ you-hear-a-metallic-creaking-from = Вы слышите металлически
 successfully-broke-out-of = { CAPITALIZE(CASE($a1, "nom")) } успешно вырывается из { CASE($a2, "gen") }!
 # machine draft
 you-successfully-break-out-of = Вы успешно вырываетесь из { CASE($a1, "gen") }!
+# machine draft
+specimen-deceased-please-provide-fresh-s = Подопытный мёртв - предоставьте свежий образец.
+# machine draft
+experimental-dissection-not-detected = Экспериментальное вскрытие не обнаружено!
+# machine draft
+processing-specimen = Обработка подопытного...
+# machine draft
+you-feel-violated = Вы чувствуете себя осквернённым.
+# machine draft
+you-feel-yourself-being-sliced-apart-and = Вы чувствуете, как вас разрезают на части и собирают обратно.
+# machine draft
+you-feel-intensely-watched = Вы чувствуете на себе пристальный взгляд.
+# machine draft
+brain-activity-nonexistent-disposing-sam = Мозговая активность отсутствует - утилизация образца...

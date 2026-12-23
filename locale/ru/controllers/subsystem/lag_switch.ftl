@@ -14,3 +14,5 @@ parallax-has-been-re-enabled = Параллакс снова включён.
 footstep-sounds-have-been-disabled-for-p = Звуки шагов отключены из-за проблем с производительностью.
 # machine draft
 footstep-sounds-have-been-re-enabled = Звуки шагов снова включены.
+# machine draft
+slowmode-for-ic-dead-chat-has-been = Включён медленный режим IC-чата и чата мёртвых: { $a1 } с между сообщениями.

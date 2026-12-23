@@ -56,3 +56,9 @@ action-2-wave = Действие 2 · Помахать
 left-pocket-gauze = Левый карман · Марля
 # machine draft
 chat-text = Текст чата
+# machine draft
+preview-map-zoom-when-available = Карта предпросмотра · { $a1 }% · Приближение, когда доступно
+# machine draft
+preview-map = Карта предпросмотра · { $a1 }%
+# machine draft
+px = { $a1 } px

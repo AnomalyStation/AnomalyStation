@@ -48,3 +48,5 @@ flour-sugar-and-either-egg-yolk-egg = { $a1 } муки, { $a2 } сахара и 
 you-retreat-inward-and-recall-the-teachi = <b><i>Вы копаетесь в своих мыслях и вспоминаете рецепт... теста...</i></b>
 # machine draft
 flour-egg-yolk-or-soy-milk-sugar = { $a1 } муки, { $a2 } яичного желтка (или соевого молока), { $a3 } сахара - получается тесто для торта. Из него можно сделать тесто для пирога.
+# machine draft
+flour-water-makes-normal-dough-you-can = { $a1 } муки и { $a2 } воды дают обычное тесто. Из него можно сделать плоское тесто.

@@ -1646,3 +1646,189 @@ obj-item-stack-tile-wood-tile = деревянная клетчатая напо
     .ins = деревянной клетчатой напольной плиткой
     .pre = деревянной клетчатой напольной плитке
     .gender = female
+# machine draft
+obj-item-stack-tile-bamboo--desc = Кусок бамбуковой циновки с декоративной каймой.
+# machine draft
+obj-item-stack-tile-bamboo-planks--desc = Слой за слоем нарезанный бамбук, уложенный как доски.
+# machine draft
+obj-item-stack-tile-basalt--desc = Искусственный пепельный грунт в духе враждебной среды.
+# machine draft
+obj-item-stack-tile-bluespace--desc = С помощью серии микротелепортаций эти плитки позволяют людям двигаться с невероятной скоростью.
+# machine draft
+obj-item-stack-tile-bronze--desc = Звонкая плитка из высококачественной бронзы. Часовые методы постройки позволяют свести лязг к минимуму.
+# machine draft
+obj-item-stack-tile-carpet--desc = Кусок ковра. По размеру равен напольной плитке.
+# machine draft
+obj-item-stack-tile-carpet-bear--desc = Медвежий мех, растянутый в ковёр, чтобы вы по нему ходили.
+# machine draft
+obj-item-stack-tile-carpet-carp--desc = Ковёр из чешуи карпа. Карпо-ковёр. Карп карп карп.
+# machine draft
+obj-item-stack-tile-carpet-goliath--desc = Пластины шкуры голиафа, сплетённые сухожилиями наблюдателя в нечто, напоминающее ковёр.
+# machine draft
+obj-item-stack-tile-carpet-human--desc = Ковёр из содранной человеческой кожи. Свежий и влажный.
+# machine draft
+obj-item-stack-tile-carpet-lizard--desc = Ковёр из чешуи ящера. При его изготовлении ящеры, скорее всего, пострадали.
+# machine draft
+obj-item-stack-tile-carpet-moth--desc = Мех мотылька, растянутый в ковёр, чтобы вы по нему ходили.
+# machine draft
+obj-item-stack-tile-carpet-neon--desc = Кусок резинового коврика со светящимся в темноте узором.
+# machine draft
+obj-item-stack-tile-carpet-polar_bear--desc = Мех белого медведя, растянутый в ковёр, чтобы вы по нему ходили.
+# machine draft
+obj-item-stack-tile-carpet-star--desc = Кусок ковра. На этом есть звезда.
+# machine draft
+obj-item-stack-tile-carpet-symbol--desc = Кусок ковра. На этом есть символ.
+# machine draft
+obj-item-stack-tile-catwalk_tile--desc = Настил, сквозь который видно, что под ним. Инженеры его обожают!
+# machine draft
+obj-item-stack-tile-circuit--desc = Синяя плитка схем.
+# machine draft
+obj-item-stack-tile-circuit-green--desc = Зелёная плитка схем.
+# machine draft
+obj-item-stack-tile-circuit-red--desc = Красная плитка схем.
+# machine draft
+obj-item-stack-tile-cult--desc = Странная плитка из рунического металла. Похоже, никакими паранормальными свойствами она всё же не обладает.
+# machine draft
+obj-item-stack-tile-cult-window--desc = Странная оконная плитка из рунического металла. Похоже, никакими паранормальными свойствами она всё же не обладает.
+# machine draft
+obj-item-stack-tile-eighties--desc = Стопка напольной плитки, напоминающей об эпохе фанка. Используйте в руке, чтобы выбрать чёрный или красный узор.
+# machine draft
+obj-item-stack-tile-eighties-red--desc = Стопка КРАСНЕЙШЕЙ напольной плитки! Используйте в руке, чтобы выбрать чёрный или красный узор!
+# machine draft
+obj-item-stack-tile-fairygrass--desc = Клочок необычной светящейся синей травы.
+# machine draft
+obj-item-stack-tile-fakeice--desc = Кусок плитки с убедительным ледяным узором.
+# machine draft
+obj-item-stack-tile-fakepit--desc = Кусок ковра с иллюзией ямы в принудительной перспективе. Да на такое никто не купится!
+# machine draft
+obj-item-stack-tile-fakespace--desc = Кусок ковра с убедительным звёздным узором.
+# machine draft
+obj-item-stack-tile-glass--desc = Стеклянный оконный пол, чтобы видеть... что бы там внизу ни было.
+# machine draft
+obj-item-stack-tile-glass-plasma--desc = Пол из плазменного стекла на случай, когда... то, что там внизу, слишком страшно для обычного стекла.
+# machine draft
+obj-item-stack-tile-glass-plastitanium--desc = Пол из пластитанового стекла для тех, кто не хочет обжечь ноги лавой, но всё равно любит на неё смотреть.
+# machine draft
+obj-item-stack-tile-glass-titanium--desc = Пол из титанового стекла на случай, когда нужно что-то, отделяющее вас от бескрайней космической пустоты.
+# machine draft
+obj-item-stack-tile-grass--desc = Клочок травы, какой стелют на космических полях для гольфа.
+# machine draft
+obj-item-stack-tile-hauntium--desc = Мертвец идёт? Скорее уж идут по мертвецам.
+# machine draft
+obj-item-stack-tile-hay--desc = Ох, я такой голодный, что съел бы ло-
+# machine draft
+obj-item-stack-tile-iron--desc = Земля, по которой вы ходите.
+# machine draft
+obj-item-stack-tile-iron-bluespace--desc = К сожалению, быстрее вы от них, похоже, не станете...
+# machine draft
+obj-item-stack-tile-iron-goonplaque--desc = «Эта табличка установлена в честь наших товарищей на станциях G4407. Надеемся, модель TG4407 будет достойна вашей славы и удачи». Под надписью нацарапан грубый рисунок: метеор и космонавт. Космонавт смеётся. Метеор взрывается.
+# machine draft
+obj-item-stack-tile-iron-sepia--desc = Надо же, время на этих плитках течёт как обычно, странно.
+# machine draft
+obj-item-stack-tile-light--desc = Напольная плитка из стекла. Излучает свет.
+# machine draft
+obj-item-stack-tile-material--desc = Земля, по которой вы ходите.
+# machine draft
+obj-item-stack-tile-mineral-abductor--desc = Плитка из инопланетного сплава.
+# machine draft
+obj-item-stack-tile-mineral-adamantine--desc = Плитка из адамантина. Индустриальный стиль, любимый големами.
+# machine draft
+obj-item-stack-tile-mineral-bananium--desc = Нескользкая плитка из бананиума, ХОООООООООНК!
+# machine draft
+obj-item-stack-tile-mineral-bluespace--desc = Плитка из блюспейс-кристаллов. Новейшее достижение в области случайной телепортации.
+# machine draft
+obj-item-stack-tile-mineral-diamond--desc = Плитка из алмаза. Вау, ну просто вау.
+# machine draft
+obj-item-stack-tile-mineral-gold--desc = Плитка из золота. Пафоса здесь явно хоть отбавляй.
+# machine draft
+obj-item-stack-tile-mineral-gold-sun--desc = Плитка из золота с изображением солнца.
+# machine draft
+obj-item-stack-tile-mineral-metal_hydrogen--desc = Плитка из металлического водорода. Как ходить по облаку!
+# machine draft
+obj-item-stack-tile-mineral-mythril--desc = Безусловно, лучшее применение столь легендарному и непостижимому материалу.
+# machine draft
+obj-item-stack-tile-mineral-plasma--desc = Плитка из легковоспламеняющейся плазмы. Это точно закончится хорошо.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium--desc = Плитка из пластитана, используется на очень злых шаттлах.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium-pod--desc = Напольная плитка с бороздками.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium-pod-dark--desc = Тёмная напольная плитка с бороздками.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium-pod-light--desc = Светлая напольная плитка с бороздками.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium-pod-red--desc = Красная напольная плитка с бороздками.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium-pod-redlight--desc = Светло-красная напольная плитка с бороздками.
+# machine draft
+obj-item-stack-tile-mineral-plastitanium-red--desc = Плитка из пластитана, используется на очень красных шаттлах.
+# machine draft
+obj-item-stack-tile-mineral-runite--desc = Весьма волшебная плитка из рунита. Вы чувствуете, что её полярность зависит от направления ветров магии.
+# machine draft
+obj-item-stack-tile-mineral-sandstone--desc = Плитка из песчаника.
+# machine draft
+obj-item-stack-tile-mineral-silver--desc = Плитка из серебра, отражённый от неё свет слепит.
+# machine draft
+obj-item-stack-tile-mineral-silver-moon--desc = Плитка из серебра с изображением луны.
+# machine draft
+obj-item-stack-tile-mineral-snow--desc = Слой снега.
+# machine draft
+obj-item-stack-tile-mineral-stone--desc = Плитка из камня.
+# machine draft
+obj-item-stack-tile-mineral-telecrystal--desc = Плитка из телекристаллов. Почти наверняка это незаконно.
+# machine draft
+obj-item-stack-tile-mineral-titanium--desc = Гладкая титановая плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-blue--desc = Гладкая синяя титановая плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-purple--desc = Гладкая фиолетовая титановая плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-tiled--desc = Титановая напольная плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-tiled-blue--desc = Синяя титановая напольная плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-tiled-purple--desc = Фиолетовая титановая напольная плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-tiled-white--desc = Белая титановая напольная плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-tiled-yellow--desc = Жёлтая титановая напольная плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-white--desc = Гладкая белая титановая плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-titanium-yellow--desc = Гладкая жёлтая титановая плитка для шаттлов.
+# machine draft
+obj-item-stack-tile-mineral-uranium--desc = Плитка из урана. Вас слегка мутит.
+# machine draft
+obj-item-stack-tile-noslip--desc = Напольная плитка с повышенным сцеплением. На ощупь будто резиновая.
+# machine draft
+obj-item-stack-tile-noslip-tram--desc = Титано-алюминиевая индукционная пластина, питающая трамвай.
+# machine draft
+obj-item-stack-tile-plastic--desc = Плитка дешёвого и хлипкого пластикового покрытия.
+# machine draft
+obj-item-stack-tile-rglass--desc = Пол из армированного стекла. Эти красавцы на 50% прочнее своих предшественников!
+# machine draft
+obj-item-stack-tile-rglass-plasma--desc = Пол из армированного плазменного стекла, потому что тому, что внизу, лучше там внизу и оставаться.
+# machine draft
+obj-item-stack-tile-sepia--desc = Время вокруг этих плиток как будто течёт очень медленно.
+# machine draft
+obj-item-stack-tile-stained_glass-black--desc = Стеклянный пол чёрного цвета. Космический кальмар залил его чернилами.
+# machine draft
+obj-item-stack-tile-stained_glass-blue--desc = Стеклянный пол синего цвета. Окрашен слезами того, кому было очень грустно, конечно же.
+# machine draft
+obj-item-stack-tile-stained_glass-green--desc = Стеклянный пол зелёного цвета. Вот что бывает, если ставить жидкий уран на край стола.
+# machine draft
+obj-item-stack-tile-stained_glass-orange--desc = Стеклянный пол оранжевого цвета. Кто-то пролил апельсиновый сок?
+# machine draft
+obj-item-stack-tile-stained_glass-purple--desc = Стеклянный пол фиолетового цвета. На вкус тоже фиолетовый.
+# machine draft
+obj-item-stack-tile-stained_glass-red--desc = Стеклянный пол красного цвета. Надеемся, не от крови.
+# machine draft
+obj-item-stack-tile-stained_glass-white--desc = Стеклянный пол белого цвета. Или, может, его отбелили?
+# machine draft
+obj-item-stack-tile-stained_glass-yellow--desc = Стеклянный пол жёлтого цвета. Наверное, постарался какой-нибудь мечтательный тип.
+# machine draft
+obj-item-stack-tile-tram--desc = Плитка для трамвайных платформ.
+# machine draft
+obj-item-stack-tile-tram-plate--desc = Плитка с алюминиевой пластиной для тяги трамвая.
+# machine draft
+obj-item-stack-tile-wood--desc = Легко укладываемая деревянная напольная плитка. Используйте в руке, чтобы сменить узор.

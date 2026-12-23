@@ -72,3 +72,5 @@ it-looks-like-this-unit-can-hold = Похоже, этот блок вмещае�
 the-whole-rack-can-be-apart = Всю стойку можно { $a1 } на части.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
+# machine draft
+the-status-display-reads-this-unit-can = На дисплее статуса написано: это устройство вмещает не более <b>{ $a1 }</b> предметов.

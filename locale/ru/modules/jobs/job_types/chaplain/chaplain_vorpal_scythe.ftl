@@ -43,3 +43,5 @@ as-you-perform-the-death-knell-on = Когда вы совершаете пог�
 shudders-and-rises-up-into-the-air = { CAPITALIZE(CASE($a1, "nom")) } содрогается и поднимается в воздух в бледно-зелёном сиянии!
 # BandaStation: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm
 falls-back-to-the-ground-stationary-once = { CAPITALIZE(CASE($a1, "nom")) } падает обратно на землю и снова замирает.
+# machine draft
+swings-down-slicing-s-clean-off-you = { CAPITALIZE(CASE($a1, "nom")) } опускает { CASE($a2, "acc") }, начисто отсекая { $a4 } у { CASE($a3, "gen") }! Кажется, { CASE($a5, "nom") } набирает силу!

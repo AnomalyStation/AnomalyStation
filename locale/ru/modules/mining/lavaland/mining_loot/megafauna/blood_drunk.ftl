@@ -10,3 +10,9 @@ opened = открыто { $a1 }
 closed = закрыто { $a1 }
 # machine draft
 cutting-trophy = вырезание трофея...
+# machine draft
+it-is-open-will-cleave-enemies-in = В раскрытом виде рассекает врагов широкой дугой и наносит дополнительный урон фауне.
+# machine draft
+is-closing-on-neck-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } смыкает { CASE($a2, "acc") } на своей шее! Похоже на попытку самоубийства!
+# machine draft
+is-opening-into-chest-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } раскрывает { CASE($a2, "acc") } себе в грудь! Похоже на попытку самоубийства!

@@ -55,3 +55,5 @@ becomes-liquid = { CAPITALIZE(CASE($a1, "nom")) } становится жидк�
         [neuter] м
         [plural] и
     }!
+# machine draft
+you-have-created-a-stock-block-worth = Вы создали биржевой блок стоимостью { $a1 } { $a2 }! Продайте его, пока он не стал ликвидным!

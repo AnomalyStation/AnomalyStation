@@ -1900,3 +1900,75 @@ obj-item-paper-valentine = валентинка
     .ins = валентинкой
     .pre = валентинке
     .gender = female
+# machine draft
+obj-item-paper-crumpled-bloody-ruins-thederelict-unfinished--desc = Похоже, кто-то дрожащей рукой начал писать завещание на общекосмическом, но его прервало что-то кровавое...
+# machine draft
+obj-item-paper-crumpled-bloody-ruins-whiteship-cere-firedoor_glitch--desc = Похоже, писавшего прервало что-то кровавое.
+# machine draft
+obj-item-paper-crumpled-muddy-fluff-cannon_instructions--desc = Наспех написанная записка об основах стрельбы из пушки. Кто это написал?
+# machine draft
+obj-item-paper-crumpled-muddy-fluff-elephant_graveyard--desc = Кажется, она перепачкана грязью и... маслом?
+# machine draft
+obj-item-paper-crumpled-muddy-fluff-elephant_graveyard-mutiny--desc = Похоже, кто-то очень торопился.
+# machine draft
+obj-item-paper-crumpled-muddy-fluff-elephant_graveyard-rnd_notes--desc = Хм, эта страница, похоже, вырвана из целой книги. Странно.
+# machine draft
+obj-item-paper-crumpled-ruins-originalcontent--desc = <i>На листе нацарапаны разные рисунки и наброски; похоже, автор ими не слишком дорожил.</i>
+# machine draft
+obj-item-paper-default_lawset_list--desc = Записка с разъяснением свода законов, написанная наспех, но всегда такая важная.
+# machine draft
+obj-item-paper-fluff-awaymissions-heretic--desc = Это место устроено со множеством предохранителей, чтобы то, что внутри, оставалось в безопасности
+# machine draft
+obj-item-paper-fluff-certificate--desc = Записка Общества механиков Nanotrasen о вашем новом улучшении шаттла.
+# machine draft
+obj-item-paper-fluff-genpop_instructions--desc = Аккуратно сложенный листок о том, как пользоваться шкафом для заключённых и системой содержания под стражей.
+# machine draft
+obj-item-paper-fluff-nerddocs--desc = Режуще-жёлтая брошюра с плохо нарисованным детективом. Подпись гласит: «Новейший способ нарушить правила конфиденциальности!»{" "}
+# machine draft
+obj-item-paper-fluff-old_pirate_note--desc = Неотправленное письмо неизлечимо пьяного пирата.
+# machine draft
+obj-item-paper-fluff-operative--desc = Похоже, важное. Поэтому и красное.
+# machine draft
+obj-item-paper-fluff-overwatch--desc = Записка руководства Синдиката о вашей новой работе. Стоит прочесть!
+# machine draft
+obj-item-paper-fluff-ruins-elephant_graveyard-final_message--desc = Записка написана хорошо и, похоже, оставлена здесь, чтобы вы её нашли.
+# machine draft
+obj-item-paper-fluff-ruins-elephant_graveyard-hypothesis--desc = Стандартный шрифт Nanotrasen для важных научных документов.
+# machine draft
+obj-item-paper-fluff-ruins-hauntedtradingpost-nomodsuits--desc = На этом клочке бумаги написана куча слов. Воистину, это будущее.
+# machine draft
+obj-item-paper-fluff-ruins-hauntedtradingpost-receipt--desc = Потрёпанный старый чек на дешёвой термобумаге.
+# machine draft
+obj-item-paper-fluff-ruins-nt_commsbuoy-inspection--desc = Несколько заметок с проверки перед запуском. После запуска их тут, пожалуй, быть не должно.
+# machine draft
+obj-item-paper-fluff-ruins-nt_commsbuoy-table_of_contents--desc = Страница оглавления, текст почти выцвел. Остальной части справочника нет.
+# machine draft
+obj-item-paper-fluff-ruins-nt_commsbuoy-torn_page--desc = Страница 33, вырванная и густо исчёрканная подчёркиваниями.
+# machine draft
+obj-item-paper-fluff-ruins-shoe_factory-osha_shutdown--desc = Документ, усеянный штампами, с ярко-красной водяной надписью «АВАРИЙНОЕ».
+# machine draft
+obj-item-paper-fluff-shoe_factory_closure--desc = Документ официального вида с печатью Космической OSHA. Кто-то нарисовал в уголке маленькую сердитую рожицу.
+# machine draft
+obj-item-paper-fluff-stations-soap--desc = Старый листок, прошедший через многие руки.
+# machine draft
+obj-item-paper-lures_instructions--desc = Листок серой бумаги с инструкцией про рыболовные приманки «для чайников». Пахнет дешевизной.
+# machine draft
+obj-item-paper-pamphlet-violent_video_games--desc = Брошюра, призывающая читателя вести уравновешенный образ жизни и заботиться о психическом здоровье, по-прежнему с пользой наслаждаясь видеоиграми. Вам это, пожалуй, не нужно...
+# machine draft
+obj-item-paper-paperslip--desc = Маленький обрезок бумаги, оставшийся после того, как отрезали кусок побольше. Ух ты.
+# machine draft
+obj-item-paper-paperslip-bitrunning_error--desc = Что-то здесь пошло не так.
+# machine draft
+obj-item-paper-paperslip-corporate--desc = Пластиковая карточка для конфиденциальных корпоративных дел. Как-то на ней можно писать ручкой.
+# machine draft
+obj-item-paper-paperslip-corporate-fluff-emergency_spare_id_safe_code--desc = Доказательство того, что никто не утверждён на должность капитана. Отмычка для неполной смены.
+# machine draft
+obj-item-paper-paperslip-corporate-fluff-spare_id_safe_code--desc = Доказательство того, что вы утверждены на должность капитана, со всей её славой и всем её ужасом.
+# machine draft
+obj-item-paper-paperslip-fishing_tip--desc = Листок с жемчужиной мудрости о рыбалке, хотя вы бы предпочли настоящую жемчужину.
+# machine draft
+obj-item-paper-ruins-derelict_sulaco-birthday--desc = На обороте фотографии, хоть и еле-еле, можно разобрать слова «всегда верны!».
+# machine draft
+obj-item-paper-triage--desc = Карточка, позволяющая с одного взгляда определить тяжесть состояния пациента.
+# machine draft
+obj-item-paper-valentine--desc = Валентинка! Интересно, что там написано...

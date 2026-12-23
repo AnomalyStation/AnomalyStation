@@ -22,3 +22,7 @@ name-3-42-chars = Название (3 - 42 символа)
 forced-fee = Фиксированная плата
 # machine draft
 set-a-forced-fee-rather-than-pay = Задать фиксированную плату вместо оплаты по желанию.
+# machine draft
+cr = { $a1 } кр{" "}
+# machine draft
+pay-cr = Заплатить { $a1 } кр

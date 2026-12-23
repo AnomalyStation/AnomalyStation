@@ -52,3 +52,13 @@ real-name-mode-will-display-actual-chara = Режим настоящих имё�
 away-from-keyboard = Отошёл от клавиатуры
 # machine draft
 orbiting = На орбите
+# machine draft
+color-scheme = Цветовая схема: { $a1 }
+# machine draft
+very-dead = Совсем мёртв: { $a1 }
+# machine draft
+dead-2 = Мёртв: { $a1 }
+# machine draft
+health-critical = Критическое состояние: { $a1 }
+# machine draft
+bad = Плохо: { $a1 }

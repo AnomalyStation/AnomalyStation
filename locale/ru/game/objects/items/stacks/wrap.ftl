@@ -14,3 +14,5 @@ cant-wrap = не завернуть!
 cant-wrap-while-anchored = нельзя обернуть, пока закреплено!
 # machine draft
 wraps = { CAPITALIZE(CASE($a1, "nom")) } оборачивает { CASE($a2, "acc") }.
+# machine draft
+begins-wrapping-self-in-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает заворачиваться в { CASE($a3, "acc") }! Похоже, это попытка покончить с собой!

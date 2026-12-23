@@ -17,3 +17,5 @@ is-busy = { CAPITALIZE(CASE($a1, "nom")) } занят{ GENDER($a1) ->
 is-trying-to-force-into = { CAPITALIZE(CASE($a1, "nom")) } пытается затолкать { CASE($a2, "acc") } в { CASE($a3, "acc") }!
 # machine draft
 close-the-door-first = Сначала закройте дверь!
+# machine draft
+is-stuck-to-your-hand-you-cannot = { CAPITALIZE(CASE($a1, "nom")) } прилипает к вашей руке, положить это в стиральную машину не получается!

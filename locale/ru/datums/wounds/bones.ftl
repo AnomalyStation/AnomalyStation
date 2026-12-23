@@ -173,3 +173,11 @@ resets-your = { CAPITALIZE(CASE($a1, "nom")) } сбрасывает ваш { CAS
 splits-open-exposing-a-bare-cracked-skul = раскрывается, обнажая голую, треснувшую черепную кость сквозь плоть и кровь
 # BandaStation: code/datums/wounds/bones.dm
 has-an-unsettling-indent-with-bits-of = имеет тревожную вмятину, из которой торчат кусочки черепа
+# machine draft
+you-fail-to-strike-as-the-fracture = Вам не удаётся ударить { CASE($a1, "acc") }: перелом ({ $a2 }) вспыхивает невыносимой болью!
+# machine draft
+you-begin-hastily-applying-to-disregardi = Вы спешно начинаете накладывать { CASE($a1, "acc") } на { CASE($a3, "acc") } { CASE($a2, "gen") }, не обращая внимания на предупреждение на этикетке...
+# machine draft
+you-pass-out-from-the-pain-of = Вы теряете сознание от боли, накладывая { CASE($a1, "acc") } на { CASE($a2, "acc") }, так и не закончив!
+# machine draft
+must-be-coated-with-bone-gel-to = Чтобы провести эту экстренную операцию, { CASE($a2, "acc") } { $a1 } нужно покрыть костным гелем!

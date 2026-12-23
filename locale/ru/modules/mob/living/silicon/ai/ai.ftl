@@ -94,3 +94,7 @@ your-core-has-been-destroyed = Ваше ядро уничтожено!
 you-are-already-in-your-main-core = Вы уже в своём главном ядре.
 # machine draft
 linked-core-not-detected = Связанное ядро не обнаружено!
+# machine draft
+to-look-at-other-parts-of-the = Чтобы посмотреть другие части станции, нажмите на себя и откройте меню камер.
+# machine draft
+hack-aborted-the-designated-apc-no-longe = Взлом прерван. Указанного АПЦ больше нет в энергосети.

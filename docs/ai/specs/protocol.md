@@ -4086,26 +4086,36 @@ into a blob tile, nor walking through it with `PASSBLOB`).
 
 ## 129. Version 125 (D476: game text in the client's language)
 
-`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Two additions, both for localization
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Three additions, all for localization
 (`docs/ai/specs/localization.md` 3.4).
+
+The Hello's flags gain bit 3, `Hello.Localized`: the client shows a language other than English when it connects. The server
+knows it before it makes any text for the player: the Join command carries it (`QueuedCommand.Localized`, the replay log's `l`
+extra, after the `w` of a client that loads first), and the recording below is on before `client/New` runs, so the texts of the
+join itself (the role's greeting, the arrival's announcement) come with their keys. The session keeps the choice over a
+round's restart and tg's reconnect.
 
 `ActionKind.Language` (35, client to server, Control) carries one byte, `ActionMessage.Localized`: 1 when the client shows
 a language other than English, else 0; any other value, or the flag on another action, is a protocol error. The client
-sends it once the game is playing and again whenever its language changes (`PlaySession.ShowsAnotherLanguage`).
+sends it when its language changes while it plays (`PlaySession.ShowsAnotherLanguage`), starting from what the Hello said.
 
 `MessageId.KeyedText` (50, server to client, Control) is a `ServerText` (its type and its HTML, unchanged English)
-followed by up to `TextRecords.MaxRuns` (32) runs. A run names a part of the line's HTML and gives the record behind
+followed by up to `TextRecords.MaxRuns` (64) runs. A run names a part of the line's HTML and gives the record behind
 it, without repeating any text the client already has:
 
 - the part, as a varuint: its place in the walk over the line. `LocaleHtml.Translate` with a lookup that answers
   nothing asks about the parts of a line in a fixed order (the whole line, the inside of each element, each run of
-  text), and both sides walk with that same code, so the place identifies the part;
+  text), and both sides walk with that same code, so the place identifies the part. A block of several lines (an examine
+  box, a job's greeting) is parted first: at each `<br>` or line feed outside an element and after a box's title (`<legend>`).
+  Each line is asked about as a text of its own, tags inside it included, after the two lines from it on together (one text may
+  hold a break itself: `It contains:<br>Nothing.`); a line that is one element is asked about by its inside only. A text that
+  starts with a list's `&bull; ` is asked about without it too;
 - the text's key, 8 bytes: `TextKey.Hash`, a 64-bit FNV-1a hash of the key's id (`game/objects/items/tools/crowbar/you-start-prying-with`,
   the group and the name of its entry in `locale/en`). The client hashes the same ids; a core test
   (`TextKeyTests`) fails if two keys ever share a hash;
-- the arguments. An argument has a kind (`TextArgKind`: `Raw` never translated, `Name` an atom's bare name with
+- the arguments. An argument has a kind (`TextArgKind`: `Raw` text with no record, `Name` an atom's bare name with
   its gender, `Number` with its value as a single, `Nested` a text of the game with its own record, at most
-  `TextRecords.MaxDepth` (3) deep) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
+  `TextRecords.MaxDepth` (4) deep) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
   own key when the atom still has the name its type gives it (the nearest type, itself included, whose generated code
   names it), else 0. It tells types of one English name apart.
 
@@ -4118,5 +4128,8 @@ tooltips and runechat do not.
 
 The client (`Loc.Html`) renders its language's text of the key with the arguments, a name in the form
 the text asks for (from the entry of the argument's key, else from the entry of a name with that English text), and falls back to whole-text lookup and then to English for a part it has no translation of.
+A `Raw` argument that holds tags (an examine line's list of tags with tooltips) is walked like a line: its parts were visited by the
+walk over the whole line too, so their runs are found by their text. A text that is only marks around its arguments (`[].`)
+needs no entry in the language.
 
 Tests: `Protocol/ProtocolV125Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).

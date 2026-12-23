@@ -128,3 +128,9 @@ cannot-be-planted-in = { CAPITALIZE(CASE($a1, "nom")) } нельзя посад�
 you-plant = Вы сажаете { CASE($a1, "acc") }.
 # machine draft
 the-status-display-reads-tray-efficiency = Дисплей состояния показывает: эффективность грядки <b>{ $a1 }%</b>.
+# machine draft
+you-carefully-shear-the-genes-off-of = Вы аккуратно срезаете гены с растения { $a1 }, и оно выглядит ослабшим.
+# machine draft
+you-carefully-integrate-the-grafted-plan = Вы аккуратно приживляете привитую ветвь к растению { $a1 }, наделяя его чертой { $a2 }.
+# machine draft
+use-ctrl-click-to-activate-autogrow-rmb = <b>Ctrl+клик</b> включает автовыращивание. <b>ПКМ</b> опустошает запас удобрений в лотке.

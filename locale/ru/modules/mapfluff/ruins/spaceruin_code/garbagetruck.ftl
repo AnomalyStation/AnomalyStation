@@ -16,3 +16,5 @@ at-least-you-got-a-new-pirate = По крайней мере, вы получи�
 you-successfully-extract-s-eyeballs = Вы успешно извлекаете глазные яблоки { CASE($a1, "gen") }.
 # machine draft
 it-has-been-used-up = Предмет израсходован.
+# machine draft
+something-penetrates-your-skull-horribly = Что-то пробивает ваш череп, чудовищно калеча глаза! Твою мать!

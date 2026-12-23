@@ -54,3 +54,15 @@ overdose-threshold = Порог передозировки
 n-a = Н/Д
 # machine draft
 addiction-types = Типы зависимости
+# machine draft
+units = { $a1 } / { $a2 } ед.{" "}
+# machine draft
+units-2 = { $a1 } / { $a2 } ед.
+# machine draft
+u-each = {" "}по { $a1 } ед.{" "}
+# machine draft
+printing-out-of = Печать: { $a1 } из { $a2 }
+# machine draft
+units-second = { $a1 } ед./с
+# machine draft
+units-3 = { $a1 } ед.

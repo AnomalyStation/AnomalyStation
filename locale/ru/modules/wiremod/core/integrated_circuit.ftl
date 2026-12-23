@@ -32,3 +32,5 @@ linked-printer-not-found = подключённый принтер не найд
 failed-to-make-the-component = не удалось сделать компонент!
 # machine draft
 circuit-needs-to-be-in-a-compatible = схема должна находиться в совместимой оболочке
+# machine draft
+you-cant-insert-multiple-instances-of-th = Нельзя вставить несколько экземпляров этого компонента в одну схему!

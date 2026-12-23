@@ -20,3 +20,5 @@ appears-out-of-thin-air = { CAPITALIZE(CASE($a1, "nom")) } появляется 
 infused-with-plasma-the-core-begins-to-2 = Напитанное плазмой, ядро начинает неудержимо расширяться!
 # machine draft
 infused-with-slime-jelly-the-core-begins = Напитанное слаймовым желе, ядро начинает неудержимо расширяться!
+# machine draft
+the-slime-begins-to-emit-a-soft = Слайм начинает испускать мягкий свет. Если его сжать, он ярко разгорится.

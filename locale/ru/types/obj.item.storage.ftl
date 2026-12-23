@@ -1741,3 +1741,301 @@ obj-item-storage-wallet = Кошелёк
     .ins = Кошельком
     .pre = Кошельке
     .gender = male
+# machine draft
+obj-item-storage-bag-bio--desc = Мешок для безопасной транспортировки и утилизации биоотходов и прочих заразных материалов.
+# machine draft
+obj-item-storage-bag-books--desc = Сумка для книг.
+# machine draft
+obj-item-storage-bag-chemistry--desc = Сумка для хранения таблеток, пластырей и бутылочек.
+# machine draft
+obj-item-storage-bag-construction--desc = Сумка для хранения мелких строительных деталей.
+# machine draft
+obj-item-storage-bag-fishing--desc = Яркая сумка для хранения пойманной рыбы.
+# machine draft
+obj-item-storage-bag-fishing-carpskin--desc = Щегольская рыболовная сумка из шкуры карпа. В маленьких кармашках из крупных чешуек помещается немало рыболовных снастей.
+# machine draft
+obj-item-storage-bag-garment--desc = Чехол для хранения запасной одежды и обуви.
+# machine draft
+obj-item-storage-bag-garment-captain--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит капитану.
+# machine draft
+obj-item-storage-bag-garment-chief_medical--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит главному врачу.
+# machine draft
+obj-item-storage-bag-garment-engineering_chief--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит главному инженеру.
+# machine draft
+obj-item-storage-bag-garment-hop--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит главе персонала.
+# machine draft
+obj-item-storage-bag-garment-hos--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит начальнику охраны.
+# machine draft
+obj-item-storage-bag-garment-paramedic--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит бригаде экстренной медицинской помощи.
+# machine draft
+obj-item-storage-bag-garment-quartermaster--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит квартирмейстеру.
+# machine draft
+obj-item-storage-bag-garment-research_director--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит научному руководителю.
+# machine draft
+obj-item-storage-bag-garment-warden--desc = Чехол для хранения запасной одежды и обуви. Этот принадлежит смотрителю.
+# machine draft
+obj-item-storage-bag-harpoon_quiver--desc = Колчан для гарпунов.
+# machine draft
+obj-item-storage-bag-mail--desc = Сумка для писем, конвертов и прочих почтовых отправлений.
+# machine draft
+obj-item-storage-bag-money--desc = Мешок для хранения вашей прибыли.
+# machine draft
+obj-item-storage-bag-ore--desc = В этой штуковине можно хранить и перевозить руду.
+# machine draft
+obj-item-storage-bag-ore-holding--desc = Революция в удобстве: эта сумка вмещает огромное количество руды. Оснащена защитой от сбоев.
+# machine draft
+obj-item-storage-bag-plants-portaseeder--desc = Для предприимчивого ботаника в дороге. Менее эффективен, чем стационарная модель: даёт одно семя с растения.
+# machine draft
+obj-item-storage-bag-quiver--desc = Хранит стрелы для вашего лука. Это хорошо: хоть стрелы и можно рассовать по карманам, удовольствие это наверняка сомнительное.
+# machine draft
+obj-item-storage-bag-quiver-endless--desc = Хранит стрелы для вашего лука. Внутри таится глубокая цифровая бездна.
+# machine draft
+obj-item-storage-bag-quiver-holy--desc = Хранит стрелы для вашего божественного лука, где они ждут своей цели.
+# machine draft
+obj-item-storage-bag-rebar_quiver--desc = Разрезанный пополам кислородный баллон, в котором держат заточенные прутья для арматурного арбалета.
+# machine draft
+obj-item-storage-bag-rebar_quiver-syndicate--desc = Специальный колчан для любых болтов к арматурному арбалету. Позволяет двигаться во время перезарядки. Явно лучшая конструкция, чем разрезанный кислородный баллон...
+# machine draft
+obj-item-storage-bag-sheetsnatcher--desc = Запатентованная Nanotrasen система хранения для любых листов минералов.
+# machine draft
+obj-item-storage-bag-trash--desc = Из прочного чёрного полимера. Пора выносить мусор!
+# machine draft
+obj-item-storage-bag-trash-bluespace--desc = Последнее слово в удобстве для уборщика: мусорный мешок, вмещающий огромное количество мусора.
+# machine draft
+obj-item-storage-bag-tray--desc = Металлический поднос, на который кладут еду.
+# machine draft
+obj-item-storage-bag-tray-cafeteria--desc = Дешёвый металлический поднос, чтобы нагрузить на него сегодняшний обед.
+# machine draft
+obj-item-storage-bag-xeno--desc = Мешок для хранения и перевозки аномальных материалов.
+# machine draft
+obj-item-storage-basket--desc = Корзина ручного плетения.
+# machine draft
+obj-item-storage-briefcase--desc = Сделан из НАСТОЯЩЕЙ искусственной кожи, и ценник всё ещё на месте. Его владелец, должно быть, настоящий профессионал.
+# machine draft
+obj-item-storage-briefcase-secure--desc = Большой дипломат с цифровым замком.
+# machine draft
+obj-item-storage-briefcase-secure-digital_storage--desc = Сделан из НАСТОЯЩЕЙ цифровой кожи, и ценник всё ещё на месте. Его владелец, должно быть, настоящий профессионал.
+# machine draft
+obj-item-storage-briefcase-sniper--desc = На ярлыке написано «настоящая закалённая кожа капитана», но других ярлыков и логотипов подозрительно нет. Пахнет «L'Air du Temps».
+# machine draft
+obj-item-storage-cans--desc = Вмещает до шести банок напитков и некоторые бутылки.
+# machine draft
+obj-item-storage-cans-sixbeer--desc = Вмещает шесть банок пива. Не забудьте сдать на переработку!
+# machine draft
+obj-item-storage-cans-sixenergydrink--desc = Вмещает шесть банок энергетика. Не забудьте сдать на переработку!
+# machine draft
+obj-item-storage-cans-sixgamerdrink--desc = Вмещает шесть банок геймерского напитка. Не забудьте сдать на переработку!
+# machine draft
+obj-item-storage-cans-sixsoda--desc = Вмещает шесть банок газировки. Не забудьте сдать на переработку!
+# machine draft
+obj-item-storage-card_binder--desc = Идеальный способ сохранить вашу коллекцию карточек в целости.
+# machine draft
+obj-item-storage-crayons--desc = Коробка карандашей на все случаи рисования рун.
+# machine draft
+obj-item-storage-dice--desc = Здесь вся удача, какая вам когда-либо понадобится.
+# machine draft
+obj-item-storage-drone_tools--desc = Доступ к вашим встроенным инструментам.
+# machine draft
+obj-item-storage-fancy-candle_box--desc = Пачка красных свечей.
+# machine draft
+obj-item-storage-fancy-cigarettes--desc = Самая популярная марка сигарет, спонсор Космических Олимпийских игр. На обороте реклама: единственная марка, которую можно курить в вакууме космоса.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigars--desc = Футляр сигар премиум-класса. Очень дорогой.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigars-cohiba--desc = Футляр импортных сигар «Кохиба», славящихся крепким вкусом.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigars-havana--desc = Футляр шикарных гаванских сигар.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_candy--desc = Сомневаетесь, стоит ли курить? Хотите безопасно приобщить детей к семейной традиции? Эта особая пачка для вас! Содержит конфетные сигареты, на 100%* без никотина.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_cannabis--desc = Надпись на упаковке гласит: «Одобрено Финеасом, Фредди и Франклином».
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_carp--desc = С 2313 года.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_greytide--desc = Тонкая серая линия.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_midori--desc = Руны вам непонятны, но пахнет пачка странно.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_mindbreaker--desc = Запрещены более чем в 36 галактиках.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_robust--desc = Курят робастные.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_robustgold--desc = Курят истинно робастные.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_shadyjims--desc = Лишний вес тормозит вас? Не удаётся убежать от гравитационных сингулярностей? Не можете перестать набивать рот? Курите Shady Jim's Super Slims и смотрите, как сгорает жир. Результат гарантирован!
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_syndicate--desc = Малоизвестная марка сигарет.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_uplift--desc = Ваша любимая марка, теперь с ментолом.
+# machine draft
+obj-item-storage-fancy-cigarettes-cigpack_xeno--desc = Набиты стопроцентно чистой слизью. И ещё никотином.
+# machine draft
+obj-item-storage-fancy-cigarettes-dromedaryco--desc = Пачка из шести импортных раковых палочек DromedaryCo. Надпись на упаковке гласит: «Разве медленная смерть не внесёт разнообразие?»
+# machine draft
+obj-item-storage-fancy-coffee_condi_display--desc = Аккуратная деревянная коробочка со всеми вашими любимыми добавками к кофе.
+# machine draft
+obj-item-storage-fancy-donut_box--desc = Ммм. Пончики.
+# machine draft
+obj-item-storage-fancy-egg_box--desc = Лоток для яиц.
+# machine draft
+obj-item-storage-fancy-egg_box-fertile--desc = Плодородно здесь только одно, и это не яйца.
+# machine draft
+obj-item-storage-fancy-fry_box--desc = Картонная коробка для картошки фри.
+# machine draft
+obj-item-storage-fancy-heart_box--desc = Коробка в форме сердца для крошечных шоколадок.
+# machine draft
+obj-item-storage-fancy-nugget_box--desc = Картонная коробка для куриных наггетсиков.
+# machine draft
+obj-item-storage-fancy-pickles_jar--desc = Банка для солений.
+# machine draft
+obj-item-storage-fancy-rollingpapers--desc = Пачка бумаги для самокруток от Nanotrasen.
+# machine draft
+obj-item-storage-fancy-wing_box--desc = Картонная коробка для куриных крылышек.
+# machine draft
+obj-item-storage-fish_case--desc = Футляр изменяемого размера, держащий рыбу внутри в стазисе.
+# machine draft
+obj-item-storage-fish_case-blackmarket--desc = Футляр изменяемого размера, держащий рыбу внутри в стазисе. От этого слегка несёт кадаверином.
+# machine draft
+obj-item-storage-fish_case-bluespace--desc = Улучшенный футляр для рыбы, держащий крупную рыбу в стазисе в компактном пространстве.
+# machine draft
+obj-item-storage-lockbox-mind--desc = Запертый ящик, открыть который может лишь один разум.
+# machine draft
+obj-item-storage-mail_counterfeit_device--desc = Одноразовое устройство для подделки официальных конвертов NT. Вмещает один предмет обычного размера и может быть запрограммировано взвести содержимое при вскрытии.
+# machine draft
+obj-item-storage-medkit--desc = Аптечка первой помощи для самых серьёзных бо-бо.
+# machine draft
+obj-item-storage-medkit-advanced--desc = Продвинутый набор для лечения серьёзных ран.
+# machine draft
+obj-item-storage-medkit-ancient--desc = Аптечка, способная лечить распространённые виды травм.
+# machine draft
+obj-item-storage-medkit-ancient-heirloom--desc = Аптечка, способная лечить распространённые виды травм. Один взгляд на неё — и вспоминаются старые добрые времена.
+# machine draft
+obj-item-storage-medkit-brute--desc = Аптечка на случай, если вас отоварят ящиком для инструментов.
+# machine draft
+obj-item-storage-medkit-coroner--desc = Маленький меднабор, предназначенный в первую очередь для помощи при вскрытии покойных, а не лечения живых.
+# machine draft
+obj-item-storage-medkit-emergency--desc = Очень простая аптечка, чтобы стабилизировать тяжёлые раны до дальнейшего лечения.
+# machine draft
+obj-item-storage-medkit-fire--desc = Специализированный меднабор на случай, если лаборатория взрывчатых веществ <i>-самопроизвольно-</i> сгорит дотла.
+# machine draft
+obj-item-storage-medkit-o2--desc = Коробка, полная кислородных вкусностей.
+# machine draft
+obj-item-storage-medkit-regular--desc = Аптечка, способная лечить распространённые виды травм.
+# machine draft
+obj-item-storage-medkit-surgery--desc = Вместительный медкомплект для врачей, набитый медикаментами и базовыми хирургическими инструментами.
+# machine draft
+obj-item-storage-medkit-surgery_syndie--desc = Меднабор подозрительной расцветки, полный продвинутого медицинского оборудования.
+# machine draft
+obj-item-storage-medkit-tactical--desc = Надеюсь, у вас есть страховка.
+# machine draft
+obj-item-storage-medkit-tactical-premium--desc = Может содержать следы свинца. А может и нет.
+# machine draft
+obj-item-storage-medkit-toxin--desc = Применяется для лечения токсинов в крови и радиационного отравления.
+# machine draft
+obj-item-storage-organbox--desc = Продвинутый контейнер с системой охлаждения на криостилане или других холодных реагентах, сохраняющий органы и части тела внутри.
+# machine draft
+obj-item-storage-part_replacer--desc = Специальный механический модуль для хранения, сортировки и установки стандартных деталей машин.
+# machine draft
+obj-item-storage-part_replacer-bluespace--desc = Версия РПЕД, позволяющая менять детали и сканировать на расстоянии, а также хранить более крупные компоненты.
+# machine draft
+obj-item-storage-part_replacer-cyborg--desc = Специальный механический модуль для хранения, сортировки и установки стандартных деталей машин. У этого есть сверхбольшое отделение для крупногабаритных компонентов.
+# machine draft
+obj-item-storage-part_replacer-cyborg-small--desc = Специальный механический модуль для хранения, сортировки и установки стандартных деталей машин. В этом места ещё меньше, чем в обычном РПЕД.
+# machine draft
+obj-item-storage-photo_album--desc = Большая книга для хранения фотографий и памятных вещиц.
+# machine draft
+obj-item-storage-pill_bottle--desc = Герметичный контейнер для хранения лекарств.
+# machine draft
+obj-item-storage-pill_bottle-aranesp--desc = На этикетке чёрным маркером наспех нацарапано «на хрен дизейблеры».
+# machine draft
+obj-item-storage-pill_bottle-epinephrine--desc = Содержит таблетки для стабилизации пациентов.
+# machine draft
+obj-item-storage-pill_bottle-happinesspsych--desc = Содержит таблетки, применяемые как крайнее средство для временной стабилизации депрессии и тревоги. ВНИМАНИЕ: побочные эффекты могут включать невнятную речь, слюнотечение и тяжёлую зависимость.
+# machine draft
+obj-item-storage-pill_bottle-happy--desc = Сверху нарисован смайлик.
+# machine draft
+obj-item-storage-pill_bottle-immunodeficiency--desc = Содержит иммуностимуляторы, применяемые при хроническом иммунодефиците.
+# machine draft
+obj-item-storage-pill_bottle-iron--desc = Содержит таблетки, медленно восполняющие потерю крови. На бирке написано: «Принимать не чаще одной таблетки в пять минут».
+# machine draft
+obj-item-storage-pill_bottle-lsd--desc = На ней грубый рисунок: то ли гриб, то ли кривая луна.
+# machine draft
+obj-item-storage-pill_bottle-lsdpsych--desc = !ТОЛЬКО ДЛЯ ТЕРАПЕВТИЧЕСКОГО ПРИМЕНЕНИЯ! Содержит таблетки, облегчающие симптомы синдрома диссоциации с реальностью.
+# machine draft
+obj-item-storage-pill_bottle-maintenance_pill--desc = Старый флакон из-под таблеток. Пахнет затхлостью.
+# machine draft
+obj-item-storage-pill_bottle-mannitol--desc = Содержит таблетки для лечения повреждений мозга.
+# machine draft
+obj-item-storage-pill_bottle-mannitol-braintumor--desc = Содержит разбавленные таблетки для лечения симптомов опухоли мозга. Принимайте по одной при головокружении.
+# machine draft
+obj-item-storage-pill_bottle-mining--desc = Содержит пластыри для лечения ушибов и ожогов.
+# machine draft
+obj-item-storage-pill_bottle-multiver--desc = Содержит таблетки для борьбы с токсинами.
+# machine draft
+obj-item-storage-pill_bottle-mutadone--desc = Содержит таблетки для лечения генетических отклонений.
+# machine draft
+obj-item-storage-pill_bottle-naturalbait--desc = Полна натуральной рыбьей наживки.
+# machine draft
+obj-item-storage-pill_bottle-neurine--desc = Содержит таблетки для лечения нетяжёлых психических травм.
+# machine draft
+obj-item-storage-pill_bottle-ondansetron--desc = Флакон с пластырями ондансетрона — средства от тошноты и рвоты. Может вызывать сонливость.
+# machine draft
+obj-item-storage-pill_bottle-paxpsych--desc = Содержит таблетки для временного усмирения пациентов, признанных опасными для себя или окружающих.
+# machine draft
+obj-item-storage-pill_bottle-penacid--desc = Содержит таблетки для выведения радиации и токсинов.
+# machine draft
+obj-item-storage-pill_bottle-potassiodide--desc = Содержит таблетки, уменьшающие радиационные повреждения.
+# machine draft
+obj-item-storage-pill_bottle-prescription_stimulant--desc = Флакон мягких, одобренных медициной стимуляторов от сонливости. {"\u000A"}Список веществ: 3u модафинила, 5u синаптизина и 5u глюкозы. {"\u000A"}Предупреждающая этикетка гласит: <b>Принимать умеренно</b>.
+# machine draft
+obj-item-storage-pill_bottle-probital--desc = Содержит таблетки для лечения ушибов. На бирке написано: «Перед приёмом поешьте, может вызывать усталость».
+# machine draft
+obj-item-storage-pill_bottle-psicodine--desc = Содержит таблетки для лечения душевных расстройств и травм.
+# machine draft
+obj-item-storage-pill_bottle-sansufentanyl--desc = Флакон таблеток, разработанных Interdyne Pharmaceuticals. Ими лечат наследственную множественную болезнь.
+# machine draft
+obj-item-storage-pill_bottle-sepsisillin--desc = Содержит иммунодепрессанты в помощь вирусологическим исследованиям. Не путать со спейсацилином.
+# machine draft
+obj-item-storage-pill_bottle-stimulant--desc = Гарантированный прилив энергии во время долгой смены!
+# machine draft
+obj-item-storage-pill_bottle-zoom--desc = Этикетка старая и почти нечитаемая, но вы узнаёте некоторые химические соединения.
+# machine draft
+obj-item-storage-pod--desc = Настенный сейф со скафандрами. Открывается только в чрезвычайной ситуации.
+# machine draft
+obj-item-storage-portable_chem_mixer--desc = Портативное устройство, выдающее и смешивающее реагенты из вставленных мензурок.
+# machine draft
+obj-item-storage-spooky--desc = Мешок в форме тыквы для всевозможных вкусностей!
+# machine draft
+obj-item-storage-test_tube_rack--desc = Деревянный штатив для пробирок.
+# machine draft
+obj-item-storage-toolbox--desc = Опасно. Очень робастно.
+# machine draft
+obj-item-storage-toolbox-ammobox--desc = Металлическая канистра для боеприпасов.
+# machine draft
+obj-item-storage-toolbox-ammobox-strilka310--desc = Внутри несколько обойм. Чёрт, как же эта штука воняет. Она что, последние несколько веков пролежала на складе?
+# machine draft
+obj-item-storage-toolbox-artistic--desc = Ящик для инструментов ярко-зелёного цвета. Зачем кому-то держать художественные принадлежности в ящике для инструментов — загадка, зато места предостаточно.
+# machine draft
+obj-item-storage-toolbox-crafter--desc = Ящик для инструментов ядрёно-розового цвета. Полон материалов для рукоделия!
+# machine draft
+obj-item-storage-toolbox-emergency-turret--desc = Вас так и тянет стукнуть по нему гаечным ключом.
+# machine draft
+obj-item-storage-toolbox-fishing--desc = Здесь всё, что нужно для рыбалки.
+# machine draft
+obj-item-storage-toolbox-fishing-master--desc = Здесь (почти) ВСЁ, что нужно для рыбалки.
+# machine draft
+obj-item-storage-toolbox-fishing-small--desc = Здесь всё, что нужно для рыбалки. Кроме наживки.
+# machine draft
+obj-item-storage-toolbox-guncase-monkeycase--desc = Всё, что нужно обезьяне, чтобы по-настоящему слететь с катушек. Спереди на кейсе замок-сканер в форме лапы.
+# machine draft
+obj-item-storage-toolbox-mechanical-old-clean--desc = Старый синий ящик для инструментов, выглядит робастно.
+# machine draft
+obj-item-storage-toolbox-mechanical-old-heirloom--desc = Он знавал и лучшие дни.
+# machine draft
+obj-item-storage-toolbox-medical--desc = Ящик для инструментов, выкрашенный в мягкий белый и голубой. Это уже становится нелепым.
+# machine draft
+obj-item-storage-toolbox-medical-coroner--desc = Ящик для инструментов, выкрашенный в мягкий белый и тёмно-серый. Это уже за гранью нелепости.
+# machine draft
+obj-item-storage-wallet--desc = Вмещает несколько мелких личных вещей.
+# machine draft
+obj-item-storage-wallet-money--desc = Вмещает несколько мелких личных вещей. От этого несёт туалетной водой.

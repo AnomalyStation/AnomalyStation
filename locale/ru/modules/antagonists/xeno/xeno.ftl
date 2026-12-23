@@ -27,3 +27,7 @@ xenobiological-containment-architecture = ксенобиологическая �
 xenofauna-combat-effectiveness = боевая эффективность против ксенофауны
 # machine draft
 nanotrasen-thanks-the-crew-of-for-provid = <span class='neutraltext'>Нанотрейзен благодарит экипаж { CASE($a1, "gen") } за предоставление крайне необходимых данных исследований по <b>{ CASE($a2, "dat") }</b>.</span>
+# machine draft
+the-progenitor-of-this-hive-was-as = Прародитель этого улья — { $a1 } в роли { $a2 }: успешный побег из плена!
+# machine draft
+the-progenitor-of-this-hive-was-as-2 = Прародитель этого улья — { $a1 } в роли { $a2 }: сбежать из плена не удалось

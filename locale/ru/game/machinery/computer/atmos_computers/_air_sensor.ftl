@@ -48,3 +48,5 @@ sensor-turned-on = датчик включён
 dismantling-sensor = разборка датчика
 # machine draft
 sensor-dismanteled = датчик разобран
+# machine draft
+use-a-multitool-to-link-it-to = Используйте мультитул, чтобы связать его с инжектором, вентиляцией или воздушной сигнализацией либо сбросить порты.

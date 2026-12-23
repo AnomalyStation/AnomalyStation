@@ -8,3 +8,5 @@ the-gate-is-already-calibrated-there-is = Врата уже откалибров
 recalibration-successful = Перекалибровка успешна!
 # machine draft
 home-gateway-is-not-responding = Домашний шлюз не отвечает!
+# machine draft
+the-station-gate-has-detected-your-exile = Станционные врата обнаружили ваш имплант изгнания и блокируют проход.

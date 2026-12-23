@@ -74,3 +74,5 @@ you-add-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc"
 you-eject-from = Вы вытаскиваете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
 # machine draft
 you-eject-from-onto-the-ground = Вы выбрасываете { CASE($a1, "acc") } из { CASE($a2, "gen") } на землю.
+# machine draft
+its-moored-firmly-to-the-floor-you = Он надёжно прикреплён к полу. Крепления можно снять с помощью <b>сварочного аппарата</b>.

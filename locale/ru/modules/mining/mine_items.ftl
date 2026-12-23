@@ -34,3 +34,5 @@ and-throwing-its-rider = {" "}и сбрасывая наездника
 run-a-powered-cable-underneath-it-to = Проложите под ним кабель под напряжением, чтобы питать тележки в пути, сохраняя их скорость.
 # machine draft
 run-a-powered-cable-underneath-it-to-2 = Проложите под ним кабель под напряжением, чтобы останавливать проезжающие по нему тележки.
+# machine draft
+you-get-a-feeling-that-leaving-the = У вас такое чувство, что покидать станцию — ОЧЕНЬ глупая идея...

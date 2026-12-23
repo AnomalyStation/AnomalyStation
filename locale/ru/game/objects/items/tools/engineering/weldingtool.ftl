@@ -30,3 +30,5 @@ you-add-a-rod-to-a-welder = Вы добавляете стержень к сва
 you-need-one-rod-to-start-building = Для начала постройки огнемёта нужен один стержень!
 # machine draft
 casually-lights-with-what-a-badass = { CAPITALIZE(CASE($a1, "nom")) } небрежно поджигает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }, вот это крутой.
+# machine draft
+welds-every-orifice-closed-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } заваривает себе все отверстия! Похоже на попытку самоубийства!

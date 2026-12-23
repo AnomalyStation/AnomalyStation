@@ -40,3 +40,5 @@ frog-fish = лягушкорыба
 sea-devil = морской дьявол
 # machine draft
 goosefish = морской чёрт
+# machine draft
+bites-into-and-starts-sucking-on-it = { CAPITALIZE(CASE($a1, "nom")) } вгрызается в { CASE($a2, "acc") } и начинает высасывать! Похоже на попытку самоубийства!

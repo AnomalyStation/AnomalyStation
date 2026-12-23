@@ -460,3 +460,89 @@ obj-item-book-manual-wiki-tgc = Тактические игральные кар
     .ins = Тактические игральные карты - руководство игрока
     .pre = Тактические игральные карты - руководство игрока
     .gender = female
+# machine draft
+obj-item-book--desc = Раскройте её, вдохните аромат страниц и узнайте что-нибудь новое.
+# machine draft
+obj-item-book-bible--desc = Прикладывать к голове многократно.
+# machine draft
+obj-item-book-bible-booze--desc = Прикладывать к голове многократно.
+# machine draft
+obj-item-book-bible-syndicate--desc = Весьма зловещий фолиант, похожий на библию.
+# machine draft
+obj-item-book-codex_gigas--desc = Книга, описывающая природу дьяволов.
+# machine draft
+obj-item-book-granter-action-origami--desc = Дотошно подробное руководство по искусству складывания бумаги.
+# machine draft
+obj-item-book-granter-action-spell-barnyard--desc = В этой книге больше лошади, чем вмещает ваш разум.
+# machine draft
+obj-item-book-granter-action-spell-blind--desc = Эта книга выглядит размытой, как на неё ни смотри.
+# machine draft
+obj-item-book-granter-action-spell-blind-wgw--desc = Эта книга выглядит опасной. Читающих ждут лишь страдания.
+# machine draft
+obj-item-book-granter-action-spell-charge--desc = Эта книга на 100% состоит из переработанного волшебника.
+# machine draft
+obj-item-book-granter-action-spell-fireball--desc = Эта книга тёплая на ощупь.
+# machine draft
+obj-item-book-granter-action-spell-forcewall--desc = На внутренней стороне обложки этой книги есть посвящение мимам всего мира.
+# machine draft
+obj-item-book-granter-action-spell-knock--desc = Эту книгу трудно толком держать закрытой.
+# machine draft
+obj-item-book-granter-action-spell-lightningbolt--desc = Стань подобен молнии, преображённому дождю.
+# machine draft
+obj-item-book-granter-action-spell-mime--desc = Недостающий том легендарной саги. К сожалению, ничему вас не учит.
+# machine draft
+obj-item-book-granter-action-spell-mime-mimery--desc = Учит одному из трёх классических номеров пантомимы, позволяя опытному миму воплощать невидимые предметы. Только на один раз.
+# machine draft
+obj-item-book-granter-action-spell-mime-mimery_blockade--desc = Страницы не издают ни звука, когда их переворачивают.
+# machine draft
+obj-item-book-granter-action-spell-mime-mimery_guns--desc = Здесь не написано ни слова...
+# machine draft
+obj-item-book-granter-action-spell-mindswap--desc = Обложка книги безупречна, но страницы выглядят рваными и истрёпанными.
+# machine draft
+obj-item-book-granter-action-spell-sacredflame--desc = Стань единым с пламенем, что горит внутри... и пригласи других сделать то же.
+# machine draft
+obj-item-book-granter-action-spell-smoke--desc = Эта книга переполнена тёмными искусствами.
+# machine draft
+obj-item-book-granter-action-spell-summon_cheese--desc = Чудесно! Пора праздновать... Сыр всем!
+# machine draft
+obj-item-book-granter-action-spell-summonitem--desc = Эта книга яркая и кричащая, её трудно не заметить.
+# machine draft
+obj-item-book-granter-action-spell-true_random--desc = Такое чувство, что из этой книги можно получить что угодно.
+# machine draft
+obj-item-book-granter-chuunibyou--desc = Честно говоря, лучше бы меня поймали с револьвером Синдиката.
+# machine draft
+obj-item-book-granter-crafting_recipe-boneyard_notes--desc = Вырванные из холодных мёртвых рук главного археолога, они, похоже, объясняют, как давным-давно возводили древние костяные постройки.
+# machine draft
+obj-item-book-granter-crafting_recipe-combat_baking--desc = Широко запрещённая книга рецептов, которая научит вас печь круассаны, за которые и умереть не жалко.
+# machine draft
+obj-item-book-granter-crafting_recipe-cooking_sweets_101--desc = Поваренная книга, знакомящая с новейшими десертами. Одобрено ИИ, бестселлер на Хонкпланете.
+# machine draft
+obj-item-book-granter-crafting_recipe-death_sandwich--desc = Старая тетрадь с инструкциями по приготовлению древнего абсолютного бутерброда, нацарапанными на вкладных листах. Название выведено на ней перманентным маркером.
+# machine draft
+obj-item-book-granter-crafting_recipe-donk_secret_recipe--desc = Документы с описанием того, как изготовить несколько прототипов под маркой Donk Co.
+# machine draft
+obj-item-book-granter-crafting_recipe-dusting-detached_ratvarian_repeater--desc = Странная книга. Обложка тёплая на ощупь.
+# machine draft
+obj-item-book-granter-crafting_recipe-dusting-laser_musket_prime--desc = Опалённая и потрёпанная книга. Как она попала на станцию?
+# machine draft
+obj-item-book-granter-crafting_recipe-dusting-pipegun_prime--desc = Потрёпанный дневник. Похоже, жизнь у него была не сахар.
+# machine draft
+obj-item-book-granter-crafting_recipe-dusting-rebarxbowsyndie_ammo--desc = Эта книга самоуничтожится, если прочесть её второй раз.
+# machine draft
+obj-item-book-granter-crafting_recipe-dusting-smoothbore_disabler_prime--desc = Потрёпанный фолиант. Откуда его награбили?
+# machine draft
+obj-item-book-granter-crafting_recipe-fletching--desc = Руководство по изготовлению и уходу за деревянными луками, оперению стрел и... изготовлению скрипок?
+# machine draft
+obj-item-book-granter-crafting_recipe-regal_condor--desc = Потрёпанный дневник. Кажется, он весь в крошках донк-покетов.
+# machine draft
+obj-item-book-granter-crafting_recipe-trash_cannon--desc = Потерянный дневник. Инженер, похоже, совсем повредился умом из-за понижения в должности.
+# machine draft
+obj-item-book-granter-martial-plasma_fist--desc = Старый истрёпанный клочок бумаги, исписанный меняющимися рунами. На нём нарисованные от руки изображения кулачного боя.
+# machine draft
+obj-item-book-granter-sign_language--desc = Подробное руководство по языку жестов и дактильной азбуке.
+# machine draft
+obj-item-book-manual-fish_catalog--desc = Перечень всех рыб, известных человечеству (и родственным расам).
+# machine draft
+obj-item-book-manual-wiki-cooking_to_serve_man--desc = Это кулинарная книга!
+# machine draft
+obj-item-book-manual-wiki-security_space_law--desc = Свод правил Nanotrasen по поддержанию закона и порядка на космических станциях.

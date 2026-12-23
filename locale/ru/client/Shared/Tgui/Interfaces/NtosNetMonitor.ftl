@@ -28,3 +28,5 @@ restrict-mass-pda = Запретить массовые КПК-сообщени�
 allow-mass-pda = Разрешить массовые КПК-сообщения
 # machine draft
 active-tablets = Активные планшеты
+# machine draft
+tablets = Планшеты ({ $a1 })

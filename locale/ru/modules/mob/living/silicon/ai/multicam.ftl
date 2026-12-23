@@ -12,3 +12,5 @@ this-function-is-not-available-at-this = Эта функция сейчас не
 multiple-camera-viewing-mode-activated = Режим просмотра нескольких камер активирован.
 # machine draft
 multiple-camera-viewing-mode-deactivated = Режим просмотра с нескольких камер отключён.
+# machine draft
+this-action-is-currently-disabled-contac = Это действие сейчас отключено. Обратитесь к администратору, чтобы включить эту функцию.

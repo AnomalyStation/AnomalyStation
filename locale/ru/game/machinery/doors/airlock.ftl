@@ -246,3 +246,9 @@ despite-your-efforts-managed-to-resist-y = Несмотря на ваши уси
         [neuter] ло
         [plural] ли
     } сопротивляться вашим попыткам открыть его!
+# machine draft
+alert-cancelled-airlock-control-has-been = Тревога отменена. Управление шлюзом восстановлено без нашей помощи.
+# machine draft
+upload-access-confirmed-loading-control = Доступ на загрузку подтверждён. Загрузка управляющей программы в ПО шлюза.
+# machine draft
+theres-already-something-pinned-to-this = К этому шлюзу уже что-то прикреплено! Уберите это кусачками.

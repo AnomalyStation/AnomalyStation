@@ -9,3 +9,4 @@ you-dismantle-the-false-wall = You dismantle the false wall.
 the-outer-plating-is-welded-firmly-in = The outer plating is <b>welded</b> firmly in place.
 the-outer-grille-is-fully-intact = The outer <b>grille</b> is fully intact.
 a-huge-chunk-of-used-to-separate = A huge chunk of { $a1 } used to separate rooms.
+wall = wall

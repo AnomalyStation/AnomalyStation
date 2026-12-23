@@ -8,3 +8,4 @@ it-is-anchored-to-the-ground = It is anchored to the ground.
 is-full = \The { $a1 } is full!
 you-add-sheets-to = You add { $a1 } sheets to \the { $a2 }.
 maximum-power-output-unlocked = maximum power output unlocked
+it-is-running = It is{ $a1 }running.

@@ -28,3 +28,5 @@ check-cell = проверьте батарею!
 contraband-detected = обнаружена контрабанда!
 # BandaStation: modular_bandastation/translations/public/ru_emotes.toml
 clear = прочистить горло
+# machine draft
+is-firmly-in-place-ctrl-click-with = { CAPITALIZE(CASE($a1, "nom")) } прочно сидит на месте. Ctrl-ЛКМ пустой рукой, чтобы извлечь.

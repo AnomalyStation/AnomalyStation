@@ -574,3 +574,63 @@ obj-item-card-mining_point_card = карта передачи шахтёрски
     .ins = картой передачи шахтёрских очков
     .pre = карте передачи шахтёрских очков
     .gender = female
+# machine draft
+obj-item-card--desc = Делает всякое карточное.
+# machine draft
+obj-item-card-emag--desc = Это карта с магнитной полосой, подключённой к какой-то схеме.
+# machine draft
+obj-item-card-emag-battlecruiser--desc = Зловещая карта с координатами станции; если приложить её к консоли связи, она позволяет связаться на большом расстоянии с флотом Синдиката.
+# machine draft
+obj-item-card-emag-bluespace--desc = Это синяя карта с магнитной полосой, подключённой к какой-то схеме. Похоже, к ней прикреплён какой-то передатчик.
+# machine draft
+obj-item-card-emag-doorjack--desc = Известное как «дверной взломщик», это устройство — особый криптографический секвенсор, созданный для обхода кодов доступа шлюзов станции. Взламывает шлюзы самовосполняющимися зарядами.
+# machine draft
+obj-item-card-emag-halloween--desc = Это тыква с торчащим из неё криптографическим секвенсором.
+# machine draft
+obj-item-card-emagfake--desc = Это карта с магнитной полосой, подключённой к какой-то схеме. При внимательном осмотре видно, что это дешёвая подделка с логотипом «Donk Co.» на обороте.
+# machine draft
+obj-item-card-id-advanced-black-deathsquad--desc = ID-карта отряда смерти.
+# machine draft
+obj-item-card-id-advanced-cargo_gorilla--desc = Карта для удостоверения личности и определения доступа на станции. Удостоверение размером с гориллу для грузчика размером с гориллу.
+# machine draft
+obj-item-card-id-advanced-chameleon--desc = Продвинутая хамелеонская ID-карта. Проведите ею по другой ID-карте или по носящему её человеку, чтобы скопировать доступ. Особые магнитные свойства выталкивают её на передний план в бумажниках.
+# machine draft
+obj-item-card-id-advanced-chameleon-elite--desc = Крайне продвинутая хамелеонская ID-карта. Проведите ею по другой ID-карте или по носящему её человеку, чтобы скопировать доступ. Особые магнитные свойства выталкивают её на передний план в бумажниках, а встроенный топовый микрочип хранит неограниченное число кодов доступа.
+# machine draft
+obj-item-card-id-advanced-engioutpost--desc = Карта для удостоверения личности и определения доступа на станции. С уголка капает кровь. Фу.
+# machine draft
+obj-item-card-id-advanced-highlander--desc = Остаться должен только один!
+# machine draft
+obj-item-card-id-advanced-rainbow--desc = Радужная карта, пропагандирующая веселье в «деловом приличном» смысле!
+# machine draft
+obj-item-card-id-away--desc = Совершенно типовая идентификационная карта. Ей не помешало бы немного изюминки.
+# machine draft
+obj-item-card-id-away-dangerous_research--desc = Старая ID-карта с наклейкой «Исследователь».
+# machine draft
+obj-item-card-id-away-dangerous_research-head_occultist--desc = Старая ID-карта с наклейкой «Главный оккультист». Она измазана засохшей кровью.
+# machine draft
+obj-item-card-id-away-donk--desc = Пластиковая карта, удостоверяющая, что её носитель — сотрудник Donk Co. Внутри электронные чипы для связи со шлюзами и прочими машинами. Имени на ней нет.
+# machine draft
+obj-item-card-id-away-donk-boss--desc = Пластиковая карта, удостоверяющая, что её носитель — старший сотрудник Donk Co. Внутри электронные чипы для связи со шлюзами и прочими машинами. Имени на ней нет.
+# machine draft
+obj-item-card-id-away-old--desc = Совершенно типовая идентификационная карта. Ей не помешало бы немного изюминки.
+# machine draft
+obj-item-card-id-away-roroco--desc = Пластиковая карта, удостоверяющая, что её носитель — сотрудник RoroCo. Внутри электронные чипы для связи со шлюзами и прочими машинами. Имени на ней нет.
+# machine draft
+obj-item-card-id-away-roroco-boss--desc = Пластиковая карта, удостоверяющая, что её носитель — старший сотрудник RoroCo с расширенным доступом в охраняемые зоны. Внутри электронные чипы для связи со шлюзами и прочими машинами. Имени на ней нет.
+# machine draft
+obj-item-card-id-away-the_outlet--desc = Гражданская ID-карта старого образца с инициалами A.R. на обороте; кажется совсем новой, если не считать пыли.
+# machine draft
+obj-item-card-id-away-the_outlet-angry_assistant_manager--desc = Гражданская ID-карта старого образца с инициалами M.W. на обороте; слегка пахнет лавандой и выглядит изрядно потёртой.
+# machine draft
+obj-item-card-id-away-the_outlet-mad_manager--desc = Гражданская ID-карта старого образца с инициалами C.W. на обороте; спереди тонкий слой грязи и, похоже, крови.
+# machine draft
+obj-item-card-id-blue--desc = Карта для опознавания членов синей команды в CTF
+# machine draft
+obj-item-card-id-green--desc = Карта для опознавания членов зелёной команды в CTF
+# machine draft
+obj-item-card-id-red--desc = Карта для опознавания членов красной команды в CTF
+# machine draft
+obj-item-card-id-yellow--desc = Карта для опознавания членов жёлтой команды в CTF
+# machine draft
+obj-item-card-mining_point_card--desc = Маленькая многоразовая карта для перевода шахтёрских очков. Проведите по ней своей ID-картой, чтобы начать.

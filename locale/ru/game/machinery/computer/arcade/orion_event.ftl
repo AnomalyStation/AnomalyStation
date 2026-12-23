@@ -114,3 +114,19 @@ you-were-gunned-down-by-space-port = Вас расстреляла охрана 
 you-failed-to-raid-the-spaceport-you-2 = Вам не удалось ограбить космопорт! Вы потеряли { $a1 } Топлива и { $a2 } Еды, И { $a3 }, спасаясь бегством! ({ $a4 } топлива, { $a5 } еды, -Экипаж)
 # machine draft
 weewoo-weewoo-spaceport-security-en-rout = ВИУ-ВИУ! ВИУ-ВИУ! Охрана космопорта уже в пути!
+# machine draft
+something-slams-into-the-floor-around-lu = Что-то врезается в пол вокруг { CASE($a1, "gen") } — к счастью, не пробив его насквозь!
+# machine draft
+strange-reports-warn-of-changelings-infi = Тревожные сообщения предупреждают о генокрадах, проникающих в экипажи по пути на Орион...
+# machine draft
+the-changeling-bring-down-and-disembowel = { $a1 ->
+    [s] Генокрады валят
+   *[other] Генокрад валит
+    } { CASE($a3, "acc") } и { $a1 ->
+    [s] потрошат
+   *[other] потрошит
+    }, разбрызгивая кровь!
+# machine draft
+a-miniature-black-hole-suddenly-appears = Перед { CASE($a1, "ins") } внезапно появляется миниатюрная чёрная дыра и заживо пожирает { CASE($a2, "acc") }!
+# machine draft
+a-worker-at-the-port-is-inspired = {" "}Рабочий порта вдохновлён вашей решимостью и присоединяется к экипажу!

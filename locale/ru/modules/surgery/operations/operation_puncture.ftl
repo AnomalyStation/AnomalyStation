@@ -46,3 +46,7 @@ you-successfully-seal-some-of-the-blood = Вам удаётся запечата
 successfully-seals-some-of-the-blood-ves = { CAPITALIZE(CASE($a1, "nom")) } успешно закрывает часть кровеносных сосудов в { CASE($a2, "pre") } с помощью { CASE($a3, "gen") }!
 # machine draft
 successfully-seals-some-of-the-blood-ves-2 = { CAPITALIZE(CASE($a1, "nom")) } успешно запечатывает часть кровеносных сосудов { CASE($a2, "gen") }!
+# machine draft
+successfully-realigns-the-last-of-the-to = { CAPITALIZE(CASE($a1, "nom")) } успешно сопоставляет последние разорванные кровеносные сосуды ({ $a2 }) с помощью { CASE($a3, "gen") }!
+# machine draft
+successfully-seals-the-last-of-the-ruptu = { CAPITALIZE(CASE($a1, "nom")) } успешно запечатывает последние лопнувшие кровеносные сосуды ({ $a2 }) с помощью { CASE($a3, "gen") }!

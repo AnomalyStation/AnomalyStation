@@ -18,3 +18,7 @@ error-launchpad-not-responding-check-lau = ОШИБКА: стартовая пл
 are-you-sure = Вы уверены?
 # machine draft
 unlink-launchpad = Отвязать стартовую площадку
+# machine draft
+error-launchpad-not-operative-make-sure = ОШИБКА: стартовая площадка не работает. Убедитесь, что она готова и запитана.
+# machine draft
+error-launchpad-not-operative-heavy-area = ОШИБКА: стартовая площадка не работает. Мощное экранирование зоны делает телепортацию невозможной.

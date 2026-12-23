@@ -112,3 +112,21 @@ grinds-nutriments-into = Измельчает питательные вещес�
 juices-into = Соки в:
 # machine draft
 distills-into = Перегоняется в:
+# machine draft
+nutrients-2 = Питательные вещества: { $a1 }
+# machine draft
+graft = Прививка: { $a1 }
+# machine draft
+seconds = { $a1 } сек.
+# machine draft
+chance-to-grow-by = Шанс { $a1 }% вырасти на { $a2 }
+# machine draft
+chance-to-grow-by-every-seconds = Шанс { $a1 }% вырасти на { $a2 } каждые { $a3 } сек.
+# machine draft
+genes = Гены: { $a1 }
+# machine draft
+contents = Содержимое: { $a1 }
+# machine draft
+second = { $a1 } сек.
+# machine draft
+minute = { $a1 } мин.{ $a3 }

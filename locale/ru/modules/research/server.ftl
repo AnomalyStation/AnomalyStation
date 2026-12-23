@@ -40,3 +40,5 @@ there-are-wire-connected-to-you-start = К { CASE($a2, "dat") } подключе
 you-cut-the-final-wire-and-remove = Вы перерезаете последний провод и снимаете { CASE($a1, "acc") }.
 # machine draft
 you-delicately-cut-the-wire-wire-left = Вы аккуратно перерезаете провод. Осталось проводов: { $a1 }...
+# machine draft
+the-front-panel-is-closed-you-can = Передняя панель закрыта. Видны углубления, в которых могут быть <b>винты</b>.

@@ -28,3 +28,5 @@ causing-you-to-start-fidgeting = что заставляет вас нервни
 causing-you-to-start-stuttering = что заставляет вас заикаться!
 # BandaStation: code/datums/quirks/negative_quirks/social_anxiety.dm
 causing-you-to-freeze-up = что заставляет вас застыть на месте!
+# machine draft
+you-feel-self-conscious-and-stop-talking = Вы смущаетесь и замолкаете. Вам нужна минутка, чтобы прийти в себя!

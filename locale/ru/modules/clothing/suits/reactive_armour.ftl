@@ -69,3 +69,7 @@ the-reactive-armor-malfunctions-calling = Реактивная броня даё
 youve-been-struck-by-lightning = Вас поразила молния!
 # machine draft
 youve-been-struck-by-an-arc-of = Вас ударила дуга молнии!
+# machine draft
+you-insert-into-the-chest-plate-and = Вы вставляете { CASE($a1, "acc") } в нагрудную пластину, и броня с тихим гулом оживает.
+# machine draft
+the-reactive-armor-interposes-matter-fro = Реактивная броня помещает материю из другого мира между { CASE($a1, "ins") } и { $a2 }!

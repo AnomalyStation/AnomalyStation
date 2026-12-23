@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_gorilla_gorilla;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class mob_living_basic_gorilla : mob_living_basic
         object dot = await base.examine(user, __extra);
         if (!HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FITNESS))
             return dot;
-        Dm.append(ref dot, span_notice("This animal appears to be in peak physical condition and yet it has probably never worked out a day in its life. The untapped potential is almost frightening."));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_animal_appears_to_be_in_peak)));
         return dot;
     }
 

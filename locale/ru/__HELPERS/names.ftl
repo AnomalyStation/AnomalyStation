@@ -38,3 +38,5 @@ a-blood-filter = кровяной фильтр
 a-rolling-pin = скалка
 # machine draft
 a-rust-scraper = скребок для ржавчины
+# machine draft
+something-but-the-gods-didnt-set-this = что-то... но боги это неправильно настроили (пожалуйста, сообщите об этой ошибке)

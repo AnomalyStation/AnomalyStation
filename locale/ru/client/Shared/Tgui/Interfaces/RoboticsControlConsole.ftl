@@ -28,3 +28,7 @@ master-ai = Главный ИИ
 none = Нет
 # machine draft
 no-drone-units-detected-within-access-pa = Дроны в пределах параметров доступа не обнаружены
+# machine draft
+cyborgs = Киборги ({ $a1 })
+# machine draft
+drones = Дроны ({ $a1 })

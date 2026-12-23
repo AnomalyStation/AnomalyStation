@@ -22,3 +22,5 @@ error-the-part-outlet-is-obstructed = Ошибка! Выходное отвер�
 the-fabrication-of-is-now-complete = Изготовление { CASE($a1, "gen") } завершено.
 # machine draft
 is-currently-processing-please-wait-unti = { CAPITALIZE(CASE($a1, "nom")) } сейчас обрабатывает! Подождите до завершения.
+# machine draft
+its-trying-to-dispense-the-fabricated-bu = Идёт попытка выдать изготовленную деталь «{ $a1 }», но выход заблокирован.

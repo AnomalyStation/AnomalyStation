@@ -28,3 +28,5 @@ the-is-aligned-with = { CAPITALIZE(CASE($a1, "nom")) } выровнен с { CAS
 the = этот{" "}
 # BandaStation: code/modules/mafia/roles/roles.dm
 wins-when-they = { $a1 } выигрывает, если { $a2 }
+# machine draft
+it-is-revealed-that-the-true-role = <span class='big bold notice'>Раскрыта истинная роль { CASE($a1, "gen") }: { $a3 }!</span>

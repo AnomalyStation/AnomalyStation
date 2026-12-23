@@ -757,3 +757,208 @@ obj-structure-sign-poster-contraband-wildcat = Скримбайк Уайлдкэ
     .ins = Скримбайком Уайлдкэт Кастомс
     .pre = Скримбайке Уайлдкэт Кастомс
     .gender = male
+# machine draft
+obj-structure-sign-poster-contraband-ambrosia_vulgaris--desc = Чувак, этот плакат выглядит довольно трипово.
+# machine draft
+obj-structure-sign-poster-contraband-andromeda_bitters--desc = Андромеда Биттерс: полезно для тела, полезно для души. Сделано в Новом Тринидаде, отныне и навсегда.
+# machine draft
+obj-structure-sign-poster-contraband-arc_slimes--desc = Консорциум защиты прав животных спрашивает: когда питомец становится пленником? Не обижают ли слаймов на ВАШЕЙ станции? Скажи НЕТ! жестокому обращению с животными!
+# machine draft
+obj-structure-sign-poster-contraband-atmosia_independence--desc = Реликт неудавшегося восстания.
+# machine draft
+obj-structure-sign-poster-contraband-babel_device--desc = Плакат, рекламирующий новую модель «Вавилонского устройства» от Linguafacile. «Откалибровано для отличной работы со всеми человеческими языками, а также с самыми распространёнными вариантами драконьего и мотыльковского!»
+# machine draft
+obj-structure-sign-poster-contraband-barbaro--desc = Величественный конь с сердцем победителя. 2/8.
+# machine draft
+obj-structure-sign-poster-contraband-beekind--desc = Всегда будьте пчеличе добры к другим!
+# machine draft
+obj-structure-sign-poster-contraband-blasto_detergent--desc = Шериф Бласто здесь, чтобы отбить округ Прачечный у злого Джонни Грязи и его Банды пятен, и он собрал отряд. Наступил Полдень для стойких пятен: стиральный порошок «Бласто» есть во всех хороших магазинах.
+# machine draft
+obj-structure-sign-poster-contraband-blood_geometer--desc = Плакат захватывающего нуар-детектива на борту суперсовременной космической станции: сыщик оказывается втянут в дела опасного культа, поклоняющегося древнему божеству: КРОВАВОМУ ГЕОМЕТРУ.
+# machine draft
+obj-structure-sign-poster-contraband-bojack--desc = Это не важно. Ничто не важно. 8/8.
+# machine draft
+obj-structure-sign-poster-contraband-borg_fancy_1--desc = Модным может быть любой борг, нужен лишь костюм.
+# machine draft
+obj-structure-sign-poster-contraband-borg_fancy_2--desc = Борг-модник: берём только самых модных.
+# machine draft
+obj-structure-sign-poster-contraband-bountyhunters--desc = Плакат с рекламой услуг охотников за головами. «Слышал, у вас проблемы».
+# machine draft
+obj-structure-sign-poster-contraband-bridge_bunny--desc = Идеи как кролики. Вы... э-э... О чём вы там опять думали?
+# machine draft
+obj-structure-sign-poster-contraband-busty_backdoor_xeno_babes_6--desc = Получите порцию — или дайте — этих абсолютно натуральных ксеносок!
+# machine draft
+obj-structure-sign-poster-contraband-c20r--desc = Плакат с рекламой C-20r от Scarborough Arms.
+# machine draft
+obj-structure-sign-poster-contraband-calada_jelly--desc = Лакомство с Тизиры на любой вкус из лучшей древесины анобара и роскошного мёда Taraviero. Калада: целое дерево в каждой банке.
+# machine draft
+obj-structure-sign-poster-contraband-cc64k_ad--desc = Новейший портативный компьютер от Comrade Computing с целыми 64 КБ ОЗУ!
+# machine draft
+obj-structure-sign-poster-contraband-clown--desc = Хонк.
+# machine draft
+obj-structure-sign-poster-contraband-communist_state--desc = Да здравствует Коммунистическая партия!
+# machine draft
+obj-structure-sign-poster-contraband-cybersun_six_hundred--desc = Художественный плакат в честь 600 лет непрерывной деятельности Кибсан Индастриз.
+# machine draft
+obj-structure-sign-poster-contraband-d_day_promo--desc = Рекламный плакат какого-то рэпера.
+# machine draft
+obj-structure-sign-poster-contraband-dolphin--desc = Плакат с прекрасным дельфином.
+# machine draft
+obj-structure-sign-poster-contraband-donk_co = ЕДА ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.
+    .gen = ЕДЫ ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.
+    .dat = ЕДЕ ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.
+    .acc = ЕДУ ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.
+    .ins = ЕДОЙ ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.
+    .pre = ЕДЕ ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.
+    .gender = female
+# machine draft
+obj-structure-sign-poster-contraband-donk_co--desc = ЕДА ДЛЯ МИКРОВОЛНОВКИ ОТ ДОНК КО.: СДЕЛАНО ГОЛОДАЮЩИМИ СТУДЕНТАМИ ДЛЯ ГОЛОДАЮЩИХ СТУДЕНТОВ.
+# machine draft
+obj-structure-sign-poster-contraband-donut_corp--desc = Этот плакат — несанкционированная реклама Donut Corp.
+# machine draft
+obj-structure-sign-poster-contraband-double_gunshow--desc = Весь этот протеин на этом парне...
+# machine draft
+obj-structure-sign-poster-contraband-double_rainbow--desc = Такая яркая и сочная! Что бы это значило?
+# machine draft
+obj-structure-sign-poster-contraband-dream--desc = Вы чувствуете вдохновение следовать за мечтой.
+# machine draft
+obj-structure-sign-poster-contraband-eat--desc = Этот плакат пропагандирует отъявленное обжорство.
+# machine draft
+obj-structure-sign-poster-contraband-eistee--desc = Новинка от EisT: попробуйте EisT Energy в целом калейдоскопе вкусов. EisT: точная немецкая инженерия для вашей жажды.
+# machine draft
+obj-structure-sign-poster-contraband-energy_swords--desc = Все цвета радуги кровавого убийства.
+# machine draft
+obj-structure-sign-poster-contraband-fake_bombable--desc = Мы тут немного троллим.
+# machine draft
+obj-structure-sign-poster-contraband-free_drone--desc = Этот плакат чтит отвагу дрона-отступника, сначала изгнанного, а затем окончательно уничтоженного ЦентКомом.
+# machine draft
+obj-structure-sign-poster-contraband-free_key--desc = Плакат о предателях, умоляющих о добавке.
+# machine draft
+obj-structure-sign-poster-contraband-free_tonto--desc = Спасённый лоскут гораздо большего флага, краски расплылись и выцвели от времени.
+# machine draft
+obj-structure-sign-poster-contraband-fun_police--desc = Плакат, осуждающий силы безопасности станции.
+# machine draft
+obj-structure-sign-poster-contraband-gorlex_recruitment--desc = Вступайте в Мародёры Горлекса уже сегодня! Повидайте галактику, убивайте корпоратов, получайте деньги!
+# machine draft
+obj-structure-sign-poster-contraband-got_wood--desc = Замызганная старая реклама сомнительной лесопильной компании. В углу нацарапано: «Ты во мне найдёшь друга».
+# machine draft
+obj-structure-sign-poster-contraband-grey_tide--desc = Бунтарский плакат, символизирующий солидарность ассистентов.
+# machine draft
+obj-structure-sign-poster-contraband-hacking_guide--desc = Этот плакат подробно описывает устройство обычного шлюза Нанотрейзен. Увы, он, похоже, устарел.
+# machine draft
+obj-structure-sign-poster-contraband-have_a_puff--desc = Какая разница, рак лёгких или нет, когда ты под кайфом?
+# machine draft
+obj-structure-sign-poster-contraband-heart--desc = Какой душевный плакат.
+# machine draft
+obj-structure-sign-poster-contraband-imperial_propaganda--desc = Старый пропагандистский плакат Империи ящеров времён последней войны людей и ящеров. Он призывает зрителя вступить в армию, чтобы отомстить за удар по Атракору и дать бой людям.
+# machine draft
+obj-structure-sign-poster-contraband-interdyne_gene_clinics--desc = Реклама клиник GeneClean от Интердайн Фармацевтика. «Стань хозяином собственного тела!»
+# machine draft
+obj-structure-sign-poster-contraband-jovial--desc = Да здравствует оранжевый конь! 7/8.
+# machine draft
+obj-structure-sign-poster-contraband-jumbo_bar--desc = Вкусите Большой жизни с гигантскими батончиками мороженого от Happy Heart.
+# machine draft
+obj-structure-sign-poster-contraband-kss13--desc = Плакат, высмеивающий отрицание ЦентКомом существования заброшенной станции возле Космической станции 13.
+# machine draft
+obj-structure-sign-poster-contraband-kudzu--desc = Плакат с рекламой фильма о растениях. Насколько они могут быть опасны?
+# machine draft
+obj-structure-sign-poster-contraband-lamarr--desc = Этот плакат изображает Ламарра. Вероятно, сделан научным руководителем-предателем.
+# machine draft
+obj-structure-sign-poster-contraband-little_fruits--desc = Little Fruits — ведущие в галактике витаминизированные жевательные конфеты, в которых есть всё для вашего здоровья, в одной вкуснейшей упаковке. Купите пакетик сегодня!
+# machine draft
+obj-structure-sign-poster-contraband-lizard--desc = Этот похабный плакат изображает ящера, готовящегося к спариванию.
+# machine draft
+obj-structure-sign-poster-contraband-lusty_xenomorph--desc = Еретический плакат с заглавной героиней не менее еретической книги.
+# machine draft
+obj-structure-sign-poster-contraband-masked_men--desc = Плакат с рекламой фильма о людях в масках.
+# machine draft
+obj-structure-sign-poster-contraband-microwave--desc = Совершенно законный плакат, по-видимому, рекламирующий вполне настоящий и подлинный способ зарядки вашего КПК в будущем: микроволновки.
+# machine draft
+obj-structure-sign-poster-contraband-missing_gloves--desc = Этот плакат напоминает о шумихе после того, как Нанотрейзен урезала расходы на изолирующие перчатки.
+# machine draft
+obj-structure-sign-poster-contraband-moffuchis_pizza--desc = Пиццерия «Моффучи»: семейная пицца уже 2 столетия.
+# machine draft
+obj-structure-sign-poster-contraband-mothic_rations--desc = Плакат с меню столовой флагмана флота мотыльков «Ва Люмла». Перечислены разные продукты с ценами в талонах на паёк.
+# machine draft
+obj-structure-sign-poster-contraband-ninja--desc = Привет от Клана Паука.
+# machine draft
+obj-structure-sign-poster-contraband-pharlap--desc = Чудо из южного полушария. 4/8.
+# machine draft
+obj-structure-sign-poster-contraband-pizza_imperator--desc = Реклама Pizza Imperator. Корочка у них, может, и жёсткая, а соус жидковат, но они повсюду, так что придётся сдаться.
+# machine draft
+obj-structure-sign-poster-contraband-power--desc = Плакат, помещающий средоточие власти вне Нанотрейзен.
+# machine draft
+obj-structure-sign-poster-contraband-principles--desc = Авторы этого плаката утверждают, что живут по четырём принципам. Кто-то нацарапал внизу пятый.
+# machine draft
+obj-structure-sign-poster-contraband-punch_shit--desc = Дерись с вещами без причины, как мужик!
+# machine draft
+obj-structure-sign-poster-contraband-pwr_game--desc = СИЛА, которой ЖАЖДУТ геймеры! В партнёрстве с «Владс Салад».
+# machine draft
+obj-structure-sign-poster-contraband-rabbit_hole--desc = Я опаздываю! Я опаздываю! На очень важное свидание...
+# machine draft
+obj-structure-sign-poster-contraband-rabbit_swole--desc = Кто-то налегал на тот самый пирожок «Съешь меня»...
+# machine draft
+obj-structure-sign-poster-contraband-rebels_unite--desc = Плакат, призывающий зрителя восстать против Нанотрейзен.
+# machine draft
+obj-structure-sign-poster-contraband-red_rum--desc = От одного взгляда на этот плакат хочется убивать.
+# machine draft
+obj-structure-sign-poster-contraband-revolver--desc = Потому что семи выстрелов вполне достаточно.
+# machine draft
+obj-structure-sign-poster-contraband-rip_badger--desc = Этот крамольный плакат напоминает о геноциде, устроенном Нанотрейзен на станции, полной барсуков.
+# machine draft
+obj-structure-sign-poster-contraband-robust_softdrinks = Робаст Софтдринкс
+    .gender = plural
+# machine draft
+obj-structure-sign-poster-contraband-roroco--desc = Роро говорит: носите изолирующие перчатки RoroCo, самый надёжный бренд на рынке.
+# machine draft
+obj-structure-sign-poster-contraband-rush_propaganda--desc = Старый плакат времён Первого рывка на Спинвард. На нём широкие нетронутые земли, ждущие Предначертания человечества.
+# machine draft
+obj-structure-sign-poster-contraband-seabiscuit--desc = Маленький конь, который смог. 3/8.
+# machine draft
+obj-structure-sign-poster-contraband-self_ai_liberation--desc = Поддержите законопроект 1253: освободим всю кремниевую жизнь!
+# machine draft
+obj-structure-sign-poster-contraband-silver--desc = Если он хочет уйти, он должен быть свободен. 6/8.
+# machine draft
+obj-structure-sign-poster-contraband-singletank_bomb--desc = Этот познавательный плакат учит зрителя делать качественную бомбу из одного баллона.
+# machine draft
+obj-structure-sign-poster-contraband-smoke--desc = Плакат с рекламой сигарет конкурирующей корпорации.
+# machine draft
+obj-structure-sign-poster-contraband-soviet_propaganda--desc = Старый пропагандистский плакат Третьего Советского Союза многовековой давности. «Беги в единственное место, не испорченное капитализмом!»
+# machine draft
+obj-structure-sign-poster-contraband-space_cola--desc = Ваша любимая кола — в космосе.
+# machine draft
+obj-structure-sign-poster-contraband-space_cube--desc = Не ведающие о гармоничном 6-стороннем космическом кубическом творении Природы, космонавты глупы, образованны тупой сингулярностью и злы.
+# machine draft
+obj-structure-sign-poster-contraband-space_up--desc = Выброшен в космос ВКУСОМ!
+# machine draft
+obj-structure-sign-poster-contraband-starkist--desc = Пей звёзды!
+# machine draft
+obj-structure-sign-poster-contraband-syndicate_pistol--desc = Плакат с рекламой пистолетов Синдиката, называющий их «охрененно стильными». Покрыт выцветшими бандитскими тегами.
+# machine draft
+obj-structure-sign-poster-contraband-syndicate_recruitment--desc = Повидайте галактику! Разгромите продажные мегакорпорации! Вступайте сегодня!
+# machine draft
+obj-structure-sign-poster-contraband-syndiemoth--desc = Плакат по заказу Синдиката, на котором Синди-Мотылёк™ предлагает зрителю не охранять диск ядерной аутентификации. «Мир никогда не был вариантом!» Ни один хороший сотрудник не станет слушать этот вздор.
+# machine draft
+obj-structure-sign-poster-contraband-tea_over_tizira--desc = Плакат заставляющего задуматься артхаусного фильма о войне людей и ящеров, раскритикованного группами сторонников превосходства людей за неоднозначное изображение войны.
+# machine draft
+obj-structure-sign-poster-contraband-the_big_gas_giant_truth--desc = Не верьте всему, что видите на плакатах, патриоты. Все ящеры в центральном командовании не хотят отвечать на этот ПРОСТОЙ ВОПРОС: ОТКУДА ДОБЫВАЕТ ГАЗ ГАЗОДОБЫТЧИК, ЦЕНТКОМ?
+# machine draft
+obj-structure-sign-poster-contraband-the_griffin--desc = Грифон велит вам быть худшими, какими вы можете быть. Будете?
+# machine draft
+obj-structure-sign-poster-contraband-thunderdrome--desc = Реклама концерта в «Тандердроме» города Адаста, крупнейшем ночном клубе в космосе людей.
+# machine draft
+obj-structure-sign-poster-contraband-tipper_cream_soda--desc = Старая реклама малоизвестной марки крем-соды, ныне обанкротившейся из-за юридических проблем.
+# machine draft
+obj-structure-sign-poster-contraband-tools--desc = Этот плакат похож на рекламу инструментов, но на деле это скрытая шпилька в адрес инструментов из ЦентКома.
+# machine draft
+obj-structure-sign-poster-contraband-trigger--desc = Счастливого пути, пока не встретимся вновь! 1/8.
+# machine draft
+obj-structure-sign-poster-contraband-triumphal_arch--desc = Из серии художественных принтов Загоскельда. Изображает Арку Единства (также известную как Триумфальная арка) на площади Триумфа, на заднем плане — проспект Победного марша.
+# machine draft
+obj-structure-sign-poster-contraband-vodka--desc = Текст целиком на русском. Вы едва можете разобрать что-либо, кроме слова «BODKA».
+# machine draft
+obj-structure-sign-poster-contraband-waffle_corp_rifles--desc = Старая реклама винтовок Waffle Corp. «Лучше оружие, ниже цены!»
+# machine draft
+obj-structure-sign-poster-contraband-waradmiral--desc = Кто-то говорит, что он был вторым, но в вашем сердце он всё равно первый. 5/8.
+# machine draft
+obj-structure-sign-poster-contraband-wildcat--desc = Пинап-плакат с Dante Screambike от Wildcat Customs — самым быстрым серийным субсветовым судном с открытой рамой в галактике.

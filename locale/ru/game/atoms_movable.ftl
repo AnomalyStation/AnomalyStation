@@ -20,3 +20,7 @@ you-forcefully-push-against = Вы с силой давите на { CASE($a1, "
 crushes-past = { CAPITALIZE(CASE($a1, "nom")) } протискивается мимо { CASE($a2, "gen") }!
 # machine draft
 you-crush = Вы давите { CASE($a1, "acc") }!
+# machine draft
+incapable-of-flight = { CAPITALIZE(CASE($a1, "nom")) } не может летать.
+# machine draft
+has-no-factions-left-to-remove = У { CASE($a1, "gen") } не осталось фракций для удаления!

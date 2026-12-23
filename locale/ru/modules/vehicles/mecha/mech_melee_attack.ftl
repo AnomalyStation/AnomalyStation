@@ -26,3 +26,5 @@ you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
 you-hear-a-sickening-sound-of-flesh = Вы слышите тошнотворный звук плоти, { $a1 } плоть!
 # BandaStation: code/datums/martial/cqc.dm
 you-2 = Вы { $a1 } { $a2 }!
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }!

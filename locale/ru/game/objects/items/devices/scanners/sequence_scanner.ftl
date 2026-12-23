@@ -39,3 +39,5 @@ subject-s-dna-sequence-has-been-saved = Последовательность Д�
 analyze-potential = Анализ потенциала
 # machine draft
 sequence-analyzer = Анализатор последовательностей
+# machine draft
+use-primary-attack-to-scan-mutations-sec = ЛКМ — сканировать мутации, ПКМ — сканировать генетический состав

@@ -40,3 +40,9 @@ youve-been-awarded-mining-points-for-dis = Вам начислено { $a1 } { $
     } добычи за обнаружение рудного жерла.
 # machine draft
 this-vent-was-first-discovered-by = {"\u000A"}Эта вентиляция впервые обнаружена: { $a1 }.
+# machine draft
+you-cant-quite-find-the-weakpoint-of = Вы никак не можете найти слабое место { CASE($a1, "gen") }... Возможно, сначала нужно его просканировать?
+# machine draft
+you-start-striking-with-your-golems-fist = Вы начинаете бить { CASE($a1, "acc") } големским кулаком, пытаясь выколотить валун...
+# machine draft
+creaks-and-groans-as-the-mining-attempt = { CAPITALIZE(CASE($a1, "nom")) } скрипит и стонет: добыча не удалась, и жерло снова закрывается.

@@ -27,3 +27,7 @@ partially-repairs-with = { CAPITALIZE(CASE($a1, "nom")) } частично чи�
 you-partially-repair-with = Вы частично чините { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
 # machine draft
 you-failed-to-repair-with = Вам не удалось починить { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }!
+# machine draft
+fully-repairs-with-causing-its-warning-l = { CAPITALIZE(CASE($a1, "nom")) } полностью чинит { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }, и предупреждающий индикатор перестаёт мигать.
+# machine draft
+you-fully-repair-with-causing-its-warnin = Вы полностью чините { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }, и предупреждающий индикатор перестаёт мигать.

@@ -24,3 +24,25 @@ you-have-ooc-muted = У вас отключён OOC.
 ooc-2 = OOC:</span> <EM>{ $a1 }{ $a2 }:</EM> <span class='message linkify'>{ $a3 }
 # machine draft
 ooc-3 = OOC:</span> <EM>{ $a1 }:</EM> <span class='message linkify'>{ $a2 }
+# machine draft
+failed-to-send-your-ooc-message-you = Не удалось отправить ваше OOC-сообщение. Вы пытались отправить следующее сообщение:{"\u000A"}{ $a1 }
+# machine draft
+you-have-been-banned-from-ooc = Вам запрещён доступ в OOC.
+# machine draft
+your-message-looks-like-it-was-meant = Ваше сообщение "{ $a1 }" похоже на внутриигровое общение. Отправить его в OOC?
+# machine draft
+the-message-of-the-day-has-not = Сообщение дня не задано.
+# machine draft
+there-are-no-other-players-you-can = Нет других игроков, которых вы могли бы игнорировать!
+# machine draft
+you-are-already-ignoring = Вы уже игнорируете { $a1 }!
+# machine draft
+you-are-now-ignoring-on-the-ooc = Теперь вы игнорируете { $a1 } в канале OOC.
+# machine draft
+you-havent-ignored-any-players = Вы никого не игнорируете!
+# machine draft
+you-are-not-ignoring = Вы не игнорируете { $a1 }!
+# machine draft
+you-are-no-longer-ignoring-on-the = Вы больше не игнорируете { $a1 } в канале OOC.
+# machine draft
+there-are-no-admin-notices-at-the = Сейчас нет объявлений администрации.

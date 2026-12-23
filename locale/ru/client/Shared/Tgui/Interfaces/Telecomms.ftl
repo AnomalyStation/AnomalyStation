@@ -44,3 +44,7 @@ add-machine = Добавить машину
 link = Связать
 # machine draft
 flush = Очистить
+# machine draft
+khz = { $a1 } кГц
+# machine draft
+current-buffer = Текущий буфер: { $a1 }

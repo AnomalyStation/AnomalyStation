@@ -94,3 +94,11 @@ reset-tasking-index = Сбросить индекс задач
 reset-2 = Сброс
 # machine draft
 new = Новое
+# machine draft
+floppy-drive-tasks = дискета (задач: { $a1 })
+# machine draft
+edit = Изменить: { $a1 }
+# machine draft
+tiles = КЛЕТОК: { $a1 }
+# machine draft
+for-second = ...на { $a1 } с...

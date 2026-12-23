@@ -56,3 +56,9 @@ knocks-the-absolute-bajeezus-out-of-util = { CAPITALIZE(CASE($a1, "nom")) } по
 you-have-the-absolute-bajeezus-knocked-o = Из вас полностью выбивают всю дурь ударом от { CASE($a1, "gen") }!!!
 # BandaStation: code/datums/martial/boxing.dm
 you-knock-the-absolute-bajeezus-out-of = Вы полностью выбиваете всю дурь из { CASE($a1, "gen") } своим ужасающим { $a2 }{ $a3 }!!!
+# machine draft
+you-focus-on-your-form-visualizing-how = <b><i>Вы сосредотачиваетесь на стойке, представляя, как лучше всего нанести удар.</i></b>
+# machine draft
+your-boxing-abilities-are-only-able-to = <b><i>Ваши боксёрские навыки можно применять только против других боксёров.</i></b>
+# machine draft
+you-focus-on-your-fists-you-focus = <b><i>Вы сосредотачиваетесь на кулаках. Вы сосредотачиваетесь на приключении. Вы сосредотачиваетесь на охоте.</i></b>

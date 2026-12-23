@@ -241,3 +241,5 @@ alongside-gain-the-ability-to-speak = Вместе с { $a1 }, { $a2 } так ж
 foreign-speaker = Иностраннцы
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 may-not-speak-but-they-can-speak = { $a1 } не могут говорить на { $a2 }, но зато знают { $a3 }.
+# machine draft
+are-more-resistant-to-slashing-and-stabb = { $a1 } лучше противостоят режущим и колющим ударам, но более уязвимы к дробящим.

@@ -34,3 +34,9 @@ none = Нет
 bolted = Заблокировано
 # machine draft
 unbolted = Разблокировано
+# machine draft
+bet-cr = Ставка { $a1 } кр.
+# machine draft
+cr-on = { $a1 } кр. на { $a2 }
+# machine draft
+house-balance = Баланс казино: { $a1 }

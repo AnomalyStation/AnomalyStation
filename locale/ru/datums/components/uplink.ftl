@@ -12,3 +12,7 @@ how-many-raw-telecrystals-to-buy = Сколько необработанных �
 buy-raw-tc = Купить сырые ТК
 # machine draft
 the-computer-softly-beeps = Компьютер тихо пищит.
+# machine draft
+as-you-whisper-the-code-into-your = Когда вы шепчете код в гарнитуру, в ушах раздаётся мягкий звон.
+# machine draft
+your-pen-makes-a-clicking-noise-before = Ваша ручка щёлкает и быстро поворачивается обратно на 0 градусов!

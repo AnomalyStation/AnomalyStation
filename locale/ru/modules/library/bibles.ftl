@@ -50,3 +50,7 @@ you-try-to-open-the-book-and = Вы пытаетесь открыть книгу
 your-name-appears-on-the-inside-cover = Ваше имя появляется на внутренней стороне обложки, написанное кровью.
 # machine draft
 the-name-is-written-in-blood-inside = Имя { CAPITALIZE(CASE($a1, "nom")) } написано кровью на внутренней стороне обложки.
+# machine draft
+is-offering-self-to-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } приносит себя в жертву: { $a3 }! Похоже на попытку самоубийства!
+# machine draft
+must-be-bound = нужно переплести!

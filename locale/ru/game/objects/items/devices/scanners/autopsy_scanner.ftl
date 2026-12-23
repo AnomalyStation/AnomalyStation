@@ -102,3 +102,5 @@ symptoms = <b>Симптомы:</b></br>
 coroners-notes = <b>Заметки патологоанатома:</b>
 # machine draft
 report-printed = отчёт напечатан
+# machine draft
+error-cannot-scan-live-cadavers-procure = ОШИБКА! НЕВОЗМОЖНО СКАНИРОВАТЬ ЖИВЫЕ ТРУПЫ. ДОСТАНЬТЕ АНАЛИЗАТОР ЗДОРОВЬЯ ИЛИ УСТРАНИТЕ ПАЦИЕНТА.

@@ -36,3 +36,11 @@ the-slimey-starch-seeps-into-painfully-d = Слизистый крахмал п�
 the-slimey-starch-seeps-into-painfully-d-2 = Слизистый крахмал просачивается в { CASE($a1, "acc") }, болезненно иссушая его и впитывая часть крови.
 # machine draft
 the-slimey-starch-seeps-into-spiking-you = Слизистый крахмал просачивается в { CASE($a1, "acc") }, пронзая вас сильной болью! Это, вероятно, была не лучшая идея...
+# machine draft
+the-hot-oil-splatters-about-as-touches = Горячее масло брызжет во все стороны, когда { CASE($a1, "nom") } касается его. Похоже, тут слишком полно, чтобы нормально готовить!
+# machine draft
+you-cant-get-the-scent-of-garlic = Вы никак не можете избавиться от запаха чеснока в носу! Вы едва соображаете...
+# machine draft
+the-flour-seeps-into-painfully-drying-it = Мука проникает в { CASE($a1, "acc") }, болезненно высушивая рану и впитывая часть крови.
+# machine draft
+the-flour-seeps-into-painfully-drying-so = Мука проникает в { CASE($a1, "acc") }, болезненно подсушивая рану и впитывая немного крови.

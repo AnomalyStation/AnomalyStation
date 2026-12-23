@@ -50,3 +50,5 @@ s-eyes-snap-open-as-they-are = Глаза { CASE($a1, "gen") } распахив�
     } от толчка!
 # machine draft
 you-end-your-dream-projection-and-return = Вы прекращаете проекцию сна и возвращаетесь в своё тело.
+# machine draft
+it-is-the-duty-of-the-shepherd = Долг пастыря — направлять тех, кто не может найти свой путь...

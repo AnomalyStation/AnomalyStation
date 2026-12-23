@@ -526,3 +526,103 @@ obj-item-stock_parts-water_recycler = рециркулятор воды
     .ins = рециркулятором воды
     .pre = рециркуляторе воды
     .gender = male
+# machine draft
+obj-item-stock_parts--desc = Что?
+# machine draft
+obj-item-stock_parts-capacitor--desc = Базовый конденсатор, применяемый при сборке различных устройств.
+# machine draft
+obj-item-stock_parts-capacitor-adv--desc = Улучшенный конденсатор, применяемый при сборке различных устройств.
+# machine draft
+obj-item-stock_parts-capacitor-quadratic--desc = Ёмкий конденсатор, применяемый при сборке различных устройств.
+# machine draft
+obj-item-stock_parts-capacitor-super--desc = Сверхъёмкий конденсатор, применяемый при сборке различных устройств.
+# machine draft
+obj-item-stock_parts-card_reader--desc = Небольшой считыватель магнитных карт для устройств, принимающих и передающих голокредиты.
+# machine draft
+obj-item-stock_parts-matter_bin--desc = Ёмкость для хранения сжатой материи, ожидающей восстановления.
+# machine draft
+obj-item-stock_parts-matter_bin-adv--desc = Ёмкость для хранения сжатой материи, ожидающей восстановления.
+# machine draft
+obj-item-stock_parts-matter_bin-bluespace--desc = Ёмкость для хранения сжатой материи, ожидающей восстановления.
+# machine draft
+obj-item-stock_parts-matter_bin-super--desc = Ёмкость для хранения сжатой материи, ожидающей восстановления.
+# machine draft
+obj-item-stock_parts-micro_laser--desc = Крошечный лазер, применяемый в некоторых устройствах.
+# machine draft
+obj-item-stock_parts-micro_laser-high--desc = Крошечный лазер, применяемый в некоторых устройствах.
+# machine draft
+obj-item-stock_parts-micro_laser-quadultra--desc = Крошечный лазер, применяемый в некоторых устройствах.
+# machine draft
+obj-item-stock_parts-micro_laser-ultra--desc = Крошечный лазер, применяемый в некоторых устройствах.
+# machine draft
+obj-item-stock_parts-power_store-battery--desc = Набор перезаряжаемых электрохимических элементов, соединённых вместе, чтобы вмещать намного больше энергии, чем обычная батарейка.
+# machine draft
+obj-item-stock_parts-power_store-battery-bluespace--desc = Перезаряжаемый трансмерный мегаэлемент питания.
+# machine draft
+obj-item-stock_parts-power_store-battery-crap--desc = Плазменный верх не переплюнуть.
+# machine draft
+obj-item-stock_parts-power_store-battery-infinite--desc = Трансмерный мегаэлемент с неисчерпаемой ёмкостью.
+# machine draft
+obj-item-stock_parts-power_store-battery-upgraded--desc = Аккумулятор с чуть большей ёмкостью, чем обычно!
+# machine draft
+obj-item-stock_parts-power_store-cell--desc = Перезаряжаемый электрохимический элемент питания.
+# machine draft
+obj-item-stock_parts-power_store-cell-bluespace--desc = Перезаряжаемый трансмерный элемент питания.
+# machine draft
+obj-item-stock_parts-power_store-cell-crap--desc = Плазменный верх не переплюнуть.
+# machine draft
+obj-item-stock_parts-power_store-cell-crystal_cell--desc = Мощный элемент питания из кристаллизованной плазмы.
+# machine draft
+obj-item-stock_parts-power_store-cell-emergency_light--desc = Крошечный элемент питания очень малой ёмкости. Используется в светильниках, чтобы питать их при отключении электричества.
+# machine draft
+obj-item-stock_parts-power_store-cell-emproof--desc = Элемент питания, защищённый от ЭМИ.
+# machine draft
+obj-item-stock_parts-power_store-cell-emproof-slime--desc = Жёлтое ядро слайма, насыщенное плазмой. Органическая природа делает его невосприимчивым к ЭМИ.
+# machine draft
+obj-item-stock_parts-power_store-cell-high-slime_hypercharged--desc = Заряженный экстракт жёлтого слайма, насыщенный плазмой. К нему почти больно прикасаться.
+# machine draft
+obj-item-stock_parts-power_store-cell-infinite-abductor--desc = Инопланетный элемент питания, вырабатывающий энергию, казалось бы, из ниоткуда.
+# machine draft
+obj-item-stock_parts-power_store-cell-lead--desc = Примитивный аккумулятор. Довольно большой и неожиданно тяжёлый.
+# machine draft
+obj-item-stock_parts-power_store-cell-minigun--desc = Откуда они взялись?
+# machine draft
+obj-item-stock_parts-power_store-cell-potato--desc = Перезаряжаемый элемент питания на крахмале.
+# machine draft
+obj-item-stock_parts-power_store-cell-upgraded--desc = Элемент питания с чуть большей ёмкостью, чем обычно!
+# machine draft
+obj-item-stock_parts-power_store-cell-upgraded-plus--desc = Элемент питания с ещё большей ёмкостью, чем у базовой модели!
+# machine draft
+obj-item-stock_parts-scanning_module--desc = Компактный сканирующий модуль высокого разрешения, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-scanning_module-adv--desc = Компактный сканирующий модуль высокого разрешения, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-scanning_module-phasic--desc = Компактный фазовый сканирующий модуль высокого разрешения, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-scanning_module-triphasic--desc = Компактный трёхфазный сканирующий модуль сверхвысокого разрешения, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-servo--desc = Крохотный сервомотор, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-servo-femto--desc = Крохотный сервомотор, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-servo-nano--desc = Крохотный сервомотор, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-servo-pico--desc = Крохотный сервомотор, применяемый при сборке некоторых устройств.
+# machine draft
+obj-item-stock_parts-subspace--desc = Что?
+# machine draft
+obj-item-stock_parts-subspace-amplifier--desc = Компактный микроаппарат, способный усиливать слабые подпространственные передачи.
+# machine draft
+obj-item-stock_parts-subspace-analyzer--desc = Сложный анализатор, способный разбирать загадочные подпространственные волны.
+# machine draft
+obj-item-stock_parts-subspace-ansible--desc = Компактный модуль, способный улавливать внемерную активность.
+# machine draft
+obj-item-stock_parts-subspace-crystal--desc = Кристалл из чистого стекла, используемый для передачи лазерных пакетов данных в подпространство.
+# machine draft
+obj-item-stock_parts-subspace-filter--desc = Крошечное устройство, способное фильтровать и преобразовывать сверхмощные радиоволны.
+# machine draft
+obj-item-stock_parts-subspace-transmitter--desc = Крупный агрегат, используемый для открытия окна в подпространственное измерение.
+# machine draft
+obj-item-stock_parts-subspace-treatment--desc = Компактный микроаппарат, способный растягивать сверхсжатые радиоволны.
+# machine draft
+obj-item-stock_parts-water_recycler--desc = Химический рекуперационный компонент, который со временем накапливает и фильтрует воду.

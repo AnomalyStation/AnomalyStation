@@ -90,3 +90,7 @@ the-currently-loaded-plans-are-for-a = Загруженные планы отн�
 it-has-the-plans-for-currently-loaded = В нём загружены планы { CASE($a1, "gen") }, и его можно использовать для расширения { CASE($a2, "gen") } или изменения областей { CASE($a3, "gen") }.
 # machine draft
 this-is-the-master-blueprint-for-you-2 = Это мастер-чертёж для { CASE($a1, "gen") }. Его можно скопировать на чистые чертежи или другому инженерному киборгу с установленным модулем базы данных шаттлов.
+# machine draft
+only-the-master-blueprint-for-grants-you = Только главный чертёж { CASE($a1, "gen") } даёт вам право переименовать это судно!
+# machine draft
+it-has-the-plans-for-on-it = На нём есть планы { CASE($a1, "gen") }, с его помощью можно расширить судно или изменить его зоны.

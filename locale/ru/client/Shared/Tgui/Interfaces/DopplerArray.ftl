@@ -26,3 +26,7 @@ outer-radius = Внешний радиус
 shockwave-radius = Радиус ударной волны
 # machine draft
 possible-cause-s = Возможные причины
+# machine draft
+delete = Удалить
+# machine draft
+seconds = { $a1 } с

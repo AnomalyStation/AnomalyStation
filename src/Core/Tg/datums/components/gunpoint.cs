@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_gunpoint;
 
 namespace Anomaly.Core.Tg;
 
@@ -279,7 +280,7 @@ public partial class datum_component_gunpoint : datum_component
     public virtual void examine(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(Dm.@in(user, viewers(null, target))))
-            Dm.append(ref examine_list, span_boldwarning(Dm.text("[] [] holding [] at gunpoint with []!", parent, ((atom)parent).p_are(), target, weapon)));
+            Dm.append(ref examine_list, span_boldwarning(I18n.T(Tx.holding_at_gunpoint_with, parent, ((atom)parent).p_are(), target, weapon)));
     }
 
     ///Shows if the examine target is being held at gunpoint
@@ -288,7 +289,7 @@ public partial class datum_component_gunpoint : datum_component
     public virtual void examine_target(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(Dm.@in(user, viewers(null, parent))))
-            Dm.append(ref examine_list, span_boldwarning(Dm.text("[] [] being held at gunpoint by []!", target, target.p_are(), parent)));
+            Dm.append(ref examine_list, span_boldwarning(I18n.T(Tx.being_held_at_gunpoint_by, target, target.p_are(), parent)));
     }
 
     ///Prevents bumping the shooter to break gunpoint since shove does that

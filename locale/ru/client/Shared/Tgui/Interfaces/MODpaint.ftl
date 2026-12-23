@@ -12,3 +12,5 @@ this-is-a-color-matrix-think-of = Это цветовая матрица. Пре
 confirm-changes = Подтвердить изменения!
 # machine draft
 preview = Предпросмотр
+# machine draft
+turns-to = { $a1 } превращается в:

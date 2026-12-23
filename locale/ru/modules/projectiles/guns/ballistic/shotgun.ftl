@@ -16,3 +16,13 @@ you-can-remove-a-secondary-magazine-by = Вы можете извлечь зап
 secondary-loaded = вставка вторичного { $a1 }
 # machine draft
 right-click-to-shoot-the-hook = ПКМ, чтобы выстрелить крюком.
+# machine draft
+alt-click-to-pump-it = Alt-клик, чтобы передёрнуть затвор.
+# machine draft
+switched-to-tube-b = переключено на трубку Б
+# machine draft
+switched-to-tube-a = переключено на трубку А
+# machine draft
+if-the-magazine-is-empty-will-automatica = Если магазин опустеет, { CASE($a1, "nom") } автоматически переключится на запасной магазин.
+# machine draft
+right-click-to-swap-the-magazine-to = Правый клик, чтобы переключить магазин на запасной и обратно.

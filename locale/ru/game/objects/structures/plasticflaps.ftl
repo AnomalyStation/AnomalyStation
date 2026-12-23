@@ -25,3 +25,5 @@ you-start-to-cut-apart = Вы начинаете разрезать { CASE($a1, 
 you-hear-cutting = Вы слышите, как кто-то режет.
 # machine draft
 you-cut-apart = Вы разрезаете { CASE($a1, "acc") } на части.
+# machine draft
+are-no-longer-screwed-to-the-floor = { CAPITALIZE(CASE($a1, "nom")) } больше не <i>прикручены</i> к полу, и занавес можно <b>разрезать</b>.

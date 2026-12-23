@@ -12,3 +12,7 @@ youre-frozen-solid = Вы заморожены!
 the-ground-quakes-beneath-your-feet = Земля содрогается у вас под ногами!
 # machine draft
 with-a-crack-the-hostile-constructs-come = С треском враждебные конструкты выходят из укрытия, оглушая вас!
+# machine draft
+fugitive-has-triggered-this-trap-in-the = Беглец задел эту ловушку в { $a1 }!
+# machine draft
+you-set-up-examine-while-close-to = Вы устанавливаете { CASE($a1, "acc") }. Осмотрите вблизи, чтобы обезвредить.

@@ -104,3 +104,5 @@ this-reagent-works-on-the-dead = Этот реагент действует на
 this-reagent-has-no-impure-reagents = У этого реагента нет нечистых реагентов.
 # machine draft
 find-associated-reaction = Найти связанную реакцию
+# machine draft
+beaker = Ёмкость: { $a1 } {" "}

@@ -22,3 +22,5 @@ welcome-to-first-class = Добро пожаловать в первый кла�
 here-is-your-change = {" "}Вот ваша сдача.
 # machine draft
 received-you-need-more = { $a1 } { $a2 } получено. Вам нужно ещё { $a3 } { CASE($a4, "gen") }.
+# machine draft
+a-strange-purple-glow-wraps-itself-aroun = Странное фиолетовое свечение окутывает { CASE($a1, "acc") }, и сознание внезапно покидает тело.

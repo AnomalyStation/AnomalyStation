@@ -202,3 +202,7 @@ no = но
 low = низких
 # machine draft
 dies-down = затихает...
+# machine draft
+is-trying-to-squirt-s-fluids-into-2 = { CAPITALIZE(CASE($a1, "nom")) } пытается впрыснуть жидкости из { CASE($a2, "gen") } себе в глаза... но глаз-то нет!
+# machine draft
+is-squirting-s-fluids-into-eyes-it = { CAPITALIZE(CASE($a1, "nom")) } впрыскивает жидкости из { CASE($a2, "gen") } себе в глаза! Похоже, это попытка покончить с собой!

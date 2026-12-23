@@ -28,3 +28,5 @@ cost = Стоимость
 researcher-name = Имя исследователя
 # machine draft
 console-location = Место консоли
+# machine draft
+location = {" "}{ $a1 } - Расположение: { $a2 }{" "}

@@ -19,3 +19,5 @@ is-empty = { CAPITALIZE(CASE($a1, "nom")) } пуст{ GENDER($a1) ->
         [neuter] о
         [plural] ы
     }!
+# machine draft
+you-attempt-to-loosen-the-securing-screw = Вы пытаетесь ослабить крепёжные винты сбоку, но всё разваливается!

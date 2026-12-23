@@ -42,3 +42,7 @@ something-is-cutting-into-your-neck = Что-то впивается вам в �
 slits-s-throat = { CAPITALIZE(CASE($a1, "nom")) } перерезает горло { CASE($a2, "dat") }!
 # machine draft
 slits-your-throat = { CAPITALIZE(CASE($a1, "nom")) } перерезает вам горло...
+# machine draft
+s-neck-has-already-been-already-cut = Горло { CASE($a1, "gen") } уже перерезано, сильнее кровотечение не сделать!
+# machine draft
+their-neck-has-already-been-already-cut = Горло уже перерезано, сильнее кровотечение не сделать!

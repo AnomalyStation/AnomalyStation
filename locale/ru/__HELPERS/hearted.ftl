@@ -16,3 +16,7 @@ nope = Нет
 cancel = Отмена
 # machine draft
 commendation-sent = Благодарность отправлена!
+# machine draft
+try-again-what-was-their-name-just = Попробуйте ещё раз: как звали этого человека? Достаточно только имени или фамилии.
+# machine draft
+one-more-try-what-was-their-name = Ещё одна попытка: как звали этого человека? Достаточно только имени или фамилии.

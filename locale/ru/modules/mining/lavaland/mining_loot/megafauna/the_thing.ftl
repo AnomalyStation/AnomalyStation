@@ -24,3 +24,5 @@ you-are-still-considered-a-silicon-cybor = Вы всё ещё считаетес
 connection-failure-organics-detected = Сбой соединения. Обнаружены органики.
 # machine draft
 your-core-has-been-rendered-inoperable = Ваше ядро выведено из строя...
+# machine draft
+pronoun-their-eyes-move-with-machine-pre = %PRONOUN_Their глаза движутся с машинной точностью, а лицо совершенно лишено выражения.

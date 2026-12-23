@@ -41,3 +41,9 @@ despite-your-efforts-managed-to-resist-y = Несмотря на ваши уси
         [neuter] ло
         [plural] ли
     } сопротивляться вашим попыткам открыть его!
+# machine draft
+the-maintenance-panel-is-opened-and-the = Техническая панель открыта, и электронику можно <b>выломать</b>.
+# machine draft
+the-electronics-are-missing-and-there-ar = <i>Электроника</i> отсутствует, а наружу торчат <b>провода</b>.
+# machine draft
+the-wires-have-been-removed-and-its = <i>Провода</i> убраны, и дверь можно <b>разрезать на части</b>.

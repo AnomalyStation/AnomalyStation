@@ -104,3 +104,19 @@ fish-trait-injector = инжектор рыбьих черт ({ $a1 })
 cannot-inject-traits-into-the-deceased = { CAPITALIZE(CASE($a1, "nom")) } не может вводить черты умершему { CASE($a2, "dat") }.
 # machine draft
 you-inject-the-trait-into = Вы вводите черту «{ $a1 }» в { CASE($a2, "acc") }.
+# machine draft
+a-adds-a-chance-for-your-catch = &bull; { CAPITALIZE(CASE($a1, "nom")) } даёт шанс, что материалы вашего улова изменятся.
+# machine draft
+a-adds-a-chance-for-your-catch-2 = &bull; { CAPITALIZE(CASE($a1, "nom")) } даёт шанс, что черты или характеристики вашего улова изменятся.
+# machine draft
+a-adds-a-chance-to-cause-your = &bull; { CAPITALIZE(CASE($a1, "nom")) } даёт шанс, что ваш улов случайным образом увеличится или уменьшится.
+# machine draft
+a-reduces-the-gravity-of-the-bobber = &bull; { CAPITALIZE(CASE($a1, "nom")) } уменьшает тяжесть поплавка, и он падает медленнее.
+# machine draft
+a-tiny-print-on-the-side-reads = Сбоку мелким шрифтом написано: «Для отключения предохранителей используйте криптографический секвенсор».
+# machine draft
+get-these-anchored-objects-out-of-the = Уберите эти закреплённые объекты! Мне нужна площадь { $a1 }x{ $a2 } для развёртывания.
+# machine draft
+remove-all-cables-and-pipes-around-me = Уберите все кабели и трубы вокруг меня на площади { $a1 }x{ $a2 }, иначе я не развернусь.
+# machine draft
+you-cant-inject-the-trait-into-either = Нельзя внедрить черту «{ $a1 }» в { CASE($a2, "acc") }: либо эта черта у рыбы уже есть, либо рыба с ней несовместима.

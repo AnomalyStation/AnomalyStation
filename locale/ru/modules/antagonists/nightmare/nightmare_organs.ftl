@@ -21,3 +21,5 @@ disintegrates = { CAPITALIZE(CASE($a1, "nom")) } рассыпается в пр�
 you-feel-the-shadows-invade-your-skin = Вы чувствуете, как тени проникают под кожу, устремляясь в центр груди! Вы живы!
 # machine draft
 staggers-to-feet = { CAPITALIZE(CASE($a1, "nom")) } поднимается на ноги!
+# machine draft
+feels-unnaturally-cold-in-your-hands-you = { CAPITALIZE(CASE($a1, "nom")) } неестественно холодит вам руки. Вы подносите { CASE($a2, "acc") } ко рту и пожираете!

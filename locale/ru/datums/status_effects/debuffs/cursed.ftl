@@ -46,3 +46,5 @@ the-smoke-slowly-clears-from = Дым медленно рассеивается 
 your-skin-finally-settles-down-and-your = Ваша кожа наконец успокаивается, а горло больше не такое сухое... Исчезновение клейма подтверждает, что проклятие снято.
 # machine draft
 as-your-body-crumbles-you-feel-the = Пока ваше тело рассыпается, вы чувствуете, как проклятие игрового автомата пронзает вас!
+# machine draft
+some-smoke-appears-to-be-coming-out = Кажется, из вашей руки теперь идёт дымок, но всё не так уж плохо...

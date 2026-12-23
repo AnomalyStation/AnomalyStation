@@ -30,3 +30,5 @@ adjust-output = Настроить выработку
 power-available = Доступная мощность
 # machine draft
 unconnected = Не подключено
+# machine draft
+sheets = Листы: { $a1 }

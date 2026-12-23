@@ -28,3 +28,5 @@ assignment = Назначение:
 select-a-template = Выберите шаблон...
 # machine draft
 none = Нет
+# machine draft
+login = Логин: { $a1 }

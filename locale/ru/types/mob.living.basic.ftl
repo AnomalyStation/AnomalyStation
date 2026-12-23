@@ -3115,3 +3115,611 @@ mob-living-basic-zombie-rotten = Гниющая туша
     .ins = Гниющей тушей
     .pre = Гниющей туше
     .gender = female
+# machine draft
+mob-living-basic-alien--desc = Шшш!
+# machine draft
+mob-living-basic-alien-maid-barmaid--desc = Барменша: дева, обнаруженная в баре.
+# machine draft
+mob-living-basic-ant--desc = Копошащаяся масса муравьёв, склеенных в очаровательного питомца!
+# machine draft
+mob-living-basic-bat--desc = Редкая порода летучих мышей, гнездящаяся в космических кораблях. Вероятно, не вампир.
+# machine draft
+mob-living-basic-bear--desc = Не нужно быть быстрее космического медведя, нужно лишь обогнать своих коллег.
+# machine draft
+mob-living-basic-bear-butter--desc = Не могу поверить, что это не медведь!
+# machine draft
+mob-living-basic-bear-fightpit--desc = Этого медведя древними русскими секретами приучили бояться стен своей стеклянной тюрьмы.
+# machine draft
+mob-living-basic-bear-hudson--desc = Грозный разбойник: с этим медведем шутки плохи.
+# machine draft
+mob-living-basic-bear-russian--desc = Свирепый бурый медведь в бронепластинах, наплечник украшает красная звезда с жёлтой окантовкой.
+# machine draft
+mob-living-basic-bear-snow--desc = Это белый медведь в космосе, но на самом деле не в космосе.
+# machine draft
+mob-living-basic-bear-snow-ancient--desc = Старый седой белый медведь с такой толстой шкурой, что его не берёт почти никакое оружие.
+# machine draft
+mob-living-basic-bear-snow-misha--desc = Приручён и выдрессирован главой службы безопасности. Лишь звери выше обмана.
+# machine draft
+mob-living-basic-bee--desc = Жужжу-жужжу, пчёлка, жалю, жа- Ай!
+# machine draft
+mob-living-basic-bee-queen--desc = Она королева пчёл, ЖЖЖ ЖЖЖ!
+# machine draft
+mob-living-basic-bee-toxin--desc = Эта пчела несёт в себе какую-то жидкость.
+# machine draft
+mob-living-basic-blankbody--desc = Выглядит вполне по-человечески, но плоть пепельная на вид, а на лице нет ничего, кроме жуткой улыбки.
+# machine draft
+mob-living-basic-blob_minion-blobbernaut--desc = Громадный подвижный кусок блобомассы.
+# machine draft
+mob-living-basic-blob_minion-spore--desc = Парящая хрупкая спора.
+# machine draft
+mob-living-basic-blob_minion-zombie--desc = Ковыляющий труп, оживлённый блобом.
+# machine draft
+mob-living-basic-boss-blood_drunk_miner--desc = Шахтёр, обречённый вечно скитаться в бесконечной охоте.
+# machine draft
+mob-living-basic-boss-blood_drunk_miner-doom--desc = Шахтёр, обречённый вечно прыгать по измерениям, охотясь на аномальных существ.
+# machine draft
+mob-living-basic-bot-dedbot--desc = Коммерческий охранный дрон с лезвиями, которого часто называют «экс-дроном» или «D.E.D.-ботом». Он ходит по простому запрограммированному маршруту и режет всех, у кого нет импланта личности.
+# machine draft
+mob-living-basic-bot-firebot--desc = Маленький бот-огнетушитель. Выглядит довольно встревоженным.
+# machine draft
+mob-living-basic-bot-hygienebot--desc = Летающий робот-чистильщик: он будет гоняться за теми, кто не умеет нормально мыться!
+# machine draft
+mob-living-basic-bot-medbot-derelict--desc = Похоже, его не модифицировали с конца 2080-х.
+# machine draft
+mob-living-basic-bot-medbot-mysterious--desc = Международный медибот-загадка.
+# machine draft
+mob-living-basic-bot-medbot-nukie--desc = Медибот, украденный со станции Nanotrasen и улучшенный Синдикатом. Несмотря на все старания перепрограммировать его, возле ядерной взрывчатки он всё ещё заметно расстраивается.
+# machine draft
+mob-living-basic-bot-mulebot-paranormal--desc = Довольно жуткого вида... многоцелевой погрузочный бот? Похоже, он принимает только паранормальные силы и поэтому нахрен бесполезен.
+# machine draft
+mob-living-basic-bot-repairbot--desc = Я могу это починить!
+# machine draft
+mob-living-basic-bot-secbot-beepsky--desc = Это коммандер Бип О'ски! Официально он старший по званию над всеми ботами станции, но остаётся таким же скромным и верным закону, как в день своего изготовления.
+# machine draft
+mob-living-basic-bot-secbot-beepsky-armsky--desc = Это сержант Армски! Он вечно недовольный помощник смотрителя и, наверное, пристрелил бы вас, будь у него руки.
+# machine draft
+mob-living-basic-bot-secbot-beepsky-jr--desc = Это Писклик, младший, но такой же агрессивный кузен коммандера Бипа О'ски.
+# machine draft
+mob-living-basic-bot-secbot-beepsky-officer--desc = Это офицер Бипски! Работает на картофелине и рюмке виски, к тому же с усиленным корпусом покрепче.
+# machine draft
+mob-living-basic-bot-secbot-beepsky-ofitser--desc = Работает на слезах и поте трудящихся.
+# machine draft
+mob-living-basic-bot-secbot-ed209--desc = Охранный робот. Выглядит он отнюдь не в восторге.
+# machine draft
+mob-living-basic-bot-secbot-ed209-nukie--desc = Стоп, этот красный? Это не к добру... да??
+# machine draft
+mob-living-basic-bot-secbot-genesky--desc = Здоровенная разновидность стандартной модели секьюритрона.
+# machine draft
+mob-living-basic-bot-secbot-grievous--desc = Это что, секбот с четырьмя энергомечами в руках...?
+# machine draft
+mob-living-basic-bot-secbot-grievous-toy--desc = Очаровательный секбот с четырьмя игрушечными мечами, примотанными скотчем к рукам
+# machine draft
+mob-living-basic-bot-secbot-honkbot--desc = Маленький робот. Похоже, он доволен своим клаксоном.
+# machine draft
+mob-living-basic-bot-secbot-pingsky--desc = Это офицер Пингски! Отправлен охранять спутник за античеловеческие настроения.
+# machine draft
+mob-living-basic-bot-vibebot--desc = Маленький робот. Просто кайфует и занимается своими делами.
+# machine draft
+mob-living-basic-butterfly--desc = Разноцветная бабочка. Как она сюда попала?
+# machine draft
+mob-living-basic-carp-magic--desc = 50% магии, 50% карпа, 100% ужаса.
+# machine draft
+mob-living-basic-carp-magic-chaos--desc = 50% карпа, 100% магии, 150% ужаса.
+# machine draft
+mob-living-basic-carp-mega--desc = Свирепое зубастое существо, похожее на акулу. Этот экземпляр, кажется, особенно взбешён.
+# machine draft
+mob-living-basic-cat_butcherer--desc = Человек, посвятивший жизнь погоне за бесконечными кошачьими хвостами.
+# machine draft
+mob-living-basic-clown--desc = Житель планеты клоунов.
+# machine draft
+mob-living-basic-clown-banana--desc = Слияние ДНК клоуна и банана, рождённое неудачным ботаническим экспериментом.
+# machine draft
+mob-living-basic-clown-clownhulk--desc = Жестокий и грозный клоун. Не злите его.
+# machine draft
+mob-living-basic-clown-clownhulk-chlown--desc = Редкостный болван, которому почему-то достаются все девчонки.
+# machine draft
+mob-living-basic-clown-clownhulk-destroyer--desc = Древнее существо, рождённое тайным хонканьем.
+# machine draft
+mob-living-basic-clown-clownhulk-honkmunculus--desc = Стройная жилистая фигура алхимического происхождения.
+# machine draft
+mob-living-basic-clown-fleshclown--desc = Существо, выкованное из чистой сущности розыгрышей и проклятое на существование жестоким творцом.
+# machine draft
+mob-living-basic-clown-honkling--desc = Божественное существо, посланное Хонкоматерью нести радость. Не опасно, но изрядно надоедает.
+# machine draft
+mob-living-basic-clown-longface--desc = Часто заходит в бар.
+# machine draft
+mob-living-basic-clown-lube--desc = Лужа смазки, оживлённая Хонкоматерью.
+# machine draft
+mob-living-basic-clown-mutant--desc = Убейте это ради него самого.
+# machine draft
+mob-living-basic-clown-mutant-glutton--desc = Нечто, что когда-то было клоуном.
+# machine draft
+mob-living-basic-cockroach--desc = Эта станция так и кишит жуками.
+# machine draft
+mob-living-basic-cockroach-bloodroach--desc = Этот таракан обожрался крови в техтоннелях, и его жирный панцирь лоснится красным. Невероятно мерзко.
+# machine draft
+mob-living-basic-cockroach-glockroach--desc = ЕДРЁНА МАТЬ, У ЭТОГО ТАРАКАНА ПУШКА!
+# machine draft
+mob-living-basic-cockroach-glockroach-gang--desc = Этот таракан вырос на плохой стороне улицы и связался с дурной компанией.
+# machine draft
+mob-living-basic-cockroach-glockroach-mobroach--desc = НАМ КРЫШКА, У ЭТОГО ТАРАКАНА АВТОМАТ ТОМПСОНА!
+# machine draft
+mob-living-basic-cockroach-glockroach-mobroach-goon--desc = Будет сделано, босс.
+# machine draft
+mob-living-basic-cockroach-hauberoach--desc = На этом таракане что, крошечная, но безупречная копия прусского остроконечного шлема XIX века? ...Это плохо?
+# machine draft
+mob-living-basic-cockroach-hauberoach-imperial--desc = Похоже, этот таракан устроился на работу профессиональным королевским гвардейцем.
+# machine draft
+mob-living-basic-cockroach-sewer--desc = У этого жука прескверный характер.
+# machine draft
+mob-living-basic-construct-artificer--desc = Пузатый конструкт, посвятивший себя созданию и поддержанию армий культа Нар'Си.
+# machine draft
+mob-living-basic-construct-artificer-angelic--desc = Пузатый конструкт, посвятивший себя созданию и поддержанию святых армий.
+# machine draft
+mob-living-basic-construct-harvester--desc = Длинный тонкий конструкт, созданный предвещать восхождение Нар'Си. Скоро всё будет кончено.
+# machine draft
+mob-living-basic-construct-harvester-heretic--desc = Длинный тонкий ветхий конструкт, изначально созданный предвещать восхождение Нар'Си, но осквернённый и покрытый ржавчиной силами Мансуса, чтобы распространять уже его волю.
+# machine draft
+mob-living-basic-construct-juggernaut--desc = Массивный бронированный конструкт, созданный возглавлять атаки и принимать на себя вражеский огонь.
+# machine draft
+mob-living-basic-construct-proteon--desc = Слабый конструкт, предназначенный рыскать по руинам в поисках предметов, милых Нар'Си. С этими зазубренными когтями шутки плохи.
+# machine draft
+mob-living-basic-construct-wraith--desc = Зловещая когтистая оболочка, созданная убивать врагов и сеять хаос в их тылу.
+# machine draft
+mob-living-basic-cow--desc = Славятся молоком, только не опрокидывайте их.
+# machine draft
+mob-living-basic-cow-moonicorn--desc = Волшебная корова из легенд. Её рог усмиряет всё, чего коснётся, оставляя жертв почти беспомощными. Именно жертв: несмотря на загадочный и чудесный вид, лунорог невероятно агрессивен.
+# machine draft
+mob-living-basic-cow-wisdom--desc = Известна своей мудростью и делится ею со всеми.
+# machine draft
+mob-living-basic-crab--desc = Свободу крабам!
+# machine draft
+mob-living-basic-crab-coffee--desc = Это Кофе, другой питомец!
+# machine draft
+mob-living-basic-crab-evil--desc = Жутковато, правда? Он наверняка замышляет что-то гнусное...
+# machine draft
+mob-living-basic-crab-kreb--desc = Это настоящий краб. Остальные крабы всего лишь переодетые габбаки!
+# machine draft
+mob-living-basic-creature--desc = Сводящая с ума нездешняя тварь из преисподней.
+# machine draft
+mob-living-basic-cybersun_ai_core--desc = Компьютер злодейского вида.
+# machine draft
+mob-living-basic-dark_wizard--desc = Убивает дилетантов с начала времён.
+# machine draft
+mob-living-basic-deer--desc = Кроткое мирное лесное животное. Как оно попало в космос?
+# machine draft
+mob-living-basic-demon--desc = Крупное грозное существо, покрытое бронированной чёрной чешуёй.
+# machine draft
+mob-living-basic-demon-slaughter-laughter--desc = Крупное очаровательное существо в броне с розовыми бантиками.
+# machine draft
+mob-living-basic-drone-snowflake--desc = Ремонтный дрон: расходный робот для ремонта станции. На «голове» этого дрона установлен сложный голопроектор.
+# machine draft
+mob-living-basic-drone-snowflake-bardrone--desc = Дрон-бармен, робот для работы за стойкой.
+# machine draft
+mob-living-basic-drone-syndrone--desc = Модифицированный ремонтный дрон. Этот несёт с собой ощущение ужаса.
+# machine draft
+mob-living-basic-eyeball--desc = Странное на вид существо, оно не перестаёт пялиться...
+# machine draft
+mob-living-basic-faithless--desc = Воплощение веры Исполнителя желаний в человечество.
+# machine draft
+mob-living-basic-flesh_spider--desc = Странное мясистое существо в форме паука. Глаза у него чёрные как смоль и бездушные.
+# machine draft
+mob-living-basic-fleshblob--desc = Движущаяся скользкая масса плоти, которой, похоже, очень больно. Лучше обходить. У неё нет рта, и она должна кричать.
+# machine draft
+mob-living-basic-garden_gnome--desc = Вас загномили.
+# machine draft
+mob-living-basic-ghost--desc = Душа умершего, жуть.
+# machine draft
+mob-living-basic-ghost-swarm--desc = Вернулись из могилы и не рады этому.
+# machine draft
+mob-living-basic-goat--desc = Добрым нравом не славятся.
+# machine draft
+mob-living-basic-goose-vomit--desc = Гусь болезненного вида, наверное, наелся мусора из техтоннелей. Лучше его лишний раз не трогать.
+# machine draft
+mob-living-basic-gorilla--desc = Наземная, преимущественно травоядная человекообразная обезьяна, обычно обитающая в лесах Центральной Африки, но сегодня оказавшаяся довольно далеко от них.
+# machine draft
+mob-living-basic-gorilla-bar--desc = Барная обезьяна. Что-то пошло ужасно правильно.
+# machine draft
+mob-living-basic-gorilla-cargorilla--desc = Домашняя горилла карго. Кажется, у неё татуировка «Люблю маму».
+# machine draft
+mob-living-basic-gorilla-genetics--desc = Горилла, созданная с помощью «передовой генетики». Хоть и не такая сильная, как дикие сородичи, эта обезьяна всё же бьёт крепко.
+# machine draft
+mob-living-basic-gorilla-hostile--desc = Горилла, созданная с помощью «передовой генетики». Хоть и не такая сильная, как дикие сородичи, эта обезьяна всё же бьёт крепко.
+# machine draft
+mob-living-basic-gorilla-lesser--desc = Горилла-подросток. Может, она ещё не выросла, но, как и с бананом, это лишь значит, что она плотнее и жуётся труднее!
+# machine draft
+mob-living-basic-headslug--desc = Маленькое существо, похожее на слизня, с огромной зияющей пастью. Покрыто густой скользкой слизью.
+# machine draft
+mob-living-basic-hivebot--desc = Маленький робот.
+# machine draft
+mob-living-basic-hivebot-mechanic--desc = Робот для обслуживания базы, предназначенный для работы в колониях хайвботов.
+# machine draft
+mob-living-basic-hivebot-range--desc = Небольшой робот, и этот вооружён!
+# machine draft
+mob-living-basic-hivebot-strong--desc = Робот, и этот вооружён и выглядит крепким!
+# machine draft
+mob-living-basic-hivelord_brood--desc = Недолговечная атакующая форма повелителя роя. Одна такая не особо опасна, но...
+# machine draft
+mob-living-basic-illusion--desc = Это подделка!
+# machine draft
+mob-living-basic-killer_tomato--desc = Это чудовищно огромный мясистый томат, и мяса в нём с избытком!
+# machine draft
+mob-living-basic-leaper--desc = Жаба Герона, в просторечии «прыгун», - огромный зверь, который плюётся пузырями под высоким давлением с уникальным токсином, сбивает добычу с ног и давит её своей тушей.
+# machine draft
+mob-living-basic-lightgeist--desc = Это маленькое парящее существо - совершенно неизвестная форма жизни... рядом с ним вас наполняет чувство покоя.
+# machine draft
+mob-living-basic-living_floor--desc = Пол, по которому вы ходите. Выглядит почти неуязвимым.
+# machine draft
+mob-living-basic-living_limb_flesh--desc = Уродливое месиво плоти, отдалённо похожее на ногу или руку. Пульсирует, как сердце.
+# machine draft
+mob-living-basic-lizard--desc = Милая крошечная ящерка.
+# machine draft
+mob-living-basic-lizard-eats_the_roaches--desc = Менее надёжная домашняя ящерица уборщиков.
+# machine draft
+mob-living-basic-lizard-space--desc = Милая крошечная ящерка в крошечном космическом шлеме.
+# machine draft
+mob-living-basic-lizard-wags_his_tail--desc = Верная домашняя ящерица уборщиков.
+# machine draft
+mob-living-basic-mad_piano--desc = Это космическое пианино: как обычное, только всегда настроено! Даже если музыкант - нет.
+# machine draft
+mob-living-basic-mega_arachnid--desc = Хоть он и внушителен, но предпочитает нападать из засады и вступает в бой лишь с уже покалеченным противником.
+# machine draft
+mob-living-basic-meteor_heart--desc = Пульсирующий ком плоти и костей, растущий прямо из земли.
+# machine draft
+mob-living-basic-migo--desc = Розоватое грибовидное существо, похожее на ракообразное, с клешнями и головой, покрытой колышущимися усиками.
+# machine draft
+mob-living-basic-migo-hatsune--desc = Розоватое грибовидное существо, похожее на ракообразное, с клешнями и головой, покрытой колышущимися усиками. На этом ярко-голубой парик.
+# machine draft
+mob-living-basic-mimic-crate--desc = Крайне враждебный прямоугольный стальной ящик.
+# machine draft
+mob-living-basic-mining-basilisk--desc = Территориальный зверь в алмазном панцире, поглощающем тепло. От его взгляда жертва замерзает изнутри.
+# machine draft
+mob-living-basic-mining-bileworm--desc = Желчные черви - опасные пожиратели отбросов, атакующие едкой желчью, которая образуется у них от поедания детрита.
+# machine draft
+mob-living-basic-mining-bileworm-vileworm--desc = Мерзкие черви - плод губительного влияния Лаваленда на местную фауну.
+# machine draft
+mob-living-basic-mining-brimdemon--desc = Вспыльчивое существо, похожее на огромный рогатый череп. Почти на любой раздражитель он отвечает лучом адской энергии.
+# machine draft
+mob-living-basic-mining-demon_afterimage--desc = Это какая-то иллюзия?
+# machine draft
+mob-living-basic-mining-goldgrub--desc = Червь, жиреющий от поедания всего, что видит. Похоже, любит драгоценные металлы и прочие блестяшки, отсюда и название.
+# machine draft
+mob-living-basic-mining-goliath--desc = Громадный бронированный зверь с длинными щупальцами, выгибающимися из спины.
+# machine draft
+mob-living-basic-mining-goliath-ancient--desc = Массивный зверь, ловящий добычу длинными щупальцами. Угрожать ему не рекомендуется ни при каких обстоятельствах.
+# machine draft
+mob-living-basic-mining-goliath-ancient-immortal--desc = Голиафы биологически бессмертны, и редкие особи живут веками. Этот явно древний, и его щупальца непрестанно взрыхляют землю вокруг.
+# machine draft
+mob-living-basic-mining-gutlunch--desc = Падальщик, поедающий сырую руду, часто встречается рядом с пепельными ходоками. Даёт густое питательное молоко.
+# machine draft
+mob-living-basic-mining-hivelord--desc = Парящий рой крошечных существ, действующих как единая особь. На охоте или в опасности они быстро порождают новые недолговечные тела.
+# machine draft
+mob-living-basic-mining-ice_demon--desc = Существо, целиком состоящее из льда, изнутри него исходит блюспейс-энергия.
+# machine draft
+mob-living-basic-mining-ice_whelp--desc = Отпрыск ледяного дрейка: слаб в сравнении с ним, но всё равно страшен.
+# machine draft
+mob-living-basic-mining-ice_whelp-ash--desc = Отпрыск пепельного дрейка: слаб в сравнении с ним, но всё равно страшен.
+# machine draft
+mob-living-basic-mining-legion--desc = Под шевелящейся массой скверны всё ещё можно разглядеть то, что когда-то было человеком.
+# machine draft
+mob-living-basic-mining-legion-dwarf--desc = Под шевелящейся массой скверны всё ещё можно разглядеть то, что когда-то было довольно маленьким человеком.
+# machine draft
+mob-living-basic-mining-legion-large--desc = Легион из легионов, тупиковая ветвь той формы, что пытался создать Некрополь.
+# machine draft
+mob-living-basic-mining-legion-lesser--desc = Под шевелящейся массой скверны можно разглядеть то, что когда-то было обезьяной. Ей не хватает биомассы для размножения.
+# machine draft
+mob-living-basic-mining-legion-lesser-snow--desc = Под плотно слежавшимся снегом можно разглядеть то, что когда-то было обезьяной. Дружелюбной она не выглядит.
+# machine draft
+mob-living-basic-mining-legion-snow--desc = Под плотно слежавшимся снегом смутно угадывается то, что когда-то было человеком. Мило, но жутко.
+# machine draft
+mob-living-basic-mining-legion_brood--desc = Один из множества.
+# machine draft
+mob-living-basic-mining-lobstrosity--desc = Эти волосатые ракообразные ползают и плодятся в подземных озёрах глубоко подо льдом. Особенно им по вкусу пальцы.
+# machine draft
+mob-living-basic-mining-lobstrosity-juvenile--desc = Детёныш исполинского арктического омарозавра. Обычно они не покидают подземных озёр, где живут, пока полностью не вырастут.
+# machine draft
+mob-living-basic-mining-lobstrosity-juvenile-lava--desc = Детёныш исполинского омарозавра. Обычно они не выползают из жерл, где живут, пока полностью не вырастут.
+# machine draft
+mob-living-basic-mining-lobstrosity-lava--desc = Дёргающиеся ракообразные, сваренные докрасна серными испарениями расщелин, в которых они таятся. Особенно им по вкусу пальцы.
+# machine draft
+mob-living-basic-mining-mook--desc = Этот нездорового вида дикарь, похоже, мастер оказывать медицинскую помощь.
+# machine draft
+mob-living-basic-mining-mook-worker--desc = Этот нездорового вида дикарь орудует примитивным топориком, размахивая им без оглядки. Один не особо опасен, но толпой они быстро одолеют и более сильного противника.
+# machine draft
+mob-living-basic-mining-mook-worker-bard--desc = Оно держит гитару?
+# machine draft
+mob-living-basic-mining-mook-worker-tribal_chief--desc = Признайте его!
+# machine draft
+mob-living-basic-mining-polarbear--desc = Агрессивный зверь, защищающий свою территорию с невероятной мощью. Эти звери не бегут от врагов.
+# machine draft
+mob-living-basic-mining-polarbear-lesser--desc = Кажется, он почему-то разумен.
+# machine draft
+mob-living-basic-mining-tendril--desc = Мерзкое щупальце скверны, растущее из глубоких недр.
+# machine draft
+mob-living-basic-mining-watcher--desc = Парящее одноглазое существо, удерживаемое в воздухе крыльями из прожилок. Из тела торчит острый кристаллический шип.
+# machine draft
+mob-living-basic-mining-watcher-icewing--desc = Наблюдатели, не поглотившие достаточно тепла во время развития, вырастают хрупкими, зато делятся внутренним холодом с врагами.
+# machine draft
+mob-living-basic-mining-watcher-magmawing--desc = В условиях экстремальных температур приспособившиеся наблюдатели поглощают тепло крыльями, по которым течёт кровь, и обращают его в оружие.
+# machine draft
+mob-living-basic-mining-wolf--desc = Стайные охотники пустошей Ледяной луны. Поодиночке лишь досаждают, но большими стаями становятся грозными врагами.
+# machine draft
+mob-living-basic-mining_drone--desc = Инструкция, напечатанная на боку, гласит: это маленький робот для помощи шахтёрам, его можно настроить на поиск и сбор руды или на отпугивание дикой живности.
+# machine draft
+mob-living-basic-morph--desc = Отвратительная пульсирующая груда плоти.
+# machine draft
+mob-living-basic-mothroach-bar--desc = Мотылькан, разносящий напитки. Вы только посмотрите на него.
+# machine draft
+mob-living-basic-mushroom--desc = Это огромный гриб... с ногами?
+# machine draft
+mob-living-basic-netguardian--desc = Последний рубеж обороны против вторжения органики. Вам он явно не рад.
+# machine draft
+mob-living-basic-node_drone--desc = Стандартный атмосферный дрон, используемый Nanotrasen для разработки и раскопки ценных рудных жерл.
+# machine draft
+mob-living-basic-orbie--desc = Голограмма в форме шара.
+# machine draft
+mob-living-basic-paper_wizard--desc = Волшебник, неравнодушный к искусству.
+# machine draft
+mob-living-basic-paper_wizard-copy--desc = То обман!
+# machine draft
+mob-living-basic-parrot-poly--desc = Попугай Поли. Эксперт по теории квантового крекера.
+# machine draft
+mob-living-basic-parrot-poly-ghost--desc = Обречён вечно орать на Земле.
+# machine draft
+mob-living-basic-pet-cat--desc = Котик!!
+# machine draft
+mob-living-basic-pet-cat-cak--desc = Это кошка, сделанная из торта.
+# machine draft
+mob-living-basic-pet-cat-feral--desc = Котик!! Стой, нет-нет, НЕ КУСАЙ-
+# machine draft
+mob-living-basic-pet-cat-jerry--desc = Том ОЧЕНЬ доволен.
+# machine draft
+mob-living-basic-pet-cat-kitten--desc = Уууууу.
+# machine draft
+mob-living-basic-pet-cat-original--desc = Плод инопланетной ДНК и скучающих генетиков.
+# machine draft
+mob-living-basic-pet-dog-breaddog--desc = Это собака из хлеба. «Вселенная определённо наполовину полна».
+# machine draft
+mob-living-basic-pet-dog-bullterrier--desc = Это бультерьер.
+# machine draft
+mob-living-basic-pet-dog-bullterrier-guarddog--desc = Злобный бультерьер. Выглядит агрессивным и ревниво охраняет территорию.
+# machine draft
+mob-living-basic-pet-dog-bullterrier-lavaland_party--desc = Студент-бакалавр по специальности «Хороший мальчик».
+# machine draft
+mob-living-basic-pet-dog-corgi--desc = Это корги.
+# machine draft
+mob-living-basic-pet-dog-corgi-exoticcorgi--desc = Столь же милы, сколь и разноцветны!
+# machine draft
+mob-living-basic-pet-dog-corgi-ian--desc = Это любимый корги главы персонала.
+# machine draft
+mob-living-basic-pet-dog-corgi-lisa--desc = Она разрывает тебя на части.
+# machine draft
+mob-living-basic-pet-dog-corgi-narsie--desc = Йа! Йа!
+# machine draft
+mob-living-basic-pet-dog-corgi-puppy--desc = Это щенок корги!
+# machine draft
+mob-living-basic-pet-dog-corgi-puppy-ian--desc = Это любимый щенок корги главы персонала.
+# machine draft
+mob-living-basic-pet-dog-corgi-puppy-slime--desc = Невыносимо милый щенок корги из розовой слизи.
+# machine draft
+mob-living-basic-pet-dog-corgi-puppy-void--desc = Щенок корги, напитанный энергией глубокого космоса. Он смотрит в ответ...
+# machine draft
+mob-living-basic-pet-dog-pug--desc = Это мопс.
+# machine draft
+mob-living-basic-pet-dog-pug-mcgriff--desc = Этот пёс чует, что тут чем-то пахнет, и это что-то - ПРЕСТУПЛЕНИЕ!
+# machine draft
+mob-living-basic-pet-fox--desc = Это лиса.
+# machine draft
+mob-living-basic-pet-fox-icemoon--desc = Лиса, кое-как выживающая в суровой атмосфере Ледяной луны.
+# machine draft
+mob-living-basic-pet-fox-renault--desc = Рено, верный лис капитана.
+# machine draft
+mob-living-basic-pet-gondola--desc = Гондола - безмолвный странник. Не имея рук, он воплощает даосский принцип у-вэй (недеяния), а улыбка на его лице выражает полное и безоговорочное принятие мира таким, какой он есть. Его шкура чрезвычайно ценна.
+# machine draft
+mob-living-basic-pet-gondola-gondolapod--desc = Безмолвный странник. Этот, похоже, работает в службе доставки.
+# machine draft
+mob-living-basic-pet-penguin-baby--desc = Летать не умеет, едва ковыляет, а всё же принц всех птенцов.
+# machine draft
+mob-living-basic-pet-penguin-emperor--desc = Императрица всего, что видит.
+# machine draft
+mob-living-basic-pony--desc = Посмотри на моего коня, мой конь восхитителен!
+# machine draft
+mob-living-basic-pony-dangerous--desc = Особая порода лошадей, выведенная Синдикатом для выживания в дальних глубинах космоса. Лучший друг современного разбойника.
+# machine draft
+mob-living-basic-pony-syndicate--desc = Особая порода лошадей, выведенная Синдикатом для выживания в дальних глубинах космоса. Лучший друг современного разбойника.
+# machine draft
+mob-living-basic-rabbit--desc = Самый хиповый прыгун в округе.
+# machine draft
+mob-living-basic-raptor--desc = Верный и могучий скакун. Приручить его может быть непросто...
+# machine draft
+mob-living-basic-revolutionary--desc = Они борются за идею...
+# machine draft
+mob-living-basic-robot_customer--desc = Интересно, что они закажут...
+# machine draft
+mob-living-basic-roro--desc = Маленький круглый инопланетянин с острым клювом. Поразительно похож на изолирующие перчатки.
+# machine draft
+mob-living-basic-seedling--desc = В этом огромном хищном цветке скрывается то, что можно назвать только органической энергетической пушкой.
+# machine draft
+mob-living-basic-shade--desc = Связанный дух.
+# machine draft
+mob-living-basic-sheep--desc = Известны мягкой шерстью и применением в жертвенных ритуалах. Большие любители травы.
+# machine draft
+mob-living-basic-skeleton--desc = Самый настоящий костяной скелет, общаться, похоже, не настроен.
+# machine draft
+mob-living-basic-skeleton-ice--desc = Оживший скелет, защищённый толстым слоем природной ледяной брони. Впрочем, выглядит медлительным.
+# machine draft
+mob-living-basic-skeleton-plasmaminer--desc = Пропитанный плазмой шахтёр: его обнажённые конечности стали жутко светящейся костью, словно из плазмы.
+# machine draft
+mob-living-basic-skeleton-plasmaminer-jackhammer--desc = Пропитанный плазмой шахтёр: его обнажённые конечности стали жутко светящейся костью, словно из плазмы. Он всё ещё крепко сжимает в руке свой шахтёрский инструмент.
+# machine draft
+mob-living-basic-skeleton-settler--desc = Оживлённые останки какого-то бедного поселенца.
+# machine draft
+mob-living-basic-skeleton-templar--desc = Оживлённые останки святого рыцаря-тамплиера.
+# machine draft
+mob-living-basic-skeleton-templar-academy--desc = Оживлённые останки рыцаря, этот, похоже, стражник.
+# machine draft
+mob-living-basic-skeleton-templar-leader--desc = Этот не заперт за стеклом и не выполняет чужих приказов, как остальные, - должно быть, он ими и командует
+# machine draft
+mob-living-basic-snake--desc = Юркая змея. Эти безногие рептилии - бич мышей и искателей приключений.
+# machine draft
+mob-living-basic-snake-banded--desc = Яркая полосатая змея. Это либо безобидный астероидный королевский уж, либо крайне ядовитая и агрессивная туманностная гадюка. Есть мнемоническое правило, чтобы их различать: нужно лишь посмотреть на цвета и внимательно их изучить...
+# machine draft
+mob-living-basic-spaceman--desc = Это ещё что за чертовщина..?
+# machine draft
+mob-living-basic-spider--desc = Мохнатый и абстрактный, от одного взгляда на него бросает в дрожь. Этого не должно существовать.
+# machine draft
+mob-living-basic-spider-giant--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого тёмно-красные глаза.
+# machine draft
+mob-living-basic-spider-giant-ambush--desc = Мохнатый и белый, от одного взгляда на него бросает в дрожь. У этого сверкающие розовые глаза.
+# machine draft
+mob-living-basic-spider-giant-breacher--desc = Мохнатый, светло-коричневый с тёмно-коричневыми и красными пятнами, от одного взгляда на него бросает в дрожь. У этого ярко-красные глаза.
+# machine draft
+mob-living-basic-spider-giant-guard--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого тёмно-красные глаза.
+# machine draft
+mob-living-basic-spider-giant-hunter--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого сверкающие фиолетовые глаза.
+# machine draft
+mob-living-basic-spider-giant-hunter-scrawny--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого сверкающие фиолетовые глаза, и выглядит он ненормально тощим и хилым.
+# machine draft
+mob-living-basic-spider-giant-midwife--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого искрящиеся зелёные глаза. Возможно, где-то припрятан настоящий нож.
+# machine draft
+mob-living-basic-spider-giant-nurse--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого блестящие зелёные глаза.
+# machine draft
+mob-living-basic-spider-giant-nurse-scrawny--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого блестящие зелёные глаза, и выглядит он ненормально тощим и хилым.
+# machine draft
+mob-living-basic-spider-giant-scout--desc = Мохнатый, иссиня-чёрный, от одного взгляда на него бросает в дрожь. У этого сверкающие синие глаза.
+# machine draft
+mob-living-basic-spider-giant-sgt_araneus--desc = Свирепый спутник главы службы безопасности, этот паук тщательно выдрессирован специалистами Nanotrasen. От взгляда его глазок-бусинок по спине бегут мурашки.
+# machine draft
+mob-living-basic-spider-giant-tangle--desc = Мохнатый и коричневый, от одного взгляда на него бросает в дрожь. У этого тусклые карие глаза.
+# machine draft
+mob-living-basic-spider-giant-tank--desc = Мохнатый, фиолетовый с белым верхом, от одного взгляда на него бросает в дрожь. У этого ярко-жёлтые глаза.
+# machine draft
+mob-living-basic-spider-giant-tarantula-scrawny--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого бездонно-красные глаза, и выглядит он ненормально тощим и хилым.
+# machine draft
+mob-living-basic-spider-giant-viper--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого переливающиеся фиолетовые глаза.
+# machine draft
+mob-living-basic-spider-giant-viper-wizard--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого переливающиеся оранжевые глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling--desc = Он никогда не сидит на месте подолгу.
+# machine draft
+mob-living-basic-spider-growing-spiderling-ambush--desc = Мохнатый и белый, выглядит беззащитным. У этого сверкающие розовые глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-breacher--desc = Мохнатый и бежевый, выглядит беззащитным. У этого тускло-красные глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-guard--desc = Мохнатый и коричневый, выглядит беззащитным. У этого сверкающие красные глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-hunter--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие фиолетовые глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-midwife--desc = Мохнатый и чёрный, выглядит беззащитным. У этого искрящиеся зелёные глаза. Возможно, где-то припрятан настоящий нож.
+# machine draft
+mob-living-basic-spider-growing-spiderling-nurse--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие зелёные глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-scout--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие синие глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-tangle--desc = Мохнатый и коричневый, выглядит беззащитным. У этого тусклые карие глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-tank--desc = Мохнатый и фиолетовый, выглядит беззащитным. У этого тускло-жёлтые глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-tarantula--desc = Мохнатый и чёрный, выглядит беззащитным. У этого бездонно-красные глаза.
+# machine draft
+mob-living-basic-spider-growing-spiderling-viper--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие пурпурные глаза.
+# machine draft
+mob-living-basic-spider-growing-young--desc = Мохнатый и чёрный, от одного взгляда на него бросает в дрожь. У этого тёмно-красные глаза.
+# machine draft
+mob-living-basic-spider-growing-young-ambush--desc = Мохнатый и белый, выглядит беззащитным. У этого сверкающие розовые глаза.
+# machine draft
+mob-living-basic-spider-growing-young-breacher--desc = Мохнатый и бежевый, выглядит беззащитным. У этого тускло-красные глаза.
+# machine draft
+mob-living-basic-spider-growing-young-guard--desc = Мохнатый и коричневый, выглядит беззащитным. У этого сверкающие красные глаза.
+# machine draft
+mob-living-basic-spider-growing-young-hunter--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие фиолетовые глаза.
+# machine draft
+mob-living-basic-spider-growing-young-midwife--desc = Мохнатый и чёрный, выглядит беззащитным. У этого искрящиеся зелёные глаза. Возможно, где-то припрятан настоящий нож.
+# machine draft
+mob-living-basic-spider-growing-young-nurse--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие зелёные глаза.
+# machine draft
+mob-living-basic-spider-growing-young-scout--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие синие глаза.
+# machine draft
+mob-living-basic-spider-growing-young-tangle--desc = Мохнатый и коричневый, выглядит беззащитным. У этого тусклые карие глаза.
+# machine draft
+mob-living-basic-spider-growing-young-tank--desc = Мохнатый и фиолетовый, выглядит беззащитным. У этого тускло-жёлтые глаза.
+# machine draft
+mob-living-basic-spider-growing-young-tarantula--desc = Мохнатый и чёрный, выглядит беззащитным. У этого бездонно-красные глаза.
+# machine draft
+mob-living-basic-spider-growing-young-viper--desc = Мохнатый и чёрный, выглядит беззащитным. У этого сверкающие пурпурные глаза.
+# machine draft
+mob-living-basic-spider-maintenance--desc = Импортное решение проблемы мышей от Nanotrasen, прилагается с собственными проблемами.
+# machine draft
+mob-living-basic-spider-robot--desc = Бип-буп, сказал паук-робот.
+# machine draft
+mob-living-basic-statue--desc = Невероятно реалистичное мраморное изваяние. Кажется, его глаза следят за вами...
+# machine draft
+mob-living-basic-statue-frosty--desc = Просто снеговик. Просто снеговик. О боже, это просто снеговик.
+# machine draft
+mob-living-basic-statue-mannequin--desc = О, так теперь это игра с переодеванием.
+# machine draft
+mob-living-basic-statue-mannequin-suspicious--desc = Их глаза следят за вами.
+# machine draft
+mob-living-basic-stickman--desc = Существо из мира, где всего 2 измерения. Оно хотя бы старается держаться к вам лицом.
+# machine draft
+mob-living-basic-stickman-dog--desc = Лучший друг человечка-палочки, если бы тот мог его видеть.
+# machine draft
+mob-living-basic-stickman-ranged--desc = Как вообще работает двумерное оружие??
+# machine draft
+mob-living-basic-stoat--desc = Прирождённый истребитель вредителей... лучший друг уборщика.
+# machine draft
+mob-living-basic-stoat-kit--desc = Хищник на вершине пищевой цепи, но такой дружелюбной формы и крошечный...
+# machine draft
+mob-living-basic-supermatter_spider--desc = Осколок суперматерии на роботизированном постаменте.
+# machine draft
+mob-living-basic-supermatter_spider-overcharged--desc = Осколок перегруженной суперматерии на роботизированном постаменте. Этот выглядит особенно опасным.
+# machine draft
+mob-living-basic-trader--desc = Подходи, покупай!
+# machine draft
+mob-living-basic-trader-mr_corporate--desc = Высокопоставленный чиновник ЦентКома в МЭК-костюме, какой-то он, э-э, поверхностный.
+# machine draft
+mob-living-basic-trader-mrbones--desc = Скелет-торговец, юмор у него пробирает до костей.
+# machine draft
+mob-living-basic-trooper-abductor--desc = Мезафлорп?
+# machine draft
+mob-living-basic-trooper-nanotrasen--desc = Офицер частной охраны Nanotrasen. Кажется, встрече с вами он не рад.
+# machine draft
+mob-living-basic-trooper-nanotrasen-peaceful--desc = Офицер частной охраны Nanotrasen.
+# machine draft
+mob-living-basic-trooper-nanotrasen-ranged-assault--desc = Штурмовой офицер Nanotrasen. Если увидите его на своей станции, свяжитесь с ЦентКомом. Если вас застали возле имущества Синдиката, готовьтесь умереть.
+# machine draft
+mob-living-basic-trooper-nanotrasen-ranged-elite--desc = Молись о жизни, синдикатовец. Беги, пока можешь.
+# machine draft
+mob-living-basic-trooper-nanotrasen-ranged-elite-traitor--desc = Элитный штурмовой офицер Nanotrasen, ставший предателем
+# machine draft
+mob-living-basic-trooper-nanotrasen-ranged-smg-peaceful--desc = Офицер частной охраны Nanotrasen.
+# machine draft
+mob-living-basic-trooper-pirate--desc = Делает что хочет, ведь пират свободен.
+# machine draft
+mob-living-basic-trooper-russian--desc = За Родину!
+# machine draft
+mob-living-basic-trooper-syndicate--desc = Смерть Nanotrasen.
+# machine draft
+mob-living-basic-trooper-syndicate-ranged-smg-orion--desc = Лучшая корпоративная охрана для всех космопортов на Орионской тропе.
+# machine draft
+mob-living-basic-vatbeast--desc = Странное существо вроде моллюска, таскающее на себе разбитый чан для выращивания.{"\u000A"}Интересно, добровольно ли оно несёт это бремя ради уюта и защиты, или просто срослось со своей металлической раковиной?
+# machine draft
+mob-living-basic-venus_human_trap--desc = Теперь вы знаете, каково мухе.
+# machine draft
+mob-living-basic-viscerator--desc = Маленькая машина с двумя лезвиями, способная наносить смертельные рваные раны.
+# machine draft
+mob-living-basic-wizard--desc = Волшебник никогда не приходит рано. И поздно не приходит. Он является точно в самый неподходящий момент.
+# machine draft
+mob-living-basic-wizard-buffwiz--desc = Что ж, похоже, не все волшебники забрасывают своё тело
+# machine draft
+mob-living-basic-wizard-high_magus--desc = Верховный маг этих мест, всё ещё лишь чуть выше среднего волшебника
+# machine draft
+mob-living-basic-wizard-tired--desc = Этот волшебник не выглядит враждебным и не обращает на вас внимания: он лихорадочно возится с МЭК-костюмом, будто как-то его переделывает. Может, у него можно кое-что стащить.
+# machine draft
+mob-living-basic-wizard_worm--desc = Большой синий червь. Что будет, если сунуть руку ему в пасть?.
+# machine draft
+mob-living-basic-wumborian_fugu--desc = Вамборианский фугу быстро увеличивает массу тела, чтобы отпугнуть добычу. В этом состоянии его следует всячески избегать, так как он почти неуязвим, но вечно сохранять эту форму он не может.
+# machine draft
+mob-living-basic-zombie--desc = Когда в аду не останется места, мертвецы выйдут в открытый космос.
+# machine draft
+mob-living-basic-zombie-rotten--desc = Этот нежить-изверг, похоже, изрядно разложился.

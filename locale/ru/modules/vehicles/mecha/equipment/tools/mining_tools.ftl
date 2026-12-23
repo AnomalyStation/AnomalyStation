@@ -15,3 +15,5 @@ is-too-durable-to-drill-through = { CAPITALIZE(CASE($a1, "nom")) } слишко�
         [neuter] о
         [plural] ы
     }, чтобы просверлить.
+# machine draft
+active-gibtonite-ore-deposit-detected-sa = Обнаружено активное месторождение гибтонитовой руды! Протоколы безопасности не дают продолжить бурение.

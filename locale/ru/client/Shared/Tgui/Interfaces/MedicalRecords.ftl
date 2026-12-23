@@ -82,3 +82,5 @@ content = Содержание:
 new = Новое
 # machine draft
 add-a-new-note-press-enter-or = Добавить новую заметку. Нажмите Enter или Esc, чтобы выйти из просмотра.
+# machine draft
+delete = Удалить

@@ -44,3 +44,5 @@ it-looks-like-its-going-to-be = Похоже, это будет... логоти�
 a-large-depiction-of-the-syndicate-logo = Большое изображение логотипа Синдиката.
 # machine draft
 a-large-depiction-of-the-syndicate-logo-2 = Большое изображение логотипа Синдиката. Выглядит скользким.
+# machine draft
+shakes-up-with-a-rattle-and-lifts = { CAPITALIZE(CASE($a1, "nom")) } с дребезгом встряхивает { CASE($a2, "acc") } и подносит ко рту, но ничего не происходит!

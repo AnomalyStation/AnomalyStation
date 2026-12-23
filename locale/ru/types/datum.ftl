@@ -10055,3 +10055,1280 @@ datum-wound-slash-flesh-moderate-many_cuts--desc = Кожа пациента п�
 datum-wound-slash-flesh-severe = Открытый разрез
 # BandaStation: code/datums/wounds/slash.dm
 datum-wound-slash-flesh-severe--desc = Кожа пациента разорвана, что вызывает значительную потерю крови.
+# machine draft
+datum-abductor_gear = Обычное снаряжение абдукторов
+    .gen = Обычного снаряжения абдукторов
+    .dat = Обычному снаряжению абдукторов
+    .acc = Обычное снаряжение абдукторов
+    .ins = Обычным снаряжением абдукторов
+    .pre = Обычном снаряжении абдукторов
+    .gender = neuter
+# machine draft
+datum-ai_laws = Неизвестные законы
+    .gen = Неизвестных законов
+    .dat = Неизвестным законам
+    .acc = Неизвестные законы
+    .ins = Неизвестными законами
+    .pre = Неизвестных законах
+    .gender = plural
+# machine draft
+datum-ai_module = обычный модуль
+    .gen = обычного модуля
+    .dat = обычному модулю
+    .acc = обычный модуль
+    .ins = обычным модулем
+    .pre = обычном модуле
+    .gender = male
+# machine draft
+datum-air_alarm_mode-contaminated--desc = Быстро отфильтровывает ВСЕ загрязнители
+# machine draft
+datum-air_alarm_mode-cycle--desc = Откачивает воздух перед заменой
+# machine draft
+datum-air_alarm_mode-draught--desc = Откачивает воздух, одновременно заменяя его
+# machine draft
+datum-air_alarm_mode-filtering--desc = Отфильтровывает загрязнители
+# machine draft
+datum-air_alarm_mode-flood--desc = Выключает скрубберы и открывает вентиляцию
+# machine draft
+datum-air_alarm_mode-off--desc = Выключает вентиляцию и скрубберы
+# machine draft
+datum-air_alarm_mode-panic_siphon--desc = Быстро откачивает воздух из помещения
+# machine draft
+datum-air_alarm_mode-refill--desc = Тройная подача вентиляции
+# machine draft
+datum-air_alarm_mode-siphon--desc = Откачивает воздух из помещения
+# machine draft
+datum-air_alarm_mode-vent_siphon--desc = Отключает скрубберы и переводит вентиляцию в режим откачки
+# machine draft
+datum-anonymous_theme = Случайные имена
+    .gen = Случайных имён
+    .dat = Случайным именам
+    .acc = Случайные имена
+    .ins = Случайными именами
+    .pre = Случайных именах
+    .gender = plural
+# machine draft
+datum-barsign-assembly_line--desc = Где каждый напиток мастерски изготовлен с промышленной эффективностью!
+# machine draft
+datum-barsign-bargonia--desc = Склад жаждет высшего призвания... и вот снабжение провозгласило БАРГОНИЮ!
+# machine draft
+datum-barsign-coldones--desc = Вот это они и называют эффектом йогурта.
+# machine draft
+datum-barsign-combocafe--desc = Известны на всю систему своими совершенно неоригинальными сочетаниями напитков.
+# machine draft
+datum-barsign-cult_cove--desc = Любимое пристанище Нар'Си
+# machine draft
+datum-barsign-doctorsorders--desc = За безрецептурными обезболивающими.
+# machine draft
+datum-barsign-emergencyrumparty--desc = Недавно получил новую лицензию после долгого закрытия.
+# machine draft
+datum-barsign-goose--desc = Пей, пока не стошнит и/или пока не нарушишь законы реальности!
+# machine draft
+datum-barsign-harmbaton--desc = Отличный ресторанный опыт и для охраны, и для ассистентов.
+# machine draft
+datum-barsign-hiddensigns-empbarsign--desc = Что-то пошло совсем не так.
+# machine draft
+datum-barsign-hiddensigns-signoff--desc = Похоже, эта вывеска выключена.
+# machine draft
+datum-barsign-hiddensigns-syndibarsign--desc = Синдикат или смерть.
+# machine draft
+datum-barsign-honkednloaded--desc = Хонк.
+# machine draft
+datum-barsign-maidcafe--desc = С возвращением, хозяин!
+# machine draft
+datum-barsign-maltesefalcon--desc = «Мальтийский сокол», космический бар и гриль.
+# machine draft
+datum-barsign-maltroach--desc = Мотыльковые тараканы вежливо приветствуют вас в баре — или это они друг друга приветствуют?
+# machine draft
+datum-barsign-months_moths_moths--desc = ЖИВЫЕ МОЛИ!
+# machine draft
+datum-barsign-neon_flamingo--desc = Автобус для всех, кроме обделённых эпатажностью.
+# machine draft
+datum-barsign-officerbeersky--desc = Жри член, мужик, какие тут отличные напитки.
+# machine draft
+datum-barsign-oldcockinn--desc = Что-то в этой вывеске наполняет вас отчаянием.
+# machine draft
+datum-barsign-orangejuice--desc = Для тех, кто желает быть предельно тактичным с непьющим населением.
+# machine draft
+datum-barsign-punpunspub--desc = После всего, что он пережил? Я бы тоже хотел быть поближе к выпивке.
+# machine draft
+datum-barsign-robustacafe--desc = Уже 5 лет бессменный обладатель рекорда «Самые смертоносные драки в баре».
+# machine draft
+datum-barsign-rock_bottom--desc = Когда кажется, что застрял в яме, можно и выпить.
+# machine draft
+datum-barsign-scotchservinwill--desc = А Вилли-то неплохо продвинулся по жизни — из клоунов в бармены.
+# machine draft
+datum-barsign-slipperyshots--desc = Скользкая дорожка к опьянению с нашими шотами!
+# machine draft
+datum-barsign-slowdive--desc = Первая остановка после ада, последняя перед раем.
+# machine draft
+datum-barsign-tearoom--desc = Восхитительно расслабляющая чайная для всех изысканных парней космоса.
+# machine draft
+datum-barsign-the_lightbulb--desc = Кафе, популярное у молей и мофов. Однажды закрылось на неделю, когда бармен защитила запасную форму нафталином.
+# machine draft
+datum-barsign-the_red_mons--desc = Напитки с Красной планеты.
+# machine draft
+datum-barsign-the_rune--desc = Напитки, сдвигающие реальность.
+# machine draft
+datum-barsign-the_wizard--desc = Волшебные смеси.
+# machine draft
+datum-barsign-theadminbus--desc = Заведение, которое посещают в основном космические судьи. Взрывают его далеко не так часто, как судебные заседания.
+# machine draft
+datum-barsign-thealenath--desc = Ладно, приятель. Кажется, с тебя уже ЭЙ НАТ. Пора ловить такси.
+# machine draft
+datum-barsign-thealohasnackbar--desc = Изящная безобидная вывеска тики-бара.
+# machine draft
+datum-barsign-thebark--desc = Любимый бар Иэна.
+# machine draft
+datum-barsign-thecavern--desc = Прекрасные напитки под прекрасную музыку.
+# machine draft
+datum-barsign-thecoderbus--desc = Весьма скандальный бар, известный широким ассортиментом постоянно меняющихся напитков.
+# machine draft
+datum-barsign-thedrunkcarp--desc = Не пей и не плавай.
+# machine draft
+datum-barsign-thegreytide--desc = Бросьте свои тулбоксы и насладитесь ленивым пивком!
+# machine draft
+datum-barsign-thenest--desc = Хорошее место, чтобы выпить после долгой ночи борьбы с преступностью.
+# machine draft
+datum-barsign-thenet--desc = Сам не замечаешь, как застреваешь здесь на часы.
+# machine draft
+datum-barsign-theouterspess--desc = На самом деле этот бар не находится в открытом космосе.
+# machine draft
+datum-barsign-theshaken--desc = Это заведение не подаёт напитки, смешанные ложкой.
+# machine draft
+datum-barsign-thesingulo--desc = Сюда ходят те, кто предпочёл бы, чтобы их не называли по имени.
+# machine draft
+datum-barsign-thewretchedhive--desc = По закону обязаны предупредить: проверяйте напитки на кислоту перед употреблением.
+# machine draft
+datum-barsign-vladssaladbar--desc = Под новым руководством. Влад всегда слишком любил пострелять из того дробовика.
+# machine draft
+datum-barsign-wrongturn--desc = Вы не чувствуете себя заблудившимся. Впрочем, ничего такого, что не исправят пара стаканчиков.
+# machine draft
+datum-battle_arcade_gear = Снаряжение
+    .gen = Снаряжения
+    .dat = Снаряжению
+    .acc = Снаряжение
+    .ins = Снаряжением
+    .pre = Снаряжении
+    .gender = neuter
+# machine draft
+datum-bitrunning_gimmick = Набор для розыгрыша
+    .gen = Набора для розыгрыша
+    .dat = Набору для розыгрыша
+    .acc = Набор для розыгрыша
+    .ins = Набором для розыгрыша
+    .pre = Наборе для розыгрыша
+    .gender = male
+# machine draft
+datum-blood_type-animal--desc = Клетки крови, взвешенные в плазме; больше всего среди них красных кровяных телец, содержащих гемоглобин.
+# machine draft
+datum-blood_type-lizard--desc = Зелёная кровь на основе подтипа сульфгемоглобина: кислород она переносит хуже, зато выдерживает гораздо более высокие температуры, не разрушаясь и не свёртываясь.
+# machine draft
+datum-blood_type-universal--desc = Клетки крови, взвешенные в плазме; больше всего среди них красных кровяных телец, содержащих гемоглобин.
+# machine draft
+datum-blood_type-xeno--desc = Невероятно сильная минеральная кислота, каким-то образом способная переносить кислород.
+# machine draft
+datum-card--desc = Ого, карточка кодера в идеальном состоянии! Надо рассказать об этом всему GitHub!
+# machine draft
+datum-cardboard_cutout = Картонный Джек
+    .gen = Картонного Джека
+    .dat = Картонному Джеку
+    .acc = Картонного Джека
+    .ins = Картонным Джеком
+    .pre = Картонном Джеке
+    .gender = male
+# machine draft
+datum-changeling_profile = жук
+    .gen = жука
+    .dat = жуку
+    .acc = жука
+    .ins = жуком
+    .pre = жуке
+    .gender = male
+# machine draft
+datum-comm_log_entry = пакет данных (#)
+    .gen = пакета данных (#)
+    .dat = пакету данных (#)
+    .acc = пакет данных (#)
+    .ins = пакетом данных (#)
+    .pre = пакете данных (#)
+    .gender = male
+# machine draft
+datum-detective_scan_category = без названия
+    .gender = neuter
+# machine draft
+datum-dimension_theme = Безымянная тема
+    .gen = Безымянной темы
+    .dat = Безымянной теме
+    .acc = Безымянную тему
+    .ins = Безымянной темой
+    .pre = Безымянной теме
+    .gender = female
+# machine draft
+datum-disease = Нет болезни
+    .gender = female
+# machine draft
+datum-disease-adrenal_crisis--desc = Редкое состояние, вызванное постоянным злоупотреблением кронкаином. Без лечения пациент будет страдать от вялости, головокружения и периодических потерь сознания.
+# machine draft
+datum-disease-advance--desc = Искусственно созданная болезнь, которая может нести множество симптомов.
+# machine draft
+datum-disease-anaphylaxis--desc = У пациента опасная для жизни аллергическая реакция, без лечения он умрёт.
+# machine draft
+datum-disease-anxiety--desc = Хорошо изученное состояние, приводящее к «бабочкам в животе» в буквальном смысле; их часто отрыгивают.
+# machine draft
+datum-disease-asthma_attack--desc = У пациента аутоиммунная реакция, грозящая перекрыть пищевод и остановить дыхание, что приведёт к смерти. Лёгкие приступы астмы могут проходить сами, но опасны все.
+# machine draft
+datum-disease-beesease--desc = Странная болезнь, при которой в желудке пациента вызревают пчёлы, которых часто отрыгивают.
+# machine draft
+datum-disease-brainrot--desc = Болезнь, поражающая клетки мозга и вызывающая туман в голове; в остальном не смертельна.
+# machine draft
+datum-disease-carpellosis--desc = Злой космический карп внутри заселил желудок носителя, вызывая неудержимое желание кусать людей и вилять хвостом.
+# machine draft
+datum-disease-chronic_illness--desc = Болезнь, обнаруженная в лаборатории Interdyne и вызванная воздействием технологии коррекции временного потока. Полностью неизлечима, хотя лечением можно обратить её развитие, и незаразна. Без лечения пациент будет страдать от множества симптомов, включая, но не ограничиваясь, головокружение, тошноту, учащённое сердцебиение и на последних стадиях — смерть.
+# machine draft
+datum-disease-cold--desc = Обычная, слегка надоедливая зараза. Без лечения у пациента разовьётся грипп.
+# machine draft
+datum-disease-cold9--desc = Разновидность обычной простуды, чуть опаснее. Без лечения пациент будет замедляться, словно частично замёрз.
+# machine draft
+datum-disease-death_sandwich_poisoning--desc = Без лечения пациент в конце концов погибнет.
+# machine draft
+datum-disease-decloning--desc = Без лечения пациент [УДАЛЕНО]!
+# machine draft
+datum-disease-dna_retrovirus--desc = Ретровирус, изменяющий ДНК: постоянно перемешивает структурные и уникальные ферменты носителя.
+# machine draft
+datum-disease-dnaspread--desc = Болезнь, пересаживающая генетический код первого переносчика новым носителям. Нулевой пациент не будет иметь симптомов, а все последующие будут проявлять признаки, похожие на простуду или грипп, пока в конце концов не превратятся в генетическую копию нулевого пациента.
+# machine draft
+datum-disease-fake_gbs--desc = Чрезвычайно редкая и опасная болезнь, малоизученная из-за своей потенциально апокалиптической природы.
+# machine draft
+datum-disease-flu--desc = Обычная, слегка надоедливая зараза. Без лечения пациенту станет весьма нездоровиться.
+# machine draft
+datum-disease-fluspanish--desc = Разновидность обычного гриппа, чуть опаснее. Без лечения пациент сгорит заживо за ересь.
+# machine draft
+datum-disease-gastritium--desc = Без лечения может проявиться сильной тритиевой изжогой.
+# machine draft
+datum-disease-gastrolosis--desc = Причудливая болезнь, из-за которой у носителя растут черты улитки, и со временем он превращается в гибрид человека и улитки.
+# machine draft
+datum-disease-gbs--desc = Чрезвычайно редкая и опасная болезнь, малоизученная из-за своей потенциально апокалиптической природы.
+# machine draft
+datum-disease-magnitis--desc = Эта болезнь нарушает магнитное поле тела пациента, заставляя его действовать как мощный магнит. Инъекции железа помогут стабилизировать поле.
+# machine draft
+datum-disease-nebula_nausea--desc = Красочную красоту космоса не удержать внутри.
+# machine draft
+datum-disease-parasite--desc = Неизвестный паразит, вероятно попавший в организм с плохо приготовленной пищей, заразил печень пациента. Без лечения пациент будет постепенно терять питательные вещества и в конце концов лишится печени.
+# machine draft
+datum-disease-parrot_possession--desc = Пациент одержим мстительным духом попугая. Позовите капеллана.
+# machine draft
+datum-disease-pierrot_throat--desc = Странный вирус, по слухам происходящий из нестираных клоунских костюмов. Без лечения пострадают голосовые связки пациента, что, вероятно, сведёт с ума окружающих.
+# machine draft
+datum-disease-revblight--desc = Странное состояние, при котором жертве кажется, будто она чахнет, хотя в остальном она (почти) совершенно здорова.
+# machine draft
+datum-disease-rhumba_beat--desc = Меня зовут Кубинец Пит — я король ритма румбы. Когда играю на маракасах, я делаю чик-чики-бум, чик-чики-бум.
+# machine draft
+datum-disease-transformation-corgi--desc = Эта болезнь превращает жертву в корги.
+# machine draft
+datum-disease-transformation-gondola--desc = Поедание плоти гондолы обходится ужасной ценой.
+# machine draft
+datum-disease-transformation-jungle_flu--desc = Обезвреженный, но всё ещё опасный потомок древней «лихорадки джунглей»: жертвы со временем генетически откатываются до примата. К счастью, превратившись, новая обезьяна не получит бешеной ярости лихорадки.
+# machine draft
+datum-disease-transformation-morph--desc = «Подарок» из какого-то ужасного места.
+# machine draft
+datum-disease-transformation-robot--desc = Эта болезнь — на деле острая наномашинная инфекция — превращает жертву в киборга.
+# machine draft
+datum-disease-transformation-slime--desc = Этот высококонцентрированный экстракт превращает что угодно в ещё большее количество себя.
+# machine draft
+datum-disease-transformation-xeno--desc = Эта болезнь превращает жертву в ксеноморфа.
+# machine draft
+datum-disease-tuberculosis--desc = Редкий и очень заразный вирулентный грибок. Образцов мало, по слухам, их бережно выращивают подпольные специалисты по биооружию. Вызывает жар, рвоту кровью, поражение лёгких, потерю веса, усталость и в конечном счёте смерть.
+# machine draft
+datum-disease-verminous_plague--desc = Из вас без остановки прорастают мелкие животные.
+# machine draft
+datum-disease-weightlessness--desc = Эта болезнь слегка переписывает биоэлектрическую сигнатуру пациента, из-за чего тот отвергает явление «веса». Приём жидкой тёмной материи обычно стабилизирует поле.
+# machine draft
+datum-disease-wizarditis--desc = Некоторые считают этот вирус причиной существования Федерации космических волшебников. У заражённых проявляются признаки повреждения мозга: они выкрикивают непонятные фразы или полную тарабарщину. На поздних стадиях они порой ощущают внутреннюю мощь и говорят о «способности управлять силами самого космоса!» Глоток крепкого мужского напитка обычно возвращает их в нормальное, человекоподобное состояние. Некая форма магического заземления тоже помогает, но сама по себе не излечивает.
+# machine draft
+datum-dog_fashion-back-deathsquad--desc = Это не красная краска. Это настоящая кровь корги.
+# machine draft
+datum-dog_fashion-head-barrelmelon--desc = То ли прочность шлема придала %REAL_NAME% уверенности, то ли он слишком жмёт голову...
+# machine draft
+datum-dog_fashion-head-beret = Янн
+    .gen = Янна
+    .dat = Янну
+    .acc = Янна
+    .ins = Янном
+    .pre = Янне
+    .gender = male
+# machine draft
+datum-dog_fashion-head-blumpkin-unlit--desc = Злой собачий дух любимого питомца, что преследует ваши запасы лакомств!
+# machine draft
+datum-dog_fashion-head-butter--desc = %NAME%. %CAPITAL_REAL_NAME% с маслом. %NAME%. %CAPITAL_REAL_NAME% с маслом на голове.
+# machine draft
+datum-dog_fashion-head-captain--desc = Наверное, лучше прошлого капитана.
+# machine draft
+datum-dog_fashion-head-cardborg--desc = Последствия урезания бюджета робототехники.
+# machine draft
+datum-dog_fashion-head-cargo_tech--desc = Вот почему на ваших жёлтых перчатках следы зубов.
+# machine draft
+datum-dog_fashion-head-chef--desc = Вашу еду попробуют. Всю.
+# machine draft
+datum-dog_fashion-head-clown--desc = Лучший друг Хонкмена.
+# machine draft
+datum-dog_fashion-head-deathsquad--desc = Это не красная краска. Это настоящая кровь корги.
+# machine draft
+datum-dog_fashion-head-dragoon--desc = Последний живой Рыцарь-Дракон.
+# machine draft
+datum-dog_fashion-head-eyepatch--desc = Сегодня %REAL_NAME% досталось по полной.
+# machine draft
+datum-dog_fashion-head-festive--desc = Всё готово к вечеринке!
+# machine draft
+datum-dog_fashion-head-ghost--desc = Жуть!
+# machine draft
+datum-dog_fashion-head-helmet--desc = Вечно верный, вечно бдительный.
+# machine draft
+datum-dog_fashion-head-holymelon--desc = Берегитесь, внеземные силы: %NAME% здесь, чтобы вас покарать!
+# machine draft
+datum-dog_fashion-head-hop--desc = Действительно можно доверить: сам никуда не убежит.
+# machine draft
+datum-dog_fashion-head-kitty--desc = Милый маленький котёнок! ... стоп ... какого чёрта?
+# machine draft
+datum-dog_fashion-head-nurse--desc = %NAME% требует 100 кубиков вяленой говядины... СРОЧНО!
+# machine draft
+datum-dog_fashion-head-pirate--desc = Яррр!! Да это же паршивый пёс!
+# machine draft
+datum-dog_fashion-head-pumpkin-unlit--desc = Жуткий собачий дух любимого питомца, потерявшего хозяина.
+# machine draft
+datum-dog_fashion-head-rabbit = Хоппи
+    .gender = male
+# machine draft
+datum-dog_fashion-head-rabbit--desc = Это Хоппи. Это корги... эм... зайчик.
+# machine draft
+datum-dog_fashion-head-reindeer--desc = У него очень блестящий нос.
+# machine draft
+datum-dog_fashion-head-santa--desc = Очень любит молоко с печеньем.
+# machine draft
+datum-dog_fashion-head-sombrero--desc = Уважайте старейшину %REAL_NAME%.
+# machine draft
+datum-dog_fashion-head-ushanka--desc = Последователь Карла Гавкса.
+# machine draft
+datum-dog_fashion-head-warden--desc = Стоять, преступная мразь!
+# machine draft
+datum-dog_fashion-head-warden_red--desc = Стоять, преступная мразь!
+# machine draft
+datum-dog_fashion-head-watermelon--desc = На 5% безопаснее обычного и готов воспользоваться преимуществом!
+# machine draft
+datum-exploration_event = Нечто интересное
+    .gen = Нечто интересного
+    .dat = Нечто интересному
+    .acc = Нечто интересное
+    .ins = Нечто интересным
+    .pre = Нечто интересном
+    .gender = neuter
+# machine draft
+datum-fish_trait = Безымянная черта
+    .gen = Безымянной черты
+    .dat = Безымянной черте
+    .acc = Безымянную черту
+    .ins = Безымянной чертой
+    .pre = Безымянной черте
+    .gender = female
+# machine draft
+datum-gas_reaction = реакция
+    .gen = реакции
+    .dat = реакции
+    .acc = реакцию
+    .ins = реакцией
+    .pre = реакции
+    .gender = female
+# machine draft
+datum-gas_reaction-electrolyzer-h2o_conversion--desc = Превращение H2O в H2 и O2.
+# machine draft
+datum-gas_reaction-electrolyzer-halon_generation--desc = Получение галона электролизом BZ.
+# machine draft
+datum-gas_reaction-electrolyzer-nob_conversion--desc = Превращение гипер-ноблия в антиноблий.
+# machine draft
+datum-gas_reaction-standard-antinoblium_replication--desc = Антиноблий разлагает все газы, превращая их в ещё большее количество себя.
+# machine draft
+datum-gas_reaction-standard-bzformation--desc = Получение BZ из плазмы и закиси азота.
+# machine draft
+datum-gas_reaction-standard-freonfire--desc = Реакция кислорода с фреоном, поглощающая огромное количество энергии и сильно охлаждающая атмосферу. Может образовывать «горячий лёд».
+# machine draft
+datum-gas_reaction-standard-freonformation--desc = Получение фреона из плазмы, углекислого газа и BZ при высокой температуре.
+# machine draft
+datum-gas_reaction-standard-h2fire--desc = Горение водорода в кислороде. При выполнении нескольких условий может быть чрезвычайно быстрым и мощным.
+# machine draft
+datum-gas_reaction-standard-halon_o2removal--desc = Взаимодействие галона с кислородом, пригодное для тушения пожаров.
+# machine draft
+datum-gas_reaction-standard-healium_formation--desc = Получение хилия из BZ и фреона.
+# machine draft
+datum-gas_reaction-standard-miaster--desc = Патогены не выживают в жаре. Миазмы разлагаются при высокой температуре.
+# machine draft
+datum-gas_reaction-standard-nitrium_decomposition--desc = Разложение нитрия под действием кислорода при обычных температурах.
+# machine draft
+datum-gas_reaction-standard-nitrium_formation--desc = Получение нитрия из BZ, трития и азота.
+# machine draft
+datum-gas_reaction-standard-nitrous_decomp--desc = Разложение закиси азота при высокой температуре.
+# machine draft
+datum-gas_reaction-standard-nitrousformation--desc = Получение закиси азота с BZ в качестве катализатора.
+# machine draft
+datum-gas_reaction-standard-nobliumformation--desc = Получение гипер-ноблия из азота и трития при очень низких температурах. Чрезвычайно энергоёмко.
+# machine draft
+datum-gas_reaction-standard-plasmafire--desc = Горение кислорода и плазмы. Даёт углекислый газ и водяной пар, а при богатой плазмой смеси — даже тритий.
+# machine draft
+datum-gas_reaction-standard-pluox_formation--desc = Альтернативный способ получения плюоксия с использованием трития.
+# machine draft
+datum-gas_reaction-standard-proto_nitrate_bz_response--desc = Расщепление BZ на азот, гелий и плазму протонитратом при низких температурах.
+# machine draft
+datum-gas_reaction-standard-proto_nitrate_formation--desc = Получение протонитрата из плюоксия и водорода при высоких температурах.
+# machine draft
+datum-gas_reaction-standard-proto_nitrate_hydrogen_response--desc = Превращение водорода в протонитрат.
+# machine draft
+datum-gas_reaction-standard-proto_nitrate_tritium_response--desc = Превращение трития в водород, расходующее немного протонитрата.
+# machine draft
+datum-gas_reaction-standard-tritfire--desc = Горение трития в кислороде. При выполнении нескольких условий может быть чрезвычайно быстрым и мощным.
+# machine draft
+datum-gas_reaction-standard-water_vapor--desc = Конденсация водяного пара, из-за которой может стать скользко.
+# machine draft
+datum-gas_reaction-standard-zauker_decomp--desc = Разложение заукера под действием азота.
+# machine draft
+datum-gas_reaction-standard-zauker_formation--desc = Получение заукера из гипер-ноблия и нитрия при очень высоких температурах.
+# machine draft
+datum-gateway_destination = Неизвестный пункт назначения
+    .gen = Неизвестного пункта назначения
+    .dat = Неизвестному пункту назначения
+    .acc = Неизвестный пункт назначения
+    .ins = Неизвестным пунктом назначения
+    .pre = Неизвестном пункте назначения
+    .gender = male
+# machine draft
+datum-grand_finale-all_access--desc = Высшее применение накопленной силы! Отоприте все двери, какие у них есть! Больше никто не сможет вас не пустить, да и никого другого тоже!
+# machine draft
+datum-grand_finale-armageddon--desc = Эта команда оскорбила вас так, что розыгрышами не обойтись. Принесите высшую жертву и преподайте им урок, который по-настоящему оценят ваши старшие. ВЫ НЕ ПЕРЕЖИВЁТЕ ЭТОГО.
+# machine draft
+datum-grand_finale-clown--desc = Высшее применение накопленной силы! Перепишите время так, чтобы все учились в клоунском колледже! Теперь они будут разыгрывать друг друга за вас!
+# machine draft
+datum-grand_finale-immortality--desc = Высшее применение накопленной силы! Поделитесь с экипажем даром — или проклятием — вечной жизни! И почему только с экипажем? А как же их питомцы? И все остальные животные вокруг! Что, если никто больше никогда не умрёт!?
+# machine draft
+datum-grand_finale-magic--desc = Высшее применение накопленной силы! Дайте экипажу собственную магию — они наверняка поймут, что добро и зло не имеют значения, когда обладаешь высшей властью!
+# machine draft
+datum-grand_finale-midas--desc = Высшее применение накопленной силы! Превратите их драгоценную станцию в нечто куда БОЛЕЕ драгоценное — в материальном смысле!
+# machine draft
+datum-grand_finale-usurp--desc = Высшее применение накопленной силы! Перепишите время так, чтобы вы всё это время были капитаном этой станции.
+# machine draft
+datum-guardian_fluff = Дух-хранитель
+    .gen = Духа-хранителя
+    .dat = Духу-хранителю
+    .acc = Духа-хранителя
+    .ins = Духом-хранителем
+    .pre = Духе-хранителе
+    .gender = male
+# machine draft
+datum-guardian_fluff--desc = Таинственное существо, неусыпно стоящее рядом со своим подопечным.
+# machine draft
+datum-guardian_fluff-carp--desc = Таинственная рыба, плывущая рядом со своим подопечным, вечно бдительная до последнего плавника.
+# machine draft
+datum-human_appearance_profile = человек
+    .gen = человека
+    .dat = человеку
+    .acc = человека
+    .ins = человеком
+    .pre = человеке
+    .gender = male
+# machine draft
+datum-ice_cream_flavour-banana--desc = с банановым мороженым. Хонк!
+# machine draft
+datum-ice_cream_flavour-bland--desc = с бледным безвкусным мороженым. Непонятно, зачем его вообще набирали...
+# machine draft
+datum-ice_cream_flavour-blue--desc = с голубым мороженым. Из настоящего... голубого?
+# machine draft
+datum-ice_cream_flavour-caramel--desc = с карамельным мороженым. Восхитительно сладкое.
+# machine draft
+datum-ice_cream_flavour-cherry_chocolate--desc = с вишнёво-шоколадным мороженым с крошкой. Чудесно кисло-сладкое.
+# machine draft
+datum-ice_cream_flavour-chocolate--desc = с шоколадным мороженым. Удивительно, но из настоящего какао.
+# machine draft
+datum-ice_cream_flavour-custom--desc = с авторским мороженым. Из настоящего $CUSTOM_NAME. Вот это да.
+# machine draft
+datum-ice_cream_flavour-custom-korta--desc = с авторским мороженым, подходящим ящерам. Из настоящего $CUSTOM_NAME. Вот это да.
+# machine draft
+datum-ice_cream_flavour-lemon--desc = с лимонным сорбетом. Как замороженный лимонад в рожке.
+# machine draft
+datum-ice_cream_flavour-mob--desc = с ярко-красным мороженым. Вряд ли это клубника...
+# machine draft
+datum-ice_cream_flavour-orange_cream--desc = с апельсиновым крем-мороженым. Без палочки уже не то...
+# machine draft
+datum-ice_cream_flavour-peach--desc = с персиковым вкусом из лимитированной серии. Наслаждайтесь, пока есть!
+# machine draft
+datum-ice_cream_flavour-strawberry--desc = с клубничным мороженым. Определённо не из настоящей клубники.
+# machine draft
+datum-ice_cream_flavour-vanilla--desc = с ванильным мороженым. Все остальные сорта берут из него контент.
+# machine draft
+datum-ice_cream_flavour-vanilla-korta--desc = с ванильным мороженым на молоке корты. Ящеры в восторге!
+# machine draft
+datum-infuser_entry = Мутант
+    .gen = Мутанта
+    .dat = Мутанту
+    .acc = Мутанта
+    .ins = Мутантом
+    .pre = Мутанте
+    .gender = male
+# machine draft
+datum-infuser_entry--desc = Невежды называют вас мутантом. Я же предпочитаю считать мутантов будущим человечества! Им в команде пригодился бы такой парень.
+# machine draft
+datum-infuser_entry-amphibious--desc = Одни животные дышат воздухом, другие водой, немногие умеют и то и другое, хотя никто (по крайней мере на Земле) не умеет дышать в космосе.
+# machine draft
+datum-infuser_entry-carp--desc = Мутанты-карпы отлично приспособлены к долгим экспедициям в дальний космос. Они вообще не выносят, когда в них не участвуют!
+# machine draft
+datum-infuser_entry-felinid--desc = ВСЕ УСПОКОЙТЕСЬ! Этой статьёй я ни на что не намекаю. Неужели нас так удивляет, что фелиниды — это люди со смешанной кошачьей ДНК?
+# machine draft
+datum-infuser_entry-fish--desc = Водная живность бывает разной. Рыбак рассказал бы о ней больше, но это к делу не относится. Эта инфузия даёт много преимуществ и один возможный крупный недостаток — лёгкие, мутировавшие по-рыбьи, а также дополнительные органы в зависимости от особенностей рыбы, использованной для инфузии.
+# machine draft
+datum-infuser_entry-fly--desc = Почему-то, когда тело отторгает ДНК, она скисает и превращается в какую-то мушиную мешанину.
+# machine draft
+datum-infuser_entry-goliath--desc = Тот, кто сказал «сражающийся с чудовищами должен следить, чтобы самому не стать чудовищем», явно не видел, на что способен шахтёр-голиаф!
+# machine draft
+datum-infuser_entry-gondola--desc = Гондолы, редкие существа, предпочитающие наблюдать, а не действовать, обладают занятным набором качеств, которыми можно воспользоваться. Ну, знаете. Дзен, покой, счастье... равнодушие к бушующему плазменному пожару...
+# machine draft
+datum-infuser_entry-lizard--desc = Оказывается, вливание ДНК ящера большинству гуманоидов даёт черты, поразительно похожие на черты людей-ящеров. Какое странное совпадение.
+# machine draft
+datum-infuser_entry-mothroach--desc = Значит, сначала смешали ДНК моли и таракана, чтобы получить мотылькового таракана, а теперь мы смешиваем его ДНК с гуманоидом, чтобы получить гибрид человека-моли?
+# machine draft
+datum-infuser_entry-penguin--desc = Честно говоря, из ДНК пингвина мало что удалось извлечь, кроме того, что они смешно ходят.
+# machine draft
+datum-infuser_entry-plants--desc = Гидропоника давно интересуется вживлением человеческой ДНК в растительную, чтобы получать подменышей-стручков. Многие учёные не хотели уступать этим хиппи и попробовали обратное — с довольно неинтересными результатами.
+# machine draft
+datum-infuser_entry-rat--desc = Хилые, мелкие и решительно сырные перед лицом мира. Накачаться крысиной ДНК легко, но, может, это не лучший выбор?
+# machine draft
+datum-infuser_entry-roach--desc = Судя по интересу, вы поклонник древней литературы. Будьте уверены: слияние ДНК таракана с вашим геномом не лишит вас способности вставать с постели. Эти существа невероятно устойчивы ко многому, к чему уязвимы люди, и это можно использовать! Кто не хотел бы пережить ядерный взрыв? ПРИМЕЧАНИЕ: раздавленные тараканы для инфузора не годятся, если это вдруг неочевидно. Попробуйте опрыскать их средством от вредителей из ботаники!
+# machine draft
+datum-infuser_entry-squid--desc = Некоторые морские моллюски — каракатицы, кальмары и осьминоги — при угрозе выпускают чернила как дымовую завесу для бегства. Такая инфузия усиливает слюнные железы, и те производят избыток чернил, которыми можно плеваться, ослепляя врагов.
+# machine draft
+datum-infuser_entry-stoat--desc = Мы посмотрели на горностая и стали восхищаться его бесстрашием: он в лоб охотится на животных куда крупнее себя. Именно такие поступки нужны нам на карьерной лестнице.
+# machine draft
+datum-infuser_entry-ttx_healing--desc = Рыбы отряда иглобрюхообразных (фугу и прочие) известны сильно ядовитым тетродотоксином (TTX) в теле. Извлечение их ДНК позволяет использовать его для лечения. Заодно улучшается усвоение алкоголя.
+# machine draft
+datum-infuser_entry-vulpini--desc = Лисы теперь довольно редки из-за повального увлечения «лисьими ушками» в 2555 году. Ну, и ещё потому, что мы, покорители космоса, давным-давно уничтожили их естественную среду обитания, но это касается большинства животных.
+# machine draft
+datum-language-aphasia--desc = Есть теория, что на этом языке может говорить любой человек с достаточно повреждённым мозгом.
+# machine draft
+datum-language-codespeak--desc = Оперативники Синдиката с помощью набора кодовых слов передают сложную информацию, звуча для слушающих как набор случайных понятий и напитков.
+# machine draft
+datum-language-wormspeak--desc = Язык всевозможных крупных червей. Образуется из рёва их гигантских пастей.
+# machine draft
+datum-mafia_ability = Способность мафии
+    .gen = Способности мафии
+    .dat = Способности мафии
+    .acc = Способность мафии
+    .ins = Способностью мафии
+    .pre = Способности мафии
+    .gender = female
+# machine draft
+datum-mafia_role--desc = Вы член экипажа без особых способностей.
+# machine draft
+datum-mafia_role-chaplain--desc = Вы можете каждую ночь общаться с духами мёртвых и узнавать роли погибших членов экипажа.
+# machine draft
+datum-mafia_role-mafia-thoughtfeeder--desc = Вы разновидность генокрада, питающаяся чужими воспоминаниями. Переговаривайтесь ночью, чтобы действовать сообща, и убейте всех не-генокрадов, используя свою способность узнавать чужие роли.
+# machine draft
+datum-manipulator_task = задача
+    .gen = задачи
+    .dat = задаче
+    .acc = задачу
+    .ins = задачей
+    .pre = задаче
+    .gender = female
+# machine draft
+datum-map_generator-cave_generator = Генератор пещер
+    .gen = Генератора пещер
+    .dat = Генератору пещер
+    .acc = Генератор пещер
+    .ins = Генератором пещер
+    .pre = Генераторе пещер
+    .gender = male
+# machine draft
+datum-market = чего?
+    .gender = neuter
+# machine draft
+datum-martial_art = Боевое искусство
+    .gen = Боевого искусства
+    .dat = Боевому искусству
+    .acc = Боевое искусство
+    .ins = Боевым искусством
+    .pre = Боевом искусстве
+    .gender = neuter
+# machine draft
+datum-material = материал
+    .gen = материала
+    .dat = материалу
+    .acc = материал
+    .ins = материалом
+    .pre = материале
+    .gender = male
+# machine draft
+datum-material--desc = это... всякое.
+# machine draft
+datum-material-adamantine--desc = Могучий материал, созданный магией, то есть наукой!
+# machine draft
+datum-material-alloy--desc = Материал из двух или более других материалов.
+# machine draft
+datum-material-alloy-alien--desc = Чрезвычайно плотный сплав, по составу похожий на пласталь. Для его создания нужны экзотические металлургические процессы.
+# machine draft
+datum-material-alloy-plasmaglass--desc = Насыщенный плазмой силикат. Гораздо прочнее и жаростойче любого из своих компонентов.
+# machine draft
+datum-material-alloy-plasteel--desc = Сверхпрочный результат насыщения железа плазмой.
+# machine draft
+datum-material-alloy-plastitanium--desc = Чрезвычайно жаростойкий результат насыщения титана плазмой.
+# machine draft
+datum-material-alloy-plastitaniumglass--desc = Особый сплав силиката и пластитана.
+# machine draft
+datum-material-alloy-titaniumglass--desc = Особый сплав силиката и титана, широко применяемый в окнах шаттлов.
+# machine draft
+datum-material-bamboo--desc = Если годится для панд, то и для вас сгодится.
+# machine draft
+datum-material-bananium--desc = Материал с уморительными свойствами.
+# machine draft
+datum-material-biomass--desc = Органическое вещество.
+# machine draft
+datum-material-bluespace--desc = Кристаллы со свойствами блюспейса.
+# machine draft
+datum-material-bone--desc = Чувак, стройка из этого сделает тебя самым крутым пещерным человеком в квартале.
+# machine draft
+datum-material-bronze--desc = Часовой культ? Впервые слышу.
+# machine draft
+datum-material-cardboard--desc = Говорят, бродяги делают из картона невероятные вещи.
+# machine draft
+datum-material-diamond--desc = Углерод под высоким давлением.
+# machine draft
+datum-material-glass--desc = Стекло, выплавленное из песка.
+# machine draft
+datum-material-gold--desc = Не всё то золото, что блестит.
+# machine draft
+datum-material-hauntium--desc = очень страшно!
+# machine draft
+datum-material-hot_ice--desc = Кристаллическое твёрдое вещество, образующееся при реакции фреона с кислородом. Крайне горюче и легко вспыхивает от жара.
+# machine draft
+datum-material-iron--desc = Обычная железная руда, часто встречающаяся в осадочных и магматических слоях коры.
+# machine draft
+datum-material-metalhydrogen--desc = Водород в металлическом состоянии, образованный при огромном давлении. Некоторые говорят, что это состояние недостижимо.
+# machine draft
+datum-material-mythril--desc = Как это вообще существует — выше моего byond-понимания.
+# machine draft
+datum-material-paper--desc = Десять тысяч слоёв чистой крахмальной мощи.
+# machine draft
+datum-material-plasma--desc = Разве плазма — это не агрегатное состояние? А, неважно.
+# machine draft
+datum-material-plastic--desc = Пластик
+# machine draft
+datum-material-rock--desc = Может, мрамор?
+# machine draft
+datum-material-runite--desc = Рунит
+# machine draft
+datum-material-sand--desc = Знаете, удивительно, насколько прочной конструкцией может быть песок.
+# machine draft
+datum-material-sandstone--desc = Биальтаакид ант таэриф ма хдха.
+# machine draft
+datum-material-silver--desc = Драгоценный металл, известный тем, что его ненавидят огромные летучие мыши и собаки.
+# machine draft
+datum-material-snow--desc = Нет бизнеса лучше снежного бизнеса.
+# machine draft
+datum-material-telecrystal--desc = Зловещего вида самоцвет, способный переносить объекты на огромные расстояния через блюспейс.
+# machine draft
+datum-material-titanium--desc = Титан
+# machine draft
+datum-material-uranium--desc = Очень острые камушки.
+# machine draft
+datum-material-wood--desc = Гибкое, прочное, но горючее. В космосе найти трудно.
+# machine draft
+datum-material-zaukerite--desc = Поглощающий свет кристалл, образованный из заукера. Слегка токсичен, как и сам газ.
+# machine draft
+datum-micro_organism = Неизвестные жидкости
+    .gen = Неизвестных жидкостей
+    .dat = Неизвестным жидкостям
+    .acc = Неизвестные жидкости
+    .ins = Неизвестными жидкостями
+    .pre = Неизвестных жидкостях
+    .gender = plural
+# machine draft
+datum-micro_organism--desc = Белая жидкость со вкусом солёных монет и молока
+# machine draft
+datum-micro_organism-cell_line-axolotl--desc = клетки хвостатых амфибий
+# machine draft
+datum-micro_organism-cell_line-bear--desc = Клетки медвежьих
+# machine draft
+datum-micro_organism-cell_line-blob_spore--desc = Незрелые споры блоба
+# machine draft
+datum-micro_organism-cell_line-blobbernaut--desc = Блобулярные миоциты
+# machine draft
+datum-micro_organism-cell_line-butterfly--desc = Клетки булавоусых бабочек
+# machine draft
+datum-micro_organism-cell_line-carp--desc = Клетки карповых
+# machine draft
+datum-micro_organism-cell_line-cat--desc = Клетки кошкообразных
+# machine draft
+datum-micro_organism-cell_line-chicken--desc = Клетки кожи курообразных.
+# machine draft
+datum-micro_organism-cell_line-clown-bananaclown--desc = Кусочки клоуна с дольками банана
+# machine draft
+datum-micro_organism-cell_line-clown-glutton--desc = гиперадипогенные стволовые клетки клоуна
+# machine draft
+datum-micro_organism-cell_line-clown-longclown--desc = кусочки длинного клоуна
+# machine draft
+datum-micro_organism-cell_line-cockroach--desc = Клетки таракановидных членистоногих
+# machine draft
+datum-micro_organism-cell_line-corgi--desc = Клетки псовых
+# machine draft
+datum-micro_organism-cell_line-cow--desc = Бычьи стволовые клетки
+# machine draft
+datum-micro_organism-cell_line-fox--desc = Клетки лисиц
+# machine draft
+datum-micro_organism-cell_line-frog--desc = клетки бесхвостых амфибий
+# machine draft
+datum-micro_organism-cell_line-gelatinous_cube--desc = Частицы кубической слизи
+# machine draft
+datum-micro_organism-cell_line-glockroach--desc = Клетки пистолетотаракановидных членистоногих
+# machine draft
+datum-micro_organism-cell_line-goat--desc = Клетки козьих
+# machine draft
+datum-micro_organism-cell_line-hauberoach--desc = Клетки шляпотаракановидных членистоногих
+# machine draft
+datum-micro_organism-cell_line-lizard--desc = Клетки чешуйчатых
+# machine draft
+datum-micro_organism-cell_line-mega_arachnid--desc = клетки псевдопаукообразных
+# machine draft
+datum-micro_organism-cell_line-megacarp--desc = Хрящевые клетки карповых
+# machine draft
+datum-micro_organism-cell_line-moonicorn--desc = Бычьи стволовые клетки из Волшебной страны
+# machine draft
+datum-micro_organism-cell_line-mothroach--desc = Клетки чешуекрылых
+# machine draft
+datum-micro_organism-cell_line-mouse--desc = Клетки мышиных
+# machine draft
+datum-micro_organism-cell_line-netherworld--desc = Аномальный осадок
+# machine draft
+datum-micro_organism-cell_line-organs--desc = плотная ткань
+# machine draft
+datum-micro_organism-cell_line-organs-heart--desc = плотная ткань сердца
+# machine draft
+datum-micro_organism-cell_line-organs-heart-corrupt--desc = плотная осквернённая ткань сердца
+# machine draft
+datum-micro_organism-cell_line-organs-heart-evolved--desc = плотная эволюционировавшая ткань сердца
+# machine draft
+datum-micro_organism-cell_line-organs-heart-sacred--desc = плотная священная ткань сердца
+# machine draft
+datum-micro_organism-cell_line-organs-liver--desc = плотная ткань печени
+# machine draft
+datum-micro_organism-cell_line-organs-liver-bloody--desc = губчатая ткань печени
+# machine draft
+datum-micro_organism-cell_line-organs-liver-distillery--desc = алкогольная ткань печени
+# machine draft
+datum-micro_organism-cell_line-organs-liver-evolved--desc = плотная эволюционировавшая ткань печени
+# machine draft
+datum-micro_organism-cell_line-organs-lungs--desc = плотная ткань лёгких
+# machine draft
+datum-micro_organism-cell_line-organs-lungs-evolved--desc = плотная эволюционировавшая ткань лёгких
+# machine draft
+datum-micro_organism-cell_line-organs-stomach--desc = плотная ткань желудка
+# machine draft
+datum-micro_organism-cell_line-organs-stomach-evolved--desc = плотная эволюционировавшая ткань желудка
+# machine draft
+datum-micro_organism-cell_line-penguin--desc = Клетки пингвиновых
+# machine draft
+datum-micro_organism-cell_line-pig--desc = Свиные стволовые клетки
+# machine draft
+datum-micro_organism-cell_line-pine--desc = Клетки хвойных растений
+# machine draft
+datum-micro_organism-cell_line-pug--desc = Клетки приземистых псовых
+# machine draft
+datum-micro_organism-cell_line-queen_bee--desc = клетки тли
+# machine draft
+datum-micro_organism-cell_line-rabbit--desc = Клетки зайцев
+# machine draft
+datum-micro_organism-cell_line-sheep--desc = Клетки баранов
+# machine draft
+datum-micro_organism-cell_line-sholean_grapes--desc = Шаровидные частицы слизи
+# machine draft
+datum-micro_organism-cell_line-slime--desc = Частицы слайма
+# machine draft
+datum-micro_organism-cell_line-snail--desc = эпителиальные клетки брюхоногих
+# machine draft
+datum-micro_organism-cell_line-snake--desc = Клетки змей
+# machine draft
+datum-micro_organism-cell_line-stoat--desc = Клетки горностая
+# machine draft
+datum-micro_organism-cell_line-vat_beast--desc = Гипергенные ксеноциты
+# machine draft
+datum-micro_organism-cell_line-walking_mushroom--desc = подвижные грибные гифы
+# machine draft
+datum-micro_organism-virus--desc = Вирус неизвестного происхождения
+# machine draft
+datum-mod_theme--desc = Абстрактная тема МОД-костюма.
+# machine draft
+datum-mod_theme-administrative--desc = Костюм из админиума. Кто только придумывает эти дурацкие названия минералов?
+# machine draft
+datum-mod_theme-advanced--desc = Улучшенная версия классического костюма Nakamura Engineering, сияющая белым кислото- и жаростойким лаком.
+# machine draft
+datum-mod_theme-apocryphal--desc = Высокотехнологичный, лишь формально законный бронекостюм, созданный совместными усилиями Nanotrasen и Apadyne Technologies.
+# machine draft
+datum-mod_theme-atmospheric--desc = Атмосферостойкий костюм от Nakamura Engineering с исключительной жаростойкостью по сравнению с инженерным.
+# machine draft
+datum-mod_theme-chrono--desc = Костюм, опережающий наше время и само время. Используется, чтобы путешествовать по временным линиям и «исправлять их курс».
+# machine draft
+datum-mod_theme-civilian--desc = Лёгкий гражданский костюм с непревзойдённой свободой движений, но без защиты от вакуума космоса.
+# machine draft
+datum-mod_theme-corporate--desc = Шикарный высокотехнологичный костюм для высокопоставленных офицеров Nanotrasen.
+# machine draft
+datum-mod_theme-cosmohonk--desc = Костюм от Honk Ltd. Защищает от сред с низким уровнем юмора. Большая часть технологий ушла на снижение энергозатрат.
+# machine draft
+datum-mod_theme-elite--desc = Элитный костюм, доработанный Cybersun Industries, с улучшенной бронёй.
+# machine draft
+datum-mod_theme-enchanted--desc = Сравнительно низкотехнологичный МОД-костюм Федерации волшебников. Зато очень хорошо защищает.
+# machine draft
+datum-mod_theme-engineering--desc = Инженерный костюм с защитой от жара и тока. Классика Nakamura Engineering.
+# machine draft
+datum-mod_theme-glitch--desc = Модкостюм, оснащённый для элитных отрядов Киберуправления, чтобы выслеживать, захватывать и устранять органических нарушителей.
+# machine draft
+datum-mod_theme-infiltrator--desc = Специализированный костюм для инфильтрации, разработанный Галактической гильдией актёров Розеуса, чтобы внушать страх и трепет сердцам публики.
+# machine draft
+datum-mod_theme-interdyne--desc = Модкостюм для похищения трупов и быстрой эвакуации — плод выгодного обмена технологиями между Interdyne Pharmaceutics и Cybersun Industries.
+# machine draft
+datum-mod_theme-loader--desc = Негерметичная экспериментальная моторизованная сбруя от Scarborough Arms для быстрого и эффективного подвоза боеприпасов.
+# machine draft
+datum-mod_theme-magnate--desc = Шикарный, отлично защищающий костюм для капитанов Nanotrasen. Защищён от тока, огня и кислоты, вместителен и быстр.
+# machine draft
+datum-mod_theme-medical--desc = Лёгкий костюм от DeForest Medical Corporation, облегчающий передвижение.
+# machine draft
+datum-mod_theme-mining--desc = Шахтёрский костюм Nanotrasen для работ на месте, с нарастающей пепельной бронёй и режимом сферы.
+# machine draft
+datum-mod_theme-ninja--desc = Уникальный вакуумостойкий костюм с наноусиленной бронёй, созданный специально для убийц клана Паука.
+# machine draft
+datum-mod_theme-portable_suit--desc = Цельная тройка, созданная для максимальной переговорной силы. Никакой существенной защиты не даёт.
+# machine draft
+datum-mod_theme-prototype--desc = Прототип модульного костюма, работающий на локомотивах. Удобен и вместителен, но остаётся очень громоздким и прожорливым.
+# machine draft
+datum-mod_theme-rescue--desc = Улучшенная версия медицинского костюма DeForest Medical Corporation для быстрого спасения тел из самых опасных сред.
+# machine draft
+datum-mod_theme-research--desc = Частный военный сапёрный костюм от Aussec Armory, предназначенный для исследований взрывчатки. Громоздкий, но вместительный.
+# machine draft
+datum-mod_theme-responsory--desc = Скоростной спасательный костюм Nanotrasen для отрядов экстренного реагирования.
+# machine draft
+datum-mod_theme-responsory-traitor--desc = Скоростной костюм, <s>украденный</s> Мародёрами Горлекса и предназначенный для не самых честных целей.
+# machine draft
+datum-mod_theme-safeguard--desc = Продвинутый охранный костюм Apadyne Technologies с большей скоростью и защитой от огня, чем стандартная охранная модель.
+# machine draft
+datum-mod_theme-security--desc = Охранный костюм Apadyne Technologies: быстрее, но ценой вместимости.
+# machine draft
+datum-mod_theme-standard--desc = Гражданский костюм от Nakamura Engineering, не предлагает почти ничего, кроме чуть более быстрого передвижения.
+# machine draft
+datum-mod_theme-syndicate--desc = Костюм конструкции Мародёров Горлекса с бронёй, запрещённой в большей части Спинвард Стеллар.
+# machine draft
+datum-module_picker = Меню модулей сбоя
+    .gen = Меню модулей сбоя
+    .dat = Меню модулей сбоя
+    .acc = Меню модулей сбоя
+    .ins = Меню модулей сбоя
+    .pre = Меню модулей сбоя
+    .gender = neuter
+# machine draft
+datum-pipe_info-pipe-bridge_pipe--desc = Позволяет пересечь трубопроводы одного слоя и цвета, не соединяя их случайно.<br>Не нужен для трубопроводов разных слоёв или цветов.
+# machine draft
+datum-pipe_info-pipe-digital_valve--desc = Перекрывает поток газа по трубопроводу.<br>Может управляться кремниевыми формами жизни. Не требует питания, хоть и цифровой.
+# machine draft
+datum-pipe_info-pipe-gas_pump--desc = Перекачивает газ из одного трубопровода в другой.<br>Передаёт переменный объём газа, пока выходная сеть не достигнет заданного давления.
+# machine draft
+datum-pipe_info-pipe-heat_exchanger--desc = Если стоит прямо напротив другого теплообменника, выравнивает температуру газов в обоих подключённых трубопроводах.
+# machine draft
+datum-pipe_info-pipe-manual_valve--desc = Перекрывает поток газа по трубопроводу.<br>Не может управляться кремниевыми формами жизни. Не требует питания.
+# machine draft
+datum-pipe_info-pipe-multiz_connector--desc = Напрямую соединяет трубопроводы по вертикали между уровнями станции.
+# machine draft
+datum-pipe_info-pipe-passive_gate--desc = Перекрывает поток газа, пока давление в выходном трубопроводе выше заданного или выше давления во входном.<br>Не пропускает обратный поток и не требует питания.
+# machine draft
+datum-pipe_info-pipe-passive_vent--desc = Смешивает внешнюю атмосферу с подключённым трубопроводом.<br>Не требует питания.
+# machine draft
+datum-pipe_info-pipe-pressure_valve--desc = Перекрывает поток газа, пока давление во входном трубопроводе ниже заданного.<br>Не пропускает обратный поток и не требует питания.
+# machine draft
+datum-pipe_info-pipe-temperature_gate--desc = Перекрывает поток газа, пока температура во входном трубопроводе ниже заданной.<br>Не пропускает обратный поток; мультитулом можно переключить на проверку превышения заданной температуры.
+# machine draft
+datum-pipe_info-pipe-temperature_pump--desc = Переносит тепло из одного трубопровода в другой, охлаждая входной и нагревая выходной. Газ не передаётся.
+# machine draft
+datum-pipe_info-pipe-vent--desc = Вентиляция со встроенным насосом давления.<br>Выталкивает газ из подключённого трубопровода во внешнюю атмосферу или втягивает газ из неё в трубопровод, в зависимости от настроек воздушной сигнализации.<br>Можно разогнать.
+# machine draft
+datum-pipe_info-pipe-volume_pump--desc = Перекачивает газ из одного трубопровода в другой.<br>Передаёт фиксированный объём газа согласно заданному.<br>Можно разогнать, увеличив объём, но с риском утечек.
+# machine draft
+datum-pirate_gang = Космические баги
+    .gen = Космических багов
+    .dat = Космическим багам
+    .acc = Космических багов
+    .ins = Космическими багами
+    .pre = Космических багах
+    .gender = plural
+# machine draft
+datum-pod_style--desc = Капсула снабжения Nanotrasen.
+# machine draft
+datum-pod_style-advanced--desc = Блюспейс-капсула снабжения Nanotrasen. После доставки телепортируется обратно на CentCom.
+# machine draft
+datum-pod_style-box--desc = Невероятно крепкий ящик снабжения, рассчитанный на вход в атмосферу с орбиты. Сбоку выгравировано «Aussec Armory - 2532».
+# machine draft
+datum-pod_style-centcom--desc = Капсула снабжения Nanotrasen. Эта помечена знаками Центрального командования. После доставки телепортируется обратно на CentCom.
+# machine draft
+datum-pod_style-clown--desc = Яркая капсула снабжения. Вероятно, прибыла из Федерации клоунов.
+# machine draft
+datum-pod_style-cultist--desc = Капсула снабжения Nanotrasen, покрытая царапинами, кровью и странными рунами.
+# machine draft
+datum-pod_style-deathsquad--desc = Десантная капсула Nanotrasen. Эта помечена знаками элитного ударного отряда Nanotrasen.
+# machine draft
+datum-pod_style-gondola--desc = Безмолвный странник. Этот, похоже, работает в службе доставки.
+# machine draft
+datum-pod_style-invisible--desc = Капсула снабжения, которая в обычных условиях полностью невидима для привычных средств обнаружения. Как вы вообще её видите?
+# machine draft
+datum-pod_style-missile--desc = Здоровенная ракета, которая, похоже, сдетонировала не до конца. Вероятно, запущена из какой-то далёкой ракетной шахты в глубоком космосе. Сбоку виднеется люк вспомогательной нагрузки, но открыть его вручную, скорее всего, невозможно.
+# machine draft
+datum-pod_style-missile-syndicate--desc = Здоровенная кроваво-красная ракета, которая, похоже, сдетонировала не до конца. Вероятно, запущена из какой-то ракетной шахты Синдиката в глубоком космосе. Сбоку виднеется люк вспомогательной нагрузки, но открыть его вручную, скорее всего, невозможно.
+# machine draft
+datum-pod_style-orange--desc = Злой апельсин.
+# machine draft
+datum-pod_style-syndicate--desc = Устрашающая капсула снабжения, покрытая кроваво-красными знаками Синдиката. Лучше держаться от неё подальше.
+# machine draft
+datum-prisoner_crime = Забаговал игру
+    .gender = neuter
+# machine draft
+datum-prisoner_crime--desc = Массово ломал игру и не сообщил об этом на Github. Кстати, сообщите об этом на Github!
+# machine draft
+datum-prisoner_crime-ai_tampering--desc = Загрузил вредоносные, халатные или иным образом запрещённые директивы в искусственный интеллект.
+# machine draft
+datum-prisoner_crime-attempted_murder--desc = Пытался злонамеренно кого-то убить.
+# machine draft
+datum-prisoner_crime-bio_terrorism--desc = Создал и (или) выпустил смертельный биологический агент или форму жизни.
+# machine draft
+datum-prisoner_crime-classified--desc = Обратитесь в юридический отдел.
+# machine draft
+datum-prisoner_crime-cloning--desc = Пытался вести незаконные исследования в сфере клонирования. Клонирование, создание клонирующих устройств и связанные с этим разработки запрещены в 2560 году.
+# machine draft
+datum-prisoner_crime-counterfeiting--desc = Занимался массовым мошенничеством.
+# machine draft
+datum-prisoner_crime-cultist--desc = Поклонялся запрещённым божествам.
+# machine draft
+datum-prisoner_crime-enemy_of_the_corp--desc = Действовал как враг Nanotrasen или сознательно ему помогал.
+# machine draft
+datum-prisoner_crime-espionage--desc = Вёл шпионаж против Nanotrasen в коммерческих целях.
+# machine draft
+datum-prisoner_crime-grand_sabo--desc = Совершал злонамеренные разрушения, серьёзно угрожая сотрудникам и (или) инфраструктуре Nanotrasen.
+# machine draft
+datum-prisoner_crime-grand_theft--desc = Похитил предметы высокой ценности или секретного характера.
+# machine draft
+datum-prisoner_crime-identity_theft--desc = Выдавал себя за высокопоставленное лицо.
+# machine draft
+datum-prisoner_crime-jaywalker--desc = Переходил трамвайные пути не на зелёный, через зоны стыковки шаттлов и (или) через космос.
+# machine draft
+datum-prisoner_crime-kidnapping--desc = Спланировал и осуществил похищение.
+# machine draft
+datum-prisoner_crime-malpractice--desc = Занимался сбором органов, кражей конечностей или иными злонамеренными медицинскими процедурами.
+# machine draft
+datum-prisoner_crime-mass_murder--desc = Злонамеренно спланировал и осуществил бойню множества людей.
+# machine draft
+datum-prisoner_crime-murder--desc = Злонамеренно убил человека.
+# machine draft
+datum-prisoner_crime-mutiny--desc = Пытался свергнуть или подорвать командную вертикаль.
+# machine draft
+datum-prisoner_crime-negligence--desc = По некомпетентности подверг риску множество жизней.
+# machine draft
+datum-prisoner_crime-other--desc = Обратитесь в юридический отдел.
+# machine draft
+datum-prisoner_crime-tax_evasion--desc = Уклонение от налогов на выдающуюся сумму.
+# machine draft
+datum-religion_rites = религиозный обряд
+    .gen = религиозного обряда
+    .dat = религиозному обряду
+    .acc = религиозный обряд
+    .ins = религиозным обрядом
+    .pre = религиозном обряде
+    .gender = male
+# machine draft
+datum-religion_rites--desc = щаааас убегууу
+# machine draft
+datum-religion_rites-adapted_eyes--desc = Доступно только после адаптации к техтоннелям. Ваши глаза тоже приспособятся и станут бесполезны на свету.
+# machine draft
+datum-religion_rites-adapted_food--desc = Приспособившись к техтоннелям, вы не сможете есть обычную пищу. Это должно помочь.
+# machine draft
+datum-religion_rites-banish_nightmare--desc = Изгоните труп Кошмара (или его сердце) туда, откуда он пришёл. Защитив сны станции, вы заслужите благосклонность. Если есть сердце, вы получите особое благословение.
+# machine draft
+datum-religion_rites-blazing_star--desc = Зачаровывает священную стрелу, чтобы при попадании поджечь кого-то, а если жертва уже горит... учтите: стрела расходуется.
+# machine draft
+datum-religion_rites-burning_sacrifice--desc = Принесите в жертву пристёгнутый горящий или обугленный труп ради благосклонности. Чем сильнее ожоги трупа, тем больше благосклонности вы получите.
+# machine draft
+datum-religion_rites-ceremonial_weapon--desc = Превратите материал в церемониальное снаряжение. Церемониальные клинки слабы вне спаррингов и довольно тяжелы в переноске.
+# machine draft
+datum-religion_rites-deaconize--desc = Обращает человека в вашу секту. Он должен быть согласен, поэтому первое заклинание лишь предложит ему вступить. Он получит те же священные способности, что и вы. Обряд одноразовый, убедитесь, что он достоин!
+# machine draft
+datum-religion_rites-deaconize-crusader--desc = Обращает человека в вашу секту. Он должен быть согласен, поэтому первое заклинание лишь предложит ему вступить. Он станет связан честью, как вы, а вы получите огромную прибавку благосклонности!
+# machine draft
+datum-religion_rites-deaconize-dreamers--desc = Обращает человека в вашу секту. Он должен быть согласен, поэтому первое заклинание лишь предложит ему вступить. Он получит те же священные способности, что и вы. Посвятить можно не больше трёх последователей, выбирайте мудро!
+# machine draft
+datum-religion_rites-declare_arena--desc = Объявить новую зону пригодной для спаррингов. Вы сможете выбирать её в контрактах.
+# machine draft
+datum-religion_rites-dream_portent--desc = Немедленно погрузиться в сон и получить знамение будущего. Видение может быть трудно истолковать, но оно, вероятно, так или иначе сбудется. Любой вред разбудит вас и прервёт видение.
+# machine draft
+datum-religion_rites-dream_projection--desc = Астрально спроецируйте сознание сновидца в разум одного из последователей. Во время проекции вы спите и видите глазами выбранного последователя. Слышит вас только он, и вы никак не можете взаимодействовать с миром. Проекцию можно прекратить в любой момент, но она оборвётся раньше, если вас разбудят, на вас нападут или последователь умрёт.
+# machine draft
+datum-religion_rites-dream_protection--desc = Благословите себя и всех последователей защитой во сне: сопротивление урону, пока вы спите, которое ещё возрастает, когда вам снятся сны.
+# machine draft
+datum-religion_rites-fireproof--desc = Даёт любому предмету одежды невосприимчивость к огню.
+# machine draft
+datum-religion_rites-forgive--desc = Прощает человека, после чего он больше не считается виновным. Добрый жест, как ни посмотри!
+# machine draft
+datum-religion_rites-greed-custom_vending--desc = Призывает настраиваемый торговый автомат. С его помощью можно продавать МНОГО вещей!
+# machine draft
+datum-religion_rites-greed-vendatray--desc = Призывает торговый поднос. С его помощью можно продавать вещи!
+# machine draft
+datum-religion_rites-holy_violin--desc = Создаёт священную скрипку, способную анализировать сыгранные на ней песни.
+# machine draft
+datum-religion_rites-infinite_candle--desc = Создайте пять негасимых свечей, у которых никогда не кончается воск.
+# machine draft
+datum-religion_rites-machine_blessing--desc = Получите благословение машинного бога, чтобы продвинуться на пути вознесения.
+# machine draft
+datum-religion_rites-maint_adaptation--desc = Начните метаморфозу в существо, более приспособленное к техтоннелям.
+# machine draft
+datum-religion_rites-nullrod_transformation--desc = Чтобы раскрыть всю вашу силу, нужно огнестрельное оружие. Вы можете превратить в него свой нуль-жезл.
+# machine draft
+datum-religion_rites-portable_song_tuning--desc = Наделяет принесённый инструмент свойствами переносного алтаря для настройки песен. После пяти обрядов потребуется перезарядка.
+# machine draft
+datum-religion_rites-ritual_totem--desc = Создаёт ритуальный тотем — переносное орудие для проведения обрядов на ходу. Требуется дерево. Поднять его могут только священные.
+# machine draft
+datum-religion_rites-slumber_party--desc = Усыпите всех ближайших существ. Все они увидят общий сон и будут быстро исцеляться во сне. Вы и ваши последователи во время обряда исцеляетесь ещё быстрее.
+# machine draft
+datum-religion_rites-song_tuner--desc = это прототип.
+# machine draft
+datum-religion_rites-song_tuner-evangelism--desc = Несёт слово вашего бога, принося благосклонность за каждого не священного слушателя. В конце песни вы благословите всех слушателей, улучшая им настроение.
+# machine draft
+datum-religion_rites-song_tuner-light--desc = Спойте светлую песню, освещая всё вокруг. В конце песни вы наделите слушателей свечением.
+# machine draft
+datum-religion_rites-song_tuner-lullaby--desc = Спойте колыбельную, утомляя и замедляя окружающих. В конце песни вы убаюкаете всех слушателей.
+# machine draft
+datum-religion_rites-song_tuner-nullwave--desc = Спойте унылую песню, защищая слушателей от магии.
+# machine draft
+datum-religion_rites-song_tuner-pain--desc = Спойте резкую песню, раня окружающих. На других жрецов действует слабее. В конце песни вы нанесёте всем слушателям десятки порезов.
+# machine draft
+datum-religion_rites-sparring_contract--desc = Превращает бумагу в контракт на спарринг.
+# machine draft
+datum-religion_rites-summon_rules--desc = Наносит на бумагу правила и устав связанных честью.
+# machine draft
+datum-religion_rites-synthconversion--desc = Превратите гуманоида в (превосходного) андроида. Пристегните человека, чтобы обратить его, иначе обряд обратит вас.
+# machine draft
+datum-religion_rites-tenacious--desc = Тренировки сделали вас стойким. В критический момент вы сможете ползти быстрее.
+# machine draft
+datum-religion_rites-unbreakable--desc = Тренировки сделали вас несокрушимым. В критический момент вы попытаетесь продолжать бой.
+# machine draft
+datum-religion_sect = Базовый тип религиозной секты
+    .gen = Базового типа религиозной секты
+    .dat = Базовому типу религиозной секты
+    .acc = Базовый тип религиозной секты
+    .ins = Базовым типом религиозной секты
+    .pre = Базовом типе религиозной секты
+    .gender = male
+# machine draft
+datum-religion_sect--desc = Ой! Что это тут у нас?!!?!?!?
+# machine draft
+datum-religion_sect-burden--desc = Искалечьте себя всеми возможными способами. Плохие мутации, потерянные конечности, травмы, даже зависимости. Из своей поверженной оболочки вы познаете тайны вселенной.
+# machine draft
+datum-religion_sect-dreams--desc = Спите крепко, чтобы постичь вселенную. Зарабатывайте благосклонность, видя сны или благословляя спящих со снами. Ваши благословения навевают сны и помогают исцелению тех, кто крепко спит.
+# machine draft
+datum-religion_sect-greed--desc = В глазах вашего торгового божества ваше богатство и есть ваша благосклонность. Заработайте достаточно, чтобы приобрести новые деловые возможности.
+# machine draft
+datum-religion_sect-honorbound--desc = Ваше божество требует от вас честного боя. Вы не можете нападать на неготовых, праведных и невинных. Благосклонность зарабатывается вовлечением других в крестовый поход, а тратя её, можно объявить битву и обойти некоторые условия нападения.
+# machine draft
+datum-religion_sect-maintenance--desc = Приносите в жертву органическую жижу из крыс, обмакнутых в сварочное топливо, чтобы получить благосклонность. Обменивайте её на адаптацию к техтоннелям.
+# machine draft
+datum-religion_sect-mechanical--desc = Библии теперь заряжают киборгов и лечат механические конечности, если целиться в них, но не лечат органические. Можно приносить в жертву батареи: благосклонность зависит от их заряда.
+# machine draft
+datum-religion_sect-music--desc = Творите чудесную музыку! Утешайте или терзайте друзей и врагов ритмом.
+# machine draft
+datum-religion_sect-puritanism--desc = Самая заурядная секта: никаких преимуществ и даров.
+# machine draft
+datum-religion_sect-pyre--desc = Жертвоприношение горящих трупов с сильными ожогами и свечей приносит вам благосклонность.
+# machine draft
+datum-religion_sect-spar--desc = Устраивайте спарринги с членами экипажа ради благосклонности и других наград. Обменивайте благосклонность на закалку перед настоящими битвами.
+# machine draft
+datum-robot_energy_storage = Обычное хранилище энергии
+    .gen = Обычного хранилища энергии
+    .dat = Обычному хранилищу энергии
+    .acc = Обычное хранилище энергии
+    .ins = Обычным хранилищем энергии
+    .pre = Обычном хранилище энергии
+    .gender = neuter
+# machine draft
+datum-security_level = не задан
+    .gender = male
+# machine draft
+datum-shuttle_event = Идея события шаттла
+    .gen = Идеи события шаттла
+    .dat = Идее события шаттла
+    .acc = Идею события шаттла
+    .ins = Идеей события шаттла
+    .pre = Идее события шаттла
+    .gender = female
+# machine draft
+datum-skill = Мастерство
+    .gen = Мастерства
+    .dat = Мастерству
+    .acc = Мастерство
+    .ins = Мастерством
+    .pre = Мастерстве
+    .gender = neuter
+# machine draft
+datum-skill--desc = искусство что-то делать
+# machine draft
+datum-skill-athletics--desc = Ты мигай, звезда ночная, в зал ходи, штангу таская.
+# machine draft
+datum-skill-cleaning--desc = Меня определяет не то, кто я внутри, а то, что я подтираю шваброй.
+# machine draft
+datum-skill-fishing--desc = Как же ты пуст и одинок на этой бесплодной Земле.
+# machine draft
+datum-skill-gaming--desc = Моё геймерское мастерство. Помогает легко валить боссов, задротить в «Орегонский путь» по-космически и вызывает желание хлебнуть геймерского топлива.
+# machine draft
+datum-skill-mining--desc = Главный навык дварфа после выпивки.
+# machine draft
+datum-song = Без названия
+    .gender = neuter
+# machine draft
+datum-station_goal = Общая цель
+    .gen = Общей цели
+    .dat = Общей цели
+    .acc = Общую цель
+    .ins = Общей целью
+    .pre = Общей цели
+    .gender = female
+# machine draft
+datum-symptom = восьмибитные жуки
+    .gen = восьмибитных жуков
+    .dat = восьмибитным жукам
+    .acc = восьмибитных жуков
+    .ins = восьмибитными жуками
+    .pre = восьмибитных жуках
+    .gender = plural
+# machine draft
+datum-symptom--desc = Если вы это видите, что-то пошло совсем не так.
+# machine draft
+datum-symptom-alkali--desc = Вирус прикрепляется к потовым железам и синтезирует вещество, вспыхивающее при реакции с водой, что приводит к самовозгоранию.
+# machine draft
+datum-symptom-asphyxiation--desc = Вирус вызывает сжатие лёгких носителя и тяжёлое удушье.
+# machine draft
+datum-symptom-beard--desc = Вирус значительно усиливает рост волос, из-за чего быстро растёт борода.
+# machine draft
+datum-symptom-bleeding--desc = Вирус не даёт крови сворачиваться. Незаметно, пока у носителя нет кровотечения.
+# machine draft
+datum-symptom-chills--desc = Вирус нарушает терморегуляцию и охлаждает тело.
+# machine draft
+datum-symptom-choking--desc = Вирус вызывает воспаление дыхательных путей носителя, что ведёт к приступам удушья.
+# machine draft
+datum-symptom-confusion--desc = Вирус мешает нормальной работе нервной системы, вызывая приступы спутанности и беспорядочные движения.
+# machine draft
+datum-symptom-cough--desc = Вирус раздражает горло носителя и вызывает кашель. Каждый кашель пытается заразить вирусом окружающих в пределах 1 клетки от носителя.
+# machine draft
+datum-symptom-deafness--desc = Вирус вызывает воспаление барабанных перепонок и периодическую глухоту.
+# machine draft
+datum-symptom-disfiguration--desc = Вирус разжижает лицевые мышцы, обезображивая носителя.
+# machine draft
+datum-symptom-dizzy--desc = Вирус вызывает воспаление вестибулярного аппарата и приступы головокружения.
+# machine draft
+datum-symptom-fever--desc = Вирус вызывает лихорадочную реакцию носителя, повышая температуру тела.
+# machine draft
+datum-symptom-fire--desc = Вирус превращает жир в крайне горючее соединение и повышает температуру тела, из-за чего носитель самовозгорается.
+# machine draft
+datum-symptom-flesh_death--desc = Вирус быстро пожирает заражённые клетки, вызывая тяжёлые и обширные повреждения.
+# machine draft
+datum-symptom-flesh_eating--desc = Вирус яростно атакует костные клетки, из-за чего носитель сильно шатается и часто падает.
+# machine draft
+datum-symptom-genetic_mutation--desc = Вирус связывается с ДНК носителя и пробуждает в ней случайные дремлющие мутации. После излечения генетические изменения носителя отменяются.
+# machine draft
+datum-symptom-hallucigen--desc = Вирус стимулирует мозг, вызывая временами галлюцинации.
+# machine draft
+datum-symptom-headache--desc = Вирус вызывает воспаление внутри мозга и постоянные головные боли.
+# machine draft
+datum-symptom-heal--desc = Вы не должны это видеть.
+# machine draft
+datum-symptom-heal-aggressive_healing--desc = Вирус лечит повреждённые ткани так, что иммунная система воспринимает это как угрозу.
+# machine draft
+datum-symptom-heal-chem--desc = Вирус быстро расщепляет все посторонние химикаты в крови.
+# machine draft
+datum-symptom-heal-coma--desc = При тяжёлых повреждениях вирус погружает носителя в кому, похожую на смерть, а затем быстро восстанавливает повреждения.
+# machine draft
+datum-symptom-heal-darkness--desc = При слабом освещении вирус способен латать плоть носителя, исправляя физические повреждения. Эффективнее против ушибов и ран.
+# machine draft
+datum-symptom-heal-genetic--desc = Вирус медленно восстанавливает повреждения тканей у носителей со стабильной генетикой.
+# machine draft
+datum-symptom-heal-metabolism--desc = Вирус резко ускоряет метаболизм носителя: химикаты усваиваются вдвое быстрее, но усиливается и голод.
+# machine draft
+datum-symptom-heal-plasma--desc = Вирус вытягивает плазму из атмосферы и из тела, чтобы лечить и стабилизировать температуру.
+# machine draft
+datum-symptom-heal-radiation--desc = Вирус использует радиацию, чтобы исправлять повреждения через мутации ДНК.
+# machine draft
+datum-symptom-heal-starlight--desc = Вирус реагирует на прямой звёздный свет, вырабатывая восстанавливающие химикаты. Лучше всего работает против повреждений от токсинов.
+# machine draft
+datum-symptom-heal-water--desc = Вирус использует избыток воды внутри и снаружи тела, чтобы восстанавливать повреждённые клетки. Эффективнее со святой водой и против ожогов.
+# machine draft
+datum-symptom-hypertension--desc = Резко повышает кровяное давление, из-за чего лопаются сосуды по всему телу носителя.
+# machine draft
+datum-symptom-inorganic_adaptation--desc = Вирус способен выживать и размножаться даже в неорганической среде, что повышает его устойчивость и заразность. Сам по себе эффектов не имеет.
+# machine draft
+datum-symptom-itching--desc = Вирус раздражает кожу, вызывая зуд.
+# machine draft
+datum-symptom-mind_restoration--desc = Вирус укрепляет связи между нейронами, сокращая длительность любых недугов разума.
+# machine draft
+datum-symptom-narcolepsy--desc = Вирус вызывает гормональный дисбаланс, из-за которого носитель становится сонливым и страдает нарколепсией.
+# machine draft
+datum-symptom-oxygen--desc = Вирус быстро синтезирует кислород, фактически избавляя от необходимости дышать.
+# machine draft
+datum-symptom-polyvitiligo--desc = Вирус заменяет меланин в коже реактивным пигментом.
+# machine draft
+datum-symptom-sensory_restoration--desc = Вирус стимулирует выработку и замену сенсорных тканей, благодаря чему у носителя восстанавливаются повреждённые глаза и уши.
+# machine draft
+datum-symptom-shedding--desc = Вирус вызывает быстрое выпадение волос на голове и теле.
+# machine draft
+datum-symptom-sneeze--desc = Вирус вызывает раздражение носовой полости, из-за чего носитель иногда чихает. Такое чихание распространяет вирус конусом на 4 метра перед носителем.
+# machine draft
+datum-symptom-thermoregulation--desc = Вирус реагирует на экстремальные условия и помогает телу регулировать температуру.
+# machine draft
+datum-symptom-undead_adaptation--desc = Вирус способен жить и действовать даже в мёртвом носителе. Сам по себе не оказывает никакого эффекта.
+# machine draft
+datum-symptom-viraladaptation--desc = Вирус имитирует работу обычных клеток тела: его труднее обнаружить и уничтожить, но действует он медленнее. Сам по себе ничего не делает.
+# machine draft
+datum-symptom-viralevolution--desc = Вирус быстро приспосабливается, чтобы как можно быстрее распространяться и вне носителя, и внутри него. Однако из-за этого его проще обнаружить, и он хуже сопротивляется лекарству. Сам по себе ничего не делает.
+# machine draft
+datum-symptom-visionloss--desc = У больных наблюдается опасно низкая частота кадров в глазах, что приводит к их повреждению и в конечном счёте к слепоте.
+# machine draft
+datum-symptom-voice_change--desc = Вирус меняет высоту и тон голосовых связок носителя, изменяя звучание его голоса.
+# machine draft
+datum-symptom-vomit--desc = Вирус вызывает тошноту и раздражает желудок, из-за чего носителя иногда рвёт.
+# machine draft
+datum-symptom-vomit-nebula--desc = Это состояние раздражает желудок и иногда вызывает рвоту со звёздочками, которая не оглушает.
+# machine draft
+datum-symptom-weight_loss--desc = Вирус изменяет метаболизм носителя так, что тот почти не может получать питательные вещества из пищи.
+# machine draft
+datum-symptom-youth--desc = Вирус вступает в симбиоз с клетками тела носителя, предотвращая и обращая вспять старение. Взамен вирус становится устойчивее, быстрее распространяется и хуже обнаруживается, хотя без носителя живёт неважно.
+# machine draft
+datum-team = команда
+    .gen = команды
+    .dat = команде
+    .acc = команду
+    .ins = командой
+    .pre = команде
+    .gender = female
+# machine draft
+datum-venue = безымянное заведение
+    .gen = безымянного заведения
+    .dat = безымянному заведению
+    .acc = безымянное заведение
+    .ins = безымянным заведением
+    .pre = безымянном заведении
+    .gender = neuter
+# machine draft
+datum-weather = космический ветер
+    .gen = космического ветра
+    .dat = космическому ветру
+    .acc = космический ветер
+    .ins = космическим ветром
+    .pre = космическом ветре
+    .gender = male
+# machine draft
+datum-weather--desc = Сильные порывы ветра накрывают местность, то и дело сбивая с ног всех, кто оказался на открытом месте.
+# machine draft
+datum-wound-blunt-bone-critical--desc = Кости пациента переломаны во множестве мест, а кожа прорвана, что вызывает сильную боль и делает конечность почти бесполезной.
+# machine draft
+datum-wound-bruised--desc = Кожа пациента покрыта синяками — это следы сопротивления.

@@ -24,3 +24,5 @@ succumb = Сдаться
 things-here = Что здесь
 # machine draft
 cancel = Отмена
+# machine draft
+release-pet = отпустить питомца

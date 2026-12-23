@@ -32,3 +32,5 @@ apc-backdoor-has-been-closed = Бэкдор ЛКП закрыт.
 alert-cancelled-power-has-been-restored-2 = Тревога отменена. Питание восстановлено без нашей помощи.
 # machine draft
 youve-lost-power = Вы потеряли питание!
+# machine draft
+emergency-control-system-online-verifyin = Система аварийного управления включена. Проверка подключения к энергосети.

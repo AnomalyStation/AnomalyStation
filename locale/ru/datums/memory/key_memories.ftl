@@ -75,3 +75,7 @@ a-sticky-note-attached-to-a-monitor = Стикер, приклеенный к м
 poly-the-parrot-screaming-over-and-over = Попугай Поли снова и снова кричит "{ $a1 }!".
 # machine draft
 spilling-coffee-over-the-message-monitor = { CAPITALIZE(CASE($a1, "nom")) } проливает кофе на монитор сообщений, набирая { CASE($a2, "acc") }.
+# machine draft
+flexing-their-last-brain-cells-proudly-s = { $a1 } напрягает последние клетки мозга, гордо показывая счастливые числа { $a2 }.
+# machine draft
+writing-down-with-their-besides-them-so = { $a1 } записывает { $a2 }, а рядом лежит { $a3 }, чтобы не забыть.

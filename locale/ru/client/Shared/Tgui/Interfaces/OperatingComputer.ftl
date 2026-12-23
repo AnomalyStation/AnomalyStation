@@ -82,3 +82,7 @@ servers = Серверы
 open-config = Открыть настройки
 # machine draft
 no-experiments-found = Эксперименты не найдены!
+# machine draft
+unpins-operation-from = открепляет операцию от
+# machine draft
+pins-operation-to = закрепляет операцию на

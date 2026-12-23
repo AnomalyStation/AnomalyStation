@@ -29,3 +29,5 @@ is-stacked-too-high = { CAPITALIZE(CASE($a1, "nom")) } сложен{ GENDER($a1)
     } слишком высоко!
 # machine draft
 you-cant-hold-any-more-cards-in = Вы не можете держать в руке больше карт!
+# machine draft
+is-slitting-wrists-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } режет себе запястья при помощи { CASE($a3, "gen") }! Похоже, выпала паршивая рука!

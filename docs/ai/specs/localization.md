@@ -19,6 +19,7 @@ syntax) are in this file's history before 2026-12-23; they are replaced by what 
 | 2026-12-23 (D478) | The server never knows which language a client shows. It sends at most a message's key and its values; the client fills in the text. |
 | 2026-12-23 (D479) | **The format is Project Fluent (`.ftl`) and the library is Linguini.** New dependencies are allowed for this. |
 | 2026-12-23 (D480) | The English names and descriptions of types move into the `en` files too: the generated type code names an entry instead of holding the text. |
+| 2026-12-23 (D481) | Admin and debug text is not translated: no drafts for the admin tools and the debug tools, and a missing translation there is not a gap. |
 | 2026-12-23 | The work stays on the `localization` branch. The earlier solutions that this design replaces are removed there, not kept beside the new ones. |
 
 ## 2. Facts the design rests on
@@ -340,6 +341,93 @@ texts that are now one message, ids and text of places the rewrite skips.
 - An argument that is a piece of English (`PluralS`, "en"/"dis" before "abled") needs care in a translation.
 - A new language is started by hand: `language.toml` and the files; the tool's `update` creates nothing for it.
 - The import of BandaStation's text is to be written anew by key; its old code is in the history.
+
+**Seen in the game (scripted clients on a server of the branch, the showroom map, 2026-12-23).** In English the
+HUD, the Esc menu, the settings and a vending machine's window read as before, with no key or `{ $a1 }` showing;
+in Russian the same places are Russian for most labels; "Ping 0 ms | 60 FPS" shows as "Пинг 0 мс | 60 FPS"; an
+English label edited in its file shows changed at the next start with no build; choosing Russian in the settings
+turns the open interface Russian at once. A text with values whose sentence has no translation yet keeps the
+English frame and shows its values in the language ("▸ " and a page's translated title). Left, for step 4.5: a
+header made of a sentence with values stays as it was built when the language is switched, until it is built
+again; a unit joined after a number ("75 deg") and two sentences joined into one tip stay English though each
+piece has a translation; "Edit actions", the round information of the Esc menu and the cursor-mode line have no
+Russian yet.
+
+### 4.5 in parts
+
+**Done (2026-12-23): the join lines and the examine box arrive by key.**
+- The client says at the join that it shows another language (`Hello.Localized`), so the server records texts
+  before it makes any for that player; the choice survives a round restart and a reconnect, and the `Language`
+  action covers only a change made later. The job greeting, the welcome lines, the lobby prompt and the arrival
+  line got keys (the arrival line is a template an admin can edit: its key applies while the text is tg's own).
+- The examine box: the title ("That's ..."), the size and material line and about 110 other lines of examine
+  procs that were joined by hand now go through `I18n.T` (172 new English keys, tg's English unchanged). A block
+  is split at `<br>`, at line feeds and after a legend before its parts are looked for, and the parts inside an
+  argument that holds tags are translated too. A mob's own type name is recorded (`I18n.NoteName`).
+- A client bug that `main` has too: the description ran on from the name with no break ("a health analyzer.A
+  hand-held ..."), because a legend was not treated as a block. Fixed.
+- Still open from this part: the 172 new keys have no Russian (by a count, 522 of the 3,629 keys used in examine
+  procs have none); tooltip text inside chat, job titles and supervisors in the greeting, the department head
+  announcement and single words passed as arguments ("open"/"closed") arrive in English; a material's name is
+  found by its English and shown undeclined ("из железо"); health scanner lines whose text ends in `<br>` are not
+  recognised inside a block. Short words such as "item" or "huge" are now recorded, which widens the weakness of
+  section 5: a player's text equal to one, passed as a message's argument, could be translated.
+
+**Done (2026-12-23): drafts for the interface and the messages.** The owner's order: the interface texts and the
+messages first, the rest (12,921 descriptions, 421 names) after. 5,088 keys without Russian were listed (the
+draft export now chooses groups: `--only`, `--skip`), drafted by helpers from the call sites, and 4,723 applied as
+machine drafts; about 320 were left out as admin or debug text (D481) or because the answer equals the English
+(key names), 40 were rejected by the tool (tags or tokens that differ). `check` is clean. State: 13,827 human,
+50,796 machine drafts, 13,788 missing of 78,411 keys.
+
+What the drafting turned up, for the rest of this step:
+- **English pieces passed as values.** Many messages get a pronoun (`p_their`, `%PRONOUN_...`), "is/are", a
+  plural "s", a verb ("rips/tears/shreds"), a body zone, "on/off", a direction or a phrase (" and ready to strike
+  out") as an argument. The drafts take the gender from the name the pronoun refers to, choose by the English
+  value with a selector, or drop the value; where none of that works the value shows in English inside the
+  Russian sentence, and about twenty sentences were skipped (`"n't "` or `" "` as a value cannot be matched by a
+  selector). These need a key for the value, or one sentence per case, in code.
+- `GENDER()` of an argument that is a pronoun's text answers "other", so the older selectors over such an
+  argument (glass, wrench, defib) always take their default line.
+- **Six English texts had a tab and "he" where `\the` was meant** (the mark was written unescaped in the code);
+  corrected in the language files. `main` has it in its code.
+- To compare with tg before touching: two messages of a cult item that look swapped between the user's and the
+  others' line (`cult_items`), "seconds" given twice in one line, the supermatter passed as both values of one
+  message, a literal `[src]` in a text, a keyring's portal message.
+- Older drafts that read wrong where they are used: `defib_grasp` ("одну из рукруки"), the fragments `screws`
+  and `cut` (grille, wall support), `on`/`off` of the pirate shuttle equipment, `pinched`/`burned`.
+- The key names of the key-combination window (`KeyComboModal`: "South", "Space"...) are ids that the rewrite
+  gave keys; binding works in any language, but editing their English would break it.
+- tg's own typos in English ("otherwordly", "unforseen", a `<bCrime:</b>` tag) are left as tg has them.
+
+**Done (2026-12-23): drafts for the descriptions and the names.** 13,342 keys of `types/` without Russian were
+listed (12,921 descriptions, 421 names) and 12,742 applied as machine drafts, the names with their forms and
+gender; left out are ids and codes, names kept in Latin, placeholders ("you should not see this") and the things
+of admins, mappers and debug tools. `check` is clean and the language files read. State: 13,827 human, 63,538
+machine drafts, 1,046 missing of 78,411 keys. The drafters looked the things' own names up in the files but only
+some of the other terms, so one term may be worded differently between descriptions; tg's typos in the English
+were translated by their sense.
+
+**Seen in the game after the drafts (a Russian client, the showroom map, 2026-12-23).** No key, Fluent syntax or
+broken character showed; an item's and a backpack's examine box, hugging, shoving and wrenching a heater read as
+Russian sentences with the names in their cases; the description stands on its own line. What reads badly, the
+most visible first, is all one cause, an English piece passed as a value:
+1. a mob's examine box: "Это Caleb Haynes. He is носит красный комбинезон. He has гарнитура на his ушах" (the
+   pronoun and the helper verb arrive as English text);
+2. attack lines: "Вы whack Maya Fisher в chest с помощью карманного лома!" (the verb from the weapon's list, the
+   body zone);
+3. a machine's and a locker's extra examine lines: "Его техническую панель можно закрыта open", "из железо и
+   стекло" (fragments translated on their own and joined; a material's name undeclined);
+4. "Вы кладёте отвёртку in в рюкзак".
+Also left: the job's title and "absolutely everyone" in the greeting, the announcer's "[Common] ... coldly
+states," frame, a vending machine's slogan, "Drop"/"Equip" by the held item, and two labels of the chemical
+dispenser's window cut at its right edge in Russian.
+
+**Next in this step: the English pieces.** The pronoun and grammar helpers (`p_they`, `p_their`, `p_are`, `p_s`...),
+the body zones and the other small words code passes into a sentence get keys, so they arrive as texts the
+client can translate and whose gender a selector can read; the attack verbs, which are lists in the types' data,
+are found by their English in a group of their own, as the names no type declares are. Then the Russian lines
+that take such values are drafted again with the values in mind.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

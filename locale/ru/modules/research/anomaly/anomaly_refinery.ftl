@@ -45,3 +45,5 @@ success-resultant-detonation-has-theoret = Успех. Теоретически�
 transfer-valve-resulted-in-negligible-ex = Клапан перекачки привел к незначительной мощности взрыва. Предметы извлечены.
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
+# machine draft
+a-small-panel-on-side-is-dislaying = Небольшая панель сбоку показывает уведомление. Что-то про прошивку?

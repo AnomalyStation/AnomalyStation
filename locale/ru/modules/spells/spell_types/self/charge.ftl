@@ -10,3 +10,5 @@ seems-to-react-adversely-with = { CAPITALIZE(CASE($a1, "nom")) }, похоже, 
 seems-to-react-negatively-to-becoming-un = { CAPITALIZE(CASE($a1, "nom")) } негативно реагирует на { CASE($a2, "acc") }, становясь неприятно тёплым!
 # machine draft
 doesnt-seem-to-be-react-to = { CAPITALIZE(CASE($a1, "nom")) }, похоже, не реагирует на { CASE($a2, "acc") }.
+# machine draft
+you-feel-magical-power-surging-through-y = Вы чувствуете, как по рукам пробегает магическая сила, но это ощущение быстро угасает.

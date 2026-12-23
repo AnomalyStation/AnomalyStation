@@ -40,7 +40,7 @@ public partial class obj_item_holochip : obj_item
     {
         object dot = await base.examine(user, __extra);
         // MONEY_NAME_AUTOPURAL(credits) (__DEFINES/economy.dm:99), inline (rules 11.1)
-        Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T(Tx.its_loaded_with, credits, Dm.text("credit[]", credits == 1 ? "" : "s")))) + span_notice(I18n.T(Tx.alt_click_to_split)));
+        Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T(Tx.its_loaded_with, credits, I18n.T(Tx.credit, credits == 1 ? "" : "s")))) + span_notice(I18n.T(Tx.alt_click_to_split)));
         return dot;
     }
 

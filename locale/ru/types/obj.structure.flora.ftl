@@ -261,3 +261,73 @@ obj-structure-flora-tree-stump = пень
     .ins = пнём
     .pre = пне
     .gender = male
+# machine draft
+obj-structure-flora--desc = Какое-то растение.
+# machine draft
+obj-structure-flora-ash--desc = Несколько крупных грибов, покрытых тонким слоем пепла и тем, что может быть только спорами.
+# machine draft
+obj-structure-flora-ash-cacti--desc = Несколько колючих кактусов, усыпанных спелыми плодами и покрытых тонким слоем пепла.
+# machine draft
+obj-structure-flora-ash-cap_shroom--desc = Несколько грибов, у крупных из которых посередине ножки есть кольцо трутовиков.
+# machine draft
+obj-structure-flora-ash-chilly--desc = Несколько ярких упругих растений с синими плодами. Суровая холодная среда их, похоже, не волнует.
+# machine draft
+obj-structure-flora-ash-drake_beet--desc = Мутировавшая свёкла. Похоже, она приспособилась к местной экосистеме, отдалённо подражая облику дрейка. Непонятно, чем это помогает, но на вкус она, наверное, всё равно хороша.
+# machine draft
+obj-structure-flora-ash-fireblossom--desc = Странный цветок, часто растущий возле лавовых водоёмов.
+# machine draft
+obj-structure-flora-ash-fonarstolbe--desc = Хемотрофное, слабо биолюминесцентное растение, которое учёные со спинворда прозвали фонарстолбе. Может неделями выживать в средах и при давлениях, смертельных для большинства других растений, пока хорошо укоренено..
+# machine draft
+obj-structure-flora-ash-glowgrowth--desc = Колония биолюминесцентных грибов, растущая на отдушине горячего воздуха и питающаяся проносящимися сквозь неё минеральными частицами.
+# machine draft
+obj-structure-flora-ash-inozhakust--desc = Растение, похожее на растущие в небо корни, покрытое мягкими, мокрыми, маслянистыми лозами. При касании они чавкают и разваливаются. Собирать их придётся в виде пасты.
+# machine draft
+obj-structure-flora-ash-leaf_shroom--desc = Несколько грибов, каждый из которых окружает зеленоватый спорангий множеством листовидных структур.
+# machine draft
+obj-structure-flora-ash-plasma_flower--desc = Пучок лоз, окружающих тесное соцветие плазменных цветов. Исследователи всё ещё ломают над ними голову.
+# machine draft
+obj-structure-flora-ash-podsneyzka--desc = Пучок цветущих подснежек. Известно, что эти цветы на вкус напоминают мясо и имеют весьма схожий с ним химический состав. Лучше об этом не задумываться.
+# machine draft
+obj-structure-flora-ash-seraka--desc = Небольшая гроздь грибов серака. Должно быть, они прибыли вместе с пеплоходцами.
+# machine draft
+obj-structure-flora-ash-stem_shroom--desc = Множество грибов, у некоторых длинные мясистые ножки. Они излучают свет!
+# machine draft
+obj-structure-flora-ash-vahrezjia--desc = Ярко-синие стебли, выходящие из фиолетовых цветочных стручков. Говорят, они вызывают у животных агрессию. Они определённо ускорили одичание хаски и медведей, завезённых сюда колонизаторами со Спинварда. Хотя вряд ли были прямой причиной.
+# machine draft
+obj-structure-flora-bush--desc = Какой-то кустарник. Известен тем, что причиняет дизайнерам немалый экономический стресс.
+# machine draft
+obj-structure-flora-bush-jungle--desc = Дикое растение, встречающееся в джунглях.
+# machine draft
+obj-structure-flora-grass--desc = Заросший травой участок.
+# machine draft
+obj-structure-flora-grass-jungle--desc = Густая инопланетная флора.
+# machine draft
+obj-structure-flora-lunar_plant--desc = Это кажущееся мёртвым растение на деле вполне живое, впавшее в спячку, пока не почует живых существ.
+# machine draft
+obj-structure-flora-rock--desc = Вулканический камень. Первопроходцы когда-то гоняли на таких малышках целые мили.
+# machine draft
+obj-structure-flora-rock-pile--desc = Куча камней.
+# machine draft
+obj-structure-flora-rock-siderite_growth--desc = Природный сталагмит из сидерита с тонкими острыми нитями грязного металла, торчащими из вершины.
+# machine draft
+obj-structure-flora-rock-volcano--desc = Камень, похожий на миниатюрный вулкан, образованный медленно изливающейся из него лавой.
+# machine draft
+obj-structure-flora-tree--desc = Большое дерево.
+# machine draft
+obj-structure-flora-tree-dead--desc = Мёртвое дерево. Отчего оно умерло — вам неведомо.
+# machine draft
+obj-structure-flora-tree-jungle--desc = Оно серьёзно загораживает вам вид на джунгли.
+# machine draft
+obj-structure-flora-tree-palm--desc = Дерево прямиком из тропиков.
+# machine draft
+obj-structure-flora-tree-pine--desc = Хвойное дерево — сосна.
+# machine draft
+obj-structure-flora-tree-pine-xmas--desc = Чудесная наряженная новогодняя ёлка.
+# machine draft
+obj-structure-flora-tree-pine-xmas-presentless--desc = Чудесная наряженная новогодняя ёлка. Под ней есть подарки, но ни на одном, кажется, нет вашего имени.
+# machine draft
+obj-structure-flora-tree-pine-xmas-presents--desc = Чудесная наряженная новогодняя ёлка. Под ней есть подарки!
+# machine draft
+obj-structure-flora-tree-pine-xmas-presents-unlimited--desc = Чудесная наряженная новогодняя ёлка. Похоже, запас подарков у неё бесконечен!
+# machine draft
+obj-structure-flora-tree-stump--desc = Это наше обещание экипажу и самой станции — спилить как можно больше деревьев.

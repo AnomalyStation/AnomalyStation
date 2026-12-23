@@ -16,3 +16,7 @@ you-upload-the-virus-to-successfully = Вы успешно загружаете 
 broken-ai-module = Сломанный модуль ИИ
 # machine draft
 a-law-upload-module-it-is-broken = Модуль загрузки законов, он сломан и не функционирует.
+# machine draft
+you-can-use-this-on-an-ai = Примените это на ядре ИИ, чтобы заразить его вирусом и вызвать сбой.
+# machine draft
+you-can-only-use-this-on-an = Это можно применить только на ИИ или на подключённой к ИИ стойке модулей ядра.

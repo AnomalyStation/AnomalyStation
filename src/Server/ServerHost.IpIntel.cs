@@ -89,7 +89,7 @@ public sealed partial class ServerHost
                 waiting.Add((s, key, lookup));
                 continue;
             }
-            _queue.Enqueue(new QueuedCommand(World.Tick + 1, s.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, key, WaitsForLoad: s.WaitsForLoad));
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, s.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, key, WaitsForLoad: s.WaitsForLoad, Localized: s.Localized));
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"join #{s.Ordinal} {key} at tick {World.Tick} (after its VPN lookup)"));
         }
         _pendingJoins.Clear();

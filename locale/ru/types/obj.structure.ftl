@@ -5687,3 +5687,1117 @@ obj-structure-windoor_assembly = Каркас оконной двери
     .ins = Каркасом оконной двери
     .pre = Каркасе оконной двери
     .gender = male
+# machine draft
+obj-structure-aggro_gate--desc = Стена из твёрдого света, включающаяся лишь тогда, когда человеку угрожает биоопасность. К сожалению, для безопасности это мало что даёт: вы оказываетесь заперты вместе с этой самой биоопасностью. Практически неразрушима, придётся уклоняться от угрозы (или убить её).
+# machine draft
+obj-structure-ai_core--desc = Каркас для ядра искусственного интеллекта.
+# machine draft
+obj-structure-ai_core-latejoin_inactive--desc = Это ядро ИИ связано блюспейс-передатчиками с NTNet, что позволяет прямо посреди смены загрузить в него личность ИИ.
+# machine draft
+obj-structure-alien-egg--desc = Большое крапчатое яйцо.
+# machine draft
+obj-structure-alien-egg-delivery--desc = Большое крапчатое яйцо, присланное начальством в рамках Инициативы ксенобиологических исследований. Обращаться осторожно!
+# machine draft
+obj-structure-alien-gelpod--desc = Бугор желеобразного вещества, в котором что-то заключено.
+# machine draft
+obj-structure-alien-resin--desc = Похоже на какую-то густую смолу.
+# machine draft
+obj-structure-alien-resin-flower_bud--desc = Большое пульсирующее растение...
+# machine draft
+obj-structure-alien-resin-membrane--desc = Смола, достаточно тонкая, чтобы пропускать свет.
+# machine draft
+obj-structure-alien-resin-membrane-creature--desc = Странное сочетание тонкого студенистого материала.
+# machine draft
+obj-structure-alien-resin-wall--desc = Густая смола, застывшая в стену.
+# machine draft
+obj-structure-alien-resin-wall-creature--desc = Густая масса, принявшая форму стены. Фу.
+# machine draft
+obj-structure-alien-resin-wall-immovable--desc = Плотная смола, застывшая в стену.
+# machine draft
+obj-structure-alien-weeds--desc = Толстый смоляной слой покрывает пол.
+# machine draft
+obj-structure-alien-weeds-creature--desc = Толстый студенистый слой покрывает пол.  Принесите кто-нибудь галоши.
+# machine draft
+obj-structure-alien-weeds-node--desc = Из-под поверхности пробивается голубое биолюминесцентное свечение.
+# machine draft
+obj-structure-altar--desc = Культовое сооружение. При желании на него можно лечь.
+# machine draft
+obj-structure-aquarium--desc = Виварий, в котором обычно держат и выставляют напоказ водную фауну и флору.
+# machine draft
+obj-structure-aquarium-bioelec_gen--desc = Необычный генератор, усиливающий и собирающий энергию, вырабатываемую биоэлектрическими рыбами.
+# machine draft
+obj-structure-aquarium-donkfish--desc = Дом для пленных рыб. На стекле этого выгравировано «DONK CO».
+# machine draft
+obj-structure-ash_walker_eggshell--desc = Жёлтое яйцо в человеческий рост, отложенное каким-то непостижимым существом. Внутри таится гуманоидный силуэт. Скорлупа, похоже, устойчива к температуре, но в остальном довольно хрупкая.
+# machine draft
+obj-structure-barricade--desc = Похоже, из этого вышло бы хорошее укрытие.
+# machine draft
+obj-structure-barricade-sandbags--desc = Мешки с песком. Всё и так понятно.
+# machine draft
+obj-structure-barricade-security--desc = Развёртываемое заграждение. Хорошо прикрывает в перестрелке.
+# machine draft
+obj-structure-barricade-security-ctf--desc = Заграждение. Прикрывает в перестрелке.
+# machine draft
+obj-structure-barricade-security-murderdome--desc = Заграждение. Прикрывает в перестрелках.
+# machine draft
+obj-structure-barricade-slime--desc = Огромный ком серой слизи. В нём могут застревать пули.
+# machine draft
+obj-structure-barricade-wooden--desc = Проход перекрыт деревянной баррикадой.
+# machine draft
+obj-structure-barricade-wooden-crude--desc = Проход перекрыт грубым нагромождением досок.
+# machine draft
+obj-structure-barricade-wooden-crude-snow--desc = Проход перекрыт грубым нагромождением досок. Похоже, оно припорошено снегом.
+# machine draft
+obj-structure-barricade-wooden-snowed--desc = Проход перекрыт деревянной баррикадой. Похоже, она припорошена снегом.
+# machine draft
+obj-structure-bed-abductor--desc = Похоже на приспособления с Земли. Неужели пришельцы крадут наши технологии?
+# machine draft
+obj-structure-bed-dogbed--desc = Уютная на вид собачья лежанка. Можно даже пристегнуть питомца на случай отключения гравитации.
+# machine draft
+obj-structure-bed-dogbed-cayenne--desc = Что-то тут... рыбное.
+# machine draft
+obj-structure-bed-dogbed-ian--desc = Лежанка Иена! Выглядит уютно.
+# machine draft
+obj-structure-bed-dogbed-lia--desc = Что-то тут... рыбное.
+# machine draft
+obj-structure-bed-dogbed-mcgriff--desc = Лежанка МакГриффа: даже борцам с преступностью иногда нужно вздремнуть.
+# machine draft
+obj-structure-bed-dogbed-misha--desc = Вся в шерсти и немного в крови...
+# machine draft
+obj-structure-bed-dogbed-renault--desc = Лежанка Ренаульта! Выглядит уютно. Хитрому лису нужен лисий питомец.
+# machine draft
+obj-structure-bed-dogbed-runtime--desc = Уютная на вид кошачья лежанка. Можно даже пристегнуть питомца на случай отключения гравитации.
+# machine draft
+obj-structure-bed-double--desc = Роскошная двуспальная кровать для тех, кто слишком важен для маленьких снов.
+# machine draft
+obj-structure-bed-maint--desc = Старый засаленный матрас. Вы стараетесь не думать, откуда эти пятна.
+# machine draft
+obj-structure-bed-medical--desc = Медицинская кровать на колёсах — для перевозки пациентов или гонок по медблоку.
+# machine draft
+obj-structure-bed-medical-emergency--desc = Компактная медицинская кровать. Эту аварийную модель можно сложить и унести для быстрой транспортировки.
+# machine draft
+obj-structure-bed-nest--desc = Жуткая куча густой липкой смолы в форме гнезда.
+# machine draft
+obj-structure-bedsheetbin--desc = Выглядит довольно уютно.
+# machine draft
+obj-structure-beebox--desc = Днём доктор Майлз Мэннерс — самый обычный супергерой на осиную тематику, но по ночам он становится ДОКТОРОМ ПЧЁЛОМ!
+# machine draft
+obj-structure-billboard--desc = Пустой рекламный щит, место для любой рекламы.
+# machine draft
+obj-structure-billboard-Phone_booth--desc = Рекламный щит голофонов. Межзвёздные звонки за доступные 49.99 кредитов, с беспошлинными закусками!
+# machine draft
+obj-structure-billboard-american_diner--desc = Рекламный щит сети ресторанов в духе 1950-х «Всеамериканская закусочная».
+# machine draft
+obj-structure-billboard-azik--desc = Рекламный щит компании Azik Interstellar и её новейшей модели — солнечного парусника «Автократ». Azik Interstellar: тизиранская утончённость для галактических нужд.
+# machine draft
+obj-structure-billboard-cvr--desc = Рекламный щит суперъяхты класса «Germania» от Charlemagne von Rheinland. Charlemagne von Rheinland: Die Werft der Könige.
+# machine draft
+obj-structure-billboard-donk_n_go--desc = Рекламный щит Donk-n-Go, вездесущей и неизменно вредной сети фастфуда от Donk Co: ЗАСКОЧИЛ, НАБИЛ БРЮХО, УМЧАЛСЯ!
+# machine draft
+obj-structure-billboard-fortune_telling--desc = Рекламный щит гадания. Судя по всему, гадают настоящие псионики!
+# machine draft
+obj-structure-billboard-gloves--desc = Рекламный щит RoroCo, производителя изолирующих перчаток и аксессуаров к ним. На нём изображён очаровательный талисман компании Роро.
+# machine draft
+obj-structure-billboard-lizards_gas--desc = Рекламный щит заправки под названием «Бензин ящера». Она канула в прошлое и осталась единственной известной заправкой такого рода. Судя по качеству щита, трудно понять, почему она прогорела.
+# machine draft
+obj-structure-billboard-lizards_gas-defaced--desc = Рекламный щит заправки под названием «Бензин ящера». Нарисованный с душой щит исписали граффити, а какой-то добрый незнакомец закрасил злобные надписи.
+# machine draft
+obj-structure-billboard-nanotrasen--desc = Рекламный щит Nanotrasen: лучшее завтра — уже сегодня.
+# machine draft
+obj-structure-billboard-nanotrasen-defaced--desc = Рекламный щит Nanotrasen. Кто-то намалевал на нём послание: «Fuck Corpo Pigs».
+# machine draft
+obj-structure-billboard-roadsign--desc = Щит, сообщающий, сколько миль осталось до заправки. Этот, впрочем, пуст.
+# machine draft
+obj-structure-billboard-roadsign-error--desc = Щит, сообщающий, сколько миль осталось до следующей заправки. Знак статичный, так что поневоле задумаешься, кому пришло в голову и напечатать его, и повесить.
+# machine draft
+obj-structure-billboard-roadsign-two--desc = Щит, сообщающий, сколько миль осталось до следующей заправки. Трудно понять, зачем этот знак вообще нужен.
+# machine draft
+obj-structure-billboard-roadsign-twomillion--desc = Щит, сообщающий, сколько миль осталось до следующей заправки. Если вам по силам многомиллионные перелёты, это пустяк! А если нет...
+# machine draft
+obj-structure-billboard-roadsign-twothousand--desc = Щит, сообщающий, сколько миль осталось до следующей заправки. Увидев такое, стоит запастись едой и топливом.
+# machine draft
+obj-structure-billboard-smoothies--desc = Рекламный щит «Смузи Спинвард».
+# machine draft
+obj-structure-billboard-space_cola--desc = Рекламный щит космической колы: расслабься и хлебни спицу.
+# machine draft
+obj-structure-billboard-starway--desc = Рекламный щит прямого рейса Starway Transit из Новой Москвы в Нью-Йорк: всего 2000 кредитов за место эконом-класса. Starway: ваш билет к звёздам.
+# machine draft
+obj-structure-billboard-twenty_four_seven--desc = Рекламный щит новой лимитированной серии вкусов слаши от 24-Seven. 24-Seven: весь день, каждый день.
+# machine draft
+obj-structure-blob--desc = Толстая стена извивающихся щупалец.
+# machine draft
+obj-structure-blob-shield--desc = Сплошная стена слегка подрагивающих щупалец.
+# machine draft
+obj-structure-blob-shield-reflective--desc = Сплошная стена слегка подрагивающих щупалец с отражающим отблеском.
+# machine draft
+obj-structure-blob-special-core--desc = Огромная пульсирующая жёлтая масса.
+# machine draft
+obj-structure-blob-special-factory--desc = Толстый шпиль из щупалец.
+# machine draft
+obj-structure-blob-special-node--desc = Большая пульсирующая жёлтая масса.
+# machine draft
+obj-structure-blob-special-resource--desc = Тонкий шпиль слегка покачивающихся щупалец.
+# machine draft
+obj-structure-bodycontainer-crematorium--desc = Печь для сжигания людей. Отлично подходит для вечеров барбекю.
+# machine draft
+obj-structure-bodycontainer-crematorium-creamatorium--desc = Печь для сжигания людей. Отлично подходит для посиделок с мороженым.
+# machine draft
+obj-structure-bodycontainer-morgue--desc = Здесь хранят тела, пока за ними кто-нибудь не придёт. Оснащён высокотехнологичной системой оповещения.
+# machine draft
+obj-structure-bodycontainer-morgue-beeper_off--desc = Здесь хранят тела, пока за ними кто-нибудь не придёт. Изначально с выключенным пищальником.
+# machine draft
+obj-structure-bonfire--desc = Для жарки на гриле, запекания, обугливания, копчения, нагревания, обжаривания, подрумянивания, томления, опаливания, плавления и изредка сжигания всякого.
+# machine draft
+obj-structure-bookcase--desc = Отличное место для хранения знаний.
+# machine draft
+obj-structure-bookcase-random-reference-wizard--desc = От него разит сыром...
+# machine draft
+obj-structure-c_transit_tube--desc = Отсоединённый отрезок транзитной трубы.
+# machine draft
+obj-structure-c_transit_tube_pod--desc = Пожалуй, её можно <b>затащить</b> в открытую транзитную трубу.
+# machine draft
+obj-structure-cable--desc = Гибкий сверхпроводящий изолированный кабель для передачи больших мощностей.
+# machine draft
+obj-structure-cable-multilayer--desc = Гибкий сверхпроводящий изолированный многослойный узел для передачи больших мощностей по нескольким слоям.
+# machine draft
+obj-structure-cable-multilayer-multiz--desc = Гибкий сверхпроводящий изолированный многоуровневый узел по оси Z для передачи больших мощностей между уровнями.
+# machine draft
+obj-structure-candela_beacon--desc = Выдвижной шахтёрский маяк типа «Candela», способный связываться с ближайшими маяками и устройствами и образовывать навигационную сеть без спутников.
+# machine draft
+obj-structure-cannon--desc = Holemaker Deluxe: спортивная модель с хорошей останавливающей силой. Всякому любителю пушек положено начинать отсюда.
+# machine draft
+obj-structure-cannon-trash--desc = Ладно, можете называть это ящиком для инструментов, приваренным к вскрытому кислородному баллону и примотанным кабелем к скейтборду, но для нас это МУСОРНАЯ ПУШКА.
+# machine draft
+obj-structure-carving_block--desc = Готов к ваянию.
+# machine draft
+obj-structure-cat_house--desc = Уютный домик для кошек.
+# machine draft
+obj-structure-chem_separator--desc = Устройство, разделяющее химические вещества дистилляцией.
+# machine draft
+obj-structure-chess-blackbishop--desc = Чёрная шахматная фигура — слон. Ходит на любое число клеток по диагонали.
+# machine draft
+obj-structure-chess-blackking--desc = Чёрная шахматная фигура — король. Ходит на одну клетку в любом направлении.
+# machine draft
+obj-structure-chess-blackknight--desc = Чёрная шахматная фигура — конь. Перепрыгивает через другие фигуры, двигаясь буквой Г.
+# machine draft
+obj-structure-chess-blackpawn--desc = Чёрная шахматная фигура — пешка. Проверните шикарное взятие на проходе и получите обвинение в жульничестве.
+# machine draft
+obj-structure-chess-blackqueen--desc = Чёрная шахматная фигура — ферзь. Ходит на любое число клеток по диагоналям и прямым.
+# machine draft
+obj-structure-chess-blackrook--desc = Чёрная шахматная фигура — ладья, она же тура. Ходит на любое число клеток по прямой. Имеет особый ход — рокировку.
+# machine draft
+obj-structure-chess-checker-blackking--desc = Чёрная шашка. Дамка!
+# machine draft
+obj-structure-chess-checker-blackman--desc = Чёрная шашка. Подозрительно похожа на расплющенную шахматную пешку.
+# machine draft
+obj-structure-chess-checker-whiteking--desc = Белая шашка. Дамка!
+# machine draft
+obj-structure-chess-checker-whiteman--desc = Белая шашка. Подозрительно похожа на расплющенную шахматную пешку.
+# machine draft
+obj-structure-chess-whitebishop--desc = Белая шахматная фигура — слон. Ходит на любое число клеток по диагонали.
+# machine draft
+obj-structure-chess-whiteking--desc = Белая шахматная фигура — король. Ходит на одну клетку в любом направлении.
+# machine draft
+obj-structure-chess-whiteknight--desc = Белая шахматная фигура — конь. Перепрыгивает через другие фигуры, двигаясь буквой Г. Белый конь- о. Ха!
+# machine draft
+obj-structure-chess-whitepawn--desc = Белая шахматная фигура — пешка. Проверните шикарное взятие на проходе и получите обвинение в жульничестве.
+# machine draft
+obj-structure-chess-whitequeen--desc = Белая шахматная фигура — ферзь. Ходит на любое число клеток по диагоналям и прямым.
+# machine draft
+obj-structure-chess-whiterook--desc = Белая шахматная фигура — ладья, она же тура. Ходит на любое число клеток по прямой. Имеет особый ход — рокировку.
+# machine draft
+obj-structure-chrono_field--desc = Аура временно-блюспейс энергии.
+# machine draft
+obj-structure-constructshell--desc = Зловещая машина, которой пользуются сведущие в магических искусствах. Она неактивна.
+# machine draft
+obj-structure-cursed_money--desc = БОГАТ! ДА! ТЫ ЗНАЛ, ЧТО ОНО ТОГО СТОИЛО! ТЫ БОГАТ! БОГАТ! БОГАТ!
+# machine draft
+obj-structure-cursed_slot_machine--desc = Высокие ставки, большие выигрыши.
+# machine draft
+obj-structure-curtain--desc = Содержит менее 1% ртути.
+# machine draft
+obj-structure-dead_ratvar--desc = Останки чудовищной боевой машины.
+# machine draft
+obj-structure-desk_bell--desc = Краеугольный камень всякой работы с клиентами. Вас одолевает непреодолимое желание позвонить в него.
+# machine draft
+obj-structure-desk_bell-speed_demon--desc = Краеугольный камень всякой работы с клиентами. Этот доработан для сверхбыстродействия.
+# machine draft
+obj-structure-destructible-cult-item_dispenser-altar--desc = Окровавленный алтарь, посвящённый Нар'Си.
+# machine draft
+obj-structure-destructible-cult-item_dispenser-archives--desc = Стол, заваленный тайными манускриптами и фолиантами на неведомых языках. От одного взгляда на текст по коже бегут мурашки.
+# machine draft
+obj-structure-destructible-cult-item_dispenser-forge--desc = Кузница, где куют нечестивое оружие для воинств Нар'Си.
+# machine draft
+obj-structure-destructible-cult-item_dispenser-forge-engine--desc = Колдовской двигатель, приводящий в движение шаттл.
+# machine draft
+obj-structure-destructible-cult-pants_altar--desc = Что это такое? Кто поставил это на станцию? И почему от него исходит <span class='hypnophrase'>странная энергия?</span>
+# machine draft
+obj-structure-destructible-cult-pylon--desc = Парящий кристалл, медленно исцеляющий верных Нар'Си.
+# machine draft
+obj-structure-destructible-eldritch_crucible--desc = Глубокий чугунный таз, удерживаемый на месте стальными, похожими на зубы зажимами. Вглядываясь в мерзкий отвар внутри, вы наполняетесь ужасными идеями.
+# machine draft
+obj-structure-detectiveboard--desc = Доска для связывания улик с преступлениями.
+# machine draft
+obj-structure-displaycase--desc = Витрина для ценных вещей.
+# machine draft
+obj-structure-displaycase-forsale--desc = Витрина со считывателем ID-карт. Проведите своей картой, чтобы купить содержимое.
+# machine draft
+obj-structure-displaycase-forsale-kitchen--desc = Витрина со считывателем ID-карт. Проведите своей картой, чтобы купить содержимое. Предназначена для бармена и повара.
+# machine draft
+obj-structure-displaycase-labcage--desc = Стеклянный лабораторный контейнер для хранения интересных созданий.
+# machine draft
+obj-structure-displaycase-trophy--desc = Храните здесь трофеи своих достижений, и они останутся там навсегда.
+# machine draft
+obj-structure-displaycase_chassis--desc = Деревянное основание витрины.
+# machine draft
+obj-structure-disposalconstruct--desc = Огромный отрезок трубы для сборки мусоропроводных систем.
+# machine draft
+obj-structure-disposaloutlet--desc = Выпускной раструб пневматической системы удаления отходов.
+# machine draft
+obj-structure-disposalpipe--desc = Подпольная мусоропроводная труба.
+# machine draft
+obj-structure-disposalpipe-broken--desc = Сломанный кусок мусоропроводной трубы.
+# machine draft
+obj-structure-disposalpipe-sorting--desc = Подпольная мусоропроводная труба с сортировочным механизмом.
+# machine draft
+obj-structure-disposalpipe-sorting-wrap--desc = Подпольная мусоропроводная труба, сортирующая завёрнутые и незавёрнутые предметы.
+# machine draft
+obj-structure-door_assembly-door_assembly_bananium--desc = Хонк.
+# machine draft
+obj-structure-dresser--desc = Искусно сделанный деревянный комод. Доверху набит труселями.
+# machine draft
+obj-structure-easel--desc = Только для самого изысканного искусства!
+# machine draft
+obj-structure-elite_tumor--desc = Странная пульсирующая опухоль, торчащая из земли.  Вас так и тянет протянуть руку и потрогать её...
+# machine draft
+obj-structure-emergency_shield--desc = Энергетический щит для сдерживания пробоин в корпусе.
+# machine draft
+obj-structure-emergency_shield-cult--desc = Щит, призванный культистами, чтобы держать еретиков подальше.
+# machine draft
+obj-structure-emergency_shield-cult-narsie--desc = Мощный щит, призванный культистами для защиты их обрядов.
+# machine draft
+obj-structure-emergency_shield-cult-weak--desc = Слабый щит, призванный культистами, чтобы защищать их во время тонких ритуалов.
+# machine draft
+obj-structure-emergency_shield-modular--desc = Энергетический щит с изменяемой конфигурацией.
+# machine draft
+obj-structure-emergency_shield-regenerating--desc = Энергетический щит, пропускающий корабли, но не пускающий космический вакуум.
+# machine draft
+obj-structure-energy_net--desc = Сеть из зелёной энергии.
+# machine draft
+obj-structure-ethereal_crystal--desc = Похоже, внутри тело этериала, залечивающего свои раны.
+# machine draft
+obj-structure-etherealball--desc = Этичность этого диско-шара под вопросом.
+# machine draft
+obj-structure-extinguisher_cabinet--desc = Небольшой настенный шкафчик для огнетушителя.
+# machine draft
+obj-structure-extraction_point--desc = Маяк системы эвакуации Фултона. Активируйте пакет в руке, чтобы связать его с маяком.
+# machine draft
+obj-structure-extraction_point-networked--desc = Маяк системы эвакуации Фултона, способный передавать своё местоположение по навигационным сетям «Candela».
+# machine draft
+obj-structure-falsewall--desc = Огромный кусок металла, которым разделяют помещения.
+# machine draft
+obj-structure-falsewall-abductor--desc = Стена с обшивкой из инопланетного сплава.
+# machine draft
+obj-structure-falsewall-bamboo--desc = Стена с бамбуковой отделкой. Дзен.
+# machine draft
+obj-structure-falsewall-bananium--desc = Стена с бананиевой обшивкой. Хонк!
+# machine draft
+obj-structure-falsewall-diamond--desc = Стена с алмазной обшивкой. Вы чудовище.
+# machine draft
+obj-structure-falsewall-gold--desc = Стена с золотой обшивкой. Шик!
+# machine draft
+obj-structure-falsewall-iron--desc = Стена с грубой металлической обшивкой.
+# machine draft
+obj-structure-falsewall-plasma--desc = Стена с плазменной обшивкой. Это определённо плохая идея.
+# machine draft
+obj-structure-falsewall-plastitanium--desc = Злая стена из плазмы и титана.
+# machine draft
+obj-structure-falsewall-plastitanium-darkpod--desc = Легко сжимаемая стена для временных укрытий.
+# machine draft
+obj-structure-falsewall-plastitanium-redpod--desc = Легко сжимаемая стена для временных укрытий.
+# machine draft
+obj-structure-falsewall-plastitanium-survival--desc = Легко сжимаемая стена для временных укрытий.
+# machine draft
+obj-structure-falsewall-sandstone--desc = Стена с обшивкой из песчаника. Шершаво.
+# machine draft
+obj-structure-falsewall-silver--desc = Стена с серебряной обшивкой. Блестит.
+# machine draft
+obj-structure-falsewall-titanium--desc = Лёгкая титановая стена, применяемая в шаттлах.
+# machine draft
+obj-structure-falsewall-uranium--desc = Стена с урановой обшивкой. Наверное, это плохая идея.
+# machine draft
+obj-structure-falsewall-wood--desc = Стена с деревянной обшивкой. Жёстко.
+# machine draft
+obj-structure-fans--desc = Большая машина, непрерывно гонящая поток воздуха.
+# machine draft
+obj-structure-fans-tiny--desc = Крошечный вентилятор, гонящий тонкую струйку воздуха.
+# machine draft
+obj-structure-fans-tiny-shield--desc = Тончайший энергетический щит, способный удержать лишь воздух, но не твёрдые предметы и не людей.
+# machine draft
+obj-structure-fence--desc = Забор из сетки-рабицы. Не так надёжен, как стена, но людей в целом не пускает.
+# machine draft
+obj-structure-fence-door--desc = Без настоящего замка толку мало.
+# machine draft
+obj-structure-fermenting_barrel--desc = Большая деревянная бочка. В ней можно сбраживать фрукты и прочее или просто хранить реагенты.
+# machine draft
+obj-structure-fermenting_barrel-gunpowder--desc = Большая деревянная бочка для пороха. Отсюда его придётся брать, чтобы заряжать пушки.
+# machine draft
+obj-structure-fermenting_barrel-thermite--desc = Большая деревянная бочка для термита. С его помощью можно проделать в стене охрененно большую дыру.
+# machine draft
+obj-structure-festivus--desc = На прошлогодних Испытаниях силы научный руководитель сумел провести суплекс этому пролетавшему неподвижному стержню прямо в кадку.
+# machine draft
+obj-structure-festivus-anchored--desc = Настоящий подвиг силы, почти не хуже прошлогоднего.
+# machine draft
+obj-structure-filingcabinet--desc = Большой шкаф с ящиками.
+# machine draft
+obj-structure-filingcabinet-chestdrawer-wheeled--desc = Маленький шкафчик с ящиками. У этого есть колёсики!
+# machine draft
+obj-structure-fireaxecabinet--desc = Маленькая табличка гласит: «Только для экстренных случаев», а дальше — как безопасно пользоваться топором. Ага, как же.
+# machine draft
+obj-structure-fireaxecabinet-jawsofrecovery--desc = Маленькая табличка гласит: «Только для экстренных случаев», а дальше — как безопасно пользоваться челюстями жизни. Замок, похоже, открывается... хирургическим сверлом? Понятия не имеете, кто решил, что это хорошая мысль.
+# machine draft
+obj-structure-fireaxecabinet-mechremoval--desc = Маленькая табличка гласит: «Только для экстренных случаев», а дальше — как безопасно пользоваться инструментом. Ага, как же.
+# machine draft
+obj-structure-firelock_frame--desc = Частично собранный противопожарный шлюз.
+# machine draft
+obj-structure-firepit--desc = Тепло и уютно.
+# machine draft
+obj-structure-fireplace--desc = Большой камин из каменного кирпича.
+# machine draft
+obj-structure-fish_mount--desc = Крепление для трофейной рыбы, чтобы похвастаться самым гордым уловом.
+# machine draft
+obj-structure-flatpack_cart--desc = Тележка, специально сделанная для плоских упаковок из плоскоупаковщика и равномерно распределяющая вес. Удобно!
+# machine draft
+obj-structure-floodlight_frame--desc = Металлический каркас: добавьте проводку и лампу-трубку, и выйдет прожектор.
+# machine draft
+obj-structure-floodlight_frame-completed--desc = Голый металлический каркас, похожий на прожектор. Для завершения нужна лампа-трубка.
+# machine draft
+obj-structure-foamedmetal--desc = Лёгкая стена из вспененного металла, которую можно использовать как основу для постройки стены.
+# machine draft
+obj-structure-foamedmetal-resin--desc = Лёгкая прозрачная смола, которой тушат пожары, очищают воздух от токсинов и возвращают ему безопасную температуру. Может служить основой для постройки стены.
+# machine draft
+obj-structure-frame--desc = Обычный на вид строительный каркас. Однажды из него выйдет нечто большее.
+# machine draft
+obj-structure-frame-computer--desc = Каркас для сборки собственного компьютера. Или консоли. Называйте как хотите.
+# machine draft
+obj-structure-frame-machine--desc = Стандартный каркас большинства станционных приборов. Его вид и функции определяются вставленной платой.
+# machine draft
+obj-structure-frost_miner_prism--desc = Магический кристалл, усиленный демоническим присутствием.
+# machine draft
+obj-structure-gel_cocoon--desc = На вид мерзко, но полезно.
+# machine draft
+obj-structure-ghost_portal--desc = Портал между нашим измерением и кто-его-знает-чем. Из него доносится совершенно жуткий вой.
+# machine draft
+obj-structure-girder--desc = Большая металлическая конструкция; чтобы считаться стеной, ей нужен слой железа.
+# machine draft
+obj-structure-girder-bronze--desc = Балка из прочной бронзы, сделанная в виде шестерни.
+# machine draft
+obj-structure-girder-cult--desc = Каркас из странного и пугающе холодного металла. Болтов, похоже, нет вовсе.
+# machine draft
+obj-structure-girder-tram--desc = Титановый каркас для стен трамвая. Можно обшить <b>титановым стеклом</b> или другими стеновыми материалами.
+# machine draft
+obj-structure-glowshroom-brownshroom--desc = Формально это не один вид, а скопление разных грибов, слившихся в единое пятно мицелия.
+# machine draft
+obj-structure-glowshroom-glowcap--desc = Mycena Ruthenia — вид гриба, который хоть и светится в темноте, на самом деле не биолюминесцентен.
+# machine draft
+obj-structure-glowshroom-shadowshroom--desc = Mycena Umbra — вид гриба, испускающего тень вместо света.
+# machine draft
+obj-structure-grille--desc = Хлипкий каркас из железных прутьев.
+# machine draft
+obj-structure-grille-indestructible--desc = КРЕПКИЙ каркас из закалённых пласталевых прутьев, через который вам никак не пролезть. Будь вы инженером, вы бы сейчас пускали слюни на эту конструкцию.
+# machine draft
+obj-structure-guardian_beacon--desc = Светящаяся зона, служащая маяком для телепортации.
+# machine draft
+obj-structure-guillotine--desc = Большое сооружение, которым рубят головы предателям и изменникам.
+# machine draft
+obj-structure-gulag_beacon--desc = Приёмный маяк для блюспейс-телепортации.
+# machine draft
+obj-structure-gulag_vent--desc = Обветшалая шахта, почти полностью выработанная. Если постараться, может, и удастся что-нибудь вытащить.
+# machine draft
+obj-structure-guncase--desc = Шкаф для хранения оружия.
+# machine draft
+obj-structure-guncase-ecase--desc = Шкаф для хранения энергетического оружия.
+# machine draft
+obj-structure-guncase-shotgun--desc = Шкаф для хранения дробовиков.
+# machine draft
+obj-structure-guncase-wt550--desc = Шкаф для хранения винтовок WT-550.
+# machine draft
+obj-structure-healingfountain--desc = Фонтан с живой водой.
+# machine draft
+obj-structure-hedge--desc = Большая пышная живая изгородь.
+# machine draft
+obj-structure-hivebot_beacon--desc = Какая-то странная штуковина вроде маяка.
+# machine draft
+obj-structure-holobox--desc = Коробка из жёсткого света с защищённым ключом дешифрования.
+# machine draft
+obj-structure-holopay--desc = незарегистрированный платёжный стенд
+# machine draft
+obj-structure-holosign-barrier--desc = Прочный низкий голографический барьер службы безопасности для сдерживания толпы и оцепления мест преступлений. Пройти можно только шагом.
+# machine draft
+obj-structure-holosign-barrier-atmos--desc = Голографический барьер, похожий на противопожарный шлюз. Твёрдые предметы сквозь него проходят, а газ не проходит.
+# machine draft
+obj-structure-holosign-barrier-cyborg--desc = Хрупкое энергетическое поле, преграждающее путь. Превосходно останавливает смертоносные снаряды.
+# machine draft
+obj-structure-holosign-barrier-cyborg-cybersun_ai_shield--desc = Хрупкое голографическое энергетическое поле, проецируемое ядром ИИ. Держит нежеланных гуманоидов на безопасном расстоянии.
+# machine draft
+obj-structure-holosign-barrier-cyborg-hacked--desc = Мощное энергетическое поле, преграждающее путь. С него срываются дуги энергии.
+# machine draft
+obj-structure-holosign-barrier-engineering--desc = Низкий инженерный голографический барьер для обозначения опасных зон, слегка задерживает радиацию. Пройти можно только шагом.
+# machine draft
+obj-structure-holosign-barrier-medical--desc = Голобарьер, по биометрии распознающий человеческие вирусы. Не пропускает персонал с легко обнаруживаемыми вредоносными вирусами. Хорош для карантина.
+# machine draft
+obj-structure-holosign-barrier-wetsign--desc = Если написано «идти», значит <b>ИДТИ!</b>
+# machine draft
+obj-structure-holosign-wetsign--desc = Слова мерцают, словно ничего не значат.
+# machine draft
+obj-structure-hoop--desc = Бум, шакалака!
+# machine draft
+obj-structure-ice_stasis--desc = Огромная глыба льда. Внутри виднеется что-то смутно гуманоидное.
+# machine draft
+obj-structure-kitchenspike--desc = Крюк для разделки мяса животных.
+# machine draft
+obj-structure-kitchenspike_frame--desc = Каркас мясного крюка.
+# machine draft
+obj-structure-ladder--desc = Крепкая металлическая лестница.
+# machine draft
+obj-structure-ladder-unbreakable--desc = Чрезвычайно крепкая металлическая лестница.
+# machine draft
+obj-structure-ladder-unbreakable-jacob--desc = Неразрушимая небесная лестница, попирающая законы физики.
+# machine draft
+obj-structure-ladder-unbreakable-rune--desc = Может вести куда угодно.
+# machine draft
+obj-structure-lattice--desc = Лёгкая опорная решётка. На таких держится наша станция.
+# machine draft
+obj-structure-lattice-catwalk--desc = Мостки для удобного перемещения в открытом космосе и прокладки кабеля.
+# machine draft
+obj-structure-lattice-catwalk-boulder--desc = Валун, плывущий по раскалённой смертоносной лаве. Скорее уж ВАЛОДКА.
+# machine draft
+obj-structure-lattice-catwalk-lava--desc = Особые мостки для строительства через лаву. Смотрите под ноги.
+# machine draft
+obj-structure-lattice-catwalk-mining--desc = Сильно укреплённые мостки для постройки мостов в враждебной среде. Кажется, ничто не способно сдвинуть их с места.
+# machine draft
+obj-structure-lavaland-ash_walker--desc = Мерзкое щупальце порчи. Его окружает гнездо быстро растущих яиц...
+# machine draft
+obj-structure-lavaland-ash_walker_fake--desc = Мерзкое щупальце порчи. Его окружает гнездо быстро растущих яиц...
+# machine draft
+obj-structure-leaper_bubble--desc = Парящий пузырь с ядом прыгуна. Содержимое под удивительно большим давлением.
+# machine draft
+obj-structure-legionnaire_bonfire--desc = Куча костей, которая вроде бы изредка пошевеливается.  Пожалуй, их стоит разбить.
+# machine draft
+obj-structure-legionturret--desc = Глаз пронзает вашу душу.
+# machine draft
+obj-structure-life_candle--desc = Вы мертвы. Вставьте монетку, чтобы продолжить.
+# machine draft
+obj-structure-light_prism--desc = Сияющий кристалл полутвёрдого света. Выглядит хрупким.
+# machine draft
+obj-structure-light_puzzle--desc = Механизм, который, похоже, что-то запитывает, когда горят все огни. Выглядит практически неразрушимым.
+# machine draft
+obj-structure-loom--desc = Простое устройство для ткачества, превращающее ткани и прочие нитяные материалы в пригодный материал.
+# machine draft
+obj-structure-mannequin--desc = О, так теперь это игра в переодевания.
+# machine draft
+obj-structure-mannequin-skeleton--desc = Не сбить.
+# machine draft
+obj-structure-marker_beacon--desc = Прибор подсветки пути фирмы Prism. Закреплён на месте и ровно светится.
+# machine draft
+obj-structure-meateor_fluff-abandoned_headcrab_egg--desc = Масса мясистых яйцевидных узлов.
+# machine draft
+obj-structure-meateor_fluff-eyeball--desc = Глаз, растущий прямо из земли, гадость.
+# machine draft
+obj-structure-meateor_fluff-flesh_pod--desc = Трепещущий кокон из живой плоти. Внутри что-то пульсирует.
+# machine draft
+obj-structure-meateor_fluff-flesh_pod_open--desc = Кокон из живой плоти, этот выпотрошен.
+# machine draft
+obj-structure-mecha_wreckage--desc = Останки какого-то несчастного меха. Ремонту не подлежит, но кое-что, может, удастся снять.
+# machine draft
+obj-structure-mecha_wreckage-honker--desc = Во вселенной всё на своих местах.
+# machine draft
+obj-structure-mecha_wreckage-mauler--desc = Синдикат вряд ли этому обрадуется...
+# machine draft
+obj-structure-microscope--desc = Простой микроскоп, позволяющий рассматривать микроорганизмы.
+# machine draft
+obj-structure-minecart_rail--desc = Везёт вагонетки по пути.
+# machine draft
+obj-structure-minecart_rail-railbreak--desc = Останавливает вагонетки на ходу. На ходу по путям. Ну вы поняли.
+# machine draft
+obj-structure-mining_shuttle_beacon--desc = Блюспейс-маяк, настроенный отмечать место посадки шахтёрского шаттла при установке возле вспомогательной шахтёрской базы.
+# machine draft
+obj-structure-mirror--desc = Свет мой, зеркальце, скажи: кто на свете всех робастней?
+# machine draft
+obj-structure-mirror-broken--desc = О нет, семь лет несчастий!
+# machine draft
+obj-structure-mirror-magic--desc = Повернись лицом к странному... лицу.
+# machine draft
+obj-structure-mirror-magic-lesser-heretic--desc = Глядя на отражение, вы чувствуете, что могли бы быть лучше.
+# machine draft
+obj-structure-mirror-magic-pride--desc = Гордыня предшествует...
+# machine draft
+obj-structure-moisture_trap--desc = Устройство для контроля влажности в плохо проветриваемых помещениях.{"\u000A"}Застойная вода в чаше при ненадлежащем уходе, похоже, вызывает серьёзные проблемы с биообрастанием.{"\u000A"}А в этом агрегате жизнь прямо кипит!{"\u000A"}Кто бы мог подумать, что мать-природа сможет так бурно заявить о себе в столь стерильном и заброшенном месте?
+# machine draft
+obj-structure-mop_bucket--desc = Наполните водой, но не забудьте швабру!
+# machine draft
+obj-structure-mop_bucket-janitorialcart--desc = Альфа и омега санитарии.
+# machine draft
+obj-structure-mounted_gun-ballista--desc = «Инженеры любят решать задачи. Если под рукой нет задач, они создадут свои».
+# machine draft
+obj-structure-mounted_gun-canister_gatling--desc = «У количества есть своё качество».
+# machine draft
+obj-structure-mounted_gun-organ_gun--desc = Чтобы одолеть того, кто убивал, надо стать убийцей получше. Эта машина разрушения — одна из многих, созданных ради этого.
+# machine draft
+obj-structure-mounted_gun-ratvarian_repeater--desc = «Мозги? Бронза? Почему бы не то и другое?»
+# machine draft
+obj-structure-musician-piano--desc = Это космическое пианино — как обычное, но всегда настроенное! Даже если музыкант — нет.
+# machine draft
+obj-structure-musician-piano-minimoog--desc = Это минимуг — как космическое пианино, только космичнее!
+# machine draft
+obj-structure-mystery_box--desc = Деревянный ящик, равно волшебный и таинственный, способный одарить пользователя самым разным снаряжением.
+# machine draft
+obj-structure-mystery_box-fishing--desc = Пиратский сундук, равно волшебный и таинственный, способный одарить того, кто его откроет, разным снаряжением.
+# machine draft
+obj-structure-mystery_box-guns--desc = Деревянный ящик, равно волшебный и таинственный, способный одарить пользователя самым разным снаряжением. Этот, похоже, специализируется на огнестрельном оружии.
+# machine draft
+obj-structure-mystery_box-tdome--desc = Деревянный ящик, равно волшебный и таинственный, способный одарить пользователя самым разным снаряжением. У этого расширенный арсенал оружия.
+# machine draft
+obj-structure-mystery_box-wands--desc = Деревянный ящик, равно волшебный и таинственный, способный одарить пользователя самыми разными волшебными предметами.
+# machine draft
+obj-structure-mystery_box-wildcard--desc = Деревянный ящик, равно волшебный и таинственный, способный одарить пользователя самым разным снаряжением. У этого ЧРЕЗВЫЧАЙНО расширенный арсенал оружия.
+# machine draft
+obj-structure-necropolis_arch--desc = Огромная арка над вратами некрополя, встроенная в громадную каменную башню.
+# machine draft
+obj-structure-necropolis_gate--desc = Громадные каменные врата.
+# machine draft
+obj-structure-necropolis_gate-legion_gate--desc = Колоссальные, невозможно огромные врата, встроенные в громадную каменную башню.
+# machine draft
+obj-structure-noticeboard--desc = Доска, на которую прикалывают важные объявления. Сделана из лучшей испанской пробки.
+# machine draft
+obj-structure-noticeboard-captain--desc = Важные объявления от капитана.
+# machine draft
+obj-structure-noticeboard-ce--desc = Важные объявления от главного инженера.
+# machine draft
+obj-structure-noticeboard-cmo--desc = Важные объявления от главного врача.
+# machine draft
+obj-structure-noticeboard-hop--desc = Важные объявления от главы персонала.
+# machine draft
+obj-structure-noticeboard-hos--desc = Важные объявления от главы службы безопасности.
+# machine draft
+obj-structure-noticeboard-qm--desc = Важные объявления от квартирмейстера.
+# machine draft
+obj-structure-noticeboard-rd--desc = Важные объявления от научного руководителя.
+# machine draft
+obj-structure-noticeboard-staff--desc = Важные объявления от глав отделов.
+# machine draft
+obj-structure-ore_box--desc = Тяжёлый деревянный ящик, куда можно сложить много руды или валунов
+# machine draft
+obj-structure-ore_container-food_trough-gutlunch_trough--desc = Из него будут есть гатланчи!
+# machine draft
+obj-structure-ore_container-food_trough-raptor_trough--desc = Из него будут есть рапторы!
+# machine draft
+obj-structure-ore_container-material_stand--desc = Этой штукой что, может пользоваться любой?
+# machine draft
+obj-structure-ore_vent--desc = Рудный выход, доверху полный подземной руды. Просканируйте продвинутым шахтёрским сканером, чтобы начать добычу.
+# machine draft
+obj-structure-ore_vent-boss--desc = Рудный выход, доверху полный подземной руды. От этого веет злом. Лучше быть осторожнее.
+# machine draft
+obj-structure-ore_vent-starter_resources--desc = Рудный выход, доверху полный подземной руды. Он уже снабжает станцию железом и стеклом.
+# machine draft
+obj-structure-outfit_wardrobe--desc = Загляните внутрь и выберите один из нескольких шикарных нарядов. Нарния в комплект не входит.
+# machine draft
+obj-structure-pinata--desc = Корги из папье-маше, набитый всевозможными сладостями.
+# machine draft
+obj-structure-pinata-donk--desc = Корги из папье-маше, набитый всевозможными солёными вкусностями.
+# machine draft
+obj-structure-pinata-syndie--desc = Корги из папье-маше, набитый всевозможными взрывными вкусностями.
+# machine draft
+obj-structure-pipe_cleaner--desc = Гнущаяся проволочка в пуху. Забава для поделок!
+# machine draft
+obj-structure-plaque--desc = Пустая мемориальная доска, выгравируйте на ней что-нибудь модной ручкой. Снимается со стены гаечным ключом.
+# machine draft
+obj-structure-plaque-static_plaque-atmos--desc = Эта доска увековечивает падение атмосферного отдела FEA. В память обо всех обугленных, одуревших и хрупких, что погибли от его рук.
+# machine draft
+obj-structure-plaque-static_plaque-golden--desc = Быть робастным — не поступок и не образ жизни, а состояние ума. Лишь те, чья Воля достаточно сильна, чтобы действовать в кризис, спасая друзей от врагов, истинно робастны. Оставайтесь робастными, друзья мои.
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Runtime'{"\u000A"}Введена в строй 03/11/2556{"\u000A"}'Посвящается первопроходцам'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-asteroid--desc = Станция Спинвардского сектора SS-12{"\u000A"}Форпост класса 'Asteroid'{"\u000A"}Введена в строй 13/10/2555{"\u000A"}Выведена из строя 19/06/2556{"\u000A"}'Метеорный успех'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-birdboat--desc = Станция Спинвардского сектора SS-03{"\u000A"}Форпост класса 'Birdboat'{"\u000A"}Введена в строй 17/09/2555{"\u000A"}Выведена из строя 09/02/2557{"\u000A"}'Раскачивая лодку'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-birdshot--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Birdshot'{"\u000A"}Введена в строй 29/04/2563{"\u000A"}Выведена из строя 09/07/2565{"\u000A"}'Целясь в звёзды'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-box--desc = Станция Спинвардского сектора SS-02{"\u000A"}Форпост класса 'Box'{"\u000A"}Введена в строй 15/11/2550{"\u000A"}Выведена из строя 06/07/2560{"\u000A"}'Старый добрый'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-catwalk--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Catwalk'{"\u000A"}Введена в строй 10/04/2565{"\u000A"}'Новый уровень'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-cere--desc = Станция Спинвардского сектора SS-10{"\u000A"}Форпост класса 'Cere'{"\u000A"}Введена в строй 29/03/2557{"\u000A"}Выведена из строя 26/08/2557{"\u000A"}'Прогуляйся'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-delta--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Delta'{"\u000A"}Введена в строй 17/12/2556{"\u000A"}'Эффективность через избыточность'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-disc--desc = Станция Спинвардского сектора SS-05{"\u000A"}Форпост класса 'Disc'{"\u000A"}Введена в строй 21/09/2555{"\u000A"}Выведена из строя 31/01/2556{"\u000A"}'Спите крепко'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-donut--desc = Станция Спинвардского сектора SS-11{"\u000A"}Форпост класса 'Donut'{"\u000A"}Введена в строй 16/12/2558{"\u000A"}Выведена из строя 28/04/2560{"\u000A"}'Слава Господу'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-dream--desc = Станция Спинвардского сектора SS-04{"\u000A"}Форпост класса 'Dream'{"\u000A"}Введена в строй 06/10/2555{"\u000A"}Выведена из строя 22/12/2556{"\u000A"}'Метим высоко'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-efficiency--desc = Станция Спинвардского сектора SS-07{"\u000A"}Форпост класса 'Efficiency'{"\u000A"}Введена в строй 28/01/2556{"\u000A"}Выведена из строя 20/12/2556{"\u000A"}'Работай умнее, а не усерднее'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-icebox--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Box' (ревизия 2.2: 'Icebox'){"\u000A"}Введена в строй 13/05/2560{"\u000A"}'Холодная надёжность'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-kilo--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Kilo'{"\u000A"}Введена в строй 13/11/2559{"\u000A"}Выведена из строя{"\u000A"}Вновь введена в строй 7/7/2566'Вечно иная'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-meta--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Meta'{"\u000A"}Введена в строй 11/03/2553{"\u000A"}'Станция Тесея'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-mini--desc = Станция Спинвардского сектора SS-08{"\u000A"}Форпост класса 'Mini'{"\u000A"}Введена в строй 29/01/2554{"\u000A"}Выведена из строя 27/12/2556{"\u000A"}'Самая маленькая станция'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-nebula--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Nebula'{"\u000A"}Введена в строй 06/11/2564{"\u000A"}'Новое будущее'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-northstar--desc = Корабль Спинвардского сектора SS-13{"\u000A"}Судно класса 'North Star'{"\u000A"}Введён в строй 13/04/2563{"\u000A"}Выведен из строя 25/11/2564{"\u000A"}'Новые возможности'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-omega--desc = Станция Спинвардского сектора SS-09{"\u000A"}Форпост класса 'Omega'{"\u000A"}Введена в строй 27/12/2556{"\u000A"}Выведена из строя 20/09/2558{"\u000A"}'Крошечный дубль два'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-pubby--desc = Станция Спинвардского сектора SS-06{"\u000A"}Форпост класса 'Pubby'{"\u000A"}Введена в строй 19/10/2556{"\u000A"}Выведена из строя 10/12/2560{"\u000A"}'Нет закона, кроме нашего'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-tram--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Tram'{"\u000A"}Введена в строй 11/03/2561{"\u000A"}'Делаем ходы'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-uterus--desc = Станция Спинвардского сектора SS-01{"\u000A"}Форпост класса 'Uterus'{"\u000A"}Введена в строй 03/09/2551{"\u000A"}Выведена из строя 21/06/2552{"\u000A"}'Авангард человечества'
+# machine draft
+obj-structure-plaque-static_plaque-golden-commission-wawa--desc = Станция Спинвардского сектора SS-13{"\u000A"}Форпост класса 'Wawa'{"\u000A"}Введена в строй 04/06/2564{"\u000A"}Выведена из строя 9/07/2565{"\u000A"}'Вечно вертикальная'
+# machine draft
+obj-structure-plaque-static_plaque-thunderdome--desc = Эта доска увековечивает память павших в славном бою.  Всех обугленных, одуревших и избитых, что погибли от его рук.
+# machine draft
+obj-structure-plasticflaps--desc = Сверхпрочные воздухонепроницаемые пластиковые шторки. Уж мимо них точно не пройти. Никак.
+# machine draft
+obj-structure-plasticflaps-kitchen--desc = Лёгкие воздухонепроницаемые пластиковые шторки, чтобы в холодной комнате было холодно, а в тёплой тепло.
+# machine draft
+obj-structure-platform--desc = Приподнятая платформа, благодаря которой вы станете чуть выше.
+# machine draft
+obj-structure-platform-pizza--desc = Достаточно большая, чтобы на ней стоять, хотя есть её после этого, пожалуй, не стоит.
+# machine draft
+obj-structure-platform-uranium--desc = Сверхпрочная платформа, к счастью, не радиоактивная.
+# machine draft
+obj-structure-platform-wood-stage--desc = Приподнятая платформа, на которой можно выступать.
+# machine draft
+obj-structure-projected_forcefield--desc = Светящийся барьер, создаваемый проектором поблизости. Его можно перегрузить, ударив достаточное число раз.
+# machine draft
+obj-structure-punching_bag--desc = Боксёрская груша. Сможете дойти до 4-го уровня скорости???
+# machine draft
+obj-structure-punji_sticks--desc = На это не наступать.
+# machine draft
+obj-structure-puzzle_blockade-meat--desc = Жуткая масса мяса и зубов. Видит ли она вас? Надеетесь, что нет. Практически неразрушима, должен быть обходной путь.
+# machine draft
+obj-structure-puzzle_blockade-oneway--desc = Стена из твёрдого света, наверняка защищающая что-то важное. Практически неразрушима.
+# machine draft
+obj-structure-railing--desc = Обычные перила, чтобы идиоты вроде вас не падали.
+# machine draft
+obj-structure-railing-wooden_fence--desc = деревянный забор, чтобы животные не разбегались.
+# machine draft
+obj-structure-reagent_dispensers-cooking_oil--desc = Огромный металлический чан с краном спереди. Наполнен растительным маслом для жарки.
+# machine draft
+obj-structure-reagent_dispensers-foamtank--desc = Бак, полный противопожарной пены.
+# machine draft
+obj-structure-reagent_dispensers-fueltank--desc = Бак, полный промышленного сварочного топлива. Не употреблять.
+# machine draft
+obj-structure-reagent_dispensers-fueltank-large--desc = Бак, полный большого количества сварочного топлива. Держать подальше от открытого огня.
+# machine draft
+obj-structure-reagent_dispensers-keg--desc = Кег, обычно полный какого-нибудь низкосортного алкогольного напитка, сваренного Nanotrasen.
+# machine draft
+obj-structure-reagent_dispensers-keg-beer--desc = Пиво — жидкий хлеб, оно полезно...
+# machine draft
+obj-structure-reagent_dispensers-keg-gold--desc = Вычурный позолоченный кег. Легко предположить, что внутри, должно быть, нечто весьма ценное.
+# machine draft
+obj-structure-reagent_dispensers-keg-gold-irish--desc = Кег, полный коктейля на основе импортного ирландского виски.
+# machine draft
+obj-structure-reagent_dispensers-keg-gold-rum--desc = Кег пряного рома капитана Пита полувековой выдержки. Старый рецепт, крепкий и подлинный вкус, йаррр...
+# machine draft
+obj-structure-reagent_dispensers-keg-gold-trappist--desc = Кег <i>Mont de Requin Trappistes Bleu</i>. Это пиво обычно варят по таким строгим правилам, что сертифицированных траппистских пивоварен насчитываются считаные единицы, и в Спинвардском секторе ни одной.
+# machine draft
+obj-structure-reagent_dispensers-keg-rum--desc = Кег не какого-нибудь рома, о нет. Это знаменитый пряный ром капитана Пита. ГРИФ в бутылке... или в кеге, осмелюсь сказать.
+# machine draft
+obj-structure-reagent_dispensers-keg-whiskey--desc = <i>Всего слишком много — это плохо, но слишком много хорошего виски едва достаточно."</i> — Марк Твен
+# machine draft
+obj-structure-reagent_dispensers-plumbed--desc = Стационарный бак с водой, подключённый к трубам.
+# machine draft
+obj-structure-reagent_dispensers-plumbed-fuel--desc = Стационарный топливный бак, подключённый к трубам.
+# machine draft
+obj-structure-reagent_dispensers-servingdish--desc = Блюдо, полное пищевой баланды для вашей миски.
+# machine draft
+obj-structure-reagent_dispensers-wall-peppertank--desc = Содержит концентрированный капсаицин для «поддержания» правопорядка.
+# machine draft
+obj-structure-reagent_dispensers-wall-virusfood--desc = Раздатчик слабого вирусного мутагена.
+# machine draft
+obj-structure-reagent_dispensers-water_cooler--desc = Машина, охлаждающая и разливающая напитки. «Горячий» кран, похоже, ничего не делает.
+# machine draft
+obj-structure-reagent_dispensers-water_cooler-punch_cooler--desc = Машина, разливающая фруктовый пунш. Этот сок невыносимо сладок, и пить его можно только в присутствии кулера. Подходить с осторожностью.
+# machine draft
+obj-structure-reagent_dispensers-watertank--desc = Бак с водой.
+# machine draft
+obj-structure-reagent_dispensers-watertank-high--desc = Бак с водой под высоким давлением, вмещающий чудовищное её количество.
+# machine draft
+obj-structure-reflector--desc = Основание для сборки отражателя.
+# machine draft
+obj-structure-reflector-box--desc = Коробка с системой зеркал внутри, отражающая все лазерные лучи в одном направлении.
+# machine draft
+obj-structure-reflector-double--desc = Двустороннее наклонное зеркало для отражения лазерных лучей.
+# machine draft
+obj-structure-reflector-single--desc = Наклонное зеркало для отражения лазерных лучей.
+# machine draft
+obj-structure-sacrificealtar--desc = Алтарь для кровавых жертвоприношений божеству. Alt-клик, чтобы принести в жертву пристёгнутое существо.
+# machine draft
+obj-structure-safe--desc = Огромный кусок металла со встроенным диском. Мелкая надпись на диске гласит: «Scarborough Arms — сейф с двумя тумблерами, гарантированно устойчив к термиту, взрывам и ассистентам».
+# machine draft
+obj-structure-scanner_gate_shell--desc = Арка, способная проводить сканирование средней глубины любых организмов, проходящих под ней.
+# machine draft
+obj-structure-secure_safe--desc = Отлично подходит, чтобы прятать вещи от загребущих рук.
+# machine draft
+obj-structure-secure_safe-caps_spare--desc = В случае чрезвычайной ситуации стекло не разбивать. Всем капитанам и исполняющим обязанности капитана выдаются коды доступа к этому сейфу. Он сделан из того же материала, что и «чёрный ящик» станции, и рассчитан выдерживать любое обычное оружие. На поверхности заметна лёгкая коррозия. Вряд ли он переживёт сильный взрыв.Из-за дорогого материала ради экономии его сделали невероятно маленьким: места хватает лишь на что-то тонкое вроде ID-карты.
+# machine draft
+obj-structure-shipping_container--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот без надписей и не даёт ни намёка на содержимое.
+# machine draft
+obj-structure-shipping_container-amsco--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Amundsen-Scott, так что внутри, вероятно, геологоразведочное снаряжение.
+# machine draft
+obj-structure-shipping_container-biosustain--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Biosustain, так что внутри, вероятно, семена или сельхозтехника.
+# machine draft
+obj-structure-shipping_container-conarex--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Conarex Aeronautics, а значит, внутри, вероятно, детали космических кораблей (или скандал со взятками).
+# machine draft
+obj-structure-shipping_container-cybersun--desc = Морской контейнер стандартного размера для массовой перевозки грузов. На этом красуется логотип Cybersun, так что внутри может быть почти что угодно.
+# machine draft
+obj-structure-shipping_container-cybersun-defaced--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Изначально на нём красовался логотип Cybersun, пока его не закрасил предприимчивый художник.
+# machine draft
+obj-structure-shipping_container-defaced--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот покрыт изящным граффити.
+# machine draft
+obj-structure-shipping_container-deforest--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Nanotrasen-DeForest, так что внутри, вероятно, медикаменты.
+# machine draft
+obj-structure-shipping_container-donk_co--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Donk Co., так что внутри может быть что угодно — хотя, скорее всего, просто донк-покеты.
+# machine draft
+obj-structure-shipping_container-exagon--desc = Морской контейнер стандартного размера для массовой перевозки обычных металлов и минералов. Этот от Exagon-Ichikawa, горно-обогатительного подразделения Cybersun Industries.
+# machine draft
+obj-structure-shipping_container-exagon-minor--desc = Морской контейнер стандартного размера для массовой перевозки редких металлов и минералов. Этот от Exagon-Ichikawa, горно-обогатительного подразделения Cybersun Industries.
+# machine draft
+obj-structure-shipping_container-exagon-precious--desc = Морской контейнер стандартного размера для массовой перевозки драгоценных металлов и минералов. Этот от Exagon-Ichikawa, горно-обогатительного подразделения Cybersun Industries.
+# machine draft
+obj-structure-shipping_container-gas--desc = Газовая цистерна стандартного размера для массовой перевозки газов. Эта довольно безответственно лишена надписей и не даёт ни намёка на содержимое.
+# machine draft
+obj-structure-shipping_container-gas-apda--desc = Газовая цистерна стандартного размера для массовой перевозки газов. Эта от Associato Petrochimico dell'Adriatico и содержит их второй по важности экспортный товар: топливный гелий-3.
+# machine draft
+obj-structure-shipping_container-gas-apda-hydrogen--desc = Газовая цистерна стандартного размера для массовой перевозки газов. Эта от Associato Petrochimico dell'Adriatico и содержит их главный экспортный товар: топливный водород.
+# machine draft
+obj-structure-shipping_container-gas-exagon--desc = Газовая цистерна стандартного размера для массовой перевозки газов. Эта от Exagon-Ichikawa, горно-обогатительного подразделения Cybersun Industries, и содержит газообразную плазму, скорее всего, с Марса.
+# machine draft
+obj-structure-shipping_container-gas-nthi--desc = Газовая цистерна стандартного размера для массовой перевозки газов. Эта от NTHI, горно-обогатительного подразделения Nanotrasen, и содержит высококачественную газообразную плазму из Спинвардского сектора.
+# machine draft
+obj-structure-shipping_container-gorlex--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Gorlex Securities и, вероятно, везёт их основной экспортный товар: военные преступления.
+# machine draft
+obj-structure-shipping_container-great_northern--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Great Northern и, вероятно, везёт сельхозтехнику.
+# machine draft
+obj-structure-shipping_container-interdyne--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Interdyne, частной фармацевтической компании. Вероятно, везёт медицинское или научное оборудование. Вероятно.
+# machine draft
+obj-structure-shipping_container-kahraman--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Kahraman и усилен для перевозки горного оборудования.
+# machine draft
+obj-structure-shipping_container-kosmologistika--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Kosmologistika, государственной логистической компании, принадлежащей СССП и управляемой им.
+# machine draft
+obj-structure-shipping_container-nakamura--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Nakamura, вероятно, для перевозки инструментов или тяжёлого промышленного оборудования.
+# machine draft
+obj-structure-shipping_container-nanotrasen--desc = Морской контейнер стандартного размера для массовой перевозки грузов. На этом красуется логотип Nanotrasen, так что внутри может быть что угодно.
+# machine draft
+obj-structure-shipping_container-ntfid--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от NTFID, научно-исследовательского подразделения Nanotrasen.
+# machine draft
+obj-structure-shipping_container-ntfid-defaced--desc = Морской контейнер стандартного размера для массовой перевозки грузов. У кого-то явно зуб на NTFID.
+# machine draft
+obj-structure-shipping_container-nthi--desc = Морской контейнер стандартного размера для массовой перевозки обычных металлов и минералов. Этот от NTHI, горно-обогатительного подразделения Nanotrasen.
+# machine draft
+obj-structure-shipping_container-nthi-minor--desc = Морской контейнер стандартного размера для массовой перевозки редких металлов и минералов. Этот от NTHI, горно-обогатительного подразделения Nanotrasen.
+# machine draft
+obj-structure-shipping_container-nthi-precious--desc = Морской контейнер стандартного размера для массовой перевозки драгоценных металлов и минералов. Этот от NTHI, горно-обогатительного подразделения Nanotrasen.
+# machine draft
+obj-structure-shipping_container-oms--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от OMS (Osaka Medical Systems), медицинского подразделения Cybersun, и, вероятно, везёт медицинскую кибернетику или что-то такое.
+# machine draft
+obj-structure-shipping_container-reefer--desc = Морской рефрижераторный контейнер стандартного размера для массовой перевозки охлаждённых грузов. Этот без надписей и не даёт ни намёка на содержимое.
+# machine draft
+obj-structure-shipping_container-reefer-biosustain--desc = Морской рефрижераторный контейнер стандартного размера для массовой перевозки охлаждённых грузов. Этот от Biosustain, так что внутри, вероятно, ГМО или агрохимикаты.
+# machine draft
+obj-structure-shipping_container-reefer-deforest--desc = Морской рефрижераторный контейнер стандартного размера для массовой перевозки охлаждённых грузов. Этот от Nanotrasen-DeForest и, вероятно, везёт чувствительный к температуре биологический материал.
+# machine draft
+obj-structure-shipping_container-reefer-interdyne--desc = Морской рефрижераторный контейнер стандартного размера для массовой перевозки охлаждённых грузов. Этот от Interdyne, частной фармацевтической компании, и, вероятно, везёт органы или кровь, а может, и то и другое.
+# machine draft
+obj-structure-shipping_container-sunda--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Sunda Galaksi и может везти что угодно.
+# machine draft
+obj-structure-shipping_container-tiger_coop--desc = Морской контейнер стандартного размера для массовой перевозки грузов. На этот прежде чистый контейнер нанесли из баллончика эмблему Тигриного кооператива, так что внутри, вероятно, что-то опасное.
+# machine draft
+obj-structure-shipping_container-vitezstvi--desc = Морской контейнер стандартного размера для массовой перевозки грузов. Этот от Vítězství Arms и гордо провозглашает, что оружие Vítězství означает победу.
+# machine draft
+obj-structure-showcase--desc = Стенд с привинченным к нему пустым корпусом киборга.
+# machine draft
+obj-structure-showcase-cyborg-old--desc = Старый отключённый киборг. Когда-то активно охранял от незваных гостей, а теперь лишь пугает их своим холодным стальным взглядом.
+# machine draft
+obj-structure-showcase-fakeid--desc = С помощью этого можно менять ID-карты.
+# machine draft
+obj-structure-showcase-fakesec--desc = Служит для просмотра и редактирования досье персонала службы безопасности.
+# machine draft
+obj-structure-showcase-horrific_experiment--desc = Какая-то капсула, полная крови и внутренностей. Клянётесь, что видите, как оно шевелится...
+# machine draft
+obj-structure-showcase-katana--desc = Что ж, есть лишь один способ вернуть себе честь.
+# machine draft
+obj-structure-showcase-machinery-cloning_pod--desc = Изображает прототип неудачной попытки создать надёжную технологию клонирования. От технологии отказались после сообщений о тяжёлых мутациях, синдроме болтающихся ушей и внезапном росте хвостов. На основании выгравирована дата 11.11.2558.
+# machine draft
+obj-structure-showcase-machinery-implanter--desc = Хлипкий макет стандартного автомата Nanotrasen для имплантации щита разума. Благодаря надёжной фиксирующей сбруе и роботизированному хирургическому инъектору повреждения мозга и прочие серьёзные медицинские аномалии теперь до 60% менее вероятны!
+# machine draft
+obj-structure-showcase-machinery-microwave--desc = Знаменитая микроволновка марки Nanotrasen — многофункциональный кухонный прибор, нужный каждой станции! Эта, похоже, нарисована на картонной коробке.
+# machine draft
+obj-structure-showcase-machinery-microwave_engineering--desc = Когда все думали, что знаменитую микроволновку Nanotrasen улучшить уже некуда, в модели 2563 года появилась Wave™! Эксклюзив Nanotrasen, Wave™ позволяет беспроводным образом заряжать КПК микроволнами. Ведь ничто так не говорит о «будущем», как зарядка КПК, пока вы пережариваете остатки обеда. Nanotrasen Wave™ — многозадачность по-новому.
+# machine draft
+obj-structure-showcase-machinery-oldpod--desc = Повреждённая криокапсула, давно канувшая в прошлое вместе со своим бывшим обитателем...
+# machine draft
+obj-structure-showcase-machinery-oldpod-used--desc = Криокапсула, недавно выпустившая своего обитателя. Капсула, похоже, не работает.
+# machine draft
+obj-structure-showcase-machinery-oldpod-used-psyker--desc = Ментальный активатор, недавно выпустивший своего обитателя. Капсула, похоже, не работает.
+# machine draft
+obj-structure-showcase-machinery-rng--desc = Странная машина якобы из другого мира. Федерация волшебников возится с ней уже много лет.
+# machine draft
+obj-structure-showcase-machinery-signal_decrypter--desc = Странная машина, якобы помогающая ловить и расшифровывать волновые сигналы.
+# machine draft
+obj-structure-showcase-machinery-tv--desc = Слегка потрёпанный на вид телевизор. На нём по кругу крутятся рекламные ролики Nanotrasen под бодрую мелодию.
+# machine draft
+obj-structure-showcase-machinery-tv-broken--desc = Ничего не показывает.
+# machine draft
+obj-structure-showcase-mecha-marauder--desc = Стенд с привинченным к нему пустым старым боевым мехом корпорации Nanotrasen. Описывается как лучшая боевая единица для защиты интересов и сотрудников корпорации.
+# machine draft
+obj-structure-showcase-mecha-ripley--desc = Стенд с привинченным к нему списанным строительным мехом. Зажимы рассчитаны на 9300 фунтов на кв. дюйм. Похоже, он разваливается.
+# machine draft
+obj-structure-showcase-perfect_employee--desc = Стенд с привинченным к нему макетом идеального сотрудника Nanotrasen. Таблички сообщают, что он генетически сконструирован на робастность и беспощадно предан.
+# machine draft
+obj-structure-showcase-wizard--desc = Историческая личность, чрезвычайно важная для федерации волшебников. Свою долгую жизнь он провёл, изучая магию, крадя артефакты и донимая идиотов с мечами. Покойся с миром вечно, Родни.
+# machine draft
+obj-structure-showerframe--desc = Каркас душа, для завершения постройки нужен регенератор воды.
+# machine draft
+obj-structure-signboard--desc = Складная табличка.
+# machine draft
+obj-structure-signboard-holosign--desc = Голографическое табло, проецирующее над собой текст.
+# machine draft
+obj-structure-signpost--desc = Ну дайте же мне хоть какой-нибудь знак!
+# machine draft
+obj-structure-signpost-salvation--desc = В самые тёмные времена мы найдём дорогу домой.
+# machine draft
+obj-structure-signpost-void--desc = Направление в пустоте без направлений.
+# machine draft
+obj-structure-sink--desc = Раковина, чтобы мыть руки и лицо. Со временем пассивно восстанавливает воду.
+# machine draft
+obj-structure-sink-gasstation--desc = Место, где заправляют машины жидкой плазмой. Можно налить и в ёмкость.
+# machine draft
+obj-structure-sink-oil_well--desc = Булькающая лужа нефти. Наверное, она бы чего-то стоила, если бы блюспейс-технологии 200 лет назад не уничтожили нужду в ископаемом топливе.
+# machine draft
+obj-structure-spacevine--desc = Крайне агрессивно разрастающийся вид лианы.
+# machine draft
+obj-structure-spawner-clown--desc = Смеющаяся весёлая фигура. Кажется, у него что-то застряло в горле.
+# machine draft
+obj-structure-spawner-ice_moon--desc = Дыра в земле, полная чудовищ, готовых её защищать.
+# machine draft
+obj-structure-spawner-ice_moon-demonic_portal--desc = Портал в иной мир, обычные существа там не выжили бы.
+# machine draft
+obj-structure-spawner-mining--desc = Нора в земле, где обитают всевозможные чудовища, что водятся в большинстве пещер и шахтёрских астероидов.
+# machine draft
+obj-structure-spawner-mining-basilisk--desc = Логово с гнездом василисков, захватите куртку.
+# machine draft
+obj-structure-spawner-mining-goldgrub--desc = Логово с гнездом голдграбов — надоедливо, но, пожалуй, куда лучше всего прочего, что найдётся в гнёздах.
+# machine draft
+obj-structure-spawner-mining-goliath--desc = Логово с гнездом голиафов, боже, за что?
+# machine draft
+obj-structure-spawner-mining-hivelord--desc = Логово с гнездом владык улья.
+# machine draft
+obj-structure-spawner-mining-wumborian--desc = Логово с гнездом вумборийских фугу, как они все вообще там помещаются?
+# machine draft
+obj-structure-spawner-sentient-proteon_spawner--desc = Головокружительное сооружение, каким-то образом связанное с собственными владениями Нар'Си. Непрестанно эхом разносятся вопли проклятых.
+# machine draft
+obj-structure-spawner-skeleton--desc = Яма, полная костей, и некоторые, кажется, всё ещё шевелятся...
+# machine draft
+obj-structure-speaking_tile--desc = Странная плитка, манящая вас к себе. Может, она поможет выбраться из этой передряги...
+# machine draft
+obj-structure-spider--desc = Тягучее и липкое.
+# machine draft
+obj-structure-spider-cocoon--desc = Что-то, завёрнутое в шелковистую паутину.
+# machine draft
+obj-structure-spider-effigy--desc = Гигантский паук! К счастью, это всего лишь статуя из затвердевшей паутины.
+# machine draft
+obj-structure-spider-eggcluster--desc = Там внутри что-то живое, и рано или поздно оно найдёт выход.
+# machine draft
+obj-structure-spider-passage--desc = Непрозрачная паутинная занавесь, удерживающая воздух, но не мешающая проходу.
+# machine draft
+obj-structure-spider-spikes--desc = Шёлк, затвердевший в маленькие, но смертоносные шипы.
+# machine draft
+obj-structure-spider-stickyweb-genetic--desc = Тягучее, липкое и вышло из вашего коллеги.
+# machine draft
+obj-structure-spider-stickyweb-sealed--desc = Сплошная стена паутины, достаточно плотная, чтобы не пропускать воздух.
+# machine draft
+obj-structure-spider-stickyweb-sealed-reflector--desc = Затвердевшая паутина, обработанная особыми химикатами, отчего она отталкивает снаряды.
+# machine draft
+obj-structure-spider-stickyweb-sealed-tough--desc = Паутина, химически закалённая в прочную преграду.
+# machine draft
+obj-structure-spider-stickyweb-very_sticky--desc = Чрезвычайно липкий шёлк, так просто тут не пройти.
+# machine draft
+obj-structure-spirit_board--desc = Деревянная доска с вырезанными буквами, используемая на спиритических сеансах.
+# machine draft
+obj-structure-stairs_frame--desc = Всё необходимое, чтобы называться лестницей, кроме того, по чему, собственно, ступают.
+# machine draft
+obj-structure-stairs_frame-wood--desc = Всё нужное для постройки лестницы, кроме самих ступеней. Эта из дерева.
+# machine draft
+obj-structure-statue-bananium--desc = Бананиевая статуя с маленькой гравировкой: «ХОООООООНК».
+# machine draft
+obj-structure-statue-bone-rib--desc = Поражает мысль, что нечто столь огромное могло жить, не говоря уж о том, чтобы умереть.
+# machine draft
+obj-structure-statue-bone-skull--desc = Разверстая пасть мёртвого исполинского чудовища.
+# machine draft
+obj-structure-statue-bone-skull-half--desc = Разверстая пасть мёртвого исполинского чудовища. Эта расколота пополам.
+# machine draft
+obj-structure-statue-bronze-marx--desc = Бюст некоего экономиста XIX века. Возникает ощущение, что по станции бродит призрак.
+# machine draft
+obj-structure-statue-diamond--desc = Это очень дорогая алмазная статуя.
+# machine draft
+obj-structure-statue-dragonman--desc = Статуя драконоподобного гуманоидного воина. Его сверкающие глаза будто следят за вами по всей комнате.
+# machine draft
+obj-structure-statue-drake--desc = Статуя младшего дрейка. Вырезанные глазницы слегка светятся.
+# machine draft
+obj-structure-statue-elder_atmosian--desc = Статуя Старшего атмосианина, способного подчинять своей воле законы термодинамики.
+# machine draft
+obj-structure-statue-gold--desc = Это весьма ценная статуя из золота.
+# machine draft
+obj-structure-statue-goliath--desc = Как живая статуя ужасающего чудовища.
+# machine draft
+obj-structure-statue-petrified--desc = Невероятно реалистичное изваяние из мрамора.
+# machine draft
+obj-structure-statue-plasma--desc = Статуя, как и положено, сделана из плазмы.
+# machine draft
+obj-structure-statue-sandstone-assistant--desc = Дешёвая статуя из песчаника в честь серорубашечника.
+# machine draft
+obj-structure-statue-sandstone-venus--desc = Древняя мраморная статуя. Изображённая особа с косой до пола держит в руках ящик с инструментами. Клянусь Юпитером, это без преувеличения самое прекрасное изображение женщины, что вы видели. Художник воистину мастер своего дела. Жаль только отбитую руку.
+# machine draft
+obj-structure-statue-silver--desc = Это ценная статуя из серебра.
+# machine draft
+obj-structure-statue-snow-snowlegion--desc = Похоже, тот странный малый с плюшевым тигром опять тут побывал.
+# machine draft
+obj-structure-statue-snow-snowman--desc = Несколько комьев снега, сложенных в снеговика.
+# machine draft
+obj-structure-statue-uranium-eng--desc = У этой статуи тошнотворно-зелёный цвет.
+# machine draft
+obj-structure-statue-uranium-nuke--desc = Это величественная статуя ядерной бомбы. У неё тошнотворно-зелёный цвет.
+# machine draft
+obj-structure-steam_vent--desc = Устройство, периодически отфильтровывающее частицы влаги из соседних стен и окон. Это возможно лишь благодаря влагоуловителям поблизости.
+# machine draft
+obj-structure-steam_vent-fast--desc = Устройство, периодически отфильтровывающее частицы влаги из соседних стен и окон. Это возможно лишь благодаря влагоуловителям поблизости. Быстрее большинства.
+# machine draft
+obj-structure-steps--desc = Маленькая лесенка, чтобы дотянуться до высоких полок или влезть на платформу, только берегите лодыжки.
+# machine draft
+obj-structure-table-abductor--desc = Передовые технологии плоских поверхностей в действии!
+# machine draft
+obj-structure-table-abductor-wabbajack--desc = Спите вы или бодрствуете — будет весьма хаотично.
+# machine draft
+obj-structure-table-abductor-wabbajack-left--desc = Вы спите, чтобы оно могло проснуться.
+# machine draft
+obj-structure-table-abductor-wabbajack-right--desc = Оно просыпается, чтобы вы могли уснуть.
+# machine draft
+obj-structure-table-optable-abductor--desc = Для инопланетных медицинских процедур. Поверхность усеяна крошечными шипами.
+# machine draft
+obj-structure-table_frame-abductor--desc = Крепкий каркас стола из инопланетного сплава.
+# machine draft
+obj-structure-tank_dispenser--desc = Простое, но громоздкое устройство хранения газовых баллонов.
+# machine draft
+obj-structure-tank_holder--desc = Металлический каркас для баллонов и огнетушителей.
+# machine draft
+obj-structure-thermoplastic--desc = Лёгкое термопластиковое напольное покрытие.
+# machine draft
+obj-structure-thing_boss_phase_depleter--desc = Мудрёное лабораторное оборудование чёрт знает какого назначения.
+# machine draft
+obj-structure-thing_boss_spike--desc = Шквал острых клинков, вырвавшихся из земли.
+# machine draft
+obj-structure-toilet--desc = HT-451 — ротационно-моментный утилизатор мелких отходов. Этот на удивление чист.
+# machine draft
+obj-structure-toilet-greyscale-flesh--desc = Ужасающая масса сросшейся плоти, напоминающая стандартный унитаз модели HT-451. Как ему удаётся работать, уму непостижимо. Этот, похоже, сделан из плоти преданного сотрудника отдела исследований и разработок.
+# machine draft
+obj-structure-toiletbong--desc = Переделанный унитаз с перекроенными трубами и приделанным огнемётом. Зачем кому-то такое строить?
+# machine draft
+obj-structure-trader_sign--desc = Голографическая вывеска, сулящая выгодные сделки.
+# machine draft
+obj-structure-trading_card_summon-blank--desc = Пустая карта, обозначающая карты, призванные другими картами.
+# machine draft
+obj-structure-training_machine--desc = Используется для тренировочных боевых симуляций. Принимает стандартные тренировочные мишени. Прилагается пара фиксирующих ремней.
+# machine draft
+obj-structure-tram--desc = Лёгкая композитная конструкция из титана с панелями из силиката титана.
+# machine draft
+obj-structure-tram-alt-abductor--desc = Композитная конструкция из какого-то инопланетного сплава.
+# machine draft
+obj-structure-tram-alt-bamboo--desc = Трамвай с бамбуковым каркасом.
+# machine draft
+obj-structure-tram-alt-bananium--desc = Композитная конструкция с бананиевой обшивкой. Хонк!
+# machine draft
+obj-structure-tram-alt-diamond--desc = Композитная конструкция с панелями в алмазной обшивке. Выглядит ужасно острой...
+# machine draft
+obj-structure-tram-alt-gold--desc = Трамвай из чистого золота. Шик!
+# machine draft
+obj-structure-tram-alt-iron--desc = Композитная конструкция с грубой железной обшивкой.
+# machine draft
+obj-structure-tram-alt-plasma--desc = Композитная конструкция с плазменной обшивкой. Это определённо плохая идея.
+# machine draft
+obj-structure-tram-alt-plastitanium--desc = Злой трамвай из плазмы и титана.
+# machine draft
+obj-structure-tram-alt-sandstone--desc = Композитная конструкция с обшивкой из песчаника. Шершаво.
+# machine draft
+obj-structure-tram-alt-silver--desc = Трамвай из чистого серебра. Блестит!
+# machine draft
+obj-structure-tram-alt-titanium--desc = Лёгкая композитная конструкция из титана. Там, где панели обычно крепятся к каркасу, есть ещё сплошная обшивка.
+# machine draft
+obj-structure-tram-alt-uranium--desc = Композитная конструкция с урановой обшивкой. Наверное, это плохая идея.
+# machine draft
+obj-structure-tram-alt-wood--desc = Трамвай с деревянным каркасом. Горюч. Не зря теперь делают из металла.
+# machine draft
+obj-structure-tram-spoiler--desc = Nanotrasen купила люксовую комплектацию, полагая, что с титановыми спойлерами трамвай поедет быстрее. Они лишь для красоты или чтобы проткнуть того, кто встанет на пути.
+# machine draft
+obj-structure-transit_tube--desc = Транзитная труба для перемещения всякого.
+# machine draft
+obj-structure-transit_tube-station--desc = Стержень всей транзитной системы.
+# machine draft
+obj-structure-transit_tube-station-dispenser--desc = Стержень ХОРОШЕЙ транзитной системы.
+# machine draft
+obj-structure-transit_tube_pod-dispensed--desc = Сначала «скрррт» (станция трубы), потом в землю (небытие). Сами знаете, как оно.
+# machine draft
+obj-structure-transport-linear--desc = Лёгкая подъёмная платформа. Она движется.
+# machine draft
+obj-structure-transport-linear-tram--desc = Подпольная решётка трамвая. Из <b>листов титана</b> можно собрать каркас стены трамвая или уложить <b>термопластиковую трамвайную плитку.</b>
+# machine draft
+obj-structure-trap--desc = Наступить на меня — гарантированно скверный день.
+# machine draft
+obj-structure-trap-chill--desc = Ловушка, которая проберёт вас холодом до костей. Лучше её обойти.
+# machine draft
+obj-structure-trap-ctf--desc = Не лезьте на точку появления врага!
+# machine draft
+obj-structure-trap-cult--desc = Ловушка, звенящая нечестивой энергией. Вам чудится... стрёкот?
+# machine draft
+obj-structure-trap-damage--desc = Ловушка, которая вызовет небольшое землетрясение специально для вас. Лучше её обойти.
+# machine draft
+obj-structure-trap-fire--desc = Ловушка, которая вас подожжёт. Лучше её обойти.
+# machine draft
+obj-structure-trap-stun--desc = Ловушка, которая ударит током и обездвижит вас. Лучше её обойти.
+# machine draft
+obj-structure-trap-stun-hunter--desc = Ловушка, срабатывающая, только когда на неё наступает беглец: объявляет место и оглушает цель. Лучше её обойти.
+# machine draft
+obj-structure-trap-ward--desc = Божественная преграда. Похоже, при должном усилии её можно разрушить, или подождать, пока она рассеется...
+# machine draft
+obj-structure-tray-c_tray--desc = Перед сожжением положите тело.
+# machine draft
+obj-structure-tray-m_tray--desc = Перед закрытием положите труп.
+# machine draft
+obj-structure-tripwire-cable--desc = Очень толстый трос, рассчитанный выдерживать огромную нагрузку.
+# machine draft
+obj-structure-tripwire-post--desc = Прочный столб, поддерживающий один конец большого троса.
+# machine draft
+obj-structure-urinal--desc = HU-452 — экспериментальный писсуар. В комплекте с экспериментальной писсуарной таблеткой.
+# machine draft
+obj-structure-votebox--desc = Автоматическая урна для голосования.
+# machine draft
+obj-structure-wall_support--desc = Временная опорная конструкция для настенного оборудования. Позволяет безопасно разбирать стены.
+# machine draft
+obj-structure-wallmount_circuit--desc = Настенная коробка для установки интегральных схем.
+# machine draft
+obj-structure-water_source--desc = Раковина, чтобы мыть руки и лицо. Эта, похоже, бесконечна!
+# machine draft
+obj-structure-water_source-puddle--desc = Лужа, в которой можно вымыть руки и лицо.
+# machine draft
+obj-structure-weightmachine--desc = Один взгляд на эту штуку нагоняет усталость.
+# machine draft
+obj-structure-windoor_assembly--desc = Небольшая сборка из стекла и проводов для вин-дверей.

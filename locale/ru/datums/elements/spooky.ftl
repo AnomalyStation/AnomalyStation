@@ -14,3 +14,5 @@ a-new-life-and-identity-has-begun = Началась новая жизнь и л
 enter-your-new-skeleton-name = Введите новое имя скелета
 # machine draft
 spookifier = Спукифайер
+# machine draft
+the-spooky-gods-forgot-to-ship-your = Жуткие боги забыли прислать ваш инструмент. Повезёт в следующей нежизни.

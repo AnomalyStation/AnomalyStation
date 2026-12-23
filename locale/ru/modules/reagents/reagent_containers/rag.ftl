@@ -51,3 +51,5 @@ is-too-dirty-to-clean-anything-else = { CAPITALIZE(CASE($a1, "nom")) } слиш�
         [neuter] его
         [plural] их
     }!
+# machine draft
+is-smothering-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя с помощью { CASE($a3, "gen") }! Похоже на попытку самоубийства!

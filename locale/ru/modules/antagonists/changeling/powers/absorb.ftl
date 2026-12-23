@@ -80,3 +80,5 @@ choose-a-member-to-eject-from-the = Выберите участника, кот�
 eject-hivemind-member = Изгнать члена роя
 # machine draft
 you-have-been-ejected-from-the-changelin = Вас исключили из роя генокрадов!
+# machine draft
+you-absorb-but-their-weak-dna-is = Вы поглощаете { CASE($a1, "acc") }, но слабой ДНК жертвы не хватает, чтобы утолить ваш голод.

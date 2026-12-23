@@ -9,3 +9,4 @@ how-many-do-you-want-to-extract = How many { $a1 } do you want to extract from t
 holochip-2 = Holochip
 you-extract-into-a-new-holochip = You extract { $a1 } { $a2 } into a new holochip.
 fizzles-and-disappears = { $a1 } fizzles and disappears!
+credit = credit{ $a1 }

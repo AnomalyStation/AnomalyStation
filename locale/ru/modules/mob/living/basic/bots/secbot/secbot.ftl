@@ -6,3 +6,10 @@ unable-to-pay-fine-no-bank-account = Не удаётся оплатить штр
 securitron-fine = Секьюритрон в порядке
 # machine draft
 unable-to-pay-fine-not-enough-funds = Невозможно оплатить штраф: недостаточно средств на счёте.
+# machine draft
+fine-paid-thank-you-for-your-compliance = Штраф оплачен: спасибо за содействие. С вашего счёта списано { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+        [many] кредитов
+       *[other] кредита
+    }.

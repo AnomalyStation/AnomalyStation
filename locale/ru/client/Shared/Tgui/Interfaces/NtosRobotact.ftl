@@ -90,3 +90,7 @@ no-cell = Нет батареи
 model = Модель
 # machine draft
 connection-unavailable-network-status-un = СОЕДИНЕНИЕ НЕДОСТУПНО -- СОСТОЯНИЕ СЕТИ НЕИЗВЕСТНО
+# machine draft
+lamp-power-usage = Расход энергии лампы: { $a1 }
+# machine draft
+stored-photos = Сохранённые фото ({ $a1 })

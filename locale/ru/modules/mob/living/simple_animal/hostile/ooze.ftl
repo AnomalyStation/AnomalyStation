@@ -52,3 +52,7 @@ you-start-tearing-the-soft-tissue-of = Вы начинаете рвать мяг
 falls-out-of = { CAPITALIZE(CASE($a1, "nom")) } выпадает из { CASE($a2, "gen") }!
 # machine draft
 you-fall-out-of = Вы выпадаете из { CASE($a1, "gen") }.
+# machine draft
+you-prepare-to-launch-a-mending-globule = Вы готовитесь запустить лечебный сгусток. <B>ЛКМ, чтобы выстрелить по цели!</B>
+# machine draft
+you-need-to-be-pulling-an-intelligent = Чтобы помочь коконом, нужно тащить достаточно разумное существо!

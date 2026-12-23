@@ -52,3 +52,7 @@ flips-it-lands-on = { CAPITALIZE(CASE($a1, "nom")) } подбрасывает { 
 you-flip-it-lands-on = Вы подбрасываете { CASE($a1, "acc") }. Выпадает { $a2 }.
 # machine draft
 you-hear-the-clattering-of-loose-change = Вы слышите звон мелочи.
+# machine draft
+you-stopped-the-chain-reaction-the-ores = Вы остановили цепную реакцию. ...Качество руды, похоже, ухудшилось.
+# machine draft
+credit = кр.

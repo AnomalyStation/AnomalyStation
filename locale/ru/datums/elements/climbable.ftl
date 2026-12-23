@@ -16,3 +16,5 @@ climbs-onto = { $a1 } взбирается на { CASE($a2, "acc") }.
 you-climb-onto = Вы взобрались на { CASE($a1, "acc") }.
 # BandaStation: code/datums/elements/climbable.dm
 you-fail-to-climb-onto = Вам не удается взобраться на { CASE($a1, "acc") }.
+# machine draft
+climbable = можно залезть

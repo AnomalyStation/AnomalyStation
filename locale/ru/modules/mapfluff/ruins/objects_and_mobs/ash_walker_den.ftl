@@ -18,3 +18,11 @@ youve-grabbed-what-you-can-now-get = Вы схватили всё, что мог
 youve-already-gotten-some-loot-just-get = Вы уже получили кое-какую добычу, просто уходите оттуда с ней!
 # machine draft
 something-falls-free-of-the-tendril = Что-то выпадает из отростка!
+# machine draft
+serrated-tendrils-carefully-pull-to-abso = Зазубренные щупальца осторожно тянут { CASE($a1, "acc") } к { CASE($a2, "dat") }, поглощая тело и создавая его заново.
+# machine draft
+one-of-the-eggs-swells-to-an = Одно из яиц раздувается до неестественных размеров и выкатывается. Оно готово вылупиться!
+# machine draft
+you-might-have-some-time-to-grab = Возможно, вы успеете схватить что-нибудь ценное свободной рукой, пока всё не обрушилось!
+# machine draft
+the-tendril-falls-inward-the-ground-arou = Щупальце проваливается внутрь, а земля вокруг него разверзается зияющей пропастью!

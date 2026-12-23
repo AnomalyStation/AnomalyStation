@@ -38,3 +38,5 @@ light-already-installed = лампа уже установлена!
 light-replacer-empty = заменитель ламп пуст!
 # BandaStation: code/modules/station_goals/meteor_shield.dm
 on-cooldown = на перезарядке!
+# machine draft
+fabricates-a-new-bulb-from-the-broken = { CAPITALIZE(CASE($a1, "nom")) } изготавливает новую лампу из накопленного битого стекла. { $a2 }

@@ -22,3 +22,7 @@ you-dont-particularly-want-to-be-dead = Вы не особо хотите быт
 nt-appear-to-have-a-mind-to = { $a1 } { $a2 }не похоже, что есть разум, в который можно переместиться!
 # machine draft
 mind-is-resisting-your-spell = Разум { CASE($a1, "gen") } сопротивляется вашему заклинанию!
+# machine draft
+swapping-minds-with-your-own-guardian-wo = Обмен разумом с собственным стражем лишь вернул бы вас в вашу же голову!
+# machine draft
+appear-to-be-catatonic-not-even-magic = Похоже, цель в кататонии! Даже магия не может повлиять на опустевший разум.

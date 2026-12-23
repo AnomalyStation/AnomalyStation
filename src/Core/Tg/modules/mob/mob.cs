@@ -878,7 +878,7 @@ public partial class mob : atom_movable
                 result = overrides[max(overrides)] as DmList;
             if (Dm.truthy(removes_double_click))
                 Dm.append(ref result, span_notice(I18n.T(Tx.you_can_examine_closer, REF(this), REF(examinify), examinify)));
-            result_combined = Dm.truthy(atom_title) ? fieldset_block(Dm.text("[].", atom_title), jointext(result, "<br>"), "boxed_message") : boxed_message(jointext(result, "<br>"));
+            result_combined = Dm.truthy(atom_title) ? fieldset_block(I18n.T(Tx.text, atom_title), jointext(result, "<br>"), "boxed_message") : boxed_message(jointext(result, "<br>"));
         }
 
         to_chat(this, span_infoplain(Dm.str(result_combined)));

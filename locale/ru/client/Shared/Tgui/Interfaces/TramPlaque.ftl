@@ -14,3 +14,7 @@ serial = Серийный номер
 constructed-2 = Построен
 # machine draft
 distance = Расстояние
+# machine draft
+constructed = { $a1 } - Дата постройки: { $a2 }
+# machine draft
+km = { $a1 } км

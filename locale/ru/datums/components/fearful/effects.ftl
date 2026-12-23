@@ -28,3 +28,5 @@ you-drop = Вы роняете { CASE($a1, "acc") }!
 you-lose-your-balance = Вы теряете равновесие!
 # machine draft
 you-panic-and-focus-everything-into-roll = Вы паникуете и направляете все силы на то, чтобы сбить огонь перекатом!
+# machine draft
+you-panic-and-immediately-drop-to-the = Вы впадаете в панику и тут же падаете на пол, пытаясь сбить пламя, катаясь!

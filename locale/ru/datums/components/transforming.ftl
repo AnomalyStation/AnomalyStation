@@ -4,3 +4,7 @@ readings-suggest-some-form-of-state-chan = Показания указывают
 wait-a-bit-before-trying-to-use = Подождите немного, прежде чем снова использовать { CASE($a1, "acc") }!
 # machine draft
 text = { $a1 } { $a2 }
+# machine draft
+triggers-while-holding-it-backwards-and = { CAPITALIZE(CASE($a1, "nom")) } включает { CASE($a2, "acc") }, держа задом наперёд, и { $a3 } себя, как болван!
+# machine draft
+you-trigger-while-holding-it-backwards-a = Вы включаете { CASE($a1, "acc") }, держа задом наперёд, и { $a2 } себя, как болван!

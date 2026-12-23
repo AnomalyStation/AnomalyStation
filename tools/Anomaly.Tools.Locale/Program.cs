@@ -14,7 +14,7 @@ namespace Anomaly.Tools.Locale;
 ///           draft-export, or with files written by hand
 /// stats     how much of each language is human text, machine draft and missing
 /// check     find broken translations (arguments, HTML tags, forms of names) and broken English files
-/// draft-export  write the keys with no translation as numbered lists for drafting (build/locale/drafts; --size, --out)
+/// draft-export  write the keys with no translation as numbered lists for drafting (build/locale/drafts; --size, --out; --only REGEX and --skip REGEX choose the groups)
 /// draft-apply   put the answered lists into locale/&lt;code&gt;, marked as machine drafts
 /// import-banda   not available until it is rewritten to fill the messages by key (--selftest checks its converter of DM literals)
 /// </code>
@@ -33,7 +33,7 @@ public static class Program
             case "assign-keys" when args.Contains("--client"): return ClientKeys.Run(repo);
             case "assign-keys": return AssignKeys.Run(repo, args.Contains("--list"));
             case "update": return Messages.Update(repo, lang, Option(args, "--since") ?? "HEAD");
-            case "draft-export": return Messages.DraftExport(repo, lang ?? "ru", drafts, int.Parse(Option(args, "--size") ?? "500"));
+            case "draft-export": return Messages.DraftExport(repo, lang ?? "ru", drafts, int.Parse(Option(args, "--size") ?? "500"), Option(args, "--only"), Option(args, "--skip"));
             case "draft-apply": return Messages.DraftApply(repo, lang ?? "ru", drafts);
             case "stats": return Messages.Stats(repo, lang);
             case "check": return Messages.Check(repo, lang);

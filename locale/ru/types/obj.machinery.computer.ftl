@@ -1523,3 +1523,291 @@ obj-machinery-computer-warrant = консоль ордеров службы бе
     .ins = консолью ордеров службы безопасности
     .pre = консоли ордеров службы безопасности
     .gender = female
+# machine draft
+obj-machinery-computer-accounting--desc = Служит для просмотра счетов и покупок членов экипажа.
+# machine draft
+obj-machinery-computer-aifixer--desc = Используется с интелликартами, содержащими неисправные ИИ, чтобы вернуть их в рабочее состояние.
+# machine draft
+obj-machinery-computer-arcade--desc = В этом аркадном автомате нет игр, и вообще он не должен существовать. Сообщите местоположение машины своему местному божеству.
+# machine draft
+obj-machinery-computer-arcade-amputation--desc = На экране мелькает изображение залитого кровью медицинского киборга. У медиборга облачко речи: «Сунь руку в машину, если ты не <b>трус!</b>»
+# machine draft
+obj-machinery-computer-arcade-amputation-festive--desc = На экране мелькает изображение залитого кровью медицинского киборга в колпаке Санты. У медиборга облачко речи: «Сунь руку в машину, если ты не <b>трус!</b>»
+# machine draft
+obj-machinery-computer-arcade-battle--desc = Исследуйте огромные миры и покоряйте.
+# machine draft
+obj-machinery-computer-arcade-orion_trail--desc = Узнайте, как наши предки добрались до Ориона, и заодно повеселитесь!
+# machine draft
+obj-machinery-computer-arcade-orion_trail-kobayashi--desc = Испытание для кадетов.
+# machine draft
+obj-machinery-computer-atmos_alert--desc = Служит для наблюдения за воздушными сигнализациями станции.
+# machine draft
+obj-machinery-computer-atmos_control--desc = Служит для наблюдения за атмосферными датчиками станции.
+# machine draft
+obj-machinery-computer-camera_advanced--desc = Служит для доступа к камерам станции.
+# machine draft
+obj-machinery-computer-camera_advanced-base_construction--desc = Промышленный компьютер, объединённый со строительным дроном быстрого возведения с камерой.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker--desc = Служит для указания точного места транзита космического судна.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-caravan-pirate--desc = Служит для указания точного места транзита пиратского катера.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-caravan-syndicate1--desc = Служит для указания точного места транзита истребителя Синдиката.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-caravan-syndicate2--desc = Служит для указания точного места транзита истребителя Синдиката.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-caravan-syndicate3--desc = Служит для указания точного места транзита десантного корабля Синдиката.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-caravan-trade1--desc = Служит для указания точного места транзита малого грузовоза.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-cyborg_mothership--desc = Служит для указания точного места транзита материнского корабля киборгов.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-syndicate--desc = Служит для указания точного места транзита шаттла Синдиката.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-corvette--desc = Служит для управления корветом Синдиката при абордаже вражеских станций и кораблей.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-fighter--desc = Служит для управления истребителями Синдиката при нанесении точечных ударов.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-pirate--desc = Служит для указания точного места транзита пиратского шаттла.
+# machine draft
+obj-machinery-computer-camera_advanced-shuttle_docker-whiteship--desc = Служит для указания точного места транзита Белого корабля.
+# machine draft
+obj-machinery-computer-camera_advanced-xenobio--desc = Компьютер для дистанционного обращения со слизнями.
+# machine draft
+obj-machinery-computer-cargo--desc = Служит для заказа припасов, одобрения заявок и управления шаттлом.
+# machine draft
+obj-machinery-computer-cargo-request--desc = Служит для запроса припасов у отдела снабжения.
+# machine draft
+obj-machinery-computer-communications--desc = Консоль для объявлений высокой важности и чрезвычайных ситуаций.
+# machine draft
+obj-machinery-computer-crew--desc = Служит для наблюдения за датчиками здоровья, встроенными в большинство униформ экипажа.
+# machine draft
+obj-machinery-computer-dna_console--desc = Отсюда вы можете исследовать тайны ДНК!
+# machine draft
+obj-machinery-computer-emergency_shuttle--desc = Для управления шаттлом.
+# machine draft
+obj-machinery-computer-exodrone_control_console--desc = Управляйте разведывательными дронами с межзвёздных расстояний. Задержка связи не включена.
+# machine draft
+obj-machinery-computer-exoscanner_control--desc = Управляет сканирующими массивами, запуская сканирование для экзодронов.
+# machine draft
+obj-machinery-computer-experimental_cloner--desc = Сканирует структуры ДНК.
+# machine draft
+obj-machinery-computer-gateway_control--desc = Дружелюбный к человеку интерфейс таинственных врат по соседству.
+# machine draft
+obj-machinery-computer-holodeck--desc = Компьютер для управления ближайшим голодеком.
+# machine draft
+obj-machinery-computer-launchpad--desc = Служит для телепортации предметов на платформу запуска и обратно.
+# machine draft
+obj-machinery-computer-libraryconsole--desc = Взятые книги ОБЯЗАТЕЛЬНО нужно вернуть вовремя.
+# machine draft
+obj-machinery-computer-libraryconsole-bookmanagement--desc = Командный пункт библиотекаря.
+# machine draft
+obj-machinery-computer-mech_bay_power_console--desc = Показывает состояние мехов, подключённых к станции подзарядки.
+# machine draft
+obj-machinery-computer-mecha--desc = Служит для дистанционного поиска и блокировки экзокостюмов.
+# machine draft
+obj-machinery-computer-mechpad--desc = Компьютер для расчётов и прокладки маршрутов при отправке и приёме мехов с орбиты. Для работы требует связи с ближайшей орбитальной площадкой мехов.
+# machine draft
+obj-machinery-computer-message_monitor--desc = Служит для слежки за сообщениями КПК экипажа и консолей запросов.
+# machine draft
+obj-machinery-computer-modular_shield--desc = Служит для дистанционного наблюдения за модульными генераторами щита и их переключения.
+# machine draft
+obj-machinery-computer-monitor--desc = Следит за уровнем энергии по всей станции.
+# machine draft
+obj-machinery-computer-operating--desc = Показывает жизненные показатели пациента и этапы операции. Можно загрузить диски с хирургией для экспериментальных процедур. Автоматически синхронизируется с операционными столами в поле зрения для развития хирургических технологий.
+# machine draft
+obj-machinery-computer-order_console--desc = Интерфейс для заказа отдельных ингредиентов из отдела снабжения, с экспресс-вариантом за большие деньги.
+# machine draft
+obj-machinery-computer-order_console-cook--desc = Интерфейс для заказа свежей продукции и прочего. Куда дороже, чем у ботаников, ну да ладно.
+# machine draft
+obj-machinery-computer-order_console-mining--desc = Магазин снаряжения для шахтёров: здесь тратятся очки, набранные в приёмнике руды.
+# machine draft
+obj-machinery-computer-pandemic--desc = Служит для работы с вирусами.
+# machine draft
+obj-machinery-computer-piratepad_control-civilian--desc = Консоль для назначения гражданских заказов на вставленные ID-карты и управления площадкой заказов для экспорта.
+# machine draft
+obj-machinery-computer-pod--desc = Совмещённый блок управления гермозатвором и масс-драйвером.
+# machine draft
+obj-machinery-computer-pod-old-swf--desc = Таинственный артефакт, полный магии. Работает под E-Knock 2.2: издание чародея.
+# machine draft
+obj-machinery-computer-pod-old-syndicate--desc = Синдикат работает при скромном бюджете. Управляет внешними шлюзами.
+# machine draft
+obj-machinery-computer-prisoner-management--desc = Служит для изменения ID-карт заключённых, а также управления охранными имплантами осуждённых и условно освобождённых.
+# machine draft
+obj-machinery-computer-rdconsole--desc = Консоль для работы с инструментами НИОКР.
+# machine draft
+obj-machinery-computer-rdservercontrol--desc = Управляет доступом к базам данных исследований и консолям.
+# machine draft
+obj-machinery-computer-reality_simulation--desc = Компьютер, вычисляющий средневековье. Ого. Этот зверюга квантовый, что ли?
+# machine draft
+obj-machinery-computer-records-medical--desc = Здесь можно посмотреть медицинские записи.
+# machine draft
+obj-machinery-computer-records-medical-laptop--desc = Дешёвый медицинский ноутбук Nanotrasen, работает как компьютер медицинских записей. Привинчен к столу.
+# machine draft
+obj-machinery-computer-records-security--desc = Служит для просмотра и изменения записей службы безопасности о персонале.
+# machine draft
+obj-machinery-computer-records-security-laptop--desc = Дешёвый охранный ноутбук Nanotrasen, работает как консоль записей службы безопасности. Привинчен к столу.
+# machine draft
+obj-machinery-computer-records-security-laptop-syndie--desc = Дешёвый взломанный охранный ноутбук. Работает как консоль записей службы безопасности. Привинчен к столу.
+# machine draft
+obj-machinery-computer-robotics--desc = Служит для дистанционной блокировки подключённых киборгов и дронов.
+# machine draft
+obj-machinery-computer-sat_control--desc = Служит для управления спутниковой сетью.
+# machine draft
+obj-machinery-computer-security--desc = Служит для доступа к камерам станции.
+# machine draft
+obj-machinery-computer-security-hos--desc = Особая охранная консоль с дополнительным доступом к сети трудового лагеря.
+# machine draft
+obj-machinery-computer-security-labor--desc = Служит для доступа к камерам трудового лагеря.
+# machine draft
+obj-machinery-computer-security-mining--desc = Служит для доступа к камерам аванпоста.
+# machine draft
+obj-machinery-computer-security-overwatch--desc = Позволяет видеть членов вашей оперативной группы через их нательные камеры. Мы зовём их «нательными камерами», но на деле это рой крошечных, едва заметных дронов-камер, следующих за каждой целью. Считается, что противники либо не замечают дронов, либо не нападают на них в надежде, что те снимут, как лихо они сражаются с нашими оперативниками.
+# machine draft
+obj-machinery-computer-security-qm--desc = Консоль с доступом к сетям камер шахт, вспомогательной базы и хранилища.
+# machine draft
+obj-machinery-computer-security-research--desc = Служит для доступа к камерам научного отдела.
+# machine draft
+obj-machinery-computer-security-telescreen--desc = Для наблюдения за пустой ареной.
+# machine draft
+obj-machinery-computer-security-telescreen-aiupload--desc = Телеэкран, подключённый к сети камер загрузки ИИ.
+# machine draft
+obj-machinery-computer-security-telescreen-auxbase--desc = Телеэкран, подключённый к камере вспомогательной базы.
+# machine draft
+obj-machinery-computer-security-telescreen-bar--desc = Телеэкран, подключённый к сети камер бара. Идеален, чтобы присматривать за посетителями.
+# machine draft
+obj-machinery-computer-security-telescreen-cargo_sec--desc = Телеэкран, подключённый к сети камер снабжения и основной станции.
+# machine draft
+obj-machinery-computer-security-telescreen-ce--desc = Для наблюдения за двигателем, телекоммуникациями и мини-спутником.
+# machine draft
+obj-machinery-computer-security-telescreen-cmo--desc = Телеэкран с доступом к сети камер медотсека.
+# machine draft
+obj-machinery-computer-security-telescreen-engine--desc = Телеэкран, подключённый к сети камер двигателя.
+# machine draft
+obj-machinery-computer-security-telescreen-engine_waste--desc = Телеэкран, подключённый к сети камер отходов двигателя.
+# machine draft
+obj-machinery-computer-security-telescreen-entertainment--desc = Чёрт, лучше бы на этих штуках был канал /tg/.
+# machine draft
+obj-machinery-computer-security-telescreen-interrogation--desc = Телеэкран, подключённый к камере комнаты допросов.
+# machine draft
+obj-machinery-computer-security-telescreen-isolation--desc = Телеэкран, подключённый к сети камер изоляторов.
+# machine draft
+obj-machinery-computer-security-telescreen-med_sec--desc = Телеэкран с доступом к сети камер медотсека.
+# machine draft
+obj-machinery-computer-security-telescreen-minisat--desc = Телеэкран, подключённый к сети камер мини-спутника.
+# machine draft
+obj-machinery-computer-security-telescreen-monastery--desc = Телеэкран, подключённый к сети камер монастыря.
+# machine draft
+obj-machinery-computer-security-telescreen-moon_outpost-research--desc = Для наблюдения за научным отделом и лабораториями в нём.
+# machine draft
+obj-machinery-computer-security-telescreen-moon_outpost-xenobio--desc = Для наблюдения за содержимым вольера ксенобиологии.
+# machine draft
+obj-machinery-computer-security-telescreen-normal--desc = Телеэкран, подключённый к сети камер станции.
+# machine draft
+obj-machinery-computer-security-telescreen-ordnance--desc = Телеэкран, подключённый к камере полигона испытания бомб.
+# machine draft
+obj-machinery-computer-security-telescreen-prison--desc = Телеэкран, подключённый к сети камер пермабрига.
+# machine draft
+obj-machinery-computer-security-telescreen-rd--desc = Для наблюдения за ИИ и прихвостнями научрука из безопасности его кабинета.
+# machine draft
+obj-machinery-computer-security-telescreen-research--desc = Телеэкран с доступом к сети камер научного отдела.
+# machine draft
+obj-machinery-computer-security-telescreen-tcomms--desc = Телеэкран, подключённый к сети камер телекоммуникаций.
+# machine draft
+obj-machinery-computer-security-telescreen-test_chamber--desc = Телеэкран, подключённый к сети камер испытательной камеры ксенобиологии.
+# machine draft
+obj-machinery-computer-security-telescreen-turbine--desc = Телеэкран, подключённый к камере турбины.
+# machine draft
+obj-machinery-computer-security-telescreen-underground_outpost-research--desc = Для наблюдения за научным отделом и лабораториями в нём.
+# machine draft
+obj-machinery-computer-security-telescreen-vault--desc = Телеэкран, подключённый к сети камер хранилища.
+# machine draft
+obj-machinery-computer-security-wooden_tv--desc = Старый телевизор, подсоединённый к сети камер станции.
+# machine draft
+obj-machinery-computer-shuttle--desc = Компьютер управления шаттлом.
+# machine draft
+obj-machinery-computer-shuttle-caravan-pirate--desc = Служит для управления пиратским катером.
+# machine draft
+obj-machinery-computer-shuttle-caravan-syndicate1--desc = Служит для управления истребителем Синдиката.
+# machine draft
+obj-machinery-computer-shuttle-caravan-syndicate2--desc = Служит для управления истребителем Синдиката.
+# machine draft
+obj-machinery-computer-shuttle-caravan-syndicate3--desc = Служит для управления десантным кораблём Синдиката.
+# machine draft
+obj-machinery-computer-shuttle-caravan-trade1--desc = Служит для управления малым грузовозом.
+# machine draft
+obj-machinery-computer-shuttle-custom_shuttle--desc = Компьютер управления шаттлом.
+# machine draft
+obj-machinery-computer-shuttle-cyborg_mothership--desc = Служит для управления материнским кораблём киборгов.
+# machine draft
+obj-machinery-computer-shuttle-cyborg_mothership-bridge--desc = Служит для управления материнским кораблём киборгов. Испускает слабый сигнал GPS.
+# machine draft
+obj-machinery-computer-shuttle-ferry--desc = Консоль, управляющая транспортным паромом.
+# machine draft
+obj-machinery-computer-shuttle-labor--desc = Служит для вызова и отправки шаттла трудового лагеря.
+# machine draft
+obj-machinery-computer-shuttle-labor-one_way--desc = Односторонняя консоль шаттла для вызова шаттла в трудовой лагерь.
+# machine draft
+obj-machinery-computer-shuttle-mining--desc = Служит для вызова и отправки шахтёрского шаттла.
+# machine draft
+obj-machinery-computer-shuttle-mining-common--desc = Служит для вызова и отправки шаттла Лаваленда.
+# machine draft
+obj-machinery-computer-shuttle-monastery_shuttle--desc = Служит для управления монастырским шаттлом.
+# machine draft
+obj-machinery-computer-shuttle-starfury-corvette--desc = Компьютер, управляющий шаттлом, который действует с SBC Starfury..
+# machine draft
+obj-machinery-computer-shuttle-starfury-fighter--desc = Компьютер, управляющий шаттлом, который действует с SBC Starfury..
+# machine draft
+obj-machinery-computer-shuttle-syndicate--desc = Терминал управления транспортным шаттлом Синдиката.
+# machine draft
+obj-machinery-computer-shuttle-syndicate-drop_pod--desc = Управляет системой запуска штурмовой капсулы.
+# machine draft
+obj-machinery-computer-shuttle-syndicate-recall--desc = Используйте, если друзья вас бросили.
+# machine draft
+obj-machinery-computer-shuttle-white_ship--desc = Служит для управления Белым кораблём.
+# machine draft
+obj-machinery-computer-shuttle-white_ship-bridge--desc = Служит для управления Белым кораблём с мостика. Похоже, он испускает аварийный сигнал, и уже давненько...
+# machine draft
+obj-machinery-computer-slot_machine-cargo--desc = Каждый потраченный здесь кредит — это кредит, не потраченный на «ненужности» вроде еды или лекарств.
+# machine draft
+obj-machinery-computer-slot_machine-clown--desc = Азартные игры — это весело! Пахнет бананами, мокрыми ботинками и сожалением. ХОНК!
+# machine draft
+obj-machinery-computer-slot_machine-command--desc = Рукоять из чистого золота, а экран отполирован слезами перерабатывающих ассистентов.
+# machine draft
+obj-machinery-computer-slot_machine-engineering--desc = Азартная игра для тех, кто думает, что изолирующие перчатки делают его неуязвимым. Заземлитесь перед игрой.
+# machine draft
+obj-machinery-computer-slot_machine-medical--desc = Чудо современной медицины! Лечит скуку, но вызывает острый финансовый некроз.
+# machine draft
+obj-machinery-computer-slot_machine-mime--desc = Азартные игры — безмолвная трагедия. Машина глядит на вас с холодным равнодушием.
+# machine draft
+obj-machinery-computer-slot_machine-science--desc = Барабаны словно существуют сразу в нескольких измерениях. И всё равно забирают ваши деньги во всех.
+# machine draft
+obj-machinery-computer-slot_machine-security--desc = Переделан из конфискованного у Синдиката игорного притона. Проигрывать — преступление. Выигрывать — тоже преступление.
+# machine draft
+obj-machinery-computer-slot_machine-service--desc = Вместо рукояти — переделанная скалка. Каждый проигрыш — всего лишь ещё один ингредиент блюда дня.
+# machine draft
+obj-machinery-computer-slot_machine-syndicate--desc = Азартные игры для оперативника, который уже всё потерял. Смерть Nanotrasen и смерть вашему кошельку.
+# machine draft
+obj-machinery-computer-station_alert--desc = Служит для доступа к автоматической системе тревог станции.
+# machine draft
+obj-machinery-computer-telecomms-monitor--desc = Следит за подробностями телекоммуникационной сети, с которой синхронизирован.
+# machine draft
+obj-machinery-computer-telecomms-server--desc = Имеет полный доступ ко всем деталям и записям телекоммуникационной сети, за которой следит.
+# machine draft
+obj-machinery-computer-terminal--desc = Сравнительно низкотехнологичное решение для внутренних вычислений, внутрисетевой почты и ведения журнала. Эта модель, похоже, весьма старая.
+# machine draft
+obj-machinery-computer-terminal-museum--desc = Сравнительно низкотехнологичное информационное табло. Но не настолько, как настоящая табличка. Похоже, весьма старое.
+# machine draft
+obj-machinery-computer-terminal-sulaco-helm--desc = Навигационная консоль «Сулако».
+# machine draft
+obj-machinery-computer-terminal-sulaco-map--desc = Стол с картой текущей цели.
+# machine draft
+obj-machinery-computer-terminal-sulaco-overwatch--desc = Новейшая техника для общего наблюдения и командования.
+# machine draft
+obj-machinery-computer-tram_controls--desc = Интерфейс трама: вы говорите ему, куда ехать, а он, будем надеяться, доезжает. Я тут, чтобы описывать управление, а не внушать уверенность.
+# machine draft
+obj-machinery-computer-turbine_computer--desc = Компьютер для дистанционного управления газовой турбиной.
+# machine draft
+obj-machinery-computer-vaultcontroller--desc = Похоже, питает замки хранилища и управляет ими.
+# machine draft
+obj-machinery-computer-warrant--desc = Служит для просмотра действующих ордеров.

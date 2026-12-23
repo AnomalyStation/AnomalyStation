@@ -273,7 +273,7 @@ public static class Messages
         "# A name (types/... without --desc, misc/names/...) gives its other forms under its text, each on an indented line:\n" +
         "# .gen = ..., .dat, .acc, .ins, .pre, and .gender (one of: {1}). The marks \\improper and \\proper are left out.\n";
 
-    public static int DraftExport(string repo, string code, string outFolder, int size)
+    public static int DraftExport(string repo, string code, string outFolder, int size, string only = null, string skip = null)
     {
         Directory.CreateDirectory(outFolder);
         // a new numbering would put answers given for the old one on other keys
@@ -286,6 +286,9 @@ public static class Messages
         var todo = new List<string>();
         foreach (string group in Groups(Path.Combine(repo, "locale", "en")))
         {
+            // a part of the texts at a time (the interface first), and never what is not translated (admin and debug tools)
+            if (only != null && !Regex.IsMatch(group, only, RegexOptions.IgnoreCase)) continue;
+            if (skip != null && Regex.IsMatch(group, skip, RegexOptions.IgnoreCase)) continue;
             var have = Entries(FileOf(repo, code, group));
             foreach (FtlFile.Block e in FtlFile.Load(FileOf(repo, "en", group)).Entries)
                 if (!have.ContainsKey(e.Name)) todo.Add($"{group}/{e.Name}\t{e.Value.Replace("\r", "")}");

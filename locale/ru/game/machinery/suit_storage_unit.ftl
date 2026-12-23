@@ -116,3 +116,11 @@ the-auxiliary-storage-compartment-is-ful = Вспомогательный отс
 inserts-into = { CAPITALIZE(CASE($a1, "nom")) } вставляет { CASE($a2, "acc") } в { CASE($a3, "acc") }
 # machine draft
 you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+# machine draft
+a-card-reader-can-be-installed-for = После открытия панели можно установить считыватель карт для дополнительного контроля доступа.
+# machine draft
+s-confines-grow-warm-then-hot-then = Внутри { CASE($a1, "gen") } становится тепло, потом горячо, потом нестерпимо жарко. Вы горите — { $a2 }!
+# machine draft
+s-door-slides-open-the-glowing-yellow = Дверь { CASE($a1, "gen") } открывается. Жёлтые огни тускнеют до мягкого зелёного.
+# machine draft
+s-door-slides-open-barraging-you-with = Дверь { CASE($a1, "gen") } открывается, и вас обдаёт тошнотворным запахом горелой плоти.

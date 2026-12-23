@@ -24,3 +24,5 @@ looks-about-the-room-realizing-still-the = { CAPITALIZE(CASE($a1, "nom")) } ог
     } им!
 # machine draft
 you-look-around-after-realizing-youre-st = Осознав, что вы всё ещё здесь, вы оглядываетесь, а затем душите себя до смерти с помощью { CASE($a1, "gen") }!
+# machine draft
+aims-at-the-ground-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } целится из { CASE($a2, "gen") } в землю! Похоже на безумный ракетный прыжок!

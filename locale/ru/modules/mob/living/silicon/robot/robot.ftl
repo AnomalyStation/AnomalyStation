@@ -73,3 +73,13 @@ is-knocked-off-of-by-the-charge = { CAPITALIZE(CASE($a1, "nom")) } сброше�
         [neuter] о
         [plural] ы
     } с { CASE($a2, "gen") } зарядом в шасси { CASE($a3, "gen") }, вызванным полем гиперкинетического демпфера!
+# machine draft
+error-model-installer-reply-timeout-plea = ОШИБКА: тайм-аут ответа установщика модели. Проверьте внутренние соединения.
+# machine draft
+alert-remote-system-lockdown-engaged-try = ТРЕВОГА - включена удалённая блокировка системы. Попытка взломать подсистему блокировки...
+# machine draft
+notice-new-cyborg-connection-detected = УВЕДОМЛЕНИЕ - обнаружено подключение нового киборга: <a href='byond://?src={ $a1 };track={ $a2 }'>{ $a3 }</a>
+# machine draft
+notice-new-cyborg-shell-detected = УВЕДОМЛЕНИЕ - обнаружена новая оболочка киборга: <a href='byond://?src={ $a1 };track={ $a2 }'>{ $a3 }</a>
+# machine draft
+your-frustration-has-empowered-you-you-c = Досада придала вам сил! Теперь вы быстрее поднимаетесь!

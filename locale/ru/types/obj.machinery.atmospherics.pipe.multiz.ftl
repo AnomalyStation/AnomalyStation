@@ -22,3 +22,5 @@ obj-machinery-atmospherics-pipe-multiz-supply = труба подачи возд
     .ins = трубой подачи воздуха
     .pre = трубе подачи воздуха
     .gender = female
+# machine draft
+obj-machinery-atmospherics-pipe-multiz--desc = Переходник, позволяющий соединять трубы с трубопроводными сетями на других палубах.

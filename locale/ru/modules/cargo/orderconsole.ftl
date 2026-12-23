@@ -60,3 +60,5 @@ the-supply-shuttle-has-been-called-and = Грузовой шаттл вызва�
     }.
 # machine draft
 the-supply-shuttle-has-been-loaned-to = Снабженческий шаттл передан в аренду ЦентКому.
+# machine draft
+order-processed-the-price-will-be-charge = Заказ оформлен. Стоимость спишется при доставке с банковского счёта (владелец: { $a1 }).

@@ -27,3 +27,9 @@ you-begin-to-wrap-the-around-the = Вы начинаете обматывать 
 you-wrap-the-around-the-forming-a = Вы оборачиваете { CASE($a1, "acc") } вокруг { CASE($a2, "gen") }, создавая самодельное оружие.
 # machine draft
 you-melt-down-into = Вы переплавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+# machine draft
+begins-to-slice-neck-with-he-it = { CAPITALIZE(CASE($a1, "nom")) } начинает резать себе шею { CASE($a3, "ins") }! Похоже, это попытка покончить с собой!
+# machine draft
+you-need-five-lengths-of-coil-and = Чтобы сделать армированное проводом стекло, нужно пять отрезков кабеля и один лист стекла!
+# machine draft
+you-need-one-rod-and-one-sheet-2 = Чтобы сделать армированное плазмастекло, нужен один стержень и один лист плазмастекла!

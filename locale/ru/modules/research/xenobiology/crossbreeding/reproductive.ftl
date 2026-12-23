@@ -23,3 +23,5 @@ you-feed-to-and-it-pulses-gently = Вы скармливаете { CASE($a1, "ac
         [neuter] оно мягко пульсирует
         [plural] они мягко пульсируют
     }.
+# machine draft
+appears-to-be-full-but-is-not = { CAPITALIZE(CASE($a1, "nom")) } выглядит сытым, но не переваривает! Может быть, если его потыкать, он начнёт переваривать.

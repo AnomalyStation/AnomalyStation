@@ -74,3 +74,9 @@ the-conveyor-switch-did-not-detect-any = Переключатель конвей
 you-cannot-place-a-conveyor-belt-under = Вы не можете положить конвейерную ленту под себя!
 # machine draft
 you-link-the-switch-to-the-conveyor = Вы подключаете переключатель к сборке конвейерной ленты.
+# machine draft
+is-set-to-configuration-it-can-be = У { CASE($a1, "gen") } выбрана конфигурация: { $a2 }. Изменить её можно <b>отвёрткой</b>.
+# machine draft
+is-set-to-move-seconds-per-belt = У { CASE($a1, "gen") } время перемещения на одну секцию ленты: { $a2 } сек. Изменить его можно <b>мультитулом</b>.
+# machine draft
+use-a-conveyor-switch-assembly-on-this = Перед установкой примените к нему сборку переключателя конвейерной ленты, чтобы подключить к рычагу.

@@ -27,3 +27,17 @@ is-incompatible = { CAPITALIZE(CASE($a1, "nom")) } несовместим{ GENDE
     }.
 # machine draft
 you-are-unable-to-read-s-screen = Вы не можете прочитать экран { CASE($a1, "gen") }!
+# machine draft
+warning-hypoxic-blood-oxygen-levels = <span class='danger ml-1'>Внимание: гипоксический уровень кислорода в крови.</span>{"\u000A"}
+# machine draft
+warning-dangerously-low-blood-flow = <span class='danger ml-1'>Внимание: опасно низкий кровоток.</span>{"\u000A"}
+# machine draft
+warning-toxic-buildup-detected-in-bloods = <span class='danger ml-1'>Внимание: в кровотоке обнаружено накопление токсинов.</span>{"\u000A"}
+# machine draft
+warning-hemo-aurificating-hexes-present = <span class='danger ml-1'>Внимание: обнаружены гемо-аурифицирующие проклятия.</span>{"\u000A"}
+# machine draft
+warning-dangerously-high-blood-pressure = <span class='danger ml-1'>Внимание: опасно высокое кровяное давление.</span>{"\u000A"}
+# machine draft
+warning-low-immune-cell-concentration = <span class='danger ml-1'>Внимание: низкая концентрация иммунных клеток.</span>{"\u000A"}
+# machine draft
+owww-the-needle-of-is-ripped-out = <b>ОЙ!</b> Игла { CASE($a1, "gen") } вырывается, оставляя небольшую дыру в { CASE($a2, "pre") }!

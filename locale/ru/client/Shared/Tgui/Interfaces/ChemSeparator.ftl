@@ -14,3 +14,5 @@ fuel-source = Источник топлива:
 cooling = Охлаждение:
 # machine draft
 start = Старт
+# machine draft
+of-units-at-k = { $a1 } из { $a2 } ед. при { $a3 } К

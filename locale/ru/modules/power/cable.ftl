@@ -60,3 +60,9 @@ there-is-no-cable-left = Кабель закончился!
 you-cant-lay-cable-at-a-place = Вы не можете проложить кабель так далеко!
 # machine draft
 theres-already-a-cable-at-that-position = В этой позиции уже есть кабель!
+# machine draft
+use-it-in-hand-to-change-the = <b>Используйте в руке</b>, чтобы, помимо прочего, сменить слой прокладки.
+# machine draft
+is-making-a-noose-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } делает петлю из { CASE($a2, "gen") }! Похоже на попытку самоубийства!
+# machine draft
+is-strangling-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя с помощью { CASE($a3, "gen") }! Похоже на попытку самоубийства!

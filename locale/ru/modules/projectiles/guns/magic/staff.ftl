@@ -20,3 +20,5 @@ shrinks-into-nothing = { CAPITALIZE(CASE($a1, "nom")) } сжимается в н
 you-shrink-into-nothing = Вы сжимаетесь в ничто!
 # machine draft
 i-wish-i-was-dead = Лучше бы я умер.
+# machine draft
+the-staff-feels-weaker-as-you-touch = <span style='font-size: 24px'>Вы прикасаетесь к посоху и чувствуете, как он слабеет</span>

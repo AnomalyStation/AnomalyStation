@@ -751,3 +751,99 @@ turf-closed-wall-tomb = стена гробницы
     .ins = стеной гробницы
     .pre = стене гробницы
     .gender = female
+# machine draft
+turf-closed-indestructible-alien--desc = Стена с обшивкой из инопланетного сплава.
+# machine draft
+turf-closed-indestructible-cult--desc = Холодная металлическая стена с выгравированными непостижимыми символами. От их изучения раскалывается голова. Практически неуязвима для обычных способов разрушения.
+# machine draft
+turf-closed-indestructible-heretic_wall--desc = Стена, запирающая овец среди волков. Светится злобной энергией — тыкать в неё, пожалуй, неразумно.
+# machine draft
+turf-closed-indestructible-hotelwall--desc = Стена, предназначенная для защиты безопасности постояльцев отеля.
+# machine draft
+turf-closed-indestructible-ice--desc = Чрезвычайно плотно слежавшиеся нетающие пласты льда, почему-то неподвластные большинству шахтёрских инструментов.
+# machine draft
+turf-closed-indestructible-iron--desc = Стена с крепкой железной обшивкой.
+# machine draft
+turf-closed-indestructible-meat--desc = Огромный кусок плотного спрессованного мяса. Практически неуязвим для обычных способов разрушения.
+# machine draft
+turf-closed-indestructible-necropolis--desc = Кажущаяся непробиваемой стена.
+# machine draft
+turf-closed-indestructible-paper--desc = Стена, обшитая непробиваемыми листами бумаги.
+# machine draft
+turf-closed-indestructible-reinforced--desc = Огромный кусок укреплённого металла, используемый для разделения помещений. Практически неуязвим для обычных способов разрушения.
+# machine draft
+turf-closed-indestructible-reinforced-titanium--desc = Огромный кусок укреплённого металла, используемый для разделения помещений. Разумеется, ради экономии это просто очень хорошая покраска под титан. Практически неуязвим для обычных способов разрушения.
+# machine draft
+turf-closed-indestructible-riveted-boss--desc = Толстая, по всей видимости неразрушимая каменная стена.
+# machine draft
+turf-closed-indestructible-riveted-hierophant--desc = Стена из странного камня, руны на её боках пульсируют в ритмичном узоре.
+# machine draft
+turf-closed-indestructible-riveted-plastinum--desc = Роскошная стена из плазмо-платинового сплава. Практически неуязвима для обычных способов разрушения.
+# machine draft
+turf-closed-indestructible-rock--desc = Чрезвычайно плотная порода, большинство шахтёрских инструментов и взрывчатки никогда её не пробьют.
+# machine draft
+turf-closed-indestructible-rock-snow-ore--desc = Чрезвычайно плотные пласты льда и камня, выкованные годами сурового холода.
+# machine draft
+turf-closed-indestructible-sandstone--desc = Стена с обшивкой из песчаника. Шершавая.
+# machine draft
+turf-closed-indestructible-weeb--desc = Стена из армированной бумаги. Кто-то очень не хочет, чтобы вы ушли.
+# machine draft
+turf-closed-mineral-asteroid-porous--desc = В этой породе есть карманы пригодного для дыхания воздуха.
+# machine draft
+turf-closed-mineral-random-stationside-asteroid-porus--desc = В этой породе есть карманы пригодного для дыхания воздуха.
+# machine draft
+turf-closed-mineral-strong--desc = Похоже, она прочнее остальных пород вокруг. Разрушить её может только мастер горного дела.
+# machine draft
+turf-closed-wall-bathhouse--desc = Прохладная на ощупь, и это приятно.
+# machine draft
+turf-closed-wall-concrete--desc = Толстая бетонная стена, залитая вокруг стальных опор.
+# machine draft
+turf-closed-wall-concrete-reinforced--desc = Толстая стена из армированного сталью гексакрита. Прочнее обычной бетонной стены.
+# machine draft
+turf-closed-wall-ice--desc = Стена, покрытая толстым слоем льда.
+# machine draft
+turf-closed-wall-mineral-abductor--desc = Стена с обшивкой из инопланетного сплава.
+# machine draft
+turf-closed-wall-mineral-bamboo--desc = Стена с бамбуковой отделкой.
+# machine draft
+turf-closed-wall-mineral-bananium--desc = Стена с обшивкой из бананиума. Хонк!
+# machine draft
+turf-closed-wall-mineral-bronze--desc = Огромный кусок бронзы, украшенный шестерёнками и зубцами.
+# machine draft
+turf-closed-wall-mineral-cult--desc = Холодная металлическая стена с выгравированными непостижимыми символами. От их изучения раскалывается голова.
+# machine draft
+turf-closed-wall-mineral-cult-artificer--desc = Холодная каменная стена с выгравированными непостижимыми символами. От их изучения раскалывается голова.
+# machine draft
+turf-closed-wall-mineral-diamond--desc = Стена с алмазной обшивкой. Вы чудовище.
+# machine draft
+turf-closed-wall-mineral-gold--desc = Стена с золотой обшивкой. Свэг!
+# machine draft
+turf-closed-wall-mineral-iron--desc = Стена с грубой железной обшивкой.
+# machine draft
+turf-closed-wall-mineral-plasma--desc = Стена с плазменной обшивкой. Это определённо плохая идея.
+# machine draft
+turf-closed-wall-mineral-plastitanium-darkpod--desc = Легко сжимаемая стена для временного укрытия.
+# machine draft
+turf-closed-wall-mineral-plastitanium-redpod--desc = Легко сжимаемая стена для временного укрытия.
+# machine draft
+turf-closed-wall-mineral-plastitanium-survival--desc = Легко сжимаемая стена для временного укрытия.
+# machine draft
+turf-closed-wall-mineral-sandstone--desc = Стена с обшивкой из песчаника. Шершавая.
+# machine draft
+turf-closed-wall-mineral-silver--desc = Стена с серебряной обшивкой. Блестит!
+# machine draft
+turf-closed-wall-mineral-snow--desc = Стена из плотно утрамбованных снежных блоков.
+# machine draft
+turf-closed-wall-mineral-titanium--desc = Лёгкая титановая стена, используемая на шаттлах.
+# machine draft
+turf-closed-wall-mineral-uranium--desc = Стена с урановой обшивкой. Это, вероятно, плохая идея.
+# machine draft
+turf-closed-wall-mineral-wood--desc = Стена с деревянной обшивкой. Жёсткая.
+# machine draft
+turf-closed-wall-mineral-wood-nonmetal--desc = Сплошная деревянная стена. Чуть слабее металлической.
+# machine draft
+turf-closed-wall-rock--desc = В ней металлические распорки, которые нужно отварить, прежде чем её можно будет добывать.
+# machine draft
+turf-closed-wall-rock-porous--desc = В этой породе есть карманы пригодного для дыхания воздуха. Металлические распорки защищают её от добычи.
+# machine draft
+turf-closed-wall-tomb--desc = Резная поверхность пыльной гробницы. Неясно, кто это построил.

@@ -10,3 +10,5 @@ goes-off-in-your-hand = { CAPITALIZE(CASE($a1, "nom")) } срабатывает 
 blowing-your-to-bloody-shreds = , разрывая ваш { CASE($a1, "acc") } в кровавые клочья
 # machine draft
 the-blast-from-bruises-and-burns-you = Взрыв { CASE($a1, "gen") } ушибает и обжигает вас!
+# machine draft
+pop = ХЛОП

@@ -10,3 +10,5 @@ shaped-into-floor-tiles-with = { CAPITALIZE(CASE($a1, "nom")) } превраща
 craft-iron-sheets = Создать железные листы
 # machine draft
 craft-floor-tiles = Создать напольную плитку
+# machine draft
+begins-to-stuff-he-down-throat-it = { CAPITALIZE(CASE($a1, "nom")) } начинает запихивать { CASE($a2, "acc") } себе в глотку! Похоже, это попытка покончить с собой!

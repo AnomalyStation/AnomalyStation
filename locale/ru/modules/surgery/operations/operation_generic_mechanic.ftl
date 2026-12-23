@@ -34,3 +34,7 @@ you-begin-to-wrench-some-bolts-in = Вы начинаете затягивать
 begins-to-wrench-some-bolts-in = { CAPITALIZE(CASE($a1, "nom")) } начинает затягивать болты в { CASE($a2, "pre") }.
 # machine draft
 you-feel-a-jostle-in-your-as-2 = Вы чувствуете толчок в вашем { CASE($a1, "pre") }, пока болты начинают затягиваться.
+# machine draft
+the-last-faint-pricks-of-tactile-sensati = Последние слабые покалывания осязания угасают, когда открывают люк ({ $a1 }).
+# machine draft
+you-feel-the-faint-pricks-of-sensation = Вы чувствуете, как возвращаются слабые покалывания, когда привинчивают корпус ({ $a1 }).

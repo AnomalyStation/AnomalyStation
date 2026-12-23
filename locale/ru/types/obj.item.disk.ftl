@@ -598,3 +598,71 @@ obj-item-disk-tech_disk-debug = технологический диск Цент
     .ins = технологическим диском ЦентКома
     .pre = технологическом диске ЦентКома
     .gender = male
+# machine draft
+obj-item-disk--desc = Обычная дискета. Неужели Nanotrasen всё ещё ими пользуется?
+# machine draft
+obj-item-disk-bitrunning-gimmick--desc = Диск с исходным кодом. Позволяет заранее загрузить в виртуальный домен шуточные наборы снаряжения.
+# machine draft
+obj-item-disk-cargo-bluespace_pod--desc = Этот диск содержит обновление прошивки для консоли экспресс-доставки, открывающее отделу снабжения блюспейс-капсулы Nanotrasen.
+# machine draft
+obj-item-disk-computer-black_market--desc = Съёмный диск для хранения данных. К этому приклеена замызганная бумажка с надписью «ПК софтинки».
+# machine draft
+obj-item-disk-computer-command-captain--desc = Съёмный диск для загрузки необходимых планшетных программ капитана.
+# machine draft
+obj-item-disk-computer-command-ce--desc = Съёмный диск для загрузки необходимых планшетных программ главного инженера.
+# machine draft
+obj-item-disk-computer-command-cmo--desc = Съёмный диск для загрузки необходимых планшетных программ главного врача.
+# machine draft
+obj-item-disk-computer-command-hop--desc = Съёмный диск для загрузки необходимых планшетных программ главы персонала.
+# machine draft
+obj-item-disk-computer-command-hos--desc = Съёмный диск для загрузки необходимых планшетных программ главы службы безопасности.
+# machine draft
+obj-item-disk-computer-command-rd--desc = Съёмный диск для загрузки необходимых планшетных программ директора исследований.
+# machine draft
+obj-item-disk-computer-engineering--desc = Съёмный диск для загрузки инженерных планшетных программ.
+# machine draft
+obj-item-disk-computer-maintenance--desc = Диск с данными, забытый в глубинах техтоннелей; может, на нём есть полезная программа.
+# machine draft
+obj-item-disk-computer-medical--desc = Съёмный диск для загрузки медицинских планшетных программ.
+# machine draft
+obj-item-disk-computer-ordnance--desc = Съёмный диск для загрузки планшетных программ артиллерийского дела.
+# machine draft
+obj-item-disk-computer-quartermaster--desc = Съёмный диск для загрузки планшетных программ снабжения.
+# machine draft
+obj-item-disk-computer-security--desc = Съёмный диск для загрузки планшетных программ службы безопасности.
+# machine draft
+obj-item-disk-computer-super--desc = Съёмный диск для хранения больших объёмов данных.
+# machine draft
+obj-item-disk-computer-syndicate--desc = Диск с высокотехнологичными программами. Говорят, он сделан из золота, так что, вероятно, чертовски дорогой.
+# machine draft
+obj-item-disk-computer-syndie_ai_upgrade--desc = Чип данных NT с информацией, которой ИИ из syndiCard может улучшить свои возможности беспроводной связи. Просто шлёпните его на intelliCard, МОД-костюм или ядро ИИ и смотрите, как он работает! Ходят слухи, что в нём есть что-то «довольно жуткое».
+# machine draft
+obj-item-disk-design_disk--desc = Диск для хранения чертежей устройств для производства на станках.
+# machine draft
+obj-item-disk-design_disk-bepis--desc = Диск с какой-то давно забытой технологией минувшей эпохи. Надеетесь, что после стольких лет он ещё работает. Загрузите диск в консоль R&D, чтобы получить технологию.
+# machine draft
+obj-item-disk-design_disk-bepis-remove_tech--desc = Диск с новой, завершённой технологией из B.E.P.I.S. Загрузите диск в консоль R&D, чтобы получить технологию.
+# machine draft
+obj-item-disk-design_disk-golem_shell--desc = Дар Освободителя.
+# machine draft
+obj-item-disk-design_disk-limbs--desc = Диск с чертежами конечностей и органов для выращивателя конечностей.
+# machine draft
+obj-item-disk-design_disk-modkit_disc--desc = Диск с чертежом уникального модуля для кинетического ускорителя. Совместим с исследовательской консолью.
+# machine draft
+obj-item-disk-holodisk--desc = Хранит записанные голозвонки.
+# machine draft
+obj-item-disk-holodisk-donutstation-whiteship--desc = Голодиск с последней уцелевшей записью чёрного ящика DS024.
+# machine draft
+obj-item-disk-holodisk-ruin-cyborg_mothership--desc = Ржавый голодиск с последними мгновениями #101011.
+# machine draft
+obj-item-disk-holodisk-ruin-snowengieruin--desc = Голодиск с последними мгновениями EB412. На нём кровавый отпечаток пальца.
+# machine draft
+obj-item-disk-holodisk-ruin-space-travelers_rest--desc = Голодиск с короткой запиской прежнего владельца, адресованной кому-то другому.
+# machine draft
+obj-item-disk-manipulator--desc = Дискета с заданиями для манипулятора.
+# machine draft
+obj-item-disk-nuclear--desc = Лучше берегите его.
+# machine draft
+obj-item-disk-nuclear-fake-obvious--desc = Как кто-то мог принять это за настоящий — выше вашего понимания.
+# machine draft
+obj-item-disk-tech_disk--desc = Диск для хранения технологических данных для дальнейших исследований.

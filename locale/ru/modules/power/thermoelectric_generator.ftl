@@ -20,3 +20,5 @@ unable-to-connect-to-the-power-network = Не удаётся подключит�
 unable-to-locate-cold-circulator = Не удаётся найти холодный циркулятор!
 # machine draft
 unable-to-locate-hot-circulator = Не удаётся найти горячий циркулятор!
+# machine draft
+unable-to-locate-any-parts-multitool-the = Не удаётся найти ни одной детали! Проведите по машине мультитулом, чтобы синхронизировать её с ближайшими деталями.

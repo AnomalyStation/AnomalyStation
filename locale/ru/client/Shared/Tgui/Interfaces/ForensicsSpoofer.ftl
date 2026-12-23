@@ -8,3 +8,7 @@ silent-mode-off = Тихий режим: выкл.
 mode-scan = Режим: сканирование
 # machine draft
 mode-apply = Режим: применение
+# machine draft
+fingerprints = Отпечатки { $a1 }/{ $a2 }
+# machine draft
+fibers = Волокна { $a1 }/{ $a2 }

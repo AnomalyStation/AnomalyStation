@@ -24,3 +24,5 @@ lets-out-an-alternating-beep = издаёт чередующийся писк.
 lets-out-a-high-pitch-beep = издаёт высокий писк.
 # machine draft
 lets-out-a-beep = издаёт писк.
+# machine draft
+you-try-to-comprehend-the-display-but = Вы пытаетесь разобраться в показаниях дисплея, но они слишком сложны для вашего понимания.

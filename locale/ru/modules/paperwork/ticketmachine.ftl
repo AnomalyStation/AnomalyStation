@@ -49,3 +49,13 @@ you-take-a-ticket-from-looks-like = Вы берёте талон у { CASE($a1, 
 youve-linked-to = Вы связали { CASE($a1, "acc") } с { CASE($a2, "ins") }.
 # machine draft
 text = {" "}#{ $a1 }
+# machine draft
+you-can-take-a-ticket-out-with = Возьмите талон с помощью <b>ЛКМ</b>, чтобы стать номером { $a1 } в очереди.
+# machine draft
+you-start-to-refill-s-ticket-holder = Вы начинаете заправлять держатель талонов { CASE($a1, "gen") } (это сбросит счётчик талонов!).
+# machine draft
+the-button-light-indicates-that-there-ar = Индикатор на кнопке показывает, что талонов на обслуживание больше не осталось.
+# machine draft
+the-ticket-reads-shimmering-text-that-te = Мерцающий текст на талоне сообщает, что ваш номер в очереди - { $a1 }.
+# machine draft
+below-that-you-can-see-that-you = Ниже видно, что мест в очереди до вашего обслуживания: { $a1 }.

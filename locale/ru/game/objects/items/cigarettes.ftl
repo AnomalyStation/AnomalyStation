@@ -107,3 +107,5 @@ you-need-to-close-the-cap-first = Сначала нужно закрыть кр�
 you-start-puffing-on-the-vape = Вы начинаете затягиваться вейпом.
 # machine draft
 suddenly-explodes-in-your-mouth = { CAPITALIZE(CASE($a1, "nom")) } внезапно взрывается у вас во рту!
+# machine draft
+is-huffing-as-quickly-as-can-it = { CAPITALIZE(CASE($a1, "nom")) } изо всех сил затягивается { CASE($a2, "ins") }! Похоже, это попытка заработать себе рак.

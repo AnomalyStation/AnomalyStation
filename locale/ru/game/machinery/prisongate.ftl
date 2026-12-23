@@ -22,3 +22,5 @@ point-remaining-on-sentence-access-denie = Осталось { $a1 } { $a1 ->
        *[few] очка
         [many] очков
     } приговора. Доступ запрещён.
+# machine draft
+whirrs-back-to-life-as-its-hardlight = { CAPITALIZE(CASE($a1, "nom")) } с гудением оживает, и барьер из твёрдого света заполняет проём.

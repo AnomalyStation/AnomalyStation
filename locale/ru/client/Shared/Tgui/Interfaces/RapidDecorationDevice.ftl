@@ -4,3 +4,5 @@ units-left = Осталось единиц
 selected = Выбрано
 # machine draft
 none = Нет
+# machine draft
+units = { $a1 }/{ $a2 } ед.

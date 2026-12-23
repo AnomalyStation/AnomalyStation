@@ -20,3 +20,5 @@ the-wizard-has-failed = Волшебник провалился!
 used-the-following-spells = { $a1 } использовал следующие заклинания:
 # BandaStation: code/modules/antagonists/wizard/wizard.dm
 didnt-buy-any-spells = { $a1 } не покупал никаких заклинаний!
+# machine draft
+protect-wizard-academy-from-the-intruder = Защитите Академию волшебников от незваных гостей

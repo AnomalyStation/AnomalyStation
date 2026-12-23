@@ -1,0 +1,9 @@
+tiny = tiny
+small = small
+normal-sized = normal-sized
+bulky = bulky
+huge = huge
+gigantic = gigantic
+this-item-can-fit-into-pockets-boxes = This item can fit into pockets, boxes and backpacks.
+this-item-can-fit-into-backpacks = This item can fit into backpacks.
+this-item-is-too-large-to-fit = This item is too large to fit into any standard storage.

@@ -222,3 +222,59 @@ obj-structure-sign-warning-yes_smoking-circle = знак «КУРИТЬ МОЖН
     .ins = знаком «КУРИТЬ МОЖНО»
     .pre = знаке «КУРИТЬ МОЖНО»
     .gender = male
+# machine draft
+obj-structure-sign-warning--desc = Предупреждающий знак.
+# machine draft
+obj-structure-sign-warning-biohazard--desc = Предупреждающий знак с надписью «БИОЛОГИЧЕСКАЯ ОПАСНОСТЬ».
+# machine draft
+obj-structure-sign-warning-bodysposal--desc = Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЁТ В МОРГ».
+# machine draft
+obj-structure-sign-warning-chem_diamond--desc = Знак, предупреждающий о находящихся поблизости потенциально реактивных химикатах — взрывчатых, горючих или едких.
+# machine draft
+obj-structure-sign-warning-cold_temp--desc = Знак, предупреждающий о крайне холодном воздухе поблизости.
+# machine draft
+obj-structure-sign-warning-deathsposal--desc = Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЁТ В КОСМОС».
+# machine draft
+obj-structure-sign-warning-docking--desc = Предупреждающий знак с надписью «НЕ ЗАНИМАТЬ ЗОНУ СТЫКОВКИ».
+# machine draft
+obj-structure-sign-warning-doors--desc = Знак, показывающий, что здесь есть двери. Двери повсюду!
+# machine draft
+obj-structure-sign-warning-electric_shock--desc = Предупреждающий знак с надписью «ВЫСОКОЕ НАПРЯЖЕНИЕ».
+# machine draft
+obj-structure-sign-warning-engine_safety--desc = Табличка с описанием правил техники безопасности на объекте, чтобы смена прошла без происшествий.
+# machine draft
+obj-structure-sign-warning-explosives--desc = Предупреждающий знак с надписью «ВЗРЫВЧАТЫЕ ВЕЩЕСТВА».
+# machine draft
+obj-structure-sign-warning-explosives-alt--desc = Предупреждающий знак с надписью «ВЗРЫВЧАТЫЕ ВЕЩЕСТВА».
+# machine draft
+obj-structure-sign-warning-fire--desc = Предупреждающий знак с надписью «ОПАСНО: ОГОНЬ».
+# machine draft
+obj-structure-sign-warning-firing_range--desc = Табличка, напоминающая оставаться за линией огня и носить защиту для ушей.
+# machine draft
+obj-structure-sign-warning-gas_mask--desc = Знак, предупреждающий об опасных частицах или газах в воздухе и велящий использовать дыхательный аппарат.
+# machine draft
+obj-structure-sign-warning-hot_temp--desc = Знак, предупреждающий о крайне горячем воздухе поблизости.
+# machine draft
+obj-structure-sign-warning-no_smoking--desc = Предупреждающий знак с надписью «НЕ КУРИТЬ».
+# machine draft
+obj-structure-sign-warning-no_smoking-circle--desc = Предупреждающий знак с надписью «НЕ КУРИТЬ».
+# machine draft
+obj-structure-sign-warning-pods--desc = Предупреждающий знак с надписью «СПАСАТЕЛЬНЫЕ КАПСУЛЫ».
+# machine draft
+obj-structure-sign-warning-rad_shelter--desc = Предупреждающий знак с надписью «УКРЫТИЕ ОТ РАДИАЦИОННОЙ БУРИ».
+# machine draft
+obj-structure-sign-warning-radiation--desc = Предупреждающий знак о возможной радиационной опасности.
+# machine draft
+obj-structure-sign-warning-radiation-rad_area--desc = Предупреждающий знак с надписью «РАДИОАКТИВНАЯ ЗОНА».
+# machine draft
+obj-structure-sign-warning-secure_area--desc = Предупреждающий знак с надписью «ОХРАНЯЕМАЯ ЗОНА».
+# machine draft
+obj-structure-sign-warning-test_chamber--desc = Знак, предупреждающий о мощном испытательном оборудовании в этой зоне.
+# machine draft
+obj-structure-sign-warning-vacuum--desc = Предупреждающий знак с надписью «ВПЕРЕДИ ГЛУБОКИЙ ВАКУУМ».
+# machine draft
+obj-structure-sign-warning-vacuum-external--desc = Предупреждающий знак с надписью «ВНЕШНИЙ ШЛЮЗ».
+# machine draft
+obj-structure-sign-warning-xeno_mining--desc = Знак, предупреждающий возможных путников о враждебной инопланетной жизни поблизости.
+# machine draft
+obj-structure-sign-warning-yes_smoking-circle--desc = Предупреждающий знак с надписью «КУРИТЬ МОЖНО».

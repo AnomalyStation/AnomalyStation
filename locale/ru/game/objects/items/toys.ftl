@@ -214,3 +214,9 @@ has-been-banned-for-no-reisin-by = { CAPITALIZE(CASE($a2, "nom")) } банит {
 you-have-been-banned-for-no-reisin = Вас забанил { CAPITALIZE(CASE($a1, "nom")) } БЕЗ ПРИЧИНЫ!
 # machine draft
 you-hear-a-banhammer-banning-someone = Вы слышите, как банхаммер кого-то банит.
+# machine draft
+you-twirl-around-a-bit-before-losing = Вы немного крутитесь, теряете равновесие и насаживаетесь на { CASE($a1, "acc") }.
+# machine draft
+nothing-happens-and-appears-on-the-small = Ничего не происходит, а на маленьком дисплее появляется '</span>{ $a1 }<span class='alert'>'.
+# machine draft
+is-hitting-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя { CASE($a3, "ins") }! Похоже на попытку забанить себя из жизни.

@@ -776,3 +776,189 @@ obj-item-clothing-mask-whistle-minigame = свисток рефери
     .ins = свистком рефери
     .pre = свистке рефери
     .gender = male
+# machine draft
+obj-item-clothing-mask-animal-frog--desc = Древняя маска в форме лягушки.<br> Здравомыслие подобно гравитации: нужен лишь толчок.
+# machine draft
+obj-item-clothing-mask-animal-horsehead--desc = Маска из мягкого винила и латекса в виде головы лошади.
+# machine draft
+obj-item-clothing-mask-animal-pig--desc = Резиновая маска свиньи со встроенным модулятором голоса.
+# machine draft
+obj-item-clothing-mask-animal-small-bat--desc = Маска из мягкого винила и латекса в виде головы летучей мыши.
+# machine draft
+obj-item-clothing-mask-animal-small-bear--desc = Маска из мягкого винила и латекса в виде головы медведя.
+# machine draft
+obj-item-clothing-mask-animal-small-bee--desc = Маска из мягкого винила и латекса в виде головы пчелы.
+# machine draft
+obj-item-clothing-mask-animal-small-fox--desc = Маска из мягкого винила и латекса в виде головы лисы.
+# machine draft
+obj-item-clothing-mask-animal-small-jackal--desc = Маска из мягкого винила и латекса в виде головы шакала.
+# machine draft
+obj-item-clothing-mask-animal-small-rat--desc = Маска из мягкого винила и латекса в виде головы крысы.
+# machine draft
+obj-item-clothing-mask-animal-small-raven--desc = Маска из мягкого винила и латекса в виде головы ворона.
+# machine draft
+obj-item-clothing-mask-animal-small-tribal--desc = Вырезанная из дерева маска с тщательной ручной отделкой.
+# machine draft
+obj-item-clothing-mask-balaclava--desc = КУЧА БАБЛА
+# machine draft
+obj-item-clothing-mask-bandana--desc = Отличная бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-black--desc = Отличная чёрная бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-blue--desc = Отличная синяя бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-durathread--desc = Бандана из дюраткани; хотелось бы, чтобы она хоть как-то защищала, но она слишком тонкая...
+# machine draft
+obj-item-clothing-mask-bandana-gold--desc = Отличная золотая бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-green--desc = Отличная зелёная бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-orange--desc = Отличная оранжевая бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-purple--desc = Отличная фиолетовая бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-red--desc = Отличная красная бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-bandana-skull--desc = Отличная бандана с нанотехнологичной подкладкой и эмблемой черепа.
+# machine draft
+obj-item-clothing-mask-bandana-skull-black--desc = Отличная чёрная бандана с нанотехнологичной подкладкой и эмблемой черепа.
+# machine draft
+obj-item-clothing-mask-bandana-striped--desc = Отличная бандана с нанотехнологичной подкладкой и полосой поперёк.
+# machine draft
+obj-item-clothing-mask-bandana-striped-black--desc = Отличная чёрно-белая бандана с нанотехнологичной подкладкой и полосой поперёк.
+# machine draft
+obj-item-clothing-mask-bandana-striped-botany--desc = Отличная бандана с нанотехнологичной подкладкой, полосой поперёк и цветами ботаники.
+# machine draft
+obj-item-clothing-mask-bandana-striped-cargo--desc = Отличная бандана с нанотехнологичной подкладкой, полосой поперёк и цветами грузового отдела.
+# machine draft
+obj-item-clothing-mask-bandana-striped-engineering--desc = Отличная бандана с нанотехнологичной подкладкой, полосой поперёк и инженерными цветами.
+# machine draft
+obj-item-clothing-mask-bandana-striped-medical--desc = Отличная бандана с нанотехнологичной подкладкой, полосой поперёк и медицинскими цветами.
+# machine draft
+obj-item-clothing-mask-bandana-striped-science--desc = Отличная бандана с нанотехнологичной подкладкой, полосой поперёк и научными цветами.
+# machine draft
+obj-item-clothing-mask-bandana-striped-security--desc = Отличная бандана с нанотехнологичной подкладкой, полосой поперёк и цветами охраны.
+# machine draft
+obj-item-clothing-mask-bandana-white--desc = Отличная белая бандана с нанотехнологичной подкладкой.
+# machine draft
+obj-item-clothing-mask-breath--desc = Плотно прилегающая маска, которую можно подключить к подаче воздуха.
+# machine draft
+obj-item-clothing-mask-breath-medical--desc = Плотно прилегающая стерильная маска, которую можно подключить к подаче воздуха.
+# machine draft
+obj-item-clothing-mask-breath-muzzle--desc = Чтобы заткнуть назойливых пациентов перед наркозом.
+# machine draft
+obj-item-clothing-mask-chameleon--desc = Закрывающая лицо маска, которую можно подключить к подаче воздуха. Хорошо скрывает личность, но плохо преграждает поток газов.
+# machine draft
+obj-item-clothing-mask-facehugger--desc = На конце хвоста у него какая-то трубка.
+# machine draft
+obj-item-clothing-mask-facehugger-lamarr--desc = Питомец исследовательского директора — одомашненный чужой с подрезанным клювом. Дружелюбный, но всё равно может попытаться спариться с вашей головой.
+# machine draft
+obj-item-clothing-mask-facehugger-toy--desc = Игрушка, которой часто разыгрывают других шахтёров, подкладывая в кровати. После того как вцепится, ей нужно время на перезарядку.
+# machine draft
+obj-item-clothing-mask-facescarf--desc = Прикройте лицо, как в ковбойских фильмах. К тому же тут дыхательная трубка, так что носить можно везде!
+# machine draft
+obj-item-clothing-mask-fakemoustache--desc = Внимание: усы накладные.
+# machine draft
+obj-item-clothing-mask-fakemoustache-italian--desc = Сделаны из подлинных волосков итальянских усов. Вызывают у владельца непреодолимое желание бурно жестикулировать.
+# machine draft
+obj-item-clothing-mask-floortilebalaclava--desc = Новейшая камуфляжная балаклава под напольную плитку для коридорных войн. Лучшие воздухопроницаемость, гибкость и комфорт. Дизайн от Camo-J's.
+# machine draft
+obj-item-clothing-mask-gas--desc = Закрывающая лицо маска, которую можно подключить к подаче воздуха. Хорошо скрывает личность и имеет гнездо для фильтра, отсеивающего токсины.
+# machine draft
+obj-item-clothing-mask-gas-atmos--desc = Улучшенный противогаз атмосферных техников. Огнеупорный!
+# machine draft
+obj-item-clothing-mask-gas-atmos-captain--desc = Nanotrasen сэкономила и перекрасила запасной атмосферный противогаз, только никому не говорите.
+# machine draft
+obj-item-clothing-mask-gas-atmos-centcom--desc = Ого, золотой и зелёный. Шикарно! Пригодится, пока сидите в своём кабинете.
+# machine draft
+obj-item-clothing-mask-gas-atmosprop--desc = Бутафорский атмосферный противогаз для вида. В отличие от настоящего не фильтрует газы и не защищает от перцового спрея.
+# machine draft
+obj-item-clothing-mask-gas-carp--desc = Клац-клац.
+# machine draft
+obj-item-clothing-mask-gas-clown_hat--desc = Лицевой наряд настоящего шутника. Клоун неполон без парика и маски.
+# machine draft
+obj-item-clothing-mask-gas-clown_hat-clownops--desc = Тактический поворот в традиции трубадуров.
+# machine draft
+obj-item-clothing-mask-gas-cyborg--desc = Бип-буп.
+# machine draft
+obj-item-clothing-mask-gas-driscoll--desc = Отлично подходит для угона поездов. Работает как обычный полнолицевой противогаз, но личность не скрывает.
+# machine draft
+obj-item-clothing-mask-gas-explorer--desc = Противогаз военного образца, который можно подключить к подаче воздуха.
+# machine draft
+obj-item-clothing-mask-gas-hunter--desc = Самодельная тактическая маска с наклейками.
+# machine draft
+obj-item-clothing-mask-gas-jonkler--desc = Но я же геймер, а не человек; поношение у людей и презрение в народе.
+# machine draft
+obj-item-clothing-mask-gas-mime--desc = Традиционная маска мима. У неё жутковатое выражение лица.
+# machine draft
+obj-item-clothing-mask-gas-monkeymask--desc = Маска, чтобы изображать обезьяну.
+# machine draft
+obj-item-clothing-mask-gas-ninja--desc = Плотно прилегающая наноусиленная маска — и воздушный фильтр, и постмодернистское модное заявление.
+# machine draft
+obj-item-clothing-mask-gas-owl_mask--desc = Ухууу!
+# machine draft
+obj-item-clothing-mask-gas-plaguedoctor--desc = Осовремененная версия классической конструкции: маска не только защитит вас от Мора, но и подключается к подаче воздуха.
+# machine draft
+obj-item-clothing-mask-gas-prop--desc = Бутафорский противогаз для вида. В отличие от настоящего не фильтрует газы и не защищает от перцового спрея.
+# machine draft
+obj-item-clothing-mask-gas-sechailer--desc = Штатный противогаз охраны со встроенным устройством «Подчинятор 3000». Проигрывает больше десятка записанных приказов, чтобы подонки стояли смирно, пока вы бьёте их тазером. Не вскрывать устройство.
+# machine draft
+obj-item-clothing-mask-gas-sechailer-cyborg--desc = Набор узнаваемых записанных сообщений для киборгов при задержании преступников.
+# machine draft
+obj-item-clothing-mask-gas-sechailer-swat--desc = Плотно прилегающая тактическая маска с особенно агрессивным «Подчинятором 3000».
+# machine draft
+obj-item-clothing-mask-gas-sechailer-swat-spacepol--desc = Плотно прилегающая тактическая маска, созданная совместно с некой мегакорпорацией, с особенно агрессивным «Подчинятором 3000».
+# machine draft
+obj-item-clothing-mask-gas-sexyclown--desc = Женственная клоунская маска для увлекающихся переодеванием или артисток.
+# machine draft
+obj-item-clothing-mask-gas-sexymime--desc = Традиционная женская маска мима.
+# machine draft
+obj-item-clothing-mask-gas-syndicate--desc = Плотно прилегающая тактическая маска, которую можно подключить к подаче воздуха.
+# machine draft
+obj-item-clothing-mask-gas-syndicate-cybersun--desc = Она скорее для заявления о себе, чем для защиты от вредной среды.
+# machine draft
+obj-item-clothing-mask-gas-tiki_mask--desc = Жуткая деревянная маска. На удивление выразительна для грубо вырезанной деревяшки.
+# machine draft
+obj-item-clothing-mask-gas-welding--desc = Противогаз со встроенными сварочными очками и лицевым щитком. Похож на череп — явно конструировал задрот.
+# machine draft
+obj-item-clothing-mask-gondola--desc = Настоящий мех гондолы.
+# machine draft
+obj-item-clothing-mask-joy--desc = Выразите счастье или спрячьте печали этой культурной вырезкой.
+# machine draft
+obj-item-clothing-mask-kitsune--desc = Фарфоровая маска в стиле региона Сол-3. Расписана под кицунэ.
+# machine draft
+obj-item-clothing-mask-luchador--desc = Её носят крепкие бойцы, взлетающие ввысь, чтобы сокрушить врагов!
+# machine draft
+obj-item-clothing-mask-luchador-rudos--desc = Её носят крепкие бойцы, готовые на всё ради победы.
+# machine draft
+obj-item-clothing-mask-luchador-tecnicos--desc = Её носят крепкие бойцы, стоящие за справедливость и честный бой.
+# machine draft
+obj-item-clothing-mask-mummy--desc = Древние бинты.
+# machine draft
+obj-item-clothing-mask-muzzle--desc = Чтобы прекратить этот ужасный шум.
+# machine draft
+obj-item-clothing-mask-muzzle-tape--desc = Кусок ленты, которым можно заклеить рот.
+# machine draft
+obj-item-clothing-mask-muzzle-tape-pointy--desc = Кусок ленты, которым можно заклеить рот. Похоже, срывать будет больно.
+# machine draft
+obj-item-clothing-mask-muzzle-tape-pointy-super--desc = Кусок ленты, которым можно заклеить рот. Если сорвать, эта штука разорвёт лицо на тысячу кусков.
+# machine draft
+obj-item-clothing-mask-muzzle-tape-super--desc = Кусок ленты, которым можно заклеить рот. Эта особо прочная.
+# machine draft
+obj-item-clothing-mask-muzzle-tape-surgical--desc = Кусок ленты, которым можно заклеить рот. Наклейте на пациента — и не услышите его криков боли!
+# machine draft
+obj-item-clothing-mask-nobreath--desc = Прозрачная маска, похожая на обычную дыхательную, но из голубоватой слизи. Впрочем, трубки подачи воздуха у неё, кажется, нет.
+# machine draft
+obj-item-clothing-mask-party_horn--desc = Бумажная трубочка для вечеринок, издающая звук, когда в неё дуют.
+# machine draft
+obj-item-clothing-mask-rebellion--desc = Маска, которую обычно носят повстанцы во время восстаний. Закрывает всё лицо и делает вас неузнаваемым.
+# machine draft
+obj-item-clothing-mask-russian_balaclava--desc = Защищает лицо от снега.
+# machine draft
+obj-item-clothing-mask-scarecrow--desc = Мешок из мешковины с дырками для глаз.
+# machine draft
+obj-item-clothing-mask-surgical--desc = Стерильная маска, помогающая не допустить распространения болезней.
+# machine draft
+obj-item-clothing-mask-whistle--desc = Полицейский свисток, чтобы преступники вас наверняка услышали.
+# machine draft
+obj-item-clothing-mask-whistle-minigame--desc = Судейский свисток, чтобы объявлять игрокам нарушения.

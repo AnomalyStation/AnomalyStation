@@ -429,3 +429,97 @@ obj-structure-fluff-wallsign = указатель направления
     .ins = указателем направления
     .pre = указателе направления
     .gender = male
+# machine draft
+obj-structure-fluff-arc--desc = Здесь покоится неизвестный сотрудник{"\u000A"}Неизвестный ни по имени, ни по званию{"\u000A"}Чьи деяния не будут забыты
+# machine draft
+obj-structure-fluff-balloon_nuke--desc = Вам, наверное, не стоит задерживаться, чтобы проверить, надута ли она.
+# machine draft
+obj-structure-fluff-beach_towel--desc = Полотенце с разными пляжными узорами.
+# machine draft
+obj-structure-fluff-beach_umbrella--desc = Нарядный зонт, защищающий отдыхающих на пляже от солнца.
+# machine draft
+obj-structure-fluff-big_chain--desc = Возвышающаяся вереница цепных звеньев, уходящая к потолку.
+# machine draft
+obj-structure-fluff-broken_canister_frame--desc = Разорванная на части канистра. Похоже, из неё можно добыть немного металла гаечным ключом.
+# machine draft
+obj-structure-fluff-bus--desc = ХОДИ В ШКОЛУ. ЧИТАЙ КНИГИ.
+# machine draft
+obj-structure-fluff-bus-passable-seat--desc = Пристегнитесь! ...Как это — ремней безопасности нет?!
+# machine draft
+obj-structure-fluff-bus-passable-seat-driver--desc = Космический Иисус — мой второй пилот.
+# machine draft
+obj-structure-fluff-clockwork-alloy_shards--desc = Осколки какого-то странно податливого металла. Иногда они шевелятся и будто светятся.
+# machine draft
+obj-structure-fluff-clockwork-blind_eye--desc = Тяжёлый латунный глаз, его красная радужка потухла.
+# machine draft
+obj-structure-fluff-clockwork-clockgolem_remains--desc = Куча металлолома. Похоже, повреждения не поддаются ремонту.
+# machine draft
+obj-structure-fluff-clockwork-fallen_armor--desc = Безжизненные куски доспеха. Они странно устроены и на вас не налезут.
+# machine draft
+obj-structure-fluff-commsbuoy_broadcaster--desc = Тарельчатый компонент коммуникационного буя, используемый для трансляции обработанных межзвёздных сигналов.
+# machine draft
+obj-structure-fluff-commsbuoy_processor--desc = Эта машина обрабатывает и расшифровывает межзвёздные передачи, чтобы затем ретранслировать их.
+# machine draft
+obj-structure-fluff-commsbuoy_receiver--desc = Тарельчатый компонент коммуникационного буя, используемый для обнаружения и записи межзвёздных сигналов.
+# machine draft
+obj-structure-fluff-divine-conduit--desc = Позволяет божеству расширять своё влияние. Возле проводника его силы столь же могущественны, как и возле нексуса.
+# machine draft
+obj-structure-fluff-divine-convertaltar--desc = Алтарь, посвящённый божеству.
+# machine draft
+obj-structure-fluff-divine-defensepylon--desc = Пилон, благословлённый выдерживать множество ударов и стрелять мощными зарядами в неверующих. Бог может включать и выключать его.
+# machine draft
+obj-structure-fluff-divine-nexus--desc = Привязывает божество к этому миру. Излучает необычную ауру. Выглядит хорошо защищённым от взрывной волны.
+# machine draft
+obj-structure-fluff-divine-powerpylon--desc = Пилон, увеличивающий скорость, с которой божество может влиять на мир.
+# machine draft
+obj-structure-fluff-divine-shrine--desc = Святилище, посвящённое божеству.
+# machine draft
+obj-structure-fluff-dnamod--desc = Копия ДНК-манипулятора. По сути, просто коробка с классными лампочками.
+# machine draft
+obj-structure-fluff-drake_statue--desc = Возвышающееся базальтовое изваяние гордого и величественного дрейка. Его глаза — шесть светящихся самоцветов.
+# machine draft
+obj-structure-fluff-drake_statue-falling--desc = Возвышающееся базальтовое изваяние дрейка. По его поверхности идут трещины, а части отвалились.
+# machine draft
+obj-structure-fluff-empty_cryostasis_sleeper--desc = Этот слипер хоть и удобный, но уже никогда не послужит ничем, кроме кровати.
+# machine draft
+obj-structure-fluff-empty_sleeper--desc = Открытый слипер. Выглядит так, будто ждал бы следующего пациента, не будь он сломан.
+# machine draft
+obj-structure-fluff-empty_sleeper-nanotrasen--desc = Камера гиперсна Нанотрейзен — эта, похоже, сломана. Видны болты для лёгкой разборки гаечным ключом.
+# machine draft
+obj-structure-fluff-empty_terrarium--desc = Древняя машина, по-видимому, для хранения растительного материала. Её люк приоткрыт.
+# machine draft
+obj-structure-fluff-fake_camera--desc = Используется для наблюдения за помещениями.
+# machine draft
+obj-structure-fluff-fake_scrubber--desc = К нему присоединены клапан и насос.
+# machine draft
+obj-structure-fluff-fake_vent--desc = К нему присоединены клапан и насос.
+# machine draft
+obj-structure-fluff-fokoff_sign--desc = Грубо сделанная табличка со словами «fok of», написанными какой-то красной краской.
+# machine draft
+obj-structure-fluff-iced_abductor--desc = В этой крепкой на вид глыбе льда лежит таинственная фигура. Кто знает, откуда она взялась?
+# machine draft
+obj-structure-fluff-meteor--desc = Khonsu 19 известен сравнительно высокой плотностью, из-за чего здесь постоянны метеоритные дожди и удары.
+# machine draft
+obj-structure-fluff-meteor-large--desc = Нечто такого размера, вероятно, разорвало бы космическую станцию пополам. Хорошо, что оно приземлилось здесь!
+# machine draft
+obj-structure-fluff-meteor-sharp--desc = Большой скалистый выступ. В космосе такие встречаются чаще, чем на подобных лунах.
+# machine draft
+obj-structure-fluff-minepost--desc = Крепкий столб из космического дерева, способный удерживать своды шахты.
+# machine draft
+obj-structure-fluff-oldturret--desc = Устаревшая модель турели, давно не работающая.
+# machine draft
+obj-structure-fluff-paper--desc = Полоса бумаги, разбросанной вдоль основания стены.
+# machine draft
+obj-structure-fluff-paper-stack--desc = Стопка разных бумаг, каждая страница изрисована детскими каракулями.
+# machine draft
+obj-structure-fluff-preserved_borer--desc = Законсервированный кортикальный борер. Вероятно, пролежал здесь достаточно долго, чтобы недолго протянуть вне экспоната.
+# machine draft
+obj-structure-fluff-sat_dish--desc = Интересно, ловят ли они тут спортивные каналы.
+# machine draft
+obj-structure-fluff-shower_drain--desc = Фу, кажется, там комок волос.
+# machine draft
+obj-structure-fluff-tram_rail--desc = Отлично подходит для трамваев, но не очень для скейтов.
+# machine draft
+obj-structure-fluff-tram_rail-electric--desc = Отлично подходит для трамваев, но не очень для скейтов. Это контактный рельс.
+# machine draft
+obj-structure-fluff-wallsign--desc = Ну и куда теперь идти?

@@ -116,3 +116,9 @@ you-feel-a-foreign-presence-within-your = Вы чувствуете чужое �
 you-cant-seem-to-link-s-mind = Вам не удаётся связаться с разумом { CASE($a1, "gen") }.
 # BandaStation: code/modules/antagonists/heretic/magic/manse_link.dm
 the-foreign-presence-leaves-your-mind = Чужое присутствие покидает ваш разум.
+# machine draft
+but-there-is-not-enough-of-you-2 = ...но массы на всё не хватает! Чтобы исцелиться, нужно набрать больше массы!
+# machine draft
+you-focus-intently-on-moving-your-body = Вы стоите совершенно неподвижно и сосредоточенно двигаете своим телом...
+# machine draft
+but-there-is-not-enough-of-you-3 = ...но массы на всё не хватает! Чтобы разделиться, нужно набрать больше массы!

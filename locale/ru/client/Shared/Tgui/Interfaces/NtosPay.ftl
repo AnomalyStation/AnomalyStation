@@ -18,3 +18,9 @@ amount = Количество
 reason = Причина
 # machine draft
 transaction-history = История транзакций
+# machine draft
+hi = Привет, { $a1 }.
+# machine draft
+your-pay-token-is = Ваш платёжный токен: { $a1 }.
+# machine draft
+account-balance-credit = Баланс счёта, кредитов: { $a1 }

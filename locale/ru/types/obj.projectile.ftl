@@ -2428,3 +2428,53 @@ obj-projectile-tether = трос
     .ins = тросом
     .pre = тросе
     .gender = male
+# machine draft
+obj-projectile-beam-laser-cybersun--desc = Большой красный плазменный луч, в данный момент в полёте.
+# machine draft
+obj-projectile-bullet-a40mm--desc = ВЗЯЛ НАСТОЯЩИЙ СТВОЛ
+# machine draft
+obj-projectile-bullet-a40mm-incendiary--desc = Близится ад.
+# machine draft
+obj-projectile-bullet-a40mm-tear_gas--desc = МОИ ГЛАЗА!!
+# machine draft
+obj-projectile-bullet-arrow--desc = Ай! Вытащите это из меня!
+# machine draft
+obj-projectile-bullet-arrow-blazing--desc = НЕПРЕВЗОЙДЁННАЯ МОЩЬ СОЛНЦА
+# machine draft
+obj-projectile-bullet-arrow-holy--desc = Лови, культистская мразь!
+# machine draft
+obj-projectile-bullet-arrow-plastic--desc = Если это вот-вот вас убьёт, вам должно быть по-настоящему стыдно.
+# machine draft
+obj-projectile-bullet-arrow-poison--desc = Лучше под это не попадать!
+# machine draft
+obj-projectile-bullet-arrow-sticky--desc = Вот это липовое положение...
+# machine draft
+obj-projectile-bullet-foam_dart--desc = Надеюсь, вы надели защитные очки.
+# machine draft
+obj-projectile-bullet-gumball--desc = О нет! Быстро летящая жвачка!
+# machine draft
+obj-projectile-bullet-lollipop--desc = О нет! Быстро летящий леденец!
+# machine draft
+obj-projectile-bullet-mining_missile--desc = Ракета. Зачем вы её осматриваете?
+# machine draft
+obj-projectile-bullet-paperball--desc = бдыщ!
+# machine draft
+obj-projectile-bullet-pellet-flechette-donk--desc = Ваше внутреннее потрошение! При спонсорской поддержке корпорации Donk!
+# machine draft
+obj-projectile-bullet-rocket--desc = Бум.
+# machine draft
+obj-projectile-bullet-rocket-heap--desc = Я стал смертью.
+# machine draft
+obj-projectile-bullet-rocket-pep--desc = Людям друг, металлу враг.
+# machine draft
+obj-projectile-bullet-rocket-srm--desc = Не твой сегодня день, приятель.
+# machine draft
+obj-projectile-bullet-rocket-weak--desc = Бум, но поменьше.
+# machine draft
+obj-projectile-bullet-shotgun_breaching--desc = Пробивной заряд, уничтожающий шлюзы и окна всего за несколько выстрелов. Против прочих целей неэффективен.
+# machine draft
+obj-projectile-flaming_slash--desc = Кое-кто вот-вот сорвёт куш.
+# machine draft
+obj-projectile-magic-midas_round--desc = Обычная пуля кремнёвого ружья, если не считать того, что она сделана из проклятого египетского золота.
+# machine draft
+obj-projectile-magic-spellcard--desc = Листок бумаги, зачарованный на крайнюю прочность и жёсткость, а также на очень горячий ожог любому, кому не повезёт поймать заряженный.

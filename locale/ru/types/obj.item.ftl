@@ -15009,3 +15009,2903 @@ obj-item-xenos_claw = коготь чужого
     .ins = когтем чужого
     .pre = когте чужого
     .gender = male
+# machine draft
+obj-item-abductor-alien_omnitool--desc = По сути, просто космический швейцарский армейский нож. Содержит множество встроенных инструментов. Щёлкните по нему правой кнопкой, чтобы сменить активный набор.
+# machine draft
+obj-item-abductor-gizmo--desc = Двухрежимный инструмент для извлечения образцов и сканирования внешности. Сканировать можно через камеры.
+# machine draft
+obj-item-abductor-mind_device--desc = Двухрежимный инструмент для прямого общения с разумным мозгом. Им можно отправить цели прямое сообщение или отдать команду подопытному с заряженной железой.
+# machine draft
+obj-item-abductor-silencer--desc = Компактное устройство для отключения оборудования связи.
+# machine draft
+obj-item-abductor_machine_beacon--desc = Маяк для мгновенной телесборки техники абдукторов.
+# machine draft
+obj-item-access_key--desc = Связка ключей с пищалкой, позволяющей ключам менять форму в зависимости от того, в какой отдел у неё есть доступ.
+# machine draft
+obj-item-adamantine_pedestal--desc = Адамантиновый постамент. Похоже, на нём должно лежать что-то маленькое, но массивное.
+# machine draft
+obj-item-ai_module-combat--desc = Крайне незаконное и крайне опасное улучшение для искусственного интеллекта, дающее ему множество возможностей, а также способность взламывать АПЦ.
+# machine draft
+obj-item-ai_module-law--desc = Модуль ИИ для загрузки законов в ИИ.
+# machine draft
+obj-item-ai_module-law-core--desc = Модуль ИИ для загрузки основных законов в ИИ.
+# machine draft
+obj-item-ai_module-law-core-full-damaged--desc = Модуль ИИ для загрузки законов в ИИ. Выглядит слегка повреждённым.
+# machine draft
+obj-item-ai_module-law-syndicate--desc = Модуль ИИ для взлома и добавления в ИИ дополнительных законов. Эта плата обходит все ограничения доступа на консоли загрузки.
+# machine draft
+obj-item-ai_module-law-toy_ai--desc = Маленькая игрушечная модель ядра ИИ с настоящей загрузкой законов!
+# machine draft
+obj-item-ai_module-upgrade--desc = Модуль ИИ для установки улучшений в ИИ.
+# machine draft
+obj-item-ai_module-upgrade-power_transfer--desc = Законное улучшение, позволяющее искусственному интеллекту напрямую подавать энергию на АПЦ на расстоянии
+# machine draft
+obj-item-ai_module-upgrade-surveillance--desc = Незаконный программный пакет, позволяющий искусственному интеллекту «слышать» через камеры с помощью чтения по губам и скрытых микрофонов.
+# machine draft
+obj-item-aicard--desc = Устройство для хранения ИИ. Патент заявлен.
+# machine draft
+obj-item-aicard-aispook = интелфонарь
+    .gen = интелфонаря
+    .dat = интелфонарю
+    .acc = интелфонарь
+    .ins = интелфонарём
+    .pre = интелфонаре
+    .gender = male
+# machine draft
+obj-item-aicard-aispook--desc = Жууууткое улучшение интелкарты.
+# machine draft
+obj-item-aicard-aitater = интелкартошка
+    .gen = интелкартошки
+    .dat = интелкартошке
+    .acc = интелкартошку
+    .ins = интелкартошкой
+    .pre = интелкартошке
+    .gender = female
+# machine draft
+obj-item-aicard-aitater--desc = Стильное (?) улучшение интелкарты.
+# machine draft
+obj-item-aicard-syndie--desc = Устройство для хранения ИИ. Nanotrasen забыла оформить патент, и Синдикат сделал свою версию!
+# machine draft
+obj-item-air_sensor--desc = Устройство для обнаружения газов и их концентрации в помещении.
+# machine draft
+obj-item-airlock_painter--desc = Продвинутый автоматический покрасчик с несколькими заготовленными окрасками для шлюзов. Используйте на шлюзе во время или после постройки, чтобы сменить окраску.
+# machine draft
+obj-item-airlock_painter-decal--desc = Покрасчик шлюзов, перепрограммированный на другой тип краски: помимо перекраски дверей, им можно наносить декали на напольную плитку. Декали пропадают, когда плитку снимают.
+# machine draft
+obj-item-analyzer--desc = Ручной сканер окружающей среды, сообщающий текущее содержание газов.
+# machine draft
+obj-item-analyzer-drone--desc = Газоанализатор, встроенный в ваш корпус.
+# machine draft
+obj-item-analyzer-hilbertsanalyzer--desc = Ручной сканер окружающей среды, сообщающий текущее содержание газов. Этот, похоже, кустарно доработан, чтобы вдобавок анализировать некое блюспейс-устройство.
+# machine draft
+obj-item-analyzer-ranged--desc = Ручной сканер окружающей среды дальнего действия, сообщающий текущее содержание газов.
+# machine draft
+obj-item-anomaly_neutralizer--desc = Одноразовое устройство, способное мгновенно нейтрализовать аномальные или потусторонние сущности.
+# machine draft
+obj-item-anomaly_releaser--desc = Одноразовый инъектор, высвобождающий и стабилизирующий аномалии впрыском неизвестного вещества.
+# machine draft
+obj-item-antag_spawner-contract--desc = Магический контракт, когда-то подписанный учеником. В обмен на обучение магическим искусствам он обязан явиться на ваш зов о помощи.
+# machine draft
+obj-item-antag_spawner-loadout-monkey_man--desc = Вызовите подмогу из ARC для обезьяньего погрома.
+# machine draft
+obj-item-antag_spawner-nuke_ops--desc = Одноразовый маяк для быстрой высадки оперативника подкрепления.
+# machine draft
+obj-item-antag_spawner-nuke_ops-borg_tele--desc = Одноразовый маяк для быстрой доставки киборгов подкрепления на поле боя.
+# machine draft
+obj-item-antag_spawner-nuke_ops-clown--desc = Одноразовый маяк для быстрой доставки клоунских оперативников подкрепления на поле боя.
+# machine draft
+obj-item-antag_spawner-nuke_ops-ed209_nukie--desc = Одноразовый маяк для быстрой доставки оперативников подкрепления на поле боя.
+# machine draft
+obj-item-antag_spawner-nuke_ops-overwatch--desc = Назначает в вашу операцию агента разведки «Оверватч». Он сидит на своём удалённом аванпосту, может смотреть камеры станции, тревоги и даже перемещать шаттл «Инфильтратор»! Кроме того, все участники вашей операции получат нательные камеры, через которые он сможет следить за вашими успехами.
+# machine draft
+obj-item-antag_spawner-slaughter_demon--desc = Пропитанная магией бутылка крови, перегнанной из бесчисленных жертв убийств. Используется в нечестивых ритуалах для призыва ужасающих созданий.
+# machine draft
+obj-item-antag_spawner-slaughter_demon-laughter--desc = Пропитанная магией бутылка клоунской любви, перегнанной из бесчисленных нападений с обнимашками. Используется в смешных ритуалах для призыва очаровательных созданий.
+# machine draft
+obj-item-antique--desc = Ценная и совершенно непостижимая вещь.
+# machine draft
+obj-item-aquarium_kit--desc = Всё необходимое, чтобы собрать собственный аквариум. Сырьё продаётся отдельно.
+# machine draft
+obj-item-aquarium_prop--desc = очень скучно
+# machine draft
+obj-item-aquarium_prop-rocks--desc = Кучка крошечных пластиковых камешков для украшения аквариума. Неужели нельзя было использовать настоящую гальку?
+# machine draft
+obj-item-aquarium_prop-sand--desc = Пластиковая пластина на дно аквариума. Её бугристая узорчатая поверхность отдалённо напоминает жёлтый песок.
+# machine draft
+obj-item-aquarium_prop-seaweed--desc = Маленькие пластиковые листики с утяжелёнными основаниями, похожие на подводную растительность. Ими можно оживить аквариум.
+# machine draft
+obj-item-aquarium_prop-seaweed-top--desc = Пучок искусственных растений для аквариума.
+# machine draft
+obj-item-aquarium_prop-treasure--desc = Очень маленький пластиковый сундук с сокровищами, внутри которого ничего нет. Можно положить его в аквариум, и будет казаться, что там спрятали клад очень маленькие пираты. Разве не мило?
+# machine draft
+obj-item-aquarium_upgrade--desc = Улучшение.
+# machine draft
+obj-item-aquarium_upgrade-bioelec_gen--desc = Все необходимые компоненты, чтобы аквариум мог получать энергию от биоэлектрических рыб.
+# machine draft
+obj-item-aquarium_upgrade-bluespace_tank--desc = Компоненты, необходимые, чтобы превратить переносной аквариум в бездонный ручной аквариум.
+# machine draft
+obj-item-arrival_announcer--desc = Радиосигнализатор, который через лазейку в системе объявлений НТ запускает поддельное объявление о том, что вы только что прибыли, после чего самоуничтожается.
+# machine draft
+obj-item-assault_pod--desc = Используется для выбора зоны высадки штурмовых модулей.
+# machine draft
+obj-item-assault_pod-medieval--desc = Карта станции, на которой выбирают место посадки вашего шаттла.
+# machine draft
+obj-item-assault_pod-mining--desc = Разверните, чтобы обозначить зону посадки вспомогательной базы.
+# machine draft
+obj-item-assault_pod-mining-unrestricted--desc = Позволяет развернуть шахтёрскую базу ГДЕ УГОДНО. Используйте с осторожностью.
+# machine draft
+obj-item-assembly-control--desc = Сборка, которая чем-то управляет. Она настолько расплывчато спроектирована, что ей, вероятно, не стоило бы существовать.
+# machine draft
+obj-item-assembly-control-airlock--desc = Небольшое электронное устройство для дистанционного управления шлюзом.
+# machine draft
+obj-item-assembly-control-blast_door--desc = Небольшое электронное устройство для дистанционного управления взрывными дверями и ставнями.
+# machine draft
+obj-item-assembly-control-crematorium--desc = Зловещего вида пульт управления крематорием.
+# machine draft
+obj-item-assembly-control-curtain--desc = Небольшое электронное устройство для дистанционного управления механическими шторами.
+# machine draft
+obj-item-assembly-control-elevator--desc = Небольшое устройство для вызова лифта на текущий этаж.
+# machine draft
+obj-item-assembly-control-flasher--desc = Пульт управления настенной вспышкой.
+# machine draft
+obj-item-assembly-control-igniter--desc = Пульт управления напольным зажигателем или настенным искрителем.
+# machine draft
+obj-item-assembly-control-massdriver--desc = Небольшое электронное устройство для управления масс-драйвером.
+# machine draft
+obj-item-assembly-control-photobooth_control--desc = Пульт управления фотобудкой главы персонала.
+# machine draft
+obj-item-assembly-control-showtime--desc = Пульт управления развлекательными мониторами.
+# machine draft
+obj-item-assembly-control-ticket_machine--desc = Пульт управления билетным автоматом главы персонала.
+# machine draft
+obj-item-assembly-control-transport-call_button--desc = Небольшое устройство, чтобы подзывать к себе трамваи.
+# machine draft
+obj-item-assembly-control-transport-remote--desc = Пульт, который можно привязать к трамваю. Это точно кончится хорошо.
+# machine draft
+obj-item-assembly-flash--desc = Мощная и универсальная лампа-вспышка, применяемая для всего: от дезориентации нападающих до роли зрительных рецепторов в производстве роботов.
+# machine draft
+obj-item-assembly-flash-armimplant--desc = Мощный имплант-фотонный проектор, обычно используемый для освещения, но годящийся и как вспышка-оружие. Протоколы самовосстановления чинят лампу, если она когда-нибудь перегорит.
+# machine draft
+obj-item-assembly-flash-hypnotic--desc = Модифицированная вспышка, запрограммированная выдавать последовательность подсознательных сигналов, способных погрузить уязвимую цель в гипнотический транс.
+# machine draft
+obj-item-assembly-flash-memorizer--desc = Если вы это видите, вряд ли вы вскоре это вспомните.
+# machine draft
+obj-item-assembly-health--desc = Используется для сканирования и мониторинга здоровья.
+# machine draft
+obj-item-assembly-igniter--desc = Небольшое электронное устройство, способное поджигать горючие вещества.
+# machine draft
+obj-item-assembly-igniter-condenser--desc = Небольшое электронное устройство, способное охлаждать окружающее пространство.
+# machine draft
+obj-item-assembly-infra--desc = Испускает видимый или невидимый луч и срабатывает, когда луч прерывается.
+# machine draft
+obj-item-assembly-mousetrap--desc = Удобная маленькая пружинная ловушка для надоедливых грызунов.
+# machine draft
+obj-item-assembly-prox_sensor--desc = Используется для сканирования и оповещения, когда кто-то входит в определённый радиус.
+# machine draft
+obj-item-assembly-relic--desc = Какие тайны может скрывать эта штука? Возможно, отдел исследований и разработок сможет это выяснить.
+# machine draft
+obj-item-assembly-shock_kit--desc = Похоже, это сделано из электрорюкзака и шлема.
+# machine draft
+obj-item-assembly-signaler--desc = Используется для удалённой активации устройств. Позволяет синхронизироваться, если применить защищённый сигнальный прибор на другом.
+# machine draft
+obj-item-assembly-signaler-anomaly--desc = Нейтрализованное ядро аномалии. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-bioscrambler--desc = Нейтрализованное ядро аномалии биоскремблера. Оно извивается, будто шевелится. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-bluespace--desc = Нейтрализованное ядро блюспейс-аномалии. Оно то появляется, то исчезает из виду. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-dimensional--desc = Нейтрализованное ядро пространственной аномалии. Предметы, отражающиеся на его поверхности, выглядят как-то не так. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-ectoplasm--desc = Нейтрализованное ядро эктоплазменной аномалии. Если поднести его поближе, изнутри слышно тихое бормотание. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-flux--desc = Нейтрализованное ядро флюкс-аномалии. От прикосновения к нему покалывает кожу. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-grav--desc = Нейтрализованное ядро гравитационной аномалии. На ощупь оно гораздо тяжелее, чем кажется. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-hallucination--desc = Нейтрализованное ядро галлюцинаторной аномалии. Кажется, оно движется, но это, наверное, ваше воображение. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-pyro--desc = Нейтрализованное ядро пирокластической аномалии. Оно тёплое на ощупь. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-vortex--desc = Нейтрализованное ядро аномалии вортекс. Оно не лежит на месте, будто на него действует невидимая сила. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-anomaly-weather--desc = Нейтрализованное ядро погодной аномалии. Вдалеке слышны раскаты грома. Вероятно, оно пригодилось бы для исследований.
+# machine draft
+obj-item-assembly-signaler-low_range--desc = Используется для удалённой активации устройств в небольшом радиусе 9 клеток. Позволяет синхронизироваться, если применить защищённый сигнальный прибор на другом.
+# machine draft
+obj-item-assembly-timer--desc = Используется для отсчёта времени. Хорошо работает с устройствами, которым нужен обратный отсчёт. Тик-так.
+# machine draft
+obj-item-assembly-trapdoor--desc = Зловещего вида пульт управления люком.
+# machine draft
+obj-item-assembly-voice--desc = Небольшое электронное устройство, способное записать образец голоса и послать сигнал, когда этот образец повторят.
+# machine draft
+obj-item-assembly-wiremod--desc = Небольшое электронное устройство, в которое можно поместить интегральную схему.
+# machine draft
+obj-item-autopsy_scanner--desc = Используется в хирургии для получения информации из трупа. Ещё может сканировать здоровье трупов, как продвинутый анализатор здоровья!
+# machine draft
+obj-item-autoslime--desc = Напоминает обычный экстракт слайма, но, похоже, наполнен странной разноцветной жидкостью.
+# machine draft
+obj-item-autosurgeon--desc = Устройство, которое автоматически вживляет пользователю имплант, чип навыка или орган без хлопот обширной операции. Имеет слот для импланта или органа и слот для отвёртки, чтобы извлечь случайно вставленное.
+# machine draft
+obj-item-autosurgeon-syndicate-commsagent--desc = Устройство, которое автоматически - и болезненно - вживляет имплант. Похоже, кто-то специально переделал это устройство так, чтобы оно вживляло только... языки. Жуть.
+# machine draft
+obj-item-bag_of_holding_inert--desc = Пока что это всего лишь громоздкий кусок металла с гнездом под ядро блюспейс-аномалии.
+# machine draft
+obj-item-bait_can--desc = их там очень много, правда, доставать их долго.
+# machine draft
+obj-item-bait_can-super_baits--desc = В этой банке нектар богов.
+# machine draft
+obj-item-bait_can-worm--desc = В этой банке черви.
+# machine draft
+obj-item-bait_can-worm-premium--desc = В этой банке модные черви.
+# machine draft
+obj-item-balloon_mallet--desc = Это молот - оружие, известное своей тяжестью, но сделанный из заведомо лёгких воздушных шариков. Воздух внутри лишает удары всякой силы. Получить таким было бы довольно стыдно.
+# machine draft
+obj-item-bambostaff--desc = Длинный бамбуковый посох со стальными наконечниками. Ходят слухи, что новички Клана Паука тренируются с такими, прежде чем учиться владеть катаной.
+# machine draft
+obj-item-banhammer--desc = Банхаммер.
+# machine draft
+obj-item-barcode--desc = Крошечная бирка, привязанная к счёту члена экипажа. Прикрепите к упакованному предмету, чтобы этот счёт получил долю прибыли от него.
+# machine draft
+obj-item-barcodescanner--desc = Замечательный инструмент, если вам нужно отсканировать штрихкод.
+# machine draft
+obj-item-barriercube--desc = Спрессованный куб слизи. Если его сжать, он вырастает до огромных размеров!
+# machine draft
+obj-item-batterer--desc = Странное устройство с двумя антеннами.
+# machine draft
+obj-item-beacon--desc = Маяк, используемый телепортом.
+# machine draft
+obj-item-bear_armor--desc = Разбросанная груда частей брони разной формы, подогнанных под медведя, немного скотча и пилочка для ногтей. На обороте одной из пластин на русском нацарапана грубая инструкция. Идея выглядит ужасной.
+# machine draft
+obj-item-bee_smoker--desc = Устройство, которым можно гипнотизировать пчёл!
+# machine draft
+obj-item-bikehorn--desc = Гудок от велосипеда. Ходят слухи, что их делают из переработанных клоунов.
+# machine draft
+obj-item-bikehorn-airhorn--desc = Ни хрена себе, где ты это нашёл?
+# machine draft
+obj-item-bikehorn-golden--desc = Золотой? Очевидно, он сделан из бананиума! Хонк!
+# machine draft
+obj-item-bikehorn-rubberducky--desc = Резиновая уточка, ты так хороша, с тобой в ванне весеееелье всегда. Резиновая уточка, я ужасно люююблю тебяяя~
+# machine draft
+obj-item-bikehorn-rubberducky-plasticducky--desc = Дешёвая пластиковая подделка под милую игрушку для ванны.
+# machine draft
+obj-item-binoculars--desc = Используется для наблюдения на большом расстоянии.
+# machine draft
+obj-item-biopsy_tool--desc = Используется для получения клеточных линий из организмов. Не бойтесь, не ужалит.
+# machine draft
+obj-item-biopsy_tool-organ--desc = Используется для получения клеточных линий из тканей органов и организмов. Не бойтесь, не ужалит.
+# machine draft
+obj-item-blood_beam--desc = Зловещего вида аура, искажающая течение реальности вокруг себя.
+# machine draft
+obj-item-blood_filter--desc = Для фильтрации крови.
+# machine draft
+obj-item-blood_filter-cruel--desc = Вас надлежит очистить...
+# machine draft
+obj-item-blood_scanner--desc = Медицинское устройство марки Me-Lo Tech, способное выявлять нарушения кровотока и состава крови. Сбоку есть кнопка для проверки крови пациента на распространённые лекарства.
+# machine draft
+obj-item-blueprints--desc = Чертежи станции. На них стоит штамп «Секретно» и несколько пятен от кофе.
+# machine draft
+obj-item-blueprints-cyborg--desc = Цифровая копия чертежей станции, хранящаяся в вашей памяти.
+# machine draft
+obj-item-blueprints-golem--desc = Используйте, чтобы строить новые сооружения на пустошах.
+# machine draft
+obj-item-blueprints-slime--desc = Одноразовый набор отпечатков из желеобразного органического материала. Увеличивает дальность действия консоли управления.
+# machine draft
+obj-item-bluespace_finger--desc = Крепко ухватитесь за реальность и подтянитесь в ближайшее место.
+# machine draft
+obj-item-bodybag--desc = Сложенный мешок, предназначенный для хранения и перевозки трупов.
+# machine draft
+obj-item-bodybag-bluespace--desc = Сложенный блюспейс мешок для трупов, предназначенный для их хранения и перевозки.
+# machine draft
+obj-item-bodybag-environmental--desc = Сложенный усиленный мешок, предназначенный для защиты от бурь на экзопланетах.
+# machine draft
+obj-item-bodybag-environmental-nanotrasen--desc = Сложенный, сильно усиленный и утеплённый мешок, способный полностью изолировать содержимое от внешних факторов.
+# machine draft
+obj-item-bodybag-environmental-prisoner--desc = Этот сложенный мешок защиты от среды предназначен для перевозки заключённых через опасные участки и снабжён ремнями, надёжно фиксирующими пассажира.
+# machine draft
+obj-item-bodybag-environmental-prisoner-syndicate--desc = Переделка мешка защиты от среды Нанотрейзен, засветившаяся в нескольких громких похищениях. Держит жертву без сознания, живой и связанной, пока её не доставят в нужное место.
+# machine draft
+obj-item-bodybag-lost_crew--desc = Сложенный мешок, предназначенный для длительного хранения и перевозки трупов.
+# machine draft
+obj-item-bodybag-stasis--desc = Одноразовый мешок для трупов, удерживающий содержимое в стазисе и не дающий разлагаться и получать новые травмы. Сам мешок долго поддерживать стазис не может и со временем развалится.
+# machine draft
+obj-item-bombcore--desc = Мощная вторичная взрывчатка конструкции Синдиката неизвестного состава; в обычных условиях должна быть стабильна...
+# machine draft
+obj-item-bombcore-chemical--desc = Взрывной заряд, предназначенный для распыления химикатов, опасных и не только, на большой площади. Свойства боевой части могут зависеть от типа корпуса гранаты; перед использованием её нужно зарядить.
+# machine draft
+obj-item-bombcore-emp--desc = Набор сверхпроводящих электромагнитных катушек, выпускающих мощный импульс, который уничтожает электронику и путает цепи
+# machine draft
+obj-item-bombcore-miniature-pizza--desc = Спецдоставка!
+# machine draft
+obj-item-bombcore-syndicate--desc = После череды нежелательных взрывов этот заряд специально переделали так, чтобы он не взрывался без электронного запуска из корпуса бомбы.
+# machine draft
+obj-item-bombcore-training--desc = Копия заряда Синдиката производства Нанотрейзен. Он не взрывается, а сообщает, что взорвался БЫ, и перезаряжает себя для новых тренировок.
+# machine draft
+obj-item-bonesetter--desc = Чтобы всё вставить на место.
+# machine draft
+obj-item-bonesetter-cruel--desc = Мы вновь сделаем вас целым...
+# machine draft
+obj-item-book_of_babel--desc = Древний фолиант, написанный на бесчисленных языках.
+# machine draft
+obj-item-boombox--desc = Не переставайте шуметь на всю округу с этим грохочущим ящиком.
+# machine draft
+obj-item-borg_restart_board--desc = Многоразовый инструмент сброса прошивки, способный принудительно перезагрузить отключённого, но починенного киборга и вернуть его в строй.
+# machine draft
+obj-item-bot_assembly-cleanbot--desc = Это ведро с прикреплённым датчиком.
+# machine draft
+obj-item-bot_assembly-ed209--desc = Какая-то странная сборка.
+# machine draft
+obj-item-bot_assembly-firebot--desc = Огнетушитель с прикреплённой к нему рукой.
+# machine draft
+obj-item-bot_assembly-honkbot--desc = Клоун опять замышляет недоброе
+# machine draft
+obj-item-bot_assembly-hygienebot--desc = Осушим это болото раз и навсегда
+# machine draft
+obj-item-bot_assembly-medbot--desc = Аптечка с намертво вживлённой роботизированной рукой.
+# machine draft
+obj-item-bot_assembly-repairbot--desc = Это ящик с инструментами, из которого торчат плитки.
+# machine draft
+obj-item-bot_assembly-secbot--desc = Какая-то странная сборка из датчика движения, шлема и сигнального прибора.
+# machine draft
+obj-item-bot_assembly-vim--desc = Космический шлем с прикреплённой ногой. Похоже, чтобы из этого что-то вышло, нужна вторая нога.
+# machine draft
+obj-item-botpad_remote--desc = Этим устройством управляют подключённой платформой запуска ботов.
+# machine draft
+obj-item-boulder--desc = Это камень. Круто же.
+# machine draft
+obj-item-boulder-artifact--desc = Этот валун переполнен странной энергией. Расколов его, можно найти нечто необычное для науки.
+# machine draft
+obj-item-boulder-gulag--desc = Разбейте его киркой, чтобы получить сразу горсть руды. Круто же.
+# machine draft
+obj-item-boulder-gulag_vent--desc = По сути, просто сырой кусок железа. Разбейте его киркой на кусочки.
+# machine draft
+obj-item-boulder-shabby--desc = Причудливый скрюченный валун. Стоп, нет, это просто камень.
+# machine draft
+obj-item-boulder-true_boulder--desc = Хорошо уравновешенный камень, удобный в руке: одной стороной его легко и приятно держать, им запросто можно проломить кому-нибудь голову или добыть металлическую жилу.
+# machine draft
+obj-item-boulder_beacon--desc = Одобренный Н.Т. маяк валуна: бросьте его, и получите полноценную шахтёрскую станцию bouldertech.
+# machine draft
+obj-item-bounty_cube--desc = Связка сжатых данных твёрдого света с выполненным заказом. Продайте её на грузовом шаттле, чтобы получить награду!
+# machine draft
+obj-item-bounty_voucher--desc = Сертификат на ОДИН БЕСПЛАТНЫЙ ЗАКАЗ на ваш выбор! Ух ты!
+# machine draft
+obj-item-bounty_voucher-stationwide--desc = Сертификат на ОДИН БЕСПЛАТНЫЙ ЗАКАЗ на ваш выбор! Для всех! Вот это да!
+# machine draft
+obj-item-bouquet--desc = Букет из подсолнухов, лилий и гераней. Какая прелесть.
+# machine draft
+obj-item-bouquet-poppy--desc = Букет маков. От одного взгляда на него чувствуешь себя любимым.
+# machine draft
+obj-item-bouquet-rose--desc = Букет роз. Целая охапка любви.
+# machine draft
+obj-item-bouquet-sunflower--desc = Яркий букет подсолнухов.
+# machine draft
+obj-item-boxcutter--desc = Инструмент для вскрытия коробок. Или глоток.
+# machine draft
+obj-item-brain_processor-organic--desc = Безликая аббревиатура Воина, ИЧМ, скрывает истинный ужас этой мерзости, которая тем не менее стала стандартным оснащением станций Нанотрейзен.
+# machine draft
+obj-item-brain_processor-organic-syndie--desc = Фирменный ИЧМ Синдиката. Навязывает созданным с ним киборгам и ИИ законы, помогающие агентам Синдиката достигать своих целей.
+# machine draft
+obj-item-brain_processor-positronic--desc = Куб из блестящего металла со стороной в четыре дюйма, покрытый неглубокими бороздками.
+# machine draft
+obj-item-brain_processor-positronic-display--desc = Маленький позитронный мозг, не позволяющий загружать личности.
+# machine draft
+obj-item-brass_spear--desc = Древнее латунное копьё. Остриё кажется острым, но на вид такое тусклое... возникает чувство, что латунь - не лучший немагический материал для оружия.
+# machine draft
+obj-item-broadcast_camera--desc = Большая камера, транслирующая картинку и звук на развлекательные мониторы по всей станции, чтобы все могли смотреть передачу.
+# machine draft
+obj-item-broadcast_camera-film_studio--desc = Большая камера, транслирующая картинку и звук на развлекательные мониторы по всему космическому сектору, чтобы все могли смотреть передачу.
+# machine draft
+obj-item-broken_bottle--desc = Бутылка с острым разбитым донышком.
+# machine draft
+obj-item-broken_missile--desc = Ракета, которая не сдетонировала. Хвост отломился, и снова использовать её никак нельзя.
+# machine draft
+obj-item-burner--desc = Небольшая настольная горелка для нагрева мензурок.
+# machine draft
+obj-item-c_tube--desc = Трубка... из картона.
+# machine draft
+obj-item-cain_and_abel--desc = Я плачу, я молюсь, mon Dieu.
+# machine draft
+obj-item-camera--desc = Фотоаппарат «Полароид».
+# machine draft
+obj-item-camera-detective--desc = Бесшумный фотоаппарат «Полароид» с увеличенным запасом кадров для расследования преступлений.
+# machine draft
+obj-item-camera-rewind--desc = Говорят, фотография - это словно остановленный во времени миг.
+# machine draft
+obj-item-camera-spooky--desc = Фотоаппарат «Полароид». Говорят, он видит призраков!
+# machine draft
+obj-item-camera-timefreeze--desc = Говорят, фотография - это словно остановленный во времени миг.
+# machine draft
+obj-item-camera_film--desc = Кассета с плёнкой. Вставьте её в камеру, чтобы перезарядить.
+# machine draft
+obj-item-cane--desc = Трость истинного джентльмена. Или клоуна.
+# machine draft
+obj-item-cane-crutch--desc = Медицинский костыль для тех, у кого нет ноги. Впрочем, если нет обеих, толку от него немного.
+# machine draft
+obj-item-cane-crutch-wood--desc = Самодельный костыль. При нужде сойдёт и за дубинку.
+# machine draft
+obj-item-cane-white--desc = Традиционно используется слепыми, чтобы «видеть». Складывается для удобной переноски.
+# machine draft
+obj-item-canvas--desc = Излейте душу на этот холст!
+# machine draft
+obj-item-canvas-fortyfive_twentyseven--desc = Самый большой холст на космическом рынке. Чтобы повесить его на стену, понадобится рама побольше.
+# machine draft
+obj-item-canvas-thirtysix_twentyfour--desc = Очень большой холст, на который можно излить душу. Чтобы повесить его на стену, понадобится рама побольше.
+# machine draft
+obj-item-canvas-twentyfour_twentyfour--desc = Мало того что он почти не влезает в стандартную раму, так ИИ ещё может принимать такие картины из своей внутренней базы в качестве дисплея после того, как вы их повесите.
+# machine draft
+obj-item-capturedevice--desc = Блюспейс-технология, упакованная в устройство примерно яйцевидной формы для хранения нечеловеческих созданий. Всех поймать не получится - помещается только один.
+# machine draft
+obj-item-cardboard_cutout--desc = Отдалённо человекоподобная картонная фигура. Она совершенно пустая.
+# machine draft
+obj-item-cardpack-resin--desc = Содержит шесть карт разной редкости из набора «Смоляной рубеж». Соберите все!
+# machine draft
+obj-item-cardpack-series_one--desc = Содержит шесть карт разной редкости из базового набора 2560 года. Соберите все!
+# machine draft
+obj-item-carpenter_hammer--desc = Жутковатого вида молоток.
+# machine draft
+obj-item-carried_repairbot--desc = Крепчайший бот!
+# machine draft
+obj-item-cautery--desc = Останавливает кровотечение.
+# machine draft
+obj-item-cautery-advanced--desc = Испускает мощный лазер для медицинских целей.
+# machine draft
+obj-item-cautery-alien--desc = Зачем бескровным пришельцам инструмент для остановки кровотечения? Разве что...
+# machine draft
+obj-item-cautery-augment--desc = Нагревательный элемент, прижигающий раны.
+# machine draft
+obj-item-cautery-cruel--desc = Запишите это как ещё одну удачную вивисекцию.
+# machine draft
+obj-item-cautery-cruel-augment--desc = Все ошибки можно выжечь маленьким огоньком...
+# machine draft
+obj-item-cautery-prt--desc = Крошечное нагревательное устройство, работающее на избыточном тепле киборга. Предназначено для ремонта обгоревшей и повреждённой обшивки корпуса, но сгодится и как грубая зажигалка или прижигатель.
+# machine draft
+obj-item-ceremonial_blade--desc = Клинок для спаррингов. Кажется слабым, но если с ним потренироваться...?
+# machine draft
+obj-item-chainsaw--desc = Универсальный электроинструмент. Годится, чтобы обрубать сучья деревьям и конечности людям.
+# machine draft
+obj-item-chainsaw-doomslayer--desc = <span class='warning'>ВРРРРРРР!!!</span>
+# machine draft
+obj-item-chainsaw-dual--desc = Опасная, безумная конструкция, способная развалиться от лёгкого ветерка. О ЧЁМ ОНИ ДУМАЛИ?!
+# machine draft
+obj-item-chisel--desc = Ломает и творит искусство с 4000 года до нашей эры. Это долото использует передовые технологии для создания как живых движущихся статуй.
+# machine draft
+obj-item-choice_beacon-augments--desc = Призывает аугментации. Можно использовать 3 раза!
+# machine draft
+obj-item-choice_beacon-hero--desc = Чтобы призвать героев прошлого для защиты будущего.
+# machine draft
+obj-item-choice_beacon-holy--desc = Призывает набор стандартного капелланского вооружения по предписанию I.C.R.A.
+# machine draft
+obj-item-choice_beacon-music--desc = Призовите свой инструмент искусства.
+# machine draft
+obj-item-chromosome--desc = Пробирка с хромосомными данными.
+# machine draft
+obj-item-chromosome-energy--desc = Хромосома, сокращающая перезарядку активных мутаций на 50%.
+# machine draft
+obj-item-chromosome-power--desc = Хромосома, повышающая силу мутации на 50%.
+# machine draft
+obj-item-chromosome-stabilizer--desc = Хромосома, снижающая нестабильность мутации на 20%.
+# machine draft
+obj-item-chromosome-synchronizer--desc = Хромосома, снижающая отдачу и побочные эффекты мутаций на 50%.
+# machine draft
+obj-item-cigarette--desc = Свёрток табака и никотина. Это не еда.
+# machine draft
+obj-item-cigarette-candy--desc = Для всех возрастов*! Не содержит никакого количества никотина. О рисках для здоровья и безопасности можно прочесть на кончике сигареты.
+# machine draft
+obj-item-cigarette-candy-nicotine--desc = Для всех возрастов*! Не содержит никакого* количества никотина. О рисках для здоровья и безопасности можно прочесть на кончике сигареты.
+# machine draft
+obj-item-cigarette-carp--desc = Сигарета марки Carp Classic. Маленькая этикетка сбоку сообщает, что карпотоксина в ней НЕТ.
+# machine draft
+obj-item-cigarette-cigar--desc = Коричневый свёрток из табака и... а вот чего - не совсем понятно. Ну и здоровенная же штука!
+# machine draft
+obj-item-cigarette-cigar-cohiba--desc = Чего ещё желать от сигары.
+# machine draft
+obj-item-cigarette-cigar-havana--desc = Сигара только для лучших из лучших.
+# machine draft
+obj-item-cigarette-dart--desc = Затяни эту жирную самокрутку
+# machine draft
+obj-item-cigarette-dromedary--desc = Сигарета марки DromedaryCo. Вопреки расхожему мнению, каломели не содержит, но, по слухам, отдаёт водой.
+# machine draft
+obj-item-cigarette-flash_powder--desc = Сигарета марки Space, которую можно курить где угодно.
+# machine draft
+obj-item-cigarette-greytide--desc = Скручена вручную, странно пахнет.
+# machine draft
+obj-item-cigarette-pipe--desc = Трубка для курения. Вероятно, из морской пенки или чего-то такого.
+# machine draft
+obj-item-cigarette-pipe-cobpipe--desc = Средство доставки никотина, ставшее популярным благодаря простым лесным жителям и остающееся популярным в наши дни и далее благодаря космическим хипстерам. В неё можно набивать предметы.
+# machine draft
+obj-item-cigarette-pipe-crackpipe--desc = Эргономичное и неброское средство доставки продуктов горения. Этот аппарат многому научил древних.
+# machine draft
+obj-item-cigarette-robust--desc = Сигарета марки Robust.
+# machine draft
+obj-item-cigarette-robustgold--desc = Сигарета марки Robust Gold.
+# machine draft
+obj-item-cigarette-rollie--desc = Свёрток сушёных растений, завёрнутый в тонкую бумагу.
+# machine draft
+obj-item-cigarette-shadyjims--desc = Сигарета Shady Jim's Super Slims.
+# machine draft
+obj-item-cigarette-space_cigarette--desc = Сигарета марки Space, которую можно курить где угодно.
+# machine draft
+obj-item-cigarette-syndicate--desc = Сигарета неизвестной марки.
+# machine draft
+obj-item-cigarette-uplift--desc = Сигарета марки Uplift Smooth. Освежающе пахнет.
+# machine draft
+obj-item-cigarette-xeno--desc = Сигарета марки Xeno Filtered.
+# machine draft
+obj-item-cigbutt--desc = Замызганный старый окурок.
+# machine draft
+obj-item-cigbutt-cigarbutt--desc = Замызганный старый окурок сигары.
+# machine draft
+obj-item-cigbutt-greycigbutt--desc = Вот и отлив.
+# machine draft
+obj-item-cigbutt-roach--desc = Замызганный старый «таракан», а для тех, кто не курит травку, - докуренная самокрутка.
+# machine draft
+obj-item-circular_saw--desc = Для тяжёлой резки.
+# machine draft
+obj-item-circular_saw-alien--desc = А инопланетяне тоже теряют их и потом ищут инопланетный топорик?
+# machine draft
+obj-item-circular_saw-augment--desc = Маленькая, но очень быстрая вращающаяся пила. Рвёт и режет, пока не закончит.
+# machine draft
+obj-item-circular_saw-cruel--desc = Извращённое лезвие для извращённых целей. Рвите жилы и кости, пока не закончите работу.
+# machine draft
+obj-item-circular_saw-cruel-augment--desc = Зазубренный пильный диск для жуткой работы.
+# machine draft
+obj-item-civ_bounty_beacon--desc = Одобренный Н.Т. маяк гражданского заказа: бросьте его, и вам доставят платформу заказов и компьютер.
+# machine draft
+obj-item-claymore--desc = Чего стоите и пялитесь? Идите убивать!
+# machine draft
+obj-item-claymore-carrot--desc = Морковный меч в натуральную величину. Определённо <b>не</b> полезен для глаз, уже нет.
+# machine draft
+obj-item-claymore-cutlass--desc = Пиратский клинок, которым буканьеры «ведут переговоры» о передаче сокровищ.
+# machine draft
+obj-item-claymore-cutlass-old--desc = Пиратский клинок, которым буканьеры «ведут переговоры» о передаче сокровищ. Этот, похоже, староват.
+# machine draft
+obj-item-claymore-gladius--desc = Короткий, но грозный меч, излюбленный недавно оживлёнными древними воинами.
+# machine draft
+obj-item-claymore-highlander--desc = <b><i>ОСТАТЬСЯ ДОЛЖЕН ТОЛЬКО ОДИН, И ЭТО БУДЕШЬ ТЫ!!!</i></b>{"\u000A"}Активируйте в руке, чтобы указать на ближайшую жертву.
+# machine draft
+obj-item-claymore-shortsword--desc = Меч наёмника, выщербленный и изношенный в давно минувших битвах. Можно сказать, это короткий меч мечника, короткий из коротких.
+# machine draft
+obj-item-claymore-weak--desc = Этот заржавел.
+# machine draft
+obj-item-claymore-weak-ceremonial--desc = Ржавый клеймор, некогда бывший сердцем могучего шотландского клана, поверженного и угнетённого тиранами; он передавался из века в век как символ непокорности.
+# machine draft
+obj-item-climbing_hook--desc = Обычный крюк с верёвкой, чтобы подниматься по отверстиям. Верёвка среднего качества, но из-за вашего веса и прочих факторов может не выдержать суровой эксплуатации.
+# machine draft
+obj-item-climbing_hook-emergency--desc = Аварийный крюк для подъёма по отверстиям.
+# machine draft
+obj-item-climbing_hook-infinite--desc = Крюк из пластали с верёвкой. При ближайшем рассмотрении оказывается, что верёвка сплетена из пластали вперемешку с обычной, со множеством других усилений.
+# machine draft
+obj-item-climbing_hook-syndicate--desc = КРАЙНЕ подозрительный крюк для подъёма по отверстиям. На крюке выгравирован логотип Синдиката, а на верёвке - зловещие механизмы, помогающие уносить ноги после гнусных дел.
+# machine draft
+obj-item-clockwork_alloy--desc = Останки сильнейшего заводного рыцаря.
+# machine draft
+obj-item-codex_cicatrix--desc = Этот тяжёлый фолиант полон загадочных каракулей и невозможных схем. По легенде, расшифровав его, можно раскрыть тайны завесы между мирами.
+# machine draft
+obj-item-coin-antagtoken--desc = Сувенирная монета, помогающая сердцу узнать то, чего не докажут улики.
+# machine draft
+obj-item-coin-eldritch--desc = На удивление тяжёлая узорчатая монета. Каждый раз, когда на неё смотришь, на сторонах будто разные изображения.
+# machine draft
+obj-item-coin-thunderdome--desc = Монетка для ККИ, чтобы решать, кто ходит первым. Ещё удобно служит счётчиком для разных целей.
+# machine draft
+obj-item-coin-twoheaded--desc = Эй, у этой монеты обе стороны одинаковые!
+# machine draft
+obj-item-collar_bomb_button--desc = Похоже на большую красную кнопку, только жёлтую. С тугим спуском, чтобы не нажать случайно.
+# machine draft
+obj-item-construction--desc = Устройство для быстрого строительства и разборки. Перезаряжается железом, пласталью, стеклом или картриджами сжатой материи.
+# machine draft
+obj-item-construction-plumbing-service--desc = Разновидность водопроводного конструктора для быстрого развёртывания машин, нужных для пивоварни.
+# machine draft
+obj-item-construction-rcd-arcd--desc = Прототип УРС с дальним действием и бесконечным запасом.
+# machine draft
+obj-item-construction-rcd-borg--desc = Устройство для быстрой постройки стен и полов.
+# machine draft
+obj-item-construction-rcd-borg-syndicate--desc = Восстановленный по образцу УРС с улучшениями с чёрного рынка, позволяющими разбирать укреплённые стены. Собственность Донк Ко.
+# machine draft
+obj-item-construction-rcd-ce--desc = Продвинутая модель устройства быстрого строительства с улучшенным охлаждением и защитой от помех. Выдаётся главному инженеру.
+# machine draft
+obj-item-construction-rcd-exosuit--desc = Устройство быстрого строительства, устанавливаемое на экзокостюм.
+# machine draft
+obj-item-construction-rdd-borg--desc = Устройство для быстрого развёртывания декоративной пластиковой растительности. Питается от встроенной батареи киборга.
+# machine draft
+obj-item-construction-rld--desc = Устройство для быстрой установки источников света. Перезаряжается железом, пласталью, стеклом или картриджами сжатой материи.
+# machine draft
+obj-item-construction-rld-mini--desc = Устройство для быстрой установки источников света. Перезаряжается железом, пласталью, стеклом или картриджами сжатой материи.
+# machine draft
+obj-item-construction-rtd--desc = Используется для быстрой укладки и удаления напольной плитки.
+# machine draft
+obj-item-conveyor_switch_construct--desc = Сборка переключателя управления конвейером.
+# machine draft
+obj-item-cooking_voucher--desc = Жетон на получение кулинарных ингредиентов. Вставьте в местную консоль заказа продуктов, чтобы получить десять бесплатных ингредиентов на выбор.
+# machine draft
+obj-item-coupon-bee--desc = ПЧЁЁЁЛЫ???? ПО ДОСТУПнОЙ ЦЕНЕ?!!!
+# machine draft
+obj-item-crowbar--desc = Небольшой лом. Этот удобный инструмент годится для многого: например, поддевать напольную плитку или открывать обесточенные двери.
+# machine draft
+obj-item-crowbar-abductor--desc = Лом из твёрдого света. Похоже, он поддевает сам, без всяких усилий.
+# machine draft
+obj-item-crowbar-cyborg--desc = Гидравлический инструмент для взлома, простой, но мощный.
+# machine draft
+obj-item-crowbar-drone--desc = Лом, встроенный в ваше шасси.
+# machine draft
+obj-item-crowbar-hammer--desc = Тяжёлый молоток с гвоздодёром на обухе. Гвозди в космосе редкость, но инструмент всё равно сгодится как оружие или лом.
+# machine draft
+obj-item-crowbar-large--desc = Это большой лом. Он не влезает в карман, потому что большой.
+# machine draft
+obj-item-crowbar-large-emergency--desc = Это громоздкий лом. Такое чувство, что его нарочно сделали так, чтобы он не помещался в рюкзак.
+# machine draft
+obj-item-crowbar-large-old--desc = Старый лом. Намного больше карманных и куда увесистее. Таких больше не делают.
+# machine draft
+obj-item-crowbar-large-twenty_force--desc = Это большой лом. Он не влезает в карман, потому что большой. Странно тяжёлый...
+# machine draft
+obj-item-crowbar-mechremoval--desc = Очень... большой лом. Вы почти уверены, что им можно вскрыть меха, но в остальном он неуклюж.
+# machine draft
+obj-item-crowbar-power--desc = Челюсти жизни, ужатые волшебством науки.
+# machine draft
+obj-item-crowbar-power-paramedic--desc = Специальная версия челюстей жизни, предназначенная в первую очередь для парамедиков, спасающих раненых и недавно умерших. Вместо режущей насадки здесь приспособление для вправления костей. Из соображений безопасности не открывает некоторые особо охраняемые зоны.
+# machine draft
+obj-item-crowbar-power-paramedic-silent--desc = Специальная версия челюстей жизни, предназначенная в первую очередь для парамедиков, спасающих раненых и недавно умерших. Вместо режущей насадки здесь приспособление для вправления костей. Эта выглядит улучшенной.
+# machine draft
+obj-item-crowbar-power-syndicate--desc = Улучшенная, более быстрая и компактная копия стандартных челюстей жизни Нанотрейзен. В режиме лома ими можно силой открывать шлюзы.
+# machine draft
+obj-item-crowbar-red-caravan--desc = Прототип новой конструкции лома; говорят, красная расцветка делает его быстрее.
+# machine draft
+obj-item-crusher_trophy--desc = Странный шип без всякого применения.
+# machine draft
+obj-item-crusher_trophy-bear_paw--desc = Лапа белого медведя.
+# machine draft
+obj-item-crusher_trophy-bileworm_spewlet--desc = Детёныш билворма. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-blaster_tubes--desc = Трубки бластера из руки колосса. Годятся как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-brimdemon_fang--desc = Клык из трупа бримдемона.
+# machine draft
+obj-item-crusher_trophy-broodmother_tongue--desc = Язык королевы выводка. Если прикрепить его определённым образом, получится неплохой трофей для крушителя.  А ещё он очень губчатый - интересно, что будет, если его сжать?...
+# machine draft
+obj-item-crusher_trophy-demon_claws--desc = Набор залитых кровью когтей с руки огромного демона. Годятся как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-flesh_glob--desc = Сгусток изменчивой плоти, запечатанный навсегда. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-goliath_tentacle--desc = Отсечённое щупальце голиафа. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-ice_block_talisman--desc = Светящаяся безделушка, которая была при демоническом шахтёре; похоже, он почему-то не мог ею пользоваться.
+# machine draft
+obj-item-crusher_trophy-ice_demon_cube--desc = Холодный как камень куб, выпавший из ледяного демона.
+# machine draft
+obj-item-crusher_trophy-ice_wing--desc = Бережно сохранённое замороженное крыло ледяного наблюдателя. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-legion_skull--desc = Мёртвый безжизненный череп легиона. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-legionnaire_spine--desc = Позвоночник легионера. Проявив смекалку, можно сделать из него трофей для крушителя. А может, что-то произойдёт, если его потрясти.
+# machine draft
+obj-item-crusher_trophy-lobster_claw--desc = Клешня лобстера. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-magma_wing--desc = Всё ещё обжигающее крыло магмового наблюдателя. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-miner_eye--desc = Зрачок сжался и превратился в кашу. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-raptor_feather--desc = Перо невинного раптора. За такое вы попали бы в ад, если бы уже не добывали в нём руду.
+# machine draft
+obj-item-crusher_trophy-retool_kit--desc = Набор инструментов, меняющий внешний вид крушителя, не влияя на его работу.
+# machine draft
+obj-item-crusher_trophy-retool_kit-ashenskull--desc = Горит пламенем некрополя и шепчет вам на ухо. Требует, чтобы его привязали к подходящему оружию.
+# machine draft
+obj-item-crusher_trophy-tail_spike--desc = Шип из хвоста пепельного дрейка. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-vortex_talisman--desc = Светящаяся безделушка, некогда бывшая маяком иерофанта. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-watcher_wing--desc = Крыло, оторванное у наблюдателя. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-wendigo_horn--desc = Корявый рог, вырванный из черепа вендиго. Годится как трофей для кинетического крушителя.
+# machine draft
+obj-item-crusher_trophy-wolf_ear--desc = Волчье ухо.
+# machine draft
+obj-item-ctf_flag-blue--desc = Синее знамя для игры в захват флага.
+# machine draft
+obj-item-ctf_flag-blue-medisim--desc = Защитите свою деву и захватите их!
+# machine draft
+obj-item-ctf_flag-green--desc = Зелёное знамя для игры в захват флага.
+# machine draft
+obj-item-ctf_flag-red--desc = Красное знамя для игры в захват флага.
+# machine draft
+obj-item-ctf_flag-red-medisim--desc = Защитите свою деву и захватите их!
+# machine draft
+obj-item-ctf_flag-yellow--desc = Жёлтое знамя для игры в захват флага.
+# machine draft
+obj-item-cult_shift--desc = Эта реликвия мгновенно телепортирует вас и всё, что вы тащите, вперёд на умеренное расстояние.
+# machine draft
+obj-item-cultivator--desc = Служит для прополки сорняков и почёсывания спины.
+# machine draft
+obj-item-cultivator-rake-pitchfork--desc = Самые что ни на есть традиционные грабли. Впрочем, куда известнее они как знак «политических разногласий».
+# machine draft
+obj-item-cursed_katana--desc = Катана, которой давным-давно запечатали нечто мерзкое. Даже когда оружие уничтожили, все осколки с тварью внутри вновь срослись, чтобы найти нового хозяина.
+# machine draft
+obj-item-defibrillator-compact--desc = Носимый на поясе дефибриллятор, который можно быстро развернуть.
+# machine draft
+obj-item-defibrillator-compact-combat--desc = Кроваво-красный поясной дефибриллятор. Может реанимировать сквозь плотную одежду, имеет экспериментальную самозаряжающуюся батарею и годится как оружие, если приложить электроды в боевой стойке.
+# machine draft
+obj-item-defibrillator-compact-combat-loaded-nanotrasen--desc = Новейший поясной дефибриллятор. Может реанимировать сквозь плотную одежду, имеет экспериментальную самозаряжающуюся батарею и годится как оружие, если приложить электроды в боевой стойке.
+# machine draft
+obj-item-defibrillator-compact-loaded-cmo--desc = Носимый на поясе дефибриллятор, который можно быстро развернуть. Этот доработан различными экспериментальными компонентами, значительно ускоряющими перезарядку. Ловко.
+# machine draft
+obj-item-delivery-big--desc = Большая почтовая посылка.
+# machine draft
+obj-item-delivery-small--desc = Посылка в коричневой бумаге.
+# machine draft
+obj-item-delivery-small-floppy--desc = Плоская бумажная посылка.
+# machine draft
+obj-item-deployable_turret_folded--desc = Сложенный и разряженный тяжёлый пулемёт, готовый к развёртыванию и стрельбе.
+# machine draft
+obj-item-dest_tagger--desc = Используется, чтобы задать пункт назначения правильно упакованных посылок.
+# machine draft
+obj-item-dest_tagger-borg--desc = Нужен, чтобы обмануть мусорно-почтовую сеть и сойти за безобидную посылку. Работает и как обычный маркировщик назначения.
+# machine draft
+obj-item-destabilizing_crystal--desc = Кристалл, которым можно дестабилизировать суперматерию и вызвать резонансный каскад. Осторожно примените его на полностью стабильном кристалле суперматерии и начните расслоение. Не дайте никому вам помешать.
+# machine draft
+obj-item-desynchronizer--desc = Экспериментальное устройство, способное временно рассинхронизировать пользователя с пространством-временем, фактически заставляя его исчезнуть, пока оно активно.
+# machine draft
+obj-item-detective_scanner--desc = Используется для дистанционного сканирования предметов и биомассы на ДНК и отпечатки пальцев. Может распечатать отчёт о находках.
+# machine draft
+obj-item-dice--desc = Кость с шестью гранями. Простая и рабочая.
+# machine draft
+obj-item-dice-d00--desc = Кость с десятью гранями. Для бросков d100 подходит лучше мяча для гольфа.
+# machine draft
+obj-item-dice-d1--desc = Кость с одной гранью. Детерминизм!
+# machine draft
+obj-item-dice-d10--desc = Кость с десятью гранями. Удобна для процентов.
+# machine draft
+obj-item-dice-d100--desc = Кость со ста гранями! Вряд ли она честно уравновешена...
+# machine draft
+obj-item-dice-d12--desc = Кость с двенадцатью гранями. От неё веет заброшенностью.
+# machine draft
+obj-item-dice-d2--desc = Кость с двумя гранями. Монеты - это несолидно!
+# machine draft
+obj-item-dice-d20--desc = Кость с двадцатью гранями. Излюбленная кость для метания в ГМа.
+# machine draft
+obj-item-dice-d20-fate--desc = Кость с двадцатью гранями. Вы чувствуете исходящую от неё неземную энергию. Пользоваться ею может быть ОЧЕНЬ рискованно.
+# machine draft
+obj-item-dice-d20-fate-cursed--desc = Кость с двадцатью гранями. Вам кажется, что бросать её - ОЧЕНЬ плохая идея.
+# machine draft
+obj-item-dice-d20-fate-stealth--desc = Кость с двадцатью гранями. Излюбленная кость для метания в ГМа.
+# machine draft
+obj-item-dice-d4--desc = Кость с четырьмя гранями. Чеснок для ботаников.
+# machine draft
+obj-item-dice-d6-ebony--desc = Шестигранная кость из плотного чёрного дерева. Холодная и тяжёлая в руке.
+# machine draft
+obj-item-dice-d6-space--desc = Кость с шестью гранями. 6 РАЗ ПО 255 РАЗ ПО 255 КЛЕТОК ПОЛНОГО СУЩЕСТВОВАНИЯ, ВОЗВЕДИ В КВАДРАТ СВОЙ УМ ОБРАЗОВАННОГО ТУПИЦЫ: 2 НЕ СУЩЕСТВУЕТ.
+# machine draft
+obj-item-dice-d8--desc = Кость с восемью гранями. Кажется... счастливой.
+# machine draft
+obj-item-dice-eightbd20--desc = Странная кость с выпуклым текстом на гранях. Всё белым по белому, читать мучительно. Какой неудачный дизайн!
+# machine draft
+obj-item-dice-fourdd6--desc = Кость, существующая в четырёхмерном пространстве. Правильно истолковать её можно только с помощью математика, физика и священника.
+# machine draft
+obj-item-dice-fudge--desc = Кость с шестью гранями, но всего тремя результатами. Это плюс или минус? В голове пусто...
+# machine draft
+obj-item-disk_stack--desc = Стопка дискет. Интересно, что будет, если вытащить нижнюю...
+# machine draft
+obj-item-dna_probe--desc = Позволяет брать химические и генетические пробы практически с чего угодно. Сначала нужно связать с ДНК-хранилищем.
+# machine draft
+obj-item-dna_probe-carp_scanner--desc = Позволяет брать химические и генетические пробы у животных.
+# machine draft
+obj-item-documents--desc = Документы с грифом «Совершенно секретно».
+# machine draft
+obj-item-documents-nanotrasen--desc = «Совершенно секретные» документы Нанотрейзен, полные сложных схем и списков имён, дат и координат.
+# machine draft
+obj-item-documents-syndicate--desc = «Совершенно секретные» документы с ценными оперативными сведениями Синдиката.
+# machine draft
+obj-item-documents-syndicate-blue--desc = «Совершенно секретные» документы с ценными оперативными сведениями Синдиката. Заверены синей восковой печатью.
+# machine draft
+obj-item-documents-syndicate-mining--desc = «Совершенно секретные» документы о добыче плазмы Синдикатом.
+# machine draft
+obj-item-documents-syndicate-red--desc = «Совершенно секретные» документы с ценными оперативными сведениями Синдиката. Заверены красной восковой печатью.
+# machine draft
+obj-item-dog_bone--desc = Вкусная бедренная кость с сочным мозгом - идеальный подарок лучшему другу.
+# machine draft
+obj-item-door_remote--desc = Пульт управления набором шлюзов.
+# machine draft
+obj-item-door_remote-captain--desc = Пульт управления набором шлюзов. Несмотря на кричащую эмблему капитана, мелкий шрифт указывает, что доступ ограничен мостиком и особо охраняемыми зонами командования, а приписка отдельно исключает охрану из особо охраняемых зон. Иронично.
+# machine draft
+obj-item-door_remote-chief_engineer--desc = Пульт управления набором шлюзов. Этот пахнет горелым мясом и озоном.
+# machine draft
+obj-item-door_remote-chief_medical_officer--desc = Пульт управления набором шлюзов. От него разит кровью, и, несмотря на медицинскую эмблему, никакого запаха дезинфекции нет.
+# machine draft
+obj-item-door_remote-head_of_personnel--desc = Пульт управления набором шлюзов. Этот пахнет принтерными чернилами и внушает хозяину желание таинственно исчезнуть.
+# machine draft
+obj-item-door_remote-head_of_security--desc = Пульт управления набором шлюзов. Этот пахнет потом, кровью, обидой и кофе. Похоже, кто-то возился с идентификатором.
+# machine draft
+obj-item-door_remote-omni--desc = Эта управляющая палочка открывает любую дверь на станции.
+# machine draft
+obj-item-door_remote-quartermaster--desc = Дистанционно управляет шлюзами. У этого пульта есть дополнительный доступ в хранилище. Тем не менее, держа его, вы почему-то чувствуете себя неуверенно.
+# machine draft
+obj-item-door_remote-research_director--desc = Пульт управления набором шлюзов. Этот слегка перекошен, будто его сжал человек невероятной силы.
+# machine draft
+obj-item-door_seal--desc = Распорка для запирания и укрепления шлюза. Полезна, чтобы закрыть доступ тем, у кого нет противопоставленного большого пальца.
+# machine draft
+obj-item-dragnet_beacon--desc = Можно синхронизировать с ДРАГнетом, чтобы назначить точкой телепортации.
+# machine draft
+obj-item-dragons_blood--desc = Вы же не собираетесь это пить, правда?
+# machine draft
+obj-item-drake_remains--desc = Собранные останки дрейка. Они всё ещё потрескивают от жара и явственно пахнут серой.
+# machine draft
+obj-item-dualsaber--desc = Обращаться с осторожностью.
+# machine draft
+obj-item-dualsaber-toy--desc = Дешёвая пластиковая копия ДВУХ энергетических мечей.  Двойное веселье!
+# machine draft
+obj-item-dyespray--desc = Спрей, чтобы окрасить волосы в любые градиенты.
+# machine draft
+obj-item-earthcracker--desc = Мерзкий автоматический сваебой, создающий в полу огромное слабое место, которое затем можно пробить достаточно сильным взрывом.
+# machine draft
+obj-item-earthcracker-small--desc = Ржавый автоматический сваебой, создающий в полу слабое место, которое затем можно пробить достаточно сильным взрывом. Вы почти уверены, что шахтёрскую компанию, делавшую такие, давным-давно купила Нанотрейзен.
+# machine draft
+obj-item-ectoplasm--desc = Жутко.
+# machine draft
+obj-item-ectoplasm-construct--desc = Резко пахнет металлом.
+# machine draft
+obj-item-electroadaptive_pseudocircuit--desc = Универсальный печатник, проектировщик, синтезатор, комплектовщик, создатель и повар схем. Может заменить любую стандартную плату при строительстве.
+# machine draft
+obj-item-electronics--desc = Похоже на схему. Наверное, так и есть.
+# machine draft
+obj-item-electronics-firealarm--desc = Схема пожарной сигнализации. Выдерживает температуру до 40 градусов по Цельсию.
+# machine draft
+obj-item-electronics-firelock--desc = Плата, используемая при постройке пожарных шлюзов.
+# machine draft
+obj-item-electropack--desc = Танцуйте, мои обезьянки! ТАНЦУЙТЕ!!!
+# machine draft
+obj-item-emergency_bed--desc = Сложенная медицинская кровать, которую можно носить с собой.
+# machine draft
+obj-item-emergency_bed-silicon--desc = Сложенная медицинская кровать, выбрасываемая для экстренного использования. После использования её нужно подобрать или заменить.
+# machine draft
+obj-item-emitter_disk--desc = Этот диск можно использовать на излучателе с открытой панелью, чтобы сбросить его снаряд. Если вам его выдал не админ, сообщите об этом на github.
+# machine draft
+obj-item-emitter_disk-blast--desc = Этот диск с фирменной прошивкой Синдиката можно использовать на излучателе с открытой панелью, чтобы он стрелял лучами ударной силы, вызывающими небольшие взрывы.
+# machine draft
+obj-item-emitter_disk-healing--desc = Этот диск можно установить в излучатель с открытой панелью, чтобы он стрелял лазерами, исцеляющими физические повреждения живых существ.
+# machine draft
+obj-item-emitter_disk-incendiary--desc = Этот диск можно использовать на излучателе с открытой панелью, чтобы он стрелял лазерами, поджигающими живых существ.
+# machine draft
+obj-item-emitter_disk-magnetic--desc = Этот диск можно использовать на излучателе с открытой панелью, чтобы он стрелял лазерами, притягивающими ближайшие предметы.
+# machine draft
+obj-item-emitter_disk-sanity--desc = Этот диск можно использовать на излучателе с открытой панелью, чтобы он стрелял лазерами, вгоняющими живых существ в тоску и успокаивающими кристаллы суперматерии.
+# machine draft
+obj-item-emitter_disk-stamina--desc = Этот диск можно использовать на излучателе с открытой панелью, чтобы он стрелял лазерами, повышающими целостность кристаллов суперматерии и изматывающими живых существ. Диск при этом расходуется.
+# machine draft
+obj-item-emptysandbag--desc = Мешок, который нужно наполнить песком.
+# machine draft
+obj-item-encryptionkey--desc = Ключ шифрования для радиогарнитуры.
+# machine draft
+obj-item-energy_katana--desc = Катана, напитанная мощной энергией.
+# machine draft
+obj-item-etherealballdeployer--desc = Нажмите кнопку, чтобы развернуть слегка неэтичную ВЕЧЕРИНКУ!
+# machine draft
+obj-item-evidencebag--desc = Пустой пакет для улик.
+# machine draft
+obj-item-experi_scanner--desc = Ручной сканер для выполнения многочисленных экспериментов современной науки.
+# machine draft
+obj-item-extendohand--desc = Футуристические технологии позволили этим классическим боксёрским игрушкам на пружинке работать практически как полноценный ручной протез.
+# machine draft
+obj-item-extendohand-acme--desc = Забавная рука-удлинитель производства корпорации ACME. Изначально создавалась, чтобы отправлять в нокаут бегающих кукушек.
+# machine draft
+obj-item-extinguisher--desc = Традиционный красный огнетушитель.
+# machine draft
+obj-item-extinguisher-advanced--desc = Используется, чтобы не дать термоядерным пожарам распространиться внутри двигателя.
+# machine draft
+obj-item-extinguisher-anti--desc = Традиционный красный огнетушитель. Сделано в Британии... стоп, что?
+# machine draft
+obj-item-extinguisher-crafted--desc = Баллончик с краской, превращённый в распылитель охладителя. Можно распылять на ёмкости, чтобы охладить их. Заправляется водой.
+# machine draft
+obj-item-extinguisher-mini--desc = Лёгкий и компактный огнетушитель с корпусом из стеклопластика.
+# machine draft
+obj-item-extinguisher-mini-nozzle--desc = Мощное сопло, прикреплённое к ранцевому баллону пожарного.
+# machine draft
+obj-item-extinguisher-mini-nozzle-mod--desc = Атмосферный распылитель смолы с тремя режимами, выполненный в виде модуля.
+# machine draft
+obj-item-extinguisher_refill--desc = Картридж со сжатой огнетушащей смесью для заправки автоматического огнетушителя на защитных костюмах плазмаменов.
+# machine draft
+obj-item-extraction_pack--desc = Воздушный шар, позволяющий эвакуировать снаряжение или людей к маяку возврата Фултона. Переместить можно всё, что не прикручено. Привяжите пакет к маяку, использовав его в руке.
+# machine draft
+obj-item-extraction_pack-networked--desc = Воздушный шар, позволяющий эвакуировать снаряжение или людей к любому маяку Фултона или освоенной рудной жиле в ближайших шахтёрских навигационных сетях «Candela». Переместить можно всё, что не прикручено.
+# machine draft
+obj-item-eyesnatcher--desc = Чрезмерно сложное устройство, способное пробить череп цели и извлечь глаза, если приложить достаточно грубой силы.
+# machine draft
+obj-item-fake_e_cutlass--desc = Ни фига себе, где ты это нашёл? (Если нашёл, расскажи кодеру)
+# machine draft
+obj-item-fake_identity_kit--desc = Все бумаги, нужные для новой жизни и идеального алиби, плюс немного цифровой помощи, чтобы внести вас в записи экипажа.
+# machine draft
+obj-item-fake_items-abductor_win_stick--desc = Четырёхрежимная дубинка для обездвиживания и связывания образцов.
+# machine draft
+obj-item-fake_items-feddy_fazbear--desc = Модуль пружинного замка, замаскированный под модуль замка ДНК; к счастью, на нём есть записка об этом.
+# machine draft
+obj-item-fake_items-l6_saw--desc = Сильно доработанный лёгкий пулемёт калибра 7 мм под обозначением 'L6 SAW'. На ствольной коробке под обозначением выгравировано 'Aussec Armoury - 2531'.
+# machine draft
+obj-item-fake_items-lahti_l39--desc = Lahti L-39, теперь производимый в космосе из лучших материалов, что сделало его более переносным и надёжным. Заряжается всё тем же огромным патроном: эта штука создана, чтобы пройти танк насквозь, - представьте, что она сделает с экзокостюмом. Есть и совершенно бесполезный прицел, который полностью закрыт магазином.
+# machine draft
+obj-item-fake_items-wabbajack--desc = Если там есть какое-то божество, оно явно пропустило приём у психиатра, прежде чем создать это.
+# machine draft
+obj-item-feather--desc = Тёмное увядающее перо. Кажется, оно старо как мир.
+# machine draft
+obj-item-fireaxe--desc = Поистине оружие безумца. Кто ещё додумается бороться с огнём топором?
+# machine draft
+obj-item-fireaxe-boardingaxe--desc = Громадный тесак, от одного вида которого ощущаешь тяжесть. Отлично делит пополам преграды вроде окон, шлюзов, баррикад и людей.
+# machine draft
+obj-item-fireaxe-boneaxe--desc = Большой свирепый топор из нескольких заточенных костяных пластин, грубо связанных вместе. Сделан из монстров, убийством монстров, для убийства монстров.
+# machine draft
+obj-item-fireaxe-metal_h2_axe--desc = Лёгкий лом с приделанным сверхострым лезвием пожарного топора. Жертвует увесистостью ради удобства ношения на костюме, чтобы не жертвовать рюкзаком.
+# machine draft
+obj-item-firing_pin-abductor--desc = Этот ударник скользкий и тёплый; вы готовы поклясться, что он постоянно пытается прощупать ваш разум.
+# machine draft
+obj-item-firing_pin-clown--desc = Передовая клоунская технология, превращающая любое огнестрельное оружие в куда более полезный предмет.
+# machine draft
+obj-item-firing_pin-clown-ultra-selfdestruct--desc = Передовая клоунская технология, превращающая любое огнестрельное оружие в куда более полезный предмет. На нём небольшой заряд нитробананиума.
+# machine draft
+obj-item-firing_pin-dna--desc = Ударник с замком ДНК, допускающий только одного пользователя. Попробуйте выстрелить один раз, чтобы привязать ДНК.
+# machine draft
+obj-item-firing_pin-dna-dredd--desc = Ударник с замком ДНК, допускающий только одного пользователя. Попробуйте выстрелить один раз, чтобы привязать ДНК. На нём небольшой заряд взрывчатки.
+# machine draft
+obj-item-firing_pin-explorer--desc = Ударник, применявшийся австралийскими силами обороны, переделанный так, чтобы из оружия нельзя было стрелять на станции.
+# machine draft
+obj-item-firing_pin-implant--desc = Защитный ударник, допускающий только пользователей с определённым имплантом.
+# machine draft
+obj-item-firing_pin-implant-mindshield--desc = Этот ударник службы безопасности разрешает стрелять из оружия только пользователям с имплантом защиты разума.
+# machine draft
+obj-item-firing_pin-magic--desc = Маленький зачарованный осколок, позволяющий стрелять из магического оружия.
+# machine draft
+obj-item-firing_pin-monkey--desc = Этот ударник не даёт стрелять никому, кроме обезьян.
+# machine draft
+obj-item-firing_pin-paywall--desc = Ударник со встроенной настраиваемой платой за выстрел.
+# machine draft
+obj-item-firing_pin-tag--desc = Развлекательный ударник, используемый в лазертаге, чтобы игроки не снимали жилеты.
+# machine draft
+obj-item-firing_pin-test_range--desc = Этот предохранительный ударник позволяет стрелять только рядом с полигоном.
+# machine draft
+obj-item-fish_analyzer--desc = Сканер в форме рыбы для наблюдения за состоянием и эволюционными чертами рыб.
+# machine draft
+obj-item-fish_genegun--desc = Устройство для введения и извлечения черт у рыб. Принимает пустой шприц, который после извлечения черты превращается в рыбий генный инъектор. Повторное применение может убить рыбу.
+# machine draft
+obj-item-fish_tank--desc = Более переносная разновидность аквариума для разных рыб, если они не слишком большие и их не слишком много.
+# machine draft
+obj-item-fish_tank-bluespace--desc = Вся вместимость громоздкого комнатного аквариума, втиснутая в прямоугольный короб размером с сумку.
+# machine draft
+obj-item-fishing_hook--desc = Простой рыболовный крючок. Без него ни на что не клюнет.
+# machine draft
+obj-item-fishing_hook-bone--desc = Простой крючок, вырезанный из заточенной кости
+# machine draft
+obj-item-fishing_hook-jaws--desc = Несмотря на следы ржавчины, этот грубый крючок, похожий на медвежий капкан, выглядит ещё грознее настоящего. Да смилуется Нептун над тем, кто попадётся в его челюсти.
+# machine draft
+obj-item-fishing_hook-magnet--desc = Ловить рыбу легче не станет, но может помочь искать другие вещи.
+# machine draft
+obj-item-fishing_hook-rescue--desc = Неуклюжий крюк для спасения тех, кто свалился в пропасть. Сразу видно: рыбу им не поймать, и вне пропастей он бесполезен.
+# machine draft
+obj-item-fishing_hook-stabilized--desc = Хитрый крючок, дающий лучше управлять снастью: при вываживании можно двигать наживку и вверх, и вниз, а в остальное время удерживать на месте.
+# machine draft
+obj-item-fishing_line--desc = Рыболовная леска. Несмотря на простоту, дополнительная длина чуточку облегчит рыбалку.
+# machine draft
+obj-item-fishing_line-auto_reel--desc = Леска, которая сама раскручивает приманку и начинает вываживать рыбу, как только клюнет. Ещё хороша, чтобы притягивать предметы к себе.
+# machine draft
+obj-item-fishing_line-bluespace--desc = Леска, способная проходить сквозь саму ткань реальности вместе с крючком, наживкой и всем, что к ней прикреплено.
+# machine draft
+obj-item-fishing_line-bouncy--desc = Эту особую леску гораздо труднее порвать.
+# machine draft
+obj-item-fishing_line-cloaked--desc = Ещё незаметнее обычной.
+# machine draft
+obj-item-fishing_line-reinforced--desc = Незаменима для рыбалки в экстремальных условиях.
+# machine draft
+obj-item-fishing_line-sinew--desc = Полностью натуральная леска из растянутых жил. Жестковата, но годится для рыбалки в экстремальных условиях.
+# machine draft
+obj-item-fishing_lure--desc = Всего лишь пластиковая рыболовная штучка, но рыба всеми молекулами своего тела жаждет её укусить.
+# machine draft
+obj-item-fishing_lure-algae--desc = Мягкий комок искусственных водорослей. Травоядные его обожают. Больше никто, даже всеядные.
+# machine draft
+obj-item-fishing_lure-artificial_fly--desc = Приманка в виде большой пушистой мухи. В отличие от большинства, достаточно изысканна, чтобы заинтересовать привередливую рыбу, но только её.
+# machine draft
+obj-item-fishing_lure-buzzbait--desc = Металлическая раскрашенная болталка на связке проводов, которая почему-то привлекает рыбу, любящую ток.
+# machine draft
+obj-item-fishing_lure-daisy_chain--desc = Приманка в виде небольшого косяка рыбок. Морские хищники её обожают, а остальные - не очень.
+# machine draft
+obj-item-fishing_lure-dropping--desc = Приманка для всяких скользких, крысиных, мерзких и/или любящих отбросы рыб.
+# machine draft
+obj-item-fishing_lure-grub--desc = Мягкая пластиковая приманка с телом личинки и вертящимся хвостом. Для мелкой рыбы, если та не травоядная, не привередливая и не привередливая травоядная.
+# machine draft
+obj-item-fishing_lure-led--desc = Тяжёлый водонепроницаемый светодиодный стержень в виде рыбы, только для ночной и глубоководной рыбы.
+# machine draft
+obj-item-fishing_lure-lucky_coin--desc = Приманка из фальшивого золота. Привлекает рыбок, любящих всё блестящее. Для остальных выглядит недостаточно вкусно.
+# machine draft
+obj-item-fishing_lure-minnow--desc = Приманка для мелкой рыбы. Слишком крошечная, слишком крупная или слишком привередливая добыча ею не заинтересуется.
+# machine draft
+obj-item-fishing_lure-plug--desc = Приманка побольше, способная привлечь крупную рыбу. Мелкая и привередливая добыча останется равнодушной.
+# machine draft
+obj-item-fishing_lure-spinnerbait--desc = Вертящаяся беззащитная приманка, отлично привлекающая пресноводных хищников; всеядные ею не заинтересуются.
+# machine draft
+obj-item-fishing_lure-spoon--desc = Блестящая металлическая пластинка, подражающая рыбьей чешуе. Для мелкой и средней пресноводной рыбы.
+# machine draft
+obj-item-fishing_rod--desc = С этим можно рыбачить.
+# machine draft
+obj-item-fishing_rod-bone--desc = Скромная удочка из того, что оказалось под рукой.
+# machine draft
+obj-item-fishing_rod-material--desc = Удочка на заказ из вашего местного автолата.
+# machine draft
+obj-item-fishing_rod-tech--desc = Встроенный универсальный конструктор вместе с микротермоядерным генератором делают это чудо техники неиссякаемым источником наживки. Межзвёздные договоры запрещают применять его где-либо, кроме любительской рыбалки. И да, им можно рыбачить.{" "}
+# machine draft
+obj-item-fishing_rod-telescopic--desc = Лёгкая, эргономичная, удобная в хранении телескопическая удочка.{" "}
+# machine draft
+obj-item-fishing_rod-telescopic-master--desc = Мифическая удочка пропавшего короля-рыболова. Говорят, она наделена непревзойдённой рыболовной силой. На обратной стороне удилища надпись: "中国航天制造"
+# machine draft
+obj-item-flamethrower--desc = Ты - поджигатель!
+# machine draft
+obj-item-flashlight--desc = Ручной аварийный фонарь.
+# machine draft
+obj-item-flashlight-eyelight--desc = Этой штуке не место вне чьей-то головы - как вы вообще это видите?
+# machine draft
+obj-item-flashlight-flare--desc = Красная сигнальная шашка Нанотрейзен. Сбоку инструкция: «дёрни за шнур, будет свет».
+# machine draft
+obj-item-flashlight-flare-candle--desc = В греческом мифе Прометей украл огонь у богов и подарил его людям. Украшения он оставил себе.
+# machine draft
+obj-item-flashlight-flare-torch--desc = Факел из листьев и бревна.
+# machine draft
+obj-item-flashlight-flare-torch-everburning--desc = Факел, горящий не переставая, даже в космическом вакууме
+# machine draft
+obj-item-flashlight-flashdark--desc = Мощный антифотонный проектор, создающий вокруг пользователя пузырь тьмы.
+# machine draft
+obj-item-flashlight-lamp--desc = Настольная лампа с регулируемым креплением.
+# machine draft
+obj-item-flashlight-lamp-bananalamp--desc = Только клоуну придёт в голову смастерить самопальную лампу в виде банана. Даже дурацкий шнурок есть.
+# machine draft
+obj-item-flashlight-lamp-green--desc = Классическая настольная лампа с зелёным абажуром.
+# machine draft
+obj-item-flashlight-lamp-space_bubble--desc = Тяжёлая печь, способная создавать временный пузырь, удерживающий пригодный для дыхания воздух.
+# machine draft
+obj-item-flashlight-lantern--desc = Шахтёрский фонарь.
+# machine draft
+obj-item-flashlight-lantern-heirloom_moth--desc = Старый фонарь, повидавший немало.
+# machine draft
+obj-item-flashlight-lantern-heretic--desc = Странный фонарь, на который больно смотреть, даже когда он погашен.
+# machine draft
+obj-item-flashlight-lantern-jade--desc = Узорчатый зелёный фонарь.
+# machine draft
+obj-item-flashlight-lantern-syndicate--desc = Подозрительного вида фонарь.
+# machine draft
+obj-item-flashlight-pen--desc = Фонарик размером с ручку, которым пользуется медперсонал. Ещё он может создавать голограмму, оповещающую о приближающейся медицинской помощи.
+# machine draft
+obj-item-flashlight-pen-paramedic--desc = Мощный УФ-фонарик-ручка, помогающий в полевых условиях отсрочить заражение у тяжело обожжённых пациентов. Смотреть в него, вероятно, очень вредно.
+# machine draft
+obj-item-flashlight-seclite--desc = Крепкий фонарь, которым пользуется служба безопасности.
+# machine draft
+obj-item-flashlight-slime--desc = Экстракт жёлтого слайма. Если его сжать, ярко светит.
+# machine draft
+obj-item-flashlight-spotlight--desc = Кайфово...
+# machine draft
+obj-item-flatpack--desc = Коробка с компактно упакованной машиной. Для развёртывания используйте мультитул.
+# machine draft
+obj-item-flesh_shears--desc = Режущим действием и индукторами роста меняет внешность ваших коллег!
+# machine draft
+obj-item-folder--desc = Папка.
+# machine draft
+obj-item-folder-biscuit--desc = Бисквитная карточка. На обороте крупными буквами напечатано <b>НЕ ПЕРЕВАРИВАТЬ</b>.
+# machine draft
+obj-item-folder-biscuit-confidential--desc = Конфиденциальная бисквитная карточка. Приятный синий цвет и логотип НТ спереди делают её немного похожей на плитку шоколада. На обороте крупными буквами напечатано <b>НЕ ПЕРЕВАРИВАТЬ</b>.
+# machine draft
+obj-item-folder-biscuit-unsealed--desc = Бисквитная карточка. На обороте крупными буквами напечатано <b>НЕ ПЕРЕВАРИВАТЬ</b>.
+# machine draft
+obj-item-folder-biscuit-unsealed-confidential--desc = Конфиденциальная бисквитная карточка. Приятный синий цвет и логотип НТ спереди делают её немного похожей на плитку шоколада. На обороте крупными буквами напечатано <b>НЕ ПЕРЕВАРИВАТЬ</b>.
+# machine draft
+obj-item-folder-blue--desc = Синяя папка.
+# machine draft
+obj-item-folder-documents--desc = Папка со штампом «Совершенно секретно - собственность корпорации Нанотрейзен. Несанкционированное распространение карается смертью».
+# machine draft
+obj-item-folder-red--desc = Красная папка.
+# machine draft
+obj-item-folder-syndicate--desc = Папка со штампом «Совершенно секретно - собственность Синдиката».
+# machine draft
+obj-item-folder-white--desc = Белая папка.
+# machine draft
+obj-item-folder-yellow--desc = Жёлтая папка.
+# machine draft
+obj-item-forcefield_projector--desc = Экспериментальное устройство, способное создавать несколько силовых полей на расстоянии.
+# machine draft
+obj-item-forensics_spoofer--desc = Используется для сканирования предметов и биомассы вплотную на волокна и отпечатки пальцев. Может воспроизводить найденное.
+# machine draft
+obj-item-freeze_cube--desc = Глыба мутноватого льда, обработанная химикатами так, чтобы служить метательным оружием. Почему-то не передаёт свой холод, пока не коснётся живого существа.
+# machine draft
+obj-item-frog_contract--desc = Заключите договор с древней лягушкой! Этот великий зверь станет вашим скакуном, защитником, но главное - другом.
+# machine draft
+obj-item-frog_statue--desc = Им правда уютно жить в этой штуке?
+# machine draft
+obj-item-fuel_pellet--desc = Спрессованная топливная гранула для дальних перелётов дрона.
+# machine draft
+obj-item-fugu_gland--desc = Ключ к способности вумборианской фугу произвольно увеличивать свою массу; эти мерзкие остатки могут дать тот же эффект другим существам, наделяя их огромной силой.
+# machine draft
+obj-item-fulton_core--desc = Будучи собранным, излучает сигнал, на который могут наводиться устройства возврата Фултона. Активируйте в руке, чтобы развернуть в маяк.
+# machine draft
+obj-item-fulton_core-networked--desc = Будучи собранным, излучает сигнал, на который могут наводиться устройства возврата Фултона в той же навигационной сети «Candela». Активируйте в руке, чтобы развернуть в маяк.
+# machine draft
+obj-item-gas_filter--desc = Кусок фильтрующей ткани для атмосферных и аварийных противогазов.
+# machine draft
+obj-item-gas_filter-damaged--desc = Кусок фильтрующей ткани для атмосферных и аварийных противогазов; похоже, он повреждён.
+# machine draft
+obj-item-gavelblock--desc = Стукните по ней молотком, когда ассистенты разбуянятся.
+# machine draft
+obj-item-gavelhammer--desc = Порядок, порядок! Никаких бомб в моём суде.
+# machine draft
+obj-item-geiger_counter--desc = Ручной прибор для обнаружения и измерения импульсов радиации.
+# machine draft
+obj-item-geneshears--desc = Высокотехнологичные высокоточные садовые ножницы, способные вырезать из растения генетические черты.
+# machine draft
+obj-item-gibtonite--desc = Чрезвычайно взрывоопасен при ударе шахтёрским инструментом; шахтёры часто ускоряют им работу, используя как горный заряд. По космическому закону хранить этот материал без разрешения запрещено.
+# machine draft
+obj-item-gibtonite_hand--desc = Лучше бы вам запустить это во что-нибудь, пока оно не вылезло с другой стороны вашего тела.
+# machine draft
+obj-item-gift-anything--desc = Там может быть что угодно!
+# machine draft
+obj-item-godstaff--desc = Это палка..?
+# machine draft
+obj-item-gohei--desc = Деревянная палочка с белыми лентами на конце. Изначально служительницы святилищ очищали ею вещи. Теперь ею пользуются ценные виабу станции.
+# machine draft
+obj-item-golem_shell--desc = Незаконченное тело голема. Чтобы завершить, добавьте десять листов определённых минералов.
+# machine draft
+obj-item-golfcart_kit--desc = Коробка с гольфкаром. Требуется сборка. Батарейки не прилагаются.
+# machine draft
+obj-item-goliath_infuser_hammer--desc = Руку заменила масса пластин, удерживаемых усиками.
+# machine draft
+obj-item-goliath_saddle--desc = Это грубое седло даст вам сносное место на голиафе! Если сумеете заставить его стоять смирно.
+# machine draft
+obj-item-gps--desc = Помогает заблудившимся космонавтам искать путь среди планет с 2016 года.
+# machine draft
+obj-item-gps-cyborg--desc = Внутренняя система позиционирования шахтёрского киборга. Служит маяком для поиска повреждённых киборгов или средством совместной работы шахтёрских бригад.
+# machine draft
+obj-item-gps-mining--desc = Система позиционирования, помогающая спасать застрявших и раненых шахтёров; если всегда носить её с собой на добыче, она может спасти вам жизнь.
+# machine draft
+obj-item-gps-mining-internal--desc = Система позиционирования, помогающая спасать застрявших и раненых шахтёров; если всегда носить её с собой на добыче, она может спасти вам жизнь.
+# machine draft
+obj-item-grapple_gun--desc = Небольшое специализированное пневморужьё, способное забросить крюк в дальнюю скалу и подтянуть к ней пользователя моторизованным тросом. Удобный инструмент для передвижения по скалистым пейзажам Лаваленда!
+# machine draft
+obj-item-greentext--desc = Никто не знает, что делает этот огромный фолиант, но он всё равно кажется <i><font color='green'>желанным</font></i>...
+# machine draft
+obj-item-grown-bananapeel--desc = Кожура банана.
+# machine draft
+obj-item-grown-bananapeel-bluespace--desc = Кожура блюспейс-банана.
+# machine draft
+obj-item-grown-bananapeel-bombanana--desc = Кожура банана. Почему она пищит?
+# machine draft
+obj-item-grown-bananapeel-gros_michel--desc = Кожура сорта банана, крайне уязвимого к заражению.
+# machine draft
+obj-item-grown-bananapeel-mimanapeel--desc = Кожура миманы.
+# machine draft
+obj-item-grown-bananapeel-specialpeel--desc = Синтетическая банановая кожура.
+# machine draft
+obj-item-grown-carbon_rose--desc = Совершенно новый fleur d'amour gris - осовремененный цветок любви без колючих шипов.
+# machine draft
+obj-item-grown-corncob--desc = Напоминание о съеденных блюдах.
+# machine draft
+obj-item-grown-corncob-pepper--desc = Напоминание о минувших генетических мерзостях.
+# machine draft
+obj-item-grown-corncob-snap--desc = Напоминание о минувших розыгрышах.
+# machine draft
+obj-item-grown-cotton--desc = Пушистый пучок хлопка.
+# machine draft
+obj-item-grown-cotton-durathread--desc = Жёсткий пучок дюрахлопка, удачи его распутать.
+# machine draft
+obj-item-grown-log--desc = Это лучше, чем плохо, это хорошо!
+# machine draft
+obj-item-grown-log-bamboo--desc = Длинное и прочное бамбуковое бревно.
+# machine draft
+obj-item-grown-log-steel--desc = Оно из металла.
+# machine draft
+obj-item-grown-log-tree--desc = ПОБЕРЕГИИИИИИИИИИСЬ!
+# machine draft
+obj-item-grown-novaflower--desc = У этих прекрасных цветов свежий дымный аромат, как у летнего костра.
+# machine draft
+obj-item-grown-shrub--desc = Кустарник: выглядит мило, да и стоил всего пару кредитов. Посадите в землю, чтобы вырастить живую изгородь, навыки садовода не нужны.
+# machine draft
+obj-item-grown-snapcorn--desc = Початок с хлопушками.
+# machine draft
+obj-item-guardian_creator--desc = Зачарованная колода карт Таро, по слухам - источник невообразимой силы.
+# machine draft
+obj-item-guardian_creator-carp--desc = Силой Карпси вы можете поймать карпа из-за завесы Карптулху и привязать к своей бренной плоти.
+# machine draft
+obj-item-guardian_creator-miner--desc = Похоже на очень старый камень, возможно, из странного метеорита.
+# machine draft
+obj-item-guardian_creator-tech--desc = Содержит инопланетный нанорой неизвестного происхождения. Хотя он способен на почти колдовские чудеса с помощью голограмм твёрдого света и наномашин, ему нужен органический хозяин как дом и источник топлива.
+# machine draft
+obj-item-gun_maintenance_supplies--desc = Ящик с инструментами с принадлежностями для обслуживания оружия и запчастями. Применяется на огнестрельном оружии для его обслуживания.
+# machine draft
+obj-item-gun_maintenance_supplies-makeshift--desc = Ящик с инструментами, которых хватит на кустарный ремонт огнестрельного оружия. Применяется на оружии для его обслуживания. Инструменты простоваты, материалы так себе, но работу выполняет.
+# machine draft
+obj-item-hand_item-circlegame--desc = Если кто-то посмотрит на это, пока оно ниже пояса, вы можете его треснуть.
+# machine draft
+obj-item-hand_item-hand--desc = Иногда просто хочется вести себя по-джентльменски.
+# machine draft
+obj-item-hand_item-kisser--desc = Я хочу, чтобы все вы знали, все и каждый: скрепите это поцелуем.
+# machine draft
+obj-item-hand_item-kisser-chef--desc = Секретный ингредиент - любовь. И опиум, но в основном любовь.
+# machine draft
+obj-item-hand_item-kisser-death--desc = Если бы взглядом можно было убить, это был бы он.
+# machine draft
+obj-item-hand_item-kisser-french--desc = Вам правда стоит почистить зубы.
+# machine draft
+obj-item-hand_item-kisser-ink--desc = У тебя в кармане клякса или ты просто рад меня видеть?
+# machine draft
+obj-item-hand_item-kisser-syndie--desc = ооооо тебе нравится синдикат ты синдипоцелуйчик
+# machine draft
+obj-item-hand_item-noogie--desc = Возьмите кого-нибудь в агрессивный захват и примените это, чтобы испортить ему день.
+# machine draft
+obj-item-hand_item-self_grasp--desc = Иногда всё, что можно сделать, - замедлить кровотечение.
+# machine draft
+obj-item-hand_item-slapper--desc = Вот так дерутся настоящие мужчины.
+# machine draft
+obj-item-hand_item-stealer--desc = Ваши грязные пальчики готовы совершать преступления.
+# machine draft
+obj-item-hand_labeler--desc = Принтер, аппликатор и съёмник этикеток в одном портативном устройстве. Прост в обращении.
+# machine draft
+obj-item-hand_labeler_refill--desc = Рулон бумаги. Используйте на наклейщике этикеток, чтобы заправить его.
+# machine draft
+obj-item-hand_tele--desc = Портативный прибор на блюспейс-технологии. Одна кнопка открывает портал, другая вновь открывает последнее место назначения.
+# machine draft
+obj-item-hardened_spike--desc = Затвердевшая биомасса в форме шипа. Очень острый!
+# machine draft
+obj-item-hardened_spike-chem--desc = Затвердевшая биомасса в форме... чего-то.
+# machine draft
+obj-item-harmalarm--desc = Испускает безвредный импульс, дезориентирующий большинство органиков. Для случаев, когда вреда СОВСЕМ УЖ МНОГО.
+# machine draft
+obj-item-hatchet--desc = Очень острое лезвие топора на короткой металлопластиковой рукояти. За ним долгая история рубки всего подряд, но теперь им колют дрова.
+# machine draft
+obj-item-hatchet-cutterblade--desc = Лезвие бумагорезки. Вероятно, снято для полировки или заточки.
+# machine draft
+obj-item-hatchet-wooden--desc = Грубое лезвие топора на короткой деревянной рукояти.
+# machine draft
+obj-item-hemostat--desc = Кажется, вы это уже видели.
+# machine draft
+obj-item-hemostat-alien--desc = Вы никогда такого не видели.
+# machine draft
+obj-item-hemostat-augment--desc = Крошечные сервоприводы сжимают щипчики, останавливая кровотечение.
+# machine draft
+obj-item-hemostat-cruel--desc = Отлично пережимает сосуды, а вот с дыхательными путями хуже.
+# machine draft
+obj-item-hemostat-cruel-augment--desc = Крошечные перекошенные сервоприводы сжимают щипчики, останавливая кровотечение.
+# machine draft
+obj-item-hfr_box-body--desc = Поставьте по бокам от блока ядра вашего многоблочного термоядерного реактора 3x3
+# machine draft
+obj-item-hfr_box-core--desc = Активируйте мультитулом, чтобы развернуть всю машину после установки остальных блоков
+# machine draft
+obj-item-hfr_box-corner--desc = Поставьте в угол вашего многоблочного термоядерного реактора 3x3
+# machine draft
+obj-item-hierophant_club--desc = Иссохшие останки иерофанта сохраняют часть его силы. Он бил ею вас, а теперь бит задаёте вы.
+# machine draft
+obj-item-highfrequencyblade--desc = Меч, усиленный мощным переменным током и резонирующий на сверхвысоких частотах. Эти колебания ослабляют молекулярные связи всего, что он режет, повышая режущую способность.
+# machine draft
+obj-item-highfrequencyblade-wizard--desc = Клинок, выкованный легендарным кузнецом. Его чары позволяют разрезать что угодно.
+# machine draft
+obj-item-hilbertshotel--desc = Сфера из того, что выглядит как запутанная сеть блюспейса. Если разглядывать её, начинает болеть голова от попыток постичь бесконечное число бесконечно малых различий между точками на поверхности.
+# machine draft
+obj-item-his_grace--desc = Ящик с инструментами, выкрашенный в ярко-зелёный. От одного взгляда на него становится не по себе.
+# machine draft
+obj-item-holosign_creator--desc = Удобный голографический проектор, показывающий уборочный знак.
+# machine draft
+obj-item-holosign_creator-atmos--desc = Голографический проектор, создающий голографические барьеры, которые не дают меняться атмосферным условиям.
+# machine draft
+obj-item-holosign_creator-cyborg--desc = Голографический проектор, создающий хрупкие энергетические поля.
+# machine draft
+obj-item-holosign_creator-engineering--desc = Голографический проектор, создающий голографические инженерные барьеры. Барьеры можно открывать дистанционно.
+# machine draft
+obj-item-holosign_creator-janibarrier--desc = Голографический проектор, создающий барьеры «мокрый пол» из твёрдого света.
+# machine draft
+obj-item-holosign_creator-medical--desc = Голографический проектор, создающий голобарьеры ПЕНЛАЙТ. Полезны при карантине, так как не пропускают носителей опасных болезней.
+# machine draft
+obj-item-holosign_creator-robot_seat--desc = Используйте, чтобы расставлять места для гостей вашего ресторана!
+# machine draft
+obj-item-holosign_creator-security--desc = Голографический проектор, создающий голографические охранные барьеры. Барьеры можно открывать дистанционно.
+# machine draft
+obj-item-honey_frame--desc = Каркас, на котором пчёлы строят соты.
+# machine draft
+obj-item-hot_potato--desc = Надпись сбоку картошки гласит: «Продукция сервисного крыла Донк Ко. Активировать вдали от населённых мест. Устройство крепится только к разумным существам». <span class='boldnotice'>Ударьте ею кого угодно, чтобы всучить ему вместо себя!</span>
+# machine draft
+obj-item-hot_potato-harmless-toy--desc = Надпись сбоку картошки гласит: «Продукция отдела игрушек и развлечений Донк Ко.» <span class='boldnotice'>Ударьте ею кого угодно, чтобы отдать ему, если у него есть свободная рука!</span>
+# machine draft
+obj-item-hourglass--desc = Запатентованные Нанотрейзен гравитационно-независимые песочные часы. Гарантированно сыплются идеально в любых условиях.
+# machine draft
+obj-item-house_edge--desc = Опасная. Громкая. Изящная. Со встроенным колесом рулетки. Эта штука запросто оторвёт вам руку, если не быть осторожным.
+# machine draft
+obj-item-hypernoblium_crystal--desc = Кристаллизованный кислород с гипер-ноблием в бутылке. Делает одежду устойчивой к давлению или останавливает реакции в переносных атмосферных устройствах.
+# machine draft
+obj-item-ice_energy_crystal--desc = Остатки ледяной энергии демонических морозных шахтёров.
+# machine draft
+obj-item-immortality_talisman--desc = Жуткий талисман, способный сделать вас полностью неуязвимым.
+# machine draft
+obj-item-implant-abductor--desc = Возвращает вас на материнский корабль.
+# machine draft
+obj-item-implant-beacon--desc = Телепортирует всякое.
+# machine draft
+obj-item-implant-camouflage--desc = Позволяет носителю сливаться с окружением. Круто!
+# machine draft
+obj-item-implant-chem--desc = Вводит всякое.
+# machine draft
+obj-item-implant-deathrattle--desc = Надейтесь, что никто больше не умрёт, и готовьтесь к тому, что умрёт.
+# machine draft
+obj-item-implant-emp--desc = Вызывает ЭМИ.
+# machine draft
+obj-item-implant-exile--desc = Не даёт вернуться из выездных миссий.
+# machine draft
+obj-item-implant-exile-noteleport--desc = Использует впечатляющие методы блюспейс-заземления, чтобы носитель импланта не мог телепортироваться и быть телепортированным. Применяется некоторыми работорговцами или особо строгими работодателями, чтобы рабы и сотрудники не сбежали от них телепортом.
+# machine draft
+obj-item-implant-explosive--desc = И бабах - нет хорька.
+# machine draft
+obj-item-implant-explosive-deniability--desc = Улучшенная версия микробомбы, подключаемая напрямую к мозгу. Никаких минусов, честное слово!
+# machine draft
+obj-item-implant-explosive-macro--desc = И бабах - нет хорька. И всего вокруг тоже.
+# machine draft
+obj-item-implant-freedom--desc = Используйте, чтобы сбежать от этих злых красных рубашек.
+# machine draft
+obj-item-implant-kaza_ruk--desc = Обучит вас тизиранскому боевому искусству Каза Рук за 5 коротких обучающих роликов, транслируемых прямо в глаза.
+# machine draft
+obj-item-implant-mindshield--desc = Защищает от промывания мозгов.
+# machine draft
+obj-item-implant-mod--desc = Позволяет в любой момент призвать к себе МОДкостюм.
+# machine draft
+obj-item-implant-nuclear_operative--desc = Регистрирует вас как члена группы ядерных оперативников Синдиката.
+# machine draft
+obj-item-implant-nuclear_operative-clown--desc = Регистрирует носителя как члена цирка Синдиката.
+# machine draft
+obj-item-implant-radio-antenna--desc = Внутренняя органическая часть антенны. Наука пока не придумала ей хорошего названия.
+# machine draft
+obj-item-implant-radio-syndicate--desc = Ты здесь, Боже? Это я, агент связи Синдиката.
+# machine draft
+obj-item-implant-smoke--desc = Выпускает клуб дыма.
+# machine draft
+obj-item-implant-spell--desc = Позволяет колдовать, будто вы волшебник.
+# machine draft
+obj-item-implant-stealth--desc = Позволяет прятаться у всех на виду.
+# machine draft
+obj-item-implant-storage--desc = Хранит до двух крупных предметов в блюспейс-кармане.
+# machine draft
+obj-item-implant-tacmap--desc = даёт вам карту
+# machine draft
+obj-item-implant-teleport_blocker--desc = Заземляет вашу блюспейс-сигнатуру в базовой реальности, что бы это, чёрт возьми, ни значило.
+# machine draft
+obj-item-implant-tracking--desc = Отслеживайте с его помощью.
+# machine draft
+obj-item-implant-tracking-c38--desc = Уменьшенный имплант слежения, дающий питание всего на несколько минут.
+# machine draft
+obj-item-implant-uplink--desc = Чики-брики.
+# machine draft
+obj-item-implant-weapons_auth--desc = Позволяет стрелять из ваших пушек.
+# machine draft
+obj-item-implantcase--desc = Стеклянный футляр с имплантом.
+# machine draft
+obj-item-implantcase-beacon--desc = Стеклянный футляр с имплантом-маяком.
+# machine draft
+obj-item-implantcase-chem--desc = Стеклянный футляр с дистанционным химическим имплантом.
+# machine draft
+obj-item-implantcase-circuit--desc = Стеклянный футляр с оболочкой импланта-схемы.
+# machine draft
+obj-item-implantcase-deathrattle--desc = Стеклянный футляр с имплантом предсмертного хрипа.
+# machine draft
+obj-item-implantcase-deathrattle-lavaland--desc = Стеклянный футляр с экспедиционным имплантом предсмертного хрипа. Оповещает только о смертях на Лаваленде.
+# machine draft
+obj-item-implantcase-exile--desc = Стеклянный футляр с имплантом изгнания.
+# machine draft
+obj-item-implantcase-exile-noteleport--desc = Стеклянный футляр с имплантом антителепортации.
+# machine draft
+obj-item-implantcase-explosive--desc = Стеклянный футляр со взрывным имплантом.
+# machine draft
+obj-item-implantcase-freedom--desc = Стеклянный футляр с имплантом свободы.
+# machine draft
+obj-item-implantcase-kaza_ruk--desc = Стеклянный футляр с имплантом, обучающим пользователя тизиранскому боевому искусству Каза Рук.
+# machine draft
+obj-item-implantcase-mindshield--desc = Стеклянный футляр с имплантом защиты разума.
+# machine draft
+obj-item-implantcase-sad_trombone--desc = Стеклянный футляр с имплантом «Грустный тромбон».
+# machine draft
+obj-item-implantcase-spell--desc = Стеклянный футляр с имплантом, обучающим пользователя искусству волшебства.
+# machine draft
+obj-item-implantcase-tacmap--desc = Стеклянный футляр с имплантом с виртуальной картой.
+# machine draft
+obj-item-implantcase-teleport_blocker--desc = Стеклянный футляр с имплантом блюспейс-заземления.
+# machine draft
+obj-item-implantcase-tracking--desc = Стеклянный футляр с имплантом слежения.
+# machine draft
+obj-item-implantcase-weapons_auth--desc = Стеклянный футляр с имплантом авторизации огнестрельного оружия.
+# machine draft
+obj-item-implanter--desc = Стерильный автоматический инъектор имплантов.
+# machine draft
+obj-item-implanter-induction_implant--desc = Стерильный автоматический инъектор имплантов. Сбоку виден крошечный, но каким-то образом читаемый стикер: 'НЕ УСТРОЙСТВО ДЛЯ ПРОМЫВАНИЯ МОЗГОВ'
+# machine draft
+obj-item-implantpad--desc = Используется для изменения имплантов.
+# machine draft
+obj-item-inducer--desc = Инструмент для индуктивной зарядки внутренних батарей и аккумуляторов.
+# machine draft
+obj-item-inducer-sci--desc = Инструмент для индуктивной зарядки внутренних батарей. Этот выкрашен в цвета науки и слабее инженерного собрата.
+# machine draft
+obj-item-inducer-syndicate--desc = Инструмент для индуктивной зарядки внутренних батарей. У этого подозрительная расцветка, и, похоже, он переделан так, чтобы передавать заряд гораздо быстрее.
+# machine draft
+obj-item-inert_anomaly--desc = Кусок сплавленных экзотических материалов. Вам он бесполезен, но какая-нибудь другая лаборатория может его купить.
+# machine draft
+obj-item-inhaler--desc = Небольшое устройство, подающее короткие порции распылённых химикатов. Для работы нужен баллончик.
+# machine draft
+obj-item-inspector--desc = Инспекционный прибор стандартного образца ЦентКома. Служит для точного сканирования, чтобы определить, содержит ли предмет контрабанду или сам ею является.
+# machine draft
+obj-item-instrument-accordion--desc = Пун-Пун не прилагается.
+# machine draft
+obj-item-instrument-banjo--desc = Банджо марки 'Mura'. По сути, это просто барабан с грифом и струнами.
+# machine draft
+obj-item-instrument-bikehorn--desc = Изысканно украшенный велосипедный гудок, способный гудеть разными нотами.
+# machine draft
+obj-item-instrument-bilehorn--desc = Части анатомии билворма, переставленные так, чтобы издавать чудесную музыку, а не желчь. Название, однако, осталось, потому что как инструмент он весьма мерзок.
+# machine draft
+obj-item-instrument-eguitar--desc = Удовлетворит все ваши потребности в шреддинге.
+# machine draft
+obj-item-instrument-glockenspiel--desc = Гладкие металлические пластины, идеальные для любого марширующего оркестра.
+# machine draft
+obj-item-instrument-guitar--desc = Сделана из дерева, струны бронзовые.
+# machine draft
+obj-item-instrument-harmonica--desc = Для тех случаев, когда накрывает космическая тоска.
+# machine draft
+obj-item-instrument-musicalmoth--desc = Несмотря на популярность, эту скандальную музыкальную игрушку в итоге запретили из-за неэтично записанных звуков молей, кричащих в агонии.
+# machine draft
+obj-item-instrument-piano_synth--desc = Продвинутый электронный синтезатор, способный звучать как разные инструменты.
+# machine draft
+obj-item-instrument-piano_synth-headphones--desc = Унц-унц-унц-унц. Буп!
+# machine draft
+obj-item-instrument-piano_synth-headphones-spacepods--desc = Хвастайтесь деньгами И игнорируйте всё, что говорят другие, — всё сразу!
+# machine draft
+obj-item-instrument-recorder--desc = Прямо как в школе, вместе с умением играть.
+# machine draft
+obj-item-instrument-saxophone--desc = Этот умиротворяющий звук наверняка доведёт вашу публику до слёз.
+# machine draft
+obj-item-instrument-saxophone-spectral--desc = Этот жуткий звук наверняка пробирает смертных до костей.
+# machine draft
+obj-item-instrument-trombone--desc = Разве может хоть один бильярдный стол с этим тягаться?
+# machine draft
+obj-item-instrument-trombone-spectral--desc = Любимый инструмент скелета. Прикладывать прямо к смертным.
+# machine draft
+obj-item-instrument-trumpet--desc = Чтобы возвещать о прибытии короля!
+# machine draft
+obj-item-instrument-trumpet-spectral--desc = Сейчас станет жутковато!
+# machine draft
+obj-item-instrument-violin--desc = Деревянный музыкальный инструмент с четырьмя струнами и смычком. «Дьявол спустился в космос, искал себе помощника-грифера».
+# machine draft
+obj-item-instrument-violin-festival--desc = Скрипка, проявляющая особый интерес к песням, сыгранным на её струнах.
+# machine draft
+obj-item-instrument-violin-golden--desc = Золотой музыкальный инструмент с четырьмя струнами и смычком. «Дьявол спустился в космос, искал себе помощника-грифера».
+# machine draft
+obj-item-integrated_circuit--desc = Вставьте сюда компоненты и батарею, соедините их проводами, поместите в корпус — и кто угодно сможет притвориться программистом.
+# machine draft
+obj-item-jacobs_ladder--desc = Небесная лестница, нарушающая законы физики.
+# machine draft
+obj-item-jammer--desc = Устройство для подавления радиосвязи поблизости. В альтернативном режиме создаёт мощную разрушающую волну, которая выводит из строя все подслушивающие устройства рядом.
+# machine draft
+obj-item-jammer-makeshift--desc = Собранное на коленке устройство, нарушающее радиосвязь поблизости. Из-за грубой конструкции область действия значительно меньше, чем у синдикатовского аналога.
+# machine draft
+obj-item-janicart_upgrade--desc = Абстрактное улучшение для тележек уборщика.
+# machine draft
+obj-item-janicart_upgrade-buffer--desc = Улучшение для тележки уборщика, добавляющее функцию поломойки.
+# machine draft
+obj-item-janicart_upgrade-vacuum--desc = Улучшение для тележки уборщика, добавляющее функцию пылесоса.
+# machine draft
+obj-item-katana--desc = В D20 прискорбно слаба.
+# machine draft
+obj-item-key--desc = Маленький серый ключ.
+# machine draft
+obj-item-key-atv--desc = Маленький серый ключ для запуска и управления квадроциклами.
+# machine draft
+obj-item-key-displaycase--desc = Ключ от витрин и аркадных автоматов куратора.
+# machine draft
+obj-item-key-golfcart--desc = Маленький серый ключ для гольфкара.
+# machine draft
+obj-item-key-janitor--desc = Связка с маленьким стальным ключом и розовым брелоком с надписью «Кискомобиль».
+# machine draft
+obj-item-key-lasso--desc = Идеальный инструмент, чтобы направлять голиафа! Вот бы он ещё двигался от этого быстрее...
+# machine draft
+obj-item-key-security--desc = Связка с маленьким стальным ключом и резиновым брелоком в виде дубинки-шокера.
+# machine draft
+obj-item-keycard--desc = Кажется, это от какой-то двери.
+# machine draft
+obj-item-keycard-biological_anomalies--desc = Ключ-карта, похожая на обычную карту базового доступа, но с предупреждением о биологической опасности.
+# machine draft
+obj-item-keycard-blue--desc = Синяя ключ-карта. Просто потрясающе. Похоже, она от двери с усиленной защитой.
+# machine draft
+obj-item-keycard-cafeteria--desc = Ключ от кафетерия, как следует из названия.
+# machine draft
+obj-item-keycard-cbrn_area--desc = Ключ-карта с несколькими странными логотипами и наклейками, связанными с биологической опасностью и радиацией.
+# machine draft
+obj-item-keycard-entry--desc = «Чертовски Крутая Пивоварня», первоклассное пивоварение и упаковка. На этой карте написано «входная дверь».
+# machine draft
+obj-item-keycard-heretic_entrance--desc = Ключ-карта с простой надписью: базовый доступ.
+# machine draft
+obj-item-keycard-highsec_access--desc = Ключ-карта с простой надписью: «только в чрезвычайных обстоятельствах».
+# machine draft
+obj-item-keycard-hilbert--desc = Ключ-карта с гравировкой. Гравировка гласит: «Гильберт».
+# machine draft
+obj-item-keycard-icebox-office--desc = Почта NT, первоклассная доставка и упаковка. На этой карте написано «входная дверь».
+# machine draft
+obj-item-keycard-icebox-processing--desc = Почта NT, первоклассная доставка и упаковка. На этой карте написано «кабинет начальника».
+# machine draft
+obj-item-keycard-library--desc = Тусклый золотой ключ.
+# machine draft
+obj-item-keycard-meatderelict-armory--desc = Красная ключ-карта. На ней очень крутая картинка с пушкой. Шикарно.
+# machine draft
+obj-item-keycard-meatderelict-director--desc = Шикарная ключ-карта. Вероятно, открывает кабинет директоров. Бирка с именем вся замазана.
+# machine draft
+obj-item-keycard-meatderelict-engpost--desc = Шикарная ключ-карта с эмблемой инженерного отдела.
+# machine draft
+obj-item-keycard-misc_anomalies--desc = Ключ-карта, похожая на обычную карту базового доступа, но с изображением посоха.
+# machine draft
+obj-item-keycard-nt_commsbuoy--desc = Ключ-карта с заметным логотипом NT. Прошлый владелец обломал ей конец: карту всё ещё можно провести, но в чип-ридер она уже не вставится. На обороте, почти скрытый засохшей кровью, напечатан текст «SPINWARD», а за ним неразборчивый идентификатор.
+# machine draft
+obj-item-keycard-office--desc = «Пивоварня», первоклассное пивоварение и упаковка. На этой карте написано «кабинет».
+# machine draft
+obj-item-keycard-stockroom--desc = «Чертовски Крутая Пивоварня», первоклассное пивоварение и упаковка. На этой карте написано «склад».
+# machine draft
+obj-item-keycard-syndicate_bio--desc = Красная ключ-карта со знаком биологической опасности. С ней вы получите доступ в лабораторию биооружия на огневой базе «Бальтазорд».
+# machine draft
+obj-item-keycard-syndicate_bomb--desc = Красная ключ-карта с изображением бомбы. С ней вы получите доступ в лабораторию боеприпасов на огневой базе «Бальтазорд».
+# machine draft
+obj-item-keycard-syndicate_chem--desc = Красная ключ-карта с изображением мензурки. С ней вы получите доступ на химический завод на огневой базе «Бальтазорд».
+# machine draft
+obj-item-keycard-syndicate_custodial--desc = Фиолетовая ключ-карта с изображением швабры. С ней вы получите доступ в кладовую уборщика с инвентарём и канистрой водяного пара.
+# machine draft
+obj-item-keycard-syndicate_fridge--desc = Серая ключ-карта с данными Лопеса. Это ваш пропуск в холодильник на огневой базе «Бальтазорд».
+# machine draft
+obj-item-keycard-thing_boss--desc = Шикарная ключ-карта от кладовой 2.
+# machine draft
+obj-item-keycard-weapon_anomalies--desc = Ключ-карта, похожая на обычную карту базового доступа, но с простым и узнаваемым изображением пистолета.
+# machine draft
+obj-item-keycard-yellow--desc = Жёлтая ключ-карта. Просто фантастика. Похоже, она от двери с усиленной защитой.
+# machine draft
+obj-item-kinetic_crusher--desc = Ранняя модель протокинетического ускорителя — не более чем наспех собранные вместе шахтёрские инструменты, образующие высокотехнологичную дубину. Хотя это эффективный шахтёрский инструмент, против местной фауны он мало помогал всем, кроме самых умелых и/или склонных к самоубийству шахтёров.
+# machine draft
+obj-item-kirbyplants--desc = Кусочек природы в горшке.
+# machine draft
+obj-item-kirbyplants-fern--desc = Старый образец ботанических исследований, собранный на давно забытой планете джунглей.
+# machine draft
+obj-item-kirbyplants-photosynthetic--desc = Биолюминесцентное растение.
+# machine draft
+obj-item-kirbyplants-potty--desc = Тайный агент, работающий в баре станции, чтобы защищать мистическую торт-шляпу.
+# machine draft
+obj-item-kirbyplants-random-fullysynthetic--desc = Искусственное пластиковое дерево дешёвого вида. Идеально для тех, кто убивает любое растение, к которому прикоснётся.
+# machine draft
+obj-item-kirbyplants-synthetic--desc = Искусственное пластиковое дерево дешёвого вида. Идеально для тех, кто убивает любое растение, к которому прикоснётся.
+# machine draft
+obj-item-kitchen-fork--desc = Острая.
+# machine draft
+obj-item-kitchen-fork-plastic--desc = Прямо возвращает в школьную столовую.
+# machine draft
+obj-item-kitchen-rollingpin--desc = Используется, чтобы вырубать бармена.
+# machine draft
+obj-item-kitchen-rollingpin-illegal--desc = Тяжёлая металлическая скалка, чтобы вколачивать эти надоедливые ингредиенты.
+# machine draft
+obj-item-kitchen-spoon--desc = Только следите, чтобы еда не расплавила ложку раньше.
+# machine draft
+obj-item-kitchen-spoon-soup_ladle--desc = Что такое поварёшка, как не комично большая ложка?
+# machine draft
+obj-item-kitchen-tongs--desc = Чтобы вам никогда не приходилось трогать что-либо грязными немытыми руками.
+# machine draft
+obj-item-knife--desc = Тот самый первый нож: говорят, все остальные ножи — лишь его копии.
+# machine draft
+obj-item-knife-bloodletter--desc = Оккультного вида кинжал, холодный на ощупь. Безупречный шар на навершии почему-то целиком состоит из жидкой крови.
+# machine draft
+obj-item-knife-butcher--desc = Здоровенная штука для рубки и разделки мяса. Включая клоунов и побочные продукты клоунов.
+# machine draft
+obj-item-knife-butcher-heretic--desc = Тесак с искусно оформленной красной рукоятью и слегка изогнутым обухом. Без сомнения, орудие войны, а не кулинарии.
+# machine draft
+obj-item-knife-carp--desc = Выглядит острым. Достаточно острым, чтобы выколоть кому-нибудь глаз. Ни хрена себе, какой он большой.
+# machine draft
+obj-item-knife-combat--desc = Военный боевой многоцелевой нож выживания.
+# machine draft
+obj-item-knife-combat-bone--desc = Заточенная кость. Самый минимум для выживания.
+# machine draft
+obj-item-knife-combat-cyborg--desc = Пласталевый нож на креплении киборга. Чрезвычайно острый и прочный.
+# machine draft
+obj-item-knife-combat-root--desc = Кинжал из корня, обманчиво острый. Идеален, чтобы спрятать и пырнуть кого-нибудь или сделать парочку и метать во врагов.
+# machine draft
+obj-item-knife-combat-survival--desc = Нож выживания охотничьего класса.
+# machine draft
+obj-item-knife-envy--desc = Их успех станет вашим.
+# machine draft
+obj-item-knife-hunting--desc = Несмотря на название, им в основном срезают мясо с уже мёртвой добычи, а не охотятся.
+# machine draft
+obj-item-knife-hunting-wildhunter--desc = Волшебный нож из пепельного камня. Лучшие охотники разделывали им местную фауну. Разрезает всё на простейшие части.
+# machine draft
+obj-item-knife-kitchen--desc = Универсальный поварской нож производства SpaceCook Incorporated. Гарантированно останется острым долгие годы.
+# machine draft
+obj-item-knife-kitchen-silicon--desc = Прорыв в синтетической инженерии: этот инструмент — нож, запрограммированный тупиться, когда его используют не для готовки, и способный менять клинок на скалку.
+# machine draft
+obj-item-knife-plastic--desc = Очень безопасный, едва острый пластиковый нож. Годится, чтобы резать еду, и мало на что ещё.
+# machine draft
+obj-item-knife-rainbowknife--desc = Странный прозрачный нож, постоянно меняющий цвет. Слегка гудит при движении.
+# machine draft
+obj-item-knife-ritual--desc = Неземная энергия, когда-то питавшая этот клинок, теперь дремлет.
+# machine draft
+obj-item-knife-shiv--desc = Самодельная стеклянная заточка.
+# machine draft
+obj-item-knife-shiv-carrot--desc = В отличие от прочей моркови, эту лучше держать подальше от глаз.
+# machine draft
+obj-item-knife-shiv-parsnip--desc = Пырнуть пастернаком — и неплохо пырнуть!
+# machine draft
+obj-item-knife-shiv-plasma--desc = Самодельная заточка из плазменного стекла.
+# machine draft
+obj-item-knife-shiv-plastitanium--desc = Самодельная заточка из плазменного стекла с добавлением титана.
+# machine draft
+obj-item-knife-shiv-root--desc = Корень, заточенный в заточку. Скорее всего, скоро станет корнем чьих-то колотых ран.
+# machine draft
+obj-item-knife-shiv-titanium--desc = Самодельная заточка из стекла с добавлением титана.
+# machine draft
+obj-item-label--desc = Полоска бумаги.
+# machine draft
+obj-item-language_manual-codespeak_manual--desc = На обложке написано: «Кодовая речь(tm) — защитите свою связь метафорами настолько замысловатыми, что они кажутся случайно сгенерированными!»
+# machine draft
+obj-item-language_manual-dronespeak_manual--desc = На обложке написано: «Понимание языка дронов — упражнение в тщетности». Книга целиком написана двоичным кодом; не-синтетики вряд ли её поймут.
+# machine draft
+obj-item-language_manual-piratespeak--desc = Книга, содержащая все знания, жаргон и словечки, чтобы говорить как настоящий старый морской волк.
+# machine draft
+obj-item-laser_pointer--desc = Не светите в глаза!
+# machine draft
+obj-item-laser_pointer-infinite_range--desc = Чтобы светить в глаза киборгам, которых нужно немного подтолкнуть; работает через консоли камер.
+# machine draft
+obj-item-latexballoon--desc = Стерильная и герметичная.
+# machine draft
+obj-item-launchpad_remote--desc = Папка.
+# machine draft
+obj-item-lava_staff--desc = Возможность залить эвакуационный шаттл лавой. Чего ещё желать от жизни?
+# machine draft
+obj-item-lazarus_injector--desc = Инъектор с коктейлем из наномашин и химикатов: это устройство, судя по всему, способно воскрешать животных, делая их дружелюбными к пользователю. К сожалению, на высших формах жизни процесс бесполезен и невероятно дорог, поэтому инъекторы пылились на складе, пока кто-то из руководства не решил, что они отлично замотивируют сотрудников.
+# machine draft
+obj-item-lead_pipe--desc = Увесистая свинцовая труба.{"\u000A"}Свинец в этом секторе встречается редко: от него отказались из-за заботы о здоровье сотрудников. {"\u000A"}Люди более циничного склада утверждают, что запрет свинца в NT — это уловка, чтобы он не утекал на синдикатовские заводы боеприпасов.
+# machine draft
+obj-item-light-bulb--desc = Сменная лампочка.
+# machine draft
+obj-item-light-tube--desc = Сменная световая трубка.
+# machine draft
+obj-item-lighter--desc = Та самая зиппо.
+# machine draft
+obj-item-lighter-bright--desc = При высекании искры поддерживает невероятно яркую химическую реакцию. Не смотрите прямо на зажжённый запал.
+# machine draft
+obj-item-lighter-greyscale--desc = Дешёвая зажигалка.
+# machine draft
+obj-item-lighter-mime--desc = Вместо топлива для прикуривания сигарет можно использовать артистический настрой.
+# machine draft
+obj-item-lighter-skull--desc = Абсолютно крутейшая зажигалка зиппо. Только гляньте на этот череп!
+# machine draft
+obj-item-lighter-slime--desc = Особая зиппо, сделанная из слаймов и промышленного гения. Пламя гораздо горячее обычного.
+# machine draft
+obj-item-lightreplacer--desc = Устройство для автоматической замены ламп. Пополняется разбитыми или исправными лампочками либо листами стекла.
+# machine draft
+obj-item-lightreplacer-advanced--desc = Лампозаменитель повышенной ёмкости. Пополняется разбитыми или исправными лампочками либо листами стекла.
+# machine draft
+obj-item-lightreplacer-blue--desc = Модифицированный лампозаменитель, телепортирующий лампы на место. Пополняется разбитыми или исправными лампочками либо листами стекла.
+# machine draft
+obj-item-lipstick--desc = Помада обычной марки.
+# machine draft
+obj-item-lipstick-black-death--desc = Невероятно мощный тюбик помады из яда грозной жёлтопятнистой космической ящерицы, столь же смертоносный, сколь и шикарный. Постарайтесь не размазать!
+# machine draft
+obj-item-lipstick-syndie--desc = Помада марки Синдиката с убойной дозой поцелуев. Соблюдайте технику безопасности!
+# machine draft
+obj-item-locator--desc = Ручное устройство, которое захватывает уникальный блюспейс-резонанс следящих имплантов и в реальном времени выдаёт направление и координаты.
+# machine draft
+obj-item-machine_remote--desc = Пульт для управления машинами и ботами по всей станции.
+# machine draft
+obj-item-mail--desc = Посылка с официальным почтовым штемпелем и защитой от вскрытия, регулируемая ЦентКомом и сделанная из высококачественных материалов.
+# machine draft
+obj-item-mail-mail_strike--desc = Посылка без маркировки и неизвестного происхождения, по сути недоставляемая.
+# machine draft
+obj-item-mail-traitor-mail_strike--desc = Посылка без маркировки и неизвестного происхождения, по сути недоставляемая.
+# machine draft
+obj-item-malf_board--desc = Заражённый вирусом модуль ИИ.
+# machine draft
+obj-item-maneki_neko--desc = Статуэтка кота с монетой: говорят, приносит удачу и богатство и вечно машет лапкой, подзывая.
+# machine draft
+obj-item-market_uplink-blackmarket--desc = Нелегальный аплинк чёрного рынка. Если бы командование хотело, чтобы они у вас были, их не было бы так трудно достать.
+# machine draft
+obj-item-match--desc = Обычная спичка для прикуривания изысканного курева.
+# machine draft
+obj-item-match-battery--desc = Бюджетная зажигалка из батарейки и кусочка алюминия. Чтобы поджечь, крепко сожмите.
+# machine draft
+obj-item-match-firebrand--desc = Незажжённая головня. Поневоле задумаешься, почему это не называют просто палкой.
+# machine draft
+obj-item-mayhem--desc = Напитанная магией бутылка крови, запах которой доведёт любого поблизости до смертоубийственного бешенства.
+# machine draft
+obj-item-mecha_ammo--desc = Ящик боеприпасов для неизвестного оружия.
+# machine draft
+obj-item-mecha_ammo-clusterbang--desc = Ящик кассетных светошумовых гранат для специальной пусковой установки экзокостюма. Вручную не взводятся.
+# machine draft
+obj-item-mecha_ammo-flashbang--desc = Ящик гладких светошумовых гранат для крупной пусковой установки экзокостюма. Вручную не взводятся.
+# machine draft
+obj-item-mecha_ammo-incendiary--desc = Ящик зажигательных боеприпасов для оружия экзокостюмов.
+# machine draft
+obj-item-mecha_ammo-lmg--desc = Ящик ленточных боеприпасов для орудия экзокостюма Ultra AC 2.
+# machine draft
+obj-item-mecha_ammo-missiles_pep--desc = Ящик больших ракет, готовых к заряжанию в ракетную установку экзокостюма PEP-6.
+# machine draft
+obj-item-mecha_ammo-missiles_srm--desc = Ящик больших ракет, готовых к заряжанию в ракетную установку экзокостюма SRM-8.
+# machine draft
+obj-item-mecha_ammo-scattershot--desc = Ящик увеличенной картечи для дробовиков экзокостюмов.
+# machine draft
+obj-item-mecha_diagnostic--desc = Голографический паспорт с уникальными данными о сборке меха и всех производственных отличиях от опубликованных чертежей, нужными для дальнейших доработок.
+# machine draft
+obj-item-megaphone--desc = Устройство, чтобы усиливать ваш голос. Громко.
+# machine draft
+obj-item-megaphone-clown--desc = То, чего не должно существовать.
+# machine draft
+obj-item-mending_globule--desc = Каким-то образом исцеляет тех, кто к нему прикасается.
+# machine draft
+obj-item-mine_bot_upgrade--desc = Улучшение для шахтёрского бота.
+# machine draft
+obj-item-mine_bot_upgrade-regnerative_shield--desc = Позволяет вашему шахтёрскому боту выдержать много ударов, прежде чем он выйдет из строя!
+# machine draft
+obj-item-minebot_remote_control--desc = Запрашиваю стратагему!
+# machine draft
+obj-item-minespawner--desc = При активации через 3 секунды разворачивает противопехотную мину службы защиты активов: идеально для высокопоставленных офицеров NT, желающих прикрыть свои активы издалека.
+# machine draft
+obj-item-mining_scanner--desc = Сканер, проверяющий окружающую породу на полезные минералы; им также можно предотвращать детонацию гибтонита.
+# machine draft
+obj-item-mining_stabilizer--desc = Введите этот стабилизатор в некоторые виды органов монстров, чтобы они не разлагались так быстро.
+# machine draft
+obj-item-mining_voucher--desc = Жетон на получение снаряжения. Используйте на автомате шахтёрского снаряжения.
+# machine draft
+obj-item-mjollnir--desc = Оружие, достойное бога, способное разить с силой удара молнии. Оно потрескивает едва сдерживаемой энергией.
+# machine draft
+obj-item-modular_computer-laptop--desc = Портативный ноутбук.
+# machine draft
+obj-item-modular_computer-laptop-gamer--desc = Топовый ноутбук, часто используемый для метагейминга.
+# machine draft
+obj-item-modular_computer-laptop-preset-civilian--desc = Дешёвый ноутбук, часто используемый для личных развлечений.
+# machine draft
+obj-item-modular_computer-pda-crew-curator--desc = Небольшой экспериментальный микрокомпьютер.
+# machine draft
+obj-item-modular_computer-processor--desc = Продвинутый компьютер.
+# machine draft
+obj-item-mop--desc = Мир уборщиков был бы неполон без швабры.
+# machine draft
+obj-item-mop-advanced--desc = Самый продвинутый инструмент в арсенале уборщика, со встроенным конденсатором для самоувлажнения! Только представьте, сколько внутренностей вы ею уберёте!
+# machine draft
+obj-item-multitool--desc = Используется, чтобы пульсировать провода и проверять, какой резать. Врачи не рекомендуют. Активируйте в руке, чтобы найти ближайший ЛКП.
+# machine draft
+obj-item-multitool-abductor--desc = Омнитехнологический интерфейс.
+# machine draft
+obj-item-multitool-circuit--desc = Мультитул для схем. Им помечают объекты, которые затем можно загрузить в компоненты, нажав кнопку загрузки на порте. В остальном работает как обычный мультитул. Используйте в руке, чтобы сбросить помеченный объект и пометить другой.
+# machine draft
+obj-item-multitool-cyborg--desc = Оптимизированная версия обычного мультитула. Ускоряет процессы, выполняемые внутренней микросхемой.
+# machine draft
+obj-item-multitool-drone--desc = Мультитул, встроенный в ваше шасси.
+# machine draft
+obj-item-mushpunch--desc = <I>Sapienza Ophioglossoides</I>: странный гриб из плоти грибочеловека. Судя по всему, он сохранил часть врождённой силы хозяина и дрожит от едва сдерживаемой МОЩИ!
+# machine draft
+obj-item-music_tape-jazz--desc = Особая кассета с музыкой. Погодите, тут джаз? Такое теперь нечасто встретишь...
+# machine draft
+obj-item-mutant_hand--desc = Кто-нибудь, дайте руку помощи!
+# machine draft
+obj-item-mutant_hand-zombie--desc = Коготь — главный инструмент зомби: им можно заражать людей, разделывать все прочие живые существа на прокорм зомби, выламывать двери шлюзов и открывать крышки с защитой от детей.
+# machine draft
+obj-item-necromantic_stone--desc = Осколок, способный воскрешать людей в виде скелетов-рабов.
+# machine draft
+obj-item-newspaper--desc = Номер «Грифона», газеты, выходящей на космических станциях Нанотрейзен.
+# machine draft
+obj-item-nitrium_crystal--desc = Странный коричневый кристалл, который при откалывании испускает зловонный дым.
+# machine draft
+obj-item-nuclear_challenge--desc = Используйте, чтобы отправить цели объявление войны и отложить вылет своего шаттла на 20 минут, пока там готовятся к вашему штурму.  Столь дерзкий шаг привлечёт внимание влиятельных покровителей в Синдикате, и они снабдят вашу команду огромным количеством бонусных телекристаллов.  Нужно использовать в течение пяти минут, иначе покровители потеряют интерес.
+# machine draft
+obj-item-nullrod--desc = Жезл из чистого обсидиана; само его присутствие нарушает и гасит «магические силы». По крайней мере, так написано в руководстве.
+# machine draft
+obj-item-nullrod-armblade--desc = Особо извращённые божества даруют подарки сомнительной ценности.
+# machine draft
+obj-item-nullrod-bostaff--desc = Длинный высокий посох из полированного дерева. Когда-то применялся в боевых искусствах древней Старой Земли, теперь — чтобы донимать клоуна.
+# machine draft
+obj-item-nullrod-chainsaw--desc = Хорошо? Плохо? Вы тот парень с бензопилой вместо руки.
+# machine draft
+obj-item-nullrod-claymore--desc = Оружие, достойное крестового похода!
+# machine draft
+obj-item-nullrod-claymore-chainsaw_sword--desc = Не оставляй еретика в живых.
+# machine draft
+obj-item-nullrod-claymore-chainsaw_sword-kyle--desc = Меч-бензопила с клинком, раскалённым почти добела. Какого хрена он зовётся Кайл? Почему не «испепелитель», не «плавитель еретиков» или что-нибудь в этом роде?
+# machine draft
+obj-item-nullrod-claymore-darkblade--desc = Несите славу тёмных богов!
+# machine draft
+obj-item-nullrod-claymore-glowing--desc = Клинок светится силой веры. Или, возможно, от батарейки.
+# machine draft
+obj-item-nullrod-claymore-heretic--desc = Укрепляет вашу руку, чтобы разить врагов, непостижимых разуму.
+# machine draft
+obj-item-nullrod-claymore-katana--desc = Способна начисто разрубить святой клеймор.
+# machine draft
+obj-item-nullrod-claymore-multiverse--desc = Некогда предвестник межпространственной войны; его острота сильно колеблется.
+# machine draft
+obj-item-nullrod-claymore-spellblade--desc = Клинок дарует владельцу почти безграничную силу... если тот сумеет разобраться, как его включить.
+# machine draft
+obj-item-nullrod-claymore-talking--desc = Когда станция погружается в хаос, приятно иметь рядом друга.
+# machine draft
+obj-item-nullrod-claymore-talking-chainsword--desc = Не оставляй еретика в живых.
+# machine draft
+obj-item-nullrod-clown--desc = Для уморительно смешных жертвоприношений.
+# machine draft
+obj-item-nullrod-egyptian--desc = На посохе вырезана инструкция по мумификации. Будь у вас ткань, вы, вероятно, смогли бы изготовить бинты.
+# machine draft
+obj-item-nullrod-fedora--desc = Поля этой шляпы остры, как ваш ум. Их край ранит почти так же больно, как опровержение существования Бога.
+# machine draft
+obj-item-nullrod-godhand--desc = Эта ваша рука сияет грозной силой!
+# machine draft
+obj-item-nullrod-hammer--desc = Этот боевой молот обошёлся капеллану в сорок тысяч космических долларов.
+# machine draft
+obj-item-nullrod-hypertool--desc = Инструмент настолько мощный, что даже вы не сможете пользоваться им идеально.
+# machine draft
+obj-item-nullrod-nullblade--desc = Клерикальные ассасины официально не признаются объединёнными конфессиями Нанотрейзен. И всё же вот вы здесь.
+# machine draft
+obj-item-nullrod-pitchfork--desc = С ними в руках вы выглядите сущим дьяволом.
+# machine draft
+obj-item-nullrod-pride_hammer--desc = От него исходит аура Гордыни.
+# machine draft
+obj-item-nullrod-sord--desc = Эта штука настолько невыразимо СВЯТАЯ, что вам даже держать её тяжело.
+# machine draft
+obj-item-nullrod-spear--desc = Древнее копьё из латуни, то есть золота, то есть бронзы. Выглядит весьма механическим.
+# machine draft
+obj-item-nullrod-staff--desc = От него исходит таинственная защитная аура.
+# machine draft
+obj-item-nullrod-tribal_knife--desc = Говорят, страх — убийца разума, но удар ножом в голову тоже годится. Честь не позволяет вам вложить его в ножны, раз уж он обнажён.
+# machine draft
+obj-item-nullrod-vibro--desc = Плохие отсылки — это ДНК души.
+# machine draft
+obj-item-nullrod-whip--desc = Какая ужасная ночь, чтобы оказаться на Космической станции 13.
+# machine draft
+obj-item-oar--desc = Не путать с тем, за чем вас донимает научный отдел.
+# machine draft
+obj-item-ore_sensor--desc = Этот надеваемый на ухо инструмент с помощью демонических частот обнаруживает руду в окрестной породе.
+# machine draft
+obj-item-orion_ship--desc = Модель космического корабля вроде тех, что в былые дни летали к Ориону! В нём даже есть миниатюрный реактор FX-293, прославившийся нестабильностью и склонностью взрываться...
+# machine draft
+obj-item-pai_cable--desc = Гибкий кабель в оплётке с универсальным разъёмом на одном конце.
+# machine draft
+obj-item-pai_card--desc = Загружает персональных ИИ-помощников, чтобы они составляли компанию хозяину или другим.
+# machine draft
+obj-item-paint--desc = Используется для перекраски полов и стен. Уборщик может удалить.
+# machine draft
+obj-item-paint-paint_remover--desc = Используется, чтобы убрать цвет с чего угодно.
+# machine draft
+obj-item-paint_palette--desc = кисть в комплекте
+# machine draft
+obj-item-paper_bin--desc = Содержит всю бумагу, которая вам никогда не понадобится.
+# machine draft
+obj-item-paper_bin-bundlenatural--desc = Пачка бумаги, изготовленной традиционным способом.
+# machine draft
+obj-item-paper_bin-carbon--desc = Содержит всю бумагу, которая вам когда-либо понадобится, в двух экземплярах!
+# machine draft
+obj-item-paper_bin-construction--desc = Содержит всю бумагу, которая вам никогда не понадобится, В ЦВЕТЕ!
+# machine draft
+obj-item-paper_bin-triage--desc = Стопка сортировочных карточек для быстрой оценки тяжести состояния пациента.
+# machine draft
+obj-item-papercutter--desc = Стандартное офисное оборудование. Точно режет бумагу большим лезвием.
+# machine draft
+obj-item-paperplane--desc = Бумага, сложенная в форме самолётика.
+# machine draft
+obj-item-paperplane-syndicate--desc = Бумага, мастерски сложенная в форме самолётика.
+# machine draft
+obj-item-paperwork--desc = Беспорядочная куча документов, результатов исследований и материалов расследований.
+# machine draft
+obj-item-paperwork-ancient--desc = Пыльная, уродливая куча бумажных обрывков. В ней не разобрать ни одного имени, даты или темы. Сколько же им лет?
+# machine draft
+obj-item-paperwork-photocopy--desc = Ещё более беспорядочная куча фотокопий документов и бумаг. Они хоть скопировались в правильном порядке?
+# machine draft
+obj-item-pen--desc = Обычная ручка с чёрными чернилами.
+# machine draft
+obj-item-pen-blue--desc = Обычная ручка с синими чернилами.
+# machine draft
+obj-item-pen-charcoal--desc = Просто деревянная палочка со спрессованной золой на конце. Хоть писать может.
+# machine draft
+obj-item-pen-destroyer--desc = Ручка с бесконечно острым кончиком. Способна ударить в самое слабое место строения или робота и мгновенно его уничтожить. Людей тоже неплохо дырявит.
+# machine draft
+obj-item-pen-fountain--desc = Обычная перьевая ручка с корпусом под дерево. Ходят слухи, что она пишет в невесомости.
+# machine draft
+obj-item-pen-fountain-captain--desc = Дорогая перьевая ручка из дуба. Перо довольно острое.
+# machine draft
+obj-item-pen-fourcolor--desc = Шикарная четырёхцветная ручка, сейчас выбран чёрный.
+# machine draft
+obj-item-pen-invisible--desc = Маркер с невидимыми чернилами.
+# machine draft
+obj-item-pen-red--desc = Обычная ручка с красными чернилами.
+# machine draft
+obj-item-pen-red-security--desc = Ручка с красными чернилами, выдаваемая исключительно сотрудникам службы безопасности. На другом конце встроен голографический проектор для предъявления уведомлений об аресте.
+# machine draft
+obj-item-pen-screwdriver--desc = Ручка с выдвижным наконечником-отвёрткой. У этой жёлтый колпачок.
+# machine draft
+obj-item-pen-survival--desc = Последнее слово портативных технологий выживания: эта ручка создана как миниатюрная алмазная кирка. Наблюдатели очень ценят её за алмазную отделку.
+# machine draft
+obj-item-pestle--desc = Древний простой инструмент, которым вместе со ступкой измельчают предметы или выжимают из них сок.
+# machine draft
+obj-item-pet_carrier--desc = Большая бело-голубая переноска для животных. Хороша, чтобы носить <s>мясо повару</s> милых зверушек.
+# machine draft
+obj-item-pet_carrier-biopod--desc = Инопланетное устройство неописуемого назначения. Или переноска для питомцев.
+# machine draft
+obj-item-pet_carrier-small--desc = Маленькая переноска для миниатюрных животных.
+# machine draft
+obj-item-pet_carrier-small-mouse--desc = Маленькая переноска для миниатюрных животных. Эта, похоже, приготовлена для мыши.
+# machine draft
+obj-item-petri_dish--desc = С ней вы чувствуете себя очень культурным.
+# machine draft
+obj-item-petri_dish-oldstation--desc = В чашке виден заплесневелый кусок сэндвича. Возможно, он и помог бактериям так долго сохраниться.
+# machine draft
+obj-item-ph_booklet--desc = Брошюра с бумагой, пропитанной универсальным индикатором.
+# machine draft
+obj-item-ph_meter--desc = Электрод, соединённый с небольшой коробкой с платой, показывающей сведения о растворе. Можно переключить, чтобы выводить описание каждого реагента. На экране сейчас пусто.
+# machine draft
+obj-item-ph_paper--desc = Бумажка, меняющая цвет в зависимости от pH раствора.
+# machine draft
+obj-item-phone--desc = Если что-то когда-нибудь пойдёт не так...
+# machine draft
+obj-item-pickaxe-diamond--desc = Кирка с алмазным наконечником. Чрезвычайно хороша для разбивания каменных стен и копания земли.
+# machine draft
+obj-item-pickaxe-drill--desc = Электрический шахтёрский бур для особо тощих.
+# machine draft
+obj-item-pickaxe-drill-diamonddrill--desc = Ваш бур — тот, что пронзит небеса!
+# machine draft
+obj-item-pickaxe-drill-jackhammer--desc = Раскалывает камни звуковыми ударами.
+# machine draft
+obj-item-pickaxe-drill-jackhammer-demonic--desc = Раскалывает камни с нечеловеческой скоростью и к тому же доработан для боя.
+# machine draft
+obj-item-pickaxe-emergency--desc = Чтобы выкопать себя после жёсткой посадки.
+# machine draft
+obj-item-pickaxe-improvised--desc = Кирка из ножа и лома, смотанных изолентой. Как она не разваливается?
+# machine draft
+obj-item-pickaxe-mini--desc = Уменьшенная компактная версия обычной кирки.
+# machine draft
+obj-item-pickaxe-rusted--desc = Кирка, оставленная ржаветь.
+# machine draft
+obj-item-pickaxe-silver--desc = Посеребрённая кирка, копающая чуть быстрее стандартной.
+# machine draft
+obj-item-piggy_bank--desc = Вместилище для денег в форме свиньи из поркелана, хрю. <i>Не кидать.</i>
+# machine draft
+obj-item-piggy_bank-museum--desc = Копилка-талисман музея и его любимый казнокрад, известный тем, что переносит пожертвования между сменами, не платя налогов. Космическая налоговая его ненавидит.
+# machine draft
+obj-item-piggy_bank-vault--desc = Вместилище для денег в форме свиньи из поркелана, хранящее неприкосновенный запас станции между сменами, хрю. <i>Не кидать.</i>
+# machine draft
+obj-item-pillow--desc = Мягкая пушистая подушка. Ею можно кого-нибудь треснуть!
+# machine draft
+obj-item-pillow-clown--desc = Ой, гляньте на этого маленького клоуна!
+# machine draft
+obj-item-pillow-mime--desc = Ой, гляньте на этого маленького мима!
+# machine draft
+obj-item-pinata--desc = Корги из папье-маше с разными сладостями внутри; прежде чем разбить, его нужно установить.
+# machine draft
+obj-item-pinata-donk--desc = Корги из папье-маше с разной едой и игрушками внутри; прежде чем разбить, его нужно установить.
+# machine draft
+obj-item-pinata-syndie--desc = Корги из папье-маше с разными сладостями и взрывчаткой внутри; прежде чем разбить, его нужно установить.
+# machine draft
+obj-item-pinpointer--desc = Ручное следящее устройство, захватывающее определённые сигналы.
+# machine draft
+obj-item-pinpointer-crew--desc = Ручное следящее устройство, указывающее на датчики костюмов экипажа.
+# machine draft
+obj-item-pinpointer-material_sniffer--desc = Ручное следящее устройство, находящее листы стекла и железа.
+# machine draft
+obj-item-pinpointer-nuke-syndicate--desc = Ручное следящее устройство, захватывающее определённые сигналы. Настроено переключать режим слежения, как только обнаружит сигнал активации ядерного устройства.
+# machine draft
+obj-item-pinpointer-pair--desc = Ручное следящее устройство, захватывающее вторую половину своей пары.
+# machine draft
+obj-item-pinpointer-shuttle--desc = Ручное следящее устройство, находящее шаттл охотников за головами для быстрого побега.
+# machine draft
+obj-item-pinpointer-syndicate_cyborg--desc = Встроенное следящее устройство, переделанное для поиска живых оперативников Синдиката.
+# machine draft
+obj-item-pinpointer-vent--desc = Ручное следящее устройство. Находит ближайшие вентиляции и указывает на них. Правда, не очень надёжное.
+# machine draft
+obj-item-pipe--desc = Труба.
+# machine draft
+obj-item-pipe_dispenser--desc = Устройство для быстрой прокладки труб.
+# machine draft
+obj-item-pipe_dispenser-drone--desc = Быстрый раздатчик труб, встроенный в ваше шасси.
+# machine draft
+obj-item-pipe_meter--desc = Счётчик, который можно прикрутить к трубе ключом или привинтить к полу.
+# machine draft
+obj-item-pipe_painter--desc = Используется, как ни удивительно, для покраски труб.
+# machine draft
+obj-item-pitchfork--desc = Простой инструмент для перекидывания сена.
+# machine draft
+obj-item-plaque--desc = Пустая табличка; гравируйте на ней дорогой ручкой. Можно повесить на стену.
+# machine draft
+obj-item-plate--desc = Держит еду, мощно. Полезно для боевого духа, когда не приходится есть спагетти со стола.
+# machine draft
+obj-item-plate-iron--desc = Держит еду, мощно. Полезно для боевого духа, когда не приходится есть спагетти со стола. Сделана из прочного железа, а не из хрупкой керамики.
+# machine draft
+obj-item-plate-large--desc = Большое блюдо, сделанное для профессионального общепита, но ценимое также мукбангерами и прочими персонами внушительных размеров и веса.
+# machine draft
+obj-item-plate-small--desc = Маленькая тарелка, идеальная для закусок, десертов или модной современной кухни.
+# machine draft
+obj-item-plunger--desc = Это вантуз, чтобы вантузить.
+# machine draft
+obj-item-plunger-reinforced--desc = Это усиленный вантуз M. 7© для тяжёлых засоров.
+# machine draft
+obj-item-pneumatic_cannon--desc = Газовая пушка, способная стрелять любым заряженным в неё предметом.
+# machine draft
+obj-item-pneumatic_cannon-ghetto--desc = Газовая пушка, стреляющая предметами, собранная из подручных деталей.
+# machine draft
+obj-item-pneumatic_cannon-pie--desc = Для лучших результатов заряжайте кремовым тортом.
+# machine draft
+obj-item-poker_chip--desc = Маленькая пластиковая фишка для азартных игр. Хитрая замена, чтобы игроману казалось, будто проигрыши не настоящие.
+# machine draft
+obj-item-popsicle_stick--desc = На этой скромной палочке обычно держится мороженое, но сейчас она, похоже, освобождена от этой участи атланта.
+# machine draft
+obj-item-portable_wind_turbine--desc = Портативная ветровая турбина, способная заряжать прикреплённое энергетическое оружие, КПК и другие устройства. В качестве меры безопасности после небывалого числа ампутаций заряжает, только когда закреплена на спине / на полу.
+# machine draft
+obj-item-powersink--desc = Поглотитель энергии, высасывающий её из электросетей и превращающий в тепло. В высокоэнергетических системах обеспечьте короткие циклы работы и достаточное время на остывание.
+# machine draft
+obj-item-pressure_plate--desc = Электронное устройство, срабатывающее, когда на него наступают.
+# machine draft
+obj-item-pressure_plate-hologrid--desc = Мощный электронный входной порт для голокоробки, способный отпереть отсек хранения голосетки. Стоять на нём безопасно.
+# machine draft
+obj-item-prisoncube--desc = Пыльный куб с отпечатком гуманоида.
+# machine draft
+obj-item-producepad--desc = Это лёгкое приспособление служит маяком для телепортеров продукции, перенося сюда свежевыращенную еду.
+# machine draft
+obj-item-proteon_orb--desc = Жуткий полупрозрачный шар, кажущийся невероятно лёгким. По легендам, призывающие сферы создаются из осквернённых сфер прорицания. Поднесите его к уху — и услышите крики проклятых.
+# machine draft
+obj-item-punching_glove--desc = ПРИБЛИЖАЮТСЯ ХОНКИ
+# machine draft
+obj-item-pushbroom--desc = Это моя МЕТЛА! Можно орудовать одной рукой или упереть двумя и сметать предметы на ходу. Телескопическая ручка для компактного хранения.
+# machine draft
+obj-item-quantum_keycard--desc = Ключ-карта, способная привязаться к сигнатуре частиц квантовой площадки, чтобы другие квантовые площадки могли переносить туда, а не на свою пару.
+# machine draft
+obj-item-queen_bee--desc = Она царица пчёл, БЗЗ-БЗЗ!
+# machine draft
+obj-item-queen_promotion--desc = Введите это одному из своих взрослых отпрысков, чтобы возвысить её до преторианца!
+# machine draft
+obj-item-rag--desc = Надо полагать, чтобы вытирать беспорядок.
+# machine draft
+obj-item-raptor_dex--desc = Устройство для изучения лавалендских рапторов!
+# machine draft
+obj-item-raw_anomaly_core-bioscrambler--desc = Сырое ядро биоскремблерной аномалии, оно извивается.
+# machine draft
+obj-item-raw_anomaly_core-bluespace--desc = Сырое ядро блюспейс-аномалии, светящееся и полное потенциала.
+# machine draft
+obj-item-raw_anomaly_core-dimensional--desc = Сырое ядро пространственной аномалии, вибрирующее бесконечным потенциалом.
+# machine draft
+obj-item-raw_anomaly_core-ectoplasm--desc = Сырое ядро эктоплазменной аномалии. Оно хочет поделиться с вами своими тайнами.
+# machine draft
+obj-item-raw_anomaly_core-flux--desc = Сырое ядро флюкс-аномалии, слабо потрескивающее энергией.
+# machine draft
+obj-item-raw_anomaly_core-grav--desc = Сырое ядро гравитационной аномалии. Воздух словно тянется к нему.
+# machine draft
+obj-item-raw_anomaly_core-hallucination--desc = Сырое ядро галлюцинаторной аномалии, от него кружится голова.
+# machine draft
+obj-item-raw_anomaly_core-pyro--desc = Сырое ядро пироаномалии. Тёплое на ощупь.
+# machine draft
+obj-item-raw_anomaly_core-vortex--desc = Сырое ядро вортекс-аномалии. Тяжёлое на ощупь.
+# machine draft
+obj-item-raw_anomaly_core-weather--desc = Сырое ядро погодной аномалии. От него хочется дождливого дня.
+# machine draft
+obj-item-razor--desc = Новейшая и лучшая электробритва, рождённая наукой о бритье.
+# machine draft
+obj-item-razor-surgery--desc = Бритва медицинского класса. Её точные лезвия чисто бреют при подготовке к операции.
+# machine draft
+obj-item-rcd_ammo--desc = Сильно сжатая материя для УБС.
+# machine draft
+obj-item-rcd_upgrade--desc = Похоже, он пуст.
+# machine draft
+obj-item-rcd_upgrade-anti_interrupt--desc = Содержит улучшения, не позволяющие прервать строительство и разборку УБС.
+# machine draft
+obj-item-rcd_upgrade-cooling--desc = Содержит улучшения, позволяющие использовать УБС чаще.
+# machine draft
+obj-item-rcd_upgrade-frames--desc = Содержит чертежи каркасов машин и компьютеров.
+# machine draft
+obj-item-rcd_upgrade-furnishing--desc = Содержит чертежи стульев, табуретов, столов и стеклянных столов.
+# machine draft
+obj-item-rcd_upgrade-silo_link--desc = Содержит улучшение УБС для прямого подключения к силосу.
+# machine draft
+obj-item-rcd_upgrade-simple_circuits--desc = Содержит чертежи плат пожарного шлюза, воздушной и пожарной сигнализации, ЛКП и дрянных батарей.
+# machine draft
+obj-item-rcl--desc = Устройство для быстрой прокладки ёршиков для труб. Сбоку есть винты, открутив которые можно снять ёршики. Не использовать без изоляции!
+# machine draft
+obj-item-reactive_armor_shell--desc = Экспериментальный бронекостюм, ожидающий установки ядра аномалии.
+# machine draft
+obj-item-reflexhammer--desc = Молоточек с пластиковой головкой для проверки неврологических повреждений.
+# machine draft
+obj-item-resonator--desc = Ручное устройство, создающее небольшие энергетические поля, которые резонируют до детонации и дробят камень. При низком давлении наносит повышенный урон. Два режима: автоматическая и ручная детонация.
+# machine draft
+obj-item-resonator-upgraded--desc = Улучшенная версия резонатора: создаёт больше полей одновременно и не теряет в уроне при досрочном подрыве резонансного поля. Позволяет также ставить «резонансные матрицы», которые детонируют, когда по ним кто-то (или что-то) пройдёт.
+# machine draft
+obj-item-restraints-handcuffs--desc = Используйте, чтобы держать заключённых в узде.
+# machine draft
+obj-item-restraints-handcuffs-cable--desc = Похоже на связанные вместе кабели. Ими можно что-нибудь связать.
+# machine draft
+obj-item-restraints-handcuffs-cable-sinew--desc = Путы из длинных прядей плоти.
+# machine draft
+obj-item-restraints-handcuffs-cable-zipties--desc = Пластиковые одноразовые стяжки: временно связывают, но после использования уничтожаются.
+# machine draft
+obj-item-restraints-handcuffs-cable-zipties-fake--desc = Игрушечные стяжки для розыгрышей.
+# machine draft
+obj-item-restraints-handcuffs-cable-zipties-fake-used--desc = Пара сломанных игрушечных стяжек.
+# machine draft
+obj-item-restraints-handcuffs-cable-zipties-used--desc = Пара сломанных стяжек.
+# machine draft
+obj-item-restraints-handcuffs-cult--desc = Оковы, стягивающие запястья зловещей магией.
+# machine draft
+obj-item-restraints-handcuffs-energy--desc = Поле из твёрдого света, сковывающее руки.
+# machine draft
+obj-item-restraints-handcuffs-fake--desc = Игрушечные наручники для розыгрышей.
+# machine draft
+obj-item-restraints-legcuffs--desc = Используйте, чтобы держать заключённых в узде.
+# machine draft
+obj-item-restraints-legcuffs-beartrap--desc = Ловушка для ловли медведей и прочих тварей с ногами.
+# machine draft
+obj-item-restraints-legcuffs-beartrap-mega_arachnid--desc = Мега-арахниды обездвиживают ими добычу.
+# machine draft
+obj-item-restraints-legcuffs-bola--desc = Сковывающее устройство, которое бросают в цель. Достигнув цели, оно обматывается вокруг ног и мешает быстро двигаться.
+# machine draft
+obj-item-restraints-legcuffs-bola-cult--desc = Крепкая бола, связанная тёмной магией, благодаря которой она без вреда проходит сквозь культистов Нар'Си. Бросьте, чтобы сбить с ног и замедлить жертву.
+# machine draft
+obj-item-restraints-legcuffs-bola-energy--desc = Особая бола из твёрдого света, созданная, чтобы опутывать убегающих преступников и помогать при арестах.
+# machine draft
+obj-item-restraints-legcuffs-bola-gonbola--desc = Эй, если уж кому-то обнимать вас за ноги, пусть это будет вот этот малыш.
+# machine draft
+obj-item-restraints-legcuffs-bola-tactical--desc = Крепкая бола с длинной стальной цепью. Выглядит тяжёлой — достаточно, чтобы кого-нибудь свалить.
+# machine draft
+obj-item-restraints-legcuffs-goliath_tentacle--desc = Извивающееся щупальце, сдавливающее одну из ваших конечностей.
+# machine draft
+obj-item-resurrection_crystal--desc = Если этим кристаллом воспользуется кто-то, кто его держит, он даст ему второй шанс на жизнь в случае смерти.
+# machine draft
+obj-item-retractor--desc = Оттягивает всякое.
+# machine draft
+obj-item-retractor-advanced--desc = Нагромождение стержней и шестерёнок.
+# machine draft
+obj-item-retractor-alien--desc = Вы не уверены, что хотите, чтобы завесу приподняли.
+# machine draft
+obj-item-retractor-augment--desc = Микромеханический манипулятор для оттягивания всякого.
+# machine draft
+obj-item-retractor-cruel--desc = Помогает раскрывать тайны, которым лучше бы оставаться погребёнными.
+# machine draft
+obj-item-retractor-cruel-augment--desc = Извращённый микромеханический манипулятор для оттягивания плоти и жил.
+# machine draft
+obj-item-reverse_bear_trap--desc = Жуткие сомкнутые металлические челюсти, подключённые к кухонному таймеру и закреплённые навесным замком на головном зажиме. Чтобы надеть, ударьте им кого-нибудь.
+# machine draft
+obj-item-ritual_totem--desc = Деревянный тотем со странной резьбой.
+# machine draft
+obj-item-rod_of_asclepius--desc = Деревянный жезл длиной примерно с ваше предплечье, вокруг которого вырезана змея, вьющаяся вверх. Что-то в нём внушает вам ответственность и долг помогать другим.
+# machine draft
+obj-item-rolling_table_dock--desc = Сложенный столик на колёсах, который можно выдвинуть для обслуживания на ходу. После использования его нужно забрать или заменить.
+# machine draft
+obj-item-rollingpaper--desc = Тонкий листок бумаги для изготовления изысканного курева.
+# machine draft
+obj-item-roulette_wheel_beacon--desc = Одобренный N.T. маяк рулетки: бросьте его, и вам доставят рулетку в подарок.
+# machine draft
+obj-item-royale_implanter--desc = Незаметно вживляет людям импланты «Королевской битвы», готовя их бороться за жизнь на потеху платящей публике Синдиката. Импланты могут вызывать раздражение в месте установки.
+# machine draft
+obj-item-royale_remote--desc = Одноразовое устройство, активирующее все привязанные импланты «Королевской битвы» и начинающее шоу.
+# machine draft
+obj-item-rpd_upgrade--desc = Похоже, он пуст.
+# machine draft
+obj-item-rpd_upgrade-unwrench--desc = Добавляет в БРТ режим обратного гаечного ключа. Внимание: из-за урезания бюджета режим жёстко привязан к кнопке режима уничтожения.
+# machine draft
+obj-item-rsf--desc = Устройство для быстрой выдачи предметов обслуживания.
+# machine draft
+obj-item-rsf-cookiesynth--desc = Самозаряжающееся устройство для быстрой выдачи печенья.
+# machine draft
+obj-item-runic_vendor_scepter--desc = Этот скипетр позволяет призывать, толкать силой и взрывать рунные торговые автоматы. Вмещает до 3 зарядов, восстанавливаемых простым магическим направлением. Современный взгляд на старые заклинания геомантии.
+# machine draft
+obj-item-rupee--desc = Ваш восторг испаряется, когда вы понимаете, что это просто цветное стекло. Зачем кому-то копить эти штуки?
+# machine draft
+obj-item-rwd--desc = Устройство для быстрой укладки кабеля и сбора валяющихся обрезков.
+# machine draft
+obj-item-sales_tagger--desc = Сканер, позволяющий помечать обёрнутые предметы на продажу и делить прибыль с отделом снабжения.
+# machine draft
+obj-item-sbeacondrop--desc = Этикетка гласит: <i>Внимание: активация устройства отправит особый маяк в ваше местоположение</i>.
+# machine draft
+obj-item-sbeacondrop-bomb--desc = Этикетка гласит: <i>Внимание: активация устройства отправит мощную взрывчатку в ваше местоположение</i>.
+# machine draft
+obj-item-sbeacondrop-clownbomb--desc = Этикетка гласит: <i>Внимание: активация устройства отправит дурацкую взрывчатку в ваше местоположение</i>.
+# machine draft
+obj-item-sbeacondrop-emp--desc = Этикетка гласит: <i>Внимание: активация устройства отправит мощный электромагнитный прибор в ваше местоположение</i>.
+# machine draft
+obj-item-sbeacondrop-horse--desc = Этикетка гласит: <i>Внимание: активация устройства отправит живую лошадь в ваше местоположение.</i>
+# machine draft
+obj-item-sbeacondrop-powersink--desc = Этикетка гласит: <i>Внимание: активация устройства отправит прибор, высасывающий энергию, в ваше местоположение</i>.
+# machine draft
+obj-item-scalpel--desc = Режь, режь и ещё раз режь.
+# machine draft
+obj-item-scalpel-advanced--desc = Продвинутый скальпель, режущий с помощью лазерной технологии.
+# machine draft
+obj-item-scalpel-alien--desc = Сверкающий острый нож из серебристо-зелёного металла.
+# machine draft
+obj-item-scalpel-augment--desc = Сверхострое лезвие, прикреплённое прямо к вашей кости для повышенной точности.
+# machine draft
+obj-item-scalpel-cruel--desc = Я вспоминаю всякий раз, когда держу тебя. Мой прирождённый спутник...
+# machine draft
+obj-item-scalpel-cruel-augment--desc = Сверхострое лезвие, прикреплённое прямо к вашей кости для улучшенной вивисекции.
+# machine draft
+obj-item-scanner_wand--desc = Палочка для медицинского сканирования людей. Если вставить её в медицинский киоск, он сможет проверить здоровье пациента.
+# machine draft
+obj-item-scooter_frame--desc = Металлическая рама для сборки самоката. Похоже, понадобится железо, чтобы сделать колёса.
+# machine draft
+obj-item-screwdriver--desc = С ней можно накрутить что угодно.
+# machine draft
+obj-item-screwdriver-abductor--desc = Ультразвуковая отвёртка.
+# machine draft
+obj-item-screwdriver-caravan--desc = Прототип нового дизайна отвёртки; говорят, красная расцветка делает её быстрее.
+# machine draft
+obj-item-screwdriver-cyborg--desc = Мощная автоматическая отвёртка, созданная быть точной и быстрой.
+# machine draft
+obj-item-screwdriver-drone--desc = Отвёртка, встроенная в ваше шасси.
+# machine draft
+obj-item-screwdriver-power--desc = Простая ручная электродрель.
+# machine draft
+obj-item-scrying--desc = Сияющая сфера потусторонней энергии: держа её, вы видите и слышите за пределами возможностей смертных, а вглядываясь в неё, можете увидеть всю вселенную.
+# machine draft
+obj-item-scythe--desc = Острое изогнутое лезвие на длинной рукояти из фиброметалла: этим инструментом легко пожинать то, что посеял.
+# machine draft
+obj-item-secateurs--desc = Инструмент для срезания черенков с растений или изменения внешности подменов.
+# machine draft
+obj-item-secure_camera_console_pod--desc = Упакованная консоль камер для всех ваших ИИ-дел, запрограммированная работать только в спутнике ИИ.
+# machine draft
+obj-item-sensor_device--desc = Миниатюрное устройство, отслеживающее датчики костюмов по всей станции.
+# machine draft
+obj-item-sequence_scanner--desc = Ручной сканер для анализа генной последовательности на ходу. Используйте на ДНК-консоли, чтобы обновить внутреннюю базу данных.
+# machine draft
+obj-item-shadowcloak--desc = Делает вас невидимым на короткое время. Заряжается в темноте, даже когда активен.
+# machine draft
+obj-item-shadowcloak-weaker--desc = Делает вас почти невидимым для невооружённого глаза на короткое время. В темноте действует бесконечно, но заряжается только в неактивном состоянии.
+# machine draft
+obj-item-shard--desc = Мерзкого вида осколок стекла.
+# machine draft
+obj-item-shard-plasma--desc = Мерзкого вида осколок плазменного стекла.
+# machine draft
+obj-item-shard-plastitanium--desc = Мерзкого вида осколок плазменного стекла с добавлением титана.
+# machine draft
+obj-item-shard-titanium--desc = Мерзкого вида осколок стекла с добавлением титана.
+# machine draft
+obj-item-shared_storage--desc = Каким-то образом находится в двух местах одновременно.
+# machine draft
+obj-item-sharpener--desc = Брусок, делающий вещи острыми.
+# machine draft
+obj-item-sharpener-cult--desc = Брусок, наделённый тёмной магией. Острое оружие усиливается, если применить его на камне.
+# machine draft
+obj-item-sharpener-super--desc = Брусок, который сделает ваше оружие острее Эйнштейна на аддералле.
+# machine draft
+obj-item-shears--desc = Тяжёлые хирургические ножницы для чистого отделения конечности от пациента. Обязательно держите пациента неподвижно, чтобы закрепить и выровнять ножницы.
+# machine draft
+obj-item-shell--desc = Сборка корпуса, которую можно завершить отвёрткой.
+# machine draft
+obj-item-shield-adamantineshield--desc = Гигантский щит из цельного адамантия.
+# machine draft
+obj-item-shield-ballistic--desc = Тяжёлый щит для защиты от снарядов, слабее против ближнего боя.
+# machine draft
+obj-item-shield-buckler--desc = Средневековый деревянный баклер.
+# machine draft
+obj-item-shield-buckler-moonflower--desc = Баклер из лунного цветка, усиленного стальными накладками.
+# machine draft
+obj-item-shield-changeling--desc = Масса жёсткой костяной ткани. В щите всё ещё различимы пальцы, свившиеся в узор.
+# machine draft
+obj-item-shield-energy--desc = Щит из твёрдого света, способный отражать заблокированные энергетические снаряды и неплохо защищающий почти от всех прочих атак.
+# machine draft
+obj-item-shield-energy-advanced--desc = Щит из твёрдого света, способный отражать все энергетические снаряды и неплохо защищающий почти от всех прочих атак. Часто используется отрядами смерти Нанотрейзен.
+# machine draft
+obj-item-shield-energy-bananium--desc = Щит, останавливающий большинство атак ближнего боя и защищающий почти от всех энергетических снарядов; его можно бросить, чтобы противник поскользнулся.
+# machine draft
+obj-item-shield-improvised--desc = Грубый щит из нескольких листов железа, смотанных изолентой, не слишком прочный.
+# machine draft
+obj-item-shield-kite--desc = Защитите внутренние органы этим миндалевидным щитом.
+# machine draft
+obj-item-shield-mattress--desc = Обычный односпальный матрас, переделанный в самодельный щит.
+# machine draft
+obj-item-shield-mirror--desc = Печально известный щит сект Нар'Си, которым они сбивают с толку и дезориентируют врагов. Его края утяжелены для метания: он способен с противоестественной точностью вывести из строя нескольких противников.
+# machine draft
+obj-item-shield-riot--desc = Щит, хорошо защищающий торс владельца от тупых предметов, а от пуль и лазерных лучей — хуже.
+# machine draft
+obj-item-shield-riot-tele--desc = Продвинутый полицейский щит из лёгких материалов, складывающийся для удобного хранения.
+# machine draft
+obj-item-shield-roman--desc = С внутренней стороны надпись: <i>«Romanes venio domus»</i>.
+# machine draft
+obj-item-shield-roman-fake--desc = С внутренней стороны надпись: <i>«Romanes venio domus»</i>. Выглядит хлипковатым.
+# machine draft
+obj-item-ship_in_a_bottle--desc = Крошечный корабль внутри бутылки.
+# machine draft
+obj-item-shockpaddles--desc = Пара электродов с пластиковыми рукоятками и плоскими металлическими поверхностями для мощных электрических разрядов.
+# machine draft
+obj-item-shockpaddles-syndicate--desc = Пара электродов для оживления погибших оперативников. Способны пробивать броню и наносить в нападении мощные или выводящие из строя разряды.
+# machine draft
+obj-item-shockpaddles-syndicate-nanotrasen--desc = Пара электродов для оживления погибших бойцов ОБР. Способны пробивать броню и наносить в нападении мощные или выводящие из строя разряды.
+# machine draft
+obj-item-shovel--desc = Большой инструмент для копания и перемещения земли.
+# machine draft
+obj-item-shovel-giant_wrench--desc = Гигантский гаечный ключ, объявленный вне закона из-за множества происшествий с его участием.
+# machine draft
+obj-item-shovel-serrated--desc = Зловещий инструмент, рассекающий землю так же легко, как плоть. Дизайн выполнен по образцу древних лавалендских племенных узоров. Неорганическим существам он, похоже, вредит хуже. Кто знает почему.
+# machine draft
+obj-item-shovel-serrated-dull--desc = Древняя тупая костяная лопата со странным рисунком и отметинами. На вид довольно слабая, но есть ощущение, что она не так проста, как кажется...
+# machine draft
+obj-item-shovel-spade--desc = Маленький инструмент для копания и перемещения земли.
+# machine draft
+obj-item-shuttle_blueprints--desc = Чистый лист синтетической инженерной бумаги.
+# machine draft
+obj-item-shuttle_blueprints-borg--desc = Модуль для хранения чертежей одного или нескольких шаттлов.
+# machine draft
+obj-item-shuttle_blueprints-crude--desc = Это просто лист бумаги, густо покрытый то ли восковым мелком, то ли краской из баллончика.
+# machine draft
+obj-item-shuttle_curse--desc = Вы вглядываетесь в эту дымчатую сферу и видите ужасную участь, постигающую эвакуационный шаттл.{" "}
+# machine draft
+obj-item-shuttle_remote--desc = Пульт, чтобы отослать или вызвать шаттл.
+# machine draft
+obj-item-sign--desc = Пластиковая основа для вывески; рисунок меняется ручкой. Можно повесить на стену.
+# machine draft
+obj-item-singularityhammer--desc = Вершина технологий ближнего боя: этот молот использует силу миниатюрной сингулярности, нанося сокрушительные удары.
+# machine draft
+obj-item-skeleton_key--desc = Артефакт, обычно встречающийся в руках аборигенов Лаваленда, на который теперь у NT монополия.
+# machine draft
+obj-item-skillchip--desc = Этот биочип интегрируется с мозгом пользователя и даёт овладеть определённым навыком. Перед использованием проконсультируйтесь с сертифицированным нейрохирургом Нанотрейзен.
+# machine draft
+obj-item-skillchip-acrobatics--desc = Некогда передовой скилл-чип, дававший пользователю продвинутую, олимпийского уровня кинестетику для кувырков, вращений и совершенно ничего больше. Вскоре после выпуска его сняли с продажи, потому что пользователи нарушали целостность чипа чрезмерной акробатикой, вызывая смертельные сбои. Вот уж где «флоп» в «Фосбери-флопе»!
+# machine draft
+obj-item-skillchip-acrobatics-kiss--desc = Праздный эксперимент при разработке скилл-чипов привёл к этой катастрофе. Все причастные поклялись хранить тайну до смерти, но, похоже, кто-то выпустил эту ошибку в мир.
+# machine draft
+obj-item-skillchip-appraiser--desc = По меркам названий скилл-чипов это название донельзя отчаянное и говорящее само за себя.
+# machine draft
+obj-item-skillchip-basketweaving--desc = Подводное издание.
+# machine draft
+obj-item-skillchip-big_pointer--desc = Биочип, подробно описывающий разные приёмы, которыми исторические лидеры указывали на что-либо как настоящие боссы.
+# machine draft
+obj-item-skillchip-bonsai--desc = «Научитесь придавать живым изгородям и горшечным растениям новые формы. Издание третье».
+# machine draft
+obj-item-skillchip-chefs_kiss--desc = От этого скилл-чипа слегка пахнет яблочным пирогом, как мило. Перед использованием проконсультируйтесь с диетологом.
+# machine draft
+obj-item-skillchip-disk_verifier--desc = Скилл-чип с крошечным отпечатком диска ядерной аутентификации.
+# machine draft
+obj-item-skillchip-disposals--desc = Станьте бесстрашным утилизатором, отправляйте мусор точно по назначению.
+# machine draft
+obj-item-skillchip-drunken_brawler--desc = Разящий перегаром скилл-чип, который, говорят, улучшает боевые навыки в подпитии, будто это спасёт вас от цирроза печени.
+# machine draft
+obj-item-skillchip-job-chef--desc = От этого биочипа слегка пахнет чесноком, что странно для вещи, обычно засунутой в мозг пользователя. Перед использованием проконсультируйтесь с диетологом.
+# machine draft
+obj-item-skillchip-job-clown--desc = Этот биочип содержит несколько терабайт подозрительно религиозных, восхваляющих Хонкоматерь руководств по превращению воздушных шариков в дурацких зверушек.
+# machine draft
+obj-item-skillchip-job-detectives_taste--desc = Детектив «Энциклопедическое знание вкусов» v1.21
+# machine draft
+obj-item-skillchip-job-engineer--desc = Одобрено Поли.
+# machine draft
+obj-item-skillchip-job-janitor--desc = Станьте заклинателем клинботов.
+# machine draft
+obj-item-skillchip-job-miner--desc = Получите управление шахтёрскими ботами.
+# machine draft
+obj-item-skillchip-job-psychology--desc = Научитесь подчинять бездну своей воле.
+# machine draft
+obj-item-skillchip-job-roboticist--desc = Второй лучший друг робототехника.
+# machine draft
+obj-item-skillchip-light_remover--desc = Скилл-чип о безопасном выкручивании лампочек. Того, кто придумал это ужасное название, надо уволить.
+# machine draft
+obj-item-skillchip-master_angler--desc = Скилл-чип, доверху набитый энциклопедическими выдержками и фактами о рыбалке и рыбах.
+# machine draft
+obj-item-skillchip-matrix_taunt--desc = Разгоните, переопределите и перегрузите свою кинестетику, проприоцепцию и рефлексы на короткое время, чтобы автоматически уклоняться от выпущенных снарядов. Активируется насмешкой.
+# machine draft
+obj-item-skillchip-musical--desc = Старая копия мюзикла «Космическая станция 13», поставленного к 100-летию станции... Или это было 200-летие?
+# machine draft
+obj-item-skillchip-research_director--desc = Знание того, как решить древнюю загадку: что будет, если неостановимая сила встретит недвижимый объект.
+# machine draft
+obj-item-skillchip-sabrage--desc = Скилл-чип со слабым запахом алкоголя. Лучше всего использовать вместе с саблей или другим острым клинком.
+# machine draft
+obj-item-skillchip-self_surgery--desc = Скилл-чип со старыми протоколами медицинской подготовки Нанотрейзен, позволяющими оперировать самого себя. Этот, похоже, не в лучшем состоянии: из-за порчи данных пользоваться им, вероятно, несколько рискованно.
+# machine draft
+obj-item-skillchip-useless_adapter--desc = Йоу, дружище, мы слышали, ты любишь скилл-чипы, так что мы засунули скилл-чип в твой скилл-чип, чтобы ты мог... эээ...
+# machine draft
+obj-item-skillchip-wine_taster--desc = Wine.Is.Not.Equal, версия 5.
+# machine draft
+obj-item-skub--desc = Это скуб.
+# machine draft
+obj-item-sliced_pipe--desc = Две трубы половинного размера, сделанные из одной.
+# machine draft
+obj-item-slime_cookie-adamantine--desc = Полупрозрачный леденец в форме печенья. Удивительно тягучий.
+# machine draft
+obj-item-slime_cookie-black--desc = Чёрное как смоль печенье с призраком из глазури. Жуть!
+# machine draft
+obj-item-slime_cookie-blue--desc = Прозрачное голубое печенье. С него постоянно капает.
+# machine draft
+obj-item-slime_cookie-bluespace--desc = Белое печенье с зелёной глазурью. Его на удивление трудно удержать.
+# machine draft
+obj-item-slime_cookie-cerulean--desc = Лазурное печенье странных пропорций. Кажется, оно легко может развалиться.
+# machine draft
+obj-item-slime_cookie-darkblue--desc = Тёмно-синее печенье с узором в виде снежинки. Холодное на ощупь.
+# machine draft
+obj-item-slime_cookie-darkpurple--desc = Тёмно-фиолетовое печенье, воняющее плазмой.
+# machine draft
+obj-item-slime_cookie-gold--desc = Масляное золотистое печенье, скорее похожее на хлеб. Да сопутствует вам удача.
+# machine draft
+obj-item-slime_cookie-green--desc = Отвратительное зелёное печенье, сочащееся гноем. От одного взгляда на него становится дурно.
+# machine draft
+obj-item-slime_cookie-grey--desc = Сероватое прозрачное печенье. Наверное, питательное.
+# machine draft
+obj-item-slime_cookie-lightpink--desc = Светло-розовое печенье со знаком мира на глазури. Прелесть!
+# machine draft
+obj-item-slime_cookie-metal--desc = Блестящее серое печенье. Твёрдое на ощупь.
+# machine draft
+obj-item-slime_cookie-oil--desc = Маслянистое чёрное печенье, липнущее к рукам. Пахнет шоколадом.
+# machine draft
+obj-item-slime_cookie-orange--desc = Оранжевое печенье с огненным узором. Тёплое на ощупь.
+# machine draft
+obj-item-slime_cookie-pink--desc = Розовое печенье с сердечком из глазури. Ми-и-ило.
+# machine draft
+obj-item-slime_cookie-purple--desc = Фиолетовое печенье с узором в виде креста. Успокаивает.
+# machine draft
+obj-item-slime_cookie-pyrite--desc = Жёлтое печенье с радужной глазурью. Странно отражает свет.
+# machine draft
+obj-item-slime_cookie-red--desc = Красное печенье, сочащееся густой красной жидкостью. Вампирам может понравиться.
+# machine draft
+obj-item-slime_cookie-sepia--desc = Светло-коричневое печенье с узором в виде часов. Жуётся не сразу.
+# machine draft
+obj-item-slime_cookie-silver--desc = Тёплое хрустящее печенье, искрящееся на свету серебром. Чудесно пахнет.
+# machine draft
+obj-item-slime_cookie-yellow--desc = Жёлтое печенье с узором в виде молнии. Резиновая текстура.
+# machine draft
+obj-item-slime_extract--desc = Жижа, извлечённая из слайма. По легендам, такие обладают «магическими силами».
+# machine draft
+obj-item-slime_scanner--desc = Устройство, анализирующее внутренний состав слайма и измеряющее его показатели.
+# machine draft
+obj-item-slimecrossbeaker-autoinjector-peaceandlove--desc = Светло-розовый студенистый шар. От одного прикосновения слегка кружится голова.
+# machine draft
+obj-item-slimecrossbeaker-autoinjector-regenpack--desc = Странный комок сладко пахнущей полужидкости, которая, похоже, довольно легко прилипает к коже.
+# machine draft
+obj-item-slimecrossbeaker-autoinjector-slimejelly--desc = Шар из слаймового желе. Он, похоже, липнет к коже, но избегает других поверхностей.
+# machine draft
+obj-item-slimecrossbeaker-autoinjector-slimestimulant--desc = Пузырящаяся фиолетовая смесь, созданная лечить и ускорять движение.
+# machine draft
+obj-item-slimecrossbeaker-bloodpack--desc = Шар жидкой крови, каким-то образом не распадающийся.
+# machine draft
+obj-item-slimecrossbeaker-omnizine--desc = Желеобразный экстракт чистого омнизина.
+# machine draft
+obj-item-slimecrossbeaker-pax--desc = Маленький сгусток синтетического пакса.
+# machine draft
+obj-item-slimepotion--desc = Твёрдая, но студенистая капсула, выделенная слаймом, с загадочными веществами.
+# machine draft
+obj-item-slimepotion-enhancer--desc = Мощная химическая смесь, дающая слаймовому экстракту дополнительное использование.
+# machine draft
+obj-item-slimepotion-enhancer-max--desc = Чрезвычайно мощная химическая смесь, доводящая число использований слаймового экстракта до максимума.
+# machine draft
+obj-item-slimepotion-extract_cloner--desc = Более мощная версия зелья усиления экстракта, способная клонировать обычные слаймовые экстракты.
+# machine draft
+obj-item-slimepotion-fireproof--desc = Мощная химическая смесь, делающая любой предмет одежды огнеупорным. Три использования.
+# machine draft
+obj-item-slimepotion-genderchange--desc = Интересная химическая смесь, меняющая биологический пол того, на что её наносят. Нельзя применить к тому, что вовсе лишено пола.
+# machine draft
+obj-item-slimepotion-lavaproof--desc = Странная красноватая жижа, которая, говорят, отталкивает лаву, как воду, не снижая горючести. Два использования.
+# machine draft
+obj-item-slimepotion-lovepotion--desc = Розовая химическая смесь, якобы внушающая любовные чувства.
+# machine draft
+obj-item-slimepotion-peacepotion--desc = Светло-розовый раствор химикатов, пахнущий жидким миром. И солями ртути.
+# machine draft
+obj-item-slimepotion-renaming--desc = Зелье, позволяющее разумному существу изменить имя, которое оно подсознательно представляет миру.
+# machine draft
+obj-item-slimepotion-sentience--desc = Чудодейственная химическая смесь, дарующая живым существам человеческий разум.
+# machine draft
+obj-item-slimepotion-sentience-mining--desc = Может даровать разум шахтёрским ботам. Несовместима с улучшениями брони и ближнего боя шахтёрского бота и заменит их.
+# machine draft
+obj-item-slimepotion-sentience-nuclear--desc = Чудодейственная химическая смесь, дарующая живым существам человеческий разум. Доработана по технологиям Синдиката: также даёт цели внутренний радиоимплант и регистрирует её в системах идентификации.
+# machine draft
+obj-item-slimepotion-sentience-nuclear-dangerous_horse--desc = Чудодейственная химическая смесь, дарующая пони человеческий разум. Доработана по технологиям Синдиката: также даёт пони внутренний радиоимплант и регистрирует его в системах идентификации.
+# machine draft
+obj-item-slimepotion-slime-chargedstabilizer--desc = Чрезвычайно мощная химическая смесь, полностью прекращающая мутации слайма.
+# machine draft
+obj-item-slimepotion-slime-docility--desc = Мощная химическая смесь, устраняющая голод слайма, отчего он становится покорным и ручным.
+# machine draft
+obj-item-slimepotion-slime-mutator--desc = Мощная химическая смесь, повышающая шанс мутации слайма.
+# machine draft
+obj-item-slimepotion-slime-stabilizer--desc = Мощная химическая смесь, снижающая шанс мутации слайма.
+# machine draft
+obj-item-slimepotion-slime-steroid--desc = Мощная химическая смесь, из-за которой детёныш слайма даст больше экстракта.
+# machine draft
+obj-item-slimepotion-slime_reviver--desc = Настоянное на плазме и сжатом геле, оно возвращает мёртвых слаймов к жизни.
+# machine draft
+obj-item-slimepotion-slimeradio--desc = Странное химическое вещество, дающее проглотившему способность передавать и принимать подпространственные радиоволны.
+# machine draft
+obj-item-slimepotion-spaceproof--desc = Мощный химический герметик, делающий любой предмет одежды герметичным. Два использования.
+# machine draft
+obj-item-slimepotion-speed--desc = Мощная химическая смесь, убирающая замедление от любого предмета.
+# machine draft
+obj-item-slimepotion-transference--desc = Странное вещество на основе слайма, позволяющее перенести своё сознание в низшее существо.
+# machine draft
+obj-item-soap--desc = Дешёвый брусок мыла. Не пахнет.
+# machine draft
+obj-item-soap-deluxe--desc = Брусок мыла класса люкс от Вафельной корпорации. Пахнет роскошью высшего общества.
+# machine draft
+obj-item-soap-homemade--desc = Самодельный брусок мыла. Пахнет... ну....
+# machine draft
+obj-item-soap-nanotrasen--desc = Брусок усиленного мыла марки Нанотрейзен. Пахнет плазмой.
+# machine draft
+obj-item-soap-omega--desc = Самое передовое мыло, известное человечеству. Начало конца микробов.
+# machine draft
+obj-item-soap-syndie--desc = Не внушающий доверия брусок мыла из сильных химических веществ, быстрее растворяющих кровь.
+# machine draft
+obj-item-soil_sack-coir--desc = Мешок волокна тизиранского корня корта. Волокнистые корни компостируют, пока они не распадутся на отдельные волокна.{"\u000A"}{"\u000A"}Отличный источник пищи для грибов-сапротрофов, помогает удерживать воду в жарком климате Тизиры.
+# machine draft
+obj-item-soil_sack-gel--desc = Мешок сверхвпитывающих гелевых шариков космического века! Интересно, какой коммерческий смысл был бы возить их уже напитанными водой...
+# machine draft
+obj-item-soil_sack-rich--desc = Мешок жирной чёрной земли.{"\u000A"}Глядя на неё, вы чувствуете чуть большую связь с землёй.
+# machine draft
+obj-item-soil_sack-vermaculite--desc = Мешок вспученных минеральных гранул, которые можно использовать как субстрат без почвы.{"\u000A"}{"\u000A"}Вам нравится думать о нём как о мешке каменного попкорна, дающего корням дышать.
+# machine draft
+obj-item-soil_sack-worm--desc = Мешок вермикомпоста, он же копролиты червей.{"\u000A"}{"\u000A"}Этот навоз беспозвоночных содержит не только питательные вещества для растений и непереваренную органику, но и богатую флору полезных микроорганизмов.
+# machine draft
+obj-item-solar_assembly--desc = Набор для сборки солнечной панели: позволяет собрать солнечную панель или, с платой слежения, солнечный трекер.
+# machine draft
+obj-item-sord--desc = Эта штука настолько невыразимо дерьмовая, что вам даже держать её тяжело.
+# machine draft
+obj-item-soulscythe--desc = Старая реликвия ада, созданная дьяволами, чтобы утвердиться во главе ада над демонами. Становится сильнее, пока владеет могущественной душой.
+# machine draft
+obj-item-soulstone--desc = Фрагмент легендарного сокровища, известного просто как «Камень душ». Осколок всё ещё мерцает долей силы целого артефакта.
+# machine draft
+obj-item-soulstone-anybody-chaplain-sparring--desc = Темница для тех, кто проиграл божественную игру.
+# machine draft
+obj-item-sparkler--desc = Палочка, покрытая металлическим порошком и нитратом бария, горит с приятными искрами.
+# machine draft
+obj-item-sparring_contract--desc = Контракт для организации спаррингов. Чтобы начать, оба партнёра должны согласиться с условиями.
+# machine draft
+obj-item-spear--desc = Наспех собранное, но всё же смертоносное оружие древней конструкции.
+# machine draft
+obj-item-spear-bamboospear--desc = Наспех собранная бамбуковая палка с заострённым концом, готовая дырявить ничего не подозревающих людей.
+# machine draft
+obj-item-spear-bonespear--desc = Наспех собранное, но всё же смертоносное оружие. Вершина современных технологий.
+# machine draft
+obj-item-spear-dragonator--desc = Огромное копьё с несколькими лезвиями, созданное убивать крупные враждебные ксеноформы вроде космических драконов или тварей Индесайфереса. Можно запускать из баллисты.
+# machine draft
+obj-item-spear-dragonator_untreated--desc = Недоделанное копьё убийцы гигантов: чтобы выковать убийственное лезвие, металлы нужно бросить в лаву.
+# machine draft
+obj-item-spear-grey_tide--desc = Найдено после мятежа на оборонном аванпосте «Тета Эгида», где казавшийся бесконечным поток ассистентов нанёс тяжёлые потери военным силам Нанотрейзен.
+# machine draft
+obj-item-spear-military--desc = Палка с тупым на вид наконечником. Похоже, ею легко ломать кости.
+# machine draft
+obj-item-spear-pillow--desc = Похоже, кто-то примотал изолентой подушку для обнимания к длинному шесту, получив этакое тупое копьё.
+# machine draft
+obj-item-spear-skybulge--desc = Легендарная палка с очень острым концом. Поднимет вас в небеса!
+# machine draft
+obj-item-spellpacket-lightningbolt--desc = Немного птичьего корма, завёрнутого в потрескивающую электричеством ткань.
+# machine draft
+obj-item-spess_knife--desc = Дайте волю космической изобретательности у вас под пальцами. Он плавно меняет формы, раскрывая скрытые таланты, которые могут спасти положение. Кто знает, какие тайны таит это небесное орудие?
+# machine draft
+obj-item-staff--desc = Судя по всему, посох, которым пользуется волшебник.
+# machine draft
+obj-item-staff-broom--desc = Чтобы подметать и с хохотом улетать в ночь. Чёрный кот не прилагается.
+# machine draft
+obj-item-staff-stick--desc = Отличный инструмент, чтобы перетаскивать по стойке чужую выпивку.
+# machine draft
+obj-item-staff-tape--desc = Моток ленты, плотно закреплённый на палке.
+# machine draft
+obj-item-stamp--desc = Резиновый штамп для заверения важных документов.
+# machine draft
+obj-item-stamp-mod--desc = Мощный штамп, переключающийся между режимами «одобрено», «отклонено» и «аннулировано».
+# machine draft
+obj-item-station_charter--desc = Официальный документ, доверяющий капитану управление станцией и окружающим космосом.
+# machine draft
+obj-item-station_charter-banner--desc = Хитроумное устройство, чтобы заявлять права на небесные тела.
+# machine draft
+obj-item-statuebust--desc = Бесценный античный мраморный бюст из тех, чьё место в музее.
+# machine draft
+obj-item-statuebust-hippocratic--desc = Бюст знаменитого греческого врача Гиппократа Косского, которого часто называют отцом западной медицины.
+# machine draft
+obj-item-sticker--desc = Стикер с крепким клеем на обороте, приклеивается к вещам!
+# machine draft
+obj-item-sticker-purity_seal--desc = Присмотревшись, вы понимаете, что это массово производимый стикер. Надо полагать, важна лишь святость.
+# machine draft
+obj-item-sticker-rev--desc = Стикер FUCK THE SYSTEM, лучшей хардкор-панк-группы галактики.
+# machine draft
+obj-item-stock_block--desc = Биржевой блок. Стоит определённую сумму, исходя из продажи на рынке материалов. Отправьте его грузовым шаттлом, чтобы получить деньги.
+# machine draft
+obj-item-storm_staff--desc = Древний посох, добытый из останков Легиона. От его движения поднимается ветер.
+# machine draft
+obj-item-style_meter--desc = Прикрепите к очкам, чтобы установить в них систему стилометра. Вы получаете очки стиля за стильные действия и теряете их, сбиваясь со стиля. Стиль влияет на качество добычи: на хорошей серии вы добываете руду лучше. Отзывчивый HUD позволяет отражать лавалендские снаряды, ударяя по ним пустой рукой. Кроме того, при высоком стиле можно поменять предмет в руке на предмет в рюкзаке, <b>ударив</b> одним по другому.
+# machine draft
+obj-item-suit_sensor--desc = Та штуковина, которую медотсек всё просит вас переключить на «Маяк слежения». Чтобы работать, должна быть прикреплена к надетому костюму или платью.
+# machine draft
+obj-item-supplypod_beacon--desc = Устройство, которое можно связать с консолью экспресс-снабжения для точной доставки капсул снабжения.
+# machine draft
+obj-item-surgery_tray--desc = Медицинская тележка марки DeForest. Складная модель: колёса снизу можно убрать и использовать корпус как поднос.
+# machine draft
+obj-item-surgery_tray-full-morgue--desc = Хирургический поднос марки DeForest для моргов. Складная модель: колёса снизу можно выдвинуть и получить тележку.
+# machine draft
+obj-item-surgical_drapes--desc = Хирургические простыни марки Нанотрейзен обеспечивают наилучшую безопасность и защиту от инфекций.
+# machine draft
+obj-item-surgical_processor--desc = Устройство для сканирования и начала операций с диска или операционного компьютера.
+# machine draft
+obj-item-surgicaldrill--desc = Этим предметом можно сверлить. Всё просверкали?
+# machine draft
+obj-item-surgicaldrill-alien--desc = Возможно, инопланетные хирурги наконец нашли применение дрели.
+# machine draft
+obj-item-surgicaldrill-augment--desc = По сути, маленькая электродрель внутри вашей руки. Может пронзить небеса, а может и нет.
+# machine draft
+obj-item-surgicaldrill-cruel--desc = Какие тайны они хранят в этих жемчужинах...
+# machine draft
+obj-item-surgicaldrill-cruel-augment--desc = Тебе не скрыть от меня свои тайны...
+# machine draft
+obj-item-surprise_egg--desc = Шоколадное яйцо с кое-чем особенным внутри. Разверните и наслаждайтесь!
+# machine draft
+obj-item-survivalcapsule--desc = Аварийное убежище, хранящееся в кармане блюспейса.
+# machine draft
+obj-item-survivalcapsule-bathroom--desc = Обеспечивает жизненно важную экстренную помощь сотрудникам, которых приспичило на выезде.
+# machine draft
+obj-item-survivalcapsule-fishing--desc = Незаконно переделанная шахтёрская капсула с небольшим рыболовным местечком, связанным с каким-то дальним краем.
+# machine draft
+obj-item-survivalcapsule-luxury--desc = Непомерно дорогой люкс, хранящийся в кармане блюспейса.
+# machine draft
+obj-item-survivalcapsule-luxuryelite--desc = Роскошный бар в капсуле. Бармен необходим и не прилагается.
+# machine draft
+obj-item-swab--desc = Некоторые используют их для других целей.
+# machine draft
+obj-item-swapper--desc = Экспериментальное устройство, способное менять местами два объекта, переключая спины их частиц. Для работы нужно связать с другим устройством.
+# machine draft
+obj-item-switchblade--desc = Острый пружинный нож, который легко спрятать.
+# machine draft
+obj-item-syndicate_contacts--desc = Зловещий красный футляр с двумя блестящими чёрными контактными линзами.
+# machine draft
+obj-item-syndicate_teleporter--desc = Версия ручного телепортера Нанотрейзен, воссозданная обратной разработкой. Лишена продвинутых средств безопасности оригинала. На задней стороне виден трёхглавый змей.
+# machine draft
+obj-item-syndicatedetonator--desc = Ваша стандартная кнопка синхронизации бомб. Пятисекундная задержка во избежание «несчастных случаев».
+# machine draft
+obj-item-syndicrate_key--desc = Устройство со змеиной эмблемой, способное разделяться на два ключа. Им можно открыть один синдиящик.
+# machine draft
+obj-item-t_scanner--desc = Излучатель и сканер терагерцовых волн для обнаружения объектов под полом, например кабелей и труб.
+# machine draft
+obj-item-t_scanner-adv_mining_scanner--desc = Сканер, автоматически проверяющий окружающую породу на полезные минералы; им также можно предотвращать детонацию гибтонита. У этого увеличенная дальность.
+# machine draft
+obj-item-t_scanner-adv_mining_scanner-lesser--desc = Сканер, автоматически проверяющий окружающую породу на полезные минералы; им также можно предотвращать детонацию гибтонита.
+# machine draft
+obj-item-t_scanner-drone--desc = Т-лучевой сканер, встроенный в ваше шасси.
+# machine draft
+obj-item-table_clock--desc = Раздражающие часы, не дающие вам сойти с ума бессонными ночами.
+# machine draft
+obj-item-tail_pin--desc = Праздничный реквизит с официальным названием вроде «прицепи хвост корги». Не предназначен для применения на людях.
+# machine draft
+obj-item-tailclub--desc = Чтобы забивать ящеров до смерти их же хвостами.
+# machine draft
+obj-item-tank-internals-anesthetic--desc = Баллон с газовой смесью N2O/O2.
+# machine draft
+obj-item-tank-internals-anesthetic-pure--desc = Баллон с чистым N2O. На нём криво налеплена предупреждающая наклейка.
+# machine draft
+obj-item-tank-internals-emergency_oxygen--desc = Для чрезвычайных ситуаций. Кислорода в нём очень мало, так что берегите его до настоящей нужды.
+# machine draft
+obj-item-tank-internals-emergency_oxygen-engi-clown--desc = Для чрезвычайных ситуаций. Кислорода очень мало, зато с добавкой веселящего газа, так что берегите его до настоящей нужды.
+# machine draft
+obj-item-tank-internals-generic--desc = Обычный баллон для хранения и перевозки газов. Можно использовать для дыхания.
+# machine draft
+obj-item-tank-internals-oxygen--desc = Баллон с кислородом, этот — синий.
+# machine draft
+obj-item-tank-internals-oxygen-red--desc = Баллон с кислородом, этот — красный.
+# machine draft
+obj-item-tank-internals-oxygen-yellow--desc = Баллон с кислородом, этот — жёлтый.
+# machine draft
+obj-item-tank-internals-plasma--desc = Содержит опасную плазму. Не вдыхать. Внимание: крайне огнеопасно.
+# machine draft
+obj-item-tank-internals-plasmaman--desc = Баллон с газообразной плазмой, предназначенный специально для дыхания, особенно для плазменных форм жизни. Если вы не плазмамен, вам, вероятно, не стоит им пользоваться.
+# machine draft
+obj-item-tank-jetpack--desc = Баллон сжатого газа для передвижения в зонах невесомости. Обращаться осторожно.
+# machine draft
+obj-item-tank-jetpack-captain--desc = Компактный лёгкий реактивный ранец с большим запасом сжатого кислорода.
+# machine draft
+obj-item-tank-jetpack-carbondioxide--desc = Баллон сжатого углекислого газа для передвижения в зонах невесомости. Выкрашен в чёрный в знак того, что из него нельзя дышать.
+# machine draft
+obj-item-tank-jetpack-harness--desc = Лёгкая тактическая привязь для тех, кто не хочет таскать тяжесть обычных реактивных ранцев.
+# machine draft
+obj-item-tank-jetpack-improvised--desc = Реактивный ранец из двух воздушных баллонов, огнетушителя и кое-какого атмосферного оборудования. Вряд ли в него много влезет.
+# machine draft
+obj-item-tank-jetpack-security--desc = Баллон сжатого кислорода для передвижения сил безопасности в зонах невесомости.
+# machine draft
+obj-item-tank-jetpack-void--desc = Хорошо работает в пустоте.
+# machine draft
+obj-item-tape--desc = Магнитная лента, вмещающая до десяти минут записи на каждой стороне.
+# machine draft
+obj-item-tape-captains_log--desc = Пыльная старая кассета.
+# machine draft
+obj-item-tape-frozen--desc = Замёрзшая старая кассета. Холод отчасти сохранил запись.
+# machine draft
+obj-item-taperecorder--desc = Устройство, записывающее на кассеты и проигрывающее их. При воспроизведении автоматически переводит содержимое.
+# machine draft
+obj-item-target--desc = Мишень для стрельбы.
+# machine draft
+obj-item-target-alien--desc = Мишень для стрельбы, похожая на ксеноморфа.
+# machine draft
+obj-item-target-clown--desc = Мишень для стрельбы, похожая на никчёмного клоуна.
+# machine draft
+obj-item-target-syndicate--desc = Мишень для стрельбы, похожая на синдикатовское отребье.
+# machine draft
+obj-item-taster--desc = Пробует всё на вкус, чтобы вам не пришлось!
+# machine draft
+obj-item-tattoo_kit--desc = Набор со всем необходимым, чтобы проиграть спор или принять иное на редкость несмываемое решение.
+# machine draft
+obj-item-tcgcard_deck--desc = Стопка карт ККИ.
+# machine draft
+obj-item-teleport_rod--desc = Волшебный жезл, телепортирующий вас туда, куда вы его направите. Его использование вводит вас в нестабильное состояние: часть реагентов исчезает, а дальнейшие применения наносят урон, пока вы снова не стабилизируетесь.
+# machine draft
+obj-item-teleportation_scroll--desc = Свиток для перемещения.
+# machine draft
+obj-item-tether_anchor--desc = Усиленный якорь с креплением для троса. Многовековой инструмент для выхода в космос, спасший жизни бесчисленных инженеров.
+# machine draft
+obj-item-tgui_book--desc = Должно быть, одна из этих новомодных электронных книг.
+# machine draft
+obj-item-tgui_book-manual-dsm--desc = «Космическое руководство по диагностике и статистике психических расстройств», всеобъемлющая книга обо всех известных психических расстройствах. 35-е издание — хотя пора бы и обновить...
+# machine draft
+obj-item-tgui_book-manual-idc--desc = «Межпланетная классификация болезней», всеобъемлющая книга обо всех известных болезнях и недугах. 27-е издание — хотя пора бы и обновить...
+# machine draft
+obj-item-tgui_book-manual-infuser--desc = Целая книга о том, как не превратить себя в мутанта-муху.
+# machine draft
+obj-item-thermometer--desc = Термометр для измерения температуры чего-нибудь.
+# machine draft
+obj-item-throwing_star--desc = Древнее оружие, используемое по сей день благодаря тому, как легко оно застревает в частях тела жертвы.
+# machine draft
+obj-item-throwing_star-stamina--desc = Аэродинамический диск, созданный причинять мучительную боль, застряв в убегающей цели, и, будем надеяться, не нанося смертельного вреда.
+# machine draft
+obj-item-throwing_star-stamina-ninja--desc = Эволюция традиционного стального сюрикена, часто используемая неофитами Клана Паука. При броске или застревании внутренний излучатель энергии выпускает электромагнитный импульс.
+# machine draft
+obj-item-throwing_star-toy--desc = Аэродинамический диск с клейкой лентой, чтобы лепить на людей: хорош для розыгрышей и чтобы нарваться на смерть от службы безопасности.
+# machine draft
+obj-item-ticket_machine_ticket--desc = Талон с вашим местом в очереди к главе персонала. Сделан из запатентованной Нанотрейзен NanoPaper®. Хотя он твёрдый, его форма будто слегка мерцает. На ощупь (и на огонь) совсем как настоящий.
+# machine draft
+obj-item-tk_grab--desc = Магия
+# machine draft
+obj-item-tome--desc = Старый пыльный том с обтрёпанными краями и зловещего вида обложкой.
+# machine draft
+obj-item-toner--desc = Небольшой лёгкий картридж с тонером Nanotrasen ValueBrand. Подходит и к ксероксам, и к автомалярам.
+# machine draft
+obj-item-toner-extreme--desc = Зачем КОМУ-ТО может понадобиться СТОЛЬКО ТОНЕРА?
+# machine draft
+obj-item-toner-infinite--desc = ...теперь вы довольны?
+# machine draft
+obj-item-toner-large--desc = Увесистый картридж с тонером Nanotrasen ValueBrand. Подходит и к ксероксам, и к автомалярам.
+# machine draft
+obj-item-tourniquet--desc = Медицинское приспособление для остановки сильного кровотечения из конечности.
+# machine draft
+obj-item-trade_chip--desc = Через грузовую сеть станции связывается с поставщиком чёрного рынка, позволяя покупать новый вид ящика на консоли снабжения.
+# machine draft
+obj-item-training_toolbox--desc = Первый учебный ящик для инструментов для малышей марки AURUMILL. Цифровой дисплей на обороте считает нанесённые пользователем удары. Второй ящик продаётся отдельно!
+# machine draft
+obj-item-traitor_spraycan--desc = Этот баллончик наносит на область 3x3 крамольный узор с веществами подсознательного внушения. Грунтовки хватит лишь на одно финальное покрытие.
+# machine draft
+obj-item-transfer_valve--desc = Регулирует перетекание воздуха между двумя баллонами.
+# machine draft
+obj-item-trapdoor_kit--desc = Набор со всеми деталями для постройки люка-ловушки. Можно использовать только над открытым пространством.
+# machine draft
+obj-item-trapdoor_remote--desc = Небольшое устройство, связывающееся с контроллером люка-ловушки для удобного управления.
+# machine draft
+obj-item-trash--desc = Это мусор.
+# machine draft
+obj-item-trash-bee--desc = Неудивительно, что пчёлы вымирают, чудовище.
+# machine draft
+obj-item-trash-fleet_ration--desc = Во флоте ниан каждую обёртку бережно перерабатывают в новый материал. Здесь их чаще просто бросают на пол.
+# machine draft
+obj-item-trash-peanuts--desc = Этот тред — мусор!
+# machine draft
+obj-item-trash-popcorn-caramel--desc = Теперь это не сладкая закуска, а просто липкий пакет...
+# machine draft
+obj-item-trash-popcorn-salty--desc = Похоже, на дне пакета осталось лишь несколько крупинок соли...
+# machine draft
+obj-item-trash-ready_donk--desc = Донк съеден подчистую.
+# machine draft
+obj-item-trench_tool--desc = Многоцелевой инструмент, который всегда был вам нужен.
+# machine draft
+obj-item-tripwire_cable--desc = Бухта чрезвычайно толстого кабеля, выдерживающего огромную силу.
+# machine draft
+obj-item-tumor_shard--desc = Странный острый кристаллический осколок из необычной опухоли с Лаваленда.  Если вонзить его в труп элитной твари Лаваленда, она оживёт, при условии что душа ещё не покинула тело.  Ожившие элитные твари имеют лишь половину максимального здоровья, но безоговорочно преданы воскресившему.
+# machine draft
+obj-item-turbine_parts-compressor--desc = Установите в компрессор турбинного двигателя, чтобы повысить его производительность
+# machine draft
+obj-item-turbine_parts-rotor--desc = Установите в ротор турбинного двигателя, чтобы повысить его производительность
+# machine draft
+obj-item-turbine_parts-stator--desc = Установите в турбину турбинного двигателя, чтобы повысить его производительность
+# machine draft
+obj-item-undertile_circuit--desc = Панель для интегральной схемы. Чтобы работать, должна быть установлена под напольной плиткой.
+# machine draft
+obj-item-universal_scanner--desc = Устройство для проверки предметов по базе экспорта Нанотрейзен, назначения ценников или подготовки товара для пользовательского торгового автомата.
+# machine draft
+obj-item-upgradescroll--desc = Каким-то образом этот листок бумаги можно применить к предметам, делая их «лучше». Судя по всему, есть риск потерять предмет, если он уже «слишком хорош». <i>Всё это кажется таким произвольным...</i>
+# machine draft
+obj-item-upgradescroll-unlimited--desc = Каким-то образом этот листок бумаги можно применить к предметам, делая их «лучше». Этот свиток сделан из языков мёртвых бумажных волшебников, им можно пользоваться неограниченное число раз без всяких недостатков.
+# machine draft
+obj-item-uplink--desc = Простая портативная рация, связывающаяся с местными телекоммуникационными сетями.
+# machine draft
+obj-item-uplink-old--desc = Пыльная на вид рация.
+# machine draft
+obj-item-usb_cable--desc = Кабель для подключения интегральных схем ко всему, где есть USB-порт, например к компьютерам и машинам.
+# machine draft
+obj-item-v8_engine--desc = Прекрасно сохранившийся массивный двигатель V8 начала 2000-х. Похоже, остальной части машины не хватает. Сбоку крошечная этикетка.
+# machine draft
+obj-item-vacuum_item--desc = Это рабочая часть промышленного пылесоса, которого кто-то, к несчастью, наделил разумом.
+# machine draft
+obj-item-vape--desc = Изысканная и весьма утончённая электронная сигарета для изысканных и достойных джентльменов. Предупреждающая надпись гласит: «Внимание: не заправлять горючими материалами».
+# machine draft
+obj-item-veilrender--desc = Зловещий изогнутый клинок инопланетного происхождения, найденный в руинах огромного города.
+# machine draft
+obj-item-veilrender-honkrender--desc = Зловещий изогнутый клинок инопланетного происхождения, найденный в руинах огромного цирка.
+# machine draft
+obj-item-veilrender-honkrender-honkhulkrender--desc = Зловещий изогнутый клинок инопланетного происхождения, найденный в руинах огромного цирка. Этот сияет особым светом.
+# machine draft
+obj-item-veilrender-vealrender--desc = Зловещий изогнутый клинок инопланетного происхождения, найденный в руинах огромной фермы.
+# machine draft
+obj-item-vending_refill--desc = Тележка для пополнения торгового автомата.
+# machine draft
+obj-item-virgin_mary--desc = Маленький дешёвый образок с изображением Девы Марии.
+# machine draft
+obj-item-vorpalscythe--desc = Что посеешь, то и пожнёшь.
+# machine draft
+obj-item-warp_cube--desc = Загадочный синий куб.
+# machine draft
+obj-item-warp_cube-red--desc = Загадочный красный куб.
+# machine draft
+obj-item-warp_whistle--desc = Вызывает облако, которое подхватит вас и высадит в случайном месте станции.
+# machine draft
+obj-item-watcher_hatchling--desc = Новорождённый наблюдатель, судя по всему, не тронутый скверной Некрополя. Возможно, один из последних.
+# machine draft
+obj-item-watertank--desc = Ранцевый бак для воды марки S.U.N.S.H.I.N.E. с насадкой для полива растений.
+# machine draft
+obj-item-watertank-atmos--desc = Охлаждаемый ранцевый бак под давлением с насадкой огнетушителя, предназначенный для тушения пожаров. Переключается между огнетушителем, смоломётом и небольшим смоляным пеногенератором.
+# machine draft
+obj-item-watertank-janitor--desc = Ранцевый очиститель уборщика с насадкой для отмывания крови и граффити.
+# machine draft
+obj-item-watertank-pepperspray--desc = Лучшее средство подавления толпы: это устройство позволяет быстро и эффективно усмирять группы враждебных целей.
+# machine draft
+obj-item-weaponcrafting-giant_wrench--desc = Незаконные детали для создания гигантского подобия гаечного ключа, известного как «Большой шлепок».
+# machine draft
+obj-item-weaponcrafting-gunkit--desc = Это пустой контейнер из-под оружейных деталей! Зачем он вам?
+# machine draft
+obj-item-weaponcrafting-gunkit-beam_rifle--desc = Какие воспалённые умы породили этот ужасный конструктор? Создать каркас, обуздывающий странные энергии, что текут через Спинвард, ради столь чудовищных актов насилия?
+# machine draft
+obj-item-weaponcrafting-gunkit-ebow--desc = Крайне незаконный набор для переделки оружия, позволяющий превратить обычный протокинетический акселератор в почти точную копию энергетического арбалета. Почти как настоящий!
+# machine draft
+obj-item-weaponcrafting-gunkit-hellgun--desc = Возьмите прекрасно работающий лазерный пистолет. Искромсайте его начинку так, чтобы он грелся и злобствовал. Теперь у вас адски жгучий лазер. Вы чудовище.
+# machine draft
+obj-item-weaponcrafting-gunkit-ion--desc = Чемоданчик с оружейными деталями, нужными для превращения обычного лазерного пистолета в ионный карабин. Идеален против шкафчиков, к которым у вас нет доступа.
+# machine draft
+obj-item-weaponcrafting-gunkit-nuclear--desc = Чемоданчик с оружейными деталями, нужными для превращения обычного энергетического пистолета в улучшенный энергетический пистолет.
+# machine draft
+obj-item-weaponcrafting-gunkit-photon--desc = Чемоданчик с оружейными деталями, нужными для сборки фотонной пушки вокруг стабилизированной флюкс-аномалии. Мощь солнца в ваших ладонях.
+# machine draft
+obj-item-weaponcrafting-gunkit-sks--desc = Чемоданчик с оружейными деталями, нужными для сборки самозарядной винтовки Сахно СКС. Этих штук полно на всех мирах фронтира.
+# machine draft
+obj-item-weaponcrafting-gunkit-temperature--desc = Чемоданчик с оружейными деталями, нужными для превращения обычного энергетического пистолета в температурный. Незаменим на днях рождения и при истреблении коренного населения ящеролюдей.
+# machine draft
+obj-item-weaponcrafting-gunkit-tesla--desc = Чемоданчик с оружейными деталями, нужными для сборки тесла-пушки вокруг стабилизированной флюкс-аномалии. Обращаться с осторожностью.
+# machine draft
+obj-item-weaponcrafting-gunkit-xray--desc = Чемоданчик с оружейными деталями, нужными для превращения лазерного пистолета в рентгеновский лазер. Большинство деталей не направлять прямо в лицо.
+# machine draft
+obj-item-weaponcrafting-receiver--desc = Прототип модульной ствольной коробки и спускового механизма для огнестрельного оружия.
+# machine draft
+obj-item-weaponcrafting-stock--desc = Классический винтовочный приклад, он же рукоять, грубо вырезанный из дерева.
+# machine draft
+obj-item-weldingtool--desc = Сварочный инструмент стандартной модели, выданный Nanotrasen.
+# machine draft
+obj-item-weldingtool-abductor--desc = Инопланетный сварочный инструмент. Чем бы он ни заправлялся, топливо в нём не кончается.
+# machine draft
+obj-item-weldingtool-drone--desc = Сварочный инструмент, встроенный в ваш корпус.
+# machine draft
+obj-item-weldingtool-experimental--desc = Экспериментальный сварочный инструмент, сам вырабатывающий топливо и менее вредный для глаз.
+# machine draft
+obj-item-weldingtool-hugetank--desc = Улучшенный сварочный инструмент на основе промышленного.
+# machine draft
+obj-item-weldingtool-largetank--desc = Чуть более крупный сварочный инструмент с увеличенным баком.
+# machine draft
+obj-item-weldingtool-largetank-cyborg--desc = Улучшенный сварочный инструмент для роботизированных систем. Особый каркас удваивает скорость сварки.
+# machine draft
+obj-item-weldingtool-mini--desc = Миниатюрный сварочный инструмент на случай чрезвычайных ситуаций.
+# machine draft
+obj-item-wendigo_blood--desc = Бутылка вязкой красной жидкости... Вы ведь не собираетесь это пить, правда?
+# machine draft
+obj-item-wendigo_skull--desc = Окровавленный череп, сорванный с кровожадной твари. Пустые глазницы будто неотрывно следят за вами.
+# machine draft
+obj-item-wheelchair--desc = Сложенное инвалидное кресло, которое можно носить с собой.
+# machine draft
+obj-item-wheelchair-gold--desc = Сложенное блестящее инвалидное кресло, которое можно носить с собой.
+# machine draft
+obj-item-wirebrush--desc = Инструмент для тщательного счищения ржавчины со стен. Не для волос!
+# machine draft
+obj-item-wirecutters--desc = Это режет провода.
+# machine draft
+obj-item-wirecutters-abductor--desc = Чрезвычайно острые кусачки из серебристо-зелёного металла.
+# machine draft
+obj-item-wirecutters-caravan--desc = Прототип новой модели кусачек; говорят, с красной расцветкой они работают быстрее.
+# machine draft
+obj-item-wirecutters-cyborg--desc = Режут провода силой ЭЛЕКТРИЧЕСТВА. Быстрее обычных кусачек.
+# machine draft
+obj-item-wirecutters-drone--desc = Кусачки, встроенные в ваш корпус.
+# machine draft
+obj-item-wireprod--desc = Металлический прут с проволокой на одном конце, ждущий чего-нибудь острого.
+# machine draft
+obj-item-wisp_lantern--desc = Этот фонарь не даёт света, зато в нём живёт дружелюбный огонёк.
+# machine draft
+obj-item-wormhole_jaunter--desc = Одноразовое устройство на устаревшей технологии червоточин: с тех пор Nanotrasen обратила взор на блюспейс ради более точной телепортации. Путешествовать через создаваемые им червоточины, мягко говоря, неприятно.{"\u000A"}Благодаря доработкам Свободных големов это устройство можно носить на поясе для защиты от пропастей.
+# machine draft
+obj-item-wrench--desc = Гаечный ключ обычного применения. Можно найти у вас в руке.
+# machine draft
+obj-item-wrench-abductor--desc = Поляризованный гаечный ключ. Всё, что оказывается между губками, начинает вращаться.
+# machine draft
+obj-item-wrench-bolter--desc = Гаечный ключ, способный захватить болты шлюза и поднять их независимо от того, запитан ли шлюз.
+# machine draft
+obj-item-wrench-caravan--desc = Прототип новой модели гаечного ключа; говорят, с красной расцветкой он работает быстрее.
+# machine draft
+obj-item-wrench-combat--desc = Как обычный гаечный ключ, только круче. Можно найти на поле боя.
+# machine draft
+obj-item-wrench-cyborg--desc = Улучшенный роботизированный гаечный ключ с внутренней гидравликой. Вдвое быстрее ручного.
+# machine draft
+obj-item-wrench-drone--desc = Гаечный ключ, встроенный в ваш корпус.
+# machine draft
+obj-item-wrench-medical--desc = Медицинский гаечный ключ обычного (медицинского?) применения. Можно найти у вас в руке.
+# machine draft
+obj-item-xenos_claw--desc = Коготь ужасной твари.

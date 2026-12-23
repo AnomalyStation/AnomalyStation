@@ -77,3 +77,7 @@ mech-has-no-lights = у меха нет фар!
 no-power-for-lights = нет питания для света!
 # machine draft
 lights = свет { CASE($a1, "gen") }
+# machine draft
+it-looks-like-you-can-hit-the = Похоже, можно попасть прямо по пилоту, если целиться в центр или выше.
+# machine draft
+it-fully-encloses-its-occupants-protecti = Полностью закрывает тех, кто внутри, защищая их от атмосферы или её отсутствия.

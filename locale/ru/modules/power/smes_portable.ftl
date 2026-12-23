@@ -36,3 +36,5 @@ disconnect-from-first = сначала отключитесь от { CASE($a1, "
 no-connector = нет коннектора!
 # machine draft
 close-connector-panel = закройте панель разъёма!
+# machine draft
+it-should-be-onto-a-connector-port = Для работы нужно { $a1 } на коннекторный порт.

@@ -18,3 +18,5 @@ is-starting-to-heat-up = { CAPITALIZE(CASE($a1, "nom")) } начинает на�
 is-heating-up-dangerously-from-overuse = { CAPITALIZE(CASE($a1, "nom")) } опасно нагревается от перегрузки!
 # machine draft
 s-power-modulator-overloads-and-breaks = Модулятор мощности { CASE($a1, "gen") } перегружается и ломается.
+# machine draft
+you-adjust-the-restrictor-but-nothing-ha = Вы настраиваете ограничитель, но ничего не происходит — вероятно, он сломан.

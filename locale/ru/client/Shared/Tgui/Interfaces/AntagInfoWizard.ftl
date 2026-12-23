@@ -34,3 +34,11 @@ used-to-cast-most-spells-your-spellbook = Нужны для большинств
 remember-do-not-forget-to-prepare-your = Помните: не забудьте подготовить заклинания.
 # machine draft
 alternately-complete-the-grand-ritual-by = Либо завершите Великий ритуал, вызвав ритуальный круг в нескольких узлах силы.
+# machine draft
+you-must-complete-the-ritual-more-times = { $a1 ->
+    [one] Вам нужно провести ритуал ещё { $a1 } раз.
+    [few] Вам нужно провести ритуал ещё { $a1 } раза.
+   *[other] Вам нужно провести ритуал ещё { $a1 } раз.
+    }
+# machine draft
+your-next-ritual-location-is-the = Следующее место ритуала: { $a1 }.

@@ -36,3 +36,5 @@ feels-terrible = { CAPITALIZE(CASE($a1, "nom")) } ужасно себя чувс
 you-feel-it-unwise-to-eat-while = Вы считаете неразумным есть { CASE($a1, "acc") } во время операции.
 # machine draft
 the-only-thing-you-could-think-of = Единственное, что вам приходит в голову сделать с { CASE($a1, "ins") } сейчас, - скормить это { CASE($a2, "dat") }, но это кажется неправильным.
+# machine draft
+lived-in-and-homely-proven-to-work = Обжитое и уютное. Проверено в работе. Должно принести хорошую цену на рынке.

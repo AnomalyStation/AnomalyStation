@@ -8,3 +8,5 @@ one-participant-is-already-sparring = Один участник уже спар�
 youve-already-signed-one-side-of-the = Вы уже подписали одну сторону контракта.
 # machine draft
 you-will-need-to-get-your-sparring = Вам нужно будет заставить партнёра по спаррингу подписать снова на новых условиях, которые вы установили.
+# machine draft
+this-contract-refuses-to-be-signed-by = Этот договор отказывается быть подписанным столь низшим существом, как вы.

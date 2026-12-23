@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_goat_goat_subtypes;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class mob_living_basic_goat_pete : mob_living_basic_goat // Pete!
         object dot = await base.examine(user, __extra);
         area goat_area = get_area(this) as area;
         if ((Dm.num(bodytemperature) < T20C) || goat_area is area_station_service_kitchen_coldroom)
-            Dm.append(ref dot, span_notice(Dm.text("[] []n't seem to be too bothered about the cold.", p_They(), p_do()))); // special for pete
+            Dm.append(ref dot, span_notice(I18n.T(Tx.nt_seem_to_be_too_bothered_about, p_They(), p_do()))); // special for pete
         return dot;
     }
 }

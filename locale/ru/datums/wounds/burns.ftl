@@ -92,3 +92,15 @@ your = вас
 s = { CASE($a1, "gen") }
 # BandaStation: code/datums/wounds/burns.dm
 the-flesh-on-this-limb-has-several = На коже этой конечности выжжены причудливые символы, с углублениями по всей поверхности.
+# machine draft
+the-infection-on-the-remnants-of-s = Инфекция на остатках части тела { CASE($a1, "gen") } ({ $a2 }) тошнотворно шевелится и пузырится!
+# machine draft
+you-can-feel-the-infection-on-the = Вы чувствуете, как инфекция с остатков части тела ({ $a1 }) растекается по венам!
+# machine draft
+your-completely-locks-up-as-you-struggle = <b>Часть тела ({ $a1 }) полностью сковывает, пока вы боретесь с инфекцией за контроль над ней!</b>
+# machine draft
+you-suddenly-lose-all-sensation-of-the = <b>Вы внезапно перестаёте чувствовать гноящуюся инфекцию в части тела ({ $a1 })!</b>
+# machine draft
+you-can-barely-feel-your-again-and = Вы снова едва чувствуете часть тела ({ $a1 }), и вам приходится напрягаться, чтобы управлять ею!
+# machine draft
+the-infection-in-your-is-literally-dripp = <b>Инфекция в части тела ({ $a1 }) буквально капает с неё, вам ужасно плохо!</b>

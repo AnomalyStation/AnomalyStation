@@ -91,3 +91,5 @@ you-deliver-a-heavy-hit-to-s = Вы наносите сокрушительны�
         [neuter] их
         [plural] их
     }!
+# machine draft
+effortlessly-swats-aside-can-block-bulle = { CAPITALIZE(CASE($a1, "nom")) } без труда отмахивается от { CASE($a2, "gen") }! Пули отбиваются голыми руками!

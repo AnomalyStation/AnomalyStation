@@ -223,7 +223,7 @@ public partial class obj_structure_falsewall : obj_structure
     // tg: code/game/objects/structures/false_walls.dm:152
     public override object examine_descriptor(mob user = null)
     {
-        return "wall";
+        return I18n.T(Tx.wall);
     }
 
     //So you can't detect falsewalls by examine.

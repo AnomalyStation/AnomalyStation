@@ -54,3 +54,7 @@ reagent-analyzed-identified-as-and-added = Реагент проанализир
 analysis-complete = Анализ завершён.
 # machine draft
 reagent-processing-stopped = Обработка реагентов остановлена.
+# machine draft
+will-not-fit-into-the-sleeper-because-2 = { CAPITALIZE(CASE($a1, "nom")) } не поместится в спальную капсулу: мешают прикреплённые существа!
+# machine draft
+the-might-be-lethally-chambered-you-dont = Возможно, в { CASE($a1, "pre") } смертельный заряд! Вы не хотите никому навредить...

@@ -6528,3 +6528,853 @@ datum-design-zipties = Стяжки
     .ins = Стяжками
     .pre = Стяжках
     .gender = plural
+# machine draft
+datum-design-adv_capacitor--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-adv_grenade--desc = Улучшенная граната, которую можно подрывать несколько раз; лучше всего использовать с повторяющим воспламенителем.
+# machine draft
+datum-design-adv_matter_bin--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-adv_scanning--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-advmop--desc = Улучшенная швабра с большим внутренним резервуаром для воды или других чистящих средств.
+# machine draft
+datum-design-ai_cam_upgrade--desc = Программный пакет, позволяющий ИИ "слышать" через камеры, читая по губам.
+# machine draft
+datum-design-ai_power_transfer--desc = Программный пакет, позволяющий ИИ заряжать APC независимо от состояния подключения.
+# machine draft
+datum-design-aliencautery--desc = Улучшенный прижигатель, полученный по технологии абдукторов.
+# machine draft
+datum-design-aliencrowbar--desc = Улучшенный лом, полученный по технологии абдукторов.
+# machine draft
+datum-design-aliendrill--desc = Улучшенная дрель, полученная по технологии абдукторов.
+# machine draft
+datum-design-alienhemostat--desc = Улучшенный гемостат, полученный по технологии абдукторов.
+# machine draft
+datum-design-alienmultitool--desc = Улучшенный мультитул, полученный по технологии абдукторов.
+# machine draft
+datum-design-alienretractor--desc = Улучшенный ретрактор, полученный по технологии абдукторов.
+# machine draft
+datum-design-aliensaw--desc = Улучшенная хирургическая пила, полученная по технологии абдукторов.
+# machine draft
+datum-design-alienscalpel--desc = Улучшенный скальпель, полученный по технологии абдукторов.
+# machine draft
+datum-design-alienscrewdriver--desc = Улучшенная отвёртка, полученная по технологии абдукторов.
+# machine draft
+datum-design-alienwelder--desc = Улучшенный сварочный инструмент, полученный по технологии абдукторов.
+# machine draft
+datum-design-alienwirecutters--desc = Улучшенные кусачки, полученные по технологии абдукторов.
+# machine draft
+datum-design-alienwrench--desc = Улучшенный гаечный ключ, полученный по технологии абдукторов.
+# machine draft
+datum-design-alloy-alien--desc = Лист инопланетного сплава, воссозданного обратной разработкой.
+# machine draft
+datum-design-anomalous_fishing_hook--desc = Рыболовный крючок с гнездом для ядра аномалии. В зависимости от вставленного ядра может по-разному влиять на удочку или пойманную рыбу.
+# machine draft
+datum-design-anomaly_neutralizer--desc = Продвинутый инструмент, способный мгновенно нейтрализовать аномалии, созданный для поимки мимолётных отклонений, порождаемых двигателем. Также способен стабилизировать разломы реальности, вызванные еретиками или волшебниками.
+# machine draft
+datum-design-atmos_thermal--desc = Используется атмосферным техником для определения температуры воздуха.
+# machine draft
+datum-design-auto_reel--desc = Улучшенная леска на катушке, позволяющая ускорить рыбалку или невзначай подтянуть к себе посторонние предметы.
+# machine draft
+datum-design-bag_holding--desc = Металлический блок, готовый превратиться в бездонную сумку с помощью ядра блюспейс-аномалии.
+# machine draft
+datum-design-ballistic_shield--desc = Тяжёлый щит для защиты от снарядов, хуже держит удары в ближнем бою.
+# machine draft
+datum-design-basic_battery--desc = Базовая мегабатарея, вмещающая 1 МДж энергии.
+# machine draft
+datum-design-basic_capacitor--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-basic_cell--desc = Базовый элемент питания, вмещающий 10 кВт энергии.
+# machine draft
+datum-design-basic_matter_bin--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-basic_micro_laser--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-basic_scanning--desc = Деталь, используемая при сборке различных устройств.
+# machine draft
+datum-design-beacon--desc = Блюспейс-маяк слежения. На него могут наводиться телепортеры.
+# machine draft
+datum-design-beamrifle--desc = Набор для сборки оружия, созданного, чтобы покончить с врагами на экзистенциальном уровне. Какого хрена вы вообще можете это сделать?
+# machine draft
+datum-design-beanbag_slug-sec--desc = Патроны для дробовика с мешочком. Стреляют одним снарядом (мешочком с дробью). Не смертельны — по крайней мере, не очень.
+# machine draft
+datum-design-beartrap--desc = Ловушка для ловли космических медведей и прочих существ с ногами.
+# machine draft
+datum-design-bioelec_gen--desc = Компоненты, необходимые для превращения аквариума в биоэлектрический генератор.
+# machine draft
+datum-design-biopsy_tool--desc = Инструмент для взятия образцов тканей у организмов для цитологических исследований.
+# machine draft
+datum-design-blood_pack--desc = Служит для хранения крови для переливания. Должен быть присоединён к капельнице.
+# machine draft
+datum-design-bluespace_battery--desc = Мегабатарея, вмещающая 40 МДж энергии.
+# machine draft
+datum-design-bluespace_cell--desc = Батарея, вмещающая 400 КВт энергии.
+# machine draft
+datum-design-bluespace_crystal--desc = Маленький синий кристалл с мистическими свойствами.
+# machine draft
+datum-design-bluespace_fish_case--desc = Улучшенный футляр, удерживающий крупную рыбу в стазисе в компактном пространстве.
+# machine draft
+datum-design-bluespace_fish_tank--desc = Компоненты, необходимые для увеличения вместимости аквариума.
+# machine draft
+datum-design-bluespace_matter_bin--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-bluespace_pod--desc = Позволяет консоли экспресс-снабжения вызывать блюспейс-капсулу, значительно повышая безопасность пользователя.
+# machine draft
+datum-design-bluespace_reel--desc = Продвинутая катушка с леской, позволяющая дотянуться до дальних рыбных мест и других вещей, недоступных обычной леске.
+# machine draft
+datum-design-bluespacebeaker--desc = Блюспейс мензурка, работающая на экспериментальной блюспейс-технологии и кубинском элементе в сочетании с соединением Пита. Вмещает до 300 единиц.
+# machine draft
+datum-design-bluespacebodybag--desc = Блюспейс мешок для трупов на экспериментальной блюспейс-технологии. Вмещает множество тел и самых крупных существ.
+# machine draft
+datum-design-bluespacesyringe--desc = Продвинутый шприц, вмещающий 60 единиц химикатов
+# machine draft
+datum-design-blutrash--desc = Продвинутый мусорный мешок с блюспейс-свойствами; вмещает уйму мусора.
+# machine draft
+datum-design-bola_energy--desc = Специальная бола из твёрдого света, предназначенная для опутывания убегающих преступников и помощи при аресте.
+# machine draft
+datum-design-bolter_wrench--desc = Гаечный ключ, способный разболтировать шлюзы независимо от наличия питания.
+# machine draft
+datum-design-botpad_remote--desc = Позволяет управлять подключённой пусковой площадкой для ботов.
+# machine draft
+datum-design-bright_helmet--desc = Передовая технология освещения, применённая к пожарному шлему с промышленной фотохимической закалкой: эта каска защитит вас от суровых производственных опасностей.
+# machine draft
+datum-design-bs_rped--desc = Этот вариант RPED на блюспейс-технологии позволяет улучшать постройки на расстоянии, не снимая предварительно панель.
+# machine draft
+datum-design-buffer_upgrade--desc = Полировщик пола, который крепится на уборочную тележку.
+# machine draft
+datum-design-c38_flare--desc = Предназначен для быстрой перезарядки револьверов. Осветительные патроны выпускают концентрированный пучок частиц в цель, подсвечивая её для всех.
+# machine draft
+datum-design-c38_flare_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Осветительные патроны выпускают концентрированный пучок частиц в цель, подсвечивая её для всех.
+# machine draft
+datum-design-c38_hotshot--desc = Предназначен для быстрой перезарядки револьверов. Пули Hot Shot несут зажигательный заряд.
+# machine draft
+datum-design-c38_hotshot_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Пули Hot Shot несут зажигательный заряд.
+# machine draft
+datum-design-c38_iceblox--desc = Предназначен для быстрой перезарядки револьверов. Пули Iceblox несут криогенный заряд.
+# machine draft
+datum-design-c38_iceblox_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Пули Iceblox несут криогенный заряд.
+# machine draft
+datum-design-c38_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Оружие под патрон .38 намеренно менее мощное, но всё ещё весьма популярно у полиции, частных охранных фирм и организаций, не имеющих доступа к нелетальному энергетическому оружию. Сравнительно низкая пробивная сила помогает избежать повреждения обшивки на космических станциях и шаттлах.
+# machine draft
+datum-design-c38_rubber--desc = Предназначен для быстрой перезарядки револьверов. Резиновые пули отскакивают и менее летальны.
+# machine draft
+datum-design-c38_rubber_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Резиновые пули отскакивают и менее летальны.
+# machine draft
+datum-design-c38_trac--desc = Предназначен для быстрой перезарядки револьверов. Пули ТРЭК внедряют в тело цели имплант слежения. Сигнал импланта несовместим с телепортерами.
+# machine draft
+datum-design-c38_trac_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Пули ТРЭК внедряют в тело цели имплант слежения. Сигнал импланта несовместим с телепортерами.
+# machine draft
+datum-design-c38_true--desc = Предназначен для быстрой перезарядки револьверов. Пули на удивление точно рикошетят в новые цели и пробивают бронированную цель
+# machine draft
+datum-design-c38_true_mag--desc = Предназначен для тактической перезарядки боевой винтовки NT BR-38. Пули на удивление точно рикошетят в новые цели и пробивают бронированную цель
+# machine draft
+datum-design-card_reader--desc = Небольшой считыватель магнитных карт для устройств, принимающих и передающих голокредиты.
+# machine draft
+datum-design-cargo_express--desc = Используется для постройки консоли экспресс-снабжения — способа заказывать припасы у Центрального командования без медленного грузового шаттла.
+# machine draft
+datum-design-chem_pack--desc = Пластиковый пакет под давлением для внутривенного введения препаратов.
+# machine draft
+datum-design-circuit_multitool--desc = Мультитул для схем, позволяющий отмечать объекты и загружать их в схему.
+# machine draft
+datum-design-cleric_mace--desc = Булава, достойная клирика. Помогает обходить латную броню, но слишком громоздка для чего-то ещё.
+# machine draft
+datum-design-clusterbang_launcher--desc = Оружие, нарушающее Женевскую конвенцию со скорострельностью 3 выстрела в минуту.
+# machine draft
+datum-design-clusterbang_launcher_ammo--desc = Боеприпасы для гранатомёта SOB-3 Clusterbang
+# machine draft
+datum-design-cooldown_mod--desc = Устройство, уменьшающее перезарядку кинетического акселератора.
+# machine draft
+datum-design-crewpinpointer--desc = Позволяет отслеживать местоположение того, чьи датчики костюма переведены в режим маяка слежения.
+# machine draft
+datum-design-cryo_grenade--desc = Продвинутая граната, быстро охлаждающая своё содержимое при детонации.
+# machine draft
+datum-design-cyberimp_antidrop--desc = Этот кибернетический мозговой имплант позволяет принудительно сокращать мышцы кисти, чтобы не ронять предметы. Переключается подёргиванием уха.
+# machine draft
+datum-design-cyberimp_antistun--desc = Этот имплант автоматически возвращает вам контроль над центральной нервной системой, сокращая время бездействия при оглушении.
+# machine draft
+datum-design-cyberimp_breather--desc = Этот простой имплант добавляет разъём дыхательной трубки на спину, позволяя пользоваться дыхательным аппаратом без маски и защищая от удушения.
+# machine draft
+datum-design-cyberimp_connector--desc = Этот киберимплант добавляет порт на затылке, через который можно по желанию вынимать и вставлять скилл-чипы.
+# machine draft
+datum-design-cyberimp_diagnostic_hud--desc = Эти кибернетические глаза накладывают диагностический ИЛС на всё, что вы видите. Управляется вращением глаз.
+# machine draft
+datum-design-cyberimp_gloweyes--desc = Пара кибернетических глаз, способных испускать разноцветный свет
+# machine draft
+datum-design-cyberimp_herculean--desc = Этот гравитронный спинной интерфейс уменьшает влияние гравитации на тело, повышая атлетические показатели.
+# machine draft
+datum-design-cyberimp_medical_hud--desc = Эти кибернетические глаза накладывают медицинский ИЛС на всё, что вы видите. Управляется вращением глаз.
+# machine draft
+datum-design-cyberimp_nutriment--desc = Когда вы голодаете, этот имплант синтезирует и вводит в кровь немного питательных веществ.
+# machine draft
+datum-design-cyberimp_nutriment_plus--desc = Когда вы голодны, этот имплант синтезирует и вводит в кровь немного питательных веществ.
+# machine draft
+datum-design-cyberimp_reviver--desc = Этот имплант попытается привести вас в чувство, если вы потеряете сознание. Для слабонервных!
+# machine draft
+datum-design-cyberimp_security_hud--desc = Эти кибернетические глаза накладывают охранный ИЛС на всё, что вы видите. Управляется вращением глаз.
+# machine draft
+datum-design-cyberimp_surgery_brain--desc = Кибернетический мозговой имплант, открывающий доступ к продвинутым операциям.
+# machine draft
+datum-design-cyberimp_surgical--desc = Набор хирургических инструментов, скрытый за потайной панелью на руке пользователя.
+# machine draft
+datum-design-cyberimp_tacvisor--desc = Крутой визор IFF со встроенным светодиодным дисплеем. Может критически перегрузить префронтальную кору пользователя.
+# machine draft
+datum-design-cyberimp_thermals--desc = Эти кибернетические глаза дают тепловое зрение. Вертикальный зрачок в комплекте.
+# machine draft
+datum-design-cyberimp_thrusters--desc = Этот имплант позволяет использовать газ из окружающей среды или дыхательных баллонов для движения в невесомости.
+# machine draft
+datum-design-cyberimp_toolset--desc = Урезанная версия набора инструментов инженерного киборга, устанавливаемая на руку.
+# machine draft
+datum-design-cyberimp_welding--desc = Эти реактивные микрощитки защитят вас от сварки и вспышек, не загораживая обзор.
+# machine draft
+datum-design-cyberimp_xray--desc = Эти кибернетические глаза дают рентгеновское зрение. Моргать бесполезно.
+# machine draft
+datum-design-cybernetic_ears--desc = Базовая пара кибернетических ушей.
+# machine draft
+datum-design-cybernetic_ears-cat--desc = Базовая пара кибернетических кошачьих ушей
+# machine draft
+datum-design-cybernetic_ears_u--desc = Пара кибернетических ушей.
+# machine draft
+datum-design-cybernetic_ears_u-cat--desc = Пара кибернетических кошачьих ушей
+# machine draft
+datum-design-cybernetic_ears_volume--desc = Пара кибернетических ушей с регулировкой громкости
+# machine draft
+datum-design-cybernetic_ears_volume-cat--desc = Пара кибернетических кошачьих ушей с регулировкой громкости
+# machine draft
+datum-design-cybernetic_ears_whisper--desc = Пара кибернетических ушей, чувствительных к шёпоту.
+# machine draft
+datum-design-cybernetic_ears_whisper-cat--desc = Пара кибернетических кошачьих ушей, чувствительных к шёпоту
+# machine draft
+datum-design-cybernetic_ears_xray--desc = Пара кибернетических ушей, слышащих сквозь стены.
+# machine draft
+datum-design-cybernetic_ears_xray-cat--desc = Пара кибернетических кошачьих ушей, слышащих сквозь стены
+# machine draft
+datum-design-cybernetic_eyes--desc = Базовая пара кибернетических глаз.
+# machine draft
+datum-design-cybernetic_eyes-improved--desc = Пара кибернетических глаз.
+# machine draft
+datum-design-cybernetic_fangs--desc = Набор пластитановых клыков. Для тех случаев, когда хочется прокусить корпус корабля.
+# machine draft
+datum-design-cybernetic_fangs-cat--desc = Набор пластитановых клыков. Для тех случаев, когда хочется прогрызть корпус корабля: ням.
+# machine draft
+datum-design-cybernetic_heart--desc = Базовое кибернетическое сердце.
+# machine draft
+datum-design-cybernetic_heart-anomalock--desc = Передовое киберсердце, изначально созданное для отрядов смерти Nanotrasen, но позже рассекреченное для обычных исследований. Гальваническая технология позволяет сердцу удерживать тело на ногах в отчаянных обстоятельствах и перенаправляет энергию аномального потока, полностью защищая владельца от ударов током, а сердце — от электромагнитных импульсов. В качестве источника питания нужно очищенное ядро аномалии потока.
+# machine draft
+datum-design-cybernetic_heart-tier2--desc = Кибернетическое сердце.
+# machine draft
+datum-design-cybernetic_heart-tier3--desc = Улучшенное кибернетическое сердце.
+# machine draft
+datum-design-cybernetic_liver--desc = Базовая кибернетическая печень.
+# machine draft
+datum-design-cybernetic_liver-tier2--desc = Кибернетическая печень.
+# machine draft
+datum-design-cybernetic_liver-tier3--desc = Улучшенная кибернетическая печень.
+# machine draft
+datum-design-cybernetic_lungs--desc = Базовая пара кибернетических лёгких.
+# machine draft
+datum-design-cybernetic_lungs-tier2--desc = Пара кибернетических лёгких.
+# machine draft
+datum-design-cybernetic_lungs-tier3--desc = Пара улучшенных кибернетических лёгких.
+# machine draft
+datum-design-cybernetic_stomach--desc = Базовый кибернетический желудок.
+# machine draft
+datum-design-cybernetic_stomach-tier2--desc = Кибернетический желудок.
+# machine draft
+datum-design-cybernetic_stomach-tier3--desc = Улучшенный кибернетический желудок.
+# machine draft
+datum-design-damage_mod--desc = Устройство, позволяющее кинетическим акселераторам наносить больше урона.
+# machine draft
+datum-design-defibrillator--desc = Портативный дефибриллятор для реанимации недавно умерших членов экипажа.
+# machine draft
+datum-design-defibrillator_compact--desc = Компактный дефибриллятор, который можно носить на поясе.
+# machine draft
+datum-design-defibrillator_mount--desc = Настенная рама для дефибрилляторов, обеспечивающая простую сохранность.
+# machine draft
+datum-design-defibrillator_mount_charging--desc = Универсальная настенная рама для дефибрилляторов с зажимами под ID-замком и зарядными кабелями. Версия PENLITE также позволяет медленно подзаряжать батарею дефибриллятора.
+# machine draft
+datum-design-desynchronizer--desc = Устройство, способное рассинхронизировать пользователя с пространством-временем.
+# machine draft
+datum-design-diagnostic_hud--desc = ИЛС для анализа и поиска неисправностей в роботизированной технике.
+# machine draft
+datum-design-diagnostic_hud_night--desc = Улучшенная версия диагностического ИЛС, работающая и при отключении питания.
+# machine draft
+datum-design-diode_disk_healing--desc = Диск диода, исцеляющий живых существ. Вставляется в эмиттер.
+# machine draft
+datum-design-diode_disk_incendiary--desc = Высокоэнергетический зажигательный диск диода. Вставляется в эмиттер.
+# machine draft
+datum-design-diode_disk_magnetic--desc = Диск диода, поглощающий молекулы и притягивающий предметы. Вставляется в эмиттер.
+# machine draft
+datum-design-diode_disk_sanity--desc = Диск диода, успокаивающий суперматерию и угнетающий существ. Вставляется в эмиттер.
+# machine draft
+datum-design-diode_disk_stamina--desc = Диск диода, наносящий урон выносливости и исцеляющий кристалл суперматерии. Вставляется в эмиттер.
+# machine draft
+datum-design-dna_disk--desc = Производит дополнительные диски для хранения генетических данных.
+# machine draft
+datum-design-donkflechette--desc = Дробовой патрон с маленькими пластиковыми дротиками. Да-да, пластиковыми. Вы правда думаете, что пластик так уж страшен? Конечно, получить таким больно, но так ли велик будет урон? Решай сам, приятель, я тебе не мамочка. Я всего лишь компьютер.
+# machine draft
+datum-design-donksoft_refill--desc = Канистра пополнения для игрушечных автоматов Donksoft.
+# machine draft
+datum-design-dragnet_beacon--desc = Маяк, служащий точкой назначения телепортации для ловчих зарядов DRAGnet. Не забудьте сначала синхронизировать его с вашим DRAGnet!
+# machine draft
+datum-design-drill--desc = Твой бур пронзит каменные стены.
+# machine draft
+datum-design-drill_diamond--desc = Твой бур пронзит небеса!
+# machine draft
+datum-design-emergency_bed--desc = Портативная складная версия медицинской койки. Идеальна для парамедиков и случаев массового поражения!
+# machine draft
+datum-design-eng_gloves--desc = Перемудрённые инженерные перчатки с настроенными подпрограммами автоматического строительства, ускоряющие стройку.
+# machine draft
+datum-design-engine_goggles--desc = Очки, используемые инженерами. Режим мезонного сканера позволяет видеть сквозь стены основные очертания конструкций и рельефа при любом освещении. Режим Т-лучевого сканера позволяет видеть объекты под полом, например кабели и трубы.
+# machine draft
+datum-design-evidencebag--desc = Пустой пакет для улик.
+# machine draft
+datum-design-experi_scanner--desc = Экспериментальный сканер для сканирующих экспериментов.
+# machine draft
+datum-design-exwelder--desc = Экспериментальный сварочный аппарат, самостоятельно вырабатывающий топливо.
+# machine draft
+datum-design-femto_servo--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-fish_analyzer--desc = Анализатор для наблюдения за состоянием и чертами рыб.
+# machine draft
+datum-design-fish_genegun--desc = Устройство для введения и извлечения черт у рыб. Подходит и для большинства околоводных существ.
+# machine draft
+datum-design-fishing_gloves--desc = Пара перчаток, чтобы рыбачить без удочки и заодно тренировать атлетику.
+# machine draft
+datum-design-fishing_rod_tech--desc = Удочка со встроенным генератором, выдающим бесконечный запас наживки.
+# machine draft
+datum-design-flechette--desc = Дробовой патрон с маленькими металлическими дротиками. Проделывает множество дырочек и в мясе, и в кевларе. Отлично выворачивает внутренности наружу.
+# machine draft
+datum-design-flesh_reshapers--desc = Перекроите эти внешние черты!
+# machine draft
+datum-design-flora_gun--desc = Инструмент, испускающий контролируемое излучение, вызывающее мутации растительных клеток. Безвреден для прочей органики.
+# machine draft
+datum-design-forcefield_projector--desc = Устройство, проецирующее временные силовые поля, чтобы перекрыть участок.
+# machine draft
+datum-design-genescanner--desc = Удобный ручной анализатор для быстрого определения мутаций и сбора полной последовательности.
+# machine draft
+datum-design-geneshears--desc = Высокотехнологичные и высокоточные садовые ножницы, способные вырезать генетические черты из растения.
+# machine draft
+datum-design-golem_shell--desc = Позволяет изготовить оболочку голема.
+# machine draft
+datum-design-gravitygun--desc = Многорежимное устройство, выпускающее точечные блюспейс-гравитационные заряды, локально искажающие гравитацию. Для работы нужно ядро гравитационной аномалии.
+# machine draft
+datum-design-handdrill--desc = Маленькая ручная электродрель со сменными насадками: отвёрткой и болтовой.
+# machine draft
+datum-design-health_hud--desc = Индикатор, сканирующий людей в поле зрения и дающий точные данные о состоянии их здоровья.
+# machine draft
+datum-design-health_hud_night--desc = Продвинутый медицинский индикатор, позволяющий врачам находить пациентов в полной темноте.
+# machine draft
+datum-design-high_battery--desc = Мегабатарея, вмещающая 10 МДж энергии.
+# machine draft
+datum-design-high_cell--desc = Батарея, вмещающая 100 КВт энергии.
+# machine draft
+datum-design-high_micro_laser--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-holobarrier_jani--desc = Голографический проектор, создающий барьеры из твёрдого света «мокрый пол».
+# machine draft
+datum-design-holobarrier_med--desc = Голобарьеры PENLITE — устройство, останавливающее людей с опасными болезнями.
+# machine draft
+datum-design-holosign--desc = Голографический проектор, создающий различные предупреждающие знаки.
+# machine draft
+datum-design-holosign-bar--desc = Голографический проектор, размечающий места для сидения в барах.
+# machine draft
+datum-design-holosign-restaurant--desc = Голографический проектор, размечающий места для сидения в ресторанах.
+# machine draft
+datum-design-holosignatmos--desc = Голографический проектор, создающий голографические барьеры, не дающие меняться атмосферным условиям.
+# machine draft
+datum-design-holosignengi--desc = Голографический проектор, создающий голографические инженерные барьеры.
+# machine draft
+datum-design-holosignsec--desc = Голографический проектор, создающий голографические барьеры охраны.
+# machine draft
+datum-design-hyper_battery--desc = Мегабатарея, вмещающая 30 МДж энергии.
+# machine draft
+datum-design-hyper_cell--desc = Батарея, вмещающая 300 КВт энергии.
+# machine draft
+datum-design-hyperaccelerator--desc = Набор модификации для кинетических акселераторов, заставляющий их стрелять взрывными зарядами по площади, крушащими породу.
+# machine draft
+datum-design-hyperwave_filter--desc = Крошечное устройство, способное фильтровать и преобразовывать сверхмощные радиоволны.
+# machine draft
+datum-design-implant_beacon--desc = Стеклянный футляр с имплантом-маяком.
+# machine draft
+datum-design-implant_bluespace--desc = Стеклянный футляр с имплантом блокировки телепортации.
+# machine draft
+datum-design-implant_chem--desc = Стеклянный футляр с химическим имплантом.
+# machine draft
+datum-design-implant_exile--desc = Стеклянный футляр с имплантом изгнания.
+# machine draft
+datum-design-implant_sadtrombone--desc = Делает смерть забавной.
+# machine draft
+datum-design-implant_tracking--desc = Стеклянный футляр с имплантом слежения.
+# machine draft
+datum-design-implantcase--desc = Стеклянный футляр для хранения импланта.
+# machine draft
+datum-design-implanter--desc = Стерильный автоматический инжектор имплантов.
+# machine draft
+datum-design-incendiary_slug-sec--desc = Дробовые патроны. Стреляют одной пулей. Поджигают цель при попадании и оставляют в полёте огненный след. Очень неудобны для стрелка, но эффективны.
+# machine draft
+datum-design-inducer--desc = Электромагнитный индуктор мощности NT-75 способен беспроводно наводить электрический заряд в предмете, позволяя заряжать батареи, не вынимая их.
+# machine draft
+datum-design-inducerengi--desc = Электромагнитный индуктор мощности NT-75 способен беспроводно наводить электрический заряд в предмете, позволяя заряжать батареи, не вынимая их.
+# machine draft
+datum-design-inhaler--desc = Небольшое устройство для подачи коротких порций аэрозольных химикатов. Для работы нужен баллончик.
+# machine draft
+datum-design-inhaler_canister--desc = Маленький баллончик с аэрозольными реагентами для ингалятора.
+# machine draft
+datum-design-inspector--desc = Инспекционное устройство, выданное Центральным командованием. При включении проводит проверку по протоколам Nanotrasen, а затем печатает зашифрованный отчёт об обслуживании станции. Совершенно точно не вызывает у вас рак.
+# machine draft
+datum-design-integrated_circuit--desc = Основа всех схем. Вся схемотехника крепится на неё.
+# machine draft
+datum-design-intellicard--desc = Позволяет хранить ИИ и переносить их между системами или сетями.
+# machine draft
+datum-design-ioncarbine--desc = «Как разобрать киборга»: пушка.
+# machine draft
+datum-design-jackhammer--desc = По сути, ручной раскалыватель планет. Каменные стены в страхе дрожат, заслышав его.
+# machine draft
+datum-design-jawsoflife--desc = Небольшие компактные «челюсти жизни» со сменными разжимными и режущими губками.
+# machine draft
+datum-design-knight_armour--desc = Любимое одеяние королевского рыцаря. Любой дружелюбный человек может его отделать.
+# machine draft
+datum-design-knight_helmet--desc = Любимая шляпа королевского рыцаря. Если перевернуть, на самом деле это ведро.
+# machine draft
+datum-design-large_grenade--desc = Граната с увеличенной зоной поражения и более крупными ёмкостями.
+# machine draft
+datum-design-largecrossbow--desc = Набор для переделки прото-кинетического акселератора в энергетический арбалет, любимый отрядами проникновения Синдиката и охотниками на карпов.
+# machine draft
+datum-design-laserscalpel--desc = Лазерный скальпель для точных разрезов.
+# machine draft
+datum-design-lasershell--desc = Высокотехнологичный дробовой патрон с внутренним конденсатором и фокусирующим лазер кристаллом в гильзе. Им можно стрелять из обычных дробовиков почти без износа ствола. Кроме того, большинство целей покрывается жуткими ожогами.
+# machine draft
+datum-design-liberator_gun--desc = Дешёвый как грязь пистолет, напечатанный на 3D-принтере. Вмещает всего одну пулю и печально известен тем, что иногда взрывается в руках владельца.
+# machine draft
+datum-design-light_replacer--desc = Устройство для автоматической замены ламп. Пополняется исправными лампочками.
+# machine draft
+datum-design-light_replacer_blue--desc = Устройство для автоматической замены ламп на расстоянии. Пополняется исправными лампочками.
+# machine draft
+datum-design-limb_disk--desc = Содержит чертежи различных конечностей.
+# machine draft
+datum-design-limb_disk-cerulean--desc = Содержит чертежи рыбьих органов для выращивателя конечностей: рыбьи печень, жабры, желудок и большой хвост.
+# machine draft
+datum-design-limb_disk-ethereal--desc = Содержит чертежи органов эфириалов для выращивателя конечностей: язык и желудок эфириала.
+# machine draft
+datum-design-limb_disk-felinid--desc = Содержит чертежи органов фелинидов для выращивателя конечностей: уши, хвост и язык фелинида.
+# machine draft
+datum-design-limb_disk-lizard--desc = Содержит чертежи органов ящеров для выращивателя конечностей: язык и хвост ящера.
+# machine draft
+datum-design-limb_disk-plasmaman--desc = Содержит чертежи органов плазмаменов для выращивателя конечностей: язык, печень, желудок и лёгкие плазмамена.
+# machine draft
+datum-design-locator--desc = Используется для отслеживания переносных телепортационных маяков и целей с имплантами слежения.
+# machine draft
+datum-design-mag_autorifle--desc = Магазин на 20 патронов для устаревшей автоматической винтовки WT-550.
+# machine draft
+datum-design-mag_autorifle-ap_mag--desc = Бронебойный магазин на 20 патронов для устаревшей автоматической винтовки WT-550.
+# machine draft
+datum-design-mag_autorifle-ic_mag--desc = Бронебойный магазин на 20 патронов для устаревшей автоматической винтовки WT-550.
+# machine draft
+datum-design-magboots--desc = Магнитные ботинки, которые часто используют при выходах в открытый космос, чтобы надёжно оставаться на обшивке.
+# machine draft
+datum-design-manipulator_task_disk--desc = Производит дополнительные диски для хранения задач манипулятора.
+# machine draft
+datum-design-mauna_mug--desc = С этой потрясающей кружкой ваш кофе никогда не остынет!
+# machine draft
+datum-design-mech_carbine--desc = Позволяет изготовить карабин FNX-99 "Аид".
+# machine draft
+datum-design-mech_carbine_ammo--desc = Боеприпасы для карабина FNX-99 "Аид".
+# machine draft
+datum-design-mech_ccw_armor--desc = Навесной усилитель брони экзокостюма против ближнего боя.
+# machine draft
+datum-design-mech_diamond_drill--desc = Улучшенная версия стандартного бура.
+# machine draft
+datum-design-mech_disabler--desc = Позволяет изготовить усмиритель CH-DS.
+# machine draft
+datum-design-mech_emp_armor--desc = Навесной усилитель брони экзокостюма против энергии и ЭМИ. ВНИМАНИЕ: эта модернизация ослабляет нагруженные точки обшивки экзокостюма.
+# machine draft
+datum-design-mech_gravcatapult--desc = Гравитационная катапульта, устанавливаемая на экзокостюм.
+# machine draft
+datum-design-mech_grenade_launcher--desc = Позволяет изготовить гранатомёт SGL-6.
+# machine draft
+datum-design-mech_grenade_launcher_ammo--desc = Боеприпасы для гранатомёта SGL-6.
+# machine draft
+datum-design-mech_ion--desc = Позволяет изготовить тяжёлую ионную пушку MKIV.
+# machine draft
+datum-design-mech_laser--desc = Позволяет изготовить лазер CH-PS.
+# machine draft
+datum-design-mech_laser_heavy--desc = Позволяет изготовить лазерную пушку CH-LC.
+# machine draft
+datum-design-mech_lmg--desc = Оружие для боевых экзокостюмов. Стреляет быстрыми очередями по три выстрела.
+# machine draft
+datum-design-mech_lmg_ammo--desc = Боеприпасы для пулемёта Ultra AC 2
+# machine draft
+datum-design-mech_medical_beamgun--desc = Оборудование для медицинских экзокостюмов. Навесной проектор медицинских нанитов, лечащий пациентов сфокусированным лучом.
+# machine draft
+datum-design-mech_missile_rack--desc = Позволяет изготовить пробивную ракетную установку PEP-6.
+# machine draft
+datum-design-mech_missile_rack_ammo--desc = Боеприпасы для ракетной установки PEP-6.
+# machine draft
+datum-design-mech_plasma_cutter--desc = Устройство, стреляющее резонансными плазменными сгустками на огромной скорости. Заряды способны крошить камень и сносить прочные преграды.
+# machine draft
+datum-design-mech_proj_armor--desc = Навесной усилитель брони экзокостюма против дальнего боя.
+# machine draft
+datum-design-mech_rcd--desc = Устройство быстрого строительства, устанавливаемое на экзокостюм.
+# machine draft
+datum-design-mech_repair_droid--desc = Автоматический ремонтный дроид. БИП-БУП
+# machine draft
+datum-design-mech_scattershot--desc = Позволяет изготовить LBX AC 10.
+# machine draft
+datum-design-mech_scattershot_ammo--desc = Боеприпасы для оружия экзокостюма LBX AC 10.
+# machine draft
+datum-design-mech_sleeper--desc = Оборудование для медицинских экзокостюмов. Навесной слипер, стабилизирующий пациентов и способный вводить реагенты из запасов экзокостюма.
+# machine draft
+datum-design-mech_syringe_gun--desc = Оборудование для медицинских экзокостюмов. Химический синтезатор со шприцемётом. Реагенты внутри держатся в стазисе, так что реакций не происходит.
+# machine draft
+datum-design-mech_teleporter--desc = Модуль экзокостюма, позволяющий телепортироваться в любую точку в поле зрения.
+# machine draft
+datum-design-mech_tesla--desc = Позволяет изготовить тесла-пушку MKI.
+# machine draft
+datum-design-mech_thrusters--desc = Комплект двигателей для экзокостюмов. Создаёт тягу, выпуская газ из внутреннего баллона системы жизнеобеспечения.
+# machine draft
+datum-design-mech_wormhole_gen--desc = Модуль экзокостюма, позволяющий создавать небольшие квазистабильные червоточины.
+# machine draft
+datum-design-mecha_camera--desc = Прочная камера видеонаблюдения для работы на экзокостюмах.
+# machine draft
+datum-design-mecha_kineticgun--desc = Горный инструмент на экзокостюме, наносящий повышенный урон при низком давлении. Питание от бортового источника позволяет ему стрелять дальше ручной версии.
+# machine draft
+datum-design-mechanicalpinches--desc = Эти щипцы можно использовать и как ретрактор, и как гемостат.
+# machine draft
+datum-design-medibot_upgrade--desc = Автоматически повышает эффективность всех медботов, подключённых к исследовательской сети.
+# machine draft
+datum-design-medical_bed--desc = Койка из стерильных материалов, идеальная для медицины. Помощь пациентам или покатушки — годится для всего!
+# machine draft
+datum-design-medical_spray_bottle--desc = Обычный распылитель, создающий мелкий туман. Не путать с медицинским спреем.
+# machine draft
+datum-design-medigel--desc = Флакон-аппликатор медицинского геля для точного нанесения, с отвинчивающейся крышкой.
+# machine draft
+datum-design-mesons--desc = Используются инженерами и шахтёрами, чтобы видеть сквозь стены основные очертания конструкций и рельефа при любом освещении.
+# machine draft
+datum-design-micro_servo--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-miningsatchel_holding--desc = Шахтёрская сумка, вмещающая бесконечное количество руды.
+# machine draft
+datum-design-mmi--desc = Безобидное сокращение MMI, придуманное Воином, скрывает истинный ужас этого чудовища.
+# machine draft
+datum-design-mod_boots--desc = Ботинки модульного костюма разработки «Накамура Инжиниринг».
+# machine draft
+datum-design-mod_chestplate--desc = Нагрудник модульного костюма разработки «Накамура Инжиниринг».
+# machine draft
+datum-design-mod_gauntlets--desc = Перчатки модульного костюма разработки «Накамура Инжиниринг».
+# machine draft
+datum-design-mod_helmet--desc = Шлем модульного костюма разработки «Накамура Инжиниринг».
+# machine draft
+datum-design-mod_paint_kit--desc = Набор краски для модульных костюмов.
+# machine draft
+datum-design-mod_plating--desc = Внешняя обшивка МОД-костюма.
+# machine draft
+datum-design-mod_shell--desc = Каркас модульного костюма разработки «Накамура Инжиниринг».
+# machine draft
+datum-design-modlink_scryer--desc = Нашейное устройство, способное связываться с другим MODlink-совместимым устройством.
+# machine draft
+datum-design-nano_servo--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-night_vision_goggles--desc = Очки, позволяющие беспрепятственно видеть в темноте.
+# machine draft
+datum-design-noreactbeaker--desc = Криостазисная мензурка, позволяющая хранить химикаты без реакций. Вмещает до 50 единиц.
+# machine draft
+datum-design-normtrash--desc = Это мешок для мусора, в него кладут мусор.
+# machine draft
+datum-design-nuclear_gun--desc = Набор для энергетической винтовки с экспериментальным миниатюрным реактором.
+# machine draft
+datum-design-nv_sci_goggles--desc = Очки, позволяющие видеть в темноте и с одного взгляда распознавать химические соединения.
+# machine draft
+datum-design-nvgmesons--desc = Прототип мезонных сканеров с дополнительным датчиком, усиливающим видимый спектр и накладывающим его на UHD-дисплей.
+# machine draft
+datum-design-oven_tray--desc = Надо же что-нибудь туда засунуть!
+# machine draft
+datum-design-oxygen_tank--desc = Пустой кислородный баллон.
+# machine draft
+datum-design-paicard--desc = Можно активировать, чтобы получить ИИ-компаньона.
+# machine draft
+datum-design-paint_remover--desc = Удаляет пятна с пола и мало что ещё.
+# machine draft
+datum-design-paper_biscuit--desc = Бумажная печать-бисквит, в которую можно запечатать документы. После запечатывания открыть её можно только разломив; разлом необратим и оставляет её открытой навсегда. На самом деле это не печенье.
+# machine draft
+datum-design-paper_biscuit_confidential--desc = Бумажная печать-бисквит, в которую можно запечатать документы; эта используется для конфиденциальных документов Nanotrasen. После запечатывания открыть её можно только разломив; разлом необратим и оставляет её открытой навсегда. На самом деле это не печенье.
+# machine draft
+datum-design-pepperspray--desc = Производится UhangInc, служит для быстрого ослепления и сваливания противника. Напечатанные перцовые баллончики не содержат реагентов.
+# machine draft
+datum-design-perceptomatrix--desc = Этот шлем использует энергию галлюцинаций, чтобы защитить владельца от перцептивных аномалий. Для работы нужно ядро аномалии галлюцинаций.
+# machine draft
+datum-design-phasic_scanning--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-photon_cannon--desc = Набор для переделки в фотонную пушку — оружие, создающее недолговечное миниатюрное солнце. Формально освещает комнату, фактически ослепляет всех в ней. Для завершения нужно ядро аномалии потока.
+# machine draft
+datum-design-pico_servo--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-piercesyringe--desc = Шприц с алмазным наконечником, пробивающий броню при выстреле на большой скорости. Вмещает до 10 единиц.
+# machine draft
+datum-design-pin_explorer--desc = Этот боёк стреляет, только пока ты не на станции, честное слово, дружище!
+# machine draft
+datum-design-pin_mindshield--desc = Боёк службы безопасности, разрешающий стрельбу только пользователям с имплантом защиты разума.
+# machine draft
+datum-design-pin_testing--desc = Этот предохранительный боёк позволяет пользоваться оружием вблизи стрельбища.
+# machine draft
+datum-design-plasma_tank--desc = Пустой кислородный баллон.
+# machine draft
+datum-design-plasmacutter--desc = Им можно отрезать конечности ксеносам! Ну или, знаете, добывать всякое.
+# machine draft
+datum-design-plasmacutter_adv--desc = Это же продвинутый плазменный резак, боже мой.
+# machine draft
+datum-design-plasmarefiller--desc = Заправка для автоогнетушителя костюмов плазмаменов.
+# machine draft
+datum-design-plasticducky--desc = Классический дизайн Nanotrasen для недорогих игрушечных уточек для ванны. Не нужна модная резина от Waffle Corp., покупайте пластиковых уточек уже сегодня!
+# machine draft
+datum-design-pneumatic_seal--desc = Тяжёлая распорка для запечатывания шлюзов. Помогает не впускать тех, кому не хватает ловкости её снять.
+# machine draft
+datum-design-polymorph_belt--desc = Это устройство умеет сканировать и хранить ДНК других форм жизни и с её помощью превращать владельца. Для работы нужно ядро аномалии биоскрэмблера.
+# machine draft
+datum-design-portable_chem_mixer--desc = Переносное устройство, выдающее и смешивающее химикаты. Реагенты подаются в мензурках.
+# machine draft
+datum-design-portaseeder--desc = Для предприимчивого ботаника в дороге. Менее эффективен, чем стационарная модель: даёт по одному семени с растения.
+# machine draft
+datum-design-posibrain--desc = Последнее слово в искусственном интеллекте.
+# machine draft
+datum-design-posisphere--desc = Последнее слово в искусственном занудстве.
+# machine draft
+datum-design-producepad--desc = Это лёгкое приспособление служит маяком для телепортеров урожая, перенося сюда свежевыращенную еду.
+# machine draft
+datum-design-pyro_grenade--desc = Продвинутая граната, способная сама поджигать свою смесь.
+# machine draft
+datum-design-quadratic_capacitor--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-quadultra_micro_laser--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-quantum_keycard--desc = Служит для связывания квантовых площадок.
+# machine draft
+datum-design-range_mod--desc = Устройство, позволяющее кинетическим акселераторам стрелять дальше.
+# machine draft
+datum-design-rangedanalyzer--desc = Газоанализатор, работающий на большом расстоянии.
+# machine draft
+datum-design-rapidsyringe--desc = Пушка, стреляющая множеством шприцев.
+# machine draft
+datum-design-rcd_ammo--desc = Более компактный и эффективный способ пополнять РСУ новой материей.
+# machine draft
+datum-design-rcd_loaded--desc = Инструмент, позволяющий на ходу строить и разбирать стены, шлюзы и полы.
+# machine draft
+datum-design-rcd_upgrade-anti_interrupt--desc = Не даёт прервать постройку и разборку РСУ.
+# machine draft
+datum-design-rcd_upgrade-cooling--desc = Позволяет РСУ быстрее выполнять несколько действий одновременно.
+# machine draft
+datum-design-rcd_upgrade-frames--desc = Добавляет в РСУ чертежи рам компьютеров и машин.
+# machine draft
+datum-design-rcd_upgrade-furnishing--desc = Добавляет возможность обставлять помещения с помощью РСУ.
+# machine draft
+datum-design-rcd_upgrade-silo_link--desc = Позволяет РСУ брать материалы из рудного хранилища. Перед работой РСУ нужно связать с хранилищем мультитулом.
+# machine draft
+datum-design-rcd_upgrade-simple_circuits--desc = Добавляет возможность производить простые схемы с помощью РСУ.
+# machine draft
+datum-design-reactive_armour--desc = Экспериментальный бронекостюм, использующий вживлённое ядро аномалии для защиты владельца.
+# machine draft
+datum-design-rld_mini--desc = Инструмент, расставляющий переносные и напольные световые шары и химические фонарики.
+# machine draft
+datum-design-roastingstick--desc = Шампур для приготовления сосисок в экзотических печах.
+# machine draft
+datum-design-rolling_table--desc = Мы примотали изолентой колёса к низу стола. Это чёртова наука, ясно?
+# machine draft
+datum-design-rpd--desc = Инструмент, позволяющий быстро выдавать и убирать любые трубы.
+# machine draft
+datum-design-rpd_upgrade-unwrench--desc = Добавляет в RPD режим обратного ключа. Внимание: из-за урезания бюджета режим жёстко привязан к кнопке режима уничтожения.
+# machine draft
+datum-design-rped--desc = Специальный механический модуль для хранения, сортировки и установки стандартных деталей машин.
+# machine draft
+datum-design-rtd_loaded--desc = Инструмент, позволяющий на ходу укладывать и снимать напольную плитку.
+# machine draft
+datum-design-rubber_40mm--desc = Запустите резиновую шайбу прямо в голову ассистенту на большой скорости уже сегодня!
+# machine draft
+datum-design-rubbershot-sec--desc = Дробовые патроны с резиной. Выпускают облако дроби. Резиновые пули отскакивают и менее летальны.
+# machine draft
+datum-design-sci_goggles--desc = Очки с портативным анализатором, определяющим научную ценность предмета или компоненты машины.
+# machine draft
+datum-design-searingtool--desc = Служит для сращивания тканей. Или для высверливания тканей.
+# machine draft
+datum-design-seclite--desc = Надёжный фонарик службы безопасности.
+# machine draft
+datum-design-security_hud--desc = Индикатор, сканирующий людей в поле зрения и дающий точные данные об их ID-статусе.
+# machine draft
+datum-design-security_hud_night--desc = Индикатор, дающий данные об ID и зрение в полной темноте.
+# machine draft
+datum-design-shotgun_dart-sec--desc = Дробовые патроны-дротики. Стреляют одним снарядом (дротиком). Их можно наполнить химикатами, которые вводятся при попадании. Иначе очень слабы.
+# machine draft
+datum-design-shuttle_blueprints--desc = Набор чертежей, помогающих в постройке шаттлов.
+# machine draft
+datum-design-shuttle_remote--desc = Пульт, способный отправлять шаттлы или пытаться их пристыковать после привязки к навигационной консоли.
+# machine draft
+datum-design-space_furnace--desc = Тяжёлая печь, способная создать временный пузырь, удерживающий пригодный для дыхания воздух. Для работы нужно ядро пирокластической аномалии.
+# machine draft
+datum-design-spraybottle--desc = Распылитель с отвинчивающимся верхом.
+# machine draft
+datum-design-stabilized_hook--desc = Продвинутый рыболовный крючок, дающий лучший контроль над рыбой при подмотке.
+# machine draft
+datum-design-stasis_bag--desc = Одноразовый мешок для тел, стабилизирующий пациентов в критическом состоянии в полевых условиях. Сам мешок долго удерживать стазис не может и в конце концов развалится.
+# machine draft
+datum-design-stun_boomerang--desc = С помощью гравитодинамики обратного потока разворачивает собственную гравитацию обратно к метателю прямо в полёте. Действует также как электродубинка.
+# machine draft
+datum-design-stunrevolver--desc = Набор для высокотехнологичной пушки, стреляющей внутренними многоразовыми болтовыми картриджами из вращающегося барабана. Картриджи заряжаются в обычных зарядниках.
+# machine draft
+datum-design-subspace_amplifier--desc = Компактная микромашина, усиливающая слабые подпространственные передачи.
+# machine draft
+datum-design-subspace_analyzer--desc = Сложный анализатор, способный разбирать загадочные подпространственные длины волн.
+# machine draft
+datum-design-subspace_ansible--desc = Компактный модуль, способный улавливать внепространственную активность.
+# machine draft
+datum-design-subspace_crystal--desc = Сложный анализатор, способный разбирать загадочные подпространственные длины волн.
+# machine draft
+datum-design-subspace_transmitter--desc = Крупное оборудование для открытия окна в подпространственное измерение.
+# machine draft
+datum-design-subspace_treatment--desc = Компактная микромашина, способная растягивать гиперсжатые радиоволны.
+# machine draft
+datum-design-super_battery--desc = Мегабатарея, вмещающая 20 МДж энергии.
+# machine draft
+datum-design-super_capacitor--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-super_cell--desc = Батарея, вмещающая 200 КВт энергии.
+# machine draft
+datum-design-super_matter_bin--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-superresonator--desc = Улучшенная версия резонатора, позволяющая держать больше полей одновременно.
+# machine draft
+datum-design-suppressor--desc = Воссозданный глушитель, подходящий к большинству стрелкового оружия с резьбой на стволе.
+# machine draft
+datum-design-surgery-cortex_folding--desc = Хирургическая процедура, складывающая кору головного мозга в сложную складку, освобождая место для нестандартных нейронных структур.
+# machine draft
+datum-design-surgery-cortex_folding-mechanic--desc = Роботизированное улучшение, перепрограммирующее нейросеть пациента на откровенно зловещем языке программирования, освобождая место для нестандартных нейронных структур.
+# machine draft
+datum-design-surgery-cortex_imprint--desc = Хирургическая процедура, превращающая кору головного мозга в избыточную нейронную структуру, благодаря чему мозг может обходить повреждения от лёгких травм мозга.
+# machine draft
+datum-design-surgery-cortex_imprint-mechanic--desc = Хирургическая процедура, обновляющая операционную систему пациента до «последней версии», что бы это ни значило, благодаря чему мозг может обходить повреждения от лёгких травм мозга.
+# machine draft
+datum-design-surgery-ligament_hook--desc = Хирургическая процедура, перестраивающая соединения туловища с конечностями, так что оторванные конечности можно приставить вручную. Однако это ослабляет соединение, и оторвать их тоже легче.
+# machine draft
+datum-design-surgery-ligament_hook-mechanic--desc = Роботизированное улучшение, устанавливающее точки быстрого отсоединения, так что отсоединённые конечности можно приставить вручную. Однако это ослабляет соединение, и отсоединить их тоже легче.
+# machine draft
+datum-design-surgery-ligament_reinforcement--desc = Хирургическая процедура, добавляющая защитный каркас из ткани и кости вокруг соединений туловища с конечностями и предотвращающая расчленение. Однако нервные связи при этом легче прерываются, и вывести конечности из строя уроном проще.
+# machine draft
+datum-design-surgery-ligament_reinforcement-mechanic--desc = Хирургическая процедура, добавляющая на шасси пациента усиленные точки крепления конечностей и предотвращающая расчленение. Однако нервные связи при этом легче прерываются, и вывести конечности из строя уроном проще.
+# machine draft
+datum-design-surgery-muscled_veins--desc = Хирургическая процедура, добавляющая кровеносным сосудам мышечную оболочку, так что пациент может перекачивать кровь без сердца.
+# machine draft
+datum-design-surgery-muscled_veins-mechanic--desc = Роботизированное улучшение, добавляющее сложное дублирование гидравлики, так что пациент может перекачивать гидравлическую жидкость без двигателя.
+# machine draft
+datum-design-surgery-nerve_grounding--desc = Хирургическая процедура, заставляющая нервы пациента работать как громоотводы и защищающая его от ударов током.
+# machine draft
+datum-design-surgery-nerve_grounding-mechanic--desc = Роботизированное улучшение, устанавливающее в систему пациента-робота громоотводы и защищающее его от ударов током.
+# machine draft
+datum-design-surgery-nerve_splicing--desc = Хирургическая процедура, сращивающая нервы пациента и повышающая их устойчивость к оглушению.
+# machine draft
+datum-design-surgery-nerve_splicing-mechanic--desc = Роботизированное улучшение, обновляющее автоматические системы пациента-робота и повышающее их устойчивость к оглушению.
+# machine draft
+datum-design-surgery-tend_wounds_combo--desc = Альтернативная обработка ран, лечащая одновременно ушибы и ожоги, хотя и менее эффективно, чем раздельные операции.
+# machine draft
+datum-design-surgery-tend_wounds_combo-upgrade-femto--desc = Венец обработки ран: лечит ушибы и ожоги одновременно и быстрее раздельных операций.
+# machine draft
+datum-design-surgery-tend_wounds_upgrade--desc = Повышает эффективность отдельных операций по обработке ран.
+# machine draft
+datum-design-surgery-vein_threading--desc = Хирургическая процедура, резко уменьшающая потерю крови при травме.
+# machine draft
+datum-design-surgery-vein_threading-mechanic--desc = Роботизированное улучшение, резко уменьшающее потерю гидравлической жидкости при повреждении.
+# machine draft
+datum-design-swapper--desc = Экспериментальное устройство, меняющее местами два объекта переключением значений спина их частиц. Для работы нужно связать с другим устройством.
+# machine draft
+datum-design-synthetic_flash--desc = Когда возникает проблема, решение — НАУКА.
+# machine draft
+datum-design-tear_gas_40mm--desc = Нужно подавить бунт или прижать этих чёртовых космических хиппи в их раздолбанном космическом караване? У нас есть граната для вас!
+# machine draft
+datum-design-tech_disk--desc = Производит дополнительные диски для хранения технологических данных.
+# machine draft
+datum-design-techshell--desc = Высокотехнологичный дробовой патрон, из которого можно собрать более продвинутые патроны с уникальными эффектами. Сам по себе ничего не делает.
+# machine draft
+datum-design-tele_shield--desc = Продвинутый противоударный щит из лёгких материалов, складывающийся для удобного хранения.
+# machine draft
+datum-design-telesci_gps--desc = Маленькая штуковина, способная постоянно отслеживать своё положение.
+# machine draft
+datum-design-temp_gun--desc = Пушка, стреляющая этими самыми температурными энергопулями, чтобы менять температуру.
+# machine draft
+datum-design-tray_goggles--desc = Используются инженерами, чтобы видеть объекты под полом, например кабели и трубы.
+# machine draft
+datum-design-trigger_guard_mod--desc = Устройство, позволяющее пользоваться кинетическими акселераторами любому организму.
+# machine draft
+datum-design-triphasic_scanning--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-turbine_part_compressor--desc = Лопатка компрессора базового уровня.
+# machine draft
+datum-design-turbine_part_rotor--desc = Вал ротора базового уровня.
+# machine draft
+datum-design-turbine_part_stator--desc = Статор базового уровня.
+# machine draft
+datum-design-ultra_micro_laser--desc = Стандартная деталь, используемая при постройке различных устройств.
+# machine draft
+datum-design-unique_modkit-bounty--desc = Устройство, благодаря которому кинетический акселератор навсегда набирает урон против тех видов существ, которых им убивают.
+# machine draft
+datum-design-unique_modkit-offensive_turf_aoe--desc = Устройство, заставляющее кинетические акселераторы стрелять взрывными зарядами по площади, крушащими породу и ранящими существ.
+# machine draft
+datum-design-unique_modkit-rapid_repeater--desc = Устройство, сильно сокращающее перезарядку кинетического акселератора при попадании по живой цели или породе, но сильно увеличивающее базовую перезарядку.
+# machine draft
+datum-design-unique_modkit-resonator_blast--desc = Устройство, заставляющее кинетические акселераторы выпускать заряды, оставляющие и подрывающие резонаторные взрывы.
+# machine draft
+datum-design-universal_scanner--desc = Многофункциональный сканер: экспорт, продажи и ценники для автоматов.
+# machine draft
+datum-design-usb_cable--desc = Кабель, позволяющий некоторым корпусам подключаться к ближайшим компьютерам и машинам.
+# machine draft
+datum-design-vacuum_upgrade--desc = Пылесос, который крепится на уборочную тележку.
+# machine draft
+datum-design-vitals_monitor--desc = Настенный компьютер, показывающий жизненные показатели пациента поблизости. Связывается со стазисными койками, операционными столами и другими машинами, где лежат пациенты, например криокамерами, слиперами и прочими.
+# machine draft
+datum-design-vitals_monitor-advanced--desc = Обновлённый монитор показателей, сканирующий пациента подробнее, чем базовый.
+# machine draft
+datum-design-water_recycler--desc = Маленький гидростатический регенератор: забирает влагу из воздуха и возвращает её в источник.
+# machine draft
+datum-design-welding_goggles--desc = Защищают глаза от ярких вспышек; одобрено ассоциацией безумных учёных.
+# machine draft
+datum-design-welding_mask--desc = Противогаз со встроенными сварочными очками и лицевым щитком. Похож на череп — явно придуман задротом.
+# machine draft
+datum-design-wirebrush--desc = Инструмент для удаления ржавчины со стен.
+# machine draft
+datum-design-wiremod_shell-airlock--desc = Дверной корпус, который после сборки нельзя передвинуть.
+# machine draft
+datum-design-wiremod_shell-assembly--desc = Корпус-сборка, который можно присоединять к проводам и другим сборкам.
+# machine draft
+datum-design-wiremod_shell-bci--desc = Имплант, помещаемый в голову пользователя, чтобы управлять схемами с помощью мозга.
+# machine draft
+datum-design-wiremod_shell-bot--desc = Неподвижный корпус, вмещающий больше компонентов. Имеет USB-порт для подключения к компьютерам и машинам.
+# machine draft
+datum-design-wiremod_shell-compact_remote--desc = Ручной корпус с одной большой кнопкой.
+# machine draft
+datum-design-wiremod_shell-controller--desc = Ручной корпус с несколькими кнопками.
+# machine draft
+datum-design-wiremod_shell-dispenser--desc = Корпус-раздатчик, способный выдавать предметы.
+# machine draft
+datum-design-wiremod_shell-drone--desc = Корпус, способный самостоятельно передвигаться.
+# machine draft
+datum-design-wiremod_shell-gun--desc = Ручной корпус, стреляющий снарядами и выдающий объекты на выход.
+# machine draft
+datum-design-wiremod_shell-implant--desc = Крошечный корпус, который можно вживить в живое существо.
+# machine draft
+datum-design-wiremod_shell-keyboard--desc = Ручной корпус, позволяющий пользователю вводить строку
+# machine draft
+datum-design-wiremod_shell-mod_module--desc = Корпус-модуль, позволяющий вставить схему в МОД-костюм и взаимодействовать с ним.
+# machine draft
+datum-design-wiremod_shell-money_bot--desc = Неподвижный корпус, похожий на обычный корпус-бот, но принимающий деньги и способный их выдавать.
+# machine draft
+datum-design-wiremod_shell-scanner--desc = Ручной корпус-сканер, способный сканировать объекты.
+# machine draft
+datum-design-wiremod_shell-scanner_gate--desc = Корпус сканирующих ворот, выполняющий сканирование средней глубины людей, проходящих сквозь них.
+# machine draft
+datum-design-wiremod_shell-server--desc = Очень большой корпус, который нельзя передвинуть. Вмещает больше всего компонентов.
+# machine draft
+datum-design-wiremod_shell-undertile--desc = Маленький корпус, помещающийся под полом.
+# machine draft
+datum-design-wiremod_shell-wallmount--desc = Большой корпус, который можно повесить на стену.
+# machine draft
+datum-design-wormhole_projector--desc = Проектор, испускающий плотные квантово-связанные блюспейс-лучи. Для работы нужно ядро блюспейс-аномалии.
+# machine draft
+datum-design-xray--desc = Не так грозно, как звучит
+# machine draft
+datum-design-zipties--desc = Пластиковые одноразовые стяжки, которыми можно временно связать кого-то, но после использования они уничтожаются.

@@ -23,3 +23,11 @@ has-done-action-new-vote-started-it = <span class='deadsay italics bold'>{ CAPIT
     }.</span>
 # machine draft
 currently-under-deadchat-control-using-t = { CAPITALIZE(CASE($a1, "nom")) } сейчас управляется мёртвым чатом по набору правил { $a2 }!
+# machine draft
+your-deadchat-control-inputs-are-still-o = Ваше управление из чата мёртвых ещё перезаряжается: { $a1 } сек.
+# machine draft
+no-votes-were-cast-this-cycle = <span class='deadsay italics bold'>В этом цикле никто не проголосовал.</span>
+# machine draft
+type-a-command-into-chat-to-vote = Напишите команду в чат, чтобы проголосовать за действие. Это происходит раз в { $a1 } сек.
+# machine draft
+type-a-command-into-chat-to-perform = Напишите команду в чат, чтобы выполнить действие. Это можно делать раз в { $a1 } сек.

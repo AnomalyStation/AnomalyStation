@@ -20,3 +20,7 @@ theres-an-enormous-tumour-in-s = В { CASE($a2, "pre") } { CASE($a1, "gen") } о
 its-tendrils-seem-to-twitch-towards-the = Его щупальца, кажется, тянутся к свету.
 # machine draft
 its-pulsing-tendrils-reach-all-throughou = Его пульсирующие щупальца пронизывают всё тело.
+# machine draft
+you-smear-on-yourself-disgusting-tendril = Вы размазываете { CASE($a1, "acc") } по себе. Отвратительные щупальца стягивают ваши раны.
+# machine draft
+black-tendrils-burst-from-s-flesh-coveri = Из плоти { CASE($a1, "gen") } вырываются чёрные щупальца, покрывая тело бесформенной плотью!

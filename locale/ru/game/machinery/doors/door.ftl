@@ -18,3 +18,5 @@ youre-holding-onto-the-unrestricted-latc = Вы держитесь за неза
 closes-on-crushing = { CAPITALIZE(CASE($a1, "nom")) } смыкается на { CASE($a2, "pre") }, сокрушая { CASE($a3, "acc") }!
 # machine draft
 closes-on-you-and-crushes-you = { CAPITALIZE(CASE($a1, "nom")) } смыкается на вас и давит!
+# machine draft
+in-the-event-of-a-red-alert = При красном коде тревоги требования доступа снимаются автоматически.

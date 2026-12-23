@@ -38,3 +38,5 @@ ghost-role-notifications = Уведомления о призрачных рол
 enable-all-notifications = Включить все уведомления.
 # machine draft
 disable-all-notifications = Отключить все уведомления.
+# machine draft
+re-enter = Вернуться в тело: { $a1 }

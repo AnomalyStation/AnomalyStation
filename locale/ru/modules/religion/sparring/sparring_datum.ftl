@@ -66,3 +66,5 @@ you-have-been-excommunicated-you-are-no = Вы отлучены от церкв�
 youve-lost-all-your-money-to = Вы проиграли все деньги { CASE($a1, "dat") }!
 # machine draft
 youve-lost-ownership-over-your-soul-to = Вы потеряли власть над своей душой в пользу { CASE($a1, "gen") }!
+# machine draft
+is-not-entertained-from-a-matched-decide = { CAPITALIZE(CASE($a1, "nom")) } не видит ничего занимательного в поединке, решённом нарушениями. Милость не дарована...

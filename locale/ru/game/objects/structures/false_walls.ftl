@@ -25,3 +25,5 @@ the-outer-plating-is-welded-firmly-in = Внешняя обшивка накре
 the-outer-grille-is-fully-intact = Внешняя <b>решётка</b> выглядит нетронутой.
 # machine draft
 a-huge-chunk-of-used-to-separate = Огромный кусок { CASE($a1, "gen") }, использовавшийся для разделения помещений.
+# machine draft
+wall = стена

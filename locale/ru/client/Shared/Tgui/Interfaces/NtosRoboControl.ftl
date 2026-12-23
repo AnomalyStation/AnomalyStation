@@ -68,3 +68,5 @@ start-patrol = Начать патруль
 summon = Призвать
 # machine draft
 eject-pai = Извлечь пИИ
+# machine draft
+home = Домой

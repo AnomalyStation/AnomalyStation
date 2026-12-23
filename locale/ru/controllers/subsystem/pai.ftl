@@ -8,3 +8,5 @@ you-need-to-submit-an-application-before = Вам нужно подать зая
 your-pai-candidacy-has-been-withdrawn = Ваша кандидатура пИИ отозвана.
 # machine draft
 your-pai-candidacy-has-been-submitted = Ваша кандидатура пИИ подана!
+# machine draft
+your-candidacy-has-been-submitted-but-pa = Ваша кандидатура подана, но владельцы карт пИИ получали оповещение слишком недавно.

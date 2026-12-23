@@ -432,3 +432,101 @@ obj-item-clothing-ears-earmuffs-debug = отладочные наушники
     .ins = отладочными наушниками
     .pre = отладочных наушниках
     .gender = plural
+# machine draft
+obj-item-clothing-accessory-anti_sec_pin--desc = Значок, громко и гордо заявляющий о вашей враждебности к службе безопасности Nanotrasen и властям вообще.
+# machine draft
+obj-item-clothing-accessory-armband--desc = Нарядная красная повязка!
+# machine draft
+obj-item-clothing-accessory-armband-cargo--desc = Нарукавная повязка, которую носит служба безопасности станции, чтобы показать, к какому отделу она приписана. Эта коричневая.
+# machine draft
+obj-item-clothing-accessory-armband-deputy--desc = Нарукавная повязка лиц, уполномоченных действовать в качестве помощников службы безопасности станции.
+# machine draft
+obj-item-clothing-accessory-armband-engine--desc = Нарукавная повязка, которую носит служба безопасности станции, чтобы показать, к какому отделу она приписана. Эта оранжевая со светоотражающей полосой!
+# machine draft
+obj-item-clothing-accessory-armband-hydro--desc = Нарукавная повязка, которую носит служба безопасности станции, чтобы показать, к какому отделу она приписана. Эта зелёно-синяя.
+# machine draft
+obj-item-clothing-accessory-armband-med--desc = Нарукавная повязка, которую носит служба безопасности станции, чтобы показать, к какому отделу она приписана. Эта белая.
+# machine draft
+obj-item-clothing-accessory-armband-medblue--desc = Нарукавная повязка, которую носит служба безопасности станции, чтобы показать, к какому отделу она приписана. Эта бело-синяя.
+# machine draft
+obj-item-clothing-accessory-armband-science--desc = Нарукавная повязка, которую носит служба безопасности станции, чтобы показать, к какому отделу она приписана. Эта фиолетовая.
+# machine draft
+obj-item-clothing-accessory-clown_enjoyer_pin--desc = Значок, чтобы показать вашу любовь к клоунам и клоунаде!
+# machine draft
+obj-item-clothing-accessory-deaf_pin--desc = Означает, что носитель глух.
+# machine draft
+obj-item-clothing-accessory-debt_payer_pin--desc = Я выплатил долг, а получил только этот значок.
+# machine draft
+obj-item-clothing-accessory-dogtag--desc = Ошейник носить нельзя, а это можно?
+# machine draft
+obj-item-clothing-accessory-dogtag-allergy--desc = Жетон с перечнем аллергий.
+# machine draft
+obj-item-clothing-accessory-kheiral_cuffs--desc = Прототип наручного коммуникатора на кейралевой материи. Если защёлкнуть оба конца на одном запястье, усиливает дальность сигнала датчиков костюма.{"\u000A"}Мелкая гравировка внутри гласит: «НЕ НАРУЧНИКИ».
+# machine draft
+obj-item-clothing-accessory-lawyers_badge--desc = Наполняет вас верой в ПРАВОСУДИЕ. Адвокаты норовят показать его каждому встречному.
+# machine draft
+obj-item-clothing-accessory-maidapron--desc = Лучшая часть костюма горничной.
+# machine draft
+obj-item-clothing-accessory-medal--desc = Бронзовая медаль.
+# machine draft
+obj-item-clothing-accessory-medal-bronze_heart--desc = Бронзовая медаль в форме сердца, вручаемая за самопожертвование. Часто посмертно или за тяжёлое ранение при исполнении.
+# machine draft
+obj-item-clothing-accessory-medal-conduct--desc = Бронзовая медаль за образцовое поведение. Большая честь, но это самая простая награда Nanotrasen. Обычно капитан вручает её члену своего экипажа.
+# machine draft
+obj-item-clothing-accessory-medal-gold--desc = Престижная золотая медаль.
+# machine draft
+obj-item-clothing-accessory-medal-gold-captain--desc = Золотая медаль, вручаемая исключительно повышенным до капитана. Она символизирует закреплённые обязанности капитана перед Nanotrasen и его неоспоримую власть над экипажем.
+# machine draft
+obj-item-clothing-accessory-medal-gold-heroism--desc = Чрезвычайно редкая золотая медаль, вручаемая только ЦентКомом. Получить её — высшая честь, и таких медалей очень мало. Почти никогда не достаётся никому, кроме командующих.
+# machine draft
+obj-item-clothing-accessory-medal-gold-ordom--desc = Вручается за выдающиеся успехи в бумажной работе, администрировании и бюрократии.
+# machine draft
+obj-item-clothing-accessory-medal-med_medal--desc = Медаль для тех, кто проявил образцовое поведение, усердие и инициативу в медицинском отделе.
+# machine draft
+obj-item-clothing-accessory-medal-med_medal2--desc = Медаль для тех, кто проявил легендарное усердие, умения и инициативу сверх всяких ожиданий в медицинском отделе.
+# machine draft
+obj-item-clothing-accessory-medal-plasma--desc = Эксцентричная медаль из плазмы.
+# machine draft
+obj-item-clothing-accessory-medal-plasma-nobel_science--desc = Плазменная медаль за значительный вклад в науку или инженерное дело.
+# machine draft
+obj-item-clothing-accessory-medal-ribbon--desc = Лента
+# machine draft
+obj-item-clothing-accessory-medal-ribbon-cargo--desc = Награда только для тех грузчиков, что проявили преданность долгу в духе высочайших традиций Каргонии.
+# machine draft
+obj-item-clothing-accessory-medal-silver--desc = Серебряная медаль.
+# machine draft
+obj-item-clothing-accessory-medal-silver-bureaucracy--desc = Вручается за образцовые управленческие услуги по контракту с Nanotrasen.
+# machine draft
+obj-item-clothing-accessory-medal-silver-elder_atmosian--desc = Часто называемая медалью «старшего атмосферного техника», вручается выдающимся учёным и техникам, раздвигающим границы и мастерски владеющим атмосферикой.
+# machine draft
+obj-item-clothing-accessory-medal-silver-emergency_services--desc = Серебряная медаль выдающимся работникам экстренных служб Nanotrasen, что неустанно и сообща, вопреки трудностям, сохраняют экипажу жизнь и дыхание в суровой среде открытого космоса.
+# machine draft
+obj-item-clothing-accessory-medal-silver-excellence--desc = Словарь Nanotrasen определяет превосходство как «качество или состояние быть превосходным». Вручается тем редким членам экипажа, что подходят под это определение.
+# machine draft
+obj-item-clothing-accessory-medal-silver-security--desc = Награда за выдающуюся доблесть в бою и самопожертвование в защиту коммерческих интересов Nanotrasen. Часто вручается сотрудникам охраны.
+# machine draft
+obj-item-clothing-accessory-medal-silver-valor--desc = Серебряная медаль за подвиги исключительной доблести.
+# machine draft
+obj-item-clothing-accessory-mime_fan_pin--desc = Значок, чтобы показать вашу любовь к мимам и пантомиме!
+# machine draft
+obj-item-clothing-accessory-pandora_hope--desc = Найдена на дне ящика Пандоры. Когда всё зло вырвалось наружу, только это осталось внутри.
+# machine draft
+obj-item-clothing-accessory-press_badge--desc = Синий бейдж прессы, ясно обозначающий носителя как представителя СМИ. Он означает принадлежность к прессе, но не даёт никаких особых привилегий и прав, как бы громко носитель об этом ни кричал.
+# machine draft
+obj-item-clothing-accessory-pride--desc = Голографический значок при поддержке Центра разнообразия и инклюзивности Nanotrasen, чтобы показать вашу гордость и напомнить экипажу о её неизменной приверженности равенству, разнообразию и инклюзивности!
+# machine draft
+obj-item-clothing-accessory-skilt--desc = В последний раз говорю. ЭТО КИЛТ, а не юбка.
+# machine draft
+obj-item-clothing-accessory-skullcodpiece--desc = Украшение в форме черепа, призванное защищать самое важное в жизни.
+# machine draft
+obj-item-clothing-accessory-spy_bug--desc = Передовое шпионское устройство в виде кармашка для ручек. Встроенная камера на 360 градусов для всех ваших «достойных восхищения» нужд. Микрофон в комплект не входит.
+# machine draft
+obj-item-clothing-accessory-sweatervest--desc = Когда вы исключительно вы.
+# machine draft
+obj-item-clothing-accessory-talisman--desc = Талисман охотника; говорят, древние боги благоволят тому, кто его носит.
+# machine draft
+obj-item-clothing-accessory-vest_sheriff--desc = Осталось выбрать любимого помощника.
+# machine draft
+obj-item-clothing-accessory-waistcoat--desc = Для стильной смертоносной забавы.
+# machine draft
+obj-item-clothing-ears-earmuffs--desc = Защищает слух от громких звуков, да и от тихих тоже.

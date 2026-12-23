@@ -43,3 +43,5 @@ deals-a-card = сдаёт карту
 you-put-a-mark-in-the-corner = Вы ставите отметку { CASE($a1, "acc") } в углу { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }. Жульничество ради победы!
 # machine draft
 flips-a-card = переворачивает карту
+# machine draft
+is-slitting-wrists-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } режет себе запястья при помощи { CASE($a3, "gen") }! Похоже, выпала несчастливая карта!

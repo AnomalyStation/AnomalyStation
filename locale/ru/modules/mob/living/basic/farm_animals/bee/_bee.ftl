@@ -21,3 +21,7 @@ eats-it-looks-like-trying-to-commit = { $a1 } eats { $a2 }! Кажется, { GE
     } пытается совершить самоубийство!
 # BandaStation: code/modules/mob/living/basic/vermin/mouse.dm
 invalid-creature = недопустимое существо!
+# machine draft
+injects-with-royal-bee-jelly-causing-it = { CAPITALIZE(CASE($a1, "nom")) } вводит { CASE($a2, "dat") } маточное молочко, и пчела делится надвое — БОЛЬШЕ ПЧЁЛ!
+# machine draft
+you-inject-with-royal-bee-jelly-causing = Вы вводите { CASE($a1, "dat") } маточное молочко, и пчела делится надвое — БОЛЬШЕ ПЧЁЛ!

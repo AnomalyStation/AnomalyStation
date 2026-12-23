@@ -4037,3 +4037,633 @@ obj-machinery-wish_granter = исполнитель желаний
     .ins = исполнителем желаний
     .pre = исполнителе желаний
     .gender = male
+# machine draft
+obj-machinery--desc = Какая-то машина.
+# machine draft
+obj-machinery-abductor-console--desc = Командный центр корабля.
+# machine draft
+obj-machinery-abductor-experiment--desc = Большая труба в человеческий рост с целым набором хирургических механизмов.
+# machine draft
+obj-machinery-abductor-gland_dispenser--desc = Бак, наполненный запасными органами.
+# machine draft
+obj-machinery-abductor-pad--desc = Используйте, чтобы перемещаться в среду обитания людей и обратно.
+# machine draft
+obj-machinery-ai_law_rack--desc = Стойка для модулей. Эта лишь хранит модули и ничего с ними не делает.
+# machine draft
+obj-machinery-ai_law_rack-base--desc = Простая стойка модулей. Есть гнездо для основного модуля, но гнёзд гораздо меньше, чем у основной стойки модулей.
+# machine draft
+obj-machinery-ai_law_rack-base-core--desc = Огромная стойка, вмещающая множество модулей, в том числе основной модуль законов. Её даже можно связывать с другими стойками модулей, добавляя гнёзда. Предназначена для основного ИИ станции и его легиона киборгов.
+# machine draft
+obj-machinery-ai_law_rack-base-small--desc = Стойка модулей поменьше, гнёзд хватает ровно на простой набор законов.
+# machine draft
+obj-machinery-ai_law_rack-broadcaster--desc = Стойка модулей, удалённо транслирующая законы на другую стойку.
+# machine draft
+obj-machinery-ai_slipper--desc = Дистанционно активируемый раздатчик пены для усмирения толпы.
+# machine draft
+obj-machinery-airalarm--desc = Машина, следящая за состоянием атмосферы. Срабатывает, если в помещении опасно.
+# machine draft
+obj-machinery-anomalous_crystal--desc = Странный кусок кристалла; находясь рядом с ним, вы испытываете равно восторг и ужас.
+# machine draft
+obj-machinery-atmos_shield_gen--desc = Пока активен, создаёт атмосферный щит по линии между собой и другим генератором, если оба смотрят друг на друга. Питается от ЛКП. Поле не должны перекрывать стены или другое поле атмосферного щита. Если отключился из-за потери питания, включится, когда питание вернётся.
+# machine draft
+obj-machinery-autolathe--desc = Производит предметы из железа, стекла, пластика и, может, чего-то ещё.
+# machine draft
+obj-machinery-barsign--desc = Вывеска бара, которую почему-то не инициализировали. Жалуйтесь кодеру!
+# machine draft
+obj-machinery-bci_implanter--desc = Машина, которая, получив нейрокомпьютерный интерфейс, вживит его тому, кто внутри. В противном случае извлечёт все уже имеющиеся интерфейсы.
+# machine draft
+obj-machinery-big_manipulator--desc = Управляется с разными предметами. Воистину прорывное изобретение...
+# machine draft
+obj-machinery-biogenerator--desc = Перерабатывает растения в биомассу, из которой можно создавать полезные предметы.
+# machine draft
+obj-machinery-bluespace_beacon--desc = Устройство, которое черпает энергию из блюспейса и создаёт постоянный маяк слежения.
+# machine draft
+obj-machinery-bookbinder--desc = Предназначен только для переплёта бумажной продукции.
+# machine draft
+obj-machinery-botpad--desc = Облегчённая версия орбитальной площадки мехов, переделанная для запуска ботов. Для работы требует связи с пультом.
+# machine draft
+obj-machinery-bouldertech-refinery--desc = Принимает валуны и очищает неметаллические руды в листы с помощью внутренних реагентов.
+# machine draft
+obj-machinery-bouldertech-refinery-smelter--desc = Принимает валуны и очищает металлические руды в листы.
+# machine draft
+obj-machinery-brm--desc = Матрица телепортации для извлечения валунов, добытых NODE-ботами из рудных жерл.
+# machine draft
+obj-machinery-button--desc = Выключатель дистанционного управления.
+# machine draft
+obj-machinery-button-crematorium--desc = Гори, детка, гори!
+# machine draft
+obj-machinery-button-curtain--desc = Выключатель дистанционного управления механической шторой.
+# machine draft
+obj-machinery-button-door--desc = Выключатель дистанционного управления дверью.
+# machine draft
+obj-machinery-button-door-invisible_tripwire--desc = Невидимый датчик для ставней и дверей. Срабатывает, когда кто-то наступает на тайл.
+# machine draft
+obj-machinery-button-elevator--desc = Назад. Назад. Назад. Ты умеешь управлять лифтом.
+# machine draft
+obj-machinery-button-flasher--desc = Выключатель дистанционного управления настенной вспышкой.
+# machine draft
+obj-machinery-button-ignition--desc = Выключатель дистанционного управления настенным воспламенителем.
+# machine draft
+obj-machinery-button-ignition-incinerator--desc = Выключатель дистанционного управления воспламенителем камеры сгорания.
+# machine draft
+obj-machinery-button-massdriver--desc = Выключатель дистанционного управления масс-драйвером.
+# machine draft
+obj-machinery-button-photobooth--desc = Управляет фотобудкой на расстоянии, позволяя обновлять фото в записях службы безопасности.
+# machine draft
+obj-machinery-button-showtime--desc = Нажмите эту кнопку, чтобы развлекательные мониторы начали трансляцию большой игры.
+# machine draft
+obj-machinery-button-ticket_machine--desc = Нажмите эту кнопку, обслужив посетителя, чтобы пригласить следующего.
+# machine draft
+obj-machinery-button-transport-tram--desc = Кнопка вызова трама. Внутри динамик и кое-какая начинка.
+# machine draft
+obj-machinery-camera--desc = Служит для наблюдения за помещениями.
+# machine draft
+obj-machinery-camera-preset-ordnance--desc = Особо укреплённая камера с долговечной батареей, следящая за полигоном испытания бомб. Сверху прикреплён внешний фонарь.
+# machine draft
+obj-machinery-cell_charger--desc = Заряжает батареи.
+# machine draft
+obj-machinery-chem_dispenser-abductor--desc = Синтезирует разнообразные реагенты из протоматерии.
+# machine draft
+obj-machinery-chem_dispenser-drinks--desc = Содержит большой запас безалкогольных напитков.
+# machine draft
+obj-machinery-chem_dispenser-drinks-beer--desc = Содержит большой запас кое-чего хорошего.
+# machine draft
+obj-machinery-chem_dispenser-drinks-beer-fullupgrade--desc = Содержит большой запас кое-чего хорошего. На этой модели закорочены предохранители.
+# machine draft
+obj-machinery-chem_dispenser-drinks-fullupgrade--desc = Содержит большой запас безалкогольных напитков. На этой модели закорочены предохранители.
+# machine draft
+obj-machinery-chem_dispenser-fullupgrade--desc = Создаёт и выдаёт химикаты. На этой модели закорочены предохранители.
+# machine draft
+obj-machinery-chem_dispenser-mutagen--desc = Создаёт и выдаёт мутаген.
+# machine draft
+obj-machinery-chem_dispenser-mutagensaltpeter--desc = Создаёт и выдаёт химикаты, полезные для ботаники.
+# machine draft
+obj-machinery-chem_heater-withbuffer--desc = Эта реакционная камера поставляется с небольшим запасом буфера, чтобы помочь вам начать.
+# machine draft
+obj-machinery-chem_mass_spec--desc = Позволяет очищать реагенты и отделять обратные реагенты
+# machine draft
+obj-machinery-coffeemaker--desc = Кофеварка «Modello 3», варящая кофе и держащая его при идеальной температуре в 176 градусов по Фаренгейту. Производство Piccionaia Home Appliances.
+# machine draft
+obj-machinery-coffeemaker-impressa--desc = Промышленная кофеварка «Impressa Modello 5» из премиальной линейки кофеварок Piccionaia Home Appliances. Варит кофе из свежих сушёных цельных зёрен.
+# machine draft
+obj-machinery-component_printer--desc = Производит компоненты для создания интегральных схем.
+# machine draft
+obj-machinery-conveyor--desc = Конвейерная лента.
+# machine draft
+obj-machinery-conveyor_switch--desc = Переключатель управления конвейером.
+# machine draft
+obj-machinery-conveyor_switch-oneway--desc = Переключатель управления конвейером. Похоже, он работает только в одну сторону.
+# machine draft
+obj-machinery-ctf--desc = Используется для проведения дружеских матчей по захвату флага.
+# machine draft
+obj-machinery-ctf-control_point--desc = Вам надо это захватить
+# machine draft
+obj-machinery-defibrillator_mount--desc = Держит дефибрилляторы. Если один закреплён, можно взять электроды.
+# machine draft
+obj-machinery-defibrillator_mount-charging--desc = Держит дефибрилляторы. Если один закреплён, можно взять электроды. Этот вариант PENLITE ещё и медленно пассивно подзаряжает дефибриллятор.
+# machine draft
+obj-machinery-deployable_turret--desc = Пока спусковой крючок зажат, это орудие перераспределяет отдачу, позволяя легко переносить огонь с цели на цель.
+# machine draft
+obj-machinery-deployable_turret-hmg--desc = Крупнокалиберный пулемёт, широко применяемый силами Nanotrasen и известный тем, что дарит адресатам больше дырок, чем положено.
+# machine draft
+obj-machinery-deployable_turret-naval_cannon--desc = Какая-то корабельная пушка; вряд ли вам понравится оказаться по ту сторону от этой штуки.
+# machine draft
+obj-machinery-destructive_scanner--desc = Куда более крупная версия ручного сканера. Обугленная этикетка предупреждает о его разрушительных возможностях.
+# machine draft
+obj-machinery-digital_clock--desc = Ультрафутуристичные, стильные, продвинутые обычные цифровые часы нового поколения, показывающие время. Работают на блюспейсе. Хоть они и должны быть во всём лучше классических часов, ощущения всё же не те. Таких, как раньше, уже не делают...
+# machine draft
+obj-machinery-dish_drive--desc = Кулинарное чудо, которое преобразует материю в энергию, храня посуду и осколки. Удобно! Среди прочих функций — пылесос, втягивающий посуду поблизости, и автоматический передающий луч, время от времени отправляющий содержимое в ближайшие мусорные баки. Или можно просто бросать тарелки на пол, как цивилизованные люди.
+# machine draft
+obj-machinery-disposal-bin--desc = Пневматическое устройство утилизации отходов.
+# machine draft
+obj-machinery-disposal-delivery_chute--desc = Жёлоб для больших и маленьких посылок!
+# machine draft
+obj-machinery-dna_infuser--desc = Списанная генетическая машина для смешивания чужой ДНК с ДНК испытуемого.
+# machine draft
+obj-machinery-dna_scannernew--desc = Сканирует структуры ДНК.
+# machine draft
+obj-machinery-doppler_array--desc = Высокоточный направленный массив датчиков, измеряющий выброс квантов от распадающихся тахионов. Доплеровский сдвиг зеркального изображения, образуемого этими квантами, позволяет определить размер, место и временные эффекты энергетических возмущений в большом радиусе перед массивом.{"\u000A"}
+# machine draft
+obj-machinery-drone_dispenser--desc = Увесистая машина, которая, получая железо и стекло, периодически создаёт оболочку дрона. Ручного управления не требует.
+# machine draft
+obj-machinery-drone_dispenser-binoculars--desc = Увесистая машина, периодически создающая бинокль. Серьёзно, Nanotrasen? Мы уже настолько обленились?
+# machine draft
+obj-machinery-drone_dispenser-classic--desc = Увесистая машина, которая, получая железо и стекло, периодически создаёт оболочку классического дрона. Ручного управления не требует.
+# machine draft
+obj-machinery-drone_dispenser-derelict--desc = Ржавая машина, которая, получая железо и стекло, периодически создаёт оболочку заброшенного дрона. Ручного управления не требует.
+# machine draft
+obj-machinery-drone_dispenser-hivebot--desc = Большая громоздкая машина, гудящая от активности, из отверстий в боках с шипением вырывается пар.
+# machine draft
+obj-machinery-drone_dispenser-snowflake--desc = Увесистая машина, которая, получая железо и стекло, периодически создаёт оболочку особенного дрона. Ручного управления не требует.
+# machine draft
+obj-machinery-drone_dispenser-syndrone--desc = Подозрительная машина, создающая дронов-истребителей Синдиката, если дать ей железо и стекло. Отвратительно.
+# machine draft
+obj-machinery-drone_dispenser-syndrone-badass--desc = Подозрительная машина, создающая дронов-истребителей Синдиката, если дать ей железо и стекло. Отвратительно. Эта выглядит зловеще.
+# machine draft
+obj-machinery-ecto_sniffer--desc = Высокочувствительный паранаучный прибор, настроенный улавливать малейший душок эктоплазмы.
+# machine draft
+obj-machinery-elevator_control_panel--desc = <i>«В случае чрезвычайной ситуации пользуйтесь лестницей».</i> А значит, всегда пользуйтесь лестницей.
+# machine draft
+obj-machinery-exodrone_launcher--desc = Стартовая площадка для отправки разведывательных дронов в великую даль.
+# machine draft
+obj-machinery-exoscanner--desc = Сложный сканирующий массив. Легко поддаётся влиянию окружения.
+# machine draft
+obj-machinery-experimental_cloner--desc = Ранний прототип ныне запрещённых капсул клонирования, которыми пользовалось руководство Nanotrasen. Интересно, он ещё работает?
+# machine draft
+obj-machinery-experimental_cloner_scanner--desc = Старый прототип ДНК-сканера, совместимый с экспериментальной установкой клонирования.
+# machine draft
+obj-machinery-fat_sucker--desc = Безопасно и эффективно выкачивает из испытуемого лишний жир.
+# machine draft
+obj-machinery-fax--desc = Блюспейс-технологии на службе бюрократии.
+# machine draft
+obj-machinery-field-containment--desc = Энергетическое поле.
+# machine draft
+obj-machinery-field-generator--desc = Большая тепловая батарея, которая при питании излучает большое количество энергии.
+# machine draft
+obj-machinery-firealarm--desc = Дёрните в случае чрезвычайной ситуации. А значит, дёргайте вечно.
+# machine draft
+obj-machinery-firealarm-partyalarm--desc = Кубинец Пит в доме!
+# machine draft
+obj-machinery-fishing_portal_generator--desc = Рыбалка где угодно и когда угодно... так о чём это я?
+# machine draft
+obj-machinery-fishing_portal_generator-full--desc = совершенное рыболовное устройство
+# machine draft
+obj-machinery-flasher--desc = Настенное устройство с лампой-вспышкой.
+# machine draft
+obj-machinery-flasher-portable--desc = Переносное устройство-вспышка. Включается и выключается гаечным ключом. Не замечает медленных движений.
+# machine draft
+obj-machinery-flatpacker--desc = Производит предметы из железа, стекла, пластика и, может, чего-то ещё.
+# machine draft
+obj-machinery-fugitive_locator--desc = Отслеживает сигнатуры целей с наградой за голову в вашем секторе. Никто толком не знает, как эта штука находит цели. Будь то блюспейс-запутанность или простой RFID-имплант, эта машина найдёт нужного вам человека, где бы он ни прятался.
+# machine draft
+obj-machinery-gravity_generator--desc = Устройство, создающее после настройки гравитонное поле.
+# machine draft
+obj-machinery-greenscreen_camera--desc = Камера, которая выводит того, кто перед ней, на все табло статуса. Для лучшего результата используйте с хромакеем.
+# machine draft
+obj-machinery-gulag_item_reclaimer--desc = Служит для возврата ваших вещей после отбытия срока в трудовом лагере.
+# machine draft
+obj-machinery-gulag_teleporter--desc = Блюспейс-телепорт для переправки заключённых в трудовой лагерь.
+# machine draft
+obj-machinery-harvester--desc = Продвинутая машина для извлечения органов и конечностей у покойных.
+# machine draft
+obj-machinery-holopad--desc = Напольное устройство для проецирования голографических изображений.
+# machine draft
+obj-machinery-holopad-secure--desc = Напольное устройство для проецирования голографических изображений. Это не будет автоматически принимать входящие вызовы.
+# machine draft
+obj-machinery-hydroponics-constructable-fullupgrade--desc = Лоток для выращивания растений, до отказа набитый передовыми технологиями.
+# machine draft
+obj-machinery-hydroponics-soil--desc = Клочок земли.
+# machine draft
+obj-machinery-hydroponics-soil-coir--desc = Разновидность традиционного грунта с Тизиры.{"\u000A"}{"\u000A"}Местные находчиво используют его, выращивая грибы серака на отходах корней корта.{"\u000A"}Всевозможные грибы отлично растут в нём: благодаря обилию органики они созревают быстрее.
+# machine draft
+obj-machinery-hydroponics-soil-gel--desc = Грядка из шариков сверхвпитывающего полимера.{"\u000A"}{"\u000A"}Такие водно-гелевые шарики удерживают невероятное количество воды и почти сводят на нет потери от испарения.
+# machine draft
+obj-machinery-hydroponics-soil-rich--desc = Клочок плодородной земли, какую обычно используют в садах.
+# machine draft
+obj-machinery-hydroponics-soil-vermaculite--desc = Грядка из лёгких вспученных минеральных гранул.{"\u000A"}{"\u000A"}Растениям идёт на пользу сильная аэрация почвы, что особенно полезно при укоренении черенков.
+# machine draft
+obj-machinery-hydroponics-soil-worm--desc = Разновидность компоста, который получается, когда скромный червь усердно трудится над почвой.{"\u000A"}{"\u000A"}Он насыщен питательными веществами, высвобожденными пищеварительной системой сего создания. Поблагодарите червя!
+# machine draft
+obj-machinery-hypertorus-corner--desc = Конструктивная часть машины.
+# machine draft
+obj-machinery-hypertorus-interface--desc = Интерфейс ТРГ для управления ходом реакции.
+# machine draft
+obj-machinery-igniter--desc = Полезен для поджигания плазмы.
+# machine draft
+obj-machinery-implantchair--desc = Служит для вживления имплантов защиты разума тем, кто внутри.
+# machine draft
+obj-machinery-implantchair-brainwash--desc = Служит, чтобы <s>обрабатывать</s> перевоспитывать закоренелых рецидивистов.
+# machine draft
+obj-machinery-implantchair-genepurge--desc = Служит для очистки человеческого генома от посторонних влияний.
+# machine draft
+obj-machinery-incident_display--desc = Вывеска, сообщающая, сколько времени прошло с последнего случая расслоения. С рекламой МОТЫЛЬКА БЕЗОПАСНОСТИ.
+# machine draft
+obj-machinery-incident_display-delam--desc = Вывеска, сообщающая, сколько времени прошло с последнего случая расслоения. С рекламой МОТЫЛЬКА БЕЗОПАСНОСТИ.
+# machine draft
+obj-machinery-incident_display-tram--desc = Табло, показывающее число происшествий с трамом за эту смену.
+# machine draft
+obj-machinery-iv_drip--desc = Капельница с продвинутым инфузионным насосом, способная как сливать кровь в присоединённые ёмкости, так и вводить из них жидкости.
+# machine draft
+obj-machinery-iv_drip-plumbing--desc = Переделанная капельница с сантехническими соединениями. Реагенты из трубы вводятся прямо в кровь, а взятая кровь поступает во внутренний накопитель и затем в трубы.
+# machine draft
+obj-machinery-iv_drip-saline--desc = Канистра физраствора по принципу «капай сколько влезет», призванная бесперебойно снабжать госпиталь, с пугающим насосом для впрыска раствора в ёмкости; вливать его прямо в людей, пожалуй, плохая идея.
+# machine draft
+obj-machinery-jukebox--desc = Классический музыкальный проигрыватель.
+# machine draft
+obj-machinery-jukebox-disco--desc = Первые три прототипа сняли с производства после инцидентов с массовыми жертвами.
+# machine draft
+obj-machinery-jukebox-disco-indestructible--desc = Переработана с учётом данных обширных исследований диско и плазмы.
+# machine draft
+obj-machinery-keycard_auth--desc = Это устройство запускает функции станции, для подтверждения которых нужно больше одной ID-карты, или даёт уборщику доступ в отдел.
+# machine draft
+obj-machinery-launchpad--desc = Блюспейс-площадка, способная проталкивать материю сквозь блюспейс, телепортируя её в ближайшие места и обратно.
+# machine draft
+obj-machinery-launchpad-briefcase--desc = Переносная блюспейс-площадка, способная проталкивать материю сквозь блюспейс, телепортируя её в ближайшие места и обратно. Управляется пультом.
+# machine draft
+obj-machinery-libraryscanner--desc = Книжный сканер промышленной мощности. Идеально!
+# machine draft
+obj-machinery-lift_indicator--desc = Показывает, на каком этаже лифт и куда он едет.
+# machine draft
+obj-machinery-light_switch--desc = Делает темно.
+# machine draft
+obj-machinery-limbgrower--desc = Выращивает новые конечности из синтеплоти.
+# machine draft
+obj-machinery-limbgrower-fullupgrade--desc = Выращивает новые конечности из синтеплоти. Эта инопланетная модель, похоже, эффективнее.
+# machine draft
+obj-machinery-loot_locator--desc = Эта хитроумная машина сканирует ближайший космос в поисках ценных вещей.
+# machine draft
+obj-machinery-ltsrbt--desc = LTSRBT — компактная телепортационная машина для отправки и получения предметов как внутри станции, так и вне её.{"\u000A"}Использует телепортационные частоты, украденные у NT, и почти не поддаётся обнаружению.{"\u000A"}Незаменима для любых операций чёрного рынка на станциях NT.
+# machine draft
+obj-machinery-mailsorter--desc = Большой сортировщик почты. Сортирует почту с 1987 года!
+# machine draft
+obj-machinery-mass_driver--desc = Лучшее в технологии пружинных поршневых игрушек — теперь на космической станции рядом с вами.
+# machine draft
+obj-machinery-materials_market--desc = Эта машина позволяет покупать и продавать листы минералов по всей системе. Цены, как известно, скачут весьма часто, порой даже в пределах одной минуты. Все сделки окончательны.
+# machine draft
+obj-machinery-mech_bay_recharge_port--desc = Этот порт заряжает внутреннюю батарею меха.
+# machine draft
+obj-machinery-mecha_part_fabricator--desc = Ничего не строится.
+# machine draft
+obj-machinery-mechpad--desc = Плита из тяжёлой обшивки, способная выдержать удар при сбросе с орбиты. Благодаря некой продвинутой блюспейс-технологии эта, похоже, умеет отправлять и принимать мехов. Для работы требует связи с консолью.
+# machine draft
+obj-machinery-medical_kiosk--desc = Отдельно стоящий медицинский киоск, проводящий широкий спектр медицинских анализов для диагностики.
+# machine draft
+obj-machinery-medipen_refiller--desc = Машина, заправляющая использованные медипены химикатами.
+# machine draft
+obj-machinery-meter--desc = Что-то измеряет.
+# machine draft
+obj-machinery-mineral-labor_claim_console--desc = Консоль складирования с электромагнитным писцом, учитывающая руду, добытую заключёнными.
+# machine draft
+obj-machinery-mineral-labor_points_checker--desc = Консоль, где заключённые проверяют выполнение своих норм. Просто проведите картой заключённого.
+# machine draft
+obj-machinery-mineral-ore_redemption--desc = Машина, принимающая руду и мгновенно превращающая её в пригодные листы материалов. Очки за руду начисляются по её типу и тратятся в торговом автомате шахтёрского снаряжения.
+# machine draft
+obj-machinery-mineral-stacking_machine--desc = Машина, автоматически складывающая полученные материалы в стопки. Управляется консолью поблизости.
+# machine draft
+obj-machinery-mineral-stacking_unit_console--desc = Управляет машиной складирования... в теории.
+# machine draft
+obj-machinery-minimap_table--desc = Этот голографический проектор выводит непрерывный поток тактической информации, позволяя эффектно строить планы и стратегии. Сейчас он, похоже, наблюдает за соседней станцией и отслеживает ключевые цели тайной операции.
+# machine draft
+obj-machinery-mining_weather_monitor--desc = Машина, следящая за атмосферными данными в местах добычи. Предупреждает о надвигающихся погодных фронтах.
+# machine draft
+obj-machinery-modular_computer--desc = Каркас продвинутого компьютера
+# machine draft
+obj-machinery-modular_computer-preset-cargochat--desc = Стационарный компьютер с предустановленной программой связи с отделом снабжения.
+# machine draft
+obj-machinery-modular_computer-preset-cargochat-cargo--desc = Стационарный компьютер с предустановленной программой для приёма заявок отделов на снабжение.
+# machine draft
+obj-machinery-modular_computer-preset-civilian--desc = Стационарный компьютер. На этом предустановлены обычные программы.
+# machine draft
+obj-machinery-modular_computer-preset-command--desc = Стационарный компьютер. На этом предустановлены командные программы.
+# machine draft
+obj-machinery-modular_computer-preset-curator--desc = Стационарный компьютер. На этом предустановлены художественные программы.
+# machine draft
+obj-machinery-modular_computer-preset-engineering--desc = Стационарный компьютер. На этом предустановлены инженерные программы.
+# machine draft
+obj-machinery-modular_computer-preset-id--desc = Стационарный компьютер. На этом предустановлены программы изменения идентификационных карт.
+# machine draft
+obj-machinery-modular_computer-preset-id-centcom--desc = Стационарный компьютер. На этом предустановлены программы изменения идентификационных карт ЦентКома.
+# machine draft
+obj-machinery-modular_computer-preset-research--desc = Стационарный компьютер. На этом предустановлены исследовательские программы.
+# machine draft
+obj-machinery-modular_computer-preset-research-away--desc = Старый компьютер для написания научных статей.
+# machine draft
+obj-machinery-modular_shield-module-charger--desc = Машина, каким-то образом изготавливающая твёрдый свет из электронов.
+# machine draft
+obj-machinery-modular_shield-module-node--desc = Нагромождение гудящих труб и проводов по пояс высотой, расширяющее сеть модульных щитов.
+# machine draft
+obj-machinery-modular_shield-module-node-cable--desc = Нагромождение кабелей по щиколотку, уложенных как можно ниже ценой отсутствия соединений для чего-либо, кроме узлов и самого генератора.
+# machine draft
+obj-machinery-modular_shield-module-relay--desc = Помогает генератору щита проецировать дальше.
+# machine draft
+obj-machinery-modular_shield-module-well--desc = Устройство для хранения дополнительного твёрдого света для модульного генератора щита.
+# machine draft
+obj-machinery-modular_shield_generator--desc = Генератор силового поля, более стационарный, чем его собратья. Не выносит перегрузок и будет требовать частых перезагрузок, если построить его на подвижном судне.
+# machine draft
+obj-machinery-modular_shield_generator-gate--desc = Генератор силового поля, способный развернуть плоскую стену, более стационарный, чем его собратья. Не выносит перегрузок и будет требовать частых перезагрузок, если построить его на подвижном судне.
+# machine draft
+obj-machinery-module_duplicator--desc = Позволяет копировать модульные компоненты, чтобы не создавать их заново. Просканируйте модульный компонент над машиной, чтобы добавить его в список.
+# machine draft
+obj-machinery-navbeacon--desc = Радиомаяк для навигации ботов.
+# machine draft
+obj-machinery-nebula_shielding-emergency-radiation--desc = Создаёт вокруг станции поле, защищающее её от радиоактивной туманности.
+# machine draft
+obj-machinery-nebula_shielding-radiation--desc = Создаёт вокруг станции поле, защищающее её от радиоактивной туманности.
+# machine draft
+obj-machinery-newscaster--desc = Стандартный, лицензированный Nanotrasen обработчик новостной ленты для коммерческих космических станций. Все новости, которые вам совершенно ни к чему, в одном месте!
+# machine draft
+obj-machinery-ntnet_relay--desc = Очень сложный маршрутизатор и передатчик, способный связывать электронные устройства между собой. Выглядит хрупким.
+# machine draft
+obj-machinery-nuclearbomb--desc = Пожалуй, вам не стоит задерживаться, чтобы проверить, взведена ли она.
+# machine draft
+obj-machinery-nuclearbomb-beer--desc = Одно из самых удачных достижений отдела корпоративных войн Nanotrasen: их ядерные боеголовки деления славятся дешевизной производства и сокрушительной эффективностью. Таблички поясняют, что, хотя именно это устройство списано, на каждой станции Nanotrasen есть равноценное, просто на всякий случай. Все капитаны бережно хранят диск, нужный для их подрыва, — по крайней мере, так гласит табличка. На задней стороне, похоже, есть краник.
+# machine draft
+obj-machinery-nuclearbomb-selfdestruct--desc = На случай, когда всё становится невыносимым. Не дразнить.
+# machine draft
+obj-machinery-nuclearbomb-syndicate-bananium--desc = Пожалуй, вам не стоит задерживаться, чтобы проверить, взведена ли она.
+# machine draft
+obj-machinery-pdapainter--desc = Покрасочная машина для КПК и отделки ID-карт. Просто вставьте предмет и выберите нужный образец.
+# machine draft
+obj-machinery-photobooth--desc = Машина со шторками и камерой для обновления фото в записях службы безопасности. Для использования нужен доступ юридического отдела.
+# machine draft
+obj-machinery-photobooth-security--desc = Машина со шторками и камерой для обновления фото в записях службы безопасности. Для использования нужен доступ службы безопасности; добавляет человеку ростовую шкалу.
+# machine draft
+obj-machinery-photocopier--desc = Служит для копирования важных документов и анатомических исследований.
+# machine draft
+obj-machinery-photocopier-gratis--desc = Делает ту же важную бумажную работу, но бесплатно! Лучший вид бесплатного.
+# machine draft
+obj-machinery-pipedispenser--desc = Выдаёт бесчисленное множество видов труб. Очень полезен, если вам нужны трубы.
+# machine draft
+obj-machinery-pipedispenser-disposal--desc = Выдаёт трубы, по которым в конечном счёте будут гонять мусор.
+# machine draft
+obj-machinery-pipedispenser-disposal-transit_tube--desc = Выдаёт трубы, по которым будут перемещаться живые существа.
+# machine draft
+obj-machinery-piratepad-civilian--desc = Машина для отправки целей гражданских заказов на ЦентКом.
+# machine draft
+obj-machinery-plate_press--desc = Знаете, для станции, где нет ни единой машины, мы делаем уйму автомобильных номеров.
+# machine draft
+obj-machinery-plumbing-acclimator--desc = Эффективный охладитель и нагреватель для душа идеальной температуры или подпольной химической фабрики.
+# machine draft
+obj-machinery-plumbing-bottler--desc = Разливает реагенты по ёмкостям вроде бутылок и мензурок на тайле у зелёного огонька; успешно наполненные выезжают у красного.
+# machine draft
+obj-machinery-plumbing-buffer--desc = Химический накопительный бак, который ждёт заполнения соседних автоматических буферов, прежде чем разрешить забор. Подключается и сбрасывается отвёрткой
+# machine draft
+obj-machinery-plumbing-disposer--desc = Расщепляет химикаты и уничтожает их.
+# machine draft
+obj-machinery-plumbing-fermenter--desc = Превращает растения в разные виды выпивки.
+# machine draft
+obj-machinery-plumbing-filter--desc = Химический фильтр для фильтрации химикатов. Левый и правый выходы, похоже, считаются со стороны входного порта.
+# machine draft
+obj-machinery-plumbing-grinder_chemical--desc = Химическая мельница. Может перемалывать или выжимать сок из того, что вы в неё положите.
+# machine draft
+obj-machinery-plumbing-input--desc = Можно заполнять реагентами вручную из ёмкостей.
+# machine draft
+obj-machinery-plumbing-layer_manifold--desc = Сантехнический коллектор для слоёв.
+# machine draft
+obj-machinery-plumbing-liquid_pump--desc = Качайте эти сладкие жидкости из-под поверхности. Питается тепловой энергией гейзеров.
+# machine draft
+obj-machinery-plumbing-output--desc = Ручной выход сантехнической системы для забора реагентов прямо в ёмкости.
+# machine draft
+obj-machinery-plumbing-output-tap--desc = Ручной выход сантехнической системы для налива напитков прямо в стаканы.
+# machine draft
+obj-machinery-plumbing-reaction_chamber--desc = Держит химикаты раздельно, пока не выполнены заданные условия.
+# machine draft
+obj-machinery-plumbing-receiver--desc = Принимает химикаты от одного или нескольких химических маяков. Используйте мультитул на этой машине, а затем на всех последующих химических маяках. Сбрасывается вскрытием панели и перерезанием главного провода.
+# machine draft
+obj-machinery-plumbing-sender--desc = Блюспейс-якорь для химикатов. Не требует питания. Используйте на этой машине мультитул, связанный с химическим приёмником, чтобы начать телепортацию реагентов.
+# machine draft
+obj-machinery-plumbing-splitter--desc = Химический разделитель для умной организации химического производства. Ждёт выполнения набора условий, затем перекрывает весь вход и делит буфер поровну или иначе между двумя трубами.
+# machine draft
+obj-machinery-plumbing-synthesizer--desc = Производит один химикат в заданном объёме. Должен быть подключён к трубам. Эффективнее всего в связке с другими химическими синтезаторами, нагревателями и фильтрами.
+# machine draft
+obj-machinery-plumbing-synthesizer-beer--desc = Производит один химикат в заданном объёме. Должен быть подключён к трубам.
+# machine draft
+obj-machinery-plumbing-synthesizer-mining--desc = Умеет генерировать все вкусные трубопроводные химикаты, делающие добычу прибыльнее или разрушительнее.
+# machine draft
+obj-machinery-plumbing-synthesizer-soda--desc = Производит один химикат в заданном объёме. Должен быть подключён к трубам.
+# machine draft
+obj-machinery-plumbing-tank--desc = Массивный бак для хранения химикатов.
+# machine draft
+obj-machinery-porta_turret--desc = Укрытая турель, стреляющая по своим врагам.
+# machine draft
+obj-machinery-porta_turret-aux_base--desc = Турель с плазменным лучом, настроенная защищать аванпосты от негуманоидной фауны. Эффективнее на открытом воздухе.
+# machine draft
+obj-machinery-porta_turret-centcom_shuttle-weak--desc = Турель из некачественных деталей, ещё и изрядно потрёпанная временем. Всё ещё способна угостить смертоносным лазером случайного космического карпа, но на большее не годится.
+# machine draft
+obj-machinery-porta_turret-syndicate--desc = Пулемётная автотурель.
+# machine draft
+obj-machinery-porta_turret-syndicate-donk--desc = Пулемётная автотурель с маркой Донк Ко. Стреляет патронами калибра 9 мм.
+# machine draft
+obj-machinery-porta_turret-syndicate-energy--desc = Энергетическая автотурель.
+# machine draft
+obj-machinery-porta_turret-syndicate-energy-cybersun--desc = Энергетическая автотурель с маркой Киберсан. Стреляет высокоэнергетическими плазменными лучами, наносящими большой урон, но довольно медленна.
+# machine draft
+obj-machinery-porta_turret-syndicate-energy-heavy--desc = Энергетическая автотурель.
+# machine draft
+obj-machinery-porta_turret-syndicate-teleport--desc = Пулемётная автотурель, стреляющая блюспейс-пулями.
+# machine draft
+obj-machinery-porta_turret_construct--desc = Недоделанный каркас укрытой турели.
+# machine draft
+obj-machinery-portable_atmospherics-canister--desc = Баллон для хранения газа.
+# machine draft
+obj-machinery-portable_atmospherics-canister-air--desc = Готовая воздушная смесь.
+# machine draft
+obj-machinery-portable_atmospherics-canister-anesthetic_mix--desc = Смесь N2O и кислорода
+# machine draft
+obj-machinery-portable_atmospherics-gas_receiver--desc = Принимает газы от портативного блюспейс-скруббера.
+# machine draft
+obj-machinery-portable_atmospherics-pipe_scrubber--desc = Машина для очистки труб от застоявшихся газов. Огромный бак с присоединённым насосом.
+# machine draft
+obj-machinery-portable_atmospherics-scrubber--desc = Переносной вариант станционных скрубберов, фильтрующий газ из окружающего воздуха или вставленного баллона. Можно также прикрутить к порту.
+# machine draft
+obj-machinery-portable_atmospherics-scrubber-bluespace--desc = Переносной вариант станционных скрубберов, фильтрующий газ из окружающего воздуха или вставленного баллона. Можно также связать с блюспейс-приёмниками газа.
+# machine draft
+obj-machinery-prisongate--desc = Ворота из твёрдого света со сканером ID-карт сбоку. Хорошо сдерживают даже самых настойчивых временно оконфузившихся сотрудников.
+# machine draft
+obj-machinery-processor-slime-fullupgrade--desc = Промышленный измельчитель с наклейкой «присвоено отделом биотерроризма. не суйте руки в приёмник во время работы».
+# machine draft
+obj-machinery-produceporter--desc = Побитый проводной телепорт для отправки урожая обратно в отдел обслуживания. Знавал он и лучшие дни.
+# machine draft
+obj-machinery-puzzle-button--desc = Панель, управляющая чем-то поблизости. Уверен, то, что она вся в предупредительных полосах, — это нормально.
+# machine draft
+obj-machinery-puzzle-button-meatderelict--desc = Панель, управляющая блокировкой этого аванпоста.
+# machine draft
+obj-machinery-puzzle-keycardpad--desc = Панель, управляющая чем-то поблизости. Принимает ключ-карты.
+# machine draft
+obj-machinery-puzzle-password--desc = Панель, управляющая чем-то поблизости. Требует пароль (с учётом регистра), и это не «Swordfish».
+# machine draft
+obj-machinery-puzzle-password-pin--desc = Панель, управляющая чем-то поблизости. Требует PIN-код, так что для начала введём 1234...
+# machine draft
+obj-machinery-quantumpad--desc = Квантово связанная блюспейс-телеплатформа для телепортации предметов на другие квантовые платформы.
+# machine draft
+obj-machinery-readybutton--desc = Этим устройством объявляют о готовности. Когда все устройства в зоне готовы, событие начнётся!
+# machine draft
+obj-machinery-recycler--desc = Большая дробильная машина для неэффективной переработки мелких предметов. Сбоку лампочки.
+# machine draft
+obj-machinery-recycler-lumbermill--desc = Быстрее, чем в мультиках!
+# machine draft
+obj-machinery-rnd-destructive_analyzer--desc = Постигайте науку, ломая вещи!
+# machine draft
+obj-machinery-rnd-experimentor--desc = Экспериментальный Ксеон-частичный энтропийный реакционный инфузор или что-то в этом роде. Новый реакционный инфузор Nanotrasen, чуть менее склонный к катастрофическим отказам, чем прошлая модель... по крайней мере, так говорят.
+# machine draft
+obj-machinery-rnd-production--desc = Изготавливает исследованные и прототипные предметы из материалов и энергии.
+# machine draft
+obj-machinery-rnd-production-circuit_imprinter--desc = Производит платы для постройки машин.
+# machine draft
+obj-machinery-rnd-production-circuit_imprinter-department--desc = Особый принтер плат со встроенным интерфейсом для нужд отдела и приёмниками ExoSync, позволяющими печатать изученные чертежи, подходящие под зашитый в ПЗУ тип отдела.
+# machine draft
+obj-machinery-rnd-production-circuit_imprinter-offstation--desc = Производит платы для постройки машин. Из-за древней конструкции может печатать не все известные технологии.
+# machine draft
+obj-machinery-rnd-production-protolathe--desc = Превращает сырьё в полезные предметы.
+# machine draft
+obj-machinery-rnd-production-protolathe-department--desc = Особый протолат со встроенным интерфейсом для нужд отдела и приёмниками ExoSync, позволяющими печатать изученные чертежи, подходящие под зашитый в ПЗУ тип отдела.
+# machine draft
+obj-machinery-rnd-production-protolathe-offstation--desc = Превращает сырьё в полезные предметы. Из-за древней конструкции может печатать не все известные технологии.
+# machine draft
+obj-machinery-rnd-production-techfab--desc = Изготавливает исследованные прототипы из сырья и энергии.
+# machine draft
+obj-machinery-rnd-production-techfab-department--desc = Продвинутый фабрикатор для печати новейших прототипов и плат, изученных в научном отделе. Оснащён оборудованием для синхронизации с исследовательскими сетями. Этот привязан к отделу и обладает лишь ограниченным набором ключей дешифровки.
+# machine draft
+obj-machinery-rnd-server--desc = Компьютерная система с глубокой нейросетью, перерабатывающая произвольную информацию в данные, пригодные для разработки новых технологий. Проще говоря, делает очки исследований.
+# machine draft
+obj-machinery-roulette--desc = Компьютеризированный рулеточный стол. Проведите ID-картой, чтобы сыграть или записаться владельцем!
+# machine draft
+obj-machinery-scanner_gate--desc = Ворота, способные сканировать средней глубины любые организмы, проходящие под ними.
+# machine draft
+obj-machinery-seed_extractor--desc = Извлекает семена из урожая и раскладывает по пакетам.
+# machine draft
+obj-machinery-sheetifier--desc = Очень листовая машина.
+# machine draft
+obj-machinery-shieldwall--desc = Энергетический щит.
+# machine draft
+obj-machinery-shower--desc = HS-452. Установлен в 2550-х отделом гигиены Nanotrasen, теперь с соответствием свинцовым нормам 2560 года! Пассивно пополняет себя водой, когда не используется.
+# machine draft
+obj-machinery-shuttle_manipulator--desc = Я буду рассказывать об этом со вздохом{"\u000A"}Где-то спустя годы и годы:{"\u000A"}Две дороги расходились в лесу, и я,{"\u000A"}Я выбрал ту, что хожена меньше,{"\u000A"}И в этом вся разница.
+# machine draft
+obj-machinery-shuttle_scrambler--desc = Эта груда механизмов крадёт кредиты и данные из незащищённых систем и блокирует грузовые шаттлы.
+# machine draft
+obj-machinery-skill_station--desc = Изучайте навыки с минимальным шансом повредить мозг.
+# machine draft
+obj-machinery-sleeper--desc = Закрытая машина для стабилизации и лечения пациентов.
+# machine draft
+obj-machinery-sleeper-party--desc = Капсулы «Слипер» когда-то славились целебными свойствами, пока долгое расследование не выявило, что они заодно травили пациентов смертельным ацетатом свинца. Похоже, это один из тех старых «слиперов», переделанный в «капсулу для вечеринок». Пользоваться им, пожалуй, не стоит.
+# machine draft
+obj-machinery-smartfridge-survival_pod--desc = Обогреваемое хранилище.
+# machine draft
+obj-machinery-smesbank--desc = Переносной сверхпроводящий магнитный накопитель энергии (СКАН) большой ёмкости. Для подключения к электросети нужен отдельный разъём питания.
+# machine draft
+obj-machinery-smesbank-super--desc = Переносной сверхпроводящий магнитный накопитель энергии (СКАН) сверхъёмкости. Сравнительно редок и обычно ставится на дальних аванпостах, где обслуживание ожидается минимальным.
+# machine draft
+obj-machinery-smoke_machine--desc = Машина со встроенной центрифугой. Производит дым с любыми реагентами, которые вы в неё положите.
+# machine draft
+obj-machinery-space_heater--desc = Изготовленный космическими амишами по традиционной космической технологии, этот обогреватель-охладитель гарантированно не подожжёт станцию. Гарантия аннулируется при использовании в двигателях.
+# machine draft
+obj-machinery-space_heater-improvised_chem_heater--desc = Обогреватель, переделанный так, чтобы направлять тепло в водяную баню сверху.
+# machine draft
+obj-machinery-sparker--desc = Настенное поджигающее устройство.
+# machine draft
+obj-machinery-stasis--desc = Не слишком удобная на вид кровать с соплами сверху и снизу. Удерживает человека в стазисе.
+# machine draft
+obj-machinery-static_signal--desc = Показывает пешеходам, безопасно ли переходить пути.
+# machine draft
+obj-machinery-status_display-ai--desc = Маленький экран, на котором ИИ может показывать себя.
+# machine draft
+obj-machinery-status_display-door_timer--desc = Пульт дистанционного управления дверью.
+# machine draft
+obj-machinery-suit_storage_unit--desc = Промышленный блок для хранения, зарядки и обеззараживания снаряжения. Со встроенным механизмом ультрафиолетового прижигания. Маленькая предупреждающая табличка советует не помещать внутрь органику.
+# machine draft
+obj-machinery-syndicatebomb-emp--desc = Переделанная бомба, которая вместо взрыва испускает разрушительный электромагнитный импульс
+# machine draft
+obj-machinery-syndicatebomb-empty--desc = Зловещего вида устройство для подрыва взрывчатой начинки. Можно закрепить гаечным ключом.
+# machine draft
+obj-machinery-syndicatebomb-nukie-empty--desc = Угрожающего вида устройство для подрыва взрывчатой начинки. Можно закрепить гаечным ключом.
+# machine draft
+obj-machinery-syndicatebomb-self_destruct--desc = Не дразнить. Гарантия недействительна при воздействии высокой температуры. Не подходит для агентов младше 3 лет.
+# machine draft
+obj-machinery-syndicatebomb-training--desc = Трофейное устройство Синдиката, лишённое взрывчатки и используемое как учебное пособие для будущих сапёров.
+# machine draft
+obj-machinery-teambuilder--desc = Машина, которая, когда через неё проходят, красит вас в цвет вашей команды. Без свинца!
+# machine draft
+obj-machinery-teambuilder-blue--desc = Машина, которая, когда через неё проходят, красит вас в цвет вашей команды. Вперёд, синие!
+# machine draft
+obj-machinery-teambuilder-red--desc = Машина, которая, когда через неё проходят, красит вас в цвет вашей команды. Вперёд, красные!
+# machine draft
+obj-machinery-telecomms-allinone--desc = Компактная машина для переносной обработки подпространственной связи.
+# machine draft
+obj-machinery-telecomms-allinone-nuclear--desc = Переделанный мейнфрейм для обработки приоритетной подпространственной связи Синдиката.
+# machine draft
+obj-machinery-telecomms-broadcaster--desc = Машина в форме тарелки для вещания обработанных подпространственных сигналов.
+# machine draft
+obj-machinery-telecomms-bus--desc = Мощное оборудование для быстрой передачи огромных объёмов данных.
+# machine draft
+obj-machinery-telecomms-hub--desc = Мощное оборудование для приёма и передачи огромных объёмов данных.
+# machine draft
+obj-machinery-telecomms-message_server--desc = Машина, обрабатывающая и направляющая сообщения КПК и консолей запросов.
+# machine draft
+obj-machinery-telecomms-processor--desc = Эта машина обрабатывает большие объёмы информации.
+# machine draft
+obj-machinery-telecomms-receiver--desc = Эта машина имеет форму тарелки и зелёные огоньки. Она обнаруживает и обрабатывает подпространственную радиоактивность.
+# machine draft
+obj-machinery-telecomms-relay--desc = Мощное оборудование для передачи огромных объёмов данных на большие расстояния.
+# machine draft
+obj-machinery-telecomms-server--desc = Машина для хранения данных и сетевой статистики.
+# machine draft
+obj-machinery-teleport-hub--desc = Узел телепортационной машины.
+# machine draft
+obj-machinery-teleport-station--desc = Станция управления питанием блюспейс-телепорта. Включает и выключает его и может дать пробный запуск, чтобы предотвратить сбои.
+# machine draft
+obj-machinery-ticket_machine--desc = Чудо бюрократической инженерии в практичном пластиковом корпусе. Заправляется рулоном этикет-пистолета и связывается с кнопками мультитулом.
+# machine draft
+obj-machinery-trading_card_button--desc = Набор кнопок для учёта маны при игре в тактические карты.
+# machine draft
+obj-machinery-trading_card_button-health--desc = Набор кнопок для учёта осколков жизни при игре в тактические карты.
+# machine draft
+obj-machinery-trading_card_holder--desc = Гнездо для тактических игральных карт.
+# machine draft
+obj-machinery-transformer--desc = Большая металлическая машина со входом и выходом. Табличка на боку гласит: «человек заходить, робот выходить». Человек должен лежать и быть живым. Между использованиями нужна перезарядка.
+# machine draft
+obj-machinery-transport-crossing_signal--desc = Показывает пешеходам, безопасно ли переходить пути. Связан с датчиками дальше по путям.
+# machine draft
+obj-machinery-transport-destination_sign--desc = Табло, показывающее, в какую сторону едет трам.
+# machine draft
+obj-machinery-transport-guideway_sensor--desc = Инфракрасным лучом обнаруживает проезжающие трамы. Работает в паре с датчиком по ту сторону путей.
+# machine draft
+obj-machinery-transport-power_rectifier--desc = Электрическое устройство, преобразующее переменный ток (AC) в постоянный (DC) для питания трама.
+# machine draft
+obj-machinery-transport-tram_controller--desc = Заставляет трам ехать или вроде того. Содержит электронику, управление и панель обслуживания трама. Наклейка над считывателем карт гласит: «Только для инженерного доступа».
+# machine draft
+obj-machinery-transport-tram_controller-tcomms--desc = Этот полупроводник — половина мозгов, управляющих трамом и его вспомогательным оборудованием.
+# machine draft
+obj-machinery-turretid--desc = Служит для управления автоматической защитой помещения.
+# machine draft
+obj-machinery-vatgrower--desc = На вкус прямо как суп повара.
+# machine draft
+obj-machinery-vatgrower-small--desc = На вкус прямо как суп повара. Годится для выращивания образцов тканей органов.
+# machine draft
+obj-machinery-vitals_reader-advanced--desc = Экран, показывающий жизненные показатели пациента. Сканирует пациента подробнее, чем обычный дисплей.
+# machine draft
+obj-machinery-wall_healer--desc = Настенный пункт первой помощи для лечения мелких травм — просто засуньте руку и постарайтесь расслабиться.
+# machine draft
+obj-machinery-washing_machine--desc = Избавляет от этих назойливых кровавых пятен, или вернём деньги!
+# machine draft
+obj-machinery-wish_granter--desc = Что-то вы в этом уже не так уверены...

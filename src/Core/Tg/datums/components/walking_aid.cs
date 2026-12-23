@@ -94,7 +94,7 @@ public partial class datum_component_walking_aid : datum_component
     [SignalHandler]
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list["walking-aid"] = I18n.T(Tx.it_can_help_lessen_the_slowdown_caused);
+        examine_list[I18n.T(Tx.walking_aid)] = I18n.T(Tx.it_can_help_lessen_the_slowdown_caused);
     }
 
     // Updates our leg status when wielded/unwielded a two handed walking aid like a spear

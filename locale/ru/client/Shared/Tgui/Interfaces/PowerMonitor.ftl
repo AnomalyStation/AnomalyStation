@@ -28,3 +28,7 @@ name = Имя
 on = Вкл.
 # machine draft
 off = Выкл.
+# machine draft
+kw = { $a1 } кВт
+# machine draft
+env = Окр.

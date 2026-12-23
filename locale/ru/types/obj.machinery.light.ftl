@@ -14,3 +14,7 @@ obj-machinery-light-floor-transport = транспортный светильн�
     .ins = транспортным светильником
     .pre = транспортном светильнике
     .gender = male
+# machine draft
+obj-machinery-light-floor--desc = Лампочка, по которой можно ходить, не разбивая её, потрясающе.
+# machine draft
+obj-machinery-light-small--desc = Маленький светильник.

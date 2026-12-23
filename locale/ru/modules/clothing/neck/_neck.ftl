@@ -118,3 +118,13 @@ exportable-contents-included = {" "}(включая экспортируемое
 taken-as-processing-fee = <b>{ $a1 }</b> { $a2 } удержано в качестве комиссии за обработку.
 # machine draft
 there-is-no-export-value-for-or = Нет экспортной стоимости у { CASE($a1, "gen") } или любых предметов внутри.
+# machine draft
+the-tie-can-be-worn-above-or = Галстук можно носить поверх костюма или под ним. Alt+ПКМ для переключения.
+# machine draft
+looking-closely-you-can-see-that-its = Присмотревшись, вы видите, что на самом деле это искусно замаскированный галстук на зажиме.
+# machine draft
+you-hear-a-rapid-irregular-heartbeat = <span class='danger ml-1'>Вы слышите частое, неровное сердцебиение.</span>{"\u000A"}
+# machine draft
+you-cant-feel-anything-where-liver-would = <span class='danger ml-1'>Вы ничего не нащупываете там, где должна быть печень.</span>{"\u000A"}
+# machine draft
+you-cant-feel-anything-where-appendix-wo = <span class='danger ml-1'>Вы ничего не нащупываете там, где должен быть аппендикс.</span>{"\u000A"}

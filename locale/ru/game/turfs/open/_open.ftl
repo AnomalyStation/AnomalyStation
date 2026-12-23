@@ -24,3 +24,9 @@ no-tile = нет плитки!
 there-is-no-transport-frame-to-attach = Нет транспортной рамы, к которой можно прикрепить якорь!
 # machine draft
 not-enough-titanium = недостаточно титана!
+# machine draft
+floor = пол
+# machine draft
+you-recognise-the-footprints-as-belongin = Вы узнаёте следы, они принадлежат:
+# machine draft
+some-feet = &bull; Чьи-то ноги: <b>{ $a1 }</b>.

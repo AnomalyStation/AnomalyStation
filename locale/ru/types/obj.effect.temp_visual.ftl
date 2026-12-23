@@ -768,3 +768,47 @@ obj-effect-temp_visual-wizard = Вода
     .ins = Водой
     .pre = Воде
     .gender = female
+# machine draft
+obj-effect-temp_visual-at_shield--desc = Мерцающее силовое поле, защищающее колосса.
+# machine draft
+obj-effect-temp_visual-bsa_impact--desc = Вновь врываясь в обычное пространство, колоссальная энергия луча обрушивается прямо на цель и всё вокруг неё.
+# machine draft
+obj-effect-temp_visual-bsa_splash--desc = Массивная расходящаяся волна блюспейс-энергии, которая стремительно иссякает, едва покинув сфокусированный луч света.
+# machine draft
+obj-effect-temp_visual-decoy--desc = Это обманка!
+# machine draft
+obj-effect-temp_visual-dragon_swoop--desc = Не стойте столбом, двигайтесь!
+# machine draft
+obj-effect-temp_visual-drakewall--desc = Истинное пламя пепельного дрейка.
+# machine draft
+obj-effect-temp_visual-dust_cloud--desc = Все мы как... пыль... на ветру.
+# machine draft
+obj-effect-temp_visual-emerging_ground_spike--desc = Острый костяной шип, вырывающийся из земли!
+# machine draft
+obj-effect-temp_visual-leaper_crush--desc = Прыгун летит!
+# machine draft
+obj-effect-temp_visual-lightning_strike--desc = Сюда вот-вот ударит молния. Удобная голограмма предупреждает, чтобы здесь не стояли.
+# machine draft
+obj-effect-temp_visual-lightning_strike_zap--desc = Молния! Молния! Молния! Молния! Молния! Молния! Молния! Молния!
+# machine draft
+obj-effect-temp_visual-medical_holosign--desc = Маленькое голографическое свечение, означающее, что к пациенту идёт медик.
+# machine draft
+obj-effect-temp_visual-meteor_heart_death--desc = Вы убили этот невинный астероид. Надеюсь, вы довольны.
+# machine draft
+obj-effect-temp_visual-mook_dust--desc = Это просто облако пыли!
+# machine draft
+obj-effect-temp_visual-paper_scatter--desc = Обрывки бумаги, разлетающиеся по ветру.
+# machine draft
+obj-effect-temp_visual-paperwiz_dying--desc = Червоточина, засасывающая волшебника в пустоту. Мило.
+# machine draft
+obj-effect-temp_visual-plasma_soul--desc = Остаточная энергия, высвобожденная Плазменным кулаком.
+# machine draft
+obj-effect-temp_visual-resonance--desc = Резонирующее поле, наносящее большой урон всему внутри, когда оно наконец разрывается. Опаснее в среде с низким давлением.
+# machine draft
+obj-effect-temp_visual-security_holosign--desc = Маленькое голографическое свечение, означающее, что вы арестованы.
+# machine draft
+obj-effect-temp_visual-smartgun_target--desc = Голографический прицел, который, вероятно, значит, что пора бежать.
+# machine draft
+obj-effect-temp_visual-teleporting_tornado--desc = Эта штука засасывает!
+# machine draft
+obj-effect-temp_visual-thrusting_spines--desc = Острые шипы, затаившиеся в земле. Вряд ли вам захочется по ним ходить.

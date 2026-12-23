@@ -92,3 +92,7 @@ console-will-automatically-link-on-shutt = Консоль автоматичес
 no-shuttle-available-for-linking = Нет доступного шаттла для связывания.
 # machine draft
 cannot-link-to-this-kind-of-shuttle = Невозможно привязаться к этому типу шаттла!
+# machine draft
+the-tram-id-can-be-changed-with = ID трамвая можно изменить с помощью инструмента: { $a1 }. Режим установки меняется инструментом: { $a2 }.
+# machine draft
+is-set-to-the-theme-you-can = Для { CASE($a1, "gen") } выбрана тема «{ $a2 }». Изменить настройку можно отвёрткой.

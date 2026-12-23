@@ -75,3 +75,7 @@ climbs-out-of = { CAPITALIZE(CASE($a1, "nom")) } выбирается из { CAS
 you-successfully-climb-out-of = Вы успешно выбрались из { CASE($a1, "gen") }!
 # BandaStation: code/game/objects/structures/crates_lockers/closets/bodybag.dm
 unwinds-into-threads = { CAPITALIZE(CASE($a1, "nom")) } распадается на куски!
+# machine draft
+you-start-wriggling-attempting-to-loosen = Вы начинаете ёрзать, пытаясь ослабить пряжки { CASE($a1, "gen") }... (это займёт около { $a2 }.)
+# machine draft
+you-feel-the-lining-of-tighten-around = Вы чувствуете, как подкладка { CASE($a1, "gen") } стягивается вокруг вас! Скоро выбраться не получится!

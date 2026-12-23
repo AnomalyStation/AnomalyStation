@@ -50,3 +50,7 @@ you-dont-have-the-money-to-pay = У вас нет денег, чтобы за э
 has-deposited-at-your-holographic-pay-st = { CAPITALIZE(CASE($a1, "nom")) } вносит { $a2 } { $a3 } на вашу голографическую стойку оплаты.
 # machine draft
 thank-you-for-your-patronage = Спасибо за покровительство, { $a1 }!
+# machine draft
+this-holopay-forces-a-payment-of-per = Этот голопэй взимает фиксированную плату <b>{ $a1 }</b> { $a2 } за каждую оплату вместо произвольной суммы.
+# machine draft
+credit = кр.

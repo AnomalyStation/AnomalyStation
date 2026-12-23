@@ -25,3 +25,5 @@ oh-no-the-present-that-opened-had = О нет! В подарке, который
 unwraps-finding-inside = { CAPITALIZE(CASE($a1, "nom")) } разворачивает { CASE($a2, "acc") } и находит внутри { CASE($a3, "acc") }!
 # machine draft
 for = { $a1 } за { $a2 } ({ $a3 })
+# machine draft
+this-gift-isnt-for-you-and-you = Этот подарок не для вас, и вы не хотите попасть к Санте в чёрный список!

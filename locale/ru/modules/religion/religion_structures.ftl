@@ -27,3 +27,5 @@ consumes-the-magic-within-itself-and-qui = { CAPITALIZE(CASE($a1, "nom")) } по
 can-only-be-moved-by-important-followers = { CAPITALIZE(CASE($a1, "nom")) } могут двигать только важные последователи { CASE($a2, "gen") }.
 # machine draft
 try-as-you-may-youre-seemingly-unable = Как ни пытайтесь, вы, похоже, не можете поднять { CASE($a1, "acc") }!
+# machine draft
+you-cannot-pick-up-it-seems-you = Вы не можете поднять { CASE($a1, "acc") }. Похоже, для этого вы недостаточно важны для { CASE($a2, "gen") }.

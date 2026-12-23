@@ -26,3 +26,13 @@ n-a = Н/Д
 grant = Выдать
 # machine draft
 remove = Убрать
+# machine draft
+key = Ключ
+# machine draft
+omnitongue = Всеязычие: { $a1 }
+# machine draft
+despite-knowing-how-to-speak-you-are = Хотя вы умеете говорить на этом языке ({ $a1 }), вы не можете этого делать из-за физических ограничений (обычно из-за строения вашего языка).
+# machine draft
+even-if-you-were-to-learn-how = Даже если бы вы научились говорить на этом языке ({ $a1 }), вы бы не смогли из-за физических ограничений (обычно из-за строения вашего языка).
+# machine draft
+you-can-only-partially-understand = Вы понимаете этот язык лишь частично: { $a1 }.

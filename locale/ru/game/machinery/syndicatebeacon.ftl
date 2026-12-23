@@ -36,3 +36,5 @@ you-unbolt-from-the-floor = Вы отсоединяете болты { CASE($a1,
 you-bolt-to-the-floor = Вы прикручиваете { CASE($a1, "acc") } к полу.
 # machine draft
 locked-in = Заперт.
+# machine draft
+you-cant-fit-the-screwdriver-into-s = Отвёртка не подходит к болтам { CASE($a1, "gen") }! Попробуйте гаечный ключ.

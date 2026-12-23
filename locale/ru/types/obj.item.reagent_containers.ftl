@@ -3676,3 +3676,745 @@ obj-item-reagent_containers-syringe-syriniver = шприц (сиринивер)
     .ins = шприцем (сиринивер)
     .pre = шприце (сиринивер)
     .gender = male
+# machine draft
+obj-item-reagent_containers-applicator-patch--desc = Химический пластырь для контактного применения.
+# machine draft
+obj-item-reagent_containers-applicator-patch-aiuri--desc = Помогает при ожогах. Слегка вредит глазам. Разбавлен гранибиталури.
+# machine draft
+obj-item-reagent_containers-applicator-patch-fent--desc = Трансдермальный пластырь без маркировки и этикетки, наденьте на здоровье!
+# machine draft
+obj-item-reagent_containers-applicator-patch-libital--desc = Обезболивающее. Слегка вредит печени. Разбавлено гранибиталури.
+# machine draft
+obj-item-reagent_containers-applicator-patch-ondansetron--desc = Снимает тошноту. Может вызывать сонливость.
+# machine draft
+obj-item-reagent_containers-applicator-patch-synthflesh--desc = Помогает при ушибах и ожогах. Слегка токсичен. Три наклеенных пластыря могут восстановить труп, обугленный ожогами.
+# machine draft
+obj-item-reagent_containers-applicator-pill--desc = Таблетка или капсула.
+# machine draft
+obj-item-reagent_containers-applicator-pill-adminordrazine--desc = Это магия. Мы не обязаны это объяснять.
+# machine draft
+obj-item-reagent_containers-applicator-pill-aranesp--desc = Эта синяя таблетка на ощупь слегка влажная.
+# machine draft
+obj-item-reagent_containers-applicator-pill-cyanide--desc = Не глотайте это.
+# machine draft
+obj-item-reagent_containers-applicator-pill-epinephrine--desc = Используется для стабилизации пациентов.
+# machine draft
+obj-item-reagent_containers-applicator-pill-gravitum--desc = Используется для похудения. В некотором смысле.
+# machine draft
+obj-item-reagent_containers-applicator-pill-happinesspsych--desc = Используется для временного снятия тревоги и депрессии, принимать только по назначению.
+# machine draft
+obj-item-reagent_containers-applicator-pill-happy--desc = На них маленькие весёлые рожицы, и пахнут они маркерами.
+# machine draft
+obj-item-reagent_containers-applicator-pill-insulin--desc = Справляется с гипергликемической комой.
+# machine draft
+obj-item-reagent_containers-applicator-pill-iron--desc = Используется для постепенного восполнения потери крови.
+# machine draft
+obj-item-reagent_containers-applicator-pill-lsd--desc = На этой двухцветной таблетке выгравированы половина солнца и половина луны.
+# machine draft
+obj-item-reagent_containers-applicator-pill-lsdpsych--desc = Немедленно обратитесь к врачу, если галлюцинации усилятся или появятся новые.
+# machine draft
+obj-item-reagent_containers-applicator-pill-maintenance--desc = Странная таблетка, найденная в глубинах техтоннелей.
+# machine draft
+obj-item-reagent_containers-applicator-pill-mannitol--desc = Используется для лечения повреждений мозга.
+# machine draft
+obj-item-reagent_containers-applicator-pill-mannitol-braintumor--desc = Используется для лечения симптомов опухоли мозга.
+# machine draft
+obj-item-reagent_containers-applicator-pill-morphine--desc = Обычно применяется при бессоннице.
+# machine draft
+obj-item-reagent_containers-applicator-pill-multiver--desc = Нейтрализует многие распространённые токсины, эффект растёт с числом разных лекарств в организме. Разбавлена гранибиталури.
+# machine draft
+obj-item-reagent_containers-applicator-pill-mutadone--desc = Используется для лечения генетических повреждений.
+# machine draft
+obj-item-reagent_containers-applicator-pill-neurine--desc = Используется для лечения нетяжёлых психических травм.
+# machine draft
+obj-item-reagent_containers-applicator-pill-ondansetron--desc = Снимает тошноту. Может вызывать сонливость.
+# machine draft
+obj-item-reagent_containers-applicator-pill-oxandrolone--desc = Используется для стимуляции заживления ожогов.
+# machine draft
+obj-item-reagent_containers-applicator-pill-paxpsych--desc = Используется для временного подавления буйного, убийственного или суицидального поведения пациентов.
+# machine draft
+obj-item-reagent_containers-applicator-pill-penacid--desc = Используется для выведения радиации и токсинов.
+# machine draft
+obj-item-reagent_containers-applicator-pill-potassiodide--desc = Используется для очень эффективного снижения небольших радиационных повреждений.
+# machine draft
+obj-item-reagent_containers-applicator-pill-prescription_stimulant--desc = Используется для лечения симптомов сонливости и внезапной потери сознания.
+# machine draft
+obj-item-reagent_containers-applicator-pill-probital--desc = Используется для лечения лёгких и средних ушибов. На таблетке вырезано: «Съесть перед приёмом внутрь». Вызывает усталость, разбавлена гранибиталури.
+# machine draft
+obj-item-reagent_containers-applicator-pill-psicodine--desc = Используется для лечения психической нестабильности и фобий.
+# machine draft
+obj-item-reagent_containers-applicator-pill-salbutamol--desc = Используется для лечения кислородного голодания.
+# machine draft
+obj-item-reagent_containers-applicator-pill-salicylic--desc = Используется для притупления боли.
+# machine draft
+obj-item-reagent_containers-applicator-pill-sansufentanyl--desc = Используется для лечения наследственной многообразной болезни. Временные побочные эффекты: тошнота, головокружение, нарушение координации.
+# machine draft
+obj-item-reagent_containers-applicator-pill-sepsisillin--desc = Не путать с космоциллином. Повышает уязвимость к вирусам, бактериям и паразитам.
+# machine draft
+obj-item-reagent_containers-applicator-pill-shadowtoxin--desc = Я бы на вашем месте это не ел.
+# machine draft
+obj-item-reagent_containers-applicator-pill-spaceacillin--desc = Повышает сопротивляемость вирусам, бактериям и паразитам.
+# machine draft
+obj-item-reagent_containers-applicator-pill-stimulant--desc = Часто принимается переутомлёнными сотрудниками, спортсменами и подвыпившими. Мигом взбодритесь!
+# machine draft
+obj-item-reagent_containers-applicator-pill-tox--desc = Крайне токсична.
+# machine draft
+obj-item-reagent_containers-applicator-pill-zoom--desc = Кустарно сделанная канареечно-жёлтая таблетка; слегка крошится.
+# machine draft
+obj-item-reagent_containers-blood--desc = Содержит кровь для переливания. Необходимо подключить к капельнице.
+# machine draft
+obj-item-reagent_containers-borghypo--desc = Продвинутая система синтеза и инъекции химикатов для медицинского оборудования повышенной нагрузки.
+# machine draft
+obj-item-reagent_containers-borghypo-borgshaker--desc = Продвинутый синтезатор и миксер напитков.
+# machine draft
+obj-item-reagent_containers-borghypo-borgshaker-hacked--desc = Намешает такие напитки, что все попадают замертво.
+# machine draft
+obj-item-reagent_containers-borghypo-clown--desc = Поддерживает экипаж счастливым и продуктивным!
+# machine draft
+obj-item-reagent_containers-borghypo-clown-hacked--desc = Делает экипаж таким счастливым, что он не работает!
+# machine draft
+obj-item-reagent_containers-borghypo-condiment_synthesizer--desc = Продвинутый синтезатор приправ.
+# machine draft
+obj-item-reagent_containers-borghypo-peace-hacked--desc = В смерти всё мирно!
+# machine draft
+obj-item-reagent_containers-borghypo-syndicate--desc = Экспериментальная технология Синдиката, производящая мощные восстанавливающие наниты, которые очень быстро заживляют повреждения всех типов. Также вырабатывает йодид калия от радиационного отравления, инакузиат от повреждений ушей и морфин для нападения.
+# machine draft
+obj-item-reagent_containers-chem_pack--desc = Пластиковый пакет под давлением, или «химпакет», для внутривенного введения препаратов. Оснащён термозапаиваемой полоской.
+# machine draft
+obj-item-reagent_containers-chemtank--desc = Химический автоинъектор, который носят на спине.
+# machine draft
+obj-item-reagent_containers-condiment-donksauce--desc = Знаменитый кетчуп по строго засекреченному рецепту.
+# machine draft
+obj-item-reagent_containers-condiment-korta_flour--desc = Большой мешок любимой ящерами муки из орехов корта. Сделано в Тирице!
+# machine draft
+obj-item-reagent_containers-condiment-mustard--desc = Острый и пикантный соус из горчицы. Отлично подходит к хот-догам!
+# machine draft
+obj-item-reagent_containers-condiment-protein--desc = Топливо для вашего внутреннего Халка — ведь слово «качок» не напишешь без «протеина»!
+# machine draft
+obj-item-reagent_containers-condiment-protein-wizbulk--desc = Сзади мелкая приписка: «не действует на тех, кто не настроен на магию»
+# machine draft
+obj-item-reagent_containers-cooler_jug--desc = Огромный, неудобный бутыль. Живительная сила кулеров. Пахнет свежеохлаждённым пластиком.
+# machine draft
+obj-item-reagent_containers-cooler_jug-punch--desc = Бутыль для фруктового пунша. Весь в десятках предупреждающих этикеток и жутких незнакомых символов. От горлышка тянет сладким пуншем.
+# machine draft
+obj-item-reagent_containers-cooler_jug-water--desc = Элегантный бутыль для водяного кулера. Где-то есть кулер, который ждёт воссоединения с ним. Горлышко пахнет одуряюще затхлым и металлическим.
+# machine draft
+obj-item-reagent_containers-cup-beaker--desc = Мензурка. Вмещает до 50 единиц.
+# machine draft
+obj-item-reagent_containers-cup-beaker-bluespace--desc = Блюспейс мензурка, работающая на экспериментальной блюспейс-технологии и элементе Cuban в сочетании с соединением Pete. Вмещает до 300 единиц.
+# machine draft
+obj-item-reagent_containers-cup-beaker-jar--desc = Банка для мёда. Вмещает до 50 единиц сладкого наслаждения.
+# machine draft
+obj-item-reagent_containers-cup-beaker-large--desc = Большая мензурка. Вмещает до 100 единиц.
+# machine draft
+obj-item-reagent_containers-cup-beaker-meta--desc = Большая мензурка. Вмещает до 180 единиц.
+# machine draft
+obj-item-reagent_containers-cup-beaker-noreact--desc = Криостазис мензурка, позволяющая хранить химикаты без реакций. Вмещает до 50 единиц.
+# machine draft
+obj-item-reagent_containers-cup-beaker-organ_jar--desc = Большая противоударная банка, неудобная ради химии, зато в неё помещается орган.
+# machine draft
+obj-item-reagent_containers-cup-beaker-plastic--desc = Экстрабольшая мензурка. Вмещает до 120 единиц.
+# machine draft
+obj-item-reagent_containers-cup-beaker-unholywater--desc = Яд для неверующих, бодрость для верных: из этой фляги можно отпить или метнуть её.
+# machine draft
+obj-item-reagent_containers-cup-blastoff_ampoule--desc = Маленькая ампула. Жидкость внутри, похоже, бурно кипит.{"\u000A"}Вы подозреваете, что это bLaSToFF — наркотик, который считают причиной печально известной массовой гибели в ночном клубе «Луна».
+# machine draft
+obj-item-reagent_containers-cup-bottle--desc = Маленькая бутылка.
+# machine draft
+obj-item-reagent_containers-cup-bottle-acidic_buffer--desc = Маленькая бутылка кислотного буфера.
+# machine draft
+obj-item-reagent_containers-cup-bottle-adminordrazine--desc = Маленькая бутылка. Содержит жидкую сущность богов.
+# machine draft
+obj-item-reagent_containers-cup-bottle-alchemist_basic--desc = Маленькая бутылка. Вы не помните, что в неё налили.
+# machine draft
+obj-item-reagent_containers-cup-bottle-alchemist_random--desc = Маленькая бутылка. Вы не помните, что в неё налили.
+# machine draft
+obj-item-reagent_containers-cup-bottle-amanitin--desc = Маленькая бутылка. Содержит аманитин.
+# machine draft
+obj-item-reagent_containers-cup-bottle-ammonia--desc = Маленькая бутылка аммиака.
+# machine draft
+obj-item-reagent_containers-cup-bottle-ammoniated_mercury--desc = Быстро очищает организм от ядовитых химикатов. Лечит отравление, если пациент в хорошем состоянии и не имеет ушибов и ожогов. При ушибах или ожогах может нанести сильный токсический урон. Когда токсинов нет, начинает медленно выводить сама себя.
+# machine draft
+obj-item-reagent_containers-cup-bottle-anacea--desc = Маленькая бутылка анацеи.
+# machine draft
+obj-item-reagent_containers-cup-bottle-anxiety--desc = Маленькая бутылка. Содержит образец лепидоптицидов.
+# machine draft
+obj-item-reagent_containers-cup-bottle-atropine--desc = Маленькая бутылка атропина.
+# machine draft
+obj-item-reagent_containers-cup-bottle-basic_buffer--desc = Маленькая бутылка щелочного буфера.
+# machine draft
+obj-item-reagent_containers-cup-bottle-beesease--desc = Маленькая бутылка. Содержит образец инвазивных пчёл (Apidae).
+# machine draft
+obj-item-reagent_containers-cup-bottle-brainrot--desc = Маленькая бутылка. Содержит культуру Cryptococcus Cosmosis в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-calomel--desc = Маленькая бутылка каломеля — ядовитого препарата, быстро выводящего химикаты из крови. Не наносит дополнительного вреда тяжело раненым.
+# machine draft
+obj-item-reagent_containers-cup-bottle-capsaicin--desc = Маленькая бутылка. Содержит острый соус.
+# machine draft
+obj-item-reagent_containers-cup-bottle-caramel--desc = Бутылка с карамелизованным сахаром, также известным как карамель. Не лизать.
+# machine draft
+obj-item-reagent_containers-cup-bottle-carnivorous_blood--desc = Маленькая бутылка. Содержит плотоядную кровь.
+# machine draft
+obj-item-reagent_containers-cup-bottle-chloralhydrate--desc = Маленькая бутылка хоралгидрата. Любимое средство Микки!
+# machine draft
+obj-item-reagent_containers-cup-bottle-clownstears--desc = Маленькая бутылка. Содержит мифическую жидкость, которой пользуются бармены высшего класса; сделана из клоунской тоски.
+# machine draft
+obj-item-reagent_containers-cup-bottle-cold--desc = Маленькая бутылка. Содержит культуру XY-риновируса в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-coniine--desc = Маленькая бутылка. Содержит кониин.
+# machine draft
+obj-item-reagent_containers-cup-bottle-curare--desc = Маленькая бутылка. Содержит кураре.
+# machine draft
+obj-item-reagent_containers-cup-bottle-cyanide--desc = Маленькая бутылка цианида. Горький миндаль?
+# machine draft
+obj-item-reagent_containers-cup-bottle-diethylamine--desc = Маленькая бутылка диэтиламина.
+# machine draft
+obj-item-reagent_containers-cup-bottle-diphenhydramine--desc = Маленькая бутылка дифенгидрамина.
+# machine draft
+obj-item-reagent_containers-cup-bottle-epinephrine--desc = Маленькая бутылка. Содержит эпинефрин для стабилизации пациентов.
+# machine draft
+obj-item-reagent_containers-cup-bottle-exotic_stabilizer--desc = Маленькая бутылка. Содержит экзотический стабилизатор.
+# machine draft
+obj-item-reagent_containers-cup-bottle-facid--desc = Маленькая бутылка. Содержит небольшое количество фторсерной кислоты.
+# machine draft
+obj-item-reagent_containers-cup-bottle-fake_gbs--desc = Маленькая бутылка. Содержит культуру гравитокинетического биопотенциального ТКИД- в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-fentanyl--desc = Маленькая бутылка. Содержит фентанил.
+# machine draft
+obj-item-reagent_containers-cup-bottle-fishy_reagent--desc = Маленькая бутылка. Можно использовать для оживления рыб.
+# machine draft
+obj-item-reagent_containers-cup-bottle-flash_powder--desc = Маленькая бутылка. Содержит вспышечный порошок.
+# machine draft
+obj-item-reagent_containers-cup-bottle-flu_virion--desc = Маленькая бутылка. Содержит культуру вириона гриппа H13N1 в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-fluspanish--desc = Маленькая бутылка. Содержит образец Inquisitius.
+# machine draft
+obj-item-reagent_containers-cup-bottle-formaldehyde--desc = Маленькая бутылка. Содержит формальдегид — вещество, не дающее органам разлагаться.
+# machine draft
+obj-item-reagent_containers-cup-bottle-frostoil--desc = Маленькая бутылка. Содержит холодный соус.
+# machine draft
+obj-item-reagent_containers-cup-bottle-gbs--desc = Маленькая бутылка. Содержит культуру гравитокинетического биопотенциального ТКИД+ в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-histamine--desc = Маленькая бутылка. Содержит гистамин.
+# machine draft
+obj-item-reagent_containers-cup-bottle-initropidril--desc = Маленькая бутылка. Содержит инитропидрил.
+# machine draft
+obj-item-reagent_containers-cup-bottle-inversing_buffer--desc = Маленькая бутылка буфера хиральной инверсии.
+# machine draft
+obj-item-reagent_containers-cup-bottle-killer-pestkiller--desc = Содержит пестицид.
+# machine draft
+obj-item-reagent_containers-cup-bottle-killer-weedkiller--desc = Содержит гербицид.
+# machine draft
+obj-item-reagent_containers-cup-bottle-leadacetate--desc = Маленькая бутылка. Содержит ацетат свинца.
+# machine draft
+obj-item-reagent_containers-cup-bottle-magillitis--desc = Маленькая бутылка. Содержит сыворотку, известную лишь как «магиллитис».
+# machine draft
+obj-item-reagent_containers-cup-bottle-magnitis--desc = Маленькая бутылка. Содержит малую дозу Fukkos Miracos.
+# machine draft
+obj-item-reagent_containers-cup-bottle-mannitol--desc = Маленькая бутылка маннитола. Помогает лечить повреждения мозга.
+# machine draft
+obj-item-reagent_containers-cup-bottle-moltobeso--desc = Революционный новый соус от кулинарных экспертов Синдиката, созданный мгновенно преобразить вашу фигуру! Секрет его эффективности — в уникальной формуле из тщательно отобранных ингредиентов, которые разжигают аппетит и улучшают усвоение калорий.
+# machine draft
+obj-item-reagent_containers-cup-bottle-morphine--desc = Маленькая бутылка морфина.
+# machine draft
+obj-item-reagent_containers-cup-bottle-multiver--desc = Маленькая бутылка мультивера, который выводит из крови токсины и прочие химикаты, но вызывает одышку. Все эффекты растут с количеством реагентов в пациенте.
+# machine draft
+obj-item-reagent_containers-cup-bottle-mutagen--desc = Маленькая бутылка нестабильного мутагена. Случайно изменяет структуру ДНК того, кто с ним соприкоснётся.
+# machine draft
+obj-item-reagent_containers-cup-bottle-nutrient-ez--desc = Содержит удобрение, вызывающее слабые мутации и постепенный рост растения с каждым урожаем.
+# machine draft
+obj-item-reagent_containers-cup-bottle-nutrient-l4z--desc = Содержит удобрение, слегка лечащее растение, но вызывающее значительные мутации в поколениях.
+# machine draft
+obj-item-reagent_containers-cup-bottle-nutrient-rh--desc = Содержит удобрение, повышающее урожайность растения и постепенно предотвращающее мутации.
+# machine draft
+obj-item-reagent_containers-cup-bottle-pancuronium--desc = Маленькая бутылка. Содержит панкуроний.
+# machine draft
+obj-item-reagent_containers-cup-bottle-phlogiston--desc = Маленькая бутылка флогистона, который подожжёт вас при применении.
+# machine draft
+obj-item-reagent_containers-cup-bottle-pierrot_throat--desc = Маленькая бутылка. Содержит культуру вириона H0NI<42 в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-plasma--desc = Маленькая бутылка жидкой плазмы. Крайне токсична и реагирует с микроорганизмами в крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-polonium--desc = Маленькая бутылка. Содержит полоний.
+# machine draft
+obj-item-reagent_containers-cup-bottle-potass_iodide--desc = Маленькая бутылка йодида калия.
+# machine draft
+obj-item-reagent_containers-cup-bottle-potion-flight--desc = Фляга с почти святой аурой. Этикетка гласит: «erqo'hyy tvi'rf lbh jv'atf».
+# machine draft
+obj-item-reagent_containers-cup-bottle-random_buffer--desc = Маленькая бутылка химического буфера.
+# machine draft
+obj-item-reagent_containers-cup-bottle-random_virus--desc = Маленькая бутылка. Содержит неиспытанную вирусную культуру в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-retrovirus--desc = Маленькая бутылка. Содержит культуру ретровируса в среде синтетической крови.
+# machine draft
+obj-item-reagent_containers-cup-bottle-romerol--desc = Маленькая бутылка ромерола. НАСТОЯЩИЙ зомби-порошок.
+# machine draft
+obj-item-reagent_containers-cup-bottle-salglu_solution--desc = Маленькая бутылка физраствора с глюкозой.
+# machine draft
+obj-item-reagent_containers-cup-bottle-saltpetre--desc = Маленькая бутылка. Содержит селитру.
+# machine draft
+obj-item-reagent_containers-cup-bottle-sodium_thiopental--desc = Маленькая бутылка. Содержит тиопентал натрия.
+# machine draft
+obj-item-reagent_containers-cup-bottle-spewium--desc = Маленькая бутылка спьюмиума.
+# machine draft
+obj-item-reagent_containers-cup-bottle-strange_reagent--desc = Маленькая бутылка. Можно использовать для оживления людей.
+# machine draft
+obj-item-reagent_containers-cup-bottle-synaptizine--desc = Маленькая бутылка синаптизина.
+# machine draft
+obj-item-reagent_containers-cup-bottle-syndol--desc = Маленькая бутылка синдола.
+# machine draft
+obj-item-reagent_containers-cup-bottle-syriniver--desc = Маленькая бутылка сиринивера.
+# machine draft
+obj-item-reagent_containers-cup-bottle-syrup_bottle--desc = Бутылка с сиропной помпой, чтобы подавать вкуснятину прямо в кофейную чашку.
+# machine draft
+obj-item-reagent_containers-cup-bottle-syrup_bottle-caramel--desc = Бутылка с помпой, содержащая карамелизованный сахар, также известный как карамель. Не лизать.
+# machine draft
+obj-item-reagent_containers-cup-bottle-syrup_bottle-korta_nectar--desc = Бутылка с помпой, содержащая сироп корта. Сладкое сахарное вещество из толчёных сладких орехов корта.
+# machine draft
+obj-item-reagent_containers-cup-bottle-syrup_bottle-laughsyrup--desc = Бутылка с помпой, содержащая сироп смеха. Продукт выжимки смеющегося гороха. Шипучий и, кажется, меняет вкус в зависимости от того, с чем его употребляют!
+# machine draft
+obj-item-reagent_containers-cup-bottle-syrup_bottle-liqueur--desc = Бутылка с помпой, содержащая сироп мексиканского ликёра со вкусом кофе. Выпускается с 1936 года, ХОНК.
+# machine draft
+obj-item-reagent_containers-cup-bottle-toxin--desc = Маленькая бутылка токсинов. Не пить, это яд.
+# machine draft
+obj-item-reagent_containers-cup-bottle-traitor--desc = Маленькая бутылка. Содержит случайный гадкий химикат.
+# machine draft
+obj-item-reagent_containers-cup-bottle-tuberculosis--desc = Маленькая бутылка. Содержит образец туберкулёзной палочки грибковой природы.
+# machine draft
+obj-item-reagent_containers-cup-bottle-tuberculosiscure--desc = Маленькая бутылка с набором противоядий от биовирусов (BVAK).
+# machine draft
+obj-item-reagent_containers-cup-bottle-venom--desc = Маленькая бутылка. Содержит яд.
+# machine draft
+obj-item-reagent_containers-cup-bottle-wizarditis--desc = Маленькая бутылка. Содержит образец Rincewindus Vulgaris.
+# machine draft
+obj-item-reagent_containers-cup-bowl--desc = Простая миска для супов и салатов.
+# machine draft
+obj-item-reagent_containers-cup-bowl-mushroom_bowl--desc = Миска из грибов. Не еда, хотя когда-то в ней, возможно, была еда.
+# machine draft
+obj-item-reagent_containers-cup-bucket--desc = Это ведро.
+# machine draft
+obj-item-reagent_containers-cup-coffeepot--desc = Большой кофейник для разлива той амброзии корпоративной жизни, что известна смертным лишь как кофе. Вмещает 4 стандартные чашки.
+# machine draft
+obj-item-reagent_containers-cup-coffeepot-bluespace--desc = Самый продвинутый кофейник, на какой только были способны яйцеголовые: стильный дизайн, мерные деления, связь с карманным измерением для хранения кофе — да, тут есть всё. Вмещает 8 стандартных чашек.
+# machine draft
+obj-item-reagent_containers-cup-fish_feed--desc = Пополняемая банка, выдающая питательный корм для рыб.
+# machine draft
+obj-item-reagent_containers-cup-glass--desc = вкуснятина
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle--desc = Эта пустая бутылка упорно анонимна и не даёт ни единой подсказки о содержимом.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-absinthe--desc = Крепкий алкогольный напиток, произведённый и распространяемый
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-absinthe-premium--desc = Крепкий алкогольный напиток, с которым почти забываешь о пепле в лёгких.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-ale--desc = Излюбленный напиток настоящего дворфа.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-amaretto--desc = Мягкий сиропный напиток со вкусом миндаля и абрикосов.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-aperitivo--desc = Бутылка, с которой начался современный напиточный концерн Camillo Group. Вопреки ожиданиям, велика вероятность, что производитель вашего любимого напитка хотя бы частично принадлежит Camillo.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-applejack--desc = Лягает как конь, а на вкус как яблоко!
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-beer--desc = Пиво. В космосе.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-beer-light--desc = Сварено на «чистой родниковой воде с ледяного астероида».
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-bitters--desc = Ароматная добавка к любому напитку. Производится в Новом Тринидаде, отныне и навеки.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-blazaam--desc = Кажется, перед тем как открыть, бутылку стоит хорошенько потереть.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-bottleofnothing--desc = Бутылка, наполненная ничем.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-candycornliquor--desc = Такое пили в плоских спикизи.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-champagne--desc = Тщательно отобрано только с самых претенциозных французских виноградников.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-coconut_rum--desc = Живите легко с «Бриззи Шоулс» — сделано только из *лучшего карибского рома.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-cognac--desc = Сладкий крепкий напиток, полученный многократной перегонкой и годами выдержки. Может, в этот раз не стоит орать «СБ-ГОВНЮКИ».
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-curacao--desc = Всё ещё производится на острове Кюрасао, спустя столько лет.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-fernet--desc = Бутылка чистого Фернет Бронка, произведённого на космической станции Кордова
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-gin--desc = Бутылка высококачественного джина, произведённого на космической станции Новый Лондон.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-goldschlager--desc = Потому что только они и станут пить стоградусный коричный шнапс.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-grappa--desc = Бутылка граппы.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-grenadine--desc = Содержит 0% настоящей вишни!
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-hakka_mate--desc = Хакка-Мате: вкус на любителя.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-hcider--desc = Яблочный сок для взрослых.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-herbal_liqueur--desc = Травяной ликёр почти тысячелетней давности по секретному рецепту, который поколениями передавали монахи. Не очень приятно знать, что его травы и специи хранят в тайне надёжнее, чем коды ядерного арсенала Nanotrasen.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-holywater--desc = Фляга со святой водой священника.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-holywater-hell--desc = Фляга со святой водой... правда, она довольно долго пролежала в Некрополе.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-hooch--desc = Бутылка сивухи. Владелец применил уличную смекалку и ловко замаскировал её под бумажный пакет.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-cream--desc = Это сливки. Сделаны из молока. А что ещё вы ожидали там найти?
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-dreadnog--desc = Для тех, кому хочется непонятной газировки в гоголь-моголе!
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-eggnog--desc = Чтобы насладиться самым чудесным временем года.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-lemonjuice--desc = Некоторые любят капнуть пару капель на рыбу.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-limejuice--desc = Кисло-сладкая прелесть.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-menthol--desc = На вкус естественно мятный и вызывает очень лёгкое онемение.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-orangejuice--desc = Полон витаминов и вкуснотищи!
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-pineapplejuice--desc = Очень терпкий жёлтый сок.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-smallcarton--desc = Маленькая картонная упаковка для напитков.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-juice-tomatojuice--desc = Ну, по крайней мере, это ПОХОЖЕ на томатный сок. Из-за сплошной красноты и не разберёшь.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-kahlua--desc = Широко известный мексиканский ликёр со вкусом кофе. Выпускается с 1936 года, ХОНК.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-kong--desc = Станешь настоящей обезьяной!&#174;
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-lizardwine--desc = Алкогольный напиток из космического Китая, настоянный на хвостах ящеров в этаноле. Необъяснимо популярен среди командного состава.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-maltliquor--desc = Сорокаунцевая бутыль солодового ликёра. Бьёт сильнее, чем, ну, бешеный медведь.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-maraschino--desc = Мелкая приписка на обороте велит всем покупателям, недовольным слабым вишнёвым вкусом, обращаться по номеру телефона, который, похоже, давно не работает.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-molotov--desc = Метательное оружие для поджога, обычно наполненное горючей жидкостью. Горячо рекомендуется погромщиками и революционерами. Подожгите и бросьте.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-moonshine--desc = Говорят, древние аппалачцы ловили этими каменными кувшинами молнию в бутылку.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-mushi_kombucha--desc = Лучше пить со льдом, чтобы прочувствовать грибной вкус.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-navy_rum--desc = Название ироничное, учитывая, что делают его на Бермудах.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-patron--desc = Текила с серебром, подаётся в космических ночных клубах по всей галактике.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-pruno--desc = Мусорный мешок с фруктами, сахаром, дрожжами и водой, размятыми в пахучую жижу, которую оставляют бродить в замкнутом пространстве — традиционно в туалете. СБ обожает это конфисковывать — одно из многих, что с ними не так.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-ritual_wine--desc = Бутылка с жидкостями сомнительной природы, которые часто смакуют члены Тигрового кооператива.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-rootbeer--desc = Популярная старомодная марка корневого пива, известная крайне сахарной рецептурой. После неё может потянуть вздремнуть.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-rum--desc = Это не просто ром, о нет. Это, по сути, ГРИФ в бутылке.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-rum-aged--desc = Разрази меня гром, выдержанное издание рома капитана Пита. По сути, ГРИФ в бутылке, которому больше 50 лет.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-sake--desc = Сладкое, как только бывает, и обжигает, как огонь, на пути вниз.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-shochu--desc = Более крепкая разновидность сётю для коктейлей. Прямиком из марсианского Пыльного города — Шу-Коуба.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-small--desc = Эта пустая бутылка упорно анонимна и не даёт ни единой подсказки о содержимом.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-tequila--desc = Сделано из нефтяных дистиллятов премиум-класса, чистого талидомида и других качественных ингредиентов!
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-trappist--desc = Сварено в космической Бельгии. Шик!
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-vermouth--desc = Сладкая-сладкая сухость~
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-vodka--desc = Ах, водка. Лучший выбор русских всего мира — и как напитка, И как топлива.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-vodka-badminka--desc = Этикетка на кириллице. Разобрать получается только название и слово, отдалённо похожее на «Vodka».
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-whiskey--desc = Виски премиум-класса из одного солода, бережно выдержанный в тоннелях ядерного убежища. ТОННЕЛЬНЫЙ ВИСКИ РУЛИТ.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-wine--desc = От бутылки исходит слабая аура тревоги и мудачества.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-wine-unlabeled--desc = На этой бутылке вина нет этикетки.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-wine_voltaic--desc = Вино, насыщенное электричеством! Заряжает этериалов, безопасно для употребления.
+# machine draft
+obj-item-reagent_containers-cup-glass-bottle-yuyake--desc = Очищенная эссенция диско и клёшей, пойманная, как молния в бутылке.
+# machine draft
+obj-item-reagent_containers-cup-glass-coffee--desc = Осторожно: напиток, которым вы собираетесь насладиться, очень горячий.
+# machine draft
+obj-item-reagent_containers-cup-glass-coffee_cup--desc = Термоформованный пластиковый стаканчик для кофе. Теоретически годится и для других горячих напитков, если вы любите приключения.
+# machine draft
+obj-item-reagent_containers-cup-glass-colocup--desc = Дешёвые стаканчики массового производства, обычно для вечеринок. Почему-то никогда не выходят красными...
+# machine draft
+obj-item-reagent_containers-cup-glass-colocup-lean--desc = Стакан той самой фиолетовой дряни, от которой начинаешь ХРИПЕТЬ, ДЕТКА.
+# machine draft
+obj-item-reagent_containers-cup-glass-drinkingglass--desc = Ваш обычный стакан.
+# machine draft
+obj-item-reagent_containers-cup-glass-drinkingglass-filled-half_full--desc = Стакан воды. Кажется, наполовину полный. Или наполовину пустой? Вы почти уверены, что он полон дерьма.
+# machine draft
+obj-item-reagent_containers-cup-glass-drinkingglass-shotglass--desc = Рюмка — всемирный символ плохих решений.
+# machine draft
+obj-item-reagent_containers-cup-glass-dry_ramen--desc = Просто добавьте 5 мл воды — греется сама! Вкус, напоминающий о школьных годах. Теперь с новым солёным вкусом!
+# machine draft
+obj-item-reagent_containers-cup-glass-flask--desc = Каждый добрый космонавт знает, что неплохо всюду брать с собой пару пинт виски.
+# machine draft
+obj-item-reagent_containers-cup-glass-flask-det--desc = Единственный настоящий друг детектива.
+# machine draft
+obj-item-reagent_containers-cup-glass-flask-gold--desc = Золотая фляга капитана.
+# machine draft
+obj-item-reagent_containers-cup-glass-ice--desc = Осторожно, холодный лёд, не жевать.
+# machine draft
+obj-item-reagent_containers-cup-glass-ice-prison--desc = Либо водоснабжение Nanotrasen заражено, либо этот автомат и правда продаёт лимонный, шоколадный и вишнёвый колотый лёд.
+# machine draft
+obj-item-reagent_containers-cup-glass-mug--desc = Напиток в стильной кружке.
+# machine draft
+obj-item-reagent_containers-cup-glass-mug-britcup--desc = Чашка с британским флагом.
+# machine draft
+obj-item-reagent_containers-cup-glass-mug-coco--desc = Сделано в космической Южной Америке.
+# machine draft
+obj-item-reagent_containers-cup-glass-mug-nanotrasen--desc = Кружка, чтобы показывать корпоративную гордость.
+# machine draft
+obj-item-reagent_containers-cup-glass-mug-tea--desc = Оскорбить Дюка Пурпла — значит оскорбить Космическую королеву! Любой настоящий джентльмен вызовет вас на бой, если вы очерните этот чай.
+# machine draft
+obj-item-reagent_containers-cup-glass-shaker--desc = Металлический шейкер для смешивания напитков.
+# machine draft
+obj-item-reagent_containers-cup-glass-sillycup--desc = Бумажный стаканчик для воды.
+# machine draft
+obj-item-reagent_containers-cup-glass-trophy--desc = Каждый получает по кубку.
+# machine draft
+obj-item-reagent_containers-cup-glass-trophy-bronze_cup--desc = Хоть в рейтинг попали!
+# machine draft
+obj-item-reagent_containers-cup-glass-trophy-gold_cup--desc = Ты победитель!
+# machine draft
+obj-item-reagent_containers-cup-glass-trophy-silver_cup--desc = Лучший из проигравших!
+# machine draft
+obj-item-reagent_containers-cup-glass-waterbottle--desc = Бутылка воды, разлитая на старом земном заводе.
+# machine draft
+obj-item-reagent_containers-cup-glass-waterbottle-large--desc = Свежая бутылка воды промышленного объёма.
+# machine draft
+obj-item-reagent_containers-cup-glass-waterbottle-relic--desc = Бутылка, очень похожая на бутылку воды, но с какими-то словами, накарябанными маркером. Кажется, она излучает какую-то энергию.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan--desc = Вместительная ёмкость из лучшего ПНД.{"\u000A"}{"\u000A"}Теперь со встроенной технологией Smart Cap™, чтобы избежать дорогостоящих разливов при работе с промышленными жидкостями.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-ammonia--desc = Большая ёмкость с безводным аммиаком марки NT-AG. Предупреждение гласит: хранить отдельно от хлорсодержащих чистящих средств!
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-concrete_mix--desc = Большая банка готовой бетонной смеси. Просто добавьте воды.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-diethylamine--desc = Большая ёмкость с диэтиламином марки NT-AG. Жирная надпись гласит: ТОЛЬКО ДЛЯ СЕЛЬСКОГО ХОЗЯЙСТВА. ПЕРЕПРОДАЖА ЗАПРЕЩЕНА.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-eznutriment--desc = Большая ёмкость, надо полагать, доверху заполненная растительным удобрением «E-Z-Nutrient». Проще некуда.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-hexacrete--desc = Большая канистра гексакрита.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-left4zed--desc = Большая ёмкость с растительным удобрением «Left 4 Zed». Хороший выбор, когда средства посильнее недоступны.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-milk--desc = Кувшин самого что ни на есть полезного молока.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-oil--desc = Большая банка синтетического смазочного масла.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-robustharvest--desc = Большая ёмкость с растительным удобрением «Robust Harvest». Робастный урожай доверяйте только «Robust Harvest».
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-space_cleaner--desc = Въевшиеся пятна, жир и грязь загнали вас в угол? Отступать не обязательно, когда на вашей стороне BLAM!™{"\u000A"}BLAM!™ — продукт WaffleCo.
+# machine draft
+obj-item-reagent_containers-cup-jerrycan-sus--desc = Большая банка флогистона, якобы для отмывания засохшей начинки Donk-pocket™ с производственной линии.
+# machine draft
+obj-item-reagent_containers-cup-maunamug--desc = Напиток в стильной кружке. Теперь со встроенным подогревом!
+# machine draft
+obj-item-reagent_containers-cup-mortar--desc = Особая чаша древней конструкции. В ней можно толочь или выжимать предметы пестиком, но этот процесс, в отличие от современных методов, медленный и изнурительный.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-air--desc = Нехватки воздуха нет. Не пить.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-beer--desc = Баночное пиво. В космосе.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-beer-rice--desc = Лёгкий рисовый лагер, популярный на Марсе. По акту Райнхайтсгебота 1516 года считается преступлением на почве ненависти против баварцев.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-canned_laughter--desc = От одного взгляда хочется хихикать.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-cola--desc = Кола. в космосе.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-dr_gibb--desc = Восхитительная смесь из 42 разных вкусов.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-grey_bull--desc = Грей Булл даёт тебе перчатки!
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-lemon_lime--desc = Вы хотели АПЕЛЬСИН. Вам досталось «лимон-лайм».
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-melon_soda--desc = Любимая в Японии арбузная газировка, теперь в банке!
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-monkey_energy--desc = Выпусти обезьяну!
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-pwr_game--desc = Единственный напиток с той PWR, которой жаждут настоящие геймеры. Когда геймер говорит о геймерском топливе, он имеет в виду буквально это.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-shamblers-eldritch--desc = ~С'О'К!~
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-sodawater--desc = Банка газированной воды. Почему бы не сделать скотч с содовой?
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-sol_dry--desc = Возможно, это поможет вашему животику. Возможно, нет.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-space_mountain_wind--desc = Продувает насквозь, как космический ветер.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-space_up--desc = Вкус как разгерметизация у вас во рту.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-starkist--desc = Вкус звезды в жидком виде. И чуточку тунца...?
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-thirteenloko--desc = Главный врач уведомил экипаж, что употребление «13 Локо» может привести к судорогам, слепоте, опьянению или даже смерти. Пейте ответственно.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-tonic--desc = Хинин на вкус странный, зато держит космическую малярию на расстоянии.
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-volt_energy--desc = Подзарядись с 24-Вольт Энержи!
+# machine draft
+obj-item-reagent_containers-cup-soda_cans-wellcheers--desc = Странный фиолетовый напиток, пахнущий солёной водой. Где-то вдали слышны чайки.
+# machine draft
+obj-item-reagent_containers-cup-tube--desc = Маленькая пробирка.
+# machine draft
+obj-item-reagent_containers-cup-watering_can--desc = Это лейка. Научно доказано, что имитация дождя из лейки повышает счастье растений!
+# machine draft
+obj-item-reagent_containers-cup-watering_can-advanced--desc = Всё, что только мог бы желать ботаник от лейки. Это чудо техники само вырабатывает воду!
+# machine draft
+obj-item-reagent_containers-cup-watering_can-wood--desc = Старая металлическая лейка, зачем-то топорно раскрашенная под дерево...
+# machine draft
+obj-item-reagent_containers-dropper--desc = Пипетка. Вмещает до 5 единиц.
+# machine draft
+obj-item-reagent_containers-hypospray--desc = Гипоспрей корпорации DeForest Medical — стерильный безыгольный автоинъектор для быстрого введения лекарств пациентам.
+# machine draft
+obj-item-reagent_containers-hypospray-combat--desc = Модифицированный безыгольный автоинъектор, которым оперативники поддержки быстро лечат раны в бою.
+# machine draft
+obj-item-reagent_containers-hypospray-combat-heresypurge--desc = Модифицированный безыгольный автоинъектор для боевых ситуаций. Заряжен 5 дозами смеси святой воды и усмирителя. Не применять на своих.
+# machine draft
+obj-item-reagent_containers-hypospray-combat-nanites--desc = Модифицированный безыгольный автоинъектор для боевых ситуаций. Заряжен экспериментальными медицинскими нанитами и стимулятором для быстрого лечения и боевого подъёма.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen--desc = Быстрый и безопасный способ стабилизировать пациентов в критическом состоянии для персонала без серьёзных медицинских знаний. Содержит мощный консервант, способный задержать разложение при введении мёртвому телу и остановить выработку гистамина при аллергической реакции.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-atropine--desc = Быстрый способ спасти человека из критического состояния! Дополнительно содержит мощный коагулянт против потери крови.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-blood_loss--desc = Медипен, предназначенный для стабилизации и быстрого восстановления при сильной кровопотере.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-ekit--desc = Эпинефриновый медипен с добавочным коагулянтом и антибиотиками для стабилизации тяжёлых порезов и ожогов.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-invisibility--desc = Автоинъектор со стабилизированным соединением Saturn-X. Выпускается для тактических скрытных операций оперативниками, которые, надо полагать, не стеснялись наготы.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-magillitis--desc = Игольный инъектор особой конструкции с маленьким одноразовым резервуаром, содержащий экспериментальную сыворотку. В отличие от обычного медипена, не пробивает защитную броню и скафандры, а химикат из него нельзя извлечь.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-methamphetamine--desc = Содержит относительно безопасное количество метамфетамина, а также маннитол, чтобы свести повреждения мозга к минимуму.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-morphine--desc = Быстрый способ выбраться из передряги, и поживее! Правда, потянет в сон.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-mutadone--desc = Медипен с мутадоном, помогающий исправить генетические нарушения одним инъектором.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-oxandrolone--desc = Автоинъектор с оксандролоном для лечения тяжёлых ожогов.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-penacid--desc = Автоинъектор с пентетовой кислотой для снижения высокого уровня радиации и умеренных отравлений.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-penthrite--desc = Экспериментальное сердечное лекарство.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-pumpup--desc = Кустарного вида автоинъектор с дешёвой дозой адреналина... Отлично помогает отмахнуться от эффектов дубинок-шокеров.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-salacid--desc = Автоинъектор с салициловой кислотой для лечения тяжёлых ушибов.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-salbutamol--desc = Автоинъектор с сальбутамолом для быстрого лечения кислородного голодания.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-snail--desc = Универсальное лекарство для улиток! Не применять на не-улитках!
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-stimpack--desc = Быстрый способ подстегнуть адреналин, позволяющий свободнее двигаться в стесняющей броне.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-stimpack-traitor--desc = Модифицированный автоинъектор стимуляторов для боевых ситуаций. Оказывает лёгкое лечебное действие.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-stimulants--desc = Содержит очень большое количество невероятно мощного стимулятора, который на пять минут резко повышает скорость движения и очень сильно сокращает оглушения. Не принимать при беременности.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-survival--desc = Медипен для выживания в суровых условиях, лечит самые частые виды повреждений. ВНИМАНИЕ: может повредить органы.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-survival-luxury--desc = Передовая блюспейс-технология позволила Nanotrasen уместить 60 ед. объёма в один медипен. Содержит редкие и мощные химикаты, помогающие в исследовании очень суровых мест. ВНИМАНИЕ: НЕ СМЕШИВАТЬ С ЭПИНЕФРИНОМ ИЛИ АТРОПИНОМ.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-survival-luxury-purple--desc = Передовая блюспейс-технология позволила Nanotrasen уместить 60 ед. объёма в один медипен. Содержит редкие и мощные химикаты, помогающие в исследовании очень суровых мест. Этот фиолетовый. ВНИМАНИЕ: НЕ СМЕШИВАТЬ С ЭПИНЕФРИНОМ ИЛИ АТРОПИНОМ.
+# machine draft
+obj-item-reagent_containers-hypospray-medipen-tuberculosiscure--desc = Автоинъектор из набора противоядий от биовирусов (BVAK). Рассчитан на два применения: на себя и на кого-то ещё. Вводить при заражении.
+# machine draft
+obj-item-reagent_containers-inhaler_canister--desc = Маленький баллончик с реагентами в виде аэрозоля для ингалятора.
+# machine draft
+obj-item-reagent_containers-inhaler_canister-albuterol--desc = Маленький баллончик с реагентами в виде аэрозоля для ингалятора. В этом — альбутерол, мощный бронхорасширитель, способный мгновенно остановить приступ астмы.
+# machine draft
+obj-item-reagent_containers-inhaler_canister-albuterol-asthma--desc = Маленький баллончик с реагентами в виде аэрозоля для ингалятора. В этом — альбутерол, мощный бронхорасширитель, способный мгновенно остановить приступ астмы. Похоже, это вариант низкого давления, вмещающий только 20 ед.
+# machine draft
+obj-item-reagent_containers-medigel--desc = Флакон-аппликатор для медицинского геля, рассчитанный на точное нанесение, с отвинчивающимся колпачком.
+# machine draft
+obj-item-reagent_containers-medigel-aiuri--desc = Флакон-аппликатор для медицинского геля, рассчитанный на точное нанесение, с отвинчивающимся колпачком. В этом — аиури, полезный при ожогах. Аиури слегка вредит глазам. Разбавлен гранибиталури.
+# machine draft
+obj-item-reagent_containers-medigel-libital--desc = Флакон-аппликатор для медицинского геля, рассчитанный на точное нанесение, с отвинчивающимся колпачком. В этом — либитал для лечения порезов и ушибов. Либитал слегка вредит печени. Разбавлен гранибиталури.
+# machine draft
+obj-item-reagent_containers-medigel-sterilizine--desc = Флакон геля с нетоксичным стерилизатором. Пригодится при подготовке к операции.
+# machine draft
+obj-item-reagent_containers-medigel-synthflesh--desc = Флакон-аппликатор для медицинского геля, рассчитанный на точное нанесение, с отвинчивающимся колпачком. В этом — синтплоть, слегка токсичное лекарство, лечащее ушибы, ожоги и обугливание.
+# machine draft
+obj-item-reagent_containers-spray--desc = Флакон с распылителем и отвинчивающейся крышкой.
+# machine draft
+obj-item-reagent_containers-spray-chemsprayer--desc = Приспособление для распыления большого количества реагентов на заданной площади.
+# machine draft
+obj-item-reagent_containers-spray-chemsprayer-janitor--desc = Приспособление для распыления большого количества чистящих реагентов на заданной площади. Само восстанавливает космический очиститель, но обычными средствами его не заправить.
+# machine draft
+obj-item-reagent_containers-spray-chemsprayer-party--desc = Небольшое устройство для праздников и раздражения уборщика.
+# machine draft
+obj-item-reagent_containers-spray-cleaner--desc = Непенящийся космический очиститель марки BLAM!
+# machine draft
+obj-item-reagent_containers-spray-hercuri--desc = Медицинский флакон с распылителем. В этом — геркури, лекарство, нейтрализующее последствия опасно высоких температур. Осторожно, не заморозьте пациента!
+# machine draft
+obj-item-reagent_containers-spray-mister--desc = Насадка-распылитель, подключённая к баку с водой.
+# machine draft
+obj-item-reagent_containers-spray-mister-janitor--desc = Уборочная распылительная насадка, подключённая к баку с водой, для устранения крупных свинарников.
+# machine draft
+obj-item-reagent_containers-spray-mister-pepperspray--desc = Усмиряющая распылительная насадка, подключённая к баку с перцовой смесью, чтобы затыкать нарушителей.
+# machine draft
+obj-item-reagent_containers-spray-pepper--desc = Производство UhangInc, применяется, чтобы быстро ослепить и свалить противника.
+# machine draft
+obj-item-reagent_containers-spray-pestspray--desc = Спрей для уничтожения вредителей! <I>Не вдыхать!</I>
+# machine draft
+obj-item-reagent_containers-spray-plantbgone--desc = Убивает надоедливые сорняки!
+# machine draft
+obj-item-reagent_containers-spray-spraytan--desc = Спрей-загар марки Gyaro. Не распылять возле глаз и прочих отверстий.
+# machine draft
+obj-item-reagent_containers-spray-syndicate--desc = Флакон с распылителем из высокопрочного пластика. От этой расцветки становится немного не по себе.
+# machine draft
+obj-item-reagent_containers-spray-waterflower--desc = Невинный с виду подсолнух... с изюминкой.
+# machine draft
+obj-item-reagent_containers-spray-waterflower-cyborg-hacked--desc = Выглядит совсем небезопасно...
+# machine draft
+obj-item-reagent_containers-spray-waterflower-lube--desc = Невинный с виду подсолнух... с изюминкой. <i>Скользкой</i> изюминкой.
+# machine draft
+obj-item-reagent_containers-spray-waterflower-superlube--desc = Восхитительно дьявольский цветок... вы уже догадываетесь, к чему идёт.
+# machine draft
+obj-item-reagent_containers-spray-weedspray--desc = Ядовитая смесь в виде спрея для уничтожения мелких сорняков.
+# machine draft
+obj-item-reagent_containers-syringe--desc = Шприц, вмещающий до 15 единиц.
+# machine draft
+obj-item-reagent_containers-syringe-antiviral--desc = Содержит противовирусные средства.
+# machine draft
+obj-item-reagent_containers-syringe-bioterror--desc = Содержит несколько парализующих реагентов.
+# machine draft
+obj-item-reagent_containers-syringe-bluespace--desc = Продвинутый шприц, вмещающий 60 единиц химикатов.
+# machine draft
+obj-item-reagent_containers-syringe-calomel--desc = Содержит каломель.
+# machine draft
+obj-item-reagent_containers-syringe-contraband--desc = Шприц с каким-то неизвестным химическим коктейлем.
+# machine draft
+obj-item-reagent_containers-syringe-convermol--desc = Содержит конвермол. Разбавлен гранибиталури.
+# machine draft
+obj-item-reagent_containers-syringe-crude--desc = Грубо сделанный шприц. Хлипкая деревянная конструкция вмещает минимум реагентов, зато он совсем одноразовый.
+# machine draft
+obj-item-reagent_containers-syringe-crude-tribal--desc = Грубо сделанный шприц. Пахнет бананами.
+# machine draft
+obj-item-reagent_containers-syringe-epinephrine--desc = Содержит эпинефрин для стабилизации пациентов.
+# machine draft
+obj-item-reagent_containers-syringe-gluttony--desc = Шприц, добытый в жутком месте. Пользоваться им, пожалуй, неразумно.
+# machine draft
+obj-item-reagent_containers-syringe-lethal--desc = Шприц для смертельных инъекций. Вмещает до 50 единиц.
+# machine draft
+obj-item-reagent_containers-syringe-mod--desc = Шприц большой ёмкости с настолько тонким наконечником, что он находит порты экстренных инъекций на любой броне и легко проникает внутрь. Даже в вашу.
+# machine draft
+obj-item-reagent_containers-syringe-mulligan--desc = Шприц, полностью меняющий личность пользователя.
+# machine draft
+obj-item-reagent_containers-syringe-multiver--desc = Содержит мультивер. Разбавлен гранибиталури.
+# machine draft
+obj-item-reagent_containers-syringe-oxandrolone--desc = Содержит оксандролон для лечения тяжёлых ожогов.
+# machine draft
+obj-item-reagent_containers-syringe-penacid--desc = Содержит пентетовую кислоту для снижения высокого уровня радиации и лечения тяжёлых отравлений.
+# machine draft
+obj-item-reagent_containers-syringe-piercing--desc = Шприц с алмазным наконечником, пробивающий броню при выстреле на большой скорости. Вмещает до 10 единиц.
+# machine draft
+obj-item-reagent_containers-syringe-plasma--desc = Содержит плазму.
+# machine draft
+obj-item-reagent_containers-syringe-salacid--desc = Содержит салициловую кислоту для лечения тяжёлых ушибов.
+# machine draft
+obj-item-reagent_containers-syringe-spider_extract--desc = Содержит сок crikey — с ним любое золотое ядро создаёт самых смертоносных спутников на свете.
+# machine draft
+obj-item-reagent_containers-syringe-syriniver--desc = Содержит сиринивер для лечения отравлений и выведения химикатов. На бирке шприца написано: «Вводить по одному разу в минуту»

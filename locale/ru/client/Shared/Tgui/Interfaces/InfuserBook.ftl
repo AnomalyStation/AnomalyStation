@@ -56,3 +56,7 @@ qualities = Свойства:
 created-from-infusing = Создан вливанием
 # machine draft
 dna-into-a-subject = ДНК в субъекта.
+# machine draft
+page = Страница { $a1 }/{ $a2 }
+# machine draft
+mutant = Мутант: { $a1 }

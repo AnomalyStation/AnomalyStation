@@ -68,3 +68,9 @@ you-print-a-new-barcode = Вы печатаете новый штрихкод.
 you-clear-the-registered-account = Вы очищаете зарегистрированный счёт.
 # machine draft
 profit-will-be-received-if-a-package = { $a1 }% прибыли будет получено при продаже посылки со штрихкодом.
+# machine draft
+you-lean-on-the-back-of-and = Вы наваливаетесь на заднюю стенку { CASE($a1, "gen") } и начинаете давить, чтобы разорвать обёртку вокруг.
+# machine draft
+begins-tagging-final-destination-it-look = { CAPITALIZE(CASE($a1, "nom")) } начинает маркировать свой конечный пункт назначения! Похоже на попытку самоубийства!
+# machine draft
+profit-split-on-sale-is-currently-set = Доля прибыли с продажи сейчас составляет { $a1 }%. <b>Alt-клик</b>, чтобы изменить.

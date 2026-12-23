@@ -22,3 +22,7 @@ you-feel-your-soul-being-dragged-back = Вы чувствуете, как ваш
     }.</b>
 # machine draft
 suddenly-s-corpse-falls-to-pieces-you = Внезапно труп { CASE($a1, "gen") } рассыпается на куски! Вы видите, как странная энергия поднимается из останков и устремляется к { CASE($a2, "dat") }!
+# machine draft
+a-terrible-aura-surrounds-this-item-its = Этот предмет окружает ужасная аура. Само его существование оскорбительно для всего живого...
+# machine draft
+your-bones-clatter-and-shudder-as-you = Ваши кости гремят и дрожат, пока вас тянет обратно в этот мир!

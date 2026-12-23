@@ -8,3 +8,7 @@ wipe-and-update-all-verbs = Стереть и обновить все вербы
 verb-tabs = Вкладки вербов:
 # machine draft
 verbs = Вербы:
+# machine draft
+edit-actions = Изменить действия
+# machine draft
+arrange-your-action-buttons-and-their-ke = Расставить кнопки действий и их клавиши

@@ -12,3 +12,5 @@ deep-fried = во фритюре { $a1 }
 deep-fried-to-perfection = {" "}Прожарено во фритюре до совершенства.
 # machine draft
 a-heavily-fried-something-who-can-tell = Сильно зажаренное... что-то. Кто теперь разберёт?
+# machine draft
+the-physical-manifestation-of-the-very-c = физическое воплощение самой идеи жареной пищи

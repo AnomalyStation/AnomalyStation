@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed__closed;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class turf_closed : turf
     // tg: code/game/turfs/closed/_closed.dm:21
     public override object examine_descriptor(mob user = null)
     {
-        return "wall";
+        return I18n.T(Tx.wall);
     }
 
     /**

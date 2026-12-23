@@ -14,3 +14,9 @@ burns-up-in-a-sinister-flash-taking = { CAPITALIZE(CASE($a1, "nom")) } сгор�
 coupon-fulfillment-already-in-progress = Выполнение купона уже идёт...
 # machine draft
 coupon-for-applied = Купон на { CASE($a1, "acc") } применён!
+# machine draft
+the-small-text-reads-you-will-be = Мелкий текст гласит: «Вас зарежут»... Что-то тут не так, правда?
+# machine draft
+the-coupon-reads-fuck-you-in-large = Купон гласит крупным жирным шрифтом: «<b>пошёл ты</b>»... это... это приз или как?
+# machine draft
+validates-the-coupon-as-authentic-but-re = { CAPITALIZE(CASE($a1, "nom")) } подтверждает подлинность купона, но отказывается его принять...

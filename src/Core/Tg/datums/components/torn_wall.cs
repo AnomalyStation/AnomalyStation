@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_torn_wall;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,8 +123,8 @@ public partial class datum_component_torn_wall : datum_component
     public virtual void on_examined(atom source = null, mob user = null, DmList examine_list = null)
     {
         string intensity = current_stage == TORN_WALL_INITIAL ? "slightly" : "badly";
-        Dm.append(ref examine_list, span_notice(Dm.text("It looks [] damaged.", intensity)));
-        Dm.append(ref examine_list, span_info("You may be able to repair it using a welding tool."));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_looks_damaged, intensity)));
+        Dm.append(ref examine_list, span_info(I18n.T(Tx.you_may_be_able_to_repair_it)));
     }
 
     /// Show a little crack on here

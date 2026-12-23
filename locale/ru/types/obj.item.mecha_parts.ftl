@@ -870,3 +870,221 @@ obj-item-mecha_parts-part-savannah_ivanov_torso = торс экзокостюм�
     .ins = торсом экзокостюма "Саванна-Иванов"
     .pre = торсе экзокостюма "Саванна-Иванов"
     .gender = male
+# machine draft
+obj-item-mecha_parts-camera_kit--desc = Камера наблюдения, устанавливаемая на экзокостюм, чтобы вести слежку на ходу.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-air_tank--desc = Внутренний воздушный баллон для наддува кабины меха, очистки от CO2 и питания маневровых двигателей. Комплектуется насосом и набором датчиков.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-armor-anticcw_armor_booster--desc = Усиливает броню экзокостюма против атак ближнего боя
+# machine draft
+obj-item-mecha_parts-mecha_equipment-armor-antiemp_armor_booster--desc = Усиливает броню экзокостюма против энергетических атак. Также защищает внутреннюю проводку от вражеских ЭМИ-атак. Однако из-за того, что занимает ценное амортизирующее пространство корпуса, экзокостюм может стать чуть уязвимее к кинетическим ударам.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-armor-antiemp_armor_booster-clandestine--desc = Усиливает броню экзокостюма против энергетических атак. Также защищает внутреннюю проводку от вражеских ЭМИ-атак.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-armor-antiproj_armor_booster--desc = Усиливает броню экзокостюма против дальнобойных кинетических и энергетических снарядов. Полностью блокирует выстрелы тазера.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-concealed_weapon_bay--desc = Отсек, позволяющий небоевому меху нести одно оружие, скрывая его от посторонних глаз.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-drill--desc = Оборудование для инженерных и боевых экзокостюмов. Это бур, который пронзит небеса!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-drill-diamonddrill--desc = Оборудование для инженерных и боевых экзокостюмов. Это улучшенная версия бура, который пронзит небеса!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-ejector--desc = Хранит груз, загруженный гидравлическим захватом.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-ejector-seccage--desc = Удерживает подозреваемых, загруженных гидравлической клешнёй.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-extinguisher--desc = Оборудование для инженерных экзокостюмов. Скорострельный огнетушитель большой ёмкости.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-generator--desc = Модуль экзокостюма, вырабатывающий энергию из твёрдой плазмы.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-gravcatapult--desc = Гравитационная катапульта, устанавливаемая на экзокостюм.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-hydraulic_clamp--desc = Оборудование для инженерных экзокостюмов. Поднимает предметы и загружает их в грузовой отсек.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-hydraulic_clamp-kill--desc = Они не поймут, что их зажало! На этот раз по-настоящему!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-hydraulic_clamp-kill-fake--desc = Они не поймут, что их зажало!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-medical-mechmedbeam--desc = Оборудование для медицинских экзокостюмов. Создаёт сфокусированный луч медицинских нанитов.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-medical-syringe_gun--desc = Оборудование для медицинских экзокостюмов. Синтезатор химикатов со шприцевым ружьём. Реагенты внутри хранятся в стазисе, так что реакций не происходит.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-mining_scanner--desc = Оборудование для рабочих экзокостюмов. Автоматически проверяет окружающую породу на полезные ископаемые.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-orebox_manager--desc = Автоматизированное устройство управления ящиком для руды со встроенным обработчиком валунов.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-rcd--desc = Устройство быстрого строительства, устанавливаемое на экзокостюм.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-repair_droid--desc = Автоматический ремонтный дроид для экзокостюмов. Ищет повреждения и чинит их. Исправляет почти любые внешние и внутренние повреждения.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-ripleyupgrade--desc = Комплект герметичного фонаря кабины для экзокостюма «Рипли» МК-I, переделывающий его в более медленную, но пригодную для космоса модель МК-II. После установки комплект снять нельзя.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-ripleyupgrade-paddy--desc = Комплект модификации узлов подвески для экзокостюма «Рипли» МК-I, переделывающий его в лёгкую охранную модель «Пэдди». После установки комплект снять нельзя.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-sleeper--desc = Навесной слипер, стабилизирующий пациентов.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-sleeper-medical--desc = Оборудование для медицинских экзокостюмов. Навесной слипер, стабилизирующий пациентов и способный вводить реагенты из установленного на экзокостюме шприцевого ружья.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-teleporter--desc = Модуль, позволяющий экзокостюму телепортироваться в любую точку в поле зрения.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-thrusters--desc = Обычный набор двигателей неизвестного происхождения. Непонятным способом двигает экзокостюмы, похоже, совершенно даром.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-thrusters-gas--desc = Набор двигателей, позволяющих экзокостюму перемещаться в невесомости, выбрасывая газ из внутреннего баллона жизнеобеспечения.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-thrusters-ion--desc = Набор двигателей, позволяющих экзокостюму перемещаться в невесомости.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-carbine--desc = Оружие для боевых экзокостюмов. Стреляет зажигательными пулями.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-banana_mortar--desc = Оборудование для клоунских экзокостюмов. Запускает банановую кожуру.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-banana_mortar-bombanana--desc = Оборудование для клоунских экзокостюмов. Запускает взрывающуюся банановую кожуру.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-flashbang--desc = Оружие для боевых экзокостюмов. Запускает взведённые светошумовые гранаты.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-flashbang-clusterbang--desc = Оружие для боевых экзокостюмов. Запускает взведённые кластерные светошумовые гранаты. Вы чудовище.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-flashbang-tearstache--desc = Оружие для боевых экзокостюмов. Запускает взведённые слезоточивые «усатые» гранаты.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-mousetrap_mortar--desc = Оборудование для клоунских экзокостюмов. Запускает взведённые мышеловки.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-launcher-punching_glove--desc = Оборудование для клоунских экзокостюмов. Доставляет веселье прямо вам в лицо!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-lmg--desc = Оружие для боевых экзокостюмов. Стреляет быстрыми очередями по три выстрела.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-missile_rack--desc = Оружие для боевых экзокостюмов. Запускает ракеты малой дальности.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-missile_rack-breaching--desc = Оружие для боевых экзокостюмов. Запускает высокоточные разрывные снаряды, взрывающиеся только при попадании в конструкцию, включая стены, экзокостюмы и киборгов.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-scattershot--desc = Оружие для боевых экзокостюмов. Стреляет снопом картечи.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-ballistic-silenced--desc = Оружие для боевых экзокостюмов. Изобретение мимов: полевые испытания показали, что цели не успевают даже вскрикнуть перед тем, как упасть.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-disabler--desc = Оружие для боевых экзокостюмов. Стреляет пучком слабых лучей дизейблера.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-ion--desc = Оружие для боевых экзокостюмов. Стреляет ионными лучами, выводящими технику из строя. Не попадите под собственный залп!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-laser--desc = Оружие для боевых экзокостюмов. Стреляет обычными лазерами.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-laser-heavy--desc = Оружие для боевых экзокостюмов. Стреляет тяжёлыми лазерами.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-mecha_kineticgun--desc = Шахтёрский инструмент на экзокостюме, наносящий повышенный урон при низком давлении. Питание от бортового источника позволяет бить дальше, чем ручная версия.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-plasma--desc = Устройство, стреляющее резонансными сгустками плазмы на огромной скорости. Они способны дробить породу и сносить твёрдые преграды.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-pulse--desc = Оружие для боевых экзокостюмов. Стреляет мощными разрушительными зарядами, сносящими преграды.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-taser--desc = Оружие для боевых экзокостюмов. Стреляет нелетальными оглушающими электродами.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-tesla--desc = Оружие для боевых экзокостюмов. Стреляет электрическими разрядами, как экспериментальный двигатель тесла.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-thermal-cryo--desc = Особый прототип тяжёлого термального орудия для экзокостюмов. Этот с криокамерой.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-thermal-inferno--desc = Особый прототип тяжёлого термального орудия для экзокостюмов. Этот с камерой расплава.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-honker--desc = Оборудование для клоунских экзокостюмов. Несёт веселье и радость всем вокруг. Хонк!
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-paddy_claw--desc = Переделанный гидравлический захват исключительно для экзокостюма «Пэдди». Нелетально задерживает подозреваемых.
+# machine draft
+obj-item-mecha_parts-mecha_equipment-wormhole_generator--desc = Модуль, позволяющий экзокостюму создавать небольшие квазистабильные червоточины для дальней, но неточной телепортации.
+# machine draft
+obj-item-mecha_parts-mecha_tracking--desc = Устройство для передачи данных экзокостюма.
+# machine draft
+obj-item-mecha_parts-mecha_tracking-ai_control--desc = Устройство для передачи данных экзокостюма. Также позволяет действующему ИИ взять этот экзокостюм под управление.
+# machine draft
+obj-item-mecha_parts-part-clarke_head--desc = Голова «Кларка». Содержит встроенный сканер диагностического ИЛС.
+# machine draft
+obj-item-mecha_parts-part-clarke_left_arm--desc = Левая рука «Кларка». Разъёмы данных и питания совместимы с большинством инструментов экзокостюмов.
+# machine draft
+obj-item-mecha_parts-part-clarke_right_arm--desc = Правая рука «Кларка». Разъёмы данных и питания совместимы с большинством инструментов экзокостюмов.
+# machine draft
+obj-item-mecha_parts-part-clarke_torso--desc = Торс «Кларка». Содержит силовой блок, вычислительное ядро и системы жизнеобеспечения.
+# machine draft
+obj-item-mecha_parts-part-durand_armor--desc = Комплект бронеплит для «Дюранда». Тяжёлые, выдерживают чудовищную грубую силу.
+# machine draft
+obj-item-mecha_parts-part-durand_head--desc = Голова «Дюранда». Содержит продвинутые датчики наблюдения и наведения.
+# machine draft
+obj-item-mecha_parts-part-durand_left_arm--desc = Левая рука «Дюранда». Разъёмы данных и питания совместимы с большинством инструментов и орудий экзокостюмов. И бьёт она очень больно.
+# machine draft
+obj-item-mecha_parts-part-durand_left_leg--desc = Левая нога «Дюранда». Особенно прочная, чтобы выдержать немалый вес «Дюранда» и его оборонительные нужды.
+# machine draft
+obj-item-mecha_parts-part-durand_right_arm--desc = Правая рука «Дюранда». Разъёмы данных и питания совместимы с большинством инструментов и орудий экзокостюмов. И бьёт она очень больно.
+# machine draft
+obj-item-mecha_parts-part-durand_right_leg--desc = Правая нога «Дюранда». Особенно прочная, чтобы выдержать немалый вес «Дюранда» и его оборонительные нужды.
+# machine draft
+obj-item-mecha_parts-part-durand_torso--desc = Торс «Дюранда». В прочной защитной раме находятся силовой блок, вычислительное ядро и системы жизнеобеспечения.
+# machine draft
+obj-item-mecha_parts-part-gygax_armor--desc = Комплект бронеплит для «Гигакса». Лёгкая конструкция, хорошо отклоняющая урон.
+# machine draft
+obj-item-mecha_parts-part-gygax_head--desc = Голова «Гигакса». Содержит продвинутые датчики наблюдения и наведения.
+# machine draft
+obj-item-mecha_parts-part-gygax_left_arm--desc = Левая рука «Гигакса». Разъёмы данных и питания совместимы с большинством инструментов и орудий экзокостюмов.
+# machine draft
+obj-item-mecha_parts-part-gygax_left_leg--desc = Левая нога «Гигакса». Продвинутые сервомеханизмы и приводы позволяют двигаться быстрее.
+# machine draft
+obj-item-mecha_parts-part-gygax_right_arm--desc = Правая рука «Гигакса». Разъёмы данных и питания совместимы с большинством инструментов и орудий экзокостюмов.
+# machine draft
+obj-item-mecha_parts-part-gygax_right_leg--desc = Правая нога «Гигакса». Продвинутые сервомеханизмы и приводы позволяют двигаться быстрее.
+# machine draft
+obj-item-mecha_parts-part-gygax_torso--desc = Торс «Гигакса». Содержит силовой блок, вычислительное ядро и системы жизнеобеспечения.
+# machine draft
+obj-item-mecha_parts-part-honker_head--desc = Голова Х.О.Н.К. Похоже, лицевой пластины у неё нет.
+# machine draft
+obj-item-mecha_parts-part-honker_left_arm--desc = Левая рука Х.О.Н.К. Особые разъёмы под странное вооружение, разработанное клоунскими учёными.
+# machine draft
+obj-item-mecha_parts-part-honker_left_leg--desc = Левая нога Х.О.Н.К. Ступня как раз такого размера, чтобы вместить клоунский ботинок.
+# machine draft
+obj-item-mecha_parts-part-honker_right_arm--desc = Правая рука Х.О.Н.К. Особые разъёмы под странное вооружение, разработанное клоунскими учёными.
+# machine draft
+obj-item-mecha_parts-part-honker_right_leg--desc = Правая нога Х.О.Н.К. Ступня как раз такого размера, чтобы вместить клоунский ботинок.
+# machine draft
+obj-item-mecha_parts-part-honker_torso--desc = Торс Х.О.Н.К. Содержит блок хихиканья, бананиевое ядро и системы поддержки хонка.
+# machine draft
+obj-item-mecha_parts-part-odysseus_head--desc = Голова «Одиссея». Содержит встроенный сканер медицинского ИЛС.
+# machine draft
+obj-item-mecha_parts-part-odysseus_left_arm--desc = Левая рука «Одиссея». Разъёмы данных и питания совместимы со специализированным медицинским оборудованием.
+# machine draft
+obj-item-mecha_parts-part-odysseus_left_leg--desc = Левая нога «Одиссея». Содержит сложные сервоприводы и системы равновесия, чтобы не растрясти тяжёлых пациентов.
+# machine draft
+obj-item-mecha_parts-part-odysseus_right_arm--desc = Правая рука «Одиссея». Разъёмы данных и питания совместимы со специализированным медицинским оборудованием.
+# machine draft
+obj-item-mecha_parts-part-odysseus_right_leg--desc = Правая нога «Одиссея». Содержит сложные сервоприводы и системы равновесия, чтобы не растрясти тяжёлых пациентов.
+# machine draft
+obj-item-mecha_parts-part-odysseus_torso--desc = Торс «Одиссея». Содержит силовой блок, вычислительное ядро и системы жизнеобеспечения, а также крепление для навесного слипера.
+# machine draft
+obj-item-mecha_parts-part-phazon_armor--desc = Бронеплиты «Фазона». Прослоены плазмой, чтобы защитить пилота от нагрузок фазового сдвига, и обладают необычными свойствами.
+# machine draft
+obj-item-mecha_parts-part-phazon_head--desc = Голова «Фазона». Датчики тщательно откалиброваны, чтобы давать обзор и данные даже во время фазового сдвига.
+# machine draft
+obj-item-mecha_parts-part-phazon_left_arm--desc = Левая рука «Фазона». Под бронеплитами скрыто несколько блоков микроинструментов, настраиваемых по обстановке.
+# machine draft
+obj-item-mecha_parts-part-phazon_left_leg--desc = Левая нога «Фазона». Содержит уникальные фазовые приводы, позволяющие экзокостюму проходить сквозь твёрдую материю.
+# machine draft
+obj-item-mecha_parts-part-phazon_right_arm--desc = Правая рука «Фазона». Под бронеплитами скрыто несколько блоков микроинструментов, настраиваемых по обстановке.
+# machine draft
+obj-item-mecha_parts-part-phazon_right_leg--desc = Правая нога «Фазона». Содержит уникальные фазовые приводы, позволяющие экзокостюму проходить сквозь твёрдую материю.
+# machine draft
+obj-item-mecha_parts-part-phazon_torso--desc = Торс «Фазона». Посередине расположено гнездо для эктоплазменного ядра, питающего уникальные фазовые приводы экзокостюма.
+# machine draft
+obj-item-mecha_parts-part-ripley_left_arm--desc = Левая рука АПЛУ «Рипли». Разъёмы данных и питания совместимы с большинством инструментов экзокостюмов.
+# machine draft
+obj-item-mecha_parts-part-ripley_left_leg--desc = Левая нога АПЛУ «Рипли». Содержит довольно сложные сервоприводы и системы равновесия.
+# machine draft
+obj-item-mecha_parts-part-ripley_right_arm--desc = Правая рука АПЛУ «Рипли». Разъёмы данных и питания совместимы с большинством инструментов экзокостюмов.
+# machine draft
+obj-item-mecha_parts-part-ripley_right_leg--desc = Правая нога АПЛУ «Рипли». Содержит довольно сложные сервоприводы и системы равновесия.
+# machine draft
+obj-item-mecha_parts-part-ripley_torso--desc = Торс АПЛУ «Рипли». Содержит силовой блок, вычислительное ядро и системы жизнеобеспечения.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_armor--desc = Бронеплиты «Саванна-Иванов». Особой формы и усиленные, чтобы выдерживать двух пилотов, грандиозные прыжки и ракеты.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_head--desc = Голова «Саванна-Иванов». Датчики настроены под изящные приземления.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_left_arm--desc = Левая рука «Саванна-Иванов». В запястьях спрятано производство ракет.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_left_leg--desc = Левая нога «Саванна-Иванов». При производстве их рассчитывали на перевозку более двух пассажиров, так что прыжки добавили, чтобы потенциал не пропадал.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_right_arm--desc = Правая рука «Саванна-Иванов». В запястьях спрятано производство ракет.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_right_leg--desc = Правая нога «Саванна-Иванов». При производстве их рассчитывали на перевозку более двух пассажиров, так что прыжки добавили, чтобы потенциал не пропадал.
+# machine draft
+obj-item-mecha_parts-part-savannah_ivanov_torso--desc = Торс «Саванна-Иванов». В нём не хватает огромного куска пространства...

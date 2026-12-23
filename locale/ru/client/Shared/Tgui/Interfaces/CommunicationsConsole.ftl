@@ -70,3 +70,35 @@ locked = Заблокировано
 buy = Купить
 # machine draft
 a-connection-to-the-station-cannot-be = Не удаётся установить связь со станцией.
+# machine draft
+page-not-implemented = Страница не реализована: { $a1 }
+# machine draft
+log-out = Выйти{ $a1 }
+# machine draft
+drop-pod-to-in-s = Капсула: { $a1 }, прибытие через { $a2 } с
+# machine draft
+most-recent-shuttle-call-recall-traced-t = Последний вызов/отзыв шаттла отслежен до: { $a1 }
+# machine draft
+currently-on-alert = Текущий код тревоги: { $a1 }
+# machine draft
+emergency-maintenance-access = { $a1 } аварийный доступ в техтоннели
+# machine draft
+send-message-to = Отправить сообщение: { $a1 }
+# machine draft
+message-to-transmit-to-via-quantum-entan = Сообщение для передачи ({ $a1 }) через квантовую запутанность
+# machine draft
+abnormal-routing-coordinates = [АНОМАЛЬНЫЕ КООРДИНАТЫ МАРШРУТИЗАЦИИ]
+# machine draft
+cr = { $a1 } кр
+# machine draft
+you-need-more = Не хватает: { $a1 } { $a2 }.
+# machine draft
+requires-department-to-have-the-highest = Требуется, чтобы в отделе { $a1 } было больше всего сотрудников.
+# machine draft
+occupancy-limit = Лимит вместимости: { $a1 }
+# machine draft
+prerequisites = Требования: { $a1 }
+# machine draft
+this-shuttle-can-only-be-purchased-if = Этот шаттл можно купить, только если в отделе { $a1 } больше всего сотрудников!
+# machine draft
+delete = Удалить

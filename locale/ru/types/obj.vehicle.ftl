@@ -316,3 +316,87 @@ obj-vehicle-sealed-mecha-savannah_ivanov = Саванна-Иванов
     .ins = Саванна-Ивановым
     .pre = Саванна-Иванове
     .gender = male
+# machine draft
+obj-vehicle-ridden-atv--desc = Вездеход, созданный, чтобы с лёгкостью преодолевать пересечённую местность. Одна из немногих технологий старой Земли, всё ещё актуальных на большинстве планетных аванпостов.
+# machine draft
+obj-vehicle-ridden-bicycle--desc = Держать подальше от электричества.
+# machine draft
+obj-vehicle-ridden-janicart--desc = Храбрый киборг-уборщик отдал жизнь, чтобы получилось столь поразительное сочетание скорости и пользы.
+# machine draft
+obj-vehicle-ridden-lavaboat--desc = Лодка для плавания по лаве.
+# machine draft
+obj-vehicle-ridden-lavaboat-dragon--desc = Эта лодка движется туда, куда вы пожелаете, без всякого весла.
+# machine draft
+obj-vehicle-ridden-lavaboat-plasma--desc = Лодка для плавания по потокам плазмы без превращения в кубик льда.
+# machine draft
+obj-vehicle-ridden-scooter--desc = Весёлый способ передвигаться.
+# machine draft
+obj-vehicle-ridden-scooter-skateboard--desc = Старый потрёпанный скейтборд. Кататься на нём ещё можно, но вряд ли безопасно.
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-hoverboard--desc = Привет из прошлого, такое ретро!
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-hoverboard-holyboarded--desc = Доска, благословлённая богами силой грайндить за наши грехи. На нижней стороне инициалы «J.C.».
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-improvised--desc = Недоделанный самокат, который едва можно назвать скейтбордом. Кататься на нём ещё можно, но вряд ли безопасно. Похоже, для руля понадобится добавить несколько стержней.
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-pro--desc = Профессиональный скейтборд марки EightO. Выглядит куда устойчивее обычной доски.
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-pro-holodeck--desc = Голографическая копия профессионального скейтборда марки EightO.
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-wheelys-rollerskates--desc = Пара роликовых коньков марки EightO. Винтажные, но рабочие!
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-wheelys-skishoes--desc = Пара ботинок со складными лыжами! Очень удобно беспрепятственно передвигаться по снегу.
+# machine draft
+obj-vehicle-ridden-secway--desc = Храбрый киборг-охранник отдал жизнь, чтобы вы выглядели законченным придурком.
+# machine draft
+obj-vehicle-ridden-wheelchair--desc = Стул с большими колёсами. Похоже, на нём можно передвигаться самостоятельно.
+# machine draft
+obj-vehicle-ridden-wheelchair-gold--desc = Чёрт, должно быть, многое повидало.
+# machine draft
+obj-vehicle-ridden-wheelchair-motorized--desc = Стул с большими колёсами. Похоже, в нём есть мотор.
+# machine draft
+obj-vehicle-sealed-car-clowncar--desc = Как туда вообще кто-то помещается, выше моего понимания.
+# machine draft
+obj-vehicle-sealed-car-speedwagon--desc = Выжми всё до предела, пройди по лезвию бритвы.
+# machine draft
+obj-vehicle-sealed-mecha-clarke--desc = Слияние человека и машины ради лучшего и более сильного шахтёра. Даже выдерживает лаву! Из-за гусениц не может двигаться боком.
+# machine draft
+obj-vehicle-sealed-mecha-durand--desc = Стареющий боевой экзокостюм корпорации Нанотрейзен. Изначально разработан для борьбы с враждебными инопланетными формами жизни.
+# machine draft
+obj-vehicle-sealed-mecha-gygax--desc = Лёгкий охранный экзокостюм. Популярен у частной и корпоративной охраны.
+# machine draft
+obj-vehicle-sealed-mecha-gygax-dark--desc = Лёгкий экзокостюм тёмной расцветки. Броня этой модели улучшена передовым бронекомпозитом, что даёт большую защиту и производительность ценой модульности.
+# machine draft
+obj-vehicle-sealed-mecha-honker--desc = Произведённый «Tyranny of Honk, INC», этот экзокостюм задуман как тяжёлая клоунская поддержка. Используется, чтобы нести веселье и радость жизни. ХОНК!
+# machine draft
+obj-vehicle-sealed-mecha-honker-dark--desc = Произведённый «Tyranny of Honk, INC», этот экзокостюм задуман как тяжёлая клоунская поддержка. Этот выкрашен в чёрный для максимального веселья. ХОНК!
+# machine draft
+obj-vehicle-sealed-mecha-marauder--desc = Тяжёлый боевой экзокостюм, разработанный после модели «Дюранд». Редко встречается у гражданских. Его передовая броня обеспечивает максимальное удобство и защиту ценой части модульности.
+# machine draft
+obj-vehicle-sealed-mecha-marauder-mauler--desc = Тяжёлый боевой экзокостюм, разработанный на основе модели «Мародёр»; его закалённый корпус не позволяет использовать навесные бронекомплекты.
+# machine draft
+obj-vehicle-sealed-mecha-marauder-seraph--desc = Тяжёлый командный экзокостюм. Это особая модель, используемая только высокопоставленным военным персоналом.
+# machine draft
+obj-vehicle-sealed-mecha-odysseus--desc = Проворный экзокостюм «Одиссей» от DeForest, спроектированный и оснащённый для медицинской поддержки на передовой и быстрого реагирования.
+# machine draft
+obj-vehicle-sealed-mecha-phazon--desc = Это экзокостюм «Фазон». Вершина научных исследований и гордость Нанотрейзен, он использует передовые аномальные технологии и дорогие материалы.
+# machine draft
+obj-vehicle-sealed-mecha-reticence--desc = Бесшумный, быстрый и почти невидимый экзокостюм для пантомимы. Популярен среди мимов и мимов-убийц.
+# machine draft
+obj-vehicle-sealed-mecha-ripley--desc = Автономный силовой погрузчик MK-I. Спроектированный в первую очередь для тяжёлых грузов, «Рипли» можно оснастить вспомогательным оборудованием для разных задач.
+# machine draft
+obj-vehicle-sealed-mecha-ripley-cargo--desc = Дряхлый, старый, переделанный грузовой тягач. Большинство проводов его оборудования истрёпаны или отсутствуют, а рама проржавела.
+# machine draft
+obj-vehicle-sealed-mecha-ripley-deathripley--desc = БЛЯ, ЭТО ЭСКАДРОН СМЕРТИ, МЫ ВСЕ УМРЁМ
+# machine draft
+obj-vehicle-sealed-mecha-ripley-deathripley-real--desc = БЛЯ, ЭТО ЭСКАДРОН СМЕРТИ, МЫ ВСЕ УМРЁМ. ПО-НАСТОЯЩЕМУ
+# machine draft
+obj-vehicle-sealed-mecha-ripley-mining--desc = Старый пыльный шахтёрский «Рипли».
+# machine draft
+obj-vehicle-sealed-mecha-ripley-mk2--desc = Автономный силовой погрузчик MK-II. Этот прототип «Рипли» оснащён герметичной кабиной, променяв прежнюю скорость на защиту от атмосферы и броню.
+# machine draft
+obj-vehicle-sealed-mecha-ripley-paddy--desc = Автономный силовой погрузчик подтипа «Пэдди». Модифицированная конструкция «Рипли» MK-I для лёгких охранных задач.
+# machine draft
+obj-vehicle-sealed-mecha-savannah_ivanov--desc = Безумно раздутый мех, легко крушащий противников-одиночек. Цена — для управления им нужны два пилота.
+# machine draft
+obj-vehicle-sealed-mecha-vim--desc = Миниатюрный экзокостюм от Нанотрейзен, разработанный, чтобы незаменимые питомцы станции жили чуть подольше.

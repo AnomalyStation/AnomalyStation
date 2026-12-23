@@ -32,3 +32,11 @@ location = Место
 materials = Материалы
 # machine draft
 user = Участник
+# machine draft
+resume-usage = Возобновить использование: { $a1 }.
+# machine draft
+put-on-hold = Приостановить: { $a1 }.
+# machine draft
+disconnect = Отключить: { $a1 }.
+# machine draft
+access = Доступ: { $a1 }

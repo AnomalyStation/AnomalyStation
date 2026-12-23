@@ -24,3 +24,5 @@ yes = Да
 no = Нет
 # BandaStation: code/modules/antagonists/changeling/powers/fakedeath.dm
 already-reviving = уже возрождаемся!
+# machine draft
+our-body-has-sustained-severe-damage-and = Наше тело получило тяжёлые повреждения, и на регенерацию уйдёт { $a1 }больше времени.

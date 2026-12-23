@@ -12,3 +12,5 @@ covered-in-a-corrosive-liquid = { CAPITALIZE(CASE($a1, "nom")) } покрыт е
 the-acid-on-burns-your-hand = Кислота на { CASE($a1, "pre") } обжигает вашу руку!
 # machine draft
 the-acid-on-burns-you = Кислота на { CASE($a1, "pre") } обжигает вас!
+# machine draft
+collapses-under-its-own-weight-into-a = { CAPITALIZE(CASE($a1, "nom")) } обрушивается под собственным весом в лужу жижи и непереваренных обломков!

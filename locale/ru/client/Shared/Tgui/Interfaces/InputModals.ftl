@@ -24,3 +24,9 @@ submit-2 = Отправить
 cancel = ОТМЕНА
 # machine draft
 cancel-2 = Отмена
+# machine draft
+min = Мин. ({ $a1 })
+# machine draft
+max = Макс. ({ $a1 })
+# machine draft
+reset = Сбросить ({ $a1 })

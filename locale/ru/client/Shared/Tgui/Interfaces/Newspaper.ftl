@@ -16,3 +16,13 @@ no-feed-stories-stem-from-this-channel = В этом канале нет ста�
 apart-from-some-uninteresting-classified = Кроме малоинтересных частных объявлений, на этой странице ничего нет...
 # machine draft
 wanted-issue = Розыск
+# machine draft
+page = Страница { $a1 }: { $a2 }
+# machine draft
+channel-made-by = Автор канала: { $a1 }
+# machine draft
+written-by = Автор: { $a1 }
+# machine draft
+criminal-name = Имя преступника: { $a1 }
+# machine draft
+description = Описание: { $a1 }

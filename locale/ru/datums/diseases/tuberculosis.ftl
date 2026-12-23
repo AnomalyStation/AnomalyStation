@@ -18,3 +18,13 @@ you-surrender-yourself-and-feel-at-peace = Вы сдаётесь и чувств
 you-feel-your-mind-relax-and-your = Вы чувствуете, как ваш разум расслабляется, а мысли уплывают!
 # machine draft
 you-feel-uncomfortably-hot = Вам неприятно жарко...
+# machine draft
+you-feel-your-heart-slowing = Вы чувствуете, как замедляется сердце...
+# machine draft
+you-relax-and-slow-your-heartbeat = Вы расслабляетесь и замедляете сердцебиение.
+# machine draft
+your-stomach-silently-rumbles = В животе тихо урчит...
+# machine draft
+your-stomach-seizes-up-and-falls-limp = Ваш желудок сжимается и обмякает, мышцы мертвы и безжизненны.
+# machine draft
+you-could-eat-a-crayon = Вы бы сейчас съели мелок

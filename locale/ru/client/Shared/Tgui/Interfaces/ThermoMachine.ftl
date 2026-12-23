@@ -20,3 +20,5 @@ minimum-temperature = Минимальная температура
 room-temperature = Комнатная температура
 # machine draft
 maximum-temperature = Максимальная температура
+# machine draft
+kpa = { $a1 } кПа

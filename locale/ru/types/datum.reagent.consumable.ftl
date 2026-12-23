@@ -3688,3 +3688,6 @@ datum-reagent-consumable-yoghurt = Йогурт
     .ins = Йогуртом
     .pre = Йогурте
     .gender = male
+# machine draft
+datum-reagent-consumable-ethanol-b52 = Б-52
+    .gender = male

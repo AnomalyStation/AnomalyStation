@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_proximity;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_item_assembly_prox_sensor : obj_item_assembly
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(Dm.text("The proximity sensor is [].", Dm.truthy(timing) ? "arming" : (Dm.truthy(scanning) ? "armed" : "disarmed"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_proximity_sensor_is, Dm.truthy(timing) ? "arming" : (Dm.truthy(scanning) ? "armed" : "disarmed"))));
         return dot;
     }
 

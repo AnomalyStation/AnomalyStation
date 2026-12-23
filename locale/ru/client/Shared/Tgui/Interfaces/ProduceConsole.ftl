@@ -20,3 +20,11 @@ free = Свободно
 order-at-least-1-item = Закажите хотя бы 1 предмет
 # machine draft
 order-sent-machine-on-cooldown = Заказ отправлен! Машина перезаряжается...
+# machine draft
+free-products = ~ Бесплатные товары: { $a1 } / { $a2 }
+# machine draft
+total-must-be-above-or-equal-to = Сумма должна быть не меньше { $a1 }
+# machine draft
+purchase = Купить: { $a1 } { $a2 }
+# machine draft
+express = Экспресс: { $a1 } { $a2 }

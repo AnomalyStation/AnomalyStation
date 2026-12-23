@@ -172,7 +172,7 @@ public sealed partial class ServerHost
             player.LoggedIn = true;
             MarkLoginUsed(hello.LoginToken, loginExpires);
         }
-        var session = new Session(++_lastOrdinal, key, player.Token, connection) { State = SessionState.Joining, Address = address, LastSeenBefore = seen?.LastSeen, WaitsForLoad = hello.WaitsForLoad,
+        var session = new Session(++_lastOrdinal, key, player.Token, connection) { State = SessionState.Joining, Address = address, LastSeenBefore = seen?.LastSeen, WaitsForLoad = hello.WaitsForLoad, Localized = hello.Localized,
             AccountJoinDate = login != null ? accountJoined : null };
         // tg's player row (client_procs.dm:719-791): the key's first connection claims it with its token (D275), a later one is seen again
         if (seen == null)
@@ -184,7 +184,7 @@ public sealed partial class ServerHost
         _sessionsServed++;
         Task lookup = IpIntelLookup(ckey, address); // the join waits for the VPN lookup, if one is needed
         if (lookup == null)
-            _queue.Enqueue(new QueuedCommand(World.Tick + 1, session.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, key, WaitsForLoad: session.WaitsForLoad));
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, session.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, key, WaitsForLoad: session.WaitsForLoad, Localized: session.Localized));
         else
             _pendingJoins.Add((session, key, lookup));
         _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
@@ -827,11 +827,12 @@ public sealed partial class ServerHost
                 LastSeenBefore = s.LastSeenBefore,
                 WindowSentMark = s.WindowSentMark,
                 WindowReceivedMark = s.WindowReceivedMark,
+                Localized = s.Localized,
             };
             AddSession(next);
             _byConnection[s.Connection.Id] = next;
             Send(next, Channel.Control, _codec.Encode(new ServerText(BetweenRounds.Type, ReconnectText)));
-            _queue.Enqueue(new QueuedCommand(World.Tick + 1, next.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, next.Key));
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, next.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, next.Key, Localized: next.Localized));
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"reconnect #{s.Ordinal} {s.Key} -> #{next.Ordinal} at tick {World.Tick}"));
         }
     }

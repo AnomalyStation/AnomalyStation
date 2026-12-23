@@ -50,3 +50,5 @@ you-detach-the-hierophant-beacon-allowin = Вы отсоединяете мая�
 with-a-loud-snap-a-new-beacon = С громким щелчком у навершия { CASE($a1, "gen") } появляется новый маяк.
 # BandaStation: code/modules/clothing/under/_under.dm
 too-far = слишком далеко!
+# machine draft
+you-can-remove-the-beacon-to-place = Маяк можно убрать, чтобы установить его заново, ударив по нему дубиной.

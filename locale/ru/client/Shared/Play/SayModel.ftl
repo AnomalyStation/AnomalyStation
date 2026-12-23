@@ -22,3 +22,5 @@ supp = Снаб
 svc = Серв
 # machine draft
 ccom = ЦК
+# machine draft
+cmd = Ком

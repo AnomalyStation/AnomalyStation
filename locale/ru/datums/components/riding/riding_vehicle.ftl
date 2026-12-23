@@ -23,3 +23,11 @@ can-not-go-onto = { CAPITALIZE(CASE($a1, "nom")) } нельзя поместит
 going-slow-and-nice-at-speed-will = Медленное и аккуратное движение на скорости { $a1 } предотвратит столкновения с предметами.
 # machine draft
 sputters-and-refuses-to-move = { CAPITALIZE(CASE($a1, "nom")) } фыркает и отказывается двигаться!
+# machine draft
+you-cant-seem-to-manage-that-while = Похоже, вы не сможете этого сделать, пока не в силах встать, чтобы управлять { CASE($a1, "ins") }...
+# machine draft
+you-fall-off-while-trying-to-operate = Вы падаете с { CASE($a1, "gen") }, пытаясь управлять, когда не можете стоять!
+# machine draft
+you-cant-seem-to-manage-that-while-2 = Похоже, вы не сможете этого сделать, пока не в силах встать, чтобы управлять { CASE($a1, "ins") }...
+# machine draft
+you-fall-off-while-trying-to-operate-2 = Вы падаете с { CASE($a1, "gen") }, пытаясь управлять, когда не можете держаться!

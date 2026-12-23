@@ -54,3 +54,5 @@ obj-machinery-atmospherics-pipe-smart-simple-supply = труба подачи в
     .ins = трубой подачи воздуха
     .pre = трубе подачи воздуха
     .gender = female
+# machine draft
+obj-machinery-atmospherics-pipe-smart--desc = Метровый отрезок обычной трубы.

@@ -18,3 +18,5 @@ none = Нет
 conditions = Условия
 # machine draft
 spawners-menu = Меню спавнеров
+# machine draft
+left = Осталось: { $a1 }

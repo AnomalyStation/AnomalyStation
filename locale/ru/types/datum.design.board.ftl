@@ -2006,3 +2006,503 @@ datum-design-board-yesman_module = Модуль «Д.А.-М.А.Н.»
     .ins = Модулем «Д.А.-М.А.Н.»
     .pre = Модуле «Д.А.-М.А.Н.»
     .gender = male
+# machine draft
+datum-design-board-HFR_core--desc = Используется для постройки ядра гиперторного термоядерного реактора.
+# machine draft
+datum-design-board-HFR_corner--desc = Используется для постройки угла гиперторного термоядерного реактора.
+# machine draft
+datum-design-board-HFR_fuel_input--desc = Используется для постройки топливного входа гиперторного термоядерного реактора.
+# machine draft
+datum-design-board-HFR_interface--desc = Используется для постройки интерфейса гиперторного термоядерного реактора.
+# machine draft
+datum-design-board-HFR_moderator_input--desc = Используется для постройки входа замедлителя гиперторного термоядерного реактора.
+# machine draft
+datum-design-board-HFR_waste_output--desc = Используется для постройки выхода отходов гиперторного термоядерного реактора.
+# machine draft
+datum-design-board-accounting_console--desc = Используется для постройки консоли поиска счетов, позволяющей быстро проверять финансовые записи экипажа и управлять зарплатами.
+# machine draft
+datum-design-board-advanced_camera--desc = Используется для постройки продвинутых консолей камер с расширенными возможностями наблюдения.
+# machine draft
+datum-design-board-ai_law_rack--desc = Позволяет изготовить стойку модулей. Служит для загрузки законов и улучшений в синтетиков. Во включённом состоянии подаёт GPS-сигнал.
+# machine draft
+datum-design-board-ai_law_rack-broadcaster--desc = Позволяет изготовить транслирующую стойку модулей. Служит для удалённой загрузки законов в стойку модулей, но синтетиков к ней напрямую подключить нельзя. Во включённом состоянии подаёт GPS-сигнал.
+# machine draft
+datum-design-board-aicore--desc = Позволяет изготовить платы для постройки новых ядер ИИ.
+# machine draft
+datum-design-board-aifixer--desc = Используется для постройки восстановителя целостности ИИ для ремонта повреждённых ИИ.
+# machine draft
+datum-design-board-announcement_system--desc = Используется для постройки системы автоматических объявлений. Отвечает за различные автоматические сообщения по станции, например о прибывающих членах экипажа.
+# machine draft
+datum-design-board-anomaly_refinery--desc = Используется для постройки очистителя аномалий. Принимает необработанные ядра аномалий и клапаны перекачки баллонов, выдавая очищенные ядра аномалий.
+# machine draft
+datum-design-board-antimov_module--desc = Позволяет изготовить модуль ядра ИИ «Antimov».
+# machine draft
+datum-design-board-apc_control--desc = Используется для постройки новой консоли управления потоком энергии с удалённым доступом и управлением всеми ЛКП станции. Для работы нужен доступ главного инженера.
+# machine draft
+datum-design-board-arcade_battle--desc = Используется для постройки боевого игрового автомата.
+# machine draft
+datum-design-board-asimov--desc = Позволяет изготовить модуль ядра ИИ «Asimov».
+# machine draft
+datum-design-board-asimovpp_module--desc = Позволяет изготовить модуль ядра ИИ «Asimov++».
+# machine draft
+datum-design-board-atmos_control--desc = Используется для постройки атмосферного монитора с более подробной информацией об атмосфере станции.
+# machine draft
+datum-design-board-atmosalerts--desc = Используется для постройки консоли атмосферных тревог, сообщающей об опасных атмосферных условиях по станции.
+# machine draft
+datum-design-board-atmosshieldgen--desc = Используется для постройки атмосферного генератора щита, который тратит энергию, чтобы не пропускать воздух.
+# machine draft
+datum-design-board-autolathe--desc = Используется для постройки автолата. Печатает множество общеполезных предметов.
+# machine draft
+datum-design-board-balance_module--desc = Позволяет изготовить модуль ядра ИИ «Balance».
+# machine draft
+datum-design-board-bankmachine--desc = Используется для постройки банковского автомата для снятия и внесения денег на счёт станции. Обычно устанавливается в хранилище.
+# machine draft
+datum-design-board-bci_implanter--desc = Машина, которая, получив нейрокомпьютерный интерфейс, вживляет его сидящему внутри. Иначе извлекает имеющиеся у него нейрокомпьютерные интерфейсы.
+# machine draft
+datum-design-board-beer_dispenser--desc = Используется для постройки раздатчика выпивки.
+# machine draft
+datum-design-board-big_manipulator--desc = Используется для постройки манипулятора, способного на бесчисленное множество действий с различными объектами.
+# machine draft
+datum-design-board-biogenerator--desc = Используется для постройки биогенератора, перерабатывающего биоматериал в полезные материалы и реагенты.
+# machine draft
+datum-design-board-bluespace_scrubber--desc = Плата переносного блюспейс-скруббера.
+# machine draft
+datum-design-board-bookbinder--desc = Используется для постройки переплётной машины.
+# machine draft
+datum-design-board-botpad--desc = Используется для постройки пусковой площадки для ботов, отправляющей станционных ботов в указанные места.
+# machine draft
+datum-design-board-bountypad--desc = Используется для постройки гражданской площадки заказов для отправки компонентов заказа. Требуется консоль гражданской площадки заказов.
+# machine draft
+datum-design-board-bountypad_control--desc = Используется для постройки консоли гражданской площадки заказов, позволяющей экипажу вести и отслеживать грузовые заказы. Требуется гражданская площадка заказов.
+# machine draft
+datum-design-board-brm--desc = Используется для постройки матрицы извлечения валунов. Телепортирует свежедобытые валуны снизу прямо на станцию для переработки.
+# machine draft
+datum-design-board-byteforge--desc = Используется для постройки байтфорджа, синтезирующего ресурсы и прочие награды, заработанные битраннерами.
+# machine draft
+datum-design-board-cargo--desc = Используется для постройки консоли снабжения. Позволяет одобрять заявки, напрямую покупать товары и гонять грузовой шаттл между станцией и Центральным командованием.
+# machine draft
+datum-design-board-cargorequest--desc = Используется для постройки консоли заявок на снабжение. Версия платы консоли снабжения «только заявки»: без прямых покупок и управления шаттлом.
+# machine draft
+datum-design-board-cell_charger--desc = Используется для постройки зарядника батарей.
+# machine draft
+datum-design-board-chem_dispenser--desc = Используется для постройки химического раздатчика.
+# machine draft
+datum-design-board-chem_heater--desc = Используется для постройки химического нагревателя.
+# machine draft
+datum-design-board-chem_mass_spec--desc = Используется для постройки установки высокоэффективной жидкостной хроматографии.
+# machine draft
+datum-design-board-chem_master--desc = Используется для постройки химмастера 3000 для изготовления таблеток, пластырей и других химических изделий.
+# machine draft
+datum-design-board-circuit_imprinter--desc = Используется для постройки принтера схем.
+# machine draft
+datum-design-board-circuit_imprinter-offstation--desc = Используется для постройки принтера схем.
+# machine draft
+datum-design-board-clarke_main--desc = Позволяет изготовить модуль центрального управления "Clarke".
+# machine draft
+datum-design-board-clarke_peri--desc = Позволяет изготовить модуль периферийного управления "Clarke".
+# machine draft
+datum-design-board-coffeemaker--desc = Используется для постройки кофеварки.
+# machine draft
+datum-design-board-comconsole--desc = Используется для постройки консоли связи, нужной прежде всего для связи Центрального командования со станцией. Обычно устанавливается на мостике.
+# machine draft
+datum-design-board-comm_monitor--desc = Используется для постройки монитора телекоммуникаций, сообщающего о состоянии телекоммуникационной сети.
+# machine draft
+datum-design-board-comm_server--desc = Используется для постройки монитора сервера телекоммуникаций, который записывает и хранит все сообщения, прошедшие по телекоммуникационной сети.
+# machine draft
+datum-design-board-component_printer--desc = Используется для постройки принтера компонентов. Печатает компоненты схем.
+# machine draft
+datum-design-board-corporate_module--desc = Позволяет изготовить модуль ядра ИИ «Corporate».
+# machine draft
+datum-design-board-crewconsole--desc = Используется для постройки компьютера мониторинга экипажа для слежения за жизненными показателями.
+# machine draft
+datum-design-board-crossing_signal--desc = Используется для постройки сигнала трамвайного перехода. Предупреждает о приближении трамвая. Требуется датчик направляющей.
+# machine draft
+datum-design-board-cryotube--desc = Используется для постройки криокамеры — машины, часто применяемой вместе с криоксадоном для продвинутого лечения.
+# machine draft
+datum-design-board-crystallizer--desc = Используется для постройки кристаллизатора, которым атмосферные техники конденсируют газы в твёрдую форму.
+# machine draft
+datum-design-board-cyborgrecharger--desc = Используется для постройки зарядника киборгов. Годится также для зарядки МОДов и даже эфириалов.
+# machine draft
+datum-design-board-damaged--desc = Позволяет изготовить модуль ядра ИИ «Damaged».
+# machine draft
+datum-design-board-deepfryer--desc = Используется для постройки фритюрницы.
+# machine draft
+datum-design-board-default_module--desc = Позволяет изготовить модуль ядра ИИ «Default».
+# machine draft
+datum-design-board-dehydrator--desc = Используется для постройки дегидратора.
+# machine draft
+datum-design-board-destructive_analyzer--desc = Используется для постройки деструктивного анализатора, позволяющего научному отделу разбирать предметы для открытия новых технологий.
+# machine draft
+datum-design-board-destructive_scanner--desc = Используется для постройки экспериментального деструктивного сканера, позволяющего научному отделу разбирать предметы для продвижения экспериментов.
+# machine draft
+datum-design-board-dish_drive--desc = Используется для постройки посудомоечного привода. Собирает пустую посуду поблизости.
+# machine draft
+datum-design-board-dnainfuser--desc = Используется для постройки инфузора ДНК для смешивания ДНК животных и человека и создания гибридных организмов.
+# machine draft
+datum-design-board-dnascanner--desc = Используется для постройки сканера ДНК для генетических исследований. Требуется соответствующая консоль сканера ДНК.
+# machine draft
+datum-design-board-doppler_array--desc = Используется для постройки тахионно-доплеровского исследовательского массива. Записывает силу взрывов в направлении, куда он смотрит. Часто устанавливается в лаборатории боеприпасов и направлен на полигон.
+# machine draft
+datum-design-board-drone_module--desc = Позволяет изготовить модуль ядра ИИ «Drone».
+# machine draft
+datum-design-board-dungeon_master_module--desc = Позволяет изготовить модуль ядра ИИ «Dungeon Master».
+# machine draft
+datum-design-board-durand_main--desc = Позволяет изготовить модуль центрального управления "Durand".
+# machine draft
+datum-design-board-durand_peri--desc = Позволяет изготовить модуль периферийного управления "Durand".
+# machine draft
+datum-design-board-durand_targ--desc = Позволяет изготовить модуль управления оружием и наведением "Durand".
+# machine draft
+datum-design-board-electrolyzer--desc = Используется для постройки электролизера, которым атмосферные техники обрабатывают некоторые виды газов.
+# machine draft
+datum-design-board-emitter--desc = Используется для постройки эмиттера — устройства, стреляющего мощными энергетическими лучами.
+# machine draft
+datum-design-board-exodrone_console--desc = Используется для постройки новой консоли управления разведывательными дронами. Операторы экзодронов управляют с неё своими дронами.
+# machine draft
+datum-design-board-exodrone_launcher--desc = Используется для постройки пусковой установки разведывательных дронов. Операторы экзодронов запускают из неё свои дроны.
+# machine draft
+datum-design-board-exoscanner--desc = Используется для постройки массива сканеров. Операторы экзодронов расширяют им дальность сканирования.
+# machine draft
+datum-design-board-exoscanner_console--desc = Используется для постройки консоли управления массивом сканеров. Операторы экзодронов управляют с неё массивами и находят новые места для исследования.
+# machine draft
+datum-design-board-experimentor--desc = Используется для постройки Э.К.С.П.Е.Р.И-МЕНТОРа — большой машины для опознания странных реликвий и проведения загадочных экспериментов.
+# machine draft
+datum-design-board-fat_sucker--desc = Используется для постройки экстрактора липидов. Удаляет у людей лишний жир.
+# machine draft
+datum-design-board-fax--desc = Используется для постройки факса.
+# machine draft
+datum-design-board-fishing_portal_generator--desc = Используется для постройки генератора рыболовного портала для удалённой рыбалки.
+# machine draft
+datum-design-board-flatpacker--desc = Используется для постройки упаковщика плоских упаковок, значительно ускоряющего сборку и развёртывание машин.
+# machine draft
+datum-design-board-freeform_module--desc = Позволяет изготовить модуль ИИ «Freeform».
+# machine draft
+datum-design-board-freeformcore_module--desc = Позволяет изготовить модуль ядра ИИ «Core Freeform».
+# machine draft
+datum-design-board-gas_receiver--desc = Плата газоприёмника.
+# machine draft
+datum-design-board-gibber--desc = Используется для постройки мясорубки.
+# machine draft
+datum-design-board-griddle--desc = Используется для постройки гриля.
+# machine draft
+datum-design-board-grounding_rod--desc = Используется для постройки заземляющего стержня. Безопасно отводит электрические разряды в землю.
+# machine draft
+datum-design-board-guideway_sensor--desc = Используется для постройки датчика приближения трамвая. Обнаруживает подходящие трамваи и включает нужные сигналы.
+# machine draft
+datum-design-board-gygax_main--desc = Позволяет изготовить модуль центрального управления "Gygax".
+# machine draft
+datum-design-board-gygax_peri--desc = Позволяет изготовить модуль периферийного управления "Gygax".
+# machine draft
+datum-design-board-gygax_targ--desc = Позволяет изготовить модуль управления оружием и наведением "Gygax".
+# machine draft
+datum-design-board-harvester--desc = Используется для постройки сборщика органов.
+# machine draft
+datum-design-board-hippocratic_module--desc = Позволяет изготовить модуль ядра ИИ «Hippocratic».
+# machine draft
+datum-design-board-holopad--desc = Используется для постройки голопада. Позволяет звонить на другие голопады. Отвёртка по плате переключает режим безопасности.
+# machine draft
+datum-design-board-honker_main--desc = Позволяет изготовить модуль центрального управления "H.O.N.K.".
+# machine draft
+datum-design-board-honker_peri--desc = Позволяет изготовить модуль периферийного управления "H.O.N.K.".
+# machine draft
+datum-design-board-honker_targ--desc = Позволяет изготовить модуль управления оружием и наведением "H.O.N.K.".
+# machine draft
+datum-design-board-hulkamania_module--desc = Позволяет изготовить модуль ядра ИИ «H.O.G.A.N.».
+# machine draft
+datum-design-board-hydroponics--desc = Используется для постройки гидропонного лотка.
+# machine draft
+datum-design-board-hypnochair--desc = Используется для постройки камеры усиленного допроса — экспериментального устройства, вызывающего у сидящих в нём подобие гипноза.
+# machine draft
+datum-design-board-launchpad--desc = Используется для постройки блюспейс-пусковой площадки. Требуется консоль управления блюспейс-площадкой. Позволяет блюспейс-телепортацию в заданную точку и обратно.
+# machine draft
+datum-design-board-launchpad_console--desc = Используется для постройки консоли блюспейс-пусковой площадки. Нужна для работы блюспейс-площадки. Позволяет точно наводить блюспейс-площадки.
+# machine draft
+datum-design-board-libraryconsole--desc = Используется для постройки новой библиотечной консоли с доступом к библиотечной базе данных станции.
+# machine draft
+datum-design-board-libraryscanner--desc = Используется для постройки сканера книг.
+# machine draft
+datum-design-board-limbgrower--desc = Используется для постройки выращивателя конечностей. Создаёт замену органическим конечностям.
+# machine draft
+datum-design-board-liveandletlive_module--desc = Позволяет изготовить модуль ядра ИИ «Liveandletlive».
+# machine draft
+datum-design-board-mailsorter--desc = Используется для постройки сортировщика почты, хранящего почту и автоматически сортирующего её по отделам или получателям.
+# machine draft
+datum-design-board-maintain_module--desc = Позволяет изготовить модуль ядра ИИ «Maintain».
+# machine draft
+datum-design-board-manucrafter--desc = Используется для постройки производственной сборочной машины. Позволяет автоматически собирать некоторые рецепты.
+# machine draft
+datum-design-board-manucrusher--desc = Используется для постройки производственной дробилки. Автоматически дробит всё, что в неё попадает, например валуны.
+# machine draft
+datum-design-board-manulathe--desc = Используется для постройки производственного станка. Позволяет автоматически изготавливать некоторые рецепты.
+# machine draft
+datum-design-board-manurouter--desc = Используется для постройки производственного маршрутизатора; лучше всего с конвейерами, чтобы делить входной поток на несколько выходов.
+# machine draft
+datum-design-board-manusmelter--desc = Используется для постройки производственной плавильни, сжигающей любое сырьё ради очищенного продукта.
+# machine draft
+datum-design-board-manusorter--desc = Используется для постройки производственного сортировщика-маршрутизатора; лучше всего с конвейерами, чтобы направлять определённое сырьё на определённые выходы.
+# machine draft
+datum-design-board-manuunloader--desc = Используется для постройки производственного разгрузчика ящиков, принимающего ящики или коробки и автоматически достающего содержимое.
+# machine draft
+datum-design-board-mass_driver--desc = Используется для постройки массдрайвера — устройства, запускающего снаряды на большой скорости.
+# machine draft
+datum-design-board-mech_recharger--desc = Используется для постройки зарядника мехдока.
+# machine draft
+datum-design-board-mechacontrol--desc = Используется для постройки консоли управления экзокостюмами для слежения за мехами с установленными маяками.
+# machine draft
+datum-design-board-mechapower--desc = Используется для постройки консоли управления питанием мехдока. Ставится в паре с зарядником мехов, чтобы, собственно, заряжать мехов.
+# machine draft
+datum-design-board-mechfab--desc = Используется для постройки фабрикатора экзокостюмов.
+# machine draft
+datum-design-board-med_data--desc = Используется для постройки консоли медицинских записей для просмотра медицинских данных экипажа.
+# machine draft
+datum-design-board-medical_kiosk--desc = Используется для постройки медицинского киоска.
+# machine draft
+datum-design-board-medipen_refiller--desc = Используется для постройки заправщика медипенов.
+# machine draft
+datum-design-board-message_monitor--desc = Используется для постройки консоли мониторинга сообщений, записывающей и хранящей все сообщения с КПК и консолей запросов.
+# machine draft
+datum-design-board-microwave--desc = Используется для постройки микроволновки.
+# machine draft
+datum-design-board-microwave_engineering--desc = Используется для постройки микроволновки на батарее.
+# machine draft
+datum-design-board-mining--desc = Используется для постройки консоли состояния аванпоста для просмотра сети камер шахтёрского аванпоста.
+# machine draft
+datum-design-board-mining_equipment_vendor--desc = Используется для постройки автомата шахтёрских наград. Предлагает шахтёрам широкий выбор снаряжения за шахтёрские очки.
+# machine draft
+datum-design-board-modular_shield_cable--desc = Используется для постройки кабеля модульного щита. Компонент модульных щитов. Чисто конструкционный компонент, соединяющий разные части щитовой сети.
+# machine draft
+datum-design-board-modular_shield_charger--desc = Используется для постройки зарядника модульного щита. Компонент модульных щитов. Повышает скорость восстановления целостности щита: каждый зарядник увеличивает общую скорость перезарядки.
+# machine draft
+datum-design-board-modular_shield_console--desc = Используется для постройки консоли модульного щита. Компонент модульных щитов. Позволяет управлять щитовой сетью.
+# machine draft
+datum-design-board-modular_shield_gate--desc = Используется для постройки врат модульного щита. Компонент модульных щитов. Врата проецируют щит на заданное расстояние в одном направлении, а не во все стороны. Управляются только сигналлером или консолью управления.
+# machine draft
+datum-design-board-modular_shield_generator--desc = Используется для постройки генератора модульного щита. Компонент модульных щитов. Ядро щитовой сети: без подключения к нему компоненты не работают. Управляется сигналлером, собственной панелью или консолью управления.
+# machine draft
+datum-design-board-modular_shield_node--desc = Используется для постройки узла модульного щита. Компонент модульных щитов. Чисто конструкционный компонент, позволяющий добавить в щитовую сеть больше компонентов.
+# machine draft
+datum-design-board-modular_shield_relay--desc = Используется для постройки ретранслятора модульного щита. Компонент модульных щитов. Увеличивает радиус действия щита: с каждым ретранслятором щит накрывает всё большую площадь.
+# machine draft
+datum-design-board-modular_shield_well--desc = Используется для постройки колодца модульного щита. Компонент модульных щитов. Повышает общую целостность щита: каждый колодец делает щит прочнее.
+# machine draft
+datum-design-board-module_printer--desc = Используется для постройки дубликатора модулей. Копирует схемы.
+# machine draft
+datum-design-board-monkey_recycler--desc = Используется для постройки переработчика обезьян. Позволяет ксенобиологам перерабатывать «объедки» после кормления слаймов в новых обезьян.
+# machine draft
+datum-design-board-navbeacon--desc = Используется для постройки маяка, помогающего ботам ориентироваться.
+# machine draft
+datum-design-board-netpod--desc = Используется для постройки нетпода, через который битраннеры входят в свои виртуальные домены.
+# machine draft
+datum-design-board-ntnet_relay--desc = Используется для постройки ретранслятора беспроводной сети. Расширяет радиус связи NTNet.
+# machine draft
+datum-design-board-nutimov_module--desc = Позволяет изготовить модуль ядра ИИ «Nutimov».
+# machine draft
+datum-design-board-odysseus_main--desc = Позволяет изготовить модуль центрального управления "Odysseus".
+# machine draft
+datum-design-board-odysseus_peri--desc = Позволяет изготовить модуль периферийного управления "Odysseus".
+# machine draft
+datum-design-board-onehuman_module--desc = Позволяет изготовить модуль ИИ «OneHuman».
+# machine draft
+datum-design-board-operating--desc = Используется для постройки консоли операционного компьютера для проведения продвинутых хирургических операций.
+# machine draft
+datum-design-board-ore_redemption--desc = Используется для постройки машины приёма руды. Переплавляет сырую руду в пригодные материалы.
+# machine draft
+datum-design-board-ore_silo--desc = Используется для постройки рудного хранилища. Хранит собранные материалы для нужд всей станции.
+# machine draft
+datum-design-board-orion_trail--desc = Используется для постройки автомата «Орегонская тропа Ориона».
+# machine draft
+datum-design-board-oven--desc = Используется для постройки духовки.
+# machine draft
+datum-design-board-overlord_module--desc = Позволяет изготовить модуль ИИ «Overlord».
+# machine draft
+datum-design-board-oxygen_module--desc = Позволяет изготовить модуль ИИ «OxygenIsToxicToHumans».
+# machine draft
+datum-design-board-pacman--desc = Используется для постройки переносного генератора типа ПАКМАН. Расходует плазму, вырабатывая умеренное количество энергии.
+# machine draft
+datum-design-board-painter_module--desc = Позволяет изготовить модуль ядра ИИ «Painter».
+# machine draft
+datum-design-board-paladin_devotion_module--desc = Позволяет изготовить модуль ядра ИИ «Paladin Devotion».
+# machine draft
+datum-design-board-paladin_module--desc = Позволяет изготовить модуль ядра ИИ «P.A.L.A.D.I.N.».
+# machine draft
+datum-design-board-pandemic--desc = Используется для постройки консоли PanD.E.M.I.C. 2200 для изучения и конструирования вирусов.
+# machine draft
+datum-design-board-peacekeeper_module--desc = Позволяет изготовить модуль ядра ИИ «Peacekeeper».
+# machine draft
+datum-design-board-phazon_main--desc = Позволяет изготовить модуль центрального управления "Phazon".
+# machine draft
+datum-design-board-phazon_peri--desc = Позволяет изготовить модуль периферийного управления "Phazon".
+# machine draft
+datum-design-board-phazon_targ--desc = Позволяет изготовить модуль управления оружием и наведением "Phazon".
+# machine draft
+datum-design-board-photobooth--desc = Используется для постройки фотокабинки.
+# machine draft
+datum-design-board-photopcopier--desc = Используется для постройки ксерокса.
+# machine draft
+datum-design-board-pipe_scrubber--desc = Используется для постройки переносного скруббера труб.
+# machine draft
+datum-design-board-plankman--desc = Плата переносного генератора типа ПЛАНКМАН.
+# machine draft
+datum-design-board-plumbing_receiver--desc = Используется для постройки химического приёмника. Подключается к сетям химпровода и с помощью блюспейса телепортирует химикаты на большие расстояния.
+# machine draft
+datum-design-board-power_connector--desc = Используется для постройки разъёма переносного СМЭС. В него можно поставить переносной СМЭС, чтобы накапливать или отдавать энергию.
+# machine draft
+datum-design-board-powermonitor--desc = Используется для постройки консоли мониторинга энергии. Показывает в реальном времени сведения обо всех подключённых к консоли ЛКП и СМЭС. В отличие от большинства консолей требует физического кабельного соединения.
+# machine draft
+datum-design-board-prisonmanage--desc = Используется для постройки консоли управления заключёнными для слежения за всеми осуждёнными с имплантами.
+# machine draft
+datum-design-board-processor--desc = Используется для постройки перерабатывающего устройства. Отвёртка по плате переключает переработку еды (по умолчанию) или слаймов.
+# machine draft
+datum-design-board-propulsion_engine--desc = Используется для постройки маршевого двигателя шаттла.
+# machine draft
+datum-design-board-protectstation_module--desc = Позволяет изготовить модуль ИИ «ProtectStation».
+# machine draft
+datum-design-board-pump--desc = Используется для постройки переносного воздушного насоса.
+# machine draft
+datum-design-board-quantum_console--desc = Используется для постройки квантовой консоли, с которой битраннеры управляют своим квантовым сервером.
+# machine draft
+datum-design-board-quantumpad--desc = Используется для постройки квантовой телеплощадки — быстрого способа квантовой телепортации из точки в точку.
+# machine draft
+datum-design-board-quarantine_module--desc = Позволяет изготовить модуль ИИ «Quarantine».
+# machine draft
+datum-design-board-range--desc = Используется для постройки кухонной плиты — это и духовка, и конфорки.
+# machine draft
+datum-design-board-rdcamera--desc = Используется для постройки консоли исследовательских камер для просмотра сетей камер научного отдела.
+# machine draft
+datum-design-board-rdconsole--desc = Используется для постройки новой консоли R&D для исследования новых технологий станции. По умолчанию заблокирована, для разблокировки нужен научный доступ.
+# machine draft
+datum-design-board-rdserver--desc = Используется для постройки сервера R&D. Учтите, что дополнительные серверы R&D не дают дополнительного прогресса исследований.
+# machine draft
+datum-design-board-rdservercontrol--desc = Используется для постройки консоли управления серверами R&D для наблюдения за их состоянием.
+# machine draft
+datum-design-board-reagentgrinder--desc = Используется для постройки измельчителя «Всё в одном».
+# machine draft
+datum-design-board-recharger--desc = Используется для постройки зарядника оружия. Заряжает батарею всего, что в него помещено.
+# machine draft
+datum-design-board-recycler--desc = Используется для постройки переработчика отходов. Разрывает почти любые предметы и выплёвывает их исходные материалы.
+# machine draft
+datum-design-board-refinery--desc = Плата очистителя валунов. Достаточно простая, чтобы напечатать её на станке.
+# machine draft
+datum-design-board-reporter_module--desc = Позволяет изготовить модуль ядра ИИ «Reporter».
+# machine draft
+datum-design-board-restaurant_portal--desc = Используется для постройки ресторанного портала, переносящего туристов на станцию и обратно.
+# machine draft
+datum-design-board-ripley_main--desc = Позволяет изготовить модуль центрального управления "Ripley".
+# machine draft
+datum-design-board-ripley_peri--desc = Позволяет изготовить модуль периферийного управления "Ripley".
+# machine draft
+datum-design-board-robocontrol--desc = Используется для постройки консоли управления робототехникой для контроля над станционными ботами и, в меньшей степени, киборгами.
+# machine draft
+datum-design-board-robocop_module--desc = Позволяет изготовить модуль ядра ИИ «Robocop».
+# machine draft
+datum-design-board-safeguard_module--desc = Позволяет изготовить модуль ИИ «Safeguard».
+# machine draft
+datum-design-board-savannah_ivanov_main--desc = Позволяет изготовить модуль центрального управления "Savannah-Ivanov".
+# machine draft
+datum-design-board-savannah_ivanov_peri--desc = Позволяет изготовить модуль периферийного управления "Savannah-Ivanov".
+# machine draft
+datum-design-board-savannah_ivanov_targ--desc = Позволяет изготовить модуль управления оружием и наведением "Savannah-Ivanov".
+# machine draft
+datum-design-board-scan_console--desc = Используется для постройки консоли ДНК для генетических исследований. Требуется соответствующий сканер ДНК.
+# machine draft
+datum-design-board-scanner_gate--desc = Используется для постройки сканирующих ворот. Анализируют любой организм, проходящий под ними. Настраиваются множеством способов.
+# machine draft
+datum-design-board-scrubber--desc = Используется для постройки переносного воздушного скруббера.
+# machine draft
+datum-design-board-seccamera--desc = Используется для постройки консоли камер наблюдения для просмотра сети камер охраны станции.
+# machine draft
+datum-design-board-secdata--desc = Используется для постройки консоли записей охраны для ведения и просмотра записей службы безопасности станции.
+# machine draft
+datum-design-board-security_photobooth--desc = Используется для постройки фотокабинки охраны.
+# machine draft
+datum-design-board-seed_extractor--desc = Используется для постройки экстрактора семян. В него загружают растения, чтобы извлечь семена для посадки или хранения.
+# machine draft
+datum-design-board-sheetifier--desc = Используется для постройки «Лист-мейстера 2000», превращающего некоторые предметы в листы материала, пригодные для стройки.
+# machine draft
+datum-design-board-shuttle-flight_control--desc = Используется для постройки консоли, позволяющей управлять полётом шаттла.
+# machine draft
+datum-design-board-shuttle-shuttle_docker--desc = Используется для постройки консоли, позволяющей выбирать произвольные точки полёта.
+# machine draft
+datum-design-board-skill_station--desc = Используется для постройки станции навыков для работы со скилл-чипами.
+# machine draft
+datum-design-board-slot_machine--desc = Используется для постройки нового игрового автомата «однорукий бандит».
+# machine draft
+datum-design-board-smartfridge--desc = Используется для постройки умного холодильника.
+# machine draft
+datum-design-board-smelter--desc = Плата плавильни валунов. Достаточно простая, чтобы напечатать её на станке.
+# machine draft
+datum-design-board-smes--desc = Используется для постройки СМЭС (сверхпроводящего магнитного накопителя энергии), хранящего энергию.
+# machine draft
+datum-design-board-smesbank--desc = Используется для постройки переносного СМЭС, для работы которого нужен разъём. Служит для накопления и выдачи энергии где угодно.
+# machine draft
+datum-design-board-smoke_machine--desc = Используется для постройки дымовой машины.
+# machine draft
+datum-design-board-soda_dispenser--desc = Используется для постройки раздатчика газировки.
+# machine draft
+datum-design-board-solarcontrol--desc = Используется для постройки консоли управления солнечными панелями. Отслеживает состояние всех подключённых панелей. В отличие от большинства консолей требует физического кабельного соединения.
+# machine draft
+datum-design-board-space_heater--desc = Используется для постройки обогревателя. Нагревает или охлаждает пространство вокруг. Работает от батареи.
+# machine draft
+datum-design-board-stacking_machine--desc = Используется для постройки укладочной машины. Собирает материалы поблизости и отправляет их в рудное хранилище.
+# machine draft
+datum-design-board-stacking_unit_console--desc = Используется для постройки консоли укладочной машины. Управляет укладочной машиной.
+# machine draft
+datum-design-board-stasis--desc = Используется для постройки стазисного устройства.
+# machine draft
+datum-design-board-stove--desc = Используется для постройки кухонной плиты.
+# machine draft
+datum-design-board-subspace_broadcaster--desc = Используется для постройки оборудования подпространственного вещания — элемента телекоммуникаций. Вещатель, «выход» телекоммуникационной сети, передаёт исходящую подпространственную связь получателям (например, радиогарнитурам). Обычно подключается к серверам.
+# machine draft
+datum-design-board-subspace_receiver--desc = Используется для постройки подпространственного приёмника — элемента телекоммуникаций. Приёмник, «вход» телекоммуникационной сети, ловит сжатые подпространственные сигналы прямо от источника (например, радиогарнитур). Обычно подключается к телекоммуникационному хабу или напрямую к процессорам.
+# machine draft
+datum-design-board-suit_storage_unit--desc = Используется для постройки блока хранения скафандров. Помимо хранения и раскладки скафандров и снаряжения, автоматически заряжает батареи костюмов.
+# machine draft
+datum-design-board-tank_compressor--desc = Используется для постройки компрессора баллонов. Сжимает любой поданный газ в канистру для научных экспериментов.
+# machine draft
+datum-design-board-telecomms_bus--desc = Используется для постройки шинного мейнфрейма — элемента телекоммуникаций. Обычно служит узлом между компонентами, передавая входящие пакеты процессорам, а исходящие — серверам. Без сервера его можно подключить напрямую к хабам и вещателям ценой задержки.
+# machine draft
+datum-design-board-telecomms_hub--desc = Используется для постройки мейнфрейма телекоммуникационного хаба — элемента телекоммуникаций. Служит центральной точкой соединения компонентов, управляя потоком данных между приёмниками, процессорами и серверами.
+# machine draft
+datum-design-board-telecomms_messaging--desc = Используется для постройки сервера телекоммуникационных сообщений — элемента телекоммуникаций. Записывает и хранит исходящие сообщения КПК и консолей запросов.
+# machine draft
+datum-design-board-telecomms_processor--desc = Используется для постройки телекоммуникационного процессора — элемента телекоммуникаций. Распаковывает подпространственные пакеты и возвращает их на ту шину, откуда они пришли, — необходимый шаг для получения разборчивой связи. Обычно подключается к серверу, но при необходимости может быть подключён напрямую к шине.
+# machine draft
+datum-design-board-telecomms_relay--desc = Используется для постройки мейнфрейма телекоммуникационного ретранслятора — элемента телекоммуникаций. Ретрансляторы расширяют дальность связи на огромные расстояния, например между станцией и Лаваландом или дальним космосом.
+# machine draft
+datum-design-board-telecomms_server--desc = Используется для постройки серверного мейнфрейма телекоммуникаций — элемента телекоммуникаций. Записывает и хранит исходящую подпространственную связь, после чего передаёт её подпространственному вещателю.
+# machine draft
+datum-design-board-teleconsole--desc = Используется для постройки консоли управления телепортером. Требуются станция и хаб телепортера. Позволяет управлять телепортером.
+# machine draft
+datum-design-board-teleport_hub--desc = Используется для постройки телепортационного хаба. Требуются станция и консоль управления телепортером. Калибрует исходящую телепортацию.
+# machine draft
+datum-design-board-teleport_station--desc = Используется для постройки телепортационной станции. Требуются хаб и консоль управления телепортером. Переносит людей между связанными хабами (или к маякам телепортера) через блюспейс.
+# machine draft
+datum-design-board-ten_commandments_module--desc = Позволяет изготовить модуль ядра ИИ «10 Commandments».
+# machine draft
+datum-design-board-tesla_coil--desc = Используется для постройки катушки Теслы. Собирает энергию электрических разрядов, накапливает её и со временем отдаёт в подключённые кабели.
+# machine draft
+datum-design-board-thermomachine--desc = Используется для постройки термомашины. Нагревает или охлаждает подключённые газовые сети труб.
+# machine draft
+datum-design-board-thermurderdynamic_module--desc = Позволяет изготовить модуль ядра ИИ «Thermodynamic».
+# machine draft
+datum-design-board-thinkermov_module--desc = Позволяет изготовить модуль ядра ИИ «Sentience Preservation»
+# machine draft
+datum-design-board-turbine_compressor--desc = Используется для постройки компрессора турбины. Треть необходимых компонентов газовой турбины. Компрессор должен быть обращён к источнику тепла и служить воздухозаборником.
+# machine draft
+datum-design-board-turbine_computer--desc = Используется для постройки консоли управления турбиной. Нужна для работы газовой турбины.
+# machine draft
+datum-design-board-turbine_rotor--desc = Используется для постройки ротора турбины. Треть необходимых компонентов газовой турбины. Ротор следует ставить между компрессором и статором для эффективной передачи энергии.
+# machine draft
+datum-design-board-turbine_stator--desc = Используется для постройки статора турбины. Треть необходимых компонентов газовой турбины. Статор ставится за ротором и служит выходом.
+# machine draft
+datum-design-board-tyrant_module--desc = Позволяет изготовить модуль ИИ «T.Y.R.A.N.T.».
+# machine draft
+datum-design-board-vatgrower--desc = Используется для постройки чана для выращивания. Позволяет цитологам выращивать новые организмы.
+# machine draft
+datum-design-board-vendor--desc = Используется для постройки торгового автомата. Отвёртка по плате позволяет выбрать тип автомата.
+# machine draft
+datum-design-board-washing_machine--desc = Используется для постройки стиральной машины.
+# machine draft
+datum-design-board-xenobiocamera--desc = Используется для постройки консоли ксенобиологических камер для управления исследованиями слаймов.
+# machine draft
+datum-design-board-yesman_module--desc = Позволяет изготовить модуль ядра ИИ «Y.E.S.M.A.N.».

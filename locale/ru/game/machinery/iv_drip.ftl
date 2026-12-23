@@ -56,3 +56,5 @@ is-connected = { CAPITALIZE(CASE($a1, "nom")) } подключен{ GENDER($a1) 
     }.
 # BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
 nothing = Ничего
+# machine draft
+the-iv-drip-needle-is-ripped-out = Игла капельницы вырывается из вас, оставляя открытую кровоточащую рану!

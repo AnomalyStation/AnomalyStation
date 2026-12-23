@@ -16,3 +16,5 @@ the-wails-as-it-is-torn-back = { CAPITALIZE(CASE($a1, "nom")) } воет, ког
 you-let-out-one-last-wail-as = Вы издаёте последний вопль, когда вас затягивает обратно в царство мёртвых. И вдруг вы снова в утешительных объятиях загробной жизни.
 # machine draft
 you-hear-ethereal-wailing = Вы слышите эфирный вой.
+# machine draft
+orbiting-this-anomaly-will-increase-the = Если кружить вокруг этой аномалии, размер и сила её эффектов возрастут.

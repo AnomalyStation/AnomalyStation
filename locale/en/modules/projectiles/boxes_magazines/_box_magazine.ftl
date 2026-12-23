@@ -5,3 +5,5 @@ ammo-box-indicator-color = Ammo Box Indicator Color
 indicator-updated = indicator updated
 you-load-into = You load { $a1 } into \the { $a2 }!
 you-remove-a-from = You remove a { $a1 } from { $a2 }!
+it-has-remaining = It has <b>{ $a1 }</b> { $a2 }\s remaining.
+is-ready = \A <b>{ $a1 }</b> is ready.

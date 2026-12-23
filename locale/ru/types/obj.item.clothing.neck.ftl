@@ -508,3 +508,89 @@ obj-item-clothing-neck-wreath-magmawing = Венок магменного наб
     .ins = Венком магменного наблюдателя
     .pre = Венке магменного наблюдателя
     .gender = male
+# machine draft
+obj-item-clothing-neck-beads--desc = Дешёвые пластиковые бусы. Болейте за команду! Собирайте! Выбрасывайте! Возможности безграничны!
+# machine draft
+obj-item-clothing-neck-bowtie--desc = Маленький галстук-бабочка из неошёлка.
+# machine draft
+obj-item-clothing-neck-bowtie-rainbow--desc = Чрезвычайно большой радужный галстук-бабочка из неошёлка.
+# machine draft
+obj-item-clothing-neck-chameleon--desc = Пристёгивающийся галстук из неошёлка.
+# machine draft
+obj-item-clothing-neck-cloak--desc = Накидка, которую носят на плечах.
+# machine draft
+obj-item-clothing-neck-cloak-cap--desc = Носит командир Космической станции 13.
+# machine draft
+obj-item-clothing-neck-cloak-ce--desc = Носит Инжетопия, обладатели безграничной силы.
+# machine draft
+obj-item-clothing-neck-cloak-cmo--desc = Носит Медитопия — доблестные мужчины и женщины, сдерживающие заразу.
+# machine draft
+obj-item-clothing-neck-cloak-herald_cloak--desc = Плащ, защищающий от ересей мира.
+# machine draft
+obj-item-clothing-neck-cloak-hop--desc = Носит глава персонала. Слабо пахнет бюрократией.
+# machine draft
+obj-item-clothing-neck-cloak-hos--desc = Носит Секьюристан, правящий станцией железной рукой.
+# machine draft
+obj-item-clothing-neck-cloak-qm--desc = Носит Каргония, снабжающая станцию всем необходимым для выживания.
+# machine draft
+obj-item-clothing-neck-cloak-rd--desc = Носит Сайенция — чудотворцы и исследователи вселенной.
+# machine draft
+obj-item-clothing-neck-cloak-skill_reward-cleaning--desc = Этот легендарный плащ носят самые умелые уборщики, и получить его можно, лишь достигнув уборщицкого просветления. Этот символ статуса означает существо, не только основательно обученное борьбе с грязью, но и готовое пустить в ход весь арсенал средств уборки, чтобы стереть жалкую задницу грязи с лица станции.
+# machine draft
+obj-item-clothing-neck-cloak-skill_reward-gaming--desc = Этот легендарный плащ носят самые умелые профессиональные геймеры станции, и получить его можно, лишь достигнув подлинного геймерского просветления. Этот символ статуса означает грозную мощь существа сосредоточенности, преданности и чистой, блядь, силы воли. Казуалам этого никогда не понять.
+# machine draft
+obj-item-clothing-neck-cloak-skill_reward-mining--desc = Этот легендарный плащ носят самые умелые шахтёры, и получить его можно, лишь достигнув подлинного минерального просветления. Этот символ статуса означает существо, забывшее о камнях больше, чем большинство шахтёров когда-либо узнают, двигавшее горы и засыпавшее долины.
+# machine draft
+obj-item-clothing-neck-cloak-skill_reward-playing--desc = Этот легендарный плащ носят мудрейшие из сотрудников-ветеранов, и получить его можно, лишь сохраняя действующий трудовой договор с Nanotrasen более <b>пяти тысяч часов</b>. Этот символ статуса означает существо, которое лучше вас почти во всём, что поддаётся измерению, вот и всё.
+# machine draft
+obj-item-clothing-neck-cloak-wolf_coat--desc = Плащ из очень живого волчьего меха, тёплый на ощупь.
+# machine draft
+obj-item-clothing-neck-collar_bomb--desc = Какой-то громоздкий ошейник, начинённый взрывчаткой ровно настолько, чтобы оторвать голову... по крайней мере, так написано на бирке спереди.
+# machine draft
+obj-item-clothing-neck-eldritch_amulet--desc = Странный медальон. Сквозь кристаллическую поверхность окружающий мир тает. Вы видите своё бьющееся сердце и пульсацию тысяч других.
+# machine draft
+obj-item-clothing-neck-heretic_focus--desc = Янтарное фокусирующее стекло, дающее связь с миром по ту сторону. Ожерелье словно подёргивается, но только когда смотришь краем глаза.
+# machine draft
+obj-item-clothing-neck-heretic_focus-crimson_medallion--desc = Кроваво-красное фокусирующее стекло, дающее связь с миром по ту сторону и кое с чем похуже. Его глаз непрерывно дёргается и смотрит во все стороны. Кажется, он беззвучно кричит...
+# machine draft
+obj-item-clothing-neck-large_scarf-syndie--desc = Готов к операции.
+# machine draft
+obj-item-clothing-neck-link_scryer--desc = Замысловатый механизм, устраивающий голографический видеозвонок с другим МОДсвязным устройством. По сути, видеоожерелье.
+# machine draft
+obj-item-clothing-neck-mod--desc = Галстук для МОД-костюма.
+# machine draft
+obj-item-clothing-neck-necklace-dope--desc = Чёрт, как же хорошо быть гангстером.
+# machine draft
+obj-item-clothing-neck-necklace-dope-merchant--desc = Не спрашивайте, как это работает, — доказательство в голочипах!
+# machine draft
+obj-item-clothing-neck-necklace-memento_mori--desc = Загадочный кулон. Надпись на нём гласит: «Верная смерть завтра — верная жизнь сегодня».
+# machine draft
+obj-item-clothing-neck-necklace-pearl--desc = Ожерелье из чёрного жемчуга, собранного где-то в области «Бездна» на планете Моряна; внутри крошечных тёмных бусин будто клубится странная настойка.
+# machine draft
+obj-item-clothing-neck-petcollar--desc = Для домашних животных.
+# machine draft
+obj-item-clothing-neck-petcollar-wearable-cyber--desc = Носите галстук или это. Выбор за вами.
+# machine draft
+obj-item-clothing-neck-pillow_tag--desc = Ценник для подушки. Кажется, на нём есть место для имён.
+# machine draft
+obj-item-clothing-neck-robe_cape--desc = Удобная накидка, спадающая по спине и скреплённая у шеи брошью.
+# machine draft
+obj-item-clothing-neck-scarf--desc = Стильный шарф. Идеальный зимний аксессуар для тех, у кого тонкое чувство моды, и для тех, кто просто не выносит холодный ветер на шее.
+# machine draft
+obj-item-clothing-neck-stethoscope--desc = Устаревший медицинский прибор для выслушивания звуков человеческого тела. А ещё с ним вы выглядите знающим своё дело.
+# machine draft
+obj-item-clothing-neck-tie--desc = Галстук из неошёлка.
+# machine draft
+obj-item-clothing-neck-tie-detective--desc = Свободно повязанный галстук — идеальный аксессуар для замотанного детектива.
+# machine draft
+obj-item-clothing-neck-tie-disco--desc = Галстук украшен кричащим узором. Он пугающе яркий. Почему-то кажется, что снять его было бы неправильно. Теперь это ваш друг. Вы предадите его, если смените на какой-то скучный шарф.
+# machine draft
+obj-item-clothing-neck-tie-horrible--desc = Галстук из неошёлка. Этот отвратителен.
+# machine draft
+obj-item-clothing-neck-tie-red-hitman--desc = Это сшитый на заказ галстук Référence Du Tueur À Gages за 47 000 долларов. Ткань — от неошелкопрядов, выращенных на галстучной микроферме в Куквелле, по тайному узору, передаваемому монахами-портными с двадцать первого века!
+# machine draft
+obj-item-clothing-neck-wreath--desc = Замысловатый венец из скрученной плоти и жил наблюдателя. В нём кажется, будто у вас глаза на затылке.
+# machine draft
+obj-item-clothing-neck-wreath-icewing--desc = Замысловатый венец из скрученной плоти и жил наблюдателя-ледокрыла. От одной близости к нему по спине бегут мурашки.
+# machine draft
+obj-item-clothing-neck-wreath-magmawing--desc = Замысловатый венец из скрученной плоти и жил наблюдателя-магмокрыла. В нём сердце и кожа словно пылают.

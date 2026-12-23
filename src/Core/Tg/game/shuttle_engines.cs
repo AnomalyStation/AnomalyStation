@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_shuttle_engines;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,11 +81,11 @@ public partial class obj_machinery_power_shuttle_engine : obj_machinery_power
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.eq(engine_state, ENGINE_UNWRENCHED))
-            Dm.append(ref dot, span_notice(Dm.text("\\The [] is unbolted from the floor. It needs to be wrenched to the floor to be installed.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_unbolted_from_the_floor_it_needs, this)));
         else if (Dm.eq(engine_state, ENGINE_WRENCHED))
-            Dm.append(ref dot, span_notice(Dm.text("\\The [] is bolted to the floor and can be unbolted with a wrench. It needs to be welded to the floor to finish installation.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_bolted_to_the_floor_and_can, this)));
         else if (Dm.eq(engine_state, ENGINE_WELDED))
-            Dm.append(ref dot, span_notice(Dm.text("\\The [] is welded to the floor and can be unwelded. It is currently fully installed.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_welded_to_the_floor_and_can, this)));
         return dot;
     }
 

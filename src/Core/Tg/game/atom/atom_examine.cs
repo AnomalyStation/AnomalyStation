@@ -47,7 +47,7 @@ public partial class atom : datum
             // GAP(lead): BYOND's /regex is not in the shim; .NET's Regex matches tg's pattern (lazy quantifiers, no flags) as
             // findtext(text, regex) does: a match anywhere is truthy.
             DmList tag_list = tag_string as DmList;
-            tag_string = english_list(tag_list, and_text: System.Text.RegularExpressions.Regex.IsMatch(Dm.str(tag_list[Dm.length(tag_list)]), ">.*?and .*?<") ? " " : " and ");
+            tag_string = english_list(tag_list, and_text: System.Text.RegularExpressions.Regex.IsMatch(Dm.str(tag_list[Dm.length(tag_list)]), ">.*?and .*?<") ? " " : null); // null: tg's " and " is the default
             Dm.append(ref dot, I18n.T(Tx.a, p_They(), p_are(), tag_string, examine_descriptor(user), post_desc_string));
         }
         else if (Dm.truthy(post_desc_string))
@@ -280,6 +280,7 @@ public partial class mob_living : mob
         DmList name_override = Dm.list(visible_name);
         if (Dm.truthy(Dm.bitand((!Dm.truthy(user._listen_lookup?[COMSIG_LIVING_PERCEIVE_EXAMINE_NAME]) ? (object)NONE : user._SendSignal(COMSIG_LIVING_PERCEIVE_EXAMINE_NAME, Dm.list(user, this, visible_name, name_override))), COMPONENT_EXAMINE_NAME_OVERRIDEN)))
             return name_override[1];
+        I18n.NoteName(this);
         return visible_name;
     }
 }
@@ -305,7 +306,9 @@ public partial class atom : datum
     {
         thats ??= FALSE;
         object examine_icon = get_examine_icon(user);
-        return I18n.T(Tx.text_6, Dm.truthy(examine_icon) ? I18n.T(Tx.text_7, examine_icon) : "", Dm.truthy(thats) ? I18n.T(Tx.text_7, examine_thats) : "", get_examine_name(user));
+        // the two values the types give it are texts with keys
+        object thats_text = examine_thats switch { "That's" => I18n.T(Tx.thats), "This is" => I18n.T(Tx.this_is), var other => other };
+        return I18n.T(Tx.text_6, Dm.truthy(examine_icon) ? I18n.T(Tx.text_7, examine_icon) : "", Dm.truthy(thats) ? I18n.T(Tx.text_7, thats_text) : "", get_examine_name(user));
     }
 
     /**

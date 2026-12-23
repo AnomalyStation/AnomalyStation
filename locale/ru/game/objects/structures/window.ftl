@@ -106,3 +106,7 @@ something-knocks-on = Что-то стучит в { CASE($a1, "acc") }.
 starts-to-patch-the-holes-in = { CAPITALIZE(CASE($a1, "nom")) } начинает заделывать дыры в { CASE($a2, "pre") }.
 # machine draft
 patches-some-of-the-holes-in = { CAPITALIZE(CASE($a1, "nom")) } заделывает часть дыр в { CASE($a2, "pre") }.
+# machine draft
+the-security-screws-are-glowing-white-ho = Защитные винты раскалены добела и, похоже, готовы к извлечению.
+# machine draft
+it-looks-a-bit-damaged-you-may = Выглядит немного повреждённым, возможно, это можно починить с помощью <b>бумаги</b>.

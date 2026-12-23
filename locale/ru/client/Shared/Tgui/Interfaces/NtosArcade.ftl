@@ -22,3 +22,9 @@ begin-game = Начать игру
 claim-at-your-local-arcade-computer-for = Получите призы в ближайшем игровом автомате!
 # machine draft
 claim-tickets = Получить билеты
+# machine draft
+hp = { $a1 } ОЗ
+# machine draft
+mp = { $a1 } ОМ
+# machine draft
+earned-tickets = Заработано билетов: { $a1 }

@@ -38,3 +38,5 @@ close-panel = закройте панель!
 insert-cell-or-anchor = вставьте батарею или якорь!
 # machine draft
 turned = повёрнуто { $a1 }
+# machine draft
+anchor-it-to-drain-power-from-the = <b>Закрепите</b> его, чтобы он брал энергию из ЛКП зоны, а не из внутренней батареи.

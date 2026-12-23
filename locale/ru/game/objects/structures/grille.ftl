@@ -36,3 +36,7 @@ you-place-on = Вы помещаете { CASE($a1, "acc") } на { CASE($a2, "ac
 grille-rebuilt = решётка восстановлена
 # machine draft
 window-already-here = окно уже здесь!
+# machine draft
+its-secured-in-place-with-the-rods = Закреплено на месте винтами ({ $a1 }). Прутья, похоже, вы { $a2 } без труда.
+# machine draft
+the-anchoring-screws-are-the-rods-look = Крепёжные винты: { $a1 }. Прутья, похоже, вы { $a2 } без труда.

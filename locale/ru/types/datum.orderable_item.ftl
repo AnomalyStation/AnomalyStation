@@ -785,3 +785,23 @@ datum-orderable_item-veggies-watermelon = Арбуз
     .ins = Арбузом
     .pre = Арбузе
     .gender = male
+# machine draft
+datum-orderable_item-bepis-party_sleeper--desc = Списанная плата слипера, перепрофилированная для развлечений.
+# machine draft
+datum-orderable_item-bitrunning_flair-medkit--desc = Не вините себя, это всего лишь игра!
+# machine draft
+datum-orderable_item-bitrunning_flair-medkit_fire--desc = Отлично после жарких игровых сессий.
+# machine draft
+datum-orderable_item-consumables-medkit_fire--desc = Для экстренной помощи при ожогах магмой.
+# machine draft
+datum-orderable_item-consumables-rescue_hook--desc = На случай, когда ваш товарищ-шахтёр неизбежно свалился в пропасть и спасать его вам.
+# machine draft
+datum-orderable_item-consumables-space_cash--desc = Пачка космических кредитов на сумму 1000.
+# machine draft
+datum-orderable_item-mining-boulder_processing--desc = Универсальный маяк переработки глыб от Bouldertech. Каждое использование телепортирует один узел полной линии переработки. Пригодится, когда нужно перерабатывать больше глыб.
+# machine draft
+datum-orderable_item-mining-conscription_kit--desc = Набор со всем необходимым, чтобы член экипажа мог помогать шахтёру в поле.
+# machine draft
+datum-orderable_item-mining-mining_modsuit--desc = Шахтёрский МОД-костюм, лучше всего работающий в условиях добычи.
+# machine draft
+datum-orderable_item-veggies-mushroom--desc = Plumus Hellmus: пухлый, мягкий и т-такой манящий~

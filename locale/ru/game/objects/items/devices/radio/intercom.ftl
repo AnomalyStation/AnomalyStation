@@ -38,3 +38,8 @@ you-start-unsecuring = Вы начинаете откреплять { CASE($a1, 
 unsecures = { CAPITALIZE(CASE($a1, "nom")) } открепляет { CASE($a2, "acc") }!
 # machine draft
 you-detach-from-the-wall = Вы отсоединяете { CASE($a1, "acc") } от стены.
+# machine draft
+the-screws-in-its-keyslot-are-preventing = { $a1 ->
+        [stripped] Винты в слоте для ключа сорваны и не дают извлечь ключ шифрования.
+       *[other] Винты в слоте для ключа туго затянуты и не дают извлечь ключ шифрования без какого-нибудь магнита.
+    }

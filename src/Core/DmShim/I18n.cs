@@ -20,7 +20,7 @@ public static class I18n
     /// <summary>What an argument of a recorded text is, which decides how a client may translate it.</summary>
     public enum ArgKind : byte
     {
-        /// <summary>Text that is never translated: what a player wrote, or anything of unknown origin.</summary>
+        /// <summary>Text with no record: what a player wrote, or anything of unknown origin.</summary>
         Raw = 0,
         /// <summary>The name of an atom, with the atom's gender: a language may put it in a grammatical form.</summary>
         Name = 1,
@@ -115,6 +115,18 @@ public static class I18n
         Store store = Of(world);
         if (!store.Recording) return null;
         return store.Recent.TryGetValue(english, out Record record) || store.Plain.TryGetValue(english, out record) ? record : null;
+    }
+
+    /// <summary>
+    /// Remembers the name of <paramref name="atom"/> by its type's key, while it still has that name: for code that passes the bare
+    /// name on as text, where a name given to one atom (a player's) must stay as it is.
+    /// </summary>
+    public static void NoteName(IDmAtom atom)
+    {
+        World world = World.CurrentOrNull;
+        if (world == null || Of(world) is not { Recording: true } store) return;
+        string name = DmTextRender.StripMarkers(atom.name ?? "");
+        if (name.Length > 0 && DmTypeConstants.Instance.NameKeyOf(atom, name) is { } own) store.Plain.TryAdd(name, new Record(own, Array.Empty<Arg>()));
     }
 
     private static void Remember(Store store, TextKey key, object[] args, string text)

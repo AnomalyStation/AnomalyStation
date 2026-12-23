@@ -648,3 +648,161 @@ obj-item-borg-upgrade-transform-clown = модуль набора клоуна
     .ins = модулем набора клоуна
     .pre = модуле набора клоуна
     .gender = male
+# machine draft
+obj-item-borg-apparatus--desc = Похоже, это устройство не работает.
+# machine draft
+obj-item-borg-apparatus-beaker--desc = Особый манипулятор для переноски мензурок, бутылок и пробирок без проливания содержимого.
+# machine draft
+obj-item-borg-apparatus-beaker-drink--desc = Особый манипулятор для переноски напитков и пакетиков с приправами без проливания содержимого. В отличие от стандартного, НЕ пересинтезирует напитки.
+# machine draft
+obj-item-borg-apparatus-beaker-extra--desc = Дополнительное устройство для хранения мензурок.
+# machine draft
+obj-item-borg-apparatus-beaker-service--desc = Особый манипулятор для переноски напитков и пакетиков с приправами без проливания содержимого. Пересинтезирует любые напитки (и прочие питательные жидкости), которые вы выливаете из стаканов!
+# machine draft
+obj-item-borg-apparatus-engineering--desc = Особый манипулятор для переноски и обращения с платами, лампами и элементами питания.
+# machine draft
+obj-item-borg-apparatus-organ_storage--desc = Контейнер для хранения частей тела.
+# machine draft
+obj-item-borg-apparatus-service--desc = Особый манипулятор для переноски еды, семян, прививок, мисок, тарелок, противней, суповых кастрюль и бумаги.
+# machine draft
+obj-item-borg-apparatus-sheet_manipulator--desc = Устройство для переноски, укладки и обращения с листами материалов. Также может носить особые напольные плитки и разные прутья.
+# machine draft
+obj-item-borg-cleaner_box--desc = Модуль, призванный восполнить отсутствие у вас рук, переложив вашу работу на более мягкотелых повелителей.
+# machine draft
+obj-item-borg-cookbook--desc = Это кулинарная книга робота!
+# machine draft
+obj-item-borg-cyborg_omnitool-botany--desc = Набор ботанических инструментов, которыми киборги ухаживают за садом.
+# machine draft
+obj-item-borg-cyborg_omnitool-engineering--desc = Набор инженерных инструментов, которыми киборги выполняют различные инженерные задачи.
+# machine draft
+obj-item-borg-cyborg_omnitool-medical--desc = Набор хирургических инструментов, которыми киборги проводят различные операции.
+# machine draft
+obj-item-borg-cyborghug--desc = Для тех случаев, когда кому-то очень нужно объятие.
+# machine draft
+obj-item-borg-lollipop--desc = Поощряйте людей разными лакомствами. Переключайте в модуле режимы выдачи и высокоскоростного выброса.
+# machine draft
+obj-item-borg-lollipop-ice_cream--desc = Поощряйте людей ванильным мороженым. С ним не ошибёшься.
+# machine draft
+obj-item-borg-projectile_dampen--desc = Устройство, проецирующее демпфирующее поле, которое ослабляет кинетическую энергию выше определённого порога. <span class='boldnotice'>Проецирует поле, расходующее энергию каждую секунду, пока активно; внутри него опасные снаряды слабеют и замедляются.</span> Будучи прототипом, оно склонно наводить заряд на незаземлённых металлических поверхностях.
+# machine draft
+obj-item-borg-upgrade--desc = Защищено FRM.
+# machine draft
+obj-item-borg-upgrade-ai--desc = Оптимизированная блюспейс удалённая синхронизация интеллекта. Устройство связи, занимающее место MMI в эндоскелете киборга и создающее роботизированную оболочку под управлением ИИ.
+# machine draft
+obj-item-borg-upgrade-amop--desc = Улучшенная швабра взамен стандартной для киборга-уборщика.
+# machine draft
+obj-item-borg-upgrade-beaker_app--desc = Дополнительное устройство хранения мензурок для медицинских киборгов.
+# machine draft
+obj-item-borg-upgrade-botany_upgrade--desc = Улучшение для киборга сервисной модели, позволяющее заниматься садоводством и переработкой растений.
+# machine draft
+obj-item-borg-upgrade-broomer--desc = Экспериментальная щётка-толкатель для эффективного сгребания мусора.
+# machine draft
+obj-item-borg-upgrade-bs_syringe--desc = Блюспейс-технология, расширяющая вместимость стандартного шприца киборга.
+# machine draft
+obj-item-borg-upgrade-condiment_synthesizer--desc = Улучшение для киборга сервисной модели, позволяющее производить твёрдые приправы.
+# machine draft
+obj-item-borg-upgrade-defib--desc = Улучшение медицинской модели: встроенный дефибриллятор для реанимации на месте.
+# machine draft
+obj-item-borg-upgrade-diamond_drill--desc = Алмазный бур взамен стандартного для шахтёрской модели.
+# machine draft
+obj-item-borg-upgrade-disablercooler--desc = Охлаждает встроенный дизейблер, увеличивая ток в нём и, значит, скорость перезарядки.
+# machine draft
+obj-item-borg-upgrade-drink_app--desc = Дополнительное устройство хранения стаканов для сервисных киборгов.
+# machine draft
+obj-item-borg-upgrade-engineering_app--desc = Улучшение инженерного киборга, позволяющее работать с платами и другими инженерными предметами.
+# machine draft
+obj-item-borg-upgrade-engineering_omnitool--desc = Улучшение инженерной модели, доводящее встроенный инженерный мультиинструмент до уровня продвинутых инструментов
+# machine draft
+obj-item-borg-upgrade-expand--desc = Увеличитель киборгов: делает киборга огромным.
+# machine draft
+obj-item-borg-upgrade-high_capacity_light_replacer--desc = Увеличивает число ламп, помещающихся в заменитель ламп.
+# machine draft
+obj-item-borg-upgrade-hypospray--desc = Улучшение гипоспрея медицинской модели, позволяющее производить более сложные и продвинутые лекарства.
+# machine draft
+obj-item-borg-upgrade-hypospray-expanded--desc = Улучшение гипоспрея медицинской модели, позволяющее лечить более широкий круг состояний и проблем.
+# machine draft
+obj-item-borg-upgrade-inducer--desc = Встроенный индуктор, способный заряжать внутренний элемент устройства энергией киборга.
+# machine draft
+obj-item-borg-upgrade-lavaproof--desc = Набор улучшений: особые системы охлаждения и слои изоляции для корпуса шахтёрского киборга, позволяющие выдерживать контакт с расплавленной породой и жидкой плазмой.
+# machine draft
+obj-item-borg-upgrade-modkit--desc = Улучшение для кинетических ускорителей.
+# machine draft
+obj-item-borg-upgrade-modkit-bounty--desc = Убийство существа или помощь в его убийстве навсегда увеличивает ваш урон против существ этого вида.
+# machine draft
+obj-item-borg-upgrade-modkit-chassis_mod--desc = Делает ваш КА жёлтым. Всё удовольствие от более мощного КА без самого более мощного КА.
+# machine draft
+obj-item-borg-upgrade-modkit-chassis_mod-orange--desc = Делает ваш КА оранжевым. Всё удовольствие от взрывных зарядов без самих взрывных зарядов.
+# machine draft
+obj-item-borg-upgrade-modkit-cooldown--desc = Уменьшает перезарядку кинетического ускорителя. Не предназначено для майнботов.
+# machine draft
+obj-item-borg-upgrade-modkit-cooldown-aoe-mobs--desc = Заставляет кинетический ускоритель наносить урон существам по площади.
+# machine draft
+obj-item-borg-upgrade-modkit-cooldown-aoe-mobs-andturfs--desc = Заставляет кинетический ускоритель разрушать породу и наносить урон существам по площади.
+# machine draft
+obj-item-borg-upgrade-modkit-cooldown-aoe-turfs--desc = Заставляет кинетический ускоритель разрушать породу по площади.
+# machine draft
+obj-item-borg-upgrade-modkit-cooldown-minebot--desc = Уменьшает перезарядку кинетического ускорителя. Предназначено только для майнботов.
+# machine draft
+obj-item-borg-upgrade-modkit-cooldown-repeater--desc = Вчетверо сокращает перезарядку кинетического ускорителя при попадании по живой цели, но сильно увеличивает базовую.
+# machine draft
+obj-item-borg-upgrade-modkit-damage--desc = При установке увеличивает урон кинетического ускорителя.
+# machine draft
+obj-item-borg-upgrade-modkit-human_passthrough--desc = Заряды кинетического ускорителя проходят сквозь людей — хорошая защита от огня по своим.
+# machine draft
+obj-item-borg-upgrade-modkit-indoors--desc = Модификация Синдиката, увеличивающая урон кинетического ускорителя в среде с высоким давлением.
+# machine draft
+obj-item-borg-upgrade-modkit-lifesteal--desc = Заряды кинетического ускорителя при попадании по живой цели немного лечат стрелка.
+# machine draft
+obj-item-borg-upgrade-modkit-minebot_passthrough--desc = Заряды кинетического ускорителя проходят сквозь майнботов.
+# machine draft
+obj-item-borg-upgrade-modkit-range--desc = При установке увеличивает дальность кинетического ускорителя.
+# machine draft
+obj-item-borg-upgrade-modkit-resonator_blasts--desc = Заряды кинетического ускорителя оставляют и подрывают резонаторные взрывы.
+# machine draft
+obj-item-borg-upgrade-modkit-tracer--desc = Заряды кинетического ускорителя получают белый трассирующий след и взрыв.
+# machine draft
+obj-item-borg-upgrade-modkit-tracer-adjustable--desc = Заряды кинетического ускорителя получают трассирующий след и взрыв настраиваемого цвета. Используйте в руке, чтобы сменить цвет.
+# machine draft
+obj-item-borg-upgrade-modkit-trigger_guard--desc = При установке позволяет пользоваться оружием существам, обычно неспособным стрелять.
+# machine draft
+obj-item-borg-upgrade-piercing_hypospray--desc = Улучшение гипоспрея киборга, позволяющее пробивать броню и плотные материалы.
+# machine draft
+obj-item-borg-upgrade-pinpointer--desc = Модуль пинпоинтера экипажа для медицинского киборга. Даёт удалённый доступ к монитору экипажа.
+# machine draft
+obj-item-borg-upgrade-plunger--desc = Встроенный выдвижной вантуз киборга. Предназначен чистить засоры, ну а как же.
+# machine draft
+obj-item-borg-upgrade-processor--desc = Улучшение медицинской модели: процессор, способный считывать хирургические диски и выполнять процедуры
+# machine draft
+obj-item-borg-upgrade-prt--desc = Крохотное нагревательное устройство для ремонта обгоревшей и повреждённой обшивки.
+# machine draft
+obj-item-borg-upgrade-rename--desc = Используется, чтобы переименовать киборга.
+# machine draft
+obj-item-borg-upgrade-rolling_table--desc = Улучшение киборга сервисной модели для выездного обслуживания.
+# machine draft
+obj-item-borg-upgrade-rped--desc = Расширенное устройство быстрой замены деталей для инженерного киборга.
+# machine draft
+obj-item-borg-upgrade-selfrepair--desc = Этот модуль со временем чинит киборга.
+# machine draft
+obj-item-borg-upgrade-service_apparatus--desc = Улучшение киборга сервисной модели для обращения с едой и бумагой.
+# machine draft
+obj-item-borg-upgrade-service_cookbook--desc = Улучшение киборга сервисной модели, позволяющее готовить больше блюд.
+# machine draft
+obj-item-borg-upgrade-shuttle_blueprints--desc = Улучшение инженерной модели киборга, позволяющее строить и расширять шаттлы.
+# machine draft
+obj-item-borg-upgrade-silicon_knife--desc = Улучшение киборга сервисной модели для обработки продуктов.
+# machine draft
+obj-item-borg-upgrade-smallrped--desc = Обычная версия устройства быстрой замены деталей для инженерного киборга.
+# machine draft
+obj-item-borg-upgrade-soh--desc = Рюкзак удержания взамен модуля рудной сумки шахтёрского киборга.
+# machine draft
+obj-item-borg-upgrade-surgery_omnitool--desc = Улучшение медицинской модели, доводящее встроенный хирургический мультиинструмент до уровня продвинутых инструментов и ускоряющее операции. Также улучшает сканер.
+# machine draft
+obj-item-borg-upgrade-syndicate--desc = Открывает скрытые, более смертоносные функции киборга.
+# machine draft
+obj-item-borg-upgrade-tboh--desc = Мешок для мусора удержания взамен стандартного мешка киборга-уборщика.
+# machine draft
+obj-item-borg-upgrade-thrusters--desc = Энергетическая система маневровых двигателей для киборгов.
+# machine draft
+obj-item-borg-upgrade-transform--desc = Позволяет превратить киборга в стандартного киборга.
+# machine draft
+obj-item-borg-upgrade-transform-clown--desc = Позволяет превратить киборга в клоуна, хонк.

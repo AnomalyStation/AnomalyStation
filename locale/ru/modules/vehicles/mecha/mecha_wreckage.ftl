@@ -22,3 +22,5 @@ no-ai-backups-found = Резервные копии ИИ не найдены.
 you-have-been-recovered-from-the-wreckag = Вас извлекли из обломков!
 # machine draft
 backup-files-recovered = Резервные файлы восстановлены
+# machine draft
+the-remains-of-your-file-system-have = Остатки вашей файловой системы восстановлены на мобильном устройстве хранения данных.

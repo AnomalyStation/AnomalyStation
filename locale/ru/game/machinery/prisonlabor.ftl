@@ -36,3 +36,7 @@ send-produce = Отправить продукты
 deposit-produce = Сдать продукцию
 # machine draft
 labor-points-added = { CAPITALIZE(CASE($a1, "nom")) } очков труда добавлено!
+# machine draft
+s-bin-is-full-and-can-be = Бункер { CASE($a1, "gen") } полон, и его можно отправить обратно на станцию за трудовые баллы.
+# machine draft
+a-dirty-screen-shows-a-warning-saying = На грязном экране предупреждение: нет ни одной цели типа «{ $a1 }», куда телепортировать урожай.

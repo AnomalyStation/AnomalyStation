@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_direct_explosive_trap;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,7 +89,7 @@ public partial class datum_component_direct_explosive_trap : datum_component
     [SignalHandler]
     public virtual void on_examined(datum source = null, mob user = null, DmList text = null)
     {
-        Dm.append(text, span_holoparasite(Dm.text("It glows with a strange <font color=\"[]\">light</font>...", glow_colour)));
+        Dm.append(text, span_holoparasite(I18n.T(Tx.it_glows_with_a_strange_light, glow_colour)));
     }
 
     /// Blow up

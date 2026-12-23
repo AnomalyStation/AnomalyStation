@@ -34,3 +34,7 @@ address = Адрес
 identification-string = Идентификационная строка
 # machine draft
 name = Имя
+# machine draft
+tb = { $a1 } ТБ
+# machine draft
+gb = { $a1 } ГБ

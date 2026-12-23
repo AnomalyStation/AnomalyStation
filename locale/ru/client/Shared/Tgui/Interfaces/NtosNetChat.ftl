@@ -32,3 +32,9 @@ delete-channel = Удалить канал
 rename-channel = Переименовать канал...
 # machine draft
 set-password = Задать пароль...
+# machine draft
+admin-mode = РЕЖИМ АДМИНА: { $a1 }
+# machine draft
+message = Сообщение в { $a1 }
+# machine draft
+settings-for = Настройки { $a1 }:

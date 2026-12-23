@@ -50,3 +50,19 @@ youve-lost-the-gamble-not-only-is = Вы проиграли пари! Мало �
 somehow-manages-to-shoot-self-in-the = { CAPITALIZE(CASE($a1, "nom")) } каким-то образом умудряется выстрелить себе в лицо!
 # machine draft
 you-somehow-shoot-yourself-in-the-face = Вы каким-то образом стреляете себе в лицо! Как, чёрт возьми?!
+# machine draft
+you-need-to-be-holding-the-gun = Нужно держать оружие в руках, чтобы определить длину паузы!
+# machine draft
+s-anti-combat-mechanism-prevents-you-fro = Антибоевой механизм { CASE($a1, "gen") } не даёт вам стрелять ни в кого, кроме себя!
+# machine draft
+russian-roulette-is-stressful-enough-wit = Русская рулетка и без того достаточно нервное занятие, чтобы ещё сосредотачиваться на телекинезе!
+# machine draft
+points-at-pulls-the-trigger-and-nothing = { CAPITALIZE(CASE($a1, "nom")) }{ $a2 } направляет { CASE($a3, "acc") } на себя (цель: { $a5 }), спускает курок и... ничего не происходит!
+# machine draft
+you-point-at-your-pull-the-trigger = Вы{ $a1 } направляете { CASE($a2, "acc") } на себя (цель: { $a3 }), спускаете курок и... ничего не происходит!
+# machine draft
+of-those-are-live-rounds = Из них боевых патронов: { $a1 }.
+# machine draft
+it-can-be-spun-with = Барабан можно прокрутить с помощью { $a1 }.
+# machine draft
+you-can-change-length-of-your-pause = Длину паузы перед спуском курка можно изменить с помощью { $a1 }.

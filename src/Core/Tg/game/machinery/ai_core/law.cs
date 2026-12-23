@@ -295,7 +295,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
     {
         obj_item_ai_module module = ai_modules[slot] as obj_item_ai_module;
         DmList text = Dm.list();
-        Dm.append(text, span_info(I18n.T(Tx.text, (Dm.eq(slot, 1) && Dm.truthy(has_core_slot)) ? "Core" : Dm.text("Slot []", Dm.sub(slot, 1)), MODULE_NAME(ai_modules, module))));
+        Dm.append(text, span_info(I18n.T(Tx.text, (Dm.eq(slot, 1) && Dm.truthy(has_core_slot)) ? "Core" : I18n.T(Tx.slot, Dm.sub(slot, 1)), MODULE_NAME(ai_modules, module))));
         if (module != null)
         {
             string secure_desc = "Bugged (report this)";

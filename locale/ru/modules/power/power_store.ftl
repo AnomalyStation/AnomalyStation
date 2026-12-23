@@ -23,3 +23,5 @@ you-begin-clumsily-channeling-power-from = Вы неуклюже начинае�
 stomach-removed = желудок извлечён!?
 # BandaStation: code/modules/power/apc/apc_attack.dm
 your-charge-is-full = ваш заряд полон!
+# machine draft
+is-licking-the-electrodes-of-it-looks = { CAPITALIZE(CASE($a1, "nom")) } лижет электроды { CASE($a2, "gen") }! Похоже на попытку самоубийства!

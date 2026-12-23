@@ -18,3 +18,13 @@ back = Назад
 port = Порт
 # machine draft
 name = Имя
+# machine draft
+connecting-to = Подключение к { $a1 }:{ $a2 }...
+# machine draft
+try-reconnect = Подключиться снова
+# machine draft
+host = Хост
+# machine draft
+server-address = адрес сервера
+# machine draft
+your-name = ваше имя

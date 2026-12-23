@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_lockable_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class datum_component_lockable_storage : datum_component
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(can_hack_open))
-            Dm.append(ref examine_list, Dm.text("The service panel is currently <b>[]</b>.", Dm.truthy(panel_open) ? "unscrewed" : "screwed shut"));
+            Dm.append(ref examine_list, I18n.T(Tx.the_service_panel_is_currently, Dm.truthy(panel_open) ? "unscrewed" : "screwed shut"));
     }
 
     /**

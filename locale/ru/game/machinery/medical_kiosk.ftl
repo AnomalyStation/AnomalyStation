@@ -123,3 +123,5 @@ severe-brain-damage-detected = Обнаружено тяжёлое повреж�
 brain-damage-detected = Обнаружено повреждение мозга.
 # machine draft
 mild-brain-damage-detected = Обнаружено лёгкое повреждение мозга.
+# machine draft
+patient-levels-are-currently-reading = { $a1 }: уровень у пациента сейчас { $a2 }%.{ $a3 }{ $a4 }

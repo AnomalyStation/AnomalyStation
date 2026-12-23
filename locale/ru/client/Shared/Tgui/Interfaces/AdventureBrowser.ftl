@@ -12,3 +12,5 @@ playtest = Тестовая игра
 play = Играть
 # machine draft
 end-playtest = Завершить тест
+# machine draft
+delay = ЗАДЕРЖКА { $a1 } / { $a2 }

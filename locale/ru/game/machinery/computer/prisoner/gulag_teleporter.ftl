@@ -8,3 +8,5 @@ the-teleporter-must-be-closed-first = Сначала нужно закрыть �
 s-id-card-goal-defaulting-to-points = Цель ID-карты { CASE($a1, "gen") } по умолчанию: { $a2 } очков.
 # machine draft
 the-teleportation-makes-you-a-little-diz = От телепортации у вас слегка кружится голова.
+# machine draft
+warning-unable-to-transfer-prisoner-with = Внимание: нельзя переместить заключённого, не вставив действительную ID-карту заключённого!

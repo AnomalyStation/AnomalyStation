@@ -96,3 +96,7 @@ no-id-detected = ID не обнаружен.
 bounty-request = Запрос награды
 # machine draft
 paid-out = Выплачено { $a1 } { $a2 }.
+# machine draft
+your-channel-name-contains-which-is-not = Название вашего канала содержит: ("{ $a1 }"), что запрещено на этом сервере.
+# machine draft
+your-channel-name-contains-are-you-sure = Название вашего канала содержит "{ $a1 }". "{ $a2 }", вы уверены, что хотите его использовать?

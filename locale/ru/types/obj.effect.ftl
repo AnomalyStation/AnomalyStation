@@ -1998,3 +1998,151 @@ obj-effect-wizard_tentacle = щупальце
     .ins = щупальцем
     .pre = щупальце
     .gender = neuter
+# machine draft
+obj-effect-abstract-mystery_box_item--desc = Кто знает, что там окажется??
+# machine draft
+obj-effect-abstract-ripple--desc = Что-то идёт сквозь гиперпространство, видны визуальные искажения. Лучше не стоять на них, когда то, что пробивается, прибудет.
+# machine draft
+obj-effect-abstract-sync_holder--desc = Карман в пространстве-времени, удерживающий пользователя на долю секунды в будущем.
+# machine draft
+obj-effect-anomaly--desc = Таинственная аномалия, встречающаяся обычно лишь в той области космоса, где вращается станция...
+# machine draft
+obj-effect-anomaly-bhole--desc = Славная у вас тут станция. Будет жаль, если с ней что-нибудь случится.
+# machine draft
+obj-effect-anomaly-ectoplasm--desc = Похоже, души проклятых снова пытаются прорваться в мир живых. Как досадно.
+# machine draft
+obj-effect-big_manipulator_arm--desc = Берёт и кладёт предметы.
+# machine draft
+obj-effect-client_image_holder-hallucination-your_mother--desc = Она недовольна.
+# machine draft
+obj-effect-collapse--desc = Хватайте добычу и бегите!
+# machine draft
+obj-effect-collapsing_demonic_portal--desc = Он медленно угасает!
+# machine draft
+obj-effect-countdown--desc = Мы вместе улетаем,{"\u000A"}Но всё же это прощание.{"\u000A"}И, может быть, вернёмся{"\u000A"}На Землю, кто знает?
+# machine draft
+obj-effect-cross_action-spacetime_dist--desc = Искажение пространства-времени. Слышна тихая музыка...
+# machine draft
+obj-effect-ctf-dead_barricade--desc = Служила укрытием в перестрелках. А теперь её нет.
+# machine draft
+obj-effect-ctf-flag_reset--desc = Здесь заново появится флаг CTF.
+# machine draft
+obj-effect-ebeam-plasma_fist--desc = Текущая энергия.
+# machine draft
+obj-effect-ebeam-vine--desc = Толстая лоза, больно колется при касании.
+# machine draft
+obj-effect-forcefield--desc = Волшебная стена космического волшебника.
+# machine draft
+obj-effect-forcefield-cult--desc = Нечестивый щит, блокирующий все атаки.
+# machine draft
+obj-effect-forcefield-mime--desc = У вас дурное предчувствие.
+# machine draft
+obj-effect-forcefield-mime-advanced--desc = Вы тут надолго.
+# machine draft
+obj-effect-forcefield-psychic--desc = Стена психической энергии, достаточно мощная, чтобы останавливать движение предметов. Снаряды рикошетят.
+# machine draft
+obj-effect-forcefield-slimewall--desc = Масса затвердевшего слизевого геля - совершенно непробиваемая, но она тает!
+# machine draft
+obj-effect-forcefield-slimewall-rainbow--desc = Как бы вас ни уговаривали, пробовать это на вкус, пожалуй, не стоит.
+# machine draft
+obj-effect-gateway--desc = Вы почти уверены, что эта бездна смотрит в ответ.
+# machine draft
+obj-effect-gluttony--desc = Пройти могут лишь те, кто предаётся излишествам по-настоящему.
+# machine draft
+obj-effect-hierophant--desc = Странный маяк, позволяющий умеющим им пользоваться телепортировать всех разом.
+# machine draft
+obj-effect-immortality_talisman--desc = Формой жутко напоминает человека.
+# machine draft
+obj-effect-immovablerod--desc = Это что за хрень?
+# machine draft
+obj-effect-invisible_wall--desc = Ты не пройдёшь
+# machine draft
+obj-effect-meteor--desc = Вам бы бежать, а не глазеть.
+# machine draft
+obj-effect-meteor-banana--desc = Может, это кусок, отколовшийся от легендарной планеты клоунов... Как досадно.
+# machine draft
+obj-effect-meteor-bluespace--desc = Крупная жеода с блюспейс-пылью в сердцевине, несущаяся сквозь космос. Именно это экипаж и прибыл изучать. Как удобно для них.
+# machine draft
+obj-effect-meteor-carp--desc = Как хорошо, что он там замёрз, а мы здесь снаружи.
+# machine draft
+obj-effect-meteor-cluster--desc = Скопление плотно сбитых камней с нестабильным ядром. Вам лучше убраться с дороги.
+# machine draft
+obj-effect-meteor-cluster_fragment--desc = Быстро летящий осколок взорвавшегося кластерного камня.
+# machine draft
+obj-effect-meteor-dark_matteor--desc = Самая распространённая теория гласит, что тёмная материя состоит из слабо взаимодействующих массивных частиц (WIMP, то есть «слабаков»). Но глядя на эту зловещую силу неминуемой смерти, несущуюся прямо на вас, приходится признать: на слабака она уже не похожа...
+# machine draft
+obj-effect-meteor-emp--desc = Он излучает пленённую энергию, готовую вырваться в мир.
+# machine draft
+obj-effect-meteor-flaming--desc = Настоящая падающая звезда, прекрасная и пугающая. От этого лучше держаться подальше.
+# machine draft
+obj-effect-meteor-irradiated--desc = Облучённый кусок космической породы. Можно было бы остановиться и полюбоваться его зелёным свечением, не лети он так быстро.
+# machine draft
+obj-effect-meteor-meaty--desc = Просто... не думайте слишком много о том, откуда это взялось.
+# machine draft
+obj-effect-meteor-meaty-changeling--desc = Туго сплетённый клубок плоти и кожи, пульсирующий жизнью.
+# machine draft
+obj-effect-meteor-pumpkin--desc = ТЫКВОКОРОЛЬ ИДЁТ!
+# machine draft
+obj-effect-meteor-tunguska--desc = Вся жизнь проносится перед глазами в тот миг, когда вы видите это чудовище.
+# machine draft
+obj-effect-mine--desc = Лучше держаться подальше от этой штуки.
+# machine draft
+obj-effect-mine-shrapnel-capspawn--desc = Оборонительная мина с «AP-шрапнелью», хороша для защиты тесных помещений без пробития корпуса. AP значит «защита активов», хотя дураку, который на неё наступит, всё равно придётся туго.
+# machine draft
+obj-effect-murderdome-dead_barricade--desc = Служила укрытием в перестрелках. А теперь её нет.
+# machine draft
+obj-effect-nettingportal--desc = Поле блюспейс-энергии, наводящееся на цель для телепортации.
+# machine draft
+obj-effect-oneway--desc = Пропускает внутрь только со своей стороны.
+# machine draft
+obj-effect-overlay-thermite--desc = Выглядит горячим.
+# machine draft
+obj-effect-overloader_trap--desc = Ловушка, перегружающая машины так, что те бьют током проходящих рядом.
+# machine draft
+obj-effect-path_blocker--desc = Ты не пройдёшь.
+# machine draft
+obj-effect-playeronly_barrier--desc = Ты пройдёшь.
+# machine draft
+obj-effect-portal--desc = Выглядит нестабильным. Лучше сначала испытать на клоуне.
+# machine draft
+obj-effect-portal-jaunt_tunnel--desc = Стабильная дыра во вселенной, проделанная прыгуном по червоточинам. «Болтанка» даже близко не описывает, насколько жёстко через неё путешествовать, но она хотя бы всегда выведет вас куда-нибудь возле маяка.
+# machine draft
+obj-effect-portal-permanent--desc = Неколебимый портал, который никогда не угаснет.
+# machine draft
+obj-effect-portal-permanent-one_way--desc = У вас ощущение, что это может быть не самый безопасный поступок в вашей жизни.
+# machine draft
+obj-effect-portal-permanent-one_way-one_use--desc = Это, вероятно, худшее решение, какое вы когда-либо примете в жизни.
+# machine draft
+obj-effect-portal-wormhole--desc = Выглядит крайне нестабильной: может закрыться в любой момент.
+# machine draft
+obj-effect-powerup-ammo--desc = Любите мстить, да? Все любят мстить! Так пойдём и отомстим!
+# machine draft
+obj-effect-powerup-health--desc = Благословение небес.
+# machine draft
+obj-effect-powerup-health-full--desc = Вот это я понимаю.
+# machine draft
+obj-effect-powerup-mayhem--desc = От одного вида злость берёт.
+# machine draft
+obj-effect-powerup-speed--desc = От одного вида чувствуете себя быстрее.
+# machine draft
+obj-effect-rend--desc = Вам бы сейчас бежать.
+# machine draft
+obj-effect-resin_container--desc = Спрессованный шар расширяющейся смолы, которым восстанавливают атмосферу в помещении или заделывают пробоины.
+# machine draft
+obj-effect-rune--desc = Странный набор символов, начертанных, похоже, кровью.
+# machine draft
+obj-effect-spectre_of_resurrection--desc = Пугающий призрак, медленно обретающий плотность.
+# machine draft
+obj-effect-spresent--desc = Это... подарок?
+# machine draft
+obj-effect-station_crash--desc = Без выживших!
+# machine draft
+obj-effect-station_crash-devastating--desc = Полное уничтожение. Шаттл врежется далеко вглубь станции.
+# machine draft
+obj-effect-supplypod_rubble--desc = Небольшой кратер из обломков. При ближайшем рассмотрении мусор оказывается в основном осколками металла космического класса. Вы почти уверены, что это скоро рассеется.
+# machine draft
+obj-effect-weakpoint--desc = По земле тянется подозрительная трещина.
+# machine draft
+obj-effect-weakpoint-big--desc = По земле тянется подозрительная трещина. От этой вам особенно не по себе.
+# machine draft
+obj-effect-wisp--desc = Рад осветить вам путь.

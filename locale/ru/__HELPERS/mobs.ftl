@@ -42,3 +42,5 @@ cyborg-selection = Выбор киборга
 ai-signals-detected = Обнаружены сигналы ИИ:
 # machine draft
 ai-selection = Выбор ИИ
+# machine draft
+id = ID

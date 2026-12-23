@@ -60,3 +60,5 @@ has-its-eye-pierced-clean-through-blood = его { $a1 } глаз пробит �
 right = правом
 # BandaStation: code/datums/wounds/pierce.dm
 left = левом
+# machine draft
+you-begin-cauterizing-with-keeping-the-h = Вы начинаете прижигать { CASE($a2, "acc") } { CASE($a1, "gen") } с помощью { CASE($a3, "gen") }, держа в уме подсказки голограммы...

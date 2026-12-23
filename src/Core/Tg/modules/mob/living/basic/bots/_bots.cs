@@ -338,29 +338,29 @@ public partial class mob_living_basic_bot : mob_living_basic
         if (Dm.num(health) < Dm.num(maxHealth))
         {
             if (Dm.num(health) > (Dm.num(maxHealth) * 0.3f))
-                Dm.append(ref dot, Dm.text("[]'s parts look loose.", this));
+                Dm.append(ref dot, I18n.T(Tx.s_parts_look_loose, this));
             else
-                Dm.append(ref dot, Dm.text("[]'s parts look very loose!", this));
+                Dm.append(ref dot, I18n.T(Tx.s_parts_look_very_loose, this));
         }
         else
-            Dm.append(ref dot, Dm.text("[] is in pristine condition.", this));
+            Dm.append(ref dot, I18n.T(Tx.is_in_pristine_condition, this));
 
         bool open = Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN));
         bool locked = Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED));
-        Dm.append(ref dot, span_notice(Dm.text("[] maintenance panel is [].", p_Their(), open ? "open" : "closed")));
-        Dm.append(ref dot, span_info(Dm.text("You can use a <b>screwdriver</b> to [] [].", open ? "close" : "open", p_them())));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.maintenance_panel_is, p_Their(), open ? "open" : "closed")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.you_can_use_a_screwdriver_to, open ? "close" : "open", p_them())));
 
         if (open)
         {
-            Dm.append(ref dot, span_notice(Dm.text("[] control panel is [].", p_Their(), locked ? "locked" : "unlocked")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.control_panel_is, p_Their(), locked ? "locked" : "unlocked")));
             if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)) && (issilicon(user) || Dm.truthy(await user.Adjacent(this))))
-                Dm.append(ref dot, span_info(Dm.text("Alt-click [][] to [] [] control panel.", issilicon(user) ? "" : "or use your ID on ", p_them(), locked ? "unlock" : "lock", p_their())));
+                Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_to_control_panel, issilicon(user) ? "" : "or use your ID on ", p_them(), locked ? "unlock" : "lock", p_their())));
         }
         if (paicard == null)
             return dot;
-        Dm.append(ref dot, span_notice(Dm.text("[] [] a pAI device installed.", p_They(), p_have())));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_pai_device_installed, p_They(), p_have())));
         if (!open)
-            Dm.append(ref dot, span_info("You can use a <b>hemostat</b> to remove it."));
+            Dm.append(ref dot, span_info(I18n.T(Tx.you_can_use_a_hemostat_to_remove)));
         return dot;
     }
 

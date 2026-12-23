@@ -62,3 +62,5 @@ close-panel = закройте панель!
 no-boulders-to-remove = нет валунов для снятия!
 # machine draft
 no-space-to-remove = нет места для снятия!
+# machine draft
+how-many-mining-points-do-you-wish = Сколько шахтёрских очков вы хотите получить? Баланс ID-карты: { $a1 }, накоплено шахтёрских очков: { $a2 }

@@ -1006,3 +1006,57 @@ obj-machinery-atmospherics-components-unary-vent_scrubber = воздушный �
     .ins = воздушным скруббером
     .pre = воздушном скруббере
     .gender = male
+# machine draft
+obj-machinery-atmospherics-components-binary-circulator--desc = Газовый циркуляционный насос и теплообменник.
+# machine draft
+obj-machinery-atmospherics-components-binary-crystallizer--desc = Служит для кристаллизации или отверждения газов.
+# machine draft
+obj-machinery-atmospherics-components-binary-dp_vent_pump--desc = С клапаном и насосом. Есть два порта.
+# machine draft
+obj-machinery-atmospherics-components-binary-passive_gate--desc = Односторонний воздушный клапан, не требующий питания. Пропускает газ, когда давление на выходе ниже целевого.
+# machine draft
+obj-machinery-atmospherics-components-binary-pressure_valve--desc = Включаемый односторонний клапан, пропускающий газ, если давление на входе выше заданного.
+# machine draft
+obj-machinery-atmospherics-components-binary-pump--desc = Насос, перемещающий газ по давлению.
+# machine draft
+obj-machinery-atmospherics-components-binary-tank_compressor--desc = Сверхпрочный экранированный воздушный компрессор для нагнетания в баллоны давления выше безопасного предела.
+# machine draft
+obj-machinery-atmospherics-components-binary-temperature_gate--desc = Включаемый затвор, который сравнивает температуру на входе с заданной в интерфейсе и решает, пропускать ли газ со входа на выход.
+# machine draft
+obj-machinery-atmospherics-components-binary-temperature_pump--desc = Насос, перекачивающий тепло из одного трубопровода в другой. Вход становится холоднее, выход горячее.
+# machine draft
+obj-machinery-atmospherics-components-binary-valve--desc = Труба с вентилем, которым можно перекрыть поток газа.
+# machine draft
+obj-machinery-atmospherics-components-binary-valve-digital--desc = Вентиль с цифровым управлением.
+# machine draft
+obj-machinery-atmospherics-components-binary-volume_pump--desc = Насос, перемещающий газ по объёму.
+# machine draft
+obj-machinery-atmospherics-components-tank--desc = Большой сосуд с газом под давлением.
+# machine draft
+obj-machinery-atmospherics-components-trinary-filter--desc = Очень полезен для фильтрации газов.
+# machine draft
+obj-machinery-atmospherics-components-trinary-mixer--desc = Очень полезен для смешивания газов.
+# machine draft
+obj-machinery-atmospherics-components-unary-airlock_pump--desc = Насос для шлюзования внешнего шлюза, управляемый подключёнными дверями.
+# machine draft
+obj-machinery-atmospherics-components-unary-heat_exchanger--desc = Обменивает тепло между двумя входными газами. Настроен на быструю теплопередачу.
+# machine draft
+obj-machinery-atmospherics-components-unary-hypertorus--desc = Нагревает или охлаждает газ в подключённых трубах.
+# machine draft
+obj-machinery-atmospherics-components-unary-hypertorus-fuel_input--desc = Входной порт Гиперторного реактора синтеза для подачи топлива; оптимальная смесь — 50/50.
+# machine draft
+obj-machinery-atmospherics-components-unary-hypertorus-moderator_input--desc = Порт замедлителя Гиперторного реактора синтеза, подающий газы внутрь машины, чтобы охлаждать и контролировать ход реакции.
+# machine draft
+obj-machinery-atmospherics-components-unary-hypertorus-waste_output--desc = Выходной порт отходов Гиперторного реактора синтеза для вывода горячих отработанных газов из ядра машины.
+# machine draft
+obj-machinery-atmospherics-components-unary-outlet_injector--desc = С клапаном и насосом.
+# machine draft
+obj-machinery-atmospherics-components-unary-passive_vent--desc = Открытая вентиляция.
+# machine draft
+obj-machinery-atmospherics-components-unary-portables_connector--desc = Для подключения переносных устройств управления атмосферой.
+# machine draft
+obj-machinery-atmospherics-components-unary-thermomachine--desc = Нагревает или охлаждает газ в подключённых трубах.
+# machine draft
+obj-machinery-atmospherics-components-unary-vent_pump--desc = С клапаном и насосом.
+# machine draft
+obj-machinery-atmospherics-components-unary-vent_scrubber--desc = С клапаном и насосом.

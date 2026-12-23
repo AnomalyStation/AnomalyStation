@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_new_player_login;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,7 +82,7 @@ public partial class mob_dead_new_player : mob_dead
         if (Dm.lt(SSticker.current_state, GAME_STATE_SETTING_UP))
         {
             object tl = SSticker.GetTimeLeft();
-            to_chat(this, Dm.text("Please set up your character and select \"Ready\". The game will start [].", Dm.gt(tl, 0) ? Dm.text("in about []", DisplayTimeText(tl)) : "soon"));
+            to_chat(this, I18n.T(Tx.please_set_up_your_character_and_select, Dm.gt(tl, 0) ? I18n.T(Tx.in_about, DisplayTimeText(tl)) : I18n.T(Tx.soon)));
         }
 
         // if(GLOB.unrecommended_builds[num2text(client.byond_build)]): no BYOND clients

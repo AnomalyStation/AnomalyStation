@@ -568,3 +568,105 @@ obj-item-grenade-syndieminibomb-concussion = фугасная граната
     .ins = фугасной гранатой
     .pre = фугасной гранате
     .gender = female
+# machine draft
+obj-item-grenade--desc = Таймер регулируется.
+# machine draft
+obj-item-grenade-barrier--desc = Мгновенное укрытие.
+# machine draft
+obj-item-grenade-c4--desc = Для дыр в нужных местах без лишних дыр. Любимец диверсантов.
+# machine draft
+obj-item-grenade-c4-ninja--desc = Модифицированный заряд C-4 от Клана Паука. Обладает большой взрывной силой, но настроен срабатывать лишь в одном определённом отсеке.
+# machine draft
+obj-item-grenade-c4-x4--desc = Кумулятивный фугасный заряд для пролома. Сделан так, чтобы пользователь был в безопасности, а стена - нет.
+# machine draft
+obj-item-grenade-chem_grenade--desc = Самодельная граната.
+# machine draft
+obj-item-grenade-chem_grenade-adv_release--desc = Самодельная улучшенная граната с отложенным выпуском. Может детонировать не один раз. Настраивается мультитулом.
+# machine draft
+obj-item-grenade-chem_grenade-antiweed--desc = Для очистки больших площадей от инвазивных растений. Содержимое под давлением. Не вдыхать напрямую.
+# machine draft
+obj-item-grenade-chem_grenade-bioterrorfoam--desc = Химическая пенная граната Кооператива Тигра. Вызывает у углеродных форм жизни временное раздражение, слепоту, спутанность сознания, немоту и мутации. Содержит дополнительный споровый токсин.
+# machine draft
+obj-item-grenade-chem_grenade-cleaner--desc = Пенящийся космический очиститель марки BLAM!. В особом аппликаторе для быстрой уборки больших площадей.
+# machine draft
+obj-item-grenade-chem_grenade-clf3--desc = Пенящийся трёхфтористый хлор марки BURN!. В особом аппликаторе для быстрой зачистки больших площадей.
+# machine draft
+obj-item-grenade-chem_grenade-colorful--desc = Для масштабных малярных проектов.
+# machine draft
+obj-item-grenade-chem_grenade-cryo--desc = Самодельная криогенная граната. Быстро охлаждает содержимое при срабатывании.
+# machine draft
+obj-item-grenade-chem_grenade-ez_clean--desc = Пенящийся космический очиститель марки Waffle Corp. В особом аппликаторе для быстрой уборки больших площадей.
+# machine draft
+obj-item-grenade-chem_grenade-facid--desc = Для расплавления противников в броне.
+# machine draft
+obj-item-grenade-chem_grenade-glitter--desc = Для сонно-блестящего образа.
+# machine draft
+obj-item-grenade-chem_grenade-glitter-blue--desc = Для ПРОХЛАДНО-блестящего образа.
+# machine draft
+obj-item-grenade-chem_grenade-glitter-pink--desc = Для ГОРЯЧО-блестящего образа.
+# machine draft
+obj-item-grenade-chem_grenade-holy--desc = Сосуд концентрированной религиозной мощи.
+# machine draft
+obj-item-grenade-chem_grenade-incendiary--desc = Для очистки помещений от всего живого.
+# machine draft
+obj-item-grenade-chem_grenade-large--desc = Самодельная большая граната. Больший радиус разбрызгивания и повышенная температура воспламенения по сравнению с обычными гранатами. Вмещает экзотические и блюспейс-ёмкости.
+# machine draft
+obj-item-grenade-chem_grenade-metalfoam--desc = Для экстренной заделки пробоин в корпусе.
+# machine draft
+obj-item-grenade-chem_grenade-pyro--desc = Самодельная пиротехническая граната. Нагревает содержимое при срабатывании.
+# machine draft
+obj-item-grenade-chem_grenade-smart_metal_foam--desc = Для экстренной заделки пробоин с сохранением доступа в отсеки.
+# machine draft
+obj-item-grenade-chem_grenade-teargas--desc = Для нелетального подавления беспорядков. Содержимое под давлением. Не вдыхать напрямую.
+# machine draft
+obj-item-grenade-chem_grenade-teargas-moustache--desc = Щегольски одетая граната со слезоточивым газом.
+# machine draft
+obj-item-grenade-chem_grenade-tuberculosis--desc = ВНИМАНИЕ: ГРАНАТА ВЫПУСКАЕТ СМЕРТОНОСНЫЕ СПОРЫ С АКТИВНЫМИ АГЕНТАМИ. ПЕРЕД ПРИМЕНЕНИЕМ ЗАГЕРМЕТИЗИРУЙТЕ КОСТЮМ И ПОДАЧУ ВОЗДУХА.
+# machine draft
+obj-item-grenade-clusterbuster--desc = Применение этого оружия в вашем районе может быть военным преступлением, проконсультируйтесь с местным капитаном.
+# machine draft
+obj-item-grenade-clusterbuster-segment--desc = Малый сегмент кластерной гранаты. Лучше бегите!
+# machine draft
+obj-item-grenade-empgrenade--desc = Предназначена сеять хаос в электронных системах.
+# machine draft
+obj-item-grenade-firecracker--desc = Запрещена в большей части сектора. Заодно отличный удалитель пальцев.
+# machine draft
+obj-item-grenade-frag--desc = Противопехотная осколочная граната, отлично убивает мягкие цели, кромсая их металлической шрапнелью.
+# machine draft
+obj-item-grenade-frag-mega--desc = Осколочная граната против всего на свете, отлично убивает всё что угодно и всё подряд, кромсая это металлической шрапнелью.
+# machine draft
+obj-item-grenade-gas_crystal--desc = Какой-то кристалл.
+# machine draft
+obj-item-grenade-gas_crystal-crystal_foam--desc = Кристалл с туманом внутри.
+# machine draft
+obj-item-grenade-gas_crystal-healium_crystal--desc = Кристалл из газа хилиум. Холодный на ощупь.
+# machine draft
+obj-item-grenade-gas_crystal-nitrous_oxide_crystal--desc = Кристалл из закиси азота. От одного взгляда на него клонит в сон.
+# machine draft
+obj-item-grenade-gas_crystal-proto_nitrate_crystal--desc = Кристалл из газа протонитрат. Легче, чем можно ожидать.
+# machine draft
+obj-item-grenade-gluon--desc = Продвинутая граната, выпускающая губительный поток глюонов, который облучает всех поблизости. Эти потоки также вызывают у жертв изнеможение и дрожь. От лютого холода, вероятно, намокнет и пол вокруг.
+# machine draft
+obj-item-grenade-hypnotic--desc = Модифицированная светошумовая граната с гипнотическими вспышками и меняющими сознание звуковыми волнами, мгновенно вводящими в транс при взрыве.
+# machine draft
+obj-item-grenade-mirage--desc = Особое устройство, при включении создающее голографическую копию пользователя.
+# machine draft
+obj-item-grenade-primer--desc = Граната, дающая тем больше шрапнели, чем дольше вы крутите её в руке после выдёргивания чеки. Эта выпускает осколки.
+# machine draft
+obj-item-grenade-primer-stingbang--desc = Граната, дающая тем больше шрапнели, чем дольше вы крутите её в руке после выдёргивания чеки. Эта выпускает жалящие шарики.
+# machine draft
+obj-item-grenade-smokebomb--desc = Реально кринж, если вы это видите. Сообщите к*деру или вроде того.
+# machine draft
+obj-item-grenade-spawnergrenade--desc = Выпустит в окрестностях некую неустановленную аномалию.
+# machine draft
+obj-item-grenade-spawnergrenade-buzzkill--desc = Этикетка гласит: «ВНИМАНИЕ: УСТРОЙСТВО ПРИ АКТИВАЦИИ ВЫПУСКАЕТ ЖИВЫЕ ОБРАЗЦЫ. ПЕРЕД ПРИМЕНЕНИЕМ ЗАГЕРМЕТИЗИРУЙТЕ КОСТЮМ». Тёплая на ощупь и слабо вибрирует.
+# machine draft
+obj-item-grenade-spawnergrenade-cat--desc = Изнутри слышно тихое мяуканье и скрежет когтей о металл.
+# machine draft
+obj-item-grenade-spawnergrenade-clown--desc = Изящное устройство, которое клоунам часто дарят на 10-летие для защиты. Изнутри доносится тихое царапанье.
+# machine draft
+obj-item-grenade-spawnergrenade-clown_broken--desc = Изящное устройство, которое клоунам часто дарят на 10-летие для защиты. Обычный C.L.U.W.N.E вмещает лишь одно существо, но порой глупые юные клоуны пытаются запихнуть побольше, нередко с катастрофическими последствиями.
+# machine draft
+obj-item-grenade-syndieminibomb--desc = Взрывчатка производства Синдиката, чтобы сеять разрушение и хаос.
+# machine draft
+obj-item-grenade-syndieminibomb-concussion--desc = Компактная осколочная граната, призванная опустошать ближайшие организмы и заодно причинять кое-какие разрушения. Выдернуть чеку и бросить в противоположную сторону.

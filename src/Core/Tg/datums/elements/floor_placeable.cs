@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_floor_placeable;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_element_floor_placeable : datum_element
     [SignalHandler]
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list["floor placeable"] = "This item can be placed directly on the floor.";
+        examine_list[I18n.T(Tx.floor_placeable)] = I18n.T(Tx.this_item_can_be_placed_directly_on);
     }
 
     // tg: code/datums/elements/floor_placeable.dm:25

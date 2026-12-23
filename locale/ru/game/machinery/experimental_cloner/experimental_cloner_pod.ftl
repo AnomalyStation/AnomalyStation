@@ -8,3 +8,5 @@ you-slice-apart = Вы разрезаете { CASE($a1, "acc") } на части
 frequency-stored = частота сохранена
 # machine draft
 clone-of = Клон { CASE($a1, "gen") }
+# machine draft
+you-are-you-arent-quite-sure-where = Вы — { $a1 }! Правда, вы не совсем понимаете, где вы и как сюда попали.

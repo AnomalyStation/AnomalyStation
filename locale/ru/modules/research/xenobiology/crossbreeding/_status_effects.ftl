@@ -80,3 +80,19 @@ is-dead-you-cannot-drain-anymore-life = { CAPITALIZE(CASE($a1, "nom")) } мёр�
 pulses-in-sync-with-s-heartbeat-trying = { CAPITALIZE(CASE($a1, "nom")) } пульсирует в такт сердцебиению { CASE($a2, "gen") }, пытаясь поддерживать { CASE($a3, "acc") } в живых.
 # machine draft
 strange-metallic-coating-on-skin = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } странное металлическое покрытие на коже.
+# machine draft
+you-feel-a-sudden-tug-from-an = Вы внезапно чувствуете рывок неведомой силы, и вас тянет в блюспейс!
+# machine draft
+the-bluespace-tug-fades-away-and-you = Блюспейс-тяга угасает, и вы чувствуете, что сила прошла мимо.
+# machine draft
+the-unknown-force-snatches-briefly-you-f = Неведомая сила на миг выхватывает вас из реальности и оставляет рядом с { CASE($a1, "ins") }!
+# machine draft
+adds-a-layer-of-slime-to-which = { CAPITALIZE(CASE($a1, "nom")) } добавляет слой слизи на { CASE($a2, "acc") }, и тот превращается в ещё один лист материала!
+# machine draft
+desperately-tries-to-move-your-soul-to = { CAPITALIZE(CASE($a1, "nom")) } отчаянно пытается переместить вашу душу в живое тело, но не находит ни одного!
+# machine draft
+you-feel-your-hands-melt-around-s = Вы чувствуете, как ваши руки сплавляются вокруг шеи { CASE($a1, "gen") }, и начинаете высасывать чужую жизнь!
+# machine draft
+s-hands-melt-around-your-neck-as = Руки { CASE($a1, "gen") } сплавляются вокруг вашей шеи, и вы чувствуете, как из вас начинает утекать жизнь!
+# machine draft
+flashes-a-rainbow-of-colors-and-skin = { CAPITALIZE(CASE($a1, "nom")) } вспыхивает всеми цветами радуги, и кожу покрывает молочная восстанавливающая слизь!

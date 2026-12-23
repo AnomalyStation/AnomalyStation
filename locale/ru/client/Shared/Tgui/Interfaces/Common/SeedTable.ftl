@@ -44,3 +44,9 @@ nutriments-turn-into = Питательные вещества превраща�
 graft-gains-the-following-trait = Прививка даёт следующую черту:
 # machine draft
 removable-trait = Съёмная черта.
+# machine draft
+mutates-into = Мутирует в: { $a1 }
+# machine draft
+juicing-result = Результат выжимки: { $a1 }
+# machine draft
+ferments-into = Сбраживается в: { $a1 }

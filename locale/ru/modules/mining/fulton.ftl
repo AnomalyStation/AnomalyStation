@@ -30,3 +30,5 @@ not-linked = не связано!
 unable-to-deploy = не удалось развернуть!
 # machine draft
 undeploying = сворачивание...
+# machine draft
+is-not-safe-for-use-with-living = { CAPITALIZE(CASE($a1, "nom")) } не годится для живых существ: они не переживут обратный путь!

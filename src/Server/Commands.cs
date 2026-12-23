@@ -99,6 +99,7 @@ public enum CommandKind : byte
 /// <param name="DragTime">Version 17: the drag's length in deciseconds (at most 255).</param>
 /// <param name="Aim">Version 34: the camera's aim of a click or a mouse action (DV94), null for none.</param>
 /// <param name="WaitsForLoad">Version 97 (DV597): a Join of a client that loads the world first (<see cref="Session.AwaitingLoad"/>).</param>
+/// <param name="Localized">Version 125: a Join of a client that shows a language other than English (<see cref="Session.Localized"/>).</param>
 /// <remarks>Version 100 also (DV693): a <see cref="ActionKind.HotbarPress"/> carries its cell (1 to 10) in <c>Target</c>, so the command log keeps it.
 /// Version 100 also (DV696): an <see cref="ActionKind.InventoryMove"/> carries its item in <c>Target</c>, its target kind in <c>TurfX</c>, its index in
 /// <c>TurfY</c> and its storage in <c>RadialMenu</c>, for the same reason.</remarks>
@@ -107,7 +108,7 @@ public readonly record struct QueuedCommand(long ApplyTick, int Session, uint Se
     TargetKind TargetKind = TargetKind.None, int TurfX = 0, int TurfY = 0, int TurfZ = 0, byte IconX = 0, byte IconY = 0, KeybindingCode Keybinding = KeybindingCode.None, bool KeyUp = false, AimZone AimZone = AimZone.None,
     long RadialMenu = 0, int RadialElement = 0, int UiWindow = 0, string UiParams = null,
     TargetKind OverKind = TargetKind.None, long OverTarget = 0, int OverX = 0, int OverY = 0, int OverZ = 0, byte DragTime = 0, ShotAim? Aim = null,
-    string SayType = null, string SayChannel = null, bool SayVisible = false, bool WaitsForLoad = false, byte[] FileBytes = null)
+    string SayType = null, string SayChannel = null, bool SayVisible = false, bool WaitsForLoad = false, byte[] FileBytes = null, bool Localized = false)
 {
     /// <summary>The seq of a Join: first in its session.</summary>
     public const uint JoinSeq = 0;

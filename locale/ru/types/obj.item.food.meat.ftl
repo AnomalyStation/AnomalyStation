@@ -442,3 +442,79 @@ obj-item-food-meat-steak-xeno = стейк из ксеноса
     .ins = стейком из ксеноса
     .pre = стейке из ксеноса
     .gender = male
+# machine draft
+obj-item-food-meat-bacon--desc = Вкусный кусочек бекона.
+# machine draft
+obj-item-food-meat-crab--desc = Немного вкусно приготовленного крабового мяса.
+# machine draft
+obj-item-food-meat-cutlet--desc = Готовая мясная котлета.
+# machine draft
+obj-item-food-meat-rawbacon--desc = Сырой кусочек бекона.
+# machine draft
+obj-item-food-meat-rawcutlet--desc = Сырая мясная котлета.
+# machine draft
+obj-item-food-meat-slab--desc = Кусок мяса.
+# machine draft
+obj-item-food-meat-slab-bear--desc = Очень мужественный кусок мяса.
+# machine draft
+obj-item-food-meat-slab-blood_worm--desc = Кто решил, что это стоит есть? Хотя бы сочное...
+# machine draft
+obj-item-food-meat-slab-chicken--desc = Кусок сырой курицы. Не забудьте вымыть руки!
+# machine draft
+obj-item-food-meat-slab-goliath--desc = Кусок мяса голиафа. Сейчас оно малосъедобно, но отлично готовится в лаве.
+# machine draft
+obj-item-food-meat-slab-gondola--desc = По древним легендам, сырая плоть гондолы дарует внутренний покой.
+# machine draft
+obj-item-food-meat-slab-gorilla--desc = Куда мясистее обезьяньего.
+# machine draft
+obj-item-food-meat-slab-grassfed--desc = Кусок отмеченного наградами фермерского мяса на 100% травяном откорме.
+# machine draft
+obj-item-food-meat-slab-human-mutant-ethereal--desc = Такое блестящее, что кажется: съешь - и тоже засияешь
+# machine draft
+obj-item-food-meat-slab-human-mutant-fly--desc = Ничто так не говорит «вкуснятина», как полная личинок радиоактивная плоть мутанта.
+# machine draft
+obj-item-food-meat-slab-human-mutant-golem--desc = Съедобные камни, добро пожаловать в будущее.
+# machine draft
+obj-item-food-meat-slab-human-mutant-golem-adamantine--desc = Из вольера слаймов - в оболочку, оттуда - на кухню. Наука.
+# machine draft
+obj-item-food-meat-slab-human-mutant-lizard--desc = Вкуснейший дино-урон.
+# machine draft
+obj-item-food-meat-slab-human-mutant-moth--desc = Неприятно пыльное и сухое. Зато довольно красивое.
+# machine draft
+obj-item-food-meat-slab-human-mutant-plant--desc = Вся радость здорового питания и всё веселье каннибализма.
+# machine draft
+obj-item-food-meat-slab-human-mutant-shadow--desc = Ой, какой мрачняк.
+# machine draft
+obj-item-food-meat-slab-human-mutant-skeleton--desc = Есть черта, на которой пора остановиться, и мы её явно перешли.
+# machine draft
+obj-item-food-meat-slab-human-mutant-slime--desc = Потому что желе было недостаточно оскорбительным для веганов.
+# machine draft
+obj-item-food-meat-slab-human-mutant-zombie--desc = Полпути до удобрения для вашего сада.
+# machine draft
+obj-item-food-meat-slab-killertomato--desc = Ломоть огромного помидора.
+# machine draft
+obj-item-food-meat-slab-meatproduct--desc = Кусок мясного продукта, переработанного на станции и химически обработанного.
+# machine draft
+obj-item-food-meat-slab-meatwheat--desc = Не похоже на мясо, но у вас и запросы не то чтобы <i>высокие</i>.
+# machine draft
+obj-item-food-meat-slab-penguin--desc = Кусок пингвиньего мяса.
+# machine draft
+obj-item-food-meat-slab-pig--desc = Кусок сырой свинины. Этот поросёночек пошёл к мяснику.
+# machine draft
+obj-item-food-meat-slab-rawcrab--desc = Горка сырого крабового мяса.
+# machine draft
+obj-item-food-meat-slab-spider--desc = Кусок паучьего мяса. Как по-кафкиански.
+# machine draft
+obj-item-food-meat-slab-synthmeat--desc = Синтетический кусок мяса.
+# machine draft
+obj-item-food-meat-slab-xeno--desc = Кусок мяса.
+# machine draft
+obj-item-food-meat-steak--desc = Кусок горячего острого мяса.
+# machine draft
+obj-item-food-meat-steak-blood_worm--desc = Вот это кровяно хороший стейк!
+# machine draft
+obj-item-food-meat-steak-goliath--desc = Вкусный стейк, приготовленный на лаве.
+# machine draft
+obj-item-food-meat-steak-plain-pig--desc = Свиная отбивная. Хватит меня отбивать!
+# machine draft
+obj-item-food-meat-steak-plain-synth--desc = Стейк из синтетического мяса. Выглядит как-то не так, а?

@@ -82,3 +82,9 @@ mob-proccall_handler = Обработчик ProcCall
     .ins = Обработчиком ProcCall
     .pre = Обработчике ProcCall
     .gender = male
+# machine draft
+mob-dead-observer--desc = Это п-п-п-п-призрак!
+# machine draft
+mob-eye-imaginary_friend-hivemind--desc = Блуждающая мысль в океане, которым является коллективный разум генокрадов.
+# machine draft
+mob-eye-imaginary_friend-trapped--desc = Прежний хозяин этого тела.

@@ -34,3 +34,19 @@ you-amputate-s-with = Вы ампутируете { CASE($a2, "acc") } { CASE($a
 select-reagent-to-filter = Выберите реагент для фильтра
 # machine draft
 whitelist-reagent = Реагент в белый список
+# machine draft
+touches-the-end-of-to-igniting-it = { CAPITALIZE(CASE($a1, "nom")) } подносит кончик { CASE($a2, "gen") } к { CASE($a3, "dat") } и поджигает с облачком дыма.
+# machine draft
+is-slitting-with-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } режет себе { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }! Похоже, { GENDER($a1) ->
+        [female] она пытается
+        [neuter] оно пытается
+        [plural] они пытаются
+       *[male] он пытается
+    } покончить с собой!
+# machine draft
+is-pinching-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } пережимает себя { CASE($a3, "ins") }! Похоже, { GENDER($a1) ->
+        [female] она пытается
+        [neuter] оно пытается
+        [plural] они пытаются
+       *[male] он пытается
+    } покончить с собой!

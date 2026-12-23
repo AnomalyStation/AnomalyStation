@@ -67,7 +67,7 @@ public partial class obj_machinery_mineral_ore_redemption : obj_machinery_minera
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(panel_open))
-            dot.Add(span_notice("Alt-click to rotate the input and output direction."));
+            dot.Add(span_notice(I18n.T(Tx.alt_click_to_rotate_the_input_and)));
         return dot;
     }
 

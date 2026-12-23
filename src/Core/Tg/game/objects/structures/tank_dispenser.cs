@@ -142,7 +142,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         if (Dm.truthy(plasmatanks) && Dm.truthy(oxygentanks))
             Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_plasma_tank_and_oxygen_tank, plasmatanks, oxygentanks)));
         else if (Dm.truthy(plasmatanks) || Dm.truthy(oxygentanks))
-            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_tank_left, Dm.truthy(plasmatanks) ? Dm.text("[]</b> plasma", plasmatanks) : Dm.text("[]</b> oxygen", oxygentanks))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_tank_left, Dm.truthy(plasmatanks) ? I18n.T(Tx.plasma, plasmatanks) : I18n.T(Tx.oxygen, oxygentanks))));
         return dot;
     }
 

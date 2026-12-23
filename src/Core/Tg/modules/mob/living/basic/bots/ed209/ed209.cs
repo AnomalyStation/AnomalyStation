@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_ed209_ed209;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class mob_living_basic_bot_secbot_ed209 : mob_living_basic_bot_se
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(sheriffized))
-            Dm.append(ref dot, span_notice("Fastest hand in the west."));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.fastest_hand_in_the_west)));
         return dot;
     }
 

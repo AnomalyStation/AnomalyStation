@@ -10,3 +10,5 @@ animal-dna = ДНК животных
 personal-gene-therapy = Персональная генная терапия
 # machine draft
 applicable-gene-therapy-treatments = Применимые методы генной терапии
+# machine draft
+samples = Образцы: { $a1 } / { $a2 }

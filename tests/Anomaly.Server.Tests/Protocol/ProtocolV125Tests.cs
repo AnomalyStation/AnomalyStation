@@ -22,6 +22,16 @@ public class ProtocolV125Tests
     }
 
     [Fact]
+    public void AHelloCarriesTheLanguageFlag()
+    {
+        var hello = new Hello(ProtocolVersion.Current, "Alice", new SessionToken(5, 6), "token", WaitsForLoad: true, Localized: true);
+        Assert.True(Codec.TryDecode(Codec.Encode(hello), out Hello back, out ProtocolError error), error.ToString());
+        Assert.Equal(hello, back);
+        Assert.True(Codec.TryDecode(Codec.Encode(hello with { Localized = false }), out back, out error), error.ToString());
+        Assert.Equal((true, false), (back.WaitsForLoad, back.Localized));
+    }
+
+    [Fact]
     public void AKeyedTextRoundTripsWithItsRecords()
     {
         var inner = new TextRecord(Anomaly.Core.DmShim.TextKey.HashOf("test/broken"), new[] { new TextArg(TextArgKind.Name, "airlock", Gender: "neuter") });

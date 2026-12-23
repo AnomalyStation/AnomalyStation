@@ -61,3 +61,5 @@ must-be-unoccupied-before-this-conversio = { CAPITALIZE(CASE($a1, "nom")) } до
 the-conversion-process-requires-a-cell-i = Для процесса преобразования требуется установленная батарея.
 # machine draft
 this-kit-cannot-be-applied-with-hardpoin = Этот набор нельзя применить, пока установлено навесное оборудование.
+# machine draft
+s-cargo-hold-must-be-empty-before = Прежде чем применить этот набор для переоборудования, нужно опустошить грузовой отсек { CASE($a1, "gen") }.

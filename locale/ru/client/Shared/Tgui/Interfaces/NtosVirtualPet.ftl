@@ -44,3 +44,9 @@ pet-color = Цвет питомца
 pet-gender = Пол питомца
 # machine draft
 apply = Подать заявку
+# machine draft
+current-level = Текущий уровень: { $a1 }
+# machine draft
+steps = {" "}Шаги: { $a1 }
+# machine draft
+sequence = Последовательность { $a1 }

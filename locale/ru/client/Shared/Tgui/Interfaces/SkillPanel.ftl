@@ -10,3 +10,9 @@ set-exp = Задать опыт
 set-level = Задать уровень
 # machine draft
 manage-skills = Управление навыками
+# machine draft
+total-experience-xp = Всего опыта: [{ $a1 }]
+# machine draft
+xp-to-next-level-2 = Опыта до следующего уровня: [{ $a1 } / { $a2 }]
+# machine draft
+overall-skill-progress = Общий прогресс навыка: [{ $a1 } / { $a2 }]

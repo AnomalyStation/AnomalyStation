@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_vermin_mouse;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,16 +77,16 @@ public partial class mob_living_basic_mouse : mob_living_basic
         if (user is mob_living_basic_regal_rat)
         {
             if (sameside)
-                Dm.append(ref dot, span_notice("This rat serves under you."));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_rat_serves_under_you)));
             else
-                Dm.append(ref dot, span_warning(Dm.text("This peasant serves a different king! Strike [] down!", p_them())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.this_peasant_serves_a_different_king_str, p_them())));
         }
         else if (user != this && user is mob_living_basic_mouse)
         {
             if (sameside)
-                Dm.append(ref dot, span_notice("You both serve the same king."));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_both_serve_the_same_king)));
             else
-                Dm.append(ref dot, span_warning("This fool serves a different king!"));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.this_fool_serves_a_different_king)));
         }
         return dot;
     }
@@ -396,7 +397,7 @@ public partial class obj_item_food_deadmouse : obj_item_food
     {
         object dot = await base.examine(user, __extra);
         if (reagents is datum_reagents holder && (Dm.truthy(holder.has_reagent(typeof(datum_reagent_yuck))) || Dm.truthy(holder.has_reagent(typeof(datum_reagent_fuel)))))
-            Dm.append(ref dot, span_warning(Dm.text("[] dripping with fuel and smells terrible.", p_Theyre())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.dripping_with_fuel_and_smells_terrible, p_Theyre())));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_dextrous;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,7 +115,7 @@ public partial class datum_element_dextrous : datum_element
         {
             if (Dm.truthy(Dm.bitand(held_item.item_flags, ABSTRACT | HAND_ITEM)) || HAS_TRAIT(held_item, TRAIT_EXAMINE_SKIP))
                 continue;
-            Dm.append(ref examine_list, span_info(Dm.text("[] [] [] in [] [].", examined.p_They(), examined.p_have(), held_item.examine_title(user), examined.p_their(), examined.get_held_index_name(examined.get_held_index_of_item(held_item)))));
+            Dm.append(ref examine_list, span_info(I18n.T(Tx.@in, examined.p_They(), examined.p_have(), held_item.examine_title(user), examined.p_their(), examined.get_held_index_name(examined.get_held_index_of_item(held_item)))));
         }
     }
 }

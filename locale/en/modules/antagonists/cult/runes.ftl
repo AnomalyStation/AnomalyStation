@@ -63,3 +63,6 @@ the-apocalypse-rune-will-remove-a-ritual = The Apocalypse rune will remove a rit
 a-colossal-shockwave-of-energy-bursts-fr = A colossal shockwave of energy bursts from the rune, disintegrating it in the process!
 an-apocalypse-rune-was-invoked-in-it = An Apocalypse Rune was invoked in \the { $a1 }, it is no longer available as a summoning site!
 the-fades-away-as-is-destroyed = The { $a1 } fades away as { $a2 } is destroyed!
+name-effects-required-acolytes = <b>Name:</b> { $a1 }{"\u000A"}<b>Effects:</b> { $a2 }{"\u000A"}<b>Required Acolytes:</b> { $a3 }
+keyword = <b>Keyword:</b> { $a1 }
+sacrifices-unrewarded = <b>Sacrifices unrewarded:</b> { $a1 }

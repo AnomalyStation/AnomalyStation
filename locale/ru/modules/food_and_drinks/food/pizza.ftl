@@ -24,3 +24,5 @@ breaks-off-your-arm = { CAPITALIZE(CASE($a1, "nom")) } отрывает вам �
 if-you-want-something-crazy-like-pineapp = <font color='red' size='7'>Если вы хотите чего-то безумного вроде ананаса, я вас убью.</font>
 # machine draft
 so-if-you-want-mushroom-shut-up = Так что, если хочешь гриб, заткнись.
+# machine draft
+you-can-slice-this-to-make-it = Это можно нарезать, чтобы брать кусочки пустой рукой!

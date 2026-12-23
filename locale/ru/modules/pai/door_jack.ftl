@@ -12,3 +12,7 @@ image-taken-by = Снимок { $a1 } (сделал { CASE($a2, "nom") })
 a-picture-appears-on-top-of-the = На корпусе { CASE($a1, "gen") } появляется картинка!
 # machine draft
 you-print-a-photograph = Вы печатаете фотографию.
+# machine draft
+you-hear-the-soft-click-of-a = Вы слышите тихий щелчок пластиковой детали и успеваете поймать падающий кабель.
+# machine draft
+a-port-on-opens-to-reveal-a-3 = На { CASE($a1, "pre") } открывается порт с кабелем, который тут же падает на пол.

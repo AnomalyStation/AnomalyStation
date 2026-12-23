@@ -96,3 +96,7 @@ s-head-begins-to-shake-as-legion = Голова { CASE($a1, "gen") } начин�
 we-release-the-legion = Мы выпускаем легион.
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 you-hear-a-loud-squishing-sound = Вы слышите громкий хлюпающий звук!
+# machine draft
+the-end-of-s-hand-inflates-rapidly = Конец руки { CASE($a1, "gen") } стремительно раздувается, образуя огромную щитоподобную массу!
+# machine draft
+s-flesh-turns-black-quickly-transforming = Плоть { CASE($a1, "gen") } чернеет, быстро превращаясь в твёрдую хитиновую массу!

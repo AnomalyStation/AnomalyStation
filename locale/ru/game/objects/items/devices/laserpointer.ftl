@@ -102,3 +102,11 @@ you-stare-at-the-light = Вы смотрите на свет...
 you-point-at = Вы направляете { CASE($a1, "acc") } на { CASE($a2, "acc") }.
 # machine draft
 s-battery-is-overused-it-needs-time = Батарея { CASE($a1, "gen") } перегружена, ей нужно время на перезарядку!
+# machine draft
+you-jam-in-too-hard-and-break = Вы вставляете { CASE($a1, "acc") } слишком сильно и ломаете { CASE($a2, "acc") } внутри, отчего вас телепортирует прочь!
+# machine draft
+you-jam-in-too-hard-and-break-2 = Вы вставляете { CASE($a1, "acc") } слишком сильно и ломаете { CASE($a2, "acc") } внутри, телепортируя { CASE($a3, "acc") } прочь!
+# machine draft
+a-class-laser-diode-is-installed-it = Установлен лазерный диод класса <b>{ $a1 }</b>. Он <i>привинчен</i>.
+# machine draft
+a-small-display-reads-out-that-there = Маленький дисплей сообщает, что{ $a1 } осталось <b>{ $a2 }%</b> общего заряда.

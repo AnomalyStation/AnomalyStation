@@ -115,3 +115,5 @@ s-card-reader-fizzles-and-smokes = Кардридер { CASE($a1, "gen") } ши�
 is-for-sale-for = { CAPITALIZE(CASE($a1, "nom")) } продаётся за { $a2 } { $a3 }.
 # machine draft
 is-sparking-and-the-hover-field-generato = { CAPITALIZE(CASE($a1, "nom")) } искрит, и генератор поля парения, похоже, перегружен. Используйте мультитул, чтобы починить его.
+# machine draft
+can-be-finalized-using-or-turned-into = { CAPITALIZE(CASE($a1, "nom")) } можно доделать, использовав { $a2 }, или превратить в торговый лоток, добавив { $a3 }.

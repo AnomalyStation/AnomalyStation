@@ -22,3 +22,5 @@ failed-to-activate-skillchip = Не удалось активировать ск
 brain-not-detected-please-consult-neares = Мозг не обнаружен. Обратитесь к ближайшему врачу.
 # machine draft
 you-eject-the-skillchip = Вы извлекаете скиллчип.
+# machine draft
+no-valid-occupant-detected-please-consul = Подходящий пациент не обнаружен. Обратитесь к ближайшему медицинскому работнику.

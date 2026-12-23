@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_freelook_eye;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public partial class mob_eye_camera_ai : mob_eye_camera
         DmList dot = await base.examine(user, __extra) as DmList;
         if (ai != null && ai.laws != null && isobserver(user))
         {
-            Dm.append(ref dot, Dm.text("<b>[] has the following laws:</b>", ai));
+            Dm.append(ref dot, I18n.T(Tx.has_the_following_laws, ai));
             foreach (object law in Dm.each(ai.laws.get_law_list(include_zeroth: TRUE)))
                 Dm.append(ref dot, law);
         }

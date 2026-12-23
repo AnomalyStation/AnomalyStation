@@ -216,3 +216,43 @@ turf-open-water-no_planet_atmos-deep-lethal = коварная вода
     .ins = коварной водой
     .pre = коварной воде
     .gender = female
+# machine draft
+turf-open-chasm--desc = Смотрите под ноги.
+# machine draft
+turf-open-chasm-pride--desc = Там внизу прекрасно, всё усеяно точками света.
+# machine draft
+turf-open-chasm-true--desc = На дне ничего нет. Совсем ничего.
+# machine draft
+turf-open-chasm-true-no_smooth-fake_motion_sand--desc = Не прыгайте вниз, если не хотите падать очень долго.
+# machine draft
+turf-open-indestructible-hoteltile--desc = Гладкая плитка с дополнительным армированием. Прочно закреплена на полу против вмешательства.
+# machine draft
+turf-open-indestructible-hotelwood--desc = Стильное тёмное дерево с дополнительным армированием. Прочно закреплено на полу против вмешательства.
+# machine draft
+turf-open-indestructible-tram-plate--desc = Пластина линейной индукции, питающая трамвай.
+# machine draft
+turf-open-lava--desc = Наступать туда, похоже, больно. Не копайте вниз.
+# machine draft
+turf-open-lava-plasma--desc = Текущий поток охлаждённой жидкой плазмы. Залезать туда, пожалуй, не стоит.
+# machine draft
+turf-open-lava-plasma-station--desc = Бассейн с охлаждённой жидкой плазмой. Здесь живут лишь самые экстремальные рыбы.
+# machine draft
+turf-open-openspace--desc = Смотрите под ноги!
+# machine draft
+turf-open-space-transit--desc = Это что, скорость света? Нам нужно переходить на клетчатую скорость!
+# machine draft
+turf-open-water--desc = Мелководье.
+# machine draft
+turf-open-water-beach--desc = Заходите, тут здорово!
+# machine draft
+turf-open-water-beach-tizira--desc = Мелководье. Оно чем-то напоминает вам о ящерах.
+# machine draft
+turf-open-water-deep_beach--desc = Не забудьте спасательный жилет.
+# machine draft
+turf-open-water-deep_beach-lethal--desc = Вы думаете, что заходить в эту воду — это, вероятно, кончится крайне плохо.
+# machine draft
+turf-open-water-hot_spring--desc = Вода, согреваемая неизвестным источником тепла, возможно геотермальным, глубоко под землёй. Что бы это ни было, купаться тут чертовски приятно, и можно даже заметить мелькающую в воде рыбку.
+# machine draft
+turf-open-water-no_planet_atmos-deep--desc = Менее мелкая вода.
+# machine draft
+turf-open-water-no_planet_atmos-deep-lethal--desc = Менее мелкая и очень опасная вода. Вам кажется, что заходить в неё было бы очень плохой идеей.

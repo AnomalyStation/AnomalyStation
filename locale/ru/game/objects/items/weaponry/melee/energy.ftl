@@ -49,3 +49,5 @@ recharge-successful = зарядка успешна
 out-of-charge = не хватает заряда!
 # BandaStation: code/modules/mod/modules/modules_ninja.dm
 no-charge = нет заряда!
+# machine draft
+swings-towards-head-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } замахивается { CASE($a2, "ins") } себе по голове! Похоже на попытку самоубийства!

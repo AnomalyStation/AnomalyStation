@@ -42,3 +42,7 @@ you-grip-the-weapon-too-hard-and = Вы слишком сильно сжимае
 you-horrifically-tear-yourself-with = Вы ужасающе рвёте себя { CASE($a1, "ins") }!
 # machine draft
 weapon-broken = оружие сломано!
+# machine draft
+begins-to-shred-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает кромсать себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+begins-to-tear-head-off-with-it = { CAPITALIZE(CASE($a1, "nom")) } начинает отрывать себе голову { CASE($a3, "ins") }! Похоже на попытку самоубийства!

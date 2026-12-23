@@ -60,6 +60,7 @@ public class LocaleHtmlTests
         "can't reach!" => "не дотянуться!",
         "This is <b>bold</b> text." => "Это <b>жирный</b> текст.",
         "crowbar" => "лом",
+        "Holds:<br>Nothing." => "Внутри:<br>Ничего.",
         _ => null,
     };
 
@@ -71,6 +72,11 @@ public class LocaleHtmlTests
     [InlineData("<span>This is <b>bold</b> text.</span>", "<span>Это <b>жирный</b> текст.</span>")]
     [InlineData("<span>Unknown <b>crowbar</b> text</span>", "<span>Unknown <b>лом</b> text</span>")]
     [InlineData("<b>crowbar</b><br/><i>crowbar", "<b>лом</b><br/><i>лом")]
+    // a block's lines are texts of their own, tags inside them or not; so are the items of a list, and a text of two lines
+    [InlineData("<div><legend>crowbar</legend>This is <b>bold</b> text.<br>crowbar</div>", "<div><legend>лом</legend>Это <b>жирный</b> текст.<br>лом</div>")]
+    [InlineData("<p><b>crowbar</b>\n\n&bull; This is <b>bold</b> text.\n&bull; crowbar</p>", "<p><b>лом</b>\n\n&bull; Это <b>жирный</b> текст.\n&bull; лом</p>")]
+    [InlineData("<div>crowbar<br>Holds:<br>Nothing.<br>crowbar</div>", "<div>лом<br>Внутри:<br>Ничего.<br>лом</div>")]
+    [InlineData("<br>\n<br", "<br>\n<br")]
     [InlineData("a < b", "a < b")]
     [InlineData("", "")]
     public void Translate(string html, string expected) => Assert.Equal(expected, LocaleHtml.Translate(html, Lookup));

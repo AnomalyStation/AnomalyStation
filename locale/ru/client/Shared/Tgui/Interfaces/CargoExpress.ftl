@@ -6,3 +6,5 @@ landing-location = Место посадки
 cargo-bay = Грузовой отсек
 # machine draft
 cargo-express = Карго-экспресс
+# machine draft
+credits = Кредитов: { $a1 }

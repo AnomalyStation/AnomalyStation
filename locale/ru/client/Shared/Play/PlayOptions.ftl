@@ -174,3 +174,17 @@ place-blob-core = Разместить ядро блоба
 blob-help-the-blobs-information-window = Справка блоба (информационное окно блоба)
 # machine draft
 default = По умолчанию
+# machine draft
+bound = { $a1 }: назначено.
+# machine draft
+swap-the-items-in-your-hands = Поменять местами предметы в руках
+# machine draft
+hotbar-belt = Хотбар { $a1 } (пояс)
+# machine draft
+action-button = Кнопка действия { $a1 }
+# machine draft
+second-row-action-button = Кнопка действия второго ряда { $a1 }
+# machine draft
+chat-channel-wheel = Колесо каналов чата
+# machine draft
+up-a-level-flying = Уровень вверх (в полёте)

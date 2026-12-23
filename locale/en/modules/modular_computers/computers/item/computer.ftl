@@ -57,3 +57,4 @@ empty-bin = empty bin!
 added-in-new-sheets-you-now-have = Added in { $a1 } new sheets. You now have { $a2 } / { $a3 } printing paper stored.
 breaks-apart = \The { $a1 } breaks apart!
 removed-pai = removed pAI
+is-displaying = { $a1 } is displaying { $a2 }:

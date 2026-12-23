@@ -8,3 +8,5 @@ laws = ЗАКОНЫ:
 not-in-the-sat = не на спутнике!
 # machine draft
 unpacking = распаковка...
+# machine draft
+this-is-your-lawset-you-and-your = Это ваш свод законов, вы и ваши киборги обязаны всегда его соблюдать.

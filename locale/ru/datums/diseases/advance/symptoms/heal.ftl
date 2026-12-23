@@ -18,3 +18,7 @@ the-pain-from-your-wounds-fades-rapidly = Боль от ваших ран быс
 your-skin-glows-faintly-and-you-feel = Ваша кожа слабо светится, и вы чувствуете, как ваши раны затягиваются.
 # machine draft
 you-feel-your-injuries-slowly-fading-awa = Вы чувствуете, как ваши раны медленно заживают.
+# machine draft
+you-feel-an-odd-gurgle-in-your = Вы чувствуете странное бурчание в животе, будто он стал работать гораздо быстрее обычного.
+# machine draft
+you-feel-yourself-absorbing-the-water-ar = Вы чувствуете, как впитываете окружающую воду, успокаивающую повреждённую кожу.

@@ -36,3 +36,5 @@ suit-storage-item = предмет у костюма
 left-pocket = левый карман
 # machine draft
 right-pocket = правый карман
+# machine draft
+stripping = Раздевание: { $a1 }

@@ -8,3 +8,5 @@ slots = Слоты
 open = Открыть
 # machine draft
 close = Закрыть
+# machine draft
+on-cooldown-s = На перезарядке: { $a1 } с

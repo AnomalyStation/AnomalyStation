@@ -82,3 +82,15 @@ you-must-kill-or-exile-the-heads = Вы должны убить или изгн�
 to-identify-your-fellow-leaders-use-the = Чтобы опознать других лидеров, используйте следующий код:
 # machine draft
 set-a-conversion-guideline-this-text-is = Задайте установку по обращению: этот текст увидят только недавно обращённые революционеры.
+# machine draft
+and = { $a1 } и { $a2 }
+# machine draft
+and-2 = { $a1 } и { $a2 }
+# machine draft
+the = - { $a1 }, { $a2 }
+# machine draft
+phrases = Фразы: { $a1 }
+# machine draft
+responses = Ответы: { $a1 }
+# machine draft
+ex = Напр.: { $a1 }

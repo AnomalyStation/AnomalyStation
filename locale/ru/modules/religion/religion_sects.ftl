@@ -88,3 +88,7 @@ has-no-interest-in-blessing-the-waking = { CAPITALIZE(CASE($a1, "nom")) } не �
     } в благословении бодрствующих.
 # machine draft
 watches-over-s-eternal-rest = { CAPITALIZE(CASE($a1, "nom")) } охраняет вечный покой { CASE($a2, "gen") }.
+# machine draft
+may-the-power-of-compel-you-to-2 = Да исцелит вас сила { CASE($a1, "gen") }! Спасибо, что выбираете { CASE($a2, "acc") }!
+# machine draft
+has-no-respect-for-lower-creatures-and = { CAPITALIZE(CASE($a1, "nom")) } не уважает низших существ и отказывается посвящать вас в связанные честью.

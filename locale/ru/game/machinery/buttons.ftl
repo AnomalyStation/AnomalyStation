@@ -35,3 +35,5 @@ you-remove-from-the-button-frame = Вы снимаете { CASE($a1, "acc") } с
 you-remove-the-board-from-the-button = Вы снимаете плату с рамы кнопки.
 # machine draft
 there-is-nothing-currently-installed-in = В { CASE($a1, "pre") } сейчас ничего не установлено.
+# machine draft
+there-is-inside-which-could-be-removed = Внутри есть { CASE($a1, "nom") }, можно достать <b>пустой рукой</b>.
