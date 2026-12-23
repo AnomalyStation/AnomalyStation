@@ -60,3 +60,7 @@ painting = картина - { $a1 }
     .ins = картиной - { $a1 }
     .pre = картине - { $a1 }
     .gender = female
+# machine draft
+too-far-away = слишком далеко!
+# machine draft
+frame-set-to = рама изменена

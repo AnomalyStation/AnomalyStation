@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_door_pryer;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_element_door_pryer : datum_element
 
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(attacker, target)) || (interaction_key != null && Dm.truthy(DOING_INTERACTION(attacker, interaction_key))))
         {
-            attacker.balloon_alert(attacker, "busy!");
+            attacker.balloon_alert(attacker, I18n.T(Tx.busy));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -57,7 +58,7 @@ public partial class datum_element_door_pryer : datum_element
 
         if (Dm.truthy(airlock_target.locked) || Dm.truthy(airlock_target.welded) || airlock_target.seal != null)
         {
-            airlock_target.balloon_alert(attacker, "it's sealed!");
+            airlock_target.balloon_alert(attacker, I18n.T(Tx.its_sealed));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -85,10 +86,10 @@ public partial class datum_element_door_pryer : datum_element
         attacker.visible_message(message: span_warning(Dm.text("[] starts forcing the [] open!", attacker, airlock_target)), blind_message: span_hear("You hear a metal screeching sound."));
 
         playsound(airlock_target, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, TRUE);
-        airlock_target.balloon_alert(attacker, "prying...");
+        airlock_target.balloon_alert(attacker, I18n.T(Tx.prying));
         if (!Dm.truthy(await do_after(attacker, Dm.num(pry_time), airlock_target)))
         {
-            airlock_target.balloon_alert(attacker, "interrupted!");
+            airlock_target.balloon_alert(attacker, I18n.T(Tx.interrupted));
             return;
         }
         if (Dm.truthy(airlock_target.locked))

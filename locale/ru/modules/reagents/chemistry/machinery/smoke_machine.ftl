@@ -31,3 +31,7 @@ you-transfer-units-of-the-solution-to = Вы переливаете { $a1 } { $a
     } раствора в { CASE($a2, "acc") }.
 # machine draft
 turn-off-first = сначала выключите!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+inject-reagents = Залить реагенты

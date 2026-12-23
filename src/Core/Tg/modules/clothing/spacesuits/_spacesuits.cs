@@ -438,7 +438,7 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         if (user != null)
         {
-            balloon_alert(user, "thermal regulator restrictions overridden");
+            balloon_alert(user, I18n.T(Tx.thermal_regulator_restrictions_overridde));
             user.log_message(Dm.text("emagged [], overwriting thermal regulator restrictions.", this), LOG_GAME);
         }
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);

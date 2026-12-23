@@ -85,7 +85,7 @@ public partial class obj_structure_bodycontainer : obj_structure
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (!Dm.truthy(locked))
-            context[SCREENTIP_CONTEXT_LMB] = "Open/Close";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_close);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -392,7 +392,7 @@ public partial class obj_structure_bodycontainer_morgue : obj_structure_bodycont
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("[]", Dm.truthy(beeper) ? "disable beeper" : "enable beeper");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(beeper) ? I18n.T(Tx.disable_beeper) : I18n.T(Tx.enable_beeper);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

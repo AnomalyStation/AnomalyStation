@@ -20,8 +20,8 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
     // tg: code/modules/fishing/fishing_portal_machine.dm:26  Initialize's var/static/list/tool_screentips (rules 10.6)
     private static DmList Initialize__tool_screentips => TgState.Current.obj_machinery_fishing_portal_generator__Initialize__tool_screentips ??= Dm.list(
         Dm.kv(TOOL_MULTITOOL, Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, "Link"),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, "Unlink fishing spots"))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.link)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.unlink_fishing_spots)))));
 
     // tg: code/modules/fishing/fishing_portal_machine.dm:24
     public override object Initialize(object mapload = null, params object[] __extra)

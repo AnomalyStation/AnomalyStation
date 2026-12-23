@@ -128,7 +128,7 @@ public partial class datum_component_spawner : datum_component
             }
             completed_waves++;
             atom spawner_atom = parent as atom;
-            spawner_atom.balloon_alert_to_viewers(Dm.text("wave []/[]", completed_waves, max_waves));
+            spawner_atom.balloon_alert_to_viewers(I18n.T(Tx.wave, completed_waves, max_waves));
         }
         return TRUE;
     }

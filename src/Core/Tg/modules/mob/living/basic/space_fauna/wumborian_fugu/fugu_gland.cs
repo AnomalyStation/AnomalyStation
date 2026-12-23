@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_wumborian_fugu_fugu_gland;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,12 +32,12 @@ public partial class obj_item_fugu_gland : obj_item
 
         if (IS_DEAD_OR_FAKING(animal))
         {
-            balloon_alert(user, "it's dead!");
+            balloon_alert(user, I18n.T(Tx.its_dead));
             return ITEM_INTERACT_BLOCKING;
         }
         if (HAS_TRAIT(animal, TRAIT_FUGU_GLANDED))
         {
-            balloon_alert(user, "already large!");
+            balloon_alert(user, I18n.T(Tx.already_large));
             return ITEM_INTERACT_BLOCKING;
         }
 

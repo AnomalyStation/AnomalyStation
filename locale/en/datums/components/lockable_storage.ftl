@@ -1,1 +1,9 @@
 the-service-panel-is-currently = The service panel is currently <b>{ $a1 }</b>.
+panel = panel { $a1 }
+panel-closed = panel closed!
+hacking = hacking...
+hacked = hacked
+lock-destroyed = lock destroyed
+open-storage = Open storage
+panel-2 = { $a1 } panel
+hack-panel-open = Hack panel open

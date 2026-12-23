@@ -13,6 +13,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Choose the game's language in Settings → Gameplay. Russian is the first translation: incomplete, and partly machine-drafted.
 - Game messages, object names and the interface are shown in the chosen language where it has them; names take their case forms in Russian.
 - In Russian, body parts and pronouns inside many game messages are Russian words in the right form.
+- In Russian, the line around what someone says, radio channels, emotes and pop-up texts are shown in Russian; what players write stays as typed.
+- In Russian, the action hints at the crosshair and by the held item, station announcements and the round-start title are shown in Russian.
 - A language is a folder of plain files (`assets/locale`), so another language can be added without changing the game.
 - Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
 - Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).

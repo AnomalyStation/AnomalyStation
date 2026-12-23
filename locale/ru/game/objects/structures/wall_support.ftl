@@ -17,3 +17,9 @@ you-unfasten-from-the-floor = Вы откручиваете { CASE($a1, "acc") }
 its-secured-in-place-with-the-rods = Закреплено на месте <b>винтами</b>. Прутья, похоже, можно <b>перекусить</b>.
 # machine draft
 the-anchoring-screws-are-the-rods-look = Крепёжные винты <b>выкручены</b>. Прутья, похоже, можно <b>перекусить</b>.
+# machine draft
+anchor = Закрепить
+# machine draft
+deconstruct = Разобрать
+# machine draft
+unanchor = Открепить

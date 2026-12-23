@@ -25,3 +25,5 @@ pops-back-into-reality = { CAPITALIZE(CASE($a1, "nom")) } возвращаетс
 leaving-a-hole-in-place = { CAPITALIZE(CASE($a1, "nom")) } пропадает из этой реальности, оставляя на своём месте дыру!
 # machine draft
 its-shaped-an-awful-lot-like = Это очень похоже на { CASE($a1, "acc") }.
+# BandaStation: code/datums/elements/wall_tearer.dm
+interrupted = прервано!

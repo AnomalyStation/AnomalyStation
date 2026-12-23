@@ -175,7 +175,7 @@ public partial class obj_structure_ai_core : obj_structure
         obj_item_multitool multitool = tool as obj_item_multitool;
         tool.play_tool_sound(this, 50);
         multitool.set_buffer(this);
-        balloon_alert(user, "core saved to buffer");
+        balloon_alert(user, I18n.T(Tx.core_saved_to_buffer));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -303,7 +303,7 @@ public partial class obj_structure_ai_core_latejoin_inactive : obj_structure_ai_
             return ITEM_INTERACT_BLOCKING;
 
         active = Dm.truthy(active) ? FALSE : TRUE;
-        balloon_alert(user, Dm.text("[] transmitters", Dm.truthy(active) ? "activated" : "deactivated"));
+        balloon_alert(user, I18n.T(Tx.transmitters, Dm.truthy(active) ? "activated" : "deactivated"));
         return ITEM_INTERACT_SUCCESS;
     }
 }

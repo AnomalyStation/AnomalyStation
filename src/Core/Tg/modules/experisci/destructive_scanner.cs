@@ -135,7 +135,7 @@ public partial class obj_machinery_destructive_scanner : obj_machinery
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
         playsound(this, SFX_SPARKS, 75, TRUE, SILENCED_SOUND_EXTRARANGE);
-        balloon_alert(user, "safety sensor BIOS disabled");
+        balloon_alert(user, I18n.T(Tx.safety_sensor_bios_disabled));
         return TRUE;
     }
 

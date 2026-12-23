@@ -36,3 +36,39 @@ alt-click-to-control-panel = Используйте Alt-клик (или ID-ка
 a-pai-device-installed = Установлено устройство пИИ.
 # machine draft
 you-can-use-a-hemostat-to-remove = Вы можете извлечь его <b>гемостатом</b>.
+# BandaStation: code/game/machinery/barsigns.dm
+access-denied = в доступе отказано!
+# machine draft
+cover-unlocked = крышка разблокирована
+# BandaStation: code/game/objects/items/devices/vaporizer.dm
+slot-occupied = слот занят!
+# BandaStation: code/game/objects/items/weaponry/melee/baton.dm
+turned-off = выключение
+# BandaStation: code/game/objects/items/weaponry/melee/baton.dm
+turned-on = включение
+# machine draft
+already-sapient = уже разумен!
+# machine draft
+open-maintenance-panel-first = сначала откройте техпанель!
+# machine draft
+error = ошибка!
+# machine draft
+access-panel-must-be-closed = панель доступа должна быть закрыта!
+# machine draft
+no-access = нет доступа
+# machine draft
+no-repairs-needed = ремонт не нужен!
+# machine draft
+maintenance-panel-closed = техпанель закрыта!
+# machine draft
+open-the-access-panel = откройте панель доступа!
+# machine draft
+removing-pai = извлекаем пИИ...
+# machine draft
+personality-already-present = личность уже есть!
+# machine draft
+slot-inaccessible = слот недоступен!
+# machine draft
+incompatible-firmware = несовместимая прошивка!
+# machine draft
+pai-is-inactive = пИИ неактивен!

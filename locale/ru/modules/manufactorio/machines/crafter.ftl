@@ -19,3 +19,5 @@ text = { $a1 ->
 of = { $a1 } шт.:
 # BandaStation: code/modules/language/common.dm
 a = а
+# machine draft
+set = задано

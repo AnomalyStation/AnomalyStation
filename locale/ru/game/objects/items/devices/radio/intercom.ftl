@@ -43,3 +43,20 @@ the-screws-in-its-keyslot-are-preventing = { $a1 ->
         [stripped] Винты в слоте для ключа сорваны и не дают извлечь ключ шифрования.
        *[other] Винты в слоте для ключа туго затянуты и не дают извлечь ключ шифрования без какого-нибудь магнита.
     }
+# machine draft
+no-locks-to-break = нет замков для взлома!
+# machine draft
+cant-break-lock = { $a1 ->
+        [s] не взломать замки!
+       *[other] не взломать замок!
+    }
+# machine draft
+broken = блокировка сломана
+# machine draft
+remove-encryption-key = Вынуть ключ шифрования
+# machine draft
+secure-to-wall = Закрепить на стене
+# machine draft
+unscrew-from-wall = Открутить от стены
+# machine draft
+detach-from-wall = Отсоединить от стены

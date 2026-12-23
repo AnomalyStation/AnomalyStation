@@ -6,3 +6,4 @@ turned-off-clearview = turned off clearview
 turned-on-clearview = turned on clearview
 you-clear-all-active-holograms-and-reset = You clear all active holograms, and reset your projector to normal.
 you-clear-all-active-holograms-and-overl = You clear all active holograms, and overload your energy projector!
+clearview = { $a1 } clearview

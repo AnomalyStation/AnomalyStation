@@ -220,7 +220,7 @@ public partial class datum_component_scope : datum_component
             return null;
         if (HAS_TRAIT(user, TRAIT_USER_SCOPED))
         {
-            user.balloon_alert(user, "already zoomed!");
+            user.balloon_alert(user, I18n.T(Tx.already_zoomed));
             return null;
         }
         user.playsound_local(parent as atom, Dm.resource("sound/items/weapons/scope.ogg"), 75, TRUE);

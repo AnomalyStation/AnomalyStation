@@ -100,20 +100,20 @@ public partial class obj_machinery_microwave : obj_machinery
         if (Dm.truthy(cell_powered))
         {
             if (cell != null)
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Remove cell";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.remove_cell);
             else if (held_item != null && held_item is obj_item_stock_parts_power_store_cell)
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Insert cell";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.insert_cell_2);
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]", Dm.truthy(anchored) ? "Unsecure" : "Install/Secure");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.install_secure);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item?.atom_storage != null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Dump contents";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.dump_contents);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -121,23 +121,23 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (broken == REALLY_BROKEN && Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Repair";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (broken == KINDA_BROKEN && Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Repair";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
 
-        context[SCREENTIP_CONTEXT_LMB] = "Show menu";
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.show_menu);
 
         if (Dm.truthy(vampire_charging_capable))
-            context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("Change to []", Dm.truthy(vampire_charging_enabled) ? "cook" : "charge");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.change_to, Dm.truthy(vampire_charging_enabled) ? "cook" : "charge");
 
         if (Dm.length(ingredients) != 0)
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("Start []", Dm.truthy(vampire_charging_enabled) ? "charging" : "cooking");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.start, Dm.truthy(vampire_charging_enabled) ? "charging" : "cooking");
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

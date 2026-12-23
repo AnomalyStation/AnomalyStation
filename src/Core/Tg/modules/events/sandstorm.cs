@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_sandstorm;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,8 +56,8 @@ public partial class datum_round_event_sandstorm : datum_round_event
             return;
         }
 
-        priority_announce(Dm.text("A large wave of space dust is approaching from the [] side of the station. Impact is expected in the next two minutes. All employees are encouraged to assist in repairs and damage mitigation if possible.", start_side_text),
-            "Collision Emergency Alert");
+        priority_announce(I18n.T(Tx.a_large_wave_of_space_dust_is, start_side_text),
+            I18n.T(Tx.collision_emergency_alert));
     }
 
     // tg: code/modules/events/sandstorm.dm:57

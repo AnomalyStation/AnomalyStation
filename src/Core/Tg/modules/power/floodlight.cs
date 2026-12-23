@@ -34,23 +34,23 @@ public partial class obj_structure_floodlight_frame : obj_structure
         if (Dm.eq(state, FLOODLIGHT_NEEDS_WIRES))
         {
             if (istype(held_item, typeof(obj_item_stack_cable_coil)))
-                message = "Add cable";
+                message = I18n.T(Tx.add_cable);
             else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
-                message = "Dismantle frame";
+                message = I18n.T(Tx.dismantle_frame);
         }
         else if (Dm.eq(state, FLOODLIGHT_NEEDS_SECURING))
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
-                message = "Secure cable";
+                message = I18n.T(Tx.secure_cable);
             else if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER))
-                message = "Cut cable";
+                message = I18n.T(Tx.cut_cable);
         }
         else if (Dm.eq(state, FLOODLIGHT_NEEDS_LIGHTS))
         {
             if (istype(held_item, typeof(obj_item_light_tube)))
-                message = "Add light";
+                message = I18n.T(Tx.add_light);
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
-                message = "Unscrew cable";
+                message = I18n.T(Tx.unscrew_cable);
         }
 
         if (message == null)
@@ -232,7 +232,7 @@ public partial class obj_machinery_power_floodlight : obj_machinery_power
         {
             if (Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Remove Light";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_light);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             return NONE;
@@ -240,9 +240,9 @@ public partial class obj_machinery_power_floodlight : obj_machinery_power
 
         string message = null;
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
-            message = "Open Panel";
+            message = I18n.T(Tx.open_panel);
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
-            message = Dm.truthy(anchored) ? "Unsecure light" : "Secure light";
+            message = Dm.truthy(anchored) ? I18n.T(Tx.unsecure_light) : I18n.T(Tx.secure_light);
 
         if (message == null)
             return NONE;

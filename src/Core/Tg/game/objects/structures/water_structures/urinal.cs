@@ -130,7 +130,7 @@ public partial class obj_structure_urinal : obj_structure
     {
         tool.play_tool_sound(user);
         await deconstruct(TRUE);
-        balloon_alert(user, "removed urinal");
+        balloon_alert(user, I18n.T(Tx.removed_urinal));
         return ITEM_INTERACT_SUCCESS;
     }
 

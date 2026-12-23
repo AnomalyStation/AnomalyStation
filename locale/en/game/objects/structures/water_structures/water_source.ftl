@@ -14,3 +14,6 @@ you-wet-in = You wet { $a1 } in { $a2 }.
 you-start-washing = You start washing { $a1 }...
 washes-using-2 = { $a1 } washes { $a2 } using { $a3 }.
 you-wash-using = You wash { $a1 } using { $a2 }.
+scooping-tadpoles = scooping tadpoles...
+got-a-tadpole = got a tadpole
+scoop-tadpoles = Scoop Tadpoles

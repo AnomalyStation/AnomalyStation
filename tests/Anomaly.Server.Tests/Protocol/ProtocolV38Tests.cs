@@ -97,9 +97,12 @@ public class ProtocolV38Tests
         byte[] bytes = Codec.Encode(line);
         Assert.Equal(20, bytes[0]);
         Assert.Equal(new byte[] { 0xAC, 0x02 }, bytes[1..3]);
-        Assert.Equal(50, bytes[^1]);
+        Assert.Equal(new byte[] { 50, 0 }, bytes[^2..]); // the lifespan, and no record
         Assert.True(Codec.TryDecode(bytes, out RunechatMessage back, out ProtocolError error), error.ToString());
         Assert.Equal(line, back);
+        RunechatMessage keyed = line with { Record = new TextRecord(7, [new TextArg(TextArgKind.Verbatim, "hi")]) };
+        Assert.True(Codec.TryDecode(Codec.Encode(keyed), out back, out error), error.ToString());
+        Assert.Equal((7UL, TextArgKind.Verbatim, "hi"), (back.Record.Key, back.Record.Args[0].Kind, back.Record.Args[0].Text));
         Assert.Throws<ProtocolException>(() => Codec.Encode(new RunechatMessage(0, "x", 50)));
         Assert.Throws<ProtocolException>(() => Codec.Encode(new RunechatMessage(1, "x", Limits.MaxRunechatLifespan + 1)));
         Assert.Throws<ProtocolException>(() => Codec.Encode(new RunechatMessage(1, "", 50)));

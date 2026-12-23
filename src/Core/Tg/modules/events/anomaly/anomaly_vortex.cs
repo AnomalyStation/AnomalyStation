@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_anomaly_anomaly_vortex;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,6 +20,6 @@ public partial class datum_round_event_anomaly_anomaly_vortex : datum_round_even
     {
         if (impact_area == null)
             impact_area = placer.findValidArea() as area;
-        priority_announce(Dm.text("Localized high-intensity vortex anomaly detected on [] []", ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), "Anomaly Alert");
+        priority_announce(I18n.T(Tx.localized_high_intensity_vortex_anomaly, ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), I18n.T(Tx.anomaly_alert));
     }
 }

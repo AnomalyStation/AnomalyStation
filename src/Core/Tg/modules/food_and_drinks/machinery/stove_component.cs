@@ -238,13 +238,13 @@ public partial class datum_component_stove : datum_component
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("Turn [] burner", Dm.truthy(on) ? "off" : "on");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.turn_burner, Dm.truthy(on) ? "off" : "on");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(held_item.is_open_container()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Place container";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.place_container);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

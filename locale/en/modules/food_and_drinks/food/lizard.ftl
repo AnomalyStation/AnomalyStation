@@ -1,0 +1,2 @@
+slice = Slice
+flatten = Flatten

@@ -48,3 +48,7 @@ the-was-rejected-by = { CAPITALIZE(CASE($a1, "nom")) } отвергнут{ GENDE
     } { CASE($a2, "ins") }!
 # machine draft
 rejected-by = { CAPITALIZE(CASE($a3, "nom")) } не принимает: { $a1 }!
+# machine draft
+insert = Вставить
+# machine draft
+insert-stack = Вставить стопку

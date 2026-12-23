@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_shuttle_insurance;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_round_event_shuttle_insurance : datum_round_event
     // tg: code/modules/events/shuttle_insurance.dm:30
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("Incoming subspace communication. Secure channel opened at all communication consoles.", "Incoming Message", (SSstation.announcer as datum_centcom_announcer)?.get_rand_report_sound());
+        priority_announce(I18n.T(Tx.incoming_subspace_communication_secure_c), I18n.T(Tx.incoming_message), (SSstation.announcer as datum_centcom_announcer)?.get_rand_report_sound());
     }
 
     // tg: code/modules/events/shuttle_insurance.dm:33
@@ -75,7 +76,7 @@ public partial class datum_round_event_shuttle_insurance : datum_round_event
     {
         if (datum_controller_subsystem_shuttle.EMERGENCY_AT_LEAST_DOCKED())
         {
-            priority_announce("You are definitely too late to purchase insurance, my friends. Our agents don't work on site.", sender_override: ship_name, color_override: "red");
+            priority_announce(I18n.T(Tx.you_are_definitely_too_late_to_purchase), sender_override: ship_name, color_override: "red");
             return;
         }
         if (insurance_message != null && Dm.eq(insurance_message.answered, 1))
@@ -83,10 +84,10 @@ public partial class datum_round_event_shuttle_insurance : datum_round_event
             datum_bank_account station_balance = SSeconomy.get_dep_account(ACCOUNT_CAR);
             if (!Dm.truthy(station_balance?.adjust_money(-insurance_evaluation)))
             {
-                priority_announce("You didn't send us enough money for shuttle insurance. This, in the space layman's terms, is considered scamming. We're keeping your money, scammers!", sender_override: ship_name, color_override: "red");
+                priority_announce(I18n.T(Tx.you_didnt_send_us_enough_money_for), sender_override: ship_name, color_override: "red");
                 return;
             }
-            priority_announce("Thank you for purchasing shuttle insurance!", sender_override: ship_name, color_override: "red");
+            priority_announce(I18n.T(Tx.thank_you_for_purchasing_shuttle_insuran), sender_override: ship_name, color_override: "red");
             SSshuttle.shuttle_insurance = TRUE;
         }
     }

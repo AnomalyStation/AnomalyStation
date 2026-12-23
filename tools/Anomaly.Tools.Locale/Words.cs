@@ -20,31 +20,40 @@ public static class Words
     static Regex Values(string names) => new($@"\b(?:{names})""?\s*(?:=|,)\s*(?:string_list\(\s*)?(?:Dm\.list\((?<list>[^)]*)\)|(?<list>""(?:[^""\\]|\\.)*""))", RegexOptions.Compiled);
     // A job's title, its superiors, the job on an ID card: these names mean other things in other types.
     static readonly Regex JobFiles = new(@"[\\/](datum\.(job|id_trim)\.g\.cs|modules[\\/]jobs[\\/].*|id_trim[\\/].*)$", RegexOptions.Compiled);
+    // The verbs of a say line, on a thing, its tongue or a mob's own; a radio channel's name is a constant.
+    const string Says = @"verb_(?:say|ask|exclaim|whisper|sing|yell)|(?:temp_)?say_mod";
+    static readonly Regex Channels = new(@"\bRADIO_CHANNEL_\w+ = (?<list>""[^""]*"")", RegexOptions.Compiled);
+    // An emote's texts: "message" means other things in other files. %t is what the emote is aimed at.
+    const string EmoteTexts = @"message(?:_mime|_alien|_larva|_robot|_AI|_monkey|_animal_or_basic|_param)?";
+    static readonly Regex EmoteFiles = new(@"[\\/](datum\.emote[^\\/]*\.g|emotes?|imaginary_friend)\.cs$", RegexOptions.Compiled);
     static readonly Regex Literal = new(@"""((?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
 
     static IEnumerable<string> Code(string repo) =>
         Directory.EnumerateFiles(Path.Combine(repo, "src", "Core", "Tg"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !Regex.IsMatch(f, @"[\\/](obj|bin)[\\/]")).OrderBy(f => f, StringComparer.Ordinal);
 
-    /// <summary>Adds to <c>misc/verbs</c>, <c>misc/zones</c> and <c>misc/jobs</c> of <c>locale/en</c> the values the code has and they lack; an entry that is there stays.</summary>
+    /// <summary>Adds to the word files (<c>misc/verbs</c>, <c>misc/zones</c>, <c>misc/jobs</c>, <c>misc/says</c>, <c>misc/channels</c>) and to <c>misc/emote_messages</c> of <c>locale/en</c> the values the code has and they lack; an entry that is there stays.</summary>
     public static int Collect(string repo)
     {
-        Regex verbs = Values(Verbs), zones = Values("plaintext_zone"), jobs = Values("title|supervisors|assignment|intern_alt_name");
-        var foundVerbs = new SortedSet<string>(StringComparer.Ordinal);
-        var foundZones = new SortedSet<string>(StringComparer.Ordinal);
-        var foundJobs = new SortedSet<string>(StringComparer.Ordinal);
+        var groups = new (string Name, Regex Values, Regex Files, SortedSet<string> Found)[]
+        {
+            ("misc/verbs", Values(Verbs), null, new(StringComparer.Ordinal)),
+            ("misc/zones", Values("plaintext_zone"), null, new(StringComparer.Ordinal)),
+            ("misc/jobs", Values("title|supervisors|assignment|intern_alt_name"), JobFiles, new(StringComparer.Ordinal)),
+            ("misc/says", Values(Says), null, new(StringComparer.Ordinal)),
+            ("misc/channels", Channels, null, new(StringComparer.Ordinal)),
+            ("misc/emote_messages", Values(EmoteTexts), EmoteFiles, new(StringComparer.Ordinal)),
+        };
         foreach (string file in Code(repo))
         {
             string text = Regex.Replace(File.ReadAllText(file), @"//[^\n]*", "");
-            foreach (var (values, found) in new[] { (verbs, foundVerbs), (zones, foundZones), (jobs, foundJobs) })
-                foreach (Match value in found == foundJobs && !JobFiles.IsMatch(file) ? [] : values.Matches(text).AsEnumerable())
+            foreach (var (_, values, files, found) in groups)
+                foreach (Match value in files?.IsMatch(file) == false ? [] : values.Matches(text).AsEnumerable())
                     foreach (Match m in Literal.Matches(value.Groups["list"].Value))
                         // a word with "_" is the name of a parameter in a list of names, not a value
-                        if (m.Groups[1].Value is { Length: > 0 } word && !word.Contains('[') && !word.Contains('\\') && !word.Contains('_')) found.Add(word);
+                        if (m.Groups[1].Value is { Length: > 0 } word && !word.Contains('[') && !word.Contains('\\') && !word.Contains('_') && word.Replace("%t", "").Any(char.IsLetter)) found.Add(word.Replace("%t", "[]"));
         }
-        Add(repo, "misc/verbs", foundVerbs);
-        Add(repo, "misc/zones", foundZones);
-        Add(repo, "misc/jobs", foundJobs);
+        foreach (var (name, _, _, found) in groups) Add(repo, name, found);
         return 0;
     }
 
@@ -61,7 +70,7 @@ public static class Words
     }
 
     // The code's names for values that are such a word.
-    static readonly Regex WordNames = new($@"^(?:{Verbs}|plaintext_zone|body_zone|\w*preposition|prep|message_verb_\w+)$", RegexOptions.Compiled);
+    static readonly Regex WordNames = new($@"^(?:{Verbs}|{Says}|plaintext_zone|body_zone|\w*preposition|prep|message_verb_\w+)$", RegexOptions.Compiled);
     static readonly Regex WordCalls = new(@"^(?:p_[A-Za-z]+|plural_s|parse_zone\w*)$", RegexOptions.Compiled);
     // Calls whose answer is their argument, or one of what it holds.
     static readonly HashSet<string> Through = new(StringComparer.Ordinal) { "str", "capitalize", "LOWER_TEXT", "lowertext", "uppertext", "pick", "list", "ToString" };

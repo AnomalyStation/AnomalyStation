@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_meteors_meteor_wave_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_round_event_meteor_wave : datum_round_event
     // tg: code/modules/events/meteors/meteor_wave_events.dm:53
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("Meteors have been detected on collision course with the station.", "Meteor Alert", ANNOUNCER_METEORS);
+        priority_announce(I18n.T(Tx.meteors_have_been_detected_on_collision), I18n.T(Tx.meteor_alert), ANNOUNCER_METEORS);
     }
 
     // tg: code/modules/events/meteors/meteor_wave_events.dm:56
@@ -86,7 +87,7 @@ public partial class datum_round_event_meteor_wave_meaty : datum_round_event_met
     // tg: code/modules/events/meteors/meteor_wave_events.dm:98
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("Meaty ores have been detected on collision course with the station.", "Oh crap, get the mop.", ANNOUNCER_METEORS);
+        priority_announce(I18n.T(Tx.meaty_ores_have_been_detected_on_collisi), I18n.T(Tx.oh_crap_get_the_mop), ANNOUNCER_METEORS);
     }
 }
 
@@ -98,21 +99,21 @@ public partial class datum_round_event_meteor_wave_dust_storm : datum_round_even
     {
         var reasons = Dm.list();
 
-        Dm.append(reasons, Dm.text("[] is passing through a debris cloud, expect minor damage to external fittings and fixtures.", station_name()));
+        Dm.append(reasons, I18n.T(Tx.is_passing_through_a_debris_cloud_expect, station_name()));
 
-        Dm.append(reasons, Dm.text("Nanotrasen Superweapons Division is testing a new prototype [] [], some mild debris is expected.",
+        Dm.append(reasons, I18n.T(Tx.nanotrasen_superweapons_division_is_test,
             pick("field", "projection", "nova", "super-colliding", "reactive"),
             pick("cannon", "artillery", "tank", "cruiser", "[REDACTED]")));
 
-        Dm.append(reasons, "A neighbouring station is throwing rocks at you. (Perhaps they've grown tired of your messages.)");
+        Dm.append(reasons, I18n.T(Tx.a_neighbouring_station_is_throwing_rocks));
 
-        Dm.append(reasons, Dm.text("[]'s orbit is passing through a cloud of remnants from an asteroid mining operation. Minor hull damage is to be expected.", station_name()));
+        Dm.append(reasons, I18n.T(Tx.s_orbit_is_passing_through_a_cloud, station_name()));
 
-        Dm.append(reasons, Dm.text("A large meteoroid on intercept course with [] has been demolished. Residual debris may impact the station exterior.", station_name()));
+        Dm.append(reasons, I18n.T(Tx.a_large_meteoroid_on_intercept_course_wi, station_name()));
 
-        Dm.append(reasons, Dm.text("[] has hit a particularly rough patch of space. Please mind any turbulence or damage from debris.", station_name()));
+        Dm.append(reasons, I18n.T(Tx.has_hit_a_particularly_rough_patch_of, station_name()));
 
-        priority_announce(pick(reasons), "Collision Alert");
+        priority_announce(pick(reasons), I18n.T(Tx.collision_alert));
     }
 }
 
@@ -140,7 +141,7 @@ public partial class datum_round_event_stray_meteor : datum_round_event
         {
             var detected_meteor = (obj_effect_meteor)pick(GLOB.meteor_list); //If we accidentally pick a meteor not spawned by the event, we're still technically not wrong
             object sensor_name = detected_meteor.signature;
-            priority_announce(Dm.text("Our [] sensors have detected an incoming signature approaching []. Please brace for impact.", sensor_name, GLOB.station_name), "Meteor Alert");
+            priority_announce(I18n.T(Tx.our_sensors_have_detected_an_incoming_si, sensor_name, GLOB.station_name), I18n.T(Tx.meteor_alert));
         }
     }
 }
@@ -170,8 +171,8 @@ public partial class datum_round_event_dark_matteor : datum_round_event
     // tg: code/modules/events/meteors/dark_matteor_event.dm:27
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(Dm.text("Warning. Excessive tampering of meteor satellites has attracted a dark matt-eor. Signature approaching []. Please brace for impact.", GLOB.station_name),
-            "Meteor Alert", Dm.resource("sound/announcer/alarm/airraid.ogg"));
+        priority_announce(I18n.T(Tx.warning_excessive_tampering_of_meteor_sa, GLOB.station_name),
+            I18n.T(Tx.meteor_alert), Dm.resource("sound/announcer/alarm/airraid.ogg"));
     }
 }
 

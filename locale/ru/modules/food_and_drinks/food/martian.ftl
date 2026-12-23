@@ -5,3 +5,5 @@ kamaboko = { $a1 ->
         [star] звёздный
        *[sunrise] рассветный
     } камабоко
+# machine draft
+cut = Разрезать

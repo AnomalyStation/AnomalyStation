@@ -735,7 +735,7 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
                     return NONE;
                 if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                     return ITEM_INTERACT_BLOCKING;
-                balloon_alert(user, "leg attached");
+                balloon_alert(user, I18n.T(Tx.leg_attached));
                 icon_state = "vim_1";
                 desc = I18n.T(Tx.some_kind_of_incomplete_mechanism_it_see);
                 qdel(tool);
@@ -747,7 +747,7 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
                     return NONE;
                 if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                     return ITEM_INTERACT_SUCCESS;
-                balloon_alert(user, "flashlight added");
+                balloon_alert(user, I18n.T(Tx.flashlight_added));
                 icon_state = "vim_2";
                 desc = I18n.T(Tx.some_kind_of_incomplete_mechanism_the_fl);
                 qdel(tool);
@@ -757,10 +757,10 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
             case ASSEMBLY_THIRD_STEP:
                 if (!Dm.eq(tool.tool_behaviour, TOOL_SCREWDRIVER))
                     return NONE;
-                balloon_alert(user, "securing flashlight...");
+                balloon_alert(user, I18n.T(Tx.securing_flashlight));
                 if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 100)))
                     return ITEM_INTERACT_BLOCKING;
-                balloon_alert(user, "flashlight secured");
+                balloon_alert(user, I18n.T(Tx.flashlight_secured));
                 icon_state = "vim_3";
                 desc = I18n.T(Tx.some_kind_of_incomplete_mechanism_it_see_2);
                 build_step = Dm.num(build_step) + 1;
@@ -771,7 +771,7 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
                     return NONE;
                 if (!Dm.truthy(await can_finish_build(tool, user)))
                     return ITEM_INTERACT_BLOCKING;
-                balloon_alert(user, "assembly finished");
+                balloon_alert(user, I18n.T(Tx.assembly_finished));
                 obj_vehicle_sealed_mecha_vim new_vim = await Dm.new_async<obj_vehicle_sealed_mecha_vim>(drop_location());
                 new_vim.name = created_name as string;
                 qdel(tool);

@@ -131,26 +131,26 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
             {
                 if (isalienadult(living_user) || issilicon(living_user))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Open";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
                 if (!Dm.truthy(living_user.combat_mode))
                 {
                     if (ishuman(living_user))
                     {
-                        context[SCREENTIP_CONTEXT_LMB] = "Knock";
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.knock);
                         return CONTEXTUAL_SCREENTIP_SET;
                     }
                 }
                 else if (ishuman(living_user))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Bash";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.bash);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
             }
             else if (issilicon(living_user))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Close";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.close);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             return dot;
@@ -163,24 +163,24 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         if (Dm.eq(sw__1, TOOL_CROWBAR))
         {
             if (!Dm.truthy(density))
-                context[SCREENTIP_CONTEXT_LMB] = "Close";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.close);
             else if (!Dm.truthy(welded))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Hold open";
-                context[SCREENTIP_CONTEXT_RMB] = "Open permanently";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.hold_open);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.open_permanently);
             }
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(welded) ? "Unweld shut" : "Weld shut";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(welded) ? I18n.T(Tx.unweld_shut) : I18n.T(Tx.weld_shut);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WRENCH))
         {
             if (Dm.truthy(welded) && !Dm.truthy(boltslocked))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unfasten bolts";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unfasten_bolts);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -188,7 +188,7 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         {
             if (Dm.truthy(welded))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unlock bolts";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unlock_bolts);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -690,7 +690,7 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         if (Dm.truthy(density))
         {
             being_held_open = TRUE;
-            crowbar_owner.balloon_alert_to_viewers("holding firelock open", "holding firelock open");
+            crowbar_owner.balloon_alert_to_viewers(I18n.T(Tx.holding_firelock_open), I18n.T(Tx.holding_firelock_open));
             activation_cooldown = world.time + REACTIVATION_DELAY; // COOLDOWN_START (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
             await open(opener: user as mob_living);
             if (QDELETED(crowbar_owner))
@@ -742,7 +742,7 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         UnregisterSignal(crowbar_owner, COMSIG_LIVING_SET_BODY_POSITION);
         UnregisterSignal(crowbar_owner, COMSIG_QDELETING);
         if (crowbar_owner != null)
-            crowbar_owner.balloon_alert_to_viewers("released firelock", "released firelock");
+            crowbar_owner.balloon_alert_to_viewers(I18n.T(Tx.released_firelock), I18n.T(Tx.released_firelock));
     }
 
     // tg: code/game/machinery/doors/firedoor.dm:620

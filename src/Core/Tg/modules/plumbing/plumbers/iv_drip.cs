@@ -54,10 +54,10 @@ public partial class obj_machinery_iv_drip_plumbing : obj_machinery_iv_drip
     // tg: code/modules/plumbing/plumbers/iv_drip.dm:32
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)
     {
-        user.balloon_alert_to_viewers("furiously plunging...", "plunging iv drip...");
+        user.balloon_alert_to_viewers(I18n.T(Tx.furiously_plunging), I18n.T(Tx.plunging_iv_drip));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return TRUE;
-        user.balloon_alert_to_viewers("finished plunging");
+        user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
         datum_reagents holder = (datum_reagents)reagents;
         await holder.expose(get_turf(this), TOUCH); //splash on the floor
         await holder.clear_reagents();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_hat_wearer;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,7 +102,7 @@ public partial class datum_element_hat_wearer : datum_element
         {
             if (HAS_TRAIT(source, trait_check))
             {
-                source.balloon_alert(attacker, "not possible right now!");
+                source.balloon_alert(attacker, I18n.T(Tx.not_possible_right_now));
                 return COMPONENT_NO_AFTERATTACK;
             }
         }
@@ -115,7 +116,7 @@ public partial class datum_element_hat_wearer : datum_element
     {
         if (!Dm.truthy(await do_after(attacker, delay: 3 * SECONDS, target: source)))
         {
-            source.balloon_alert(attacker, "must stay still!");
+            source.balloon_alert(attacker, I18n.T(Tx.must_stay_still));
             return;
         }
         await item.forceMove(source);

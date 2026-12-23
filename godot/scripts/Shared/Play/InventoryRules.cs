@@ -459,10 +459,10 @@ public static class InventoryRules
         List<ContextHint> shown = RadialModel.WheelHints(hints).ToList();
         foreach (ContextHint hint in shown)
             if (hint.Action == ContextHintAction.Extra)
-                entries.Add(new RadialEntry(RadialKind.Extra, hint.Label, Icon: ActionPicture(actions, screen, hint.Label)));
+                entries.Add(new RadialEntry(RadialKind.Extra, hint.Label, Icon: ActionPicture(actions, screen, hint.Label), Shown: RadialEntry.ShownOf(hints, hint.Label)));
         foreach (ContextHint hint in shown)
             if (hint.Action == ContextHintAction.Click)
-                entries.Add(new RadialEntry(RadialKind.Hint, hint.Label, hint.Button, hint.Modifiers));
+                entries.Add(new RadialEntry(RadialKind.Hint, hint.Label, hint.Button, hint.Modifiers, Shown: RadialEntry.ShownOf(hints, hint.Label)));
         if (inActiveHand)
             entries.Add(new RadialEntry(RadialKind.UseInHand, Tx.use_in_hand.Text));
         if (CanChooseDepartments(item, screen, radioPrefixes))

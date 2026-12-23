@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_chameleon__chameleon_outfit;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class datum_action_chameleon_outfit : datum_action
     {
         if (Dm.length(saved_paths) == 0)
         {
-            owner.balloon_alert(user, "no outfit saved!");
+            owner.balloon_alert(user, I18n.T(Tx.no_outfit_saved));
             return;
         }
 
@@ -83,7 +84,7 @@ public partial class datum_action_chameleon_outfit : datum_action
         {
             if (Dm.equiv(custom_outfits[existing_outfit], saved_paths))
             {
-                owner.balloon_alert(user, "outfit already saved!");
+                owner.balloon_alert(user, I18n.T(Tx.outfit_already_saved));
                 return;
             }
         }
@@ -93,7 +94,7 @@ public partial class datum_action_chameleon_outfit : datum_action
 
         custom_outfits ??= Dm.list(); // LAZYSET
         custom_outfits[Dm.text("Custom Outfit #[]", next_custom_outfit)] = saved_paths;
-        owner.balloon_alert(user, Dm.text("outfit saved in slot []", next_custom_outfit));
+        owner.balloon_alert(user, I18n.T(Tx.outfit_saved_in_slot, next_custom_outfit));
         next_custom_outfit += 1;
     }
 

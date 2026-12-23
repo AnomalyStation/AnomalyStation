@@ -44,3 +44,23 @@ nanotrasen-20th-anniversary-shaker = юбилейный шейкер к 20-ле�
     .ins = юбилейным шейкером к 20-летию Нанотрейзен
     .pre = юбилейном шейкере к 20-летию Нанотрейзен
     .gender = male
+# machine draft
+custom-drinks-disabled = свои напитки отключены
+# machine draft
+invalid-drink-name = недопустимое название напитка!
+# machine draft
+invalid-drink-description = недопустимое описание напитка!
+# machine draft
+now-pouring-custom-drinks = теперь разливаются свои напитки
+# machine draft
+lid = { $a1 ->
+    [Close] Закрыть крышку
+    [Add] Закрыть крышку
+    [Remove] Снять крышку
+   *[Open] Открыть крышку
+ }
+# machine draft
+custom-drinks = { $a1 ->
+        [Disable] Отключить
+       *[Enable] Включить
+    } свои напитки

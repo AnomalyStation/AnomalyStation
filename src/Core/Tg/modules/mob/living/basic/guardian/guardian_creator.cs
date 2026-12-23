@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_creator;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,13 +64,13 @@ public partial class obj_item_guardian_creator : obj_item
         mob_living living_user = user as mob_living;
         if (isguardian(user) && !Dm.truthy(allow_guardian))
         {
-            balloon_alert(user, "can't do that!");
+            balloon_alert(user, I18n.T(Tx.cant_do_that));
             return null;
         }
         DmList guardians = living_user.get_all_linked_holoparasites();
         if (Dm.truthy(length(guardians)) && !Dm.truthy(allow_multiple))
         {
-            balloon_alert(user, "already have one!");
+            balloon_alert(user, I18n.T(Tx.already_have_one));
             return null;
         }
         if (Dm.truthy(IS_CHANGELING(user)) && !Dm.truthy(allow_changeling))
@@ -159,7 +160,7 @@ public partial class obj_item_guardian_creator : obj_item
         DmList guardians = user.get_all_linked_holoparasites();
         if (Dm.truthy(length(guardians)) && !Dm.truthy(allow_multiple))
         {
-            balloon_alert(user, "already got one!");
+            balloon_alert(user, I18n.T(Tx.already_got_one));
             used = FALSE;
             return null;
         }

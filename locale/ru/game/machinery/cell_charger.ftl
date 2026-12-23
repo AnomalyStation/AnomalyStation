@@ -7,7 +7,7 @@ no-cell = нет батареи
 # machine draft
 current-charge = Текущий заряд: { $a1 }%.
 # machine draft
-the-status-display-reads-charging-power = Дисплей статуса показывает: зарядка мощности: <b>{ $a1 }</b>.
+the-status-display-reads-charging-power = Дисплей состояния показывает: зарядка мощности: <b>{ $a1 }</b>.
 # machine draft
 is-broken = { CAPITALIZE(CASE($a1, "nom")) } сломан{ GENDER($a1) ->
        *[male] {""}

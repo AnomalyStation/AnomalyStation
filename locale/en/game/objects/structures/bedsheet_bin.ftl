@@ -19,3 +19,7 @@ you-hide-among-the-sheets = You hide { $a1 } among the sheets.
 you-take-out-of = You take { $a1 } out of { $a2 }.
 falls-out-of = { $a1 } falls out of { $a2 }!
 you-telekinetically-remove-from = You telekinetically remove { $a1 } from { $a2 }.
+take-bedsheet = Take bedsheet
+put-in = Put in
+disassemble = Disassemble
+hide-item-in = Hide item in

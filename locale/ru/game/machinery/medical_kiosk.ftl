@@ -125,3 +125,17 @@ brain-damage-detected = Обнаружено повреждение мозга.
 mild-brain-damage-detected = Обнаружено лёгкое повреждение мозга.
 # machine draft
 patient-levels-are-currently-reading = { $a1 }: уровень у пациента сейчас { $a2 }%.{ $a3 }{ $a4 }
+# machine draft
+close-panel = Закрыть панель
+# machine draft
+deconstruct = Разобрать
+# machine draft
+open-panel = Открыть панель
+# machine draft
+secure = Закрепить
+# machine draft
+unsecure = Открепить
+# machine draft
+pick-up-scanner-wand = Взять сканер
+# machine draft
+return-the-scanner-wand = Вернуть сканер

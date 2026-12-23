@@ -6,3 +6,4 @@ its-activation-threshold-can-be-changed = Its activation threshold can be change
 hand = hand
 its-connections-can-be-changed-with-a = Its connections can be changed with a { $a1 }.
 screwdriver = screwdriver
+reset-connections = Reset connections

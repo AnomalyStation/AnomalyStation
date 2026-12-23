@@ -188,8 +188,8 @@ public partial class obj_item_food_bread : obj_item_food
     {
         if (slice_type != null)
         {
-            await AddElement(typeof(datum_element_processable), TOOL_KNIFE, slice_type, yield, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
-            await AddElement(typeof(datum_element_processable), TOOL_SAW, slice_type, yield, 4 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"));
+            await AddElement(typeof(datum_element_processable), TOOL_KNIFE, slice_type, yield, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+            await AddElement(typeof(datum_element_processable), TOOL_SAW, slice_type, yield, 4 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)));
         }
     }
 }

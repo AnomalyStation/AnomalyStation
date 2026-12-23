@@ -62,22 +62,22 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.truthy(anchored) && held_item is obj_item_circuitboard_computer)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Install board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unweld frame";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld_frame);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Disassemble frame";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disassemble_frame);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -85,12 +85,12 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Pry out board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pry_out_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Secure board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.secure_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -98,12 +98,12 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unsecure board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unsecure_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (held_item is obj_item_stack_cable_coil)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Install cable";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_cable);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -111,12 +111,12 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Cut out cable";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_out_cable);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (held_item is obj_item_stack_sheet_glass)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Install panel";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_panel);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -124,12 +124,12 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Pry out glass";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pry_out_glass);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Complete frame";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.complete_frame);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }

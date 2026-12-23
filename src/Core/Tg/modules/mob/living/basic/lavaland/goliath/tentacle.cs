@@ -88,7 +88,7 @@ public partial class obj_effect_goliath_tentacle : obj_effect
             obj_item_restraints_legcuffs_goliath_tentacle trap = Dm.@new(trap_type, loc, victim, this) as obj_item_restraints_legcuffs_goliath_tentacle;
             if (QDELETED(trap))
                 continue;
-            balloon_alert(victim, "grabbed");
+            balloon_alert(victim, I18n.T(Tx.grabbed));
             visible_message(span_danger(I18n.T(Tx.grabs_hold_of, this, victim)));
             await victim.apply_damage(rand(min_damage, max_damage), BRUTE, pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG), wound_bonus: CANT_WOUND);
             trapped_mobs = TRUE;
@@ -256,7 +256,7 @@ public partial class obj_item_restraints_legcuffs_goliath_tentacle : obj_item_re
 
         if (!Dm.truthy(await user.can_perform_action(nearest_turf)))
         {
-            nearest_turf.balloon_alert(user, "cannot reach!");
+            nearest_turf.balloon_alert(user, I18n.T(Tx.cannot_reach));
             return;
         }
 

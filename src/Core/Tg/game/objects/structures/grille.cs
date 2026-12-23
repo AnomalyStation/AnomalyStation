@@ -71,12 +71,12 @@ public partial class obj_structure_grille : obj_structure
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unanchor" : "Anchor";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unanchor) : I18n.T(Tx.anchor);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

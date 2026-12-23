@@ -16,3 +16,16 @@ synthetic = { WORD($a2) } (синтетика, { WORD($a1) })
 the-status-display-reads-storing-up-to = Дисплей состояния показывает: хранение до <b>{ $a1 }u</b> реагентов.<br>Расход реагентов: <b>{ $a2 }%</b>.
 # machine draft
 the-limb-grower-is-busy-please-wait = Выращиватель конечностей занят. Дождитесь завершения предыдущей операции.
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+load-limb-designs = Загрузить схемы конечностей

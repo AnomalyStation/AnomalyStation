@@ -36,14 +36,14 @@ public partial class obj_structure_table_frame : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (isstack(held_item) && Dm.truthy(get_table_type(held_item as obj_item_stack)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Construct table";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.construct_table);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

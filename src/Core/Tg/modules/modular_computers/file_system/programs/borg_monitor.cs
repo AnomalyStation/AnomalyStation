@@ -50,7 +50,7 @@ public partial class datum_computer_file_program_borg_monitor : datum_computer_f
             username = Dm.text("user []", stored_card.registered_name);
         to_chat(borgo, span_userdanger(I18n.T(Tx.request_received_from_for_the_system_log, username))); //Damning evidence may be contained, so warn the borg
         await borgo.logevent(Dm.text("File request by []: /var/logs/syslog", username));
-        borgo.balloon_alert(user, "downloading logs");
+        borgo.balloon_alert(user, I18n.T(Tx.downloading_logs));
         return TRUE;
     }
 

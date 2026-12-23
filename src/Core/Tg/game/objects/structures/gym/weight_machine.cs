@@ -269,6 +269,6 @@ public sealed partial class TgState
 
     // tg: code/game/objects/structures/gym/weight_machine.dm:58  /obj/structure/weightmachine/Initialize's var/static/list/tool_behaviors
     internal DmList obj_structure_weightmachine__Initialize__tool_behaviors = Dm.list(
-        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, "Deconstruct"))),
-        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, "Anchor"))));
+        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.deconstruct)))),
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.anchor)))));
 }

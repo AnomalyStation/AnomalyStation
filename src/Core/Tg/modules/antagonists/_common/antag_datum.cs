@@ -674,7 +674,7 @@ public partial class datum_antagonist : datum
         mob_living owner_mob = owner.current as mob_living;
         if (!Dm.truthy(force) && !Dm.truthy(can_assign_self_objectives))
         {
-            owner_mob.balloon_alert(owner_mob, "can't do that!");
+            owner_mob.balloon_alert(owner_mob, I18n.T(Tx.cant_do_that));
             return FALSE;
         }
         object custom_objective_text = await tgui_input_text(

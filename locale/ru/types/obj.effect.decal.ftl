@@ -185,12 +185,12 @@ obj-effect-decal-cleanable-blood-xeno = лужа кислоты
     .pre = луже кислоты
     .gender = female
 # machine draft
-obj-effect-decal-cleanable-brimdust = Серная пыль
-    .gen = Серной пыли
-    .dat = Серной пыли
-    .acc = Серную пыль
-    .ins = Серной пылью
-    .pre = Серной пыли
+obj-effect-decal-cleanable-brimdust = серная пыль
+    .gen = серной пыли
+    .dat = серной пыли
+    .acc = серную пыль
+    .ins = серной пылью
+    .pre = серной пыли
     .gender = female
 # machine draft
 obj-effect-decal-cleanable-can_bits = измельчённая банка
@@ -231,12 +231,12 @@ obj-effect-decal-cleanable-concrete_dust = бетонная пыль
     .pre = бетонной пыли
     .gender = female
 # machine draft
-obj-effect-decal-cleanable-confetti = Конфетти
-    .gen = Конфетти
-    .dat = Конфетти
-    .acc = Конфетти
-    .ins = Конфетти
-    .pre = Конфетти
+obj-effect-decal-cleanable-confetti = конфетти
+    .gen = конфетти
+    .dat = конфетти
+    .acc = конфетти
+    .ins = конфетти
+    .pre = конфетти
     .gender = neuter
 # BandaStation: code/game/objects/effects/decals/cleanable/mess.dm
 obj-effect-decal-cleanable-confetti--desc = Крошечные кусочки цветной бумаги, разбросанные повсюду на радость уборщику!
@@ -291,12 +291,12 @@ obj-effect-decal-cleanable-dirt = грязь
 # BandaStation: code/game/objects/effects/decals/cleanable/mess.dm
 obj-effect-decal-cleanable-dirt--desc = Кто-то должен это убрать.
 # machine draft
-obj-effect-decal-cleanable-dirt-dust = Пыль
-    .gen = Пыли
-    .dat = Пыли
-    .acc = Пыль
-    .ins = Пылью
-    .pre = Пыли
+obj-effect-decal-cleanable-dirt-dust = пыль
+    .gen = пыли
+    .dat = пыли
+    .acc = пыль
+    .ins = пылью
+    .pre = пыли
     .gender = female
 # BandaStation: code/game/objects/effects/decals/cleanable/mess.dm
 obj-effect-decal-cleanable-dirt-dust--desc = Пол покрыт тонким слоем пыли.
@@ -309,12 +309,12 @@ obj-effect-decal-cleanable-food-egg_smudge = разбитое яйцо
     .pre = разбитом яйце
     .gender = neuter
 # machine draft
-obj-effect-decal-cleanable-food-flour = Мука
-    .gen = Муки
-    .dat = Муке
-    .acc = Муку
-    .ins = Мукой
-    .pre = Муке
+obj-effect-decal-cleanable-food-flour = мука
+    .gen = муки
+    .dat = муке
+    .acc = муку
+    .ins = мукой
+    .pre = муке
     .gender = female
 # machine draft
 obj-effect-decal-cleanable-food-pie_smudge = размазанный пирог

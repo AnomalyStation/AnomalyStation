@@ -166,7 +166,7 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
         if (tool is obj_item_multitool I)
         {
             I.set_buffer(this);
-            balloon_alert(user, "saved to multitool buffer");
+            balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
             return TRUE;
         }
         return null;

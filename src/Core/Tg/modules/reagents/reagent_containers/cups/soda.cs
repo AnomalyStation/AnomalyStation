@@ -351,7 +351,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
     {
         if (fuse_timer != null)
         {
-            balloon_alert(user, "the fuse is on fire!");
+            balloon_alert(user, I18n.T(Tx.the_fuse_is_on_fire));
             return null;
         }
         if (!Dm.truthy(is_drainable()))

@@ -333,7 +333,7 @@ public partial class obj_item_multitool_ai_detect : obj_item_multitool
             return;
         if (static_scan_cd > Dm.world.time) // COOLDOWN_FINISHED, inline
         {
-            balloon_alert(user, "recharging!");
+            balloon_alert(user, I18n.T(Tx.recharging));
             return;
         }
         cleanup_static();
@@ -359,7 +359,7 @@ public partial class obj_item_multitool_ai_detect : obj_item_multitool
         }
         Dm.combine(user.client.images, new_images);
         static_viewer = WEAKREF(user.client) as datum_weakref;
-        balloon_alert(user, "nearby unseen spots shown");
+        balloon_alert(user, I18n.T(Tx.nearby_unseen_spots_shown));
         static_disappear_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(cleanup_static)), 8 * SECONDS, TIMER_STOPPABLE, file: "code/game/objects/items/devices/multitool.dm", line: 295);
         static_scan_cd = Dm.world.time + 4 * SECONDS; // COOLDOWN_START, inline
     }

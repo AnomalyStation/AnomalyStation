@@ -10,3 +10,5 @@ you-begin-wielding-like-a-sword-with = Вы начинаете держать { 
 no-longer-holds-like-a-sword = { CAPITALIZE(CASE($a1, "nom")) } больше не держит { CASE($a2, "acc") } как меч!
 # machine draft
 you-go-back-to-holding-normally = Вы снова держите { CASE($a1, "acc") } как обычно.
+# machine draft
+slice = Нарезать

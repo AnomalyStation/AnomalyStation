@@ -43,9 +43,9 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? "Close" : "Open";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? I18n.T(Tx.close) : I18n.T(Tx.open);
             if (stored_extinguisher != null)
-                context[SCREENTIP_CONTEXT_LMB] = "Take extinguisher"; //Yes, this shows whether or not it's open! Extinguishers are taken immediately on LMB click when closed
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.take_extinguisher); //Yes, this shows whether or not it's open! Extinguishers are taken immediately on LMB click when closed
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -54,12 +54,12 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Disassemble cabinet";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disassemble_cabinet);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_extinguisher)) && Dm.truthy(opened))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert extinguisher";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_extinguisher);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

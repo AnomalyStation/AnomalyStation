@@ -18,3 +18,4 @@ color-layer-copied = color/layer copied
 cant-build-on-layer = can't build on layer { $a1 }!
 turn-off-multi-layer = turn off multi layer!
 set-pipe-layer-to = set pipe layer to { $a1 }
+copy-piping-color-and-layer = Copy piping color and layer

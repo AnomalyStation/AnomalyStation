@@ -19,3 +19,6 @@ struggles-to-break-free-from = { $a1 } struggles to break free from { $a2 }!
 you-struggle-to-break-free-from-exacerba = You struggle to break free from { $a1 }, exacerbating your wounds! (Stay still for two minutes.)
 you-hear-a-wet-squishing-noise = You hear a wet squishing noise..
 you-fail-to-free-yourself = You fail to free yourself!
+deconstruct = Deconstruct
+bolt-down-frame = Bolt Down Frame
+remove-spikes = Remove Spikes

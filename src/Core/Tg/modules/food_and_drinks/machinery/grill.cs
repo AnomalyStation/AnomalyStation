@@ -87,27 +87,27 @@ public partial class obj_machinery_grill : obj_machinery
 
         if (held_item is obj_item_stack_sheet_mineral_coal || held_item is obj_item_stack_sheet_mineral_wood)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add fuel";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_fuel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()) && Dm.truthy(((datum_reagents)held_item.reagents).total_volume))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add fuel";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_fuel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (IS_EDIBLE(held_item) && !HAS_TRAIT(held_item, TRAIT_NODROP))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add item";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (!Dm.truthy(anchored) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

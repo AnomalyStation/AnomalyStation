@@ -1,10 +1,10 @@
 # machine draft
-obj-machinery-atmospherics-pipe-bridge_pipe = Мостовая труба
-    .gen = Мостовой трубы
-    .dat = Мостовой трубе
-    .acc = Мостовую трубу
-    .ins = Мостовой трубой
-    .pre = Мостовой трубе
+obj-machinery-atmospherics-pipe-bridge_pipe = мостовая труба
+    .gen = мостовой трубы
+    .dat = мостовой трубе
+    .acc = мостовую трубу
+    .ins = мостовой трубой
+    .pre = мостовой трубе
     .gender = female
 # machine draft
 obj-machinery-atmospherics-pipe-bridge_pipe-scrubbers = труба скрубберов

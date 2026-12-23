@@ -28,3 +28,9 @@ rips-in-a-single-decisive-motion = { CAPITALIZE(CASE($a1, "nom")) } разрыв
 booby-trap-poster = Плакат-ловушка
 # machine draft
 you-can-booby-trap-the-poster-by = Постер можно заминировать, применив к нему осколок стекла до того, как повесите.
+# machine draft
+rip-up-poster = Сорвать плакат
+# machine draft
+clean-up-remnants = Убрать обрывки
+# machine draft
+take-down-poster = Снять плакат

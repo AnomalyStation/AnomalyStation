@@ -117,7 +117,7 @@ public partial class obj_item_food_grown_melonlike : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/melon.dm:20
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, slice_type, 5, 20, Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, slice_type, 5, 20, Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/hydroponics/grown/melon.dm:23

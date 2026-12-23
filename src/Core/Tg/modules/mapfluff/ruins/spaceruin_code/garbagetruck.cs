@@ -48,7 +48,7 @@ public partial class obj_item_eyesnatcher : obj_item
             return null;
 
         to_chat(target, span_userdanger(I18n.T(Tx.you_feel_something_forcing_its_way_into)));
-        balloon_alert(user, "applying pressure...");
+        balloon_alert(user, I18n.T(Tx.applying_pressure));
         if (!Dm.truthy(await do_after(user, eye_snatch_enthusiasm, target: target, extra_checks: Dm.@new<datum_callback>(this, nameof(eyeballs_exist), eyeballies, head, target))))
             return null;
 

@@ -208,3 +208,11 @@ the = { $a1 ->
        *[other] Большая шишка всех заблудших тварей
     }»
     .gender = male
+# machine draft
+already-dead = уже мертво!
+# machine draft
+one-of-your-soldiers = это ваш солдат!
+# machine draft
+licked = облизано
+# machine draft
+you-feel-full = вы сыты!

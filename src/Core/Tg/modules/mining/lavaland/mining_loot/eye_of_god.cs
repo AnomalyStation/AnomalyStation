@@ -73,13 +73,13 @@ public partial class datum_action_cooldown_spell_pointed_scan : datum_action_coo
     {
         if (!isliving(cast_on))
         {
-            owner.balloon_alert(owner, "not a valid target!");
+            owner.balloon_alert(owner, I18n.T(Tx.not_a_valid_target));
             return FALSE;
         }
         mob_living living_cast_on = cast_on as mob_living;
         if (living_cast_on.stat == DEAD)
         {
-            owner.balloon_alert(owner, "target is dead!");
+            owner.balloon_alert(owner, I18n.T(Tx.target_is_dead));
             return FALSE;
         }
 
@@ -118,7 +118,7 @@ public partial class datum_action_cooldown_spell_pointed_scan : datum_action_coo
         healthscan(living_owner, living_scanned, SCANNER_VERBOSE, SCANPOWER_ADVANCED);
 
         owner.playsound_local(get_turf(owner), Dm.resource("sound/effects/magic/smoke.ogg"), 50, TRUE);
-        owner.balloon_alert(owner, Dm.text("[] scanned", living_scanned));
+        owner.balloon_alert(owner, I18n.T(Tx.scanned, living_scanned));
         _addtimer(Dm.@new<datum_callback>(this, nameof(send_cooldown_end_message)), Dm.num(cooldown_time), file: "code/modules/mining/lavaland/mining_loot/eye_of_god.dm", line: 95);
         return dot;
     }
@@ -126,7 +126,7 @@ public partial class datum_action_cooldown_spell_pointed_scan : datum_action_coo
     // tg: code/modules/mining/lavaland/mining_loot/eye_of_god.dm:95
     public virtual void send_cooldown_end_message()
     {
-        owner?.balloon_alert(owner, "scan recharged");
+        owner?.balloon_alert(owner, I18n.T(Tx.scan_recharged));
     }
 }
 

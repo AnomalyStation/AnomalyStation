@@ -55,7 +55,7 @@ public partial class datum_pet_command_breed_gutlunch : datum_pet_command_breed
     {
         if (GLOB.gutlunch_count >= MAXIMUM_GUTLUNCH_POP)
         {
-            parent.balloon_alert_to_viewers("can't reproduce anymore!");
+            parent.balloon_alert_to_viewers(I18n.T(Tx.cant_reproduce_anymore));
             return FALSE;
         }
         return await base.set_command_target(parent, target);

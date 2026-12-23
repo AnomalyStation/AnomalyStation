@@ -265,7 +265,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL) && shots_before_degradation < max_shots_before_degradation)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Reset System";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.reset_system);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -329,7 +329,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
         projectile_damage_multiplier = emagged_projectile_damage_multiplier;
-        balloon_alert(user, "heat distribution systems deactivated");
+        balloon_alert(user, I18n.T(Tx.heat_distribution_systems_deactivated));
         return TRUE;
     }
 
@@ -338,7 +338,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
     {
         if (!Dm.truthy(await tool.use_tool(this, user, 20 * SECONDS, volume: 50)))
         {
-            balloon_alert(user, "interrupted!");
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -348,7 +348,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
         projectile_speed_multiplier = Dm.initial(this, (obj_item_gun p) => p.projectile_speed_multiplier);
         fire_delay = Dm.initial(this, (obj_item_gun p) => p.fire_delay);
         update_appearance();
-        balloon_alert(user, "system reset");
+        balloon_alert(user, I18n.T(Tx.system_reset));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -360,7 +360,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
         bonus_spread ??= 0;
         if (chambered?.loaded_projectile != null && prob(75) && (Dm.truthy(emp_malfunction) || degradation_stage == degradation_stage_max))
         {
-            balloon_alert_to_hearers("*click*");
+            balloon_alert_to_hearers(I18n.T(Tx.click));
             playsound(this, dry_fire_sound, dry_fire_sound_volume, TRUE);
             return null;
         }
@@ -429,7 +429,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:522
     public virtual void perform_extreme_malfunction(mob_living user = null)
     {
-        balloon_alert(user, "gun is exploding, throw it!");
+        balloon_alert(user, I18n.T(Tx.gun_is_exploding_throw_it));
         explosion_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(fucking_explodes_you)), 5 * SECONDS, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/modules/projectiles/guns/ballistic/automatic.dm", line: 527);
         playsound(this, Dm.resource("sound/items/weapons/gun/general/empty_alarm.ogg"), 50, FALSE);
     }

@@ -12,3 +12,8 @@ mounted-on-it-with-a-few-screws = держится на нескольких <b>
 permanently-mounted-on-it = не снимается
 # BandaStation: code/datums/components/seclight_attachable.dm
 it-has-a-mounting-point-for-a = Имеется крепление для <b>фонарика</b>.
+# machine draft
+toggled = { $a1 }: { $a2 ->
+        [on] включено
+       *[off] выключено
+    }

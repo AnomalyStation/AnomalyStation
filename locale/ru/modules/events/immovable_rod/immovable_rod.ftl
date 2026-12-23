@@ -25,3 +25,7 @@ of-sentient-slaying = { CAPITALIZE(CASE($a1, "nom")) } разумоубийст�
 suplexes-into-the-ground = { CAPITALIZE(CASE($a1, "nom")) } бросает { CASE($a2, "acc") } на землю суплексом!
 # machine draft
 as-you-suplex-into-the-ground-your = Когда вы делаете суплекс { CASE($a1, "acc") } в землю, ваше тело наполняется силой!
+# machine draft
+what-the-fuck-was-that = Что это, блядь, было?!
+# machine draft
+general-alert = Общая тревога

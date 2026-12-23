@@ -509,12 +509,12 @@ datum-ai_laws-nutimov = Орехозимов
 # BandaStation
 datum-ai_laws-overlord = Повелитель
 # machine draft
-datum-ai_laws-pai = Директивы пИИ
-    .gen = Директив пИИ
-    .dat = Директивам пИИ
-    .acc = Директивы пИИ
-    .ins = Директивами пИИ
-    .pre = Директивах пИИ
+datum-ai_laws-pai = директивы пИИ
+    .gen = директив пИИ
+    .dat = директивам пИИ
+    .acc = директивы пИИ
+    .ins = директивами пИИ
+    .pre = директивах пИИ
     .gender = plural
 # BandaStation
 datum-ai_laws-painter = Художник и его холст
@@ -3630,12 +3630,12 @@ datum-fantasy_affix-vampiric = вампирский
     .pre = вампирском
     .gender = male
 # machine draft
-datum-fantasy_affix-windseeker = Искателя ветра
-    .gen = Искателя ветра
-    .dat = Искателя ветра
-    .acc = Искателя ветра
-    .ins = Искателя ветра
-    .pre = Искателя ветра
+datum-fantasy_affix-windseeker = искателя ветра
+    .gen = искателя ветра
+    .dat = искателя ветра
+    .acc = искателя ветра
+    .ins = искателя ветра
+    .pre = искателя ветра
     .gender = male
 # machine draft
 datum-fish_trait-amphibious = Земноводный
@@ -5836,12 +5836,12 @@ datum-manipulator_task-cargo-interact = взаимодействие
     .pre = взаимодействии
     .gender = neuter
 # machine draft
-datum-manipulator_task-cargo-move = Движение
-    .gen = Движения
-    .dat = Движению
-    .acc = Движение
-    .ins = Движением
-    .pre = Движении
+datum-manipulator_task-cargo-move = движение
+    .gen = движения
+    .dat = движению
+    .acc = движение
+    .ins = движением
+    .pre = движении
     .gender = neuter
 # machine draft
 datum-manipulator_task-cargo-pickup = подбор
@@ -6594,12 +6594,12 @@ datum-mod_theme-medical = медицинский отдел
     .pre = медицинском отделе
     .gender = male
 # machine draft
-datum-mod_theme-mining = Добыча
-    .gen = Добычи
-    .dat = Добыче
-    .acc = Добычу
-    .ins = Добычей
-    .pre = Добыче
+datum-mod_theme-mining = добыча
+    .gen = добычи
+    .dat = добыче
+    .acc = добычу
+    .ins = добычей
+    .pre = добыче
     .gender = female
 # machine draft
 datum-mod_theme-ninja = ниндзя
@@ -6634,12 +6634,12 @@ datum-mod_theme-rescue = спасательный
     .pre = спасательном
     .gender = male
 # machine draft
-datum-mod_theme-research = Исследования
-    .gen = Исследований
-    .dat = Исследованиям
-    .acc = Исследования
-    .ins = Исследованиями
-    .pre = Исследованиях
+datum-mod_theme-research = исследования
+    .gen = исследований
+    .dat = исследованиям
+    .acc = исследования
+    .ins = исследованиями
+    .pre = исследованиях
     .gender = plural
 # machine draft
 datum-mod_theme-responsory = ответный
@@ -7204,12 +7204,12 @@ datum-pirate_gang-skeletons = Пираты-скелеты
     .pre = Пиратах-скелетах
     .gender = plural
 # machine draft
-datum-pod_style = Грузовая капсула
-    .gen = Грузовой капсулы
-    .dat = Грузовой капсуле
-    .acc = Грузовую капсулу
-    .ins = Грузовой капсулой
-    .pre = Грузовой капсуле
+datum-pod_style = грузовая капсула
+    .gen = грузовой капсулы
+    .dat = грузовой капсуле
+    .acc = грузовую капсулу
+    .ins = грузовой капсулой
+    .pre = грузовой капсуле
     .gender = female
 # machine draft
 datum-pod_style-advanced = блюспейс-капсула снабжения
@@ -9511,12 +9511,12 @@ datum-team-xeno-captive = Пленные пришельцы
     .pre = Пленных пришельцах
     .gender = plural
 # machine draft
-datum-tgs_chat_command-validated-adminwho = Кто из админов
-    .gen = Кто из админов
-    .dat = Кто из админов
-    .acc = Кто из админов
-    .ins = Кто из админов
-    .pre = Кто из админов
+datum-tgs_chat_command-validated-adminwho = кто из админов
+    .gen = кто из админов
+    .dat = кто из админов
+    .acc = кто из админов
+    .ins = кто из админов
+    .pre = кто из админов
     .gender = male
 # machine draft
 datum-uplink_category-ammo = Боеприпасы
@@ -9719,12 +9719,12 @@ datum-venue-bar = бар
     .pre = баре
     .gender = male
 # machine draft
-datum-venue-restaurant = Ресторан
-    .gen = Ресторана
-    .dat = Ресторану
-    .acc = Ресторан
-    .ins = Рестораном
-    .pre = Ресторане
+datum-venue-restaurant = ресторан
+    .gen = ресторана
+    .dat = ресторану
+    .acc = ресторан
+    .ins = рестораном
+    .pre = ресторане
     .gender = male
 # machine draft
 datum-vote-custom_vote = Пользовательский

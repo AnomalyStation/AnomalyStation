@@ -238,3 +238,5 @@ glowstick = ХИС
     .ins = ХИСом
     .pre = ХИСе
     .gender = male
+# machine draft
+toggle-light = Включить или выключить свет

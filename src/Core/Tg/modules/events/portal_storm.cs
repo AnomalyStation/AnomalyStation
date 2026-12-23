@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_portal_storm;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class datum_round_event_portal_storm : datum_round_event
     {
         sound_to_playing_players("sound/effects/magic/lightning_chargeup.ogg");
         await sleep(8 * SECONDS);
-        priority_announce(Dm.text("Massive bluespace anomaly detected en route to []. Brace for impact.", station_name()));
+        priority_announce(I18n.T(Tx.massive_bluespace_anomaly_detected_en_ro, station_name()));
         await sleep(2 * SECONDS);
         sound_to_playing_players("sound/effects/magic/lightningbolt.ogg");
     }

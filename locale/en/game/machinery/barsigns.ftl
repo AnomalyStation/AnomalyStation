@@ -1,1 +1,12 @@
 text = { $a1 } ({ $a2 })
+access-denied = access denied!
+controls-are-unresponsive = controls are unresponsive!
+panel-opened = panel opened
+panel-closed = panel closed
+open-the-panel-first = open the panel first!
+sign-registered = sign registered
+doesnt-need-repairs = doesn't need repairs!
+need-two-cables = need two cables!
+repaired = repaired
+illegal-barsign-loaded = illegal barsign loaded
+needs-more-support = needs more support!

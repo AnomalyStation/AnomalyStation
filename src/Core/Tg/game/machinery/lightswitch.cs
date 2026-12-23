@@ -50,12 +50,12 @@ public partial class obj_machinery_light_switch : obj_machinery
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(the_area.lightswitch) ? "Flick off" : "Flick on";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(the_area.lightswitch) ? I18n.T(Tx.flick_off) : I18n.T(Tx.flick_on);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

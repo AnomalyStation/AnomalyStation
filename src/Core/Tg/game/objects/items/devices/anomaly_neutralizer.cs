@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_anomaly_neutralizer;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,14 +24,14 @@ public partial class obj_item_anomaly_neutralizer : obj_item
         // Primarily used to delete and neutralize anomalies.
         Waiting.NoSleep(AddComponent(typeof(datum_component_effect_remover),
             Dm.named("success_feedback", "You neutralize %THEEFFECT with %THEWEAPON, frying its circuitry in the process."),
-            Dm.named("tip_text", "Neutralize anomaly"),
+            Dm.named("tip_text", I18n.T(Tx.neutralize_anomaly)),
             Dm.named("on_clear_callback", Dm.@new<datum_callback>(this, nameof(on_anomaly_neutralized))),
             Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_anomaly)))));
 
         // Can also be used to delete drained heretic influences, to stop fools from losing arms.
         Waiting.NoSleep(AddComponent(typeof(datum_component_effect_remover),
             Dm.named("success_feedback", "You close %THEEFFECT with %THEWEAPON, frying its circuitry in the process."),
-            Dm.named("tip_text", "Close rift"),
+            Dm.named("tip_text", I18n.T(Tx.close_rift)),
             Dm.named("on_clear_callback", Dm.@new<datum_callback>(this, nameof(on_use))),
             Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_visible_heretic_influence)))));
         return dot;

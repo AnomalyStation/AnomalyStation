@@ -36,19 +36,19 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
         object locked = is_locked(user);
         if (held_item is obj_item_card_emag)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Short Out Locking Mechanisms";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.short_out_locking_mechanisms);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (!Dm.truthy(locked) && held_item?.GetID() is obj_item_usb_cable)
-            context[SCREENTIP_CONTEXT_LMB] = "Connect USB Cable";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.connect_usb_cable);
         else if (!Dm.truthy(locked) && held_item?.GetID() is obj_item_card_id)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(registered_owner) ? "Remove ID Lock" : "Lock To ID";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(registered_owner) ? I18n.T(Tx.remove_id_lock) : I18n.T(Tx.lock_to_id);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (!Dm.truthy(locked))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Set Sign Color";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.set_sign_color);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

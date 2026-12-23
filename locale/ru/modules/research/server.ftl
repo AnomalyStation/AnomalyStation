@@ -50,3 +50,17 @@ text = { $a1 } { $a2 }
     .ins = { CASE($a1, "ins") } { $a2 }
     .pre = { CASE($a1, "pre") } { $a2 }
     .gender = { GENDER($a1) }
+# BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
+saved-to-multitool-buffer = сохранён в буффер мультитула
+# machine draft
+you-cant-find-an-obvious-maintenance-hat = не найти техлюк!
+# machine draft
+you-cant-find-a-place-to-insert = не найти, куда вставить!
+# machine draft
+you-werent-trained-to-install-this = вас не учили это устанавливать!
+# machine draft
+the-hdd-housing-is-completely-broken-it = отсек жёсткого диска разбит, не влезет!
+# machine draft
+the-hdd-housing-is-completely-broken-and = отсек диска разбит, все провода перерезаны!
+# machine draft
+the-inside-is-scorched-and-all-the = внутри всё обуглено, провода сгорели!

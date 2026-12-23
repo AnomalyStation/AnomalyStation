@@ -12,3 +12,5 @@ full-crew-only-your-jobs-necessities = полный экипаж, добавле
 skeleton-crew-additional-access-may = минимальный экипаж, мог быть добавлен дополнительный доступ
 # machine draft
 prefix-your-message-with-h-to-speak = <b>Начните сообщение с :h, чтобы говорить по радиоканалу своего отдела. Остальные префиксы смотрите на своей гарнитуре.</b>
+# machine draft
+due-to-extreme-staffing-shortages-newly = Из-за острой нехватки персонала на палубе новый исполняющий обязанности капитана: { $a1 }!

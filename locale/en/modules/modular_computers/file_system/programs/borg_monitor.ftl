@@ -4,3 +4,4 @@ error-could-not-open-a-connection-to = Error -- Could not open a connection to u
 message-from = Message from { $a1 } -- "{ $a2 }"
 message-sent-to = Message sent to { $a1 }: { $a2 }
 message-from-to = Message from { $a1 } to { $a2 } -- "{ $a3 }"
+downloading-logs = downloading logs

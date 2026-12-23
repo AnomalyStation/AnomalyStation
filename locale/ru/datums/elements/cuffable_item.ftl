@@ -17,3 +17,5 @@ cuffing-item = сковывание предмета...
 item-cuffed-to-wrist = предмет прикован к запястью
 # machine draft
 couldnt-cuff-to-wrist = не удалось заковать в наручники за запястье!
+# machine draft
+cuff-to-your-wrist = Приковать к своему запястью

@@ -18,3 +18,9 @@ is-stuck-to-your-hand-you-cannot = { CAPITALIZE(CASE($a1, "nom")) } прилип
 you-place-inside = Вы помещаете { CASE($a1, "acc") } внутрь { CASE($a2, "gen") }.
 # machine draft
 destructive-analysis-failed = Разрушающий анализ не удался!
+# machine draft
+already-busy = уже занято!
+# machine draft
+insert-item = Вставить предмет
+# machine draft
+remove-item = Вынуть предмет

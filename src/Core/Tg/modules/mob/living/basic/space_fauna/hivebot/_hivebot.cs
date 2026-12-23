@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_hivebot__hivebot;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class mob_living_basic_hivebot_mechanic : mob_living_basic_hivebo
         }
         if (repair_cooldown > world.time) // !COOLDOWN_FINISHED
         {
-            balloon_alert(this, "recharging!");
+            balloon_alert(this, I18n.T(Tx.recharging));
             return;
         }
         Waiting.NoSleep(fixable.repair_damage(Dm.num(fixable.max_integrity) - Dm.num(fixable.get_integrity())));
@@ -95,7 +96,7 @@ public partial class mob_living_basic_hivebot_mechanic : mob_living_basic_hivebo
         }
         if (repair_cooldown > world.time) // !COOLDOWN_FINISHED
         {
-            balloon_alert(this, "recharging!");
+            balloon_alert(this, I18n.T(Tx.recharging));
             return;
         }
         await bot_target.revive(HEAL_ALL);

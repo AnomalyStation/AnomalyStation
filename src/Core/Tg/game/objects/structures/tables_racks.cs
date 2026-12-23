@@ -53,7 +53,7 @@ public partial class obj_structure_table : obj_structure
         {
             Waiting.NoSleep(AddElement(
                 typeof(datum_element_contextual_screentip_bare_hands),
-                Dm.named("rmb_text", "Flip")));
+                Dm.named("rmb_text", I18n.T(Tx.flip))));
         }
 
         ADD_TRAIT(this, TRAIT_COMBAT_MODE_SKIP_INTERACTION, INNATE_TRAIT);
@@ -457,8 +457,8 @@ public partial class obj_structure_table : obj_structure
             obj_item_toy_cards_deck dealer_deck = (obj_item_toy_cards_deck)held_item;
             if (HAS_TRAIT(dealer_deck, TRAIT_WIELDED))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deal card";
-                context[SCREENTIP_CONTEXT_RMB] = "Deal card faceup";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deal_card);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deal_card_faceup);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -467,12 +467,12 @@ public partial class obj_structure_table : obj_structure
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.disassemble);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -828,7 +828,7 @@ public partial class obj_structure_table_reinforced : obj_structure_table
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(deconstruction_ready) ? "Strengthen" : "Weaken";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(deconstruction_ready) ? I18n.T(Tx.strengthen) : I18n.T(Tx.weaken);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -1030,7 +1030,7 @@ public partial class obj_structure_table_optable : obj_structure_table
         {
             if (breath_mask?.loc == this)
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Take mask";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.take_mask);
                 dot = Dm.bitor(dot, CONTEXTUAL_SCREENTIP_SET);
             }
             return dot;
@@ -1040,13 +1040,13 @@ public partial class obj_structure_table_optable : obj_structure_table
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Detach mask";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detach_mask);
                 dot = Dm.bitor(dot, CONTEXTUAL_SCREENTIP_SET);
             }
         }
         else if (held_item is obj_item_clothing_mask_breath)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Attach mask";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_mask);
             dot = Dm.bitor(dot, CONTEXTUAL_SCREENTIP_SET);
         }
 
@@ -1054,7 +1054,7 @@ public partial class obj_structure_table_optable : obj_structure_table
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Detach tank";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detach_tank);
                 dot = Dm.bitor(dot, CONTEXTUAL_SCREENTIP_SET);
             }
         }
@@ -1063,7 +1063,7 @@ public partial class obj_structure_table_optable : obj_structure_table
             obj_item_tank as_tank = (obj_item_tank)held_item;
             if (Dm.truthy(as_tank.tank_holder_icon_state))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Attach tank";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_tank);
                 dot = Dm.bitor(dot, CONTEXTUAL_SCREENTIP_SET);
             }
         }
@@ -1532,7 +1532,7 @@ public partial class obj_structure_rack : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -1656,13 +1656,13 @@ public partial class obj_item_rack_parts : obj_item
 
         if (held_item == this)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Construct Rack";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.construct_rack);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

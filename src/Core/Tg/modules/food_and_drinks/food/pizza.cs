@@ -382,7 +382,7 @@ public partial class obj_item_food_pizzaslice : obj_item_food
     // tg: code/modules/food_and_drinks/food/pizza.dm:132
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_ROLLINGPIN, typeof(obj_item_stack_sheet_pizza), 1, 1 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Flatten"), Dm.named("sound_to_play", SFX_ROLLING_PIN_ROLLING));
+        await AddElement(typeof(datum_element_processable), TOOL_ROLLINGPIN, typeof(obj_item_stack_sheet_pizza), 1, 1 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.flatten)), Dm.named("sound_to_play", SFX_ROLLING_PIN_ROLLING));
     }
 }
 

@@ -72,7 +72,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         {
             if (istype(held_item, typeof(obj_item_card_id)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(locked) ? "Unlock" : "Lock";
+                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(locked) ? I18n.T(Tx.unlock) : I18n.T(Tx.@lock);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.truthy(locked))
@@ -84,14 +84,14 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
         else
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Toggle";
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(locked) ? "Unlock" : "Lock";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle);
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(locked) ? I18n.T(Tx.unlock) : I18n.T(Tx.@lock);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

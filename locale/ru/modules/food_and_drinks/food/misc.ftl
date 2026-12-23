@@ -8,3 +8,7 @@ you-stick-the-rod-into-the-stick = Вы втыкаете прут в кусок 
 is-inked-by = { CAPITALIZE(CASE($a1, "nom")) } пачкается чернилами { CASE($a2, "gen") }!
 # machine draft
 youve-been-inked-by = Вас окатил чернилами { CASE($a1, "nom") }!
+# machine draft
+cut = Разрезать
+# machine draft
+slice = Нарезать

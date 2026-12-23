@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_riding_riding;
 
 namespace Anomaly.Core.Tg;
 
@@ -129,7 +130,7 @@ public partial class datum_component_riding : datum_component
         if (target == parent)
         {
             mob_living ridden = parent as mob_living;
-            ridden.balloon_alert(rider_pulling, "not while riding it!");
+            ridden.balloon_alert(rider_pulling, I18n.T(Tx.not_while_riding_it));
             return COMSIG_LIVING_CANCEL_PULL;
         }
         return null;

@@ -53,7 +53,7 @@ public static partial class GlobalProcs
         if (Dm.truthy(GLOB.command_name))
             return GLOB.command_name;
 
-        string name = "Central Command";
+        string name = I18n.T(Tx.central_command);
 
         GLOB.command_name = name;
         return name;

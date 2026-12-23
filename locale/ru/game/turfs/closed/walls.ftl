@@ -32,3 +32,7 @@ you-start-constructing-wall-support = Вы начинаете строить о�
 you-place-on = Вы помещаете { CASE($a1, "acc") } на { CASE($a2, "acc") }.
 # BandaStation: code/game/turfs/closed/walls.dm
 you-adjust = Вы регулируете угол { CASE($a1, "acc") }.
+# machine draft
+adjust-wall-corner = Изменить угол стены
+# machine draft
+build-wall-support = Построить опору стены

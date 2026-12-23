@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_slime_slime_leech;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class datum_status_effect_slime_leech : datum_status_effect
 
         if (totaldamage >= 0) // adjust_brute_loss() returns a negative value on successful damage adjustment
         {
-            our_slime.balloon_alert(our_slime, "not food!");
+            our_slime.balloon_alert(our_slime, I18n.T(Tx.not_food));
             our_slime.stop_feeding();
             return null;
         }

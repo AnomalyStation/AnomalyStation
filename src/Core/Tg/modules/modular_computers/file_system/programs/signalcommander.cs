@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_signalcommander;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,14 +94,14 @@ public partial class datum_computer_file_program_signal_commander : datum_comput
         if (!(signal_cooldown <= world.time))
         {
             if (user != null)
-                computer.balloon_alert(user, "cooling down!");
+                computer.balloon_alert(user, I18n.T(Tx.cooling_down));
             return;
         }
 
         // COOLDOWN_START(src, signal_cooldown, signal_cooldown_time) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
         signal_cooldown = world.time + signal_cooldown_time;
         if (user != null)
-            computer.balloon_alert(user, "signaled");
+            computer.balloon_alert(user, I18n.T(Tx.signaled));
 
         string time = time2text(world.realtime, "hh:mm:ss", TIMEZONE_UTC);
         turf T = get_turf(computer) as turf;

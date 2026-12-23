@@ -36,4 +36,14 @@ it-can-be-rotated-with-a = Можно повернуть <b>гаечным кл�
 # machine draft
 the-status-display-reads-check-paired-se = На табло написано: проверьте парный датчик.
 # machine draft
-the-status-display-reads-paired-sensor-n = Дисплей статуса показывает: парный датчик не найден.
+the-status-display-reads-paired-sensor-n = Дисплей состояния показывает: парный датчик не найден.
+# machine draft
+rotate-signal = Повернуть сигнал
+# machine draft
+flip-signal = Перевернуть сигнал
+# machine draft
+disable-sensors = Отключить датчики
+# machine draft
+rotate-sensor = Повернуть датчик
+# machine draft
+disable-sensor = Отключить датчик

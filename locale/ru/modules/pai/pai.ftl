@@ -33,3 +33,34 @@ pai-directives = директивы пИИ
     .ins = директивами пИИ
     .pre = директивах пИИ
     .gender = plural
+# machine draft
+speech-modulation-corrected = модуляция речи исправлена
+# machine draft
+directive-override-complete = переопределение директив завершено
+# machine draft
+directive-override-detected = обнаружено переопределение директив
+# machine draft
+muted = звук отключён!
+# machine draft
+software-rebooted = ПО перезагружено
+# machine draft
+incompatible-dna-signature = несовместимая ДНК-подпись
+# machine draft
+directive-system-malfunctional = система директив неисправна
+# machine draft
+access-denied-no-master = отказано в доступе: нет хозяина
+# machine draft
+holomatrix = голоматрица { $a1 ->
+        [disabled] отключена
+       *[enabled] включена
+    }
+# machine draft
+radio = { $a2 ->
+        [enabled] включено
+       *[disabled] выключено
+    }: { $a1 ->
+        [outgoing] передача
+       *[incoming] приём
+    } по радио
+# machine draft
+personality-wiped = личность стёрта

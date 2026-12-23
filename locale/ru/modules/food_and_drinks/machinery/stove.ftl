@@ -36,3 +36,7 @@ cant-add-that = нельзя это добавить!
 ingredient-added = ингредиент добавлен
 # BandaStation: code/modules/food_and_drinks/machinery/stove.dm
 ingredient-removed = ингредиент убран
+# machine draft
+remove-ingredient = Убрать ингредиент
+# machine draft
+add-ingredient = Добавить ингредиент

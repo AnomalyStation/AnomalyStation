@@ -220,7 +220,7 @@ public partial class obj_item_melee_baton : obj_item_melee
 
         if (isobj(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Attack";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attack);
         }
         else
         {

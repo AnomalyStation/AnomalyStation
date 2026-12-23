@@ -62,7 +62,7 @@ public partial class obj_item_mop : obj_item
         datum_reagents our_reagents = reagents as datum_reagents;
         if (Dm.num(our_reagents.total_volume) < 0.1f)
         {
-            cleaner.balloon_alert(cleaner, "mop is dry!");
+            cleaner.balloon_alert(cleaner, I18n.T(Tx.mop_is_dry));
             return CLEAN_BLOCKED;
         }
         if (Dm.truthy(our_reagents.has_reagent(amount: 1, chemical_flags: REAGENT_CLEANS)))
@@ -118,7 +118,7 @@ public partial class obj_item_mop_advanced : obj_item_mop
             START_PROCESSING(SSobj, this);
         else
             STOP_PROCESSING(SSobj, this);
-        user.balloon_alert(user, Dm.text("condenser switch []", Dm.truthy(refill_enabled) ? "on" : "off"));
+        user.balloon_alert(user, I18n.T(Tx.condenser_switch, Dm.truthy(refill_enabled) ? "on" : "off"));
         playsound(user, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
         await DmTask.CompletedTask;
         return null;

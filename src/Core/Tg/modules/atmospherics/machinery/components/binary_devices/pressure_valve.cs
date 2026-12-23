@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_binary_devices_pressure_valve;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class obj_machinery_atmospherics_components_binary_pressure_valve
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
-        context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize target pressure";
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.maximize_target_pressure);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -41,7 +42,7 @@ public partial class obj_machinery_atmospherics_components_binary_pressure_valve
         if (Dm.truthy(is_operational))
         {
             set_on(Dm.truthy(on) ? FALSE : TRUE);
-            balloon_alert(user, Dm.text("turned []", Dm.truthy(on) ? "on" : "off"));
+            balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
             investigate_log(Dm.text("was turned [] by []", Dm.truthy(on) ? "on" : "off", key_name(user)), INVESTIGATE_ATMOS);
             return CLICK_ACTION_SUCCESS;
         }
@@ -56,7 +57,7 @@ public partial class obj_machinery_atmospherics_components_binary_pressure_valve
 
         target_pressure = MAX_OUTPUT_PRESSURE;
         investigate_log(Dm.text("was set to [] kPa by []", target_pressure, key_name(user)), INVESTIGATE_ATMOS);
-        balloon_alert(user, Dm.text("target pressure set to [] kPa", target_pressure));
+        balloon_alert(user, I18n.T(Tx.target_pressure_set_to_kpa, target_pressure));
         update_appearance(UPDATE_ICON);
         return CLICK_ACTION_SUCCESS;
     }

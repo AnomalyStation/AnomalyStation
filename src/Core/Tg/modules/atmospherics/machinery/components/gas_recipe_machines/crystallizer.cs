@@ -55,7 +55,7 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer :
         if (Dm.eq(sw, TOOL_SCREWDRIVER))
             context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(sw, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = "Rotate";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rotate);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

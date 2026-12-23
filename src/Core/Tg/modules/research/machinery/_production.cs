@@ -97,7 +97,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.truthy(drop_direction))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Reset Drop";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.reset_drop);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

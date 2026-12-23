@@ -43,15 +43,15 @@ public partial class obj_item_boulder : obj_item
     {
         if (held_item != null && (Dm.eq(held_item.tool_behaviour, TOOL_MINING) || HAS_TRAIT(held_item, TRAIT_BOULDER_BREAKER)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Crush boulder into ore";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.crush_boulder_into_ore);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (HAS_TRAIT(user, TRAIT_BOULDER_BREAKER))
         {
             if (isbasicmob(user))
-                context[SCREENTIP_CONTEXT_LMB] = "Crush boulder into ore";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.crush_boulder_into_ore);
             else
-                context[SCREENTIP_CONTEXT_RMB] = "Crush boulder into ore";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.crush_boulder_into_ore);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

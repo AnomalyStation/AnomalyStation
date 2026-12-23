@@ -317,12 +317,12 @@ obj-item-clothing-neck-pillow_tag = бирка подушки
     .pre = бирке подушки
     .gender = female
 # machine draft
-obj-item-clothing-neck-robe_cape = Накидка-мантия
-    .gen = Накидки-мантии
-    .dat = Накидке-мантии
-    .acc = Накидку-мантию
-    .ins = Накидкой-мантией
-    .pre = Накидке-мантии
+obj-item-clothing-neck-robe_cape = накидка-мантия
+    .gen = накидки-мантии
+    .dat = накидке-мантии
+    .acc = накидку-мантию
+    .ins = накидкой-мантией
+    .pre = накидке-мантии
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/scarf.toml
 obj-item-clothing-neck-scarf = шарф
@@ -485,12 +485,12 @@ obj-item-clothing-neck-tie-red = красный галстук
     .pre = красном галстуке
     .gender = male
 # machine draft
-obj-item-clothing-neck-wreath = Венок наблюдателя
-    .gen = Венка наблюдателя
-    .dat = Венку наблюдателя
-    .acc = Венок наблюдателя
-    .ins = Венком наблюдателя
-    .pre = Венке наблюдателя
+obj-item-clothing-neck-wreath = венок наблюдателя
+    .gen = венка наблюдателя
+    .dat = венку наблюдателя
+    .acc = венок наблюдателя
+    .ins = венком наблюдателя
+    .pre = венке наблюдателя
     .gender = male
 # machine draft
 obj-item-clothing-neck-wreath-icewing = венок ледокрыла
@@ -501,12 +501,12 @@ obj-item-clothing-neck-wreath-icewing = венок ледокрыла
     .pre = венке ледокрыла
     .gender = male
 # machine draft
-obj-item-clothing-neck-wreath-magmawing = Венок магменного наблюдателя
-    .gen = Венка магменного наблюдателя
-    .dat = Венку магменного наблюдателя
-    .acc = Венок магменного наблюдателя
-    .ins = Венком магменного наблюдателя
-    .pre = Венке магменного наблюдателя
+obj-item-clothing-neck-wreath-magmawing = венок магменного наблюдателя
+    .gen = венка магменного наблюдателя
+    .dat = венку магменного наблюдателя
+    .acc = венок магменного наблюдателя
+    .ins = венком магменного наблюдателя
+    .pre = венке магменного наблюдателя
     .gender = male
 # machine draft
 obj-item-clothing-neck-beads--desc = Дешёвые пластиковые бусы. Болейте за команду! Собирайте! Выбрасывайте! Возможности безграничны!

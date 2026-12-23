@@ -14,3 +14,4 @@ the-rift-has-been-destroyed-we-can = The rift has been destroyed, we can no long
 reports-indicate-formation-of-crystallin = Reports indicate formation of crystalline seeds following resonance shift event. Rapid expansion of crystal mass proportional to rising gravitational force. Matter collapse due to gravitational pull foreseeable.
 nanotrasen-star-observation-association = Nanotrasen Star Observation Association
 all-attempts-at-evacuation-have-now-ceas = All attempts at evacuation have now ceased, and all assets have been retrieved from your sector.{"\u000A"} To the remaining survivors of { $a1 }, farewell.
+navigation-protocol-set-to-reorienting-b = Navigation protocol set to { $a1 }. Reorienting bluespace vessel to exit vector. ETA 15 seconds.

@@ -58,3 +58,7 @@ text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
     .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
     .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
     .gender = { GENDER($a2) }
+# machine draft
+repair = Починить
+# machine draft
+log-to-link-later-with-air-sensor = Запомнить для привязки к датчику воздуха

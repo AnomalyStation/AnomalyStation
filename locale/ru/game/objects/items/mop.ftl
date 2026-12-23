@@ -3,3 +3,10 @@ the-condenser-switch-is-set-to = Переключатель конденсато
         [ON] ВКЛ
        *[OFF] ВЫКЛ
     }</b>.
+# machine draft
+mop-is-dry = швабра сухая!
+# machine draft
+condenser-switch = конденсатор { $a1 ->
+        [on] включён
+       *[off] выключен
+    }

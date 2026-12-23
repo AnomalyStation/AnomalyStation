@@ -59,10 +59,10 @@ public partial class datum_hallucination_station_message_shuttle_dock : datum_ha
     {
         // Word for word the emergency shuttle's real arrival announcement (emergency.dm), so the hallucinator cannot tell them apart.
         priority_announce(
-            text: Dm.text("[] has docked with the station. You have [] to board the emergency shuttle.", SSshuttle.emergency, DisplayTimeText(SSshuttle.emergency_dock_time)),
-            title: "Emergency Shuttle Arrival",
+            text: I18n.T(Tx.has_docked_with_the_station_you_have, SSshuttle.emergency, DisplayTimeText(SSshuttle.emergency_dock_time)),
+            title: I18n.T(Tx.emergency_shuttle_arrival),
             sound: ANNOUNCER_SHUTTLEDOCK,
-            sender_override: "Emergency Shuttle Uplink Alert",
+            sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
             players: Dm.list(hallucinator),
             color_override: "orange");
         return null;
@@ -109,7 +109,7 @@ public partial class datum_hallucination_station_message_heretic : datum_halluci
         DmList fake_ascension = pick(ascension_bodies) as DmList;
         object announcement_text = replacetext(fake_ascension["text"], "%FAKENAME%", totally_real_heretic.real_name);
         priority_announce(
-            text: Dm.text("[] [] []", generate_heretic_text(), announcement_text, generate_heretic_text()),
+            text: I18n.T(Tx.text, generate_heretic_text(), announcement_text, generate_heretic_text()),
             title: Dm.text("[]", generate_heretic_text()),
             sound: fake_ascension["sound"],
             players: Dm.list(hallucinator),

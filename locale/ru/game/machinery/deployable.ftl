@@ -14,3 +14,5 @@ barricade-deconstructed = баррикада разобрана
 alt-click-to-toggle-modes = Alt-клик, чтобы переключить режимы.
 # machine draft
 is-now-in-mode = { CAPITALIZE(CASE($a1, "nom")) } теперь в режиме { CASE($a2, "gen") }.
+# machine draft
+deconstruct = Разобрать

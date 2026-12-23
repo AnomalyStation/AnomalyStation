@@ -18,3 +18,7 @@ locked-3 = { $a1 }locked!
 no-access = no access!
 turned = turned { $a1 }
 no-power = no power!
+unlock = Unlock
+lock = Lock
+deconstruct = Deconstruct
+toggle = Toggle

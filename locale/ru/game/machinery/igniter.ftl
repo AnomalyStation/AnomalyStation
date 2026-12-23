@@ -33,3 +33,7 @@ you-disable-the-connection-to = Вы отключаете соединение �
 reconnects = { CAPITALIZE(CASE($a1, "nom")) } заново подключает { CASE($a2, "acc") }!
 # machine draft
 you-fix-the-connection-to = Вы чините соединение с { CASE($a1, "ins") }.
+# machine draft
+connect = Подключить { CASE($a1, "acc") }
+# machine draft
+unweld = Разварить

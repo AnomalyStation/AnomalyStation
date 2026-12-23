@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_wumborian_fugu_inflation;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,13 +25,13 @@ public partial class datum_action_cooldown_fugu_expand : datum_action_cooldown
         if (owner is not mob_living_basic_wumborian_fugu) // A shame but there's not any good way to make this work on other mobs
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "not stretchy enough!");
+                owner.balloon_alert(owner, I18n.T(Tx.not_stretchy_enough));
             return FALSE;
         }
         if (HAS_TRAIT(owner, TRAIT_FUGU_GLANDED))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "already large!");
+                owner.balloon_alert(owner, I18n.T(Tx.already_large));
             return FALSE;
         }
         return TRUE;

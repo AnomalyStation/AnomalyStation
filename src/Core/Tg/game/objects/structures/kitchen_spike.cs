@@ -43,9 +43,9 @@ public partial class obj_structure_kitchenspike_frame : obj_structure
 
         string message = "";
         if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
-            message = "Deconstruct";
+            message = I18n.T(Tx.deconstruct);
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
-            message = "Bolt Down Frame";
+            message = I18n.T(Tx.bolt_down_frame);
 
         if (!Dm.truthy(message))
             return NONE;
@@ -128,7 +128,7 @@ public partial class obj_structure_kitchenspike : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Remove Spikes";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_spikes);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

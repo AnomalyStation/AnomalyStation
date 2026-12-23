@@ -148,3 +148,29 @@ you-assemble = Вы собираете { CASE($a1, "acc") }.
 smashes-into-bits = { $a1 } разбивается на куски!
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-hear-the-loud-cracking-of-wood = Вы слышите громкий треск раскалывающегося дерева.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+disassemble = Разобрать
+# machine draft
+flip = Перевернуть
+# machine draft
+deal-card = Раздать карту
+# machine draft
+deal-card-faceup = Раздать карту лицом вверх
+# machine draft
+strengthen = Укрепить
+# machine draft
+weaken = Ослабить
+# machine draft
+take-mask = Снять маску
+# machine draft
+detach-mask = Отсоединить маску
+# machine draft
+attach-mask = Присоединить маску
+# machine draft
+detach-tank = Отсоединить баллон
+# machine draft
+attach-tank = Присоединить баллон
+# machine draft
+construct-rack = Собрать стеллаж

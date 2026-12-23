@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_mook_mook_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_action_cooldown_mob_cooldown_mook_ability : datum_act
         if (mook_owner.attack_state != MOOK_ATTACK_NEUTRAL)
         {
             if (Dm.truthy(feedback))
-                mook_owner.balloon_alert(mook_owner, "still recovering!");
+                mook_owner.balloon_alert(mook_owner, I18n.T(Tx.still_recovering));
             return FALSE;
         }
         return TRUE;

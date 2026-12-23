@@ -51,7 +51,8 @@ public static class SettingsHints
     public static string ChatPlaceholder(KeyBindings bindings, string channel = null)
     {
         string cycle = KeyChips.KeyOf(bindings, PlayAction.CycleChannel);
-        return $"{(channel == null ? "" : channel + ": ")}Type here; Enter sends, {Key(bindings, PlayAction.CursorMode)} or Esc returns to the game, Shift+Tab{(cycle == null ? "" : " or " + cycle)}: channel";
+        string next = cycle == null ? "Shift+Tab" : Loc.T(Tx.shift_tab_or, cycle);
+        return (channel == null ? "" : (Loc.Find(channel) ?? Loc.Word(channel)) + ": ") + Loc.T(Tx.type_here_enter_sends_or_esc_returns, Key(bindings, PlayAction.CursorMode), next);
     }
 
     /// <summary>The chat window's mic button tooltip.</summary>

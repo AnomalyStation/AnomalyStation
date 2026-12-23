@@ -164,7 +164,7 @@ public static class KeyChips
         {
             int rank = Array.IndexOf(Order, action);
             if (found[rank] == null && !string.IsNullOrEmpty(label) && ChipOf(bindings, action) is string key)
-                found[rank] = new PromptLine(key, Loc.T(label));
+                found[rank] = new PromptLine(key, Loc.Name(label, hints?.RecordOf(label)));
         }
         if (hints != null)
         {
@@ -288,7 +288,7 @@ public static class KeyChips
             int rank = Array.IndexOf(Order, action);
             if (keyed[rank] != null || string.IsNullOrEmpty(label) || ChipOf(bindings, action) is not string key)
                 return false;
-            keyed[rank] = new PromptLine(key, Loc.T(label));
+            keyed[rank] = new PromptLine(key, Loc.Name(label, hints.RecordOf(label)));
             return true;
         }
         foreach (ContextHint sent in hints.Hints)
@@ -313,9 +313,9 @@ public static class KeyChips
             bool alt = hint.Action == ContextHintAction.Click && hint.Modifiers is ClickModifiers.Alt or (ClickModifiers.Alt | ClickModifiers.Shift);
             string button = alt ? MouseButtonOf(bindings, hint.Button == ClickButton.Right ? PlayAction.SecondaryClick : PlayAction.PrimaryClick) : null;
             if (button != null && ActionOf(hint) == null)
-                others.Add((Source.Chord, new PromptLine((hint.Modifiers.HasFlag(ClickModifiers.Shift) ? Tx.alt_shift.Text : Tx.alt.Text) + button, Loc.T(hint.Label))));
+                others.Add((Source.Chord, new PromptLine((hint.Modifiers.HasFlag(ClickModifiers.Shift) ? Tx.alt_shift.Text : Tx.alt.Text) + button, Loc.Name(hint.Label, hints.RecordOf(hint.Label)))));
             else if (radial != null)
-                others.Add((hint.Action is ContextHintAction.DropSelf or ContextHintAction.DropOntoSelf ? Source.Drag : Source.Radial, new PromptLine(radial, Loc.T(hint.Label))));
+                others.Add((hint.Action is ContextHintAction.DropSelf or ContextHintAction.DropOntoSelf ? Source.Drag : Source.Radial, new PromptLine(radial, Loc.Name(hint.Label, hints.RecordOf(hint.Label)))));
         }
         Fill(PlayAction.WorldInteract, hints.EmptyHand);
         if (hints.MoveHere)

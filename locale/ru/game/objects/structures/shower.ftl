@@ -34,3 +34,15 @@ you-adjust-the-shower-with-to-temperatur = Вы настраиваете душ 
 is-freezing = { CAPITALIZE(CASE($a1, "nom")) } замерзает!
 # machine draft
 is-searing = { CAPITALIZE(CASE($a1, "nom")) } обжигает!
+# machine draft
+finished-plunging = прочистка завершена
+# machine draft
+furiously-plunging = яростно прочищает вантузом...
+# BandaStation: code/game/objects/items/weaponry/melee/baton.dm
+turned-off = выключение
+# BandaStation: code/game/objects/items/weaponry/melee/baton.dm
+turned-on = включение
+# machine draft
+is-dry = { $a1 }: сухо!
+# machine draft
+plunging-shower = прочистка душа...

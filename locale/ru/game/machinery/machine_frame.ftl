@@ -58,3 +58,24 @@ adding-cables = проводим проводку...
 identical-machine-present = такая же машина уже есть!
 # machine draft
 missing-components = не хватает компонентов!
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+cut-wires = Перерезать провода
+# machine draft
+insert-board = Вставить плату
+# machine draft
+unweld-frame = Разварить каркас
+# machine draft
+wire-frame = Проложить проводку
+# machine draft
+disassemble-frame = Разобрать каркас
+# machine draft
+pry-out-components = Выломать компоненты
+# machine draft
+complete-frame = Завершить сборку
+# machine draft
+insert-part = Вставить деталь

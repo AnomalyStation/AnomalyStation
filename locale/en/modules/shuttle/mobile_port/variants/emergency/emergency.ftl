@@ -1,2 +1,17 @@
 corruption-detected-in-shuttle-navigatio = Corruption detected in shuttle navigation protocols. Please contact your supervisor.
 system-error = SYSTEM ERROR:
+the-emergency-shuttle-has-been-called-it = The emergency shuttle has been called. { $a1 }It will arrive in { $a2 } minute\s.{ $a3 }{ $a4 }{ $a5 }
+red-alert-state-confirmed-dispatching-pr = Red Alert state confirmed: Dispatching priority shuttle.{" "}
+call-signal-traced-results-can-be-viewed = {"\u000A"}{"\u000A"}Call signal traced. Results can be viewed on any communications console.
+warning-shuttle-recall-subroutines-disab = {"\u000A"}{"\u000A"}Warning: Shuttle recall subroutines disabled; Recall not possible.
+emergency-shuttle-dispatched = Emergency Shuttle Dispatched
+emergency-shuttle-uplink-alert = Emergency Shuttle Uplink Alert
+the-emergency-shuttle-has-been-recalled = The emergency shuttle has been recalled.{ $a1 }
+emergency-shuttle-recalled = Emergency Shuttle Recalled
+has-docked-with-the-station-you-have = { $a1 } has docked with the station. You have { $a2 } to board the emergency shuttle.
+emergency-shuttle-arrival = Emergency Shuttle Arrival
+the-emergency-shuttle-has-left-the-stati = The emergency shuttle has left the station. Estimate { $a1 } minutes until the shuttle docks at { $a2 }.
+emergency-shuttle-departure = Emergency Shuttle Departure
+the-emergency-shuttle-is-preparing-for-d = The emergency shuttle is preparing for direct jump. Estimate { $a1 } minutes until the shuttle docks at { $a2 }.
+emergency-shuttle-transit-failure = Emergency Shuttle Transit Failure
+recall-signal-traced-results-can-be-view = {" "}Recall signal traced. Results can be viewed on any communications console.

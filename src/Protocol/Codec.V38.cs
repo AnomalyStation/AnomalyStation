@@ -6,6 +6,7 @@ namespace Anomaly.Protocol;
 //     [str(0..3072) entry or none, at most 1024 UTF-16 code units] [u8 visible 0..1]
 //   SayModal (server to client, Control): [u8 id = 19] [u8 command 1..4] (Props: [varuint max length 1..1024] [u8 light 0..1])
 //   Runechat (server to client, Control): [u8 id = 20] [varuint target >= 1] [str(1..4096) maptext] [varuint lifespan 1..600]
+//     [u8 0..1: a record follows, as in a KeyedText (version 125)]
 //
 // Every rule of the earlier codecs holds: TryDecode never throws, and a message that decodes encodes back to the same bytes.
 
@@ -124,6 +125,9 @@ public static partial class Codec
         w.WriteVarUInt((ulong)message.Target);
         w.WriteString(message.Maptext, Limits.MaxRunechatBytes);
         w.WriteVarUInt((ulong)message.Lifespan);
+        w.WriteByte((byte)(message.Record == null ? 0 : 1));
+        if (message.Record != null)
+            WriteRecord(ref w, message.Record, 1);
         return Finish(ref w, Limits.MaxRunechatMessageBytes);
     }
 
@@ -153,8 +157,12 @@ public static partial class Codec
             ulong lifespan = r.ReadVarUInt();
             if (lifespan < 1 || lifespan > Limits.MaxRunechatLifespan)
                 throw Bad("a runechat line's lifespan out of range");
+            byte keyed = r.ReadByte();
+            if (keyed > 1)
+                throw Bad("a runechat line's record flag out of range");
+            TextRecord record = keyed == 1 ? ReadRecord(ref r, 1) : null;
             r.ExpectEnd();
-            value = new RunechatMessage(target, maptext, (int)lifespan);
+            value = new RunechatMessage(target, maptext, (int)lifespan) { Record = record };
             return true;
         }
         catch (ProtocolException e)

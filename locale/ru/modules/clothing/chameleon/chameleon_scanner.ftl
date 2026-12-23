@@ -12,3 +12,9 @@ left-click-will-stealthily-scan-a-target = <b>Левый клик</b> скрыт
     } и загружает её наряд как пользовательский комплект для вас.
 # machine draft
 right-click-will-do-the-same-but = <b>Правый клик</b> сделает то же самое, но сразу наденет на вас полученный комплект.
+# machine draft
+not-ready-yet = ещё не готово!
+# machine draft
+too-far-away = слишком далеко!
+# machine draft
+nothing-to-scan = нечего сканировать!

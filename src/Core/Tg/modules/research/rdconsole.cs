@@ -238,7 +238,7 @@ public partial class obj_machinery_computer_rdconsole : obj_machinery_computer
         object dot = await base.emag_act(user, emag_card, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return dot;
-        balloon_alert(user, "security protocols disabled");
+        balloon_alert(user, I18n.T(Tx.security_protocols_disabled));
         playsound(this, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         Dm.combine(ref obj_flags, EMAGGED);
         // the board instance is circuit_value (GAP(types), _machinery.cs)

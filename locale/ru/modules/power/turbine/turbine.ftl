@@ -85,3 +85,26 @@ turbine-is-broken = турбина сломана!
 turbine-is-missing-stator-part = в турбине не хватает статора!
 # machine draft
 turbine-compressor-are-not-facing-away-f = турбина и компрессор повёрнуты не в противоположные стороны!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+rotate = Повернуть
+# machine draft
+part = { $a1 ->
+        [Replace] Заменить
+       *[Install] Установить
+    } деталь
+# machine draft
+remove-part = Вынуть деталь
+# machine draft
+change-cable-layer = Сменить слой кабеля
+# machine draft
+link-parts = Связать части
+# machine draft
+link-log-parts = Связать или записать части

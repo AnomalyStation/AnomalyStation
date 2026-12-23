@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_cain_and_abel_dagger_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,13 +32,13 @@ public partial class datum_action_cooldown_dagger_swing : datum_action_cooldown
 
         if (!Dm.truthy(living_owner.is_holding(cain_and_abel)))
         {
-            owner.balloon_alert(owner, "must be held");
+            owner.balloon_alert(owner, I18n.T(Tx.must_be_held));
             return FALSE;
         }
 
         if (!Dm.truthy(cain_and_abel.check_wield(owner as mob_living)))
         {
-            owner.balloon_alert(owner, "offhand busy!");
+            owner.balloon_alert(owner, I18n.T(Tx.offhand_busy));
             return TRUE;
         }
 

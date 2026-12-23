@@ -109,3 +109,27 @@ text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
     .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
     .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
     .gender = { GENDER($a2) }
+# machine draft
+holding-firelock-open = удерживает пожарный шлюз открытым
+# machine draft
+released-firelock = отпускает пожарный шлюз
+# machine draft
+close = Закрыть
+# machine draft
+knock = Постучать
+# machine draft
+open = Открыть
+# machine draft
+unweld-shut = Разварить
+# machine draft
+weld-shut = Заварить
+# machine draft
+bash = Ударить
+# machine draft
+hold-open = Придержать открытой
+# machine draft
+open-permanently = Открыть насовсем
+# machine draft
+unfasten-bolts = Открутить болты
+# machine draft
+unlock-bolts = Разблокировать болты

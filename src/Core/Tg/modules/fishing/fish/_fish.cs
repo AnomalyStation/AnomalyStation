@@ -175,7 +175,7 @@ public partial class obj_item_fish : obj_item
     {
         if (HAS_TRAIT(source, TRAIT_CATCH_AND_RELEASE))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Release";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.release);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -186,22 +186,22 @@ public partial class obj_item_fish : obj_item
     {
         if (this == held_item)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Pet";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pet);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_reagent_containers_cup_fish_feed)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Feed";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.feed);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_fish_analyzer)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Scan";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_clothing_neck_stethoscope)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Check Pulse";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.check_pulse);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -776,7 +776,7 @@ public partial class obj_item_fish : obj_item
         float amount = max(round(num_fillets * Dm.num(size) / FISH_FILLET_NUMBER_SIZE_DIVISOR, 1), 1);
         // tg: PERFORM_ALL_TESTS(fish_size_weight) is FALSE in production (rules 1.7)
         float time = Dm.truthy(FALSE) ? 0 : 0.5f * SECONDS * amount;
-        RemoveElement(typeof(datum_element_processable), TOOL_KNIFE, fillet_type, amount, time, Dm.named("screentip_verb", "Cut"));
+        RemoveElement(typeof(datum_element_processable), TOOL_KNIFE, fillet_type, amount, time, Dm.named("screentip_verb", I18n.T(Tx.cut)));
     }
 
     // tg: code/modules/fishing/fish/_fish.dm:729
@@ -787,7 +787,7 @@ public partial class obj_item_fish : obj_item
         float amount = max(round(num_fillets * Dm.num(size) / FISH_FILLET_NUMBER_SIZE_DIVISOR, 1), 1);
         // tg: PERFORM_ALL_TESTS(fish_size_weight) is FALSE in production (rules 1.7)
         float time = Dm.truthy(FALSE) ? 0 : 0.5f * SECONDS * amount;
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, fillet_type, amount, time, Dm.named("screentip_verb", "Cut"));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, fillet_type, amount, time, Dm.named("screentip_verb", I18n.T(Tx.cut)));
         return amount; //checked by a unit test
     }
 

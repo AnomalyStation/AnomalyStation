@@ -20,3 +20,19 @@ furiously-plunging = яростно прочищает вантузом...
 plunging-medipen-refiller = заправляю медипен...
 # machine draft
 finished-plunging = прочистка завершена
+# machine draft
+close-panel = Закрыть панель
+# machine draft
+deconstruct = Разобрать
+# machine draft
+open-panel = Открыть панель
+# machine draft
+secure = Закрепить
+# machine draft
+unsecure = Открепить
+# machine draft
+refill-machine = Заправить аппарат
+# machine draft
+refill-medipen = Заправить медипен
+# machine draft
+plunge-machine = Прочистить аппарат вантузом

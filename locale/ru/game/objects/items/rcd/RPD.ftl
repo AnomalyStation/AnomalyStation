@@ -38,3 +38,5 @@ turn-off-multi-layer = выключите многослойный режим!
 set-pipe-layer-to = слой труб установлен: { $a1 }
 # machine draft
 you-can-right-click-a-pipe-to = Можно <b>щёлкнуть ПКМ</b> по трубе, чтобы настроить RPD на её цвет и слой.
+# machine draft
+copy-piping-color-and-layer = Скопировать цвет и слой труб

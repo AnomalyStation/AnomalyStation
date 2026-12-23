@@ -53,3 +53,5 @@ squishes = { CAPITALIZE(CASE($a1, "nom")) } давит { CASE($a2, "acc") }!
 you-squish = Вы давите { CASE($a1, "acc") }.
 # machine draft
 you-hear-a-squish = <i>Вы слышите хлюпанье.</i>
+# machine draft
+removed-urinal = писсуар снят

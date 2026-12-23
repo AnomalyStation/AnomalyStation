@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_bot_bot_announcement;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,13 +33,13 @@ public partial class datum_action_cooldown_bot_announcement : datum_action_coold
         if (!isbot(owner))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "no announcement system!");
+                owner.balloon_alert(owner, I18n.T(Tx.no_announcement_system));
             return FALSE;
         }
         if (!Dm.truthy(length(automated_announcements)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "no valid announcements!");
+                owner.balloon_alert(owner, I18n.T(Tx.no_valid_announcements));
             return FALSE;
         }
         return TRUE;

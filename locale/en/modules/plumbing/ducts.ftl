@@ -8,3 +8,6 @@ wrench-duct = Wrench duct
 pick-duct = Pick duct
 place-on-ground-to-create-duct = Place on ground & { $a1 } to create duct.
 wrench = wrench
+stack-full = stack full!
+overlapping-detected = overlapping { $a1 } detected!
+destroy-duct = Destroy duct

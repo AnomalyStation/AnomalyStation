@@ -62,3 +62,7 @@ weakened = { GENDER($a1) ->
        *[male] ослабленном
     } { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
+# machine draft
+detach-a-modkit = Снять модкит
+# machine draft
+eject-all-modkits = Извлечь все модкиты

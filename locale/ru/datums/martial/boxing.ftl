@@ -77,3 +77,7 @@ your-boxing-abilities-are-only-able-to = <b><i>Ваши боксёрские н�
 you-focus-on-your-fists-you-focus = <b><i>Вы сосредотачиваетесь на кулаках. Вы сосредотачиваетесь на приключении. Вы сосредотачиваетесь на охоте.</i></b>
 # machine draft
 text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!
+# machine draft
+no-grabbing-while-boxing = захваты в боксе запрещены!
+# machine draft
+unsportsmanlike-behaviour = неспортивное поведение!

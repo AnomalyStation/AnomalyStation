@@ -986,11 +986,11 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             {
                 object ui = Waiting.NoSleep(SStgui.try_update_ui(user, this));
                 if (!Dm.truthy(ui) && held_item == null)
-                    context[SCREENTIP_CONTEXT_LMB] = "Open UI";
-                context[SCREENTIP_CONTEXT_SHIFT_LMB] = Dm.truthy(density) ? "Open" : "Close";
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.truthy(locked) ? "Unbolt" : "Bolt";
-                context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(isElectrified()) ? "Unelectrify" : "Electrify";
-                context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = Dm.truthy(emergency) ? "Unset emergency access" : "Set emergency access";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_ui);
+                context[SCREENTIP_CONTEXT_SHIFT_LMB] = Dm.truthy(density) ? I18n.T(Tx.open_2) : I18n.T(Tx.close_2);
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.truthy(locked) ? I18n.T(Tx.unbolt) : I18n.T(Tx.bolt);
+                context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(isElectrified()) ? I18n.T(Tx.unelectrify) : I18n.T(Tx.electrify);
+                context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = Dm.truthy(emergency) ? I18n.T(Tx.unset_emergency_access) : I18n.T(Tx.set_emergency_access);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -1006,7 +1006,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (Dm.truthy(has_access_panel))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Close panel" : "Open panel";
+                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -1016,37 +1016,37 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             {
                 if (Dm.eq(security_level, AIRLOCK_SECURITY_PLASTEEL_O_S) || Dm.eq(security_level, AIRLOCK_SECURITY_PLASTEEL_I_S))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Remove shielding";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_shielding);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
                 else if (Dm.truthy(should_try_removing_electronics()))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Remove electronics";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_electronics);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
             }
 
             // Not always contextually true, but is contextually false in ways that make gameplay interesting.
             // For example, trying to pry open an airlock, only for the bolts to be down and the lights off.
-            context[SCREENTIP_CONTEXT_LMB] = "Pry open";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pry_open);
 
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(welded) ? "Unweld" : "Weld shut";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(welded) ? I18n.T(Tx.unweld) : I18n.T(Tx.weld_shut);
 
             if (Dm.truthy(panel_open))
             {
                 object sw__2 = security_level;
                 if (Dm.eq(sw__2, AIRLOCK_SECURITY_IRON) || Dm.eq(sw__2, AIRLOCK_SECURITY_PLASTEEL_I) || Dm.eq(sw__2, AIRLOCK_SECURITY_PLASTEEL_O))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Cut shielding";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_shielding);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
             }
 
-            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -1054,7 +1054,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (Dm.truthy(locked))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Raise bolts";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.raise_bolts);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
 

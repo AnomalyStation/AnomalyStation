@@ -37,8 +37,8 @@ public partial class obj_item_extinguisher : obj_item
     {
         if (held_item != this)
             return null;
-        context[SCREENTIP_CONTEXT_LMB] = "Engage nozzle";
-        context[SCREENTIP_CONTEXT_ALT_LMB] = "Empty";
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.engage_nozzle);
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.empty);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

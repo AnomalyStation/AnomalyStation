@@ -264,7 +264,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
             return FALSE;
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, "id authenticator short-circuited");
+        balloon_alert(user, I18n.T(Tx.id_authenticator_short_circuited));
         visible_message(span_warning(I18n.T(Tx.lets_out_a_few_sparks, this)));
         do_sparks(2, TRUE, this);
         await DmTask.CompletedTask;

@@ -13,3 +13,5 @@ you-need-at-least-rods-for-that = You need at least { $a1 } rods for that!
 you-start-constructing-wall-support = You start constructing wall support...
 you-place-on = You place { $a1 } on { $a2 }.
 you-adjust = You adjust { $a1 }.
+adjust-wall-corner = Adjust Wall Corner
+build-wall-support = Build Wall Support

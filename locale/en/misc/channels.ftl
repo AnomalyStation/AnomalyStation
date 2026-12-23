@@ -1,0 +1,17 @@
+ai-private = AI Private
+blue-team = Blue Team
+centcom = CentCom
+command = Command
+common = Common
+engineering = Engineering
+entertainment = Entertainment
+green-team = Green Team
+medical = Medical
+red-team = Red Team
+science = Science
+security = Security
+service = Service
+supply = Supply
+syndicate = Syndicate
+uplink = Uplink
+yellow-team = Yellow Team

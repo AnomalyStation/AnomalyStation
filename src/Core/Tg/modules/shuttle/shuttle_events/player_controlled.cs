@@ -98,7 +98,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
         object dot = base.activate();
 
         minor_announce(I18n.T(Tx.were_sending_you_our_bravest_interns_ple),
-            title: "Emergency Shuttle", alert: TRUE);
+            title: I18n.T(Tx.emergency_shuttle), alert: TRUE);
         return dot;
     }
 }

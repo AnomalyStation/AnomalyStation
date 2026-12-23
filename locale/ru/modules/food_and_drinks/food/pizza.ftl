@@ -26,3 +26,5 @@ if-you-want-something-crazy-like-pineapp = <font color='red' size='7'>Если �
 so-if-you-want-mushroom-shut-up = Так что, если хочешь гриб, заткнись.
 # machine draft
 you-can-slice-this-to-make-it = Это можно нарезать, чтобы брать кусочки пустой рукой!
+# machine draft
+flatten = Раскатать

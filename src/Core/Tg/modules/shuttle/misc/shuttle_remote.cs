@@ -23,8 +23,8 @@ public partial class obj_item_shuttle_remote : obj_item
         obj_machinery_computer_shuttle our_computer = computer_ref?.resolve() as obj_machinery_computer_shuttle;
         if (Dm.truthy(may_change_docks) && our_computer != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Use";
-            context[SCREENTIP_CONTEXT_ALT_RMB] = "Change Shuttle Docks";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.use);
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.change_shuttle_docks);
         }
         return dot;
     }

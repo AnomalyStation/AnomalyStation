@@ -12,3 +12,5 @@ you-dont-have-room-remaining-needed-to = You don't have room(<b>{ $a1 }%</b> rem
 you-install-the-modkit = You install the modkit.
 choose-color = Choose Color
 weakened = weakened { $a1 }
+detach-a-modkit = Detach a modkit
+eject-all-modkits = Eject all modkits

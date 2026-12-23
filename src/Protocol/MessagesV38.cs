@@ -88,4 +88,8 @@ public readonly record struct SayModalMessage(SayModalCommand Command, int MaxLe
 /// <param name="Target">The entity the line hangs on (tg's <c>message_loc</c>, the speaker or what holds it on its turf), above 0.</param>
 /// <param name="Maptext">The line as tg's maptext (<c>MAPTEXT(complete_text)</c>), 1 to <see cref="Limits.MaxRunechatBytes"/> bytes.</param>
 /// <param name="Lifespan">How long it lasts in deciseconds (tg's <c>lifespan</c>, CHAT_MESSAGE_LIFESPAN by default), 1 to <see cref="Limits.MaxRunechatLifespan"/>.</param>
-public readonly record struct RunechatMessage(long Target, string Maptext, int Lifespan);
+public readonly record struct RunechatMessage(long Target, string Maptext, int Lifespan)
+{
+    /// <summary>Version 125: the key and arguments behind <see cref="Maptext"/>, when its words are the game's own and the client shows another language; else null.</summary>
+    public TextRecord Record { get; init; }
+}

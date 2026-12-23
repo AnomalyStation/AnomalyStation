@@ -9,3 +9,4 @@ power-courses-through-you-you-can-now = Power courses through you! You can now s
 you-feel-like-you-could-walk-straight = You feel like you could walk straight through lava now.
 turns-the-into = { $a1 } turns the { $a2 } into { $a3 }!
 points-at = { $a1 } points { $a2 } at { $a3 }!
+interrupted = interrupted!

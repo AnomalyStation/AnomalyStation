@@ -15,12 +15,12 @@ obj-item-book-bible = библия
     .pre = библии
     .gender = female
 # machine draft
-obj-item-book-bible-syndicate = Том Синдиката
-    .gen = Тома Синдиката
-    .dat = Тому Синдиката
-    .acc = Том Синдиката
-    .ins = Томом Синдиката
-    .pre = Томе Синдиката
+obj-item-book-bible-syndicate = том Синдиката
+    .gen = тома Синдиката
+    .dat = тому Синдиката
+    .acc = том Синдиката
+    .ins = томом Синдиката
+    .pre = томе Синдиката
     .gender = male
 # machine draft
 obj-item-book-codex_gigas = Кодекс Гигас

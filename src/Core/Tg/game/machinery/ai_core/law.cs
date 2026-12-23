@@ -53,33 +53,33 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && !Dm.truthy(secured))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unfasten" : "Fasten";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unfasten) : I18n.T(Tx.fasten);
             context[SCREENTIP_CONTEXT_RMB] = context[SCREENTIP_CONTEXT_LMB];
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(secured) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(secured) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             context[SCREENTIP_CONTEXT_RMB] = context[SCREENTIP_CONTEXT_LMB];
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Weld modules (in UI)";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.weld_modules_in_ui);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Screw modules (in UI)";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.screw_modules_in_ui);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Repair modules (in UI)";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_modules_in_ui);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -88,14 +88,14 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             obj_item_multitool tool = (obj_item_multitool)held_item;
             if (istype(tool.buffer, typeof(obj_structure_ai_core)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Link core to rack"; // overrides above message
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.link_core_to_rack); // overrides above message
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
 
         if (istype(held_item, typeof(obj_item_ai_module)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert module";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_module);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

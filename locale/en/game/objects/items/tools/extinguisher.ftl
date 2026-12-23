@@ -21,3 +21,5 @@ you-quietly-empty-out-using-its-release = You quietly empty out { $a1 } using it
 text = { $a1 }.
 you-remove-the-straw-and-put-it = You remove the straw and put it on the side of the cool canister
 you-insert-the-straw-readying-it-for = You insert the straw, readying it for use
+engage-nozzle = Engage nozzle
+empty = Empty

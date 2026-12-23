@@ -48,7 +48,7 @@ public partial class obj_item_raptor_dex : obj_item
 
         scan_data = raptor_scan_data(my_raptor);
         playsound(this, Dm.resource("sound/mobs/non-humanoids/orbie/orbie_send_out.ogg"), 20);
-        my_raptor.balloon_alert(user, "scanned");
+        my_raptor.balloon_alert(user, I18n.T(Tx.scanned));
         await ui_interact(user);
         return ITEM_INTERACT_SUCCESS;
     }

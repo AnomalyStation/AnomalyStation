@@ -247,20 +247,20 @@ obj-item-melee-chainofcommand = цепь командования
     .pre = цепи командования
     .gender = female
 # machine draft
-obj-item-melee-chainofcommand-tailwhip = Девятихвостая ящерка
-    .gen = Девятихвостой ящерки
-    .dat = Девятихвостой ящерке
-    .acc = Девятихвостую ящерку
-    .ins = Девятихвостой ящеркой
-    .pre = Девятихвостой ящерке
+obj-item-melee-chainofcommand-tailwhip = девятихвостая ящерка
+    .gen = девятихвостой ящерки
+    .dat = девятихвостой ящерке
+    .acc = девятихвостую ящерку
+    .ins = девятихвостой ящеркой
+    .pre = девятихвостой ящерке
     .gender = female
 # machine draft
-obj-item-melee-chainofcommand-tailwhip-kitty = Девятихвостая кошка
-    .gen = Девятихвостой кошки
-    .dat = Девятихвостой кошке
-    .acc = Девятихвостую кошку
-    .ins = Девятихвостой кошкой
-    .pre = Девятихвостой кошке
+obj-item-melee-chainofcommand-tailwhip-kitty = девятихвостая кошка
+    .gen = девятихвостой кошки
+    .dat = девятихвостой кошке
+    .acc = девятихвостую кошку
+    .ins = девятихвостой кошкой
+    .pre = девятихвостой кошке
     .gender = female
 # machine draft
 obj-item-melee-cleaving_saw = рассекающая пила
@@ -625,12 +625,12 @@ obj-item-melee-skateboard-pro = скейтборд
     .pre = скейтборде
     .gender = male
 # machine draft
-obj-item-melee-supermatter_sword = Меч из суперматерии
-    .gen = Меча из суперматерии
-    .dat = Мечу из суперматерии
-    .acc = Меч из суперматерии
-    .ins = Мечом из суперматерии
-    .pre = Мече из суперматерии
+obj-item-melee-supermatter_sword = меч из суперматерии
+    .gen = меча из суперматерии
+    .dat = мечу из суперматерии
+    .acc = меч из суперматерии
+    .ins = мечом из суперматерии
+    .pre = мече из суперматерии
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/synthetic_arm_blade.toml
 obj-item-melee-synthetic_arm_blade = синтетический меч-клинок

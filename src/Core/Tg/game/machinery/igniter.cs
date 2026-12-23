@@ -38,13 +38,13 @@ public partial class obj_machinery_igniter : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Connect []", this);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.connect, this);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Unweld";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -195,13 +195,13 @@ public partial class obj_machinery_sparker : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Connect []", this);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.connect, this);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Unweld";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

@@ -3290,7 +3290,7 @@ public partial class mob_living : mob
 
             if (cargo_account != null) //Just in case
                 cargo_account.adjust_money(-min(Dm.num(ransom_price), cargo_account.account_balance)); //Not so much, especially for competent cargo. Plus this can't be mass-triggered like it has been done with contractors
-            priority_announce("One of your crew was captured by a rival organisation - we've needed to pay their ransom to bring them back. As is policy we've taken a portion of the station's funds to offset the overall cost.", "Nanotrasen Asset Protection", has_important_message: TRUE);
+            priority_announce(I18n.T(Tx.one_of_your_crew_was_captured_by), I18n.T(Tx.nanotrasen_asset_protection), has_important_message: TRUE);
         }
 
         ///The price should be high enough that the contractor can't just buy 'em back with their cut alone.

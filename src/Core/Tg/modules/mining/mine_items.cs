@@ -361,7 +361,7 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
     // tg: code/modules/mining/mine_items.dm:326
     public virtual async DmTask try_take_off_rails(mob_living user = null, turf_open new_destination = null)
     {
-        balloon_alert(user, "removing from rails...");
+        balloon_alert(user, I18n.T(Tx.removing_from_rails));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return;
         update_rail_state(FALSE);
@@ -380,7 +380,7 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
     // tg: code/modules/mining/mine_items.dm:342
     public virtual async DmTask try_put_on_rails(mob_living user = null, turf_open new_destination = null)
     {
-        balloon_alert(user, "putting on rails...");
+        balloon_alert(user, I18n.T(Tx.putting_on_rails));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return;
         var set_rail = Dm.locate<obj_structure_minecart_rail>(new_destination);
@@ -441,7 +441,7 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
                 return;
             if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(bumper, this)))
                 return;
-            balloon_alert(bumper, "setting off...");
+            balloon_alert(bumper, I18n.T(Tx.setting_off));
             if (!Dm.truthy(await do_after(bumper, 1.5f * SECONDS, this)))
                 return;
             if (QDELETED(rail) || !Dm.truthy(on_rails) || !Dm.truthy(can_travel_on_turf(next_turf, movedir)))

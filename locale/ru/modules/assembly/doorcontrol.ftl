@@ -20,3 +20,5 @@ interact-with-a-blast-door-or-shutter = Взаимодействуйте с ге
 set-controller-id = Задать ID контроллера
 # machine draft
 you-now-must-interact-with-a-pod = Теперь вам нужно взаимодействовать с дверью капсулы, чтобы сгенерировать уникальный ID.
+# machine draft
+copy-id = Скопировать ID

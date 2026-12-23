@@ -9,3 +9,6 @@ in-a-jar = { $a1 } in a jar
 a-jar-with-inside-it = A jar with \the { $a1 } inside it.
 brain-in-a-jar = brain in a jar
 a-brain-in-a-jar-you-can = A brain in a jar. You can see it twitching...
+removed = removed { $a1 }
+the-jar-already-contains = the jar already contains { $a1 }
+inserted = inserted { $a1 }

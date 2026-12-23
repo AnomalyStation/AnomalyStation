@@ -190,7 +190,7 @@ internal class RotateRightOnly : datum_element_simple_rotation
     {
         if (context == null || !Dm.truthy(Waiting.NoSleep(can_be_rotated(user, source as obj, Defines.ROTATION_CLOCKWISE, silent: Dm.TRUE))))
             return Defines.NONE;
-        context[Defines.SCREENTIP_CONTEXT_ALT_RMB] = "Rotate right";
+        context[Defines.SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Anomaly.Core.Tg.Texts.datums_elements_rotation.rotate_right);
         return Defines.CONTEXTUAL_SCREENTIP_SET;
     }
 }

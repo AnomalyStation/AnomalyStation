@@ -14,3 +14,5 @@ cast-any-curse = Наложить любое проклятие
 select-a-curse = Выберите проклятие!
 # machine draft
 no-catalyst = нет катализатора!
+# machine draft
+clear-rune = Стереть руну

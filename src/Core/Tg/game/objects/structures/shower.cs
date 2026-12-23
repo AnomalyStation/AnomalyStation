@@ -133,11 +133,11 @@ public partial class obj_machinery_shower : obj_machinery
         intended_on = Dm.truthy(intended_on) ? FALSE : TRUE;
         if (!update_actually_on(Dm.truthy(intended_on)))
         {
-            balloon_alert(user, Dm.text("[] is dry!", this));
+            balloon_alert(user, I18n.T(Tx.is_dry, this));
             return FALSE;
         }
 
-        balloon_alert(user, Dm.truthy(intended_on) ? "turned on" : "turned off");
+        balloon_alert(user, Dm.truthy(intended_on) ? I18n.T(Tx.turned_on) : I18n.T(Tx.turned_off));
 
         return TRUE;
     }
@@ -155,10 +155,10 @@ public partial class obj_machinery_shower : obj_machinery
     // tg: code/game/objects/structures/shower.dm:131
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)
     {
-        user.balloon_alert_to_viewers("furiously plunging...", "plunging shower...");
+        user.balloon_alert_to_viewers(I18n.T(Tx.furiously_plunging), I18n.T(Tx.plunging_shower));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return TRUE;
-        user.balloon_alert_to_viewers("finished plunging");
+        user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
         await ((datum_reagents)reagents).expose(get_turf(this), TOUCH); //splash on the floor
         await ((datum_reagents)reagents).clear_reagents();
         begin_processing();

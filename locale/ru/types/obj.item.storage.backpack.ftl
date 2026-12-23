@@ -202,12 +202,12 @@ obj-item-storage-backpack-duffelbag-med = медицинский вещмешо�
     .pre = медицинском вещмешке
     .gender = male
 # machine draft
-obj-item-storage-backpack-duffelbag-mining_conscript = Набор шахтёрского призывника
-    .gen = Набора шахтёрского призывника
-    .dat = Набору шахтёрского призывника
-    .acc = Набор шахтёрского призывника
-    .ins = Набором шахтёрского призывника
-    .pre = Наборе шахтёрского призывника
+obj-item-storage-backpack-duffelbag-mining_conscript = набор шахтёрского призывника
+    .gen = набора шахтёрского призывника
+    .dat = набору шахтёрского призывника
+    .acc = набор шахтёрского призывника
+    .ins = набором шахтёрского призывника
+    .pre = наборе шахтёрского призывника
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/scientist's_duffel_bag.toml
 obj-item-storage-backpack-duffelbag-science = вещмешок учёного
@@ -370,12 +370,12 @@ obj-item-storage-backpack-henchmen = крылья
     .pre = крыльях
     .gender = plural
 # machine draft
-obj-item-storage-backpack-holding = Бездонная сумка
-    .gen = Бездонной сумки
-    .dat = Бездонной сумке
-    .acc = Бездонную сумку
-    .ins = Бездонной сумкой
-    .pre = Бездонной сумке
+obj-item-storage-backpack-holding = бездонная сумка
+    .gen = бездонной сумки
+    .dat = бездонной сумке
+    .acc = бездонную сумку
+    .ins = бездонной сумкой
+    .pre = бездонной сумке
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/industrial_backpack.toml
 obj-item-storage-backpack-industrial = промышленный рюкзак

@@ -1,5 +1,5 @@
-# BandaStation: code/game/machinery/recharger.dm
-the-status-display-reads = Статус дисплей показывает:
+# machine draft
+the-status-display-reads = Дисплей состояния показывает:
 # machine draft
 capable-of-packing-up-to-tier = Способно упаковать детали вплоть до <b>уровня { $a1 }</b>.
 # machine draft
@@ -38,3 +38,17 @@ not-enough = Недостаточно { CASE($a1, "gen") }.
 not-enough-materials-to-begin-production = Недостаточно материалов для начала производства.
 # machine draft
 no-power-to-dispense-sheets = Нет питания для выдачи листов
+# machine draft
+deconstruct = Разобрать
+# machine draft
+insert-board = Вставить плату
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+eject-board = Извлечь плату
+# machine draft
+insert-flatpack-component = Вставить деталь плоской упаковки

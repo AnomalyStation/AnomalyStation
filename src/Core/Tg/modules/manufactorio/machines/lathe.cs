@@ -48,7 +48,7 @@ public partial class obj_machinery_power_manufacturing_lathe : obj_machinery_pow
         object dot = NONE;
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = "Dump all contained materials";
+            context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = I18n.T(Tx.dump_all_contained_materials);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -57,7 +57,7 @@ public partial class obj_machinery_power_manufacturing_lathe : obj_machinery_pow
     // tg: code/modules/manufactorio/machines/lathe.dm:44
     public override async DmTask<object> click_ctrl_shift(mob user = null)
     {
-        balloon_alert_to_viewers("materials dumped");
+        balloon_alert_to_viewers(I18n.T(Tx.materials_dumped));
         await materials.retrieve_all();
         return null;
     }

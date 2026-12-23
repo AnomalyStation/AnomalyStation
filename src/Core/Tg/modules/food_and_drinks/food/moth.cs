@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_moth;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_food_green_lasagne : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:196
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_green_lasagne_slice), 6, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_green_lasagne_slice), 6, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -44,7 +45,7 @@ public partial class obj_item_food_big_baked_rice : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:245
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_lil_baked_rice), 6, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_lil_baked_rice), 6, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)));
     }
 }
 

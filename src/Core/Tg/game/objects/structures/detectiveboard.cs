@@ -92,12 +92,12 @@ public partial class obj_structure_detectiveboard : obj_structure
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
         object dot = await base.wrench_act_secondary(user, tool);
-        balloon_alert(user, Dm.text("[]securing...", Dm.truthy(anchored) ? "un" : ""));
+        balloon_alert(user, I18n.T(Tx.securing, Dm.truthy(anchored) ? "un" : ""));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            balloon_alert(user, Dm.text("[]secured", Dm.truthy(anchored) ? "un" : ""));
+            balloon_alert(user, I18n.T(Tx.secured, Dm.truthy(anchored) ? "un" : ""));
             await deconstruct();
             return TRUE;
         }

@@ -26,3 +26,7 @@ spoon-is-full = spoon is full!
 it-is-holding = It is holding { $a1 }.
 clacks-together-like-a-crab-click-clack = { $a1 } clacks { $a2 } { $a3 } together like a crab. Click clack!
 falls-to-the-ground = { $a1 } falls to the ground!
+empty-spoonful = Empty spoonful
+grab-spoonful = Grab spoonful
+spoonful = { $a1 } spoonful
+give-spoonful = Give spoonful

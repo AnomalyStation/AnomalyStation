@@ -45,3 +45,27 @@ turned = { $a1 ->
 use-a-wrench-with-left-click-to = {" "}-Гаечным ключом: левый клик — повернуть { CASE($a1, "acc") }, правый — открепить.
 # machine draft
 a-pipe-is-hogging-the-port-remove = Порт занят трубой. Уберите препятствие или смените слой подключения машины.
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+rotate = Повернуть
+# machine draft
+turn = { $a1 ->
+    [off] Выключить
+   *[on] Включить
+ }
+# machine draft
+cycle-temperature = Переключить температуру
+# machine draft
+change-piping-layer = Сменить слой труб
+# machine draft
+change-piping-color = Сменить цвет труб

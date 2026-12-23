@@ -67,3 +67,5 @@ varies-by-symptom-combination = Зависит от сочетания симп�
 these-pages-dont-seem-to-take-the = Эти страницы плохо впитывают чернила! Похоже, изменить это нельзя.
 # machine draft
 no-description-recorded-this-is-an-error = Описание не записано — это ошибка. Сообщите о недостающем исследовании.
+# machine draft
+read = Читать

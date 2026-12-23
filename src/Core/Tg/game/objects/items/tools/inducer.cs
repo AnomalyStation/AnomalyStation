@@ -62,7 +62,7 @@ public partial class obj_item_inducer : obj_item
         {
             if (Dm.truthy(opened) && !QDELETED(powerdevice_value))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Remove Cell";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_cell);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             return dot;
@@ -72,20 +72,20 @@ public partial class obj_item_inducer : obj_item
         {
             if (istype(held_item, typeof(obj_item_stock_parts_power_store)) && QDELETED(powerdevice_value))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Insert cell";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_cell);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
 
             if (istype(held_item, typeof(obj_item_stack_sheet_mineral_plasma)) && !QDELETED(powerdevice_value))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Charge cell";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.charge_cell);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] Panel", Dm.truthy(opened) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(opened) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

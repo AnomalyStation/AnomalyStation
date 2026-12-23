@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_time;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,29 +67,29 @@ public static partial class GlobalProcs
         round_seconds_to ??= 0.1f;
         float second = FLOOR(Dm.num(time_value) * 0.1f, Dm.num(round_seconds_to));
         if (second == 0)
-            return "right now";
+            return I18n.T(Tx.right_now);
         if (second < 60)
-            return Dm.text("[] second[]", second, (second != 1) ? "s" : "");
+            return I18n.T(Tx.second, second, (second != 1) ? "s" : "");
         float minute = FLOOR(second / 60, 1);
         second = FLOOR(MODULUS(second, 60), Dm.num(round_seconds_to));
         string secondT = null;
         if (second != 0)
-            secondT = Dm.text(" and [] second[]", second, (second != 1) ? "s" : "");
+            secondT = I18n.T(Tx.and_second, second, (second != 1) ? "s" : "");
         if (minute < 60)
-            return Dm.text("[] minute[][]", minute, (minute != 1) ? "s" : "", secondT);
+            return I18n.T(Tx.minute, minute, (minute != 1) ? "s" : "", secondT);
         float hour = FLOOR(minute / 60, 1);
         minute = MODULUS(minute, 60);
         string minuteT = null;
         if (minute != 0)
-            minuteT = Dm.text(" and [] minute[]", minute, (minute != 1) ? "s" : "");
+            minuteT = I18n.T(Tx.and_minute, minute, (minute != 1) ? "s" : "");
         if (hour < 24)
-            return Dm.text("[] hour[][][]", hour, (hour != 1) ? "s" : "", minuteT, secondT);
+            return I18n.T(Tx.hour, hour, (hour != 1) ? "s" : "", minuteT, secondT);
         float day = FLOOR(hour / 24, 1);
         hour = MODULUS(hour, 24);
         string hourT = null;
         if (hour != 0)
-            hourT = Dm.text(" and [] hour[]", hour, (hour != 1) ? "s" : "");
-        return Dm.text("[] day[][][][]", day, (day != 1) ? "s" : "", hourT, minuteT, secondT);
+            hourT = I18n.T(Tx.and_hour, hour, (hour != 1) ? "s" : "");
+        return I18n.T(Tx.day, day, (day != 1) ? "s" : "", hourT, minuteT, secondT);
     }
 
     // tg: code/__HELPERS/time.dm:115

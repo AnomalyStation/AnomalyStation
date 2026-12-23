@@ -115,7 +115,7 @@ public partial class obj_item_food_butter : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:423
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_butterslice), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_butterslice), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -124,7 +124,7 @@ public partial class obj_item_food_moussaka : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:727
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_moussaka_slice), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_moussaka_slice), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)));
     }
 }
 

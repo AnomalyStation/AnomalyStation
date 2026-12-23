@@ -903,12 +903,12 @@ public static class LiveHud
                 lines.Add(new PromptLine(key, text));
         }
         if (turns) // the wheel is not a rebindable action, so its chip is fixed
-            lines.Add(new PromptLine(Tx.shift_wheel.Text, Tx.turn.Text));
-        Add(PlayAction.ActivateInHand, held?.HeldUse);
-        Add(PlayAction.AltUseInHand, held?.HeldAlt);
-        Add(PlayAction.DropItem, Tx.drop.Text);
+            lines.Add(new PromptLine(Shared.Loc.T(Tx.shift_wheel), Shared.Loc.T(Tx.turn)));
+        Add(PlayAction.ActivateInHand, Shared.Loc.Name(held?.HeldUse, held?.RecordOf(held.HeldUse)));
+        Add(PlayAction.AltUseInHand, Shared.Loc.Name(held?.HeldAlt, held?.RecordOf(held.HeldAlt)));
+        Add(PlayAction.DropItem, Shared.Loc.T(Tx.drop));
         if (held?.HeldEquips == true)
-            Add(PlayAction.QuickEquip, Tx.equip.Text);
+            Add(PlayAction.QuickEquip, Shared.Loc.T(Tx.equip));
         return lines;
     }
 

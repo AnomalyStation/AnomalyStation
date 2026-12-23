@@ -23,3 +23,7 @@ puts-the-to-chest-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } приста�
 no-ai-should-be-currently-looking-at = Сейчас на вас не должен смотреть ни один ИИ. Продолжайте свои тайные дела.
 # machine draft
 an-ai-is-getting-uncomfortably-close-may = ИИ подбирается неприятно близко. Возможно, пора бросить то, чем вы заняты.
+# machine draft
+recharging = перезарядка!
+# machine draft
+nearby-unseen-spots-shown = показаны скрытые точки поблизости

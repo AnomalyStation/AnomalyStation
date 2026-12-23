@@ -7,3 +7,6 @@ the-buzzes = The { $a1 } buzzes.
 synthetic = \improper synthetic { $a1 } { $a2 }
 the-status-display-reads-storing-up-to = The status display reads: Storing up to <b>{ $a1 }u</b> of reagents.<br>Reagent consumption rate at <b>{ $a2 }%</b>.
 the-limb-grower-is-busy-please-wait = The limb grower is busy. Please wait for completion of previous operation.
+panel = { $a1 } panel
+chor = { $a1 }chor
+load-limb-designs = Load limb designs

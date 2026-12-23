@@ -44,34 +44,34 @@ public partial class obj_structure_toilet : obj_structure
     {
         base.add_context(source, context, held_item, user);
         if (user.pulling != null && isliving(user.pulling))
-            context[SCREENTIP_CONTEXT_LMB] = "Give Swirlie";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.give_swirlie);
         if (Dm.truthy(cover_open))
         {
             if (held_item == null)
             {
                 if (Dm.truthy(LAZYLEN(fishes)))
-                    context[SCREENTIP_CONTEXT_LMB] = "Grab Fish";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.grab_fish);
             }
             else if (held_item is obj_item_fish)
-                context[SCREENTIP_CONTEXT_LMB] = "Insert Fish";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_fish);
             else if (held_item is obj_item_plunger)
-                context[SCREENTIP_CONTEXT_LMB] = "Unclog";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unclog);
             else if (held_item.w_class <= WEIGHT_CLASS_SMALL)
-                context[SCREENTIP_CONTEXT_LMB] = "Insert Item";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_item);
         }
         else if (Dm.truthy(cistern_open))
         {
             if (held_item == null)
-                context[SCREENTIP_CONTEXT_LMB] = "Check Cistern";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.check_cistern);
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER) && Dm.truthy(has_water_reclaimer))
-                context[SCREENTIP_CONTEXT_LMB] = "Remove Reclaimer";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_reclaimer);
             else if (held_item is obj_item_stock_parts_water_recycler && !Dm.truthy(has_water_reclaimer))
-                context[SCREENTIP_CONTEXT_LMB] = "Install Reclaimer";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_reclaimer);
             else
-                context[SCREENTIP_CONTEXT_LMB] = "Insert Item";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_item);
         }
-        context[SCREENTIP_CONTEXT_RMB] = "Flush";
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("[] Lid", Dm.truthy(cover_open) ? "Close" : "Open");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.flush);
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.lid, Dm.truthy(cover_open) ? "Close" : "Open");
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -508,10 +508,10 @@ public partial class obj_structure_toilet : obj_structure
     // tg: code/game/objects/structures/water_structures/toilet.dm:370
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)
     {
-        user.balloon_alert_to_viewers("furiously plunging...");
+        user.balloon_alert_to_viewers(I18n.T(Tx.furiously_plunging));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return TRUE;
-        user.balloon_alert_to_viewers("finished plunging");
+        user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
         await ((datum_reagents)reagents).expose(get_turf(this), TOUCH); //splash on the floor
         await ((datum_reagents)reagents).clear_reagents();
         begin_reclamation();

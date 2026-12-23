@@ -58,7 +58,7 @@ public partial class obj_item_nuclear_challenge : obj_item
             return null;
         }
 
-        object war_declaration = Dm.text("A syndicate fringe group has declared their intent to utterly destroy [] with a nuclear device, and dares the crew to try and stop them.", station_name());
+        object war_declaration = I18n.T(Tx.a_syndicate_fringe_group_has_declared_th, station_name());
 
         declaring_war = TRUE;
         object custom_threat = await tgui_alert(user, "Do you want to customize your declaration?", "Customize?", Dm.list("Yes", "No"));
@@ -70,7 +70,7 @@ public partial class obj_item_nuclear_challenge : obj_item
         if (Dm.eq(custom_threat, "Yes"))
         {
             declaring_war = TRUE;
-            war_declaration = await tgui_input_text(user, "Insert your custom declaration", "Declaration", max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE);
+            war_declaration = I18n.Verbatim(await tgui_input_text(user, "Insert your custom declaration", "Declaration", max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE) as string);
             declaring_war = FALSE;
         }
 
@@ -91,12 +91,12 @@ public partial class obj_item_nuclear_challenge : obj_item
         if (!Dm.eq(are_you_sure, "Yes"))
             return;
 
-        object war_declaration = Dm.text("A syndicate fringe group has declared their intent to utterly destroy [] with a nuclear device, and dares the crew to try and stop them.", station_name());
+        object war_declaration = I18n.T(Tx.a_syndicate_fringe_group_has_declared_th, station_name());
 
         object custom_threat = await tgui_alert(usr, "Do you want to customize the declaration?", "Customize?", Dm.list("Yes", "No"));
 
         if (Dm.eq(custom_threat, "Yes"))
-            war_declaration = await tgui_input_text(usr, "Insert your custom declaration", "Declaration", max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE);
+            war_declaration = I18n.Verbatim(await tgui_input_text(usr, "Insert your custom declaration", "Declaration", max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE) as string);
 
         if (!Dm.truthy(war_declaration))
         {
@@ -121,10 +121,10 @@ public partial class obj_item_nuclear_challenge : obj_item
     {
         priority_announce(
             text: memo,
-            title: "Declaration of War",
+            title: I18n.T(Tx.declaration_of_war),
             sound: announcement_sound,
             has_important_message: TRUE,
-            sender_override: "Nuclear Operative Outpost",
+            sender_override: I18n.T(Tx.nuclear_operative_outpost),
             color_override: "red");
         if (user != null)
             to_chat(user, I18n.T(Tx.youve_attracted_the_attention_of_powerfu));
@@ -271,10 +271,10 @@ public partial class obj_item_nuclear_challenge_literally_just_does_the_message 
 
         priority_announce(
             text: memo,
-            title: "Declaration of War",
+            title: I18n.T(Tx.declaration_of_war),
             sound: announcement_sound,
             has_important_message: TRUE,
-            sender_override: "Nuclear Operative Outpost",
+            sender_override: I18n.T(Tx.nuclear_operative_outpost),
             color_override: "red");
     }
 

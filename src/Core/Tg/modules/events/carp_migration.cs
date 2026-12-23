@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_carp_migration;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_round_event_carp_migration : datum_round_event
     // tg: code/modules/events/carp_migration.dm:39
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(Dm.text("[] have been detected near [], please stand-by.", fluff_signal, station_name()), "Lifesign Alert");
+        priority_announce(I18n.T(Tx.have_been_detected_near_please_stand_by, fluff_signal, station_name()), I18n.T(Tx.lifesign_alert));
     }
 
     // tg: code/modules/events/carp_migration.dm:42

@@ -66,7 +66,7 @@ public partial class obj_item_food_kamaboko : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:82
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_kamaboko_slice), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_kamaboko_slice), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)));
     }
 }
 

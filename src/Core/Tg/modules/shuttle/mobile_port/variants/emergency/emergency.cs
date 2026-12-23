@@ -91,15 +91,15 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
         else
             SSshuttle.emergency_last_call_loc = null;
         priority_announce(
-            text: Dm.text("The emergency shuttle has been called. []It will arrive in [] minute\\s.[][][]",
-                Dm.truthy(red_alert) ? "Red Alert state confirmed: Dispatching priority shuttle. " : "",
+            text: I18n.T(Tx.the_emergency_shuttle_has_been_called_it,
+                Dm.truthy(red_alert) ? I18n.T(Tx.red_alert_state_confirmed_dispatching_pr) : "",
                 timeLeft(60 * 10), // 60 SECONDS
                 reason,
-                SSshuttle.emergency_last_call_loc != null ? "\n\nCall signal traced. Results can be viewed on any communications console." : "",
-                Dm.truthy(SSshuttle.admin_emergency_no_recall) ? "\n\nWarning: Shuttle recall subroutines disabled; Recall not possible." : ""),
-            title: "Emergency Shuttle Dispatched",
+                SSshuttle.emergency_last_call_loc != null ? I18n.T(Tx.call_signal_traced_results_can_be_viewed) : "",
+                Dm.truthy(SSshuttle.admin_emergency_no_recall) ? I18n.T(Tx.warning_shuttle_recall_subroutines_disab) : ""),
+            title: I18n.T(Tx.emergency_shuttle_dispatched),
             sound: ANNOUNCER_SHUTTLECALLED,
-            sender_override: "Emergency Shuttle Uplink Alert",
+            sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
             color_override: "orange");
         return null;
     }
@@ -121,10 +121,10 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
             SSshuttle.emergency_last_call_loc = null;
 
         priority_announce(
-            text: Dm.text("The emergency shuttle has been recalled.[]", SSshuttle.emergency_last_call_loc != null ? " Recall signal traced. Results can be viewed on any communications console." : ""),
-            title: "Emergency Shuttle Recalled",
+            text: I18n.T(Tx.the_emergency_shuttle_has_been_recalled, SSshuttle.emergency_last_call_loc != null ? I18n.T(Tx.recall_signal_traced_results_can_be_view) : ""),
+            title: I18n.T(Tx.emergency_shuttle_recalled),
             sound: ANNOUNCER_SHUTTLERECALLED,
-            sender_override: "Emergency Shuttle Uplink Alert",
+            sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
             color_override: "orange");
 
         SSticker.emergency_reason = null;
@@ -240,10 +240,10 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
                 setTimer(SSshuttle.emergency_dock_time);
                 // tg: send2adminchat("Server", "The Emergency Shuttle has docked with the station."): the external admin chat (not ported)
                 priority_announce(
-                    text: Dm.text("[] has docked with the station. You have [] to board the emergency shuttle.", SSshuttle.emergency, DisplayTimeText(SSshuttle.emergency_dock_time)),
-                    title: "Emergency Shuttle Arrival",
+                    text: I18n.T(Tx.has_docked_with_the_station_you_have, SSshuttle.emergency, DisplayTimeText(SSshuttle.emergency_dock_time)),
+                    title: I18n.T(Tx.emergency_shuttle_arrival),
                     sound: ANNOUNCER_SHUTTLEDOCK,
-                    sender_override: "Emergency Shuttle Uplink Alert",
+                    sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                     color_override: "orange");
                 ShuttleDBStuff();
                 _addtimer(Dm.@new<datum_callback>(this, nameof(announce_shuttle_events)), 20 * SECONDS);
@@ -311,9 +311,9 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
                 launch_status = ENDGAME_LAUNCHED;
                 setTimer(SSshuttle.emergency_escape_time * engine_coeff);
                 priority_announce(
-                    text: Dm.text("The emergency shuttle has left the station. Estimate [] minutes until the shuttle docks at [].", timeLeft(60 * 10), command_name()),
-                    title: "Emergency Shuttle Departure",
-                    sender_override: "Emergency Shuttle Uplink Alert",
+                    text: I18n.T(Tx.the_emergency_shuttle_has_left_the_stati, timeLeft(60 * 10), command_name()),
+                    title: I18n.T(Tx.emergency_shuttle_departure),
+                    sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                     color_override: "orange");
                 SSticker.poll_hearts(); // INVOKE_ASYNC(SSticker, TYPE_PROC_REF(/datum/controller/subsystem/ticker, poll_hearts)): it does not sleep (gaps R5)
                 if (SSvote != null) // PORT(harness): the toy worlds run without SSvote
@@ -398,9 +398,9 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
         launch_status = ENDGAME_LAUNCHED;
         setTimer(SSshuttle.emergency_escape_time);
         priority_announce(
-            text: Dm.text("The emergency shuttle is preparing for direct jump. Estimate [] minutes until the shuttle docks at [].", timeLeft(60 * 10), command_name()),
-            title: "Emergency Shuttle Transit Failure",
-            sender_override: "Emergency Shuttle Uplink Alert",
+            text: I18n.T(Tx.the_emergency_shuttle_is_preparing_for_d, timeLeft(60 * 10), command_name()),
+            title: I18n.T(Tx.emergency_shuttle_transit_failure),
+            sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
             color_override: "orange");
     }
 

@@ -74,3 +74,9 @@ insuls = изоляшки
     .gender = plural
 # machine draft
 a-mere-copy-of-the-true-insuls = Всего лишь копия настоящих изоляшек.
+# machine draft
+clear-rune = Стереть руну
+# machine draft
+read = Читать
+# machine draft
+select-bible-skin = Выбрать обложку Библии

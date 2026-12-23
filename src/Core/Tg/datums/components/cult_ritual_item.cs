@@ -408,9 +408,9 @@ public partial class datum_component_cult_ritual_item : datum_component
         area summon_location = get_area(cultist) as area;
         bool cult_music_played = TgState.Current.datum_component_cult_ritual_item__scribe_narsie_rune__cult_music_played;
         priority_announce(
-            text: Dm.text("Figments from an eldritch god are being summoned by [] into [] from an unknown dimension. Disrupt the ritual at all costs!", cultist.real_name, summon_location.get_original_area_name()),
+            text: I18n.T(Tx.figments_from_an_eldritch_god_are_being, cultist.real_name, summon_location.get_original_area_name()),
             sound: cult_music_played ? "sound/announcer/notice/notice3.ogg" : "sound/music/antag/bloodcult/bloodcult_scribe.ogg",
-            sender_override: Dm.text("[] Higher Dimensional Affairs", command_name()),
+            sender_override: I18n.T(Tx.higher_dimensional_affairs, command_name()),
             has_important_message: TRUE);
         TgState.Current.datum_component_cult_ritual_item__scribe_narsie_rune__cult_music_played = true;
         foreach (turf shielded_turf in Dm.each<turf>(spiral_range_turfs(1, cultist, 1)))

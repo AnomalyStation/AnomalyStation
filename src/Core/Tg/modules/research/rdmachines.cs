@@ -73,8 +73,8 @@ public partial class obj_machinery_rnd : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -82,9 +82,9 @@ public partial class obj_machinery_rnd : obj_machinery
         {
             string msg = null;
             if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
-                msg = "Deconstruct";
+                msg = I18n.T(Tx.deconstruct);
             else if (Dm.truthy(is_wire_tool(held_item)))
-                msg = "Open Wires";
+                msg = I18n.T(Tx.open_wires);
 
             if (msg != null)
             {
@@ -100,8 +100,8 @@ public partial class obj_machinery_rnd : obj_machinery
                 var tool = held_item.get_proxy_attacker_for(this, user) as obj_item_multitool;
                 if (tool != null && !QDELETED(tool.buffer as datum) && tool.buffer is datum_techweb)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Upload Techweb";
-                    context[SCREENTIP_CONTEXT_RMB] = "Upload Techweb";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.upload_techweb);
+                    context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.upload_techweb);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
             }
@@ -212,32 +212,32 @@ public partial class obj_machinery_rnd : obj_machinery
     {
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, "panel open!");
+            balloon_alert(user, I18n.T(Tx.panel_open));
             return FALSE;
         }
         if (Dm.truthy(disabled))
         {
-            balloon_alert(user, "belts disabled!");
+            balloon_alert(user, I18n.T(Tx.belts_disabled));
             return FALSE;
         }
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, "still busy!");
+            balloon_alert(user, I18n.T(Tx.still_busy));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            balloon_alert(user, "machine broken!");
+            balloon_alert(user, I18n.T(Tx.machine_broken));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            balloon_alert(user, "no power!");
+            balloon_alert(user, I18n.T(Tx.no_power));
             return FALSE;
         }
         if (loaded_item != null)
         {
-            balloon_alert(user, "item already loaded!");
+            balloon_alert(user, I18n.T(Tx.item_already_loaded));
             return FALSE;
         }
         return TRUE;

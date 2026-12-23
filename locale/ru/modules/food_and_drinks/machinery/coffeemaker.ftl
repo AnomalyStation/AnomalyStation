@@ -8,8 +8,8 @@ s-maintenance-hatch-is-open = Панель для обслуживания { CAS
 contains = { CAPITALIZE(CASE($a1, "nom")) } содержит:
 # machine draft
 text = - { CAPITALIZE($a1) }.
-# BandaStation: code/game/machinery/recharger.dm
-the-status-display-reads = Статус дисплей показывает:
+# machine draft
+the-status-display-reads = Дисплей состояния показывает:
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 brewing-coffee-at = - Заваривает кофе на <b>{ $a1 }%</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm

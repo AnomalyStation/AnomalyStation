@@ -519,12 +519,12 @@ obj-item-food-grown-flower-poppy = мак
     .pre = маке
     .gender = male
 # machine draft
-obj-item-food-grown-flower-poppy-blessed = Благословенный мак
-    .gen = Благословенного мака
-    .dat = Благословенному маку
-    .acc = Благословенный мак
-    .ins = Благословенным маком
-    .pre = Благословенном маке
+obj-item-food-grown-flower-poppy-blessed = благословенный мак
+    .gen = благословенного мака
+    .dat = благословенному маку
+    .acc = благословенный мак
+    .ins = благословенным маком
+    .pre = благословенном маке
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/geranium.toml
 obj-item-food-grown-flower-poppy-geranium = герань
@@ -783,12 +783,12 @@ obj-item-food-grown-melonlike-watermelon = арбуз
     .pre = арбузе
     .gender = male
 # machine draft
-obj-item-food-grown-mushroom = Грибной
-    .gen = Грибного
-    .dat = Грибному
-    .acc = Грибной
-    .ins = Грибным
-    .pre = Грибном
+obj-item-food-grown-mushroom = грибной
+    .gen = грибного
+    .dat = грибному
+    .acc = грибной
+    .ins = грибным
+    .pre = грибном
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/fly_amanita.toml
 obj-item-food-grown-mushroom-amanita = мухомор

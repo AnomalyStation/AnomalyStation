@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_telepathy;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_hallucination_telepathy : datum_hallucination
     public override async DmTask<object> start()
     {
         Type mimiced_type = pick(typesof(typeof(datum_action_cooldown_spell_list_target_telepathy))) as Type;
-        hallucinator.balloon_alert(hallucinator, "you hear a voice");
+        hallucinator.balloon_alert(hallucinator, I18n.T(Tx.you_hear_a_voice));
         to_chat(hallucinator, Dm.text("<span class='[]'>You hear a voice in your head...</span><span class='[]'> []</span>",
             Dm.initial(mimiced_type, (datum_action_cooldown_spell_list_target_telepathy p) => p.bold_telepathy_span),
             Dm.initial(mimiced_type, (datum_action_cooldown_spell_list_target_telepathy p) => p.telepathy_span),

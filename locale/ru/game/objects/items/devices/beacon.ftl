@@ -7,3 +7,5 @@ you-the-beacon = Вы { $a1 ->
 enable = включить
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 disable = выключить
+# machine draft
+toggle-beacon = Переключить маяк

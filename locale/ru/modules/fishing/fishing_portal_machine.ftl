@@ -24,3 +24,7 @@ you-can-unlock-further-portal-settings-b = Вы можете открыть до
 syndicate-setting-loaded = загружена настройка Синдиката
 # machine draft
 cannot-reach-linked = не дотянуться до связанного!
+# machine draft
+link = Связать
+# machine draft
+unlink-fishing-spots = Отвязать места ловли

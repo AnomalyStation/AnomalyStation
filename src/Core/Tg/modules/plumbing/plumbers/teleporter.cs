@@ -92,7 +92,7 @@ public partial class obj_machinery_plumbing_receiver : obj_machinery_plumbing
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item M = null)
     {
         ((obj_item_multitool)M).set_buffer(this);
-        balloon_alert(user, "saved to multitool buffer");
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 

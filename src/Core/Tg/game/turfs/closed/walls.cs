@@ -76,12 +76,12 @@ public partial class turf_closed_wall : turf_closed
         {
             if (Dm.truthy(Dm.bitand(Dm.initial(this, (atom p) => p.smoothing_flags), SMOOTH_DIAGONAL_CORNERS)) && Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Adjust Wall Corner";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.adjust_wall_corner);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.istype(held_item, Dm.initial(typeof(obj_structure_wall_support), (obj_structure_wall_support p) => p.rods_type)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Build Wall Support";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.build_wall_support);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }

@@ -148,7 +148,8 @@ public static class LocaleHtml
             string decoded = System.Net.WebUtility.HtmlDecode(core);
             if (decoded != core && lookup(decoded) is { } plain) found = System.Net.WebUtility.HtmlEncode(plain);
         }
-        return found == null ? null : text.Substring(0, start) + found + text.Substring(end);
+        // the line keeps its own white space, so the one a message begins or ends with is not added to it
+        return found == null ? null : text.Substring(0, start) + found.Trim() + text.Substring(end);
     }
 
     static bool HasLetter(string text)

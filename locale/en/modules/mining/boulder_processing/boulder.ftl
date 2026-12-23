@@ -14,3 +14,4 @@ is-crumbling = is crumbling!
 looks-weaker = looks weaker!
 text = \The { $a1 } { $a2 }
 something-falls-out-of = { $a1 } Something falls out of \the { $a2 }!
+crush-boulder-into-ore = Crush boulder into ore

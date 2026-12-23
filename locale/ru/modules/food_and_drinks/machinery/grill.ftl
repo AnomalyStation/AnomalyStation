@@ -48,3 +48,14 @@ barbeque-grill = грилль для барбекю
     .gender = male
 # machine draft
 just-like-the-old-days-smokes-items = Как в старые добрые времена. Коптит продукты на слабом огне
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+deconstruct = Разобрать
+# machine draft
+add-fuel = Добавить топливо
+# machine draft
+add-item = Положить предмет

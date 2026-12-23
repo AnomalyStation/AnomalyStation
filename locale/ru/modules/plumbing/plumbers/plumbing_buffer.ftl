@@ -14,3 +14,5 @@ hand = рука
 its-connections-can-be-changed-with-a = Соединения можно изменить, нужна { $a1 }.
 # machine draft
 screwdriver = отвёртка
+# machine draft
+reset-connections = Сбросить соединения

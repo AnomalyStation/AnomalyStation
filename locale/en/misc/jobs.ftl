@@ -218,3 +218,5 @@ the-research-director = the Research Director
 the-security-team = the security team
 your-laws = your laws
 your-laws-and-the-ai = your laws and the AI
+machine = Machine
+no-id = No ID

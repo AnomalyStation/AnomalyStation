@@ -120,7 +120,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         if (Dm.truthy(authenticated))
             authorize_access = SSid_access.get_region_access_list(Dm.list(REGION_ALL_STATION)) as DmList;
-        balloon_alert(user, "routing circuits scrambled");
+        balloon_alert(user, I18n.T(Tx.routing_circuits_scrambled));
         playsound(this, "sound/machines/terminal/terminal_alert.ogg", 50, FALSE);
         return TRUE;
     }

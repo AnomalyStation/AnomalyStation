@@ -343,7 +343,7 @@ public partial class mob_eye_imaginary_friend : mob_eye
         log_sayverb_talk(message, message_mods, tag: "imaginary friend", forced_by: forced);
 
         object messagepart = generate_messagepart(message, spans, message_mods);
-        string dead_rendered = Dm.text("[] []", span_name(I18n.T(Tx.imaginary_friend_of, name, owner)), messagepart);
+        string dead_rendered = I18n.T(Tx.text_2, span_name(I18n.T(Tx.imaginary_friend_of, name, owner)), messagepart);
 
         object language = message_language ?? owner.get_selected_language();
         await Hear(this, language, message, null, null, null, spans, message_mods); // We always hear what we say
@@ -528,17 +528,21 @@ public partial class datum_emote_imaginary_friend : datum_emote
             return FALSE;
 
         object msg = select_message_type(user, message, intentional);
+        object own_message = msg;
         if (Dm.truthy(@params) && Dm.truthy(message_param))
+        {
+            own_message = message_param;
             msg = select_param(user, @params);
+        }
 
-        msg = replace_pronoun(user, msg);
+        msg = with_record(user, replace_pronoun(user, msg), own_message, @params);
 
         if (!Dm.truthy(msg))
             return TRUE;
 
         mob_eye_imaginary_friend friend = (mob_eye_imaginary_friend)user;
-        string dchatmsg = Dm.text("[] []", span_bold(I18n.T(Tx.imaginary_friend_of, friend, friend.owner)), msg);
-        message = Dm.text("[] []", span_name(Dm.text("[]", user)), msg);
+        string dchatmsg = I18n.T(Tx.text_2, span_bold(I18n.T(Tx.imaginary_friend_of, friend, friend.owner)), msg);
+        message = I18n.T(Tx.text_2, span_name(Dm.text("[]", user)), msg);
 
         turf user_turf = get_turf(user);
         if (user.client != null)

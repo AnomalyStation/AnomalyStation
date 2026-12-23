@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_netherworld_creature;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_action_cooldown_spell_jaunt_creature_teleport : datum
             return SPELL_CANCEL_CAST;
         if (!Dm.truthy(await do_after(owner, 6 * SECONDS, owner.loc)))
         {
-            owner.balloon_alert(owner, "interrupted!");
+            owner.balloon_alert(owner, I18n.T(Tx.interrupted));
             return SPELL_CANCEL_CAST;
         }
         return await base.before_cast(cast_on);

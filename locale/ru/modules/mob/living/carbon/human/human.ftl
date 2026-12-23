@@ -181,3 +181,11 @@ pulls-from-your-grip = { CAPITALIZE(CASE($a1, "nom")) } утягивает { CAS
 dry-heaves = { CAPITALIZE(CASE($a1, "nom")) } всухую тужится!
 # BandaStation: code/modules/mob/living/carbon/carbon.dm
 you-try-to-throw-up-but-theres = Вы пытаетесь блевать, но в желудке ничего нет!
+# machine draft
+remove-your-mask-first = сначала снимите маску!
+# machine draft
+you-dont-have-lungs = у вас нет лёгких!
+# machine draft
+your-lungs-are-too-damaged = ваши лёгкие слишком повреждены!
+# machine draft
+you-fail-to-perform-cpr = СЛР не удалась!

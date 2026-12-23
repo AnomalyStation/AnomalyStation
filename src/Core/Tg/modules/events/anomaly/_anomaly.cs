@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_anomaly__anomaly;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_round_event_anomaly : datum_round_event
     {
         if (impact_area == null)
             impact_area = placer.findValidArea() as area;
-        priority_announce(Dm.text("Energetic flux wave detected on [] [].", ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), "Anomaly Alert");
+        priority_announce(I18n.T(Tx.energetic_flux_wave_detected_on, ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), I18n.T(Tx.anomaly_alert));
     }
 
     // tg: code/modules/events/anomaly/_anomaly.dm:33

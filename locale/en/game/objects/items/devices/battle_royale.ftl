@@ -1,0 +1,9 @@
+no-linked-remote = no linked remote!
+busy = busy!
+target-unconscious = target unconscious!
+target-too-boring = target too boring!
+interrupted = interrupted!
+implanted = implanted
+contestants-needed = { $a1 } contestants needed!
+already-linked = already linked!
+link-established = link established

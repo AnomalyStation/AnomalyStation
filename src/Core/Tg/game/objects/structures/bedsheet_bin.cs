@@ -230,7 +230,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
         {
             if (Dm.truthy(amount))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Take bedsheet";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.take_bedsheet);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             return dot;
@@ -238,13 +238,13 @@ public partial class obj_structure_bedsheetbin : obj_structure
 
         if (istype(held_item, typeof(obj_item_bedsheet)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Put in";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.put_in);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.disassemble);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
@@ -255,7 +255,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
 
         if (Dm.truthy(amount) && held_item.w_class < WEIGHT_CLASS_BULKY)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Hide item in";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.hide_item_in);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

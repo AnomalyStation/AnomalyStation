@@ -1,0 +1,10 @@
+dead = dead!
+unconscious = unconscious!
+in-critical = in critical!
+already-adult = already adult!
+need-to-grow = need to grow!
+need-food = need food!
+not-here = not here!
+not-adult = not adult!
+need-growth = need growth!
+overcrowded = overcrowded!

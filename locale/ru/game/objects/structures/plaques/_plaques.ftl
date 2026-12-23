@@ -44,3 +44,9 @@ fastens-to = { CAPITALIZE(CASE($a1, "nom")) } пристёгивает { CASE($a
 you-attach-to = Вы прикрепляете { CASE($a1, "acc") } к { CASE($a2, "dat") }.
 # machine draft
 title-this-plaque-e-g-best-hop = Дайте название этой табличке. (например, «Награда лучшему ГП», «Великий мемориал войны пеплоходцев»)
+# machine draft
+repair = Починить
+# machine draft
+unfasten = Открепить
+# machine draft
+engrave = Выгравировать

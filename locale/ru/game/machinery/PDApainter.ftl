@@ -27,3 +27,11 @@ rejected = отклонено!
 this-id-card-does-not-appear-to = Эта ID-карта, похоже, несовместима с ID-красителем.
 # machine draft
 the-trim-you-selected-could-not-be = Выбранный вами шаблон не удалось добавить в { CASE($a1, "acc") }. Для записи данных этого шаблона понадобится более редкая ID-карта.
+# machine draft
+eject-id = Извлечь ID-карту
+# machine draft
+open-ui = Открыть интерфейс
+# machine draft
+repair = Починить
+# machine draft
+eject-pda = Извлечь КПК

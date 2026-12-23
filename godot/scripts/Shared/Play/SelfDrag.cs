@@ -108,11 +108,11 @@ public sealed class SelfDrag
     public TableRef HintPicture(ReplicaWorld replica) => Holding ? DragModel.IconOf(replica, Pressed) : default;
 
     /// <summary>The hint strip's name while the drag is held.</summary>
-    public static string HintName => Tx.yourself.Text;
+    public static string HintName => Loc.T(Tx.yourself);
 
     /// <summary>The hint strip's one line while the drag is held: the primary click's mouse button and "Release on an object" (none when no mouse button is bound to it).</summary>
     public static List<PromptLine> HintLines(KeyBindings bindings)
-        => KeyChips.MouseButtonOf(bindings, PlayAction.PrimaryClick) is string key ? new List<PromptLine> { new(key, Tx.release_on_an_object.Text) } : new List<PromptLine>();
+        => KeyChips.MouseButtonOf(bindings, PlayAction.PrimaryClick) is string key ? new List<PromptLine> { new(key, Loc.T(Tx.release_on_an_object)) } : new List<PromptLine>();
 
     /// <summary>
     /// The prompt's name while the drag is held: a thing under the crosshair named as the prompt names it (<paramref name="promptName"/>,

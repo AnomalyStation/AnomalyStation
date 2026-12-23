@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_adminevents;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_admin_verb_cmd_admin_subtle_message : datum_admin_ver
 
         msg = await user.reformat_narration(msg);
 
-        target.balloon_alert(target, "you hear a voice");
+        target.balloon_alert(target, I18n.T(Tx.you_hear_a_voice));
         to_chat(target, Dm.text("<i>You hear a voice in your head... <b>[]</i></b>", msg), confidential: TRUE);
 
         log_admin(Dm.text("SubtlePM: [] -> [] : []", key_name(user), key_name(target), msg));
@@ -115,7 +116,7 @@ public partial class client
 
         log_directed_talk(mob, target, input, LOG_ADMIN, "reply");
         message_admins(Dm.text("[] replied to []'s [] message with: \"[]\"", key_name_admin(this), key_name_admin(target), sender, input));
-        target.balloon_alert(target, "you hear a voice");
+        target.balloon_alert(target, I18n.T(Tx.you_hear_a_voice));
         to_chat(target, span_hear(Dm.text("You hear something crackle in your [] for a moment before a voice speaks. \"Please stand by for a message from []. Message as follows[] <b>[].</b> Message ends.\"", human_recipient != null ? "ears" : "radio receiver", Dm.eq(sender, "Syndicate") ? "your benefactor" : "Central Command", Dm.eq(sender, "Syndicate") ? ", agent." : ":", input)), confidential: TRUE);
     }
 

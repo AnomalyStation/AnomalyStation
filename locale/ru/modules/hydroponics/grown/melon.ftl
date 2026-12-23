@@ -8,3 +8,5 @@ you-hollow-into-a-chestplate-with = Вы выдалбливаете { CASE($a1, 
 is-swallowing-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") }! Похоже на попытку самоубийства!
 # machine draft
 truly-a-piece-of-heaven = Поистине кусочек рая!
+# machine draft
+slice = Нарезать

@@ -15,3 +15,24 @@ and-its-spewing-gas = {" "}и он извергает газ!
 the-pump-makes-a-grinding-noise-and = Насос издаёт скрежет, и воздух начинает шипеть, когда вы отключаете его ограничители давления.
 # machine draft
 the-pump-quiets-down-as-you-turn = Насос затихает, когда вы снова включаете его ограничители.
+# machine draft
+jammed = заклинило!
+# machine draft
+turned = { $a1 ->
+        [on] включено
+       *[off] выключено
+    }
+# machine draft
+volume-output-set-to-l-s = объёмный расход: { $a1 } л/с
+# machine draft
+able-pressure-limits = { $a1 ->
+    [En] Включить ограничение давления
+   *[Dis] Отключить ограничение давления
+ }
+# machine draft
+maximize-transfer-rate = Перекачка на максимум
+# machine draft
+turn = { $a1 ->
+    [off] Выключить
+   *[on] Включить
+ }

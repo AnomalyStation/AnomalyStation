@@ -136,3 +136,9 @@ bag-of-pruno = пакет прюно
     .gender = male
 # machine draft
 fermented-prison-wine-made-from-fruit-su = Перебродившее тюремное вино из фруктов, сахара и отчаяния. Лучше не пить его на глазах у службы безопасности.
+# machine draft
+fiddling-with-cork = возимся с пробкой...
+# machine draft
+not-strong-enough = не хватает сил!
+# machine draft
+preparing-to-swing = замахиваемся...

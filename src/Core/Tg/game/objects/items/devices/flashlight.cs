@@ -58,13 +58,13 @@ public partial class obj_item_flashlight : obj_item
         // single use lights can be toggled on once
         if (held_item == null && (Dm.truthy(toggle_context) || !Dm.truthy(light_on)))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Toggle light";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_light);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_flashlight && (Dm.truthy(toggle_context) || !Dm.truthy(light_on)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Toggle light";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle_light);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

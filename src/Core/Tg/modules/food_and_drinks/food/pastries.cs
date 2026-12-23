@@ -169,7 +169,7 @@ public partial class obj_item_food_brownie_sheet : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:473
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_brownie), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_brownie), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -187,7 +187,7 @@ public partial class obj_item_food_peanut_butter_brownie_sheet : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:523
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_peanut_butter_brownie), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_peanut_butter_brownie), 4, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 

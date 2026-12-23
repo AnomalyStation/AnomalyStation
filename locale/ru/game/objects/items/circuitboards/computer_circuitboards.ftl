@@ -108,3 +108,14 @@ cannot-link-to-this-kind-of-shuttle = Невозможно привязатьс�
 the-tram-id-can-be-changed-with = ID трамвая можно изменить <b>мультитулом</b>. Режим установки меняется <b>отвёрткой</b>.
 # machine draft
 is-set-to-the-theme-you-can = Для { CASE($a1, "gen") } выбрана тема «{ $a2 }». Изменить настройку можно отвёрткой.
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+locked = заблокирован
+# machine draft
+no-access = нет доступа!
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+unlocked = разблокирован
+# machine draft
+announcements = оповещения { $a1 ->
+        [enabled] включены
+       *[disabled] выключены
+    }

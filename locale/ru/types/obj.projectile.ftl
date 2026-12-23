@@ -423,20 +423,20 @@ obj-projectile-bullet-a7mm-match = матчевая пуля 7 мм
     .pre = матчевой пуле 7 мм
     .gender = female
 # machine draft
-obj-projectile-bullet-arrow = Стрела
-    .gen = Стрелы
-    .dat = Стреле
-    .acc = Стрелу
-    .ins = Стрелой
-    .pre = Стреле
+obj-projectile-bullet-arrow = стрела
+    .gen = стрелы
+    .dat = стреле
+    .acc = стрелу
+    .ins = стрелой
+    .pre = стреле
     .gender = female
 # machine draft
-obj-projectile-bullet-arrow-ashen = Пепельная стрела
-    .gen = Пепельной стрелы
-    .dat = Пепельной стреле
-    .acc = Пепельную стрелу
-    .ins = Пепельной стрелой
-    .pre = Пепельной стреле
+obj-projectile-bullet-arrow-ashen = пепельная стрела
+    .gen = пепельной стрелы
+    .dat = пепельной стреле
+    .acc = пепельную стрелу
+    .ins = пепельной стрелой
+    .pre = пепельной стреле
     .gender = female
 # machine draft
 obj-projectile-bullet-arrow-blazing = пылающая стрела
@@ -447,20 +447,20 @@ obj-projectile-bullet-arrow-blazing = пылающая стрела
     .pre = пылающей стреле
     .gender = female
 # machine draft
-obj-projectile-bullet-arrow-holy = Святая стрела
-    .gen = Святой стрелы
-    .dat = Святой стреле
-    .acc = Святую стрелу
-    .ins = Святой стрелой
-    .pre = Святой стреле
+obj-projectile-bullet-arrow-holy = святая стрела
+    .gen = святой стрелы
+    .dat = святой стреле
+    .acc = святую стрелу
+    .ins = святой стрелой
+    .pre = святой стреле
     .gender = female
 # machine draft
-obj-projectile-bullet-arrow-plastic = Пластиковая стрела
-    .gen = Пластиковой стрелы
-    .dat = Пластиковой стреле
-    .acc = Пластиковую стрелу
-    .ins = Пластиковой стрелой
-    .pre = Пластиковой стреле
+obj-projectile-bullet-arrow-plastic = пластиковая стрела
+    .gen = пластиковой стрелы
+    .dat = пластиковой стреле
+    .acc = пластиковую стрелу
+    .ins = пластиковой стрелой
+    .pre = пластиковой стреле
     .gender = female
 # machine draft
 obj-projectile-bullet-arrow-poison = ядовитая стрела
@@ -471,12 +471,12 @@ obj-projectile-bullet-arrow-poison = ядовитая стрела
     .pre = ядовитой стреле
     .gender = female
 # machine draft
-obj-projectile-bullet-arrow-sticky = Липкая стрела
-    .gen = Липкой стрелы
-    .dat = Липкой стреле
-    .acc = Липкую стрелу
-    .ins = Липкой стрелой
-    .pre = Липкой стреле
+obj-projectile-bullet-arrow-sticky = липкая стрела
+    .gen = липкой стрелы
+    .dat = липкой стреле
+    .acc = липкую стрелу
+    .ins = липкой стрелой
+    .pre = липкой стреле
     .gender = female
 # machine draft
 obj-projectile-bullet-ballista_spear = копьё баллисты
@@ -751,12 +751,12 @@ obj-projectile-bullet-cannonball-meteorslug = метеорная пуля
     .pre = метеорной пуле
     .gender = female
 # machine draft
-obj-projectile-bullet-cannonball-trashball = Мусорный шар
-    .gen = Мусорного шара
-    .dat = Мусорному шару
-    .acc = Мусорный шар
-    .ins = Мусорным шаром
-    .pre = Мусорном шаре
+obj-projectile-bullet-cannonball-trashball = мусорный шар
+    .gen = мусорного шара
+    .dat = мусорному шару
+    .acc = мусорный шар
+    .ins = мусорным шаром
+    .pre = мусорном шаре
     .gender = male
 # machine draft
 obj-projectile-bullet-champagne_cork = пробка от шампанского
@@ -823,12 +823,12 @@ obj-projectile-bullet-foam_dart-riot = усиленный пенный дрот�
     .pre = усиленном пенном дротике
     .gender = male
 # machine draft
-obj-projectile-bullet-gumball = Жевательный шарик
-    .gen = Жевательного шарика
-    .dat = Жевательному шарику
-    .acc = Жевательный шарик
-    .ins = Жевательным шариком
-    .pre = Жевательном шарике
+obj-projectile-bullet-gumball = жевательный шарик
+    .gen = жевательного шарика
+    .dat = жевательному шарику
+    .acc = жевательный шарик
+    .ins = жевательным шариком
+    .pre = жевательном шарике
     .gender = male
 # machine draft
 obj-projectile-bullet-gyro = взрывной болт
@@ -975,12 +975,12 @@ obj-projectile-bullet-junk-shock = связка электрических де�
     .pre = связке электрических деталей под напряжением
     .gender = female
 # machine draft
-obj-projectile-bullet-lollipop = Леденец
-    .gen = Леденца
-    .dat = Леденцу
-    .acc = Леденец
-    .ins = Леденцом
-    .pre = Леденце
+obj-projectile-bullet-lollipop = леденец
+    .gen = леденца
+    .dat = леденцу
+    .acc = леденец
+    .ins = леденцом
+    .pre = леденце
     .gender = male
 # machine draft
 obj-projectile-bullet-marksman = наноснаряд стрелка
@@ -1079,12 +1079,12 @@ obj-projectile-bullet-p50-surplus = излишковая пуля .50 BMG
     .pre = излишковой пуле .50 BMG
     .gender = female
 # machine draft
-obj-projectile-bullet-paperball = Бумажный шарик
-    .gen = Бумажного шарика
-    .dat = Бумажному шарику
-    .acc = Бумажный шарик
-    .ins = Бумажным шариком
-    .pre = Бумажном шарике
+obj-projectile-bullet-paperball = бумажный шарик
+    .gen = бумажного шарика
+    .dat = бумажному шарику
+    .acc = бумажный шарик
+    .ins = бумажным шариком
+    .pre = бумажном шарике
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/pea_bullet.toml
 obj-projectile-bullet-pea = гороховая пуля
@@ -2267,12 +2267,12 @@ obj-projectile-mega_arachnid = силок из плоти
     .pre = силке из плоти
     .gender = male
 # machine draft
-obj-projectile-meteor = Метеориты
-    .gen = Метеоритов
-    .dat = Метеоритам
-    .acc = Метеориты
-    .ins = Метеоритами
-    .pre = Метеоритах
+obj-projectile-meteor = метеориты
+    .gen = метеоритов
+    .dat = метеоритам
+    .acc = метеориты
+    .ins = метеоритами
+    .pre = метеоритах
     .gender = plural
 # BandaStation
 obj-projectile-moon_parade = Лунный парад

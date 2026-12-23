@@ -10,3 +10,5 @@ not-in-the-sat = не на спутнике!
 unpacking = распаковка...
 # machine draft
 this-is-your-lawset-you-and-your = Это ваш свод законов, вы и ваши киборги обязаны всегда его соблюдать.
+# machine draft
+due-to-a-research-mishap-has-been = Из-за неудачного исследования вам на замену прислан новый ИИ: { $a1 }. Местоположение: { $a2 }. Просим относиться с уважением.

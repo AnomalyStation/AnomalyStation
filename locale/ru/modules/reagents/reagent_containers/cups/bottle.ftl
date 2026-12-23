@@ -20,3 +20,11 @@ transferred-unit = передано единиц: { $a1 }
 put-pump-cap-on = колпак насоса надет
 # machine draft
 removed-pump-cap = колпак насоса снят
+# machine draft
+add-pump-cap = Надеть крышку с помпой
+# machine draft
+remove-pump-cap = Снять крышку с помпой
+# machine draft
+write-label = Написать этикетку
+# machine draft
+use-pump = Использовать помпу

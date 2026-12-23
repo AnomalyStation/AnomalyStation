@@ -74,7 +74,7 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs : obj_item_clothi
         if (id_card != null)
             gps_name = id_card.registered_name;
         await AddComponent(typeof(datum_component_gps_kheiral_cuffs), Dm.text("*[]'s Kheiral Link", gps_name));
-        balloon_alert(user, "gps activated");
+        balloon_alert(user, I18n.T(Tx.gps_activated));
         ADD_TRAIT(user, TRAIT_MULTIZ_SUIT_SENSORS, REF(this));
         gps_enabled = TRUE;
     }
@@ -87,7 +87,7 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs : obj_item_clothi
             return;
         if (Dm.truthy(on_wrist) && Dm.truthy(far_from_home))
             return;
-        balloon_alert(user, "gps de-activated"); // GPS component deletes itself when we get on-Z
+        balloon_alert(user, I18n.T(Tx.gps_de_activated)); // GPS component deletes itself when we get on-Z
         REMOVE_TRAIT(user, TRAIT_MULTIZ_SUIT_SENSORS, REF(this));
         gps_enabled = FALSE;
     }

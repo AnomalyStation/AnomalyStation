@@ -54,8 +54,8 @@ public partial class obj_machinery_firealarm : obj_machinery
         Waiting.NoSleep(AddComponent(
             typeof(datum_component_redirect_attack_hand_from_turf),
             Dm.named("screentip_texts", Dm.list(
-                Dm.kv("lmb_text", "Turn on alarm"),
-                Dm.kv("rmb_text", "Turn off alarm")))));
+                Dm.kv("lmb_text", I18n.T(Tx.turn_on_alarm)),
+                Dm.kv("rmb_text", I18n.T(Tx.turn_off_alarm))))));
         // tg: code/game/machinery/firealarm.dm:85
         register_context();
         if (Dm.truthy(mapload))
@@ -262,7 +262,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
         if (user != null)
         {
-            balloon_alert(user, "circuitry fried");
+            balloon_alert(user, I18n.T(Tx.circuitry_fried));
             user.log_message(Dm.text("emagged [].", this), LOG_ATTACK);
         }
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
@@ -304,7 +304,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (user != null)
         {
             if (!Dm.truthy(silent))
-                balloon_alert(user, "triggered alarm!");
+                balloon_alert(user, I18n.T(Tx.triggered_alarm));
             user.log_message("triggered a fire alarm.", LOG_GAME);
         }
         my_area.fault_status = AREA_FAULT_MANUAL;
@@ -335,7 +335,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (user != null)
         {
             if (!Dm.truthy(silent))
-                balloon_alert(user, "reset alarm");
+                balloon_alert(user, I18n.T(Tx.reset_alarm));
             user.log_message("reset a fire alarm.", LOG_GAME);
         }
         soundloop.stop();
@@ -397,7 +397,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (!Dm.truthy(can_toggle_detection))
         {
             if (user != null && !Dm.truthy(silent))
-                balloon_alert(user, "thermal sensors unresponsive!");
+                balloon_alert(user, I18n.T(Tx.thermal_sensors_unresponsive));
             return;
         }
         if (Dm.truthy(my_area.fire_detect))
@@ -405,7 +405,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         else
             enable_fire_detect(user);
         if (user != null && !Dm.truthy(silent))
-            balloon_alert(user, Dm.text("thermal sensors []", Dm.truthy(my_area.fire_detect) ? "enabled" : "disabled"));
+            balloon_alert(user, I18n.T(Tx.thermal_sensors, Dm.truthy(my_area.fire_detect) ? "enabled" : "disabled"));
     }
 
     /// Stops the area from automatically activating firelocks
@@ -447,14 +447,14 @@ public partial class obj_machinery_firealarm : obj_machinery
         object dot = null;
         if (issilicon(user))
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = "Toggle automatic fire detection";
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.toggle_automatic_fire_detection);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Turn on";
-            context[SCREENTIP_CONTEXT_RMB] = "Turn off";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.turn_on);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.turn_off);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -463,7 +463,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         {
             if (Dm.eq(buildstage, FIRE_ALARM_BUILD_SECURED))
             {
-                context[SCREENTIP_CONTEXT_RMB] = Dm.text("[] wires", Dm.truthy(panel_open) ? "Unexpose" : "Expose");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.wires_2, Dm.truthy(panel_open) ? "Unexpose" : "Expose");
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -471,7 +471,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         {
             if (Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Repair";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -479,8 +479,8 @@ public partial class obj_machinery_firealarm : obj_machinery
         {
             if (Dm.truthy(panel_open) && Dm.eq(buildstage, FIRE_ALARM_BUILD_SECURED))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Examine wires";
-                context[SCREENTIP_CONTEXT_RMB] = "Remove wires";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.examine_wires);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_wires);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -488,7 +488,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         {
             if (Dm.truthy(panel_open) && Dm.eq(buildstage, FIRE_ALARM_BUILD_SECURED))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Examine wires";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.examine_wires);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -496,7 +496,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         {
             if (Dm.truthy(panel_open) && Dm.eq(buildstage, FIRE_ALARM_BUILD_NO_WIRES))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Remove circuit";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_circuit);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -504,20 +504,20 @@ public partial class obj_machinery_firealarm : obj_machinery
         {
             if (Dm.truthy(panel_open) && Dm.eq(buildstage, FIRE_ALARM_BUILD_NO_CIRCUIT))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Remove fire alarm";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_fire_alarm);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
 
         if (held_item is obj_item_stack_cable_coil && Dm.truthy(panel_open) && Dm.eq(buildstage, FIRE_ALARM_BUILD_NO_WIRES))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_wires);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if ((held_item is obj_item_electronics_firealarm || held_item is obj_item_electroadaptive_pseudocircuit) && Dm.truthy(panel_open) && Dm.eq(buildstage, FIRE_ALARM_BUILD_NO_CIRCUIT))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install circuit";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_circuit);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 

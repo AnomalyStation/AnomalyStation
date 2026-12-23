@@ -13,3 +13,5 @@ too-many-ingredients = too many ingredients!
 cant-add-that = can't add that!
 ingredient-added = ingredient added
 ingredient-removed = ingredient removed
+remove-ingredient = Remove ingredient
+add-ingredient = Add ingredient

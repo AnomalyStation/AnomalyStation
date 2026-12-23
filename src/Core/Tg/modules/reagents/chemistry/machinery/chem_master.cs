@@ -77,7 +77,7 @@ public partial class obj_machinery_chem_master : obj_machinery
         {
             if (held_item == null)
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Remove beaker";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_beaker);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             return dot;
@@ -86,9 +86,9 @@ public partial class obj_machinery_chem_master : obj_machinery
         if (Dm.truthy(held_item.is_chem_container()))
         {
             if (!QDELETED(beaker))
-                context[SCREENTIP_CONTEXT_LMB] = "Replace beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.replace_beaker);
             else
-                context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_beaker);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -104,7 +104,7 @@ public partial class obj_machinery_chem_master : obj_machinery
         }
         else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -255,7 +255,7 @@ public partial class obj_machinery_chem_master : obj_machinery
     {
         if (Dm.truthy(is_printing))
         {
-            balloon_alert(user, "still printing!");
+            balloon_alert(user, I18n.T(Tx.still_printing));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -269,7 +269,7 @@ public partial class obj_machinery_chem_master : obj_machinery
     {
         if (Dm.truthy(is_printing))
         {
-            balloon_alert(user, "still printing!");
+            balloon_alert(user, I18n.T(Tx.still_printing));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -282,7 +282,7 @@ public partial class obj_machinery_chem_master : obj_machinery
     {
         if (Dm.truthy(is_printing))
         {
-            balloon_alert(user, "still printing!");
+            balloon_alert(user, I18n.T(Tx.still_printing));
             return ITEM_INTERACT_BLOCKING;
         }
 

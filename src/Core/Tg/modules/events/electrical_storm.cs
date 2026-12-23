@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_electrical_storm;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_round_event_electrical_storm : datum_round_event
     // tg: code/modules/events/electrical_storm.dm:17
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("An electrical storm has been detected in your area, please repair potential electronic overloads.", "Electrical Storm Alert");
+        priority_announce(I18n.T(Tx.an_electrical_storm_has_been_detected_in), I18n.T(Tx.electrical_storm_alert));
     }
 
     // tg: code/modules/events/electrical_storm.dm:21

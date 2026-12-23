@@ -12,3 +12,13 @@ must-be-empty = должно быть пустым!
 deconstructing-cabinet = разбираем шкаф...
 # machine draft
 cabinet-deconstructed = шкаф разобран
+# machine draft
+close = Закрыть
+# machine draft
+insert-extinguisher = Убрать огнетушитель
+# machine draft
+open = Открыть
+# machine draft
+take-extinguisher = Взять огнетушитель
+# machine draft
+disassemble-cabinet = Разобрать шкафчик

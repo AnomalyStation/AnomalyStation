@@ -129,7 +129,7 @@ public partial class obj_machinery_airalarm : obj_machinery
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
-        balloon_alert(user, "authentication sensors scrambled");
+        balloon_alert(user, I18n.T(Tx.authentication_sensors_scrambled));
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return TRUE;
     }

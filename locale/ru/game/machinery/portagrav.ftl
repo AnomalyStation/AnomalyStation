@@ -34,3 +34,23 @@ portable-gravity-unit = Портативная гравитационная ус
     .gender = female
 # machine draft
 generates-gravity-around-itself-powered = Создаёт вокруг себя гравитацию. Питается от проводки или батареи. Перед использованием нужно закрепить.
+# machine draft
+already-has-a-cell = уже есть батарея!
+# machine draft
+not-anchored = не закреплено!
+# machine draft
+turn-off-first = сначала выключите!
+# BandaStation: code/game/objects/items/weaponry/melee/baton.dm
+turned-off = выключение
+# BandaStation: code/game/objects/items/weaponry/melee/baton.dm
+turned-on = включение
+# machine draft
+must-open-panel = сначала откройте панель!
+# machine draft
+unsafe-gravity-unlocked = опасная гравитация разблокирована
+# machine draft
+not-enough-power = недостаточно энергии!
+# machine draft
+anchor = Закрепить
+# machine draft
+toggle-power = Включить или выключить

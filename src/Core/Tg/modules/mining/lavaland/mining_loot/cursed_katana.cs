@@ -297,14 +297,14 @@ public partial class obj_item_cursed_katana : obj_item
         playsound(this, Dm.resource("sound/effects/glass/glassbr3.ogg"), 100, TRUE);
         shattered = TRUE;
         await moveToNullspace();
-        balloon_alert(user, "katana shattered");
+        balloon_alert(user, I18n.T(Tx.katana_shattered));
         _addtimer(Dm.@new<datum_callback>(this, nameof(coagulate), user), 45 * SECONDS, file: "code/modules/mining/lavaland/mining_loot/cursed_katana.dm", line: 238);
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:234
     public virtual void coagulate(mob user = null)
     {
-        balloon_alert(user, "katana coagulated");
+        balloon_alert(user, I18n.T(Tx.katana_coagulated));
         shattered = FALSE;
         playsound(this, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
     }

@@ -57,3 +57,7 @@ opened = opened
 no-fractures = no fractures!
 is-squirting-all-of-into-mouth-thats = { $a1 } is squirting all of { $a2 } into { $a3 } mouth! That's not proper procedure! It looks like { $a4 } trying to commit suicide!
 screws-up-like-an-idiot-and-still = { $a1 } screws up like an idiot and still dies anyway!
+auto-heal = Auto Heal
+manual-heal = Manual Heal
+heal = Heal
+shred-into-cloth = Shred into cloth

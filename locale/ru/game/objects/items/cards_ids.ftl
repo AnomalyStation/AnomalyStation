@@ -301,3 +301,13 @@ theres-a-holographic-stripe-that-reads-a = Вдоль нижнего края к
 recolored = перекрашенный
 # machine draft
 begins-to-swipe-neck-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } начинает проводить { CASE($a3, "ins") } по своей шее! Похоже, это попытка покончить с собой!
+# BandaStation: code/datums/elements/wall_tearer.dm
+interrupted = прервано!
+# machine draft
+scanning-id-card = сканирование ID-карты...
+# machine draft
+no-ids = нет ID-карт!
+# machine draft
+ids-synced = ID-карты синхронизированы
+# machine draft
+modify = Изменить

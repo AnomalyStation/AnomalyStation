@@ -6,3 +6,6 @@ unscrewed = unscrewed
 text = { $a1 } { $a2 } { $a3 }.
 you-fasten-to-the-floor = You fasten { $a1 } to the floor.
 you-unfasten-from-the-floor = You unfasten { $a1 } from the floor.
+deconstruct = Deconstruct
+unanchor = Unanchor
+anchor = Anchor

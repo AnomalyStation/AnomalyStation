@@ -38,8 +38,8 @@ contains = { CAPITALIZE(CASE($a1, "nom")) } содержит:
 x = - { $a1 }x { $a2 }.
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 is-empty = Внутри { CASE($a1, "gen") } пусто.
-# BandaStation: code/game/machinery/recharger.dm
-the-status-display-reads = Статус дисплей показывает:
+# machine draft
+the-status-display-reads = Дисплей состояния показывает:
 # machine draft
 mode = - Режим: <b>{ $a1 ->
         [Charge] Зарядка
@@ -138,3 +138,27 @@ gets-covered-in-muck = { CAPITALIZE(CASE($a1, "nom")) } покрывается �
 needs-upgrade = нужны улучшения!
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 pda-only = только КПК!
+# machine draft
+insert-cell-2 = Вставить батарею
+# machine draft
+install-secure = Установить и закрепить
+# machine draft
+remove-cell = Вынуть батарею
+# machine draft
+repair = Починить
+# machine draft
+unsecure = Открепить
+# machine draft
+dump-contents = Вытряхнуть содержимое
+# machine draft
+show-menu = Показать меню
+# machine draft
+change-to = Переключить на { $a1 ->
+        [cook] готовку
+       *[charge] зарядку
+    }
+# machine draft
+start = Начать { $a1 ->
+        [charging] зарядку
+       *[cooking] готовку
+    }

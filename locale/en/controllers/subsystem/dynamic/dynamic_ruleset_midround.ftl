@@ -47,3 +47,7 @@ unidentified-ship-detected-near-the-stat = Unidentified ship detected near the s
 unknown-signal = Unknown Signal
 has-developed-an-obsession-with-someone = { $a1 } has developed an obsession with someone!
 love-can-bloom = Love Can Bloom
+attention-crew-it-appears-that-someone-o = Attention crew, it appears that someone on your station has hijacked your telecommunications and broadcasted an unknown signal.
+high-priority-update = { $a1 } High-Priority Update
+ion-storm-detected-near-the-station-plea = Ion storm detected near the station. Please check all AI-controlled equipment for errors.
+anomaly-alert = Anomaly Alert

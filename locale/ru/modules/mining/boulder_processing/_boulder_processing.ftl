@@ -64,3 +64,22 @@ no-boulders-to-remove = нет валунов для снятия!
 no-space-to-remove = нет места для снятия!
 # machine draft
 how-many-mining-points-do-you-wish = Сколько шахтёрских очков вы хотите получить? Баланс ID-карты: { $a1 }, накоплено шахтёрских очков: { $a2 }
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+remove-boulder = Вынуть валун
+# machine draft
+insert-boulder = Вставить валун
+# machine draft
+claim-mining-points = Получить шахтёрские очки

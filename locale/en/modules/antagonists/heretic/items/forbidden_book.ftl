@@ -6,3 +6,4 @@ your-mind-burns-as-you-stare-at = Your mind burns as you stare at the pages!
 cast-any-curse = Cast any curse
 select-a-curse = Select a curse!
 no-catalyst = no catalyst!
+clear-rune = Clear rune

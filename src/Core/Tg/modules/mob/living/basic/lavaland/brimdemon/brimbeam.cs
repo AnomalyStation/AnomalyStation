@@ -38,7 +38,7 @@ public partial class datum_action_cooldown_mob_cooldown_brimbeam : datum_action_
         abort_blast = FALSE;
         owner.face_atom(target);
         owner.move_resist = MOVE_FORCE_VERY_STRONG;
-        owner.balloon_alert_to_viewers("charging...");
+        owner.balloon_alert_to_viewers(I18n.T(Tx.charging));
         mutable_appearance direction_overlay = mutable_appearance(Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi"), "brimdemon_telegraph_dir") as mutable_appearance;
         // tg also adds emissive_appearance(..., "brimdemon_telegraph_dir", owner, alpha = 150), the arrow's glow in the dark (DEVIATION DV12)
         owner.add_overlay(direction_overlay);

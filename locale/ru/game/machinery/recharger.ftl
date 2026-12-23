@@ -4,8 +4,8 @@ youre-too-far-away-to-examine-s = Вы слишком далеко, чтобы �
 contains = { CAPITALIZE(CASE($a1, "nom")) } содержит:
 # machine draft
 text = { CAPITALIZE($a1) }.
-# BandaStation: code/game/machinery/recharger.dm
-the-status-display-reads = Статус дисплей показывает:
+# machine draft
+the-status-display-reads = Дисплей состояния показывает:
 # BandaStation: code/game/machinery/recharger.dm
 recharging-efficiency = - Эффективность зарядки: <b>{ $a1 }%</b>.
 # BandaStation: code/game/machinery/recharger.dm

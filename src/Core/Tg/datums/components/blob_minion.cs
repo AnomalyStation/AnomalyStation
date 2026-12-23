@@ -192,7 +192,7 @@ public partial class datum_component_blob_minion : datum_component
         var mods = Dm.list();
         var adjusted = minion.check_for_custom_say_emote(message, mods);
         minion.log_sayverb_talk(message, mods, tag: "blob hivemind telepathy");
-        var rendered = span_blob(Dm.text("<b>[Blob Telepathy] []</b> []", minion.real_name, minion.generate_messagepart(adjusted, message_mods: mods)));
+        var rendered = span_blob(I18n.T(Tx.blob_telepathy, minion.real_name, minion.generate_messagepart(adjusted, message_mods: mods)));
         foreach (var creature in Dm.each<mob>(GLOB.blob_telepathy_mobs))
             to_chat(creature, rendered, type: MESSAGE_TYPE_RADIO, avoid_highlighting: creature == minion ? TRUE : FALSE);
         foreach (var observer in Dm.each<mob>(Dm.add(GLOB.dead_player_list, GLOB.current_observers_list)))

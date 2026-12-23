@@ -101,10 +101,10 @@ public partial class datum_component_torn_wall : datum_component
     // tg: code/datums/components/torn_wall.dm:71
     public virtual async DmTask try_repair(atom source = null, mob user = null, obj_item tool = null)
     {
-        source.balloon_alert(user, "repairing...");
+        source.balloon_alert(user, I18n.T(Tx.repairing));
         if (!Dm.truthy(await tool.use_tool(source, user as mob_living, 5 * SECONDS, amount: 2, volume: 50)))
         {
-            source.balloon_alert(user, "interrupted!");
+            source.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
         current_stage--;

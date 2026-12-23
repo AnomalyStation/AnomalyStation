@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_leash;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,7 +126,7 @@ public partial class datum_component_leash : datum_component
             return NONE;
 
         if (ismob(source) && !Dm.truthy(silent))
-            source.balloon_alert(source as mob, "too far!");
+            source.balloon_alert(source as mob, I18n.T(Tx.too_far));
 
         return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
     }
@@ -224,7 +225,7 @@ public partial class datum_component_leash : datum_component
         {
             SSblackbox.record_feedback("tally", "leash_force_teleport_back", 1, reason);
             if (!Dm.truthy(silent))
-                movable_parent.balloon_alert(movable_parent as mob, "moved out of range!");
+                movable_parent.balloon_alert(movable_parent as mob, I18n.T(Tx.moved_out_of_range));
         }
 
         // SEND_SIGNAL(parent, COMSIG_LEASH_FORCE_TELEPORT) (rules 11.1 (e), a statement)

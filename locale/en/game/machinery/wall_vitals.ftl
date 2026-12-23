@@ -14,3 +14,6 @@ lets-out-a-high-pitch-beep = lets out a high pitch beep.
 lets-out-a-beep = lets out a beep.
 vitals-display = vitals display
 a-screen-that-displays-the-vitals-of = A screen that displays the vitals of a patient.
+detach = Detach
+connect-to-nearby-machine = Connect to nearby machine
+examine-vitals = Examine vitals

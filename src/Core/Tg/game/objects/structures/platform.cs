@@ -46,12 +46,12 @@ public partial class obj_structure_platform : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.disassemble);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 

@@ -83,12 +83,12 @@ obj-docking_port-mobile-emergency = эвакуационный шаттл
     .pre = эвакуационном шаттле
     .gender = male
 # machine draft
-obj-docking_port-mobile-emergency-backup = Резервный шаттл
-    .gen = Резервного шаттла
-    .dat = Резервному шаттлу
-    .acc = Резервный шаттл
-    .ins = Резервным шаттлом
-    .pre = Резервном шаттле
+obj-docking_port-mobile-emergency-backup = резервный шаттл
+    .gen = резервного шаттла
+    .dat = резервному шаттлу
+    .acc = резервный шаттл
+    .ins = резервным шаттлом
+    .pre = резервном шаттле
     .gender = male
 # machine draft
 obj-docking_port-mobile-infiltrator = инфильтратор Синдиката

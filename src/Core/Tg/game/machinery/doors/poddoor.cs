@@ -74,17 +74,17 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
             return NONE;
         if (deconstruction == BLASTDOOR_NEEDS_WIRES && held_item is obj_item_stack_cable_coil)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Wire assembly";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.wire_assembly);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (deconstruction == BLASTDOOR_NEEDS_ELECTRONICS && held_item is obj_item_electronics_airlock)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add electronics";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_electronics);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (deconstruction == BLASTDOOR_FINISHED && held_item is obj_item_assembly_control_blast_door)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Calibrate ID";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.calibrate_id);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         //we do not check for special effects like if they can actually perform the action because they will be told they can't do it when they try,
@@ -92,22 +92,22 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         object sw__1 = held_item.tool_behaviour;
         if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Open panel";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_panel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Remove electronics";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_electronics);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WIRECUTTER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Remove wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Disassemble";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disassemble);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

@@ -166,10 +166,10 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, "already emagged!");
+            balloon_alert(user, I18n.T(Tx.already_emagged));
             return FALSE;
         }
-        balloon_alert(user, "safeties shorted out");
+        balloon_alert(user, I18n.T(Tx.safeties_shorted_out));
         Dm.combine(ref dispensable_reagents, emagged_reagents); //add the emagged reagents to the dispensable ones
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         await DmTask.CompletedTask;

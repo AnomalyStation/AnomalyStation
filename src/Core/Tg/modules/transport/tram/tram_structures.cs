@@ -33,13 +33,13 @@ public partial class obj_structure_tram : obj_structure
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && Dm.num(atom_integrity) < max_integrity)
-            context[SCREENTIP_CONTEXT_LMB] = "repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && Dm.eq(state, TRAM_SCREWED_TO_FRAME))
-            context[SCREENTIP_CONTEXT_RMB] = "unscrew panel";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.unscrew_panel);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR) && Dm.eq(state, TRAM_IN_FRAME))
-            context[SCREENTIP_CONTEXT_RMB] = "remove panel";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_panel);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER) && Dm.eq(state, TRAM_OUT_OF_FRAME))
-            context[SCREENTIP_CONTEXT_RMB] = "disconnect panel";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.disconnect_panel);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -336,10 +336,10 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
     {
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL) && Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            context[SCREENTIP_CONTEXT_LMB] = "repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && Dm.num(atom_integrity) >= max_integrity)
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(locked) ? "repair" : "sabotage";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(locked) ? I18n.T(Tx.repair) : I18n.T(Tx.sabotage);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

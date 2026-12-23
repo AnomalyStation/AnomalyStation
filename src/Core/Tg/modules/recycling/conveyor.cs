@@ -89,24 +89,24 @@ public partial class obj_machinery_conveyor : obj_machinery
         object dot = base.add_context(source, context, held_item, user);
         if (istype(held_item, typeof(obj_item_stack_conveyor)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Extend current conveyor belt";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.extend_current_conveyor_belt);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Rotate conveyor belt clockwise";
-            context[SCREENTIP_CONTEXT_RMB] = "Rotate conveyor belt counterclockwise";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rotate_conveyor_belt_clockwise);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.rotate_conveyor_belt_counterclockwise);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Invert conveyor belt";
-            context[SCREENTIP_CONTEXT_RMB] = "Flip conveyor belt";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.invert_conveyor_belt);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.flip_conveyor_belt);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Toggle conveyor belt wire mode";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle_conveyor_belt_wire_mode);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -630,30 +630,30 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Toggle forwards";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle_forwards);
             if (!Dm.truthy(oneway))
-                context[SCREENTIP_CONTEXT_RMB] = "Toggle backwards";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_backwards);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Set speed";
-            context[SCREENTIP_CONTEXT_RMB] = "View wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.set_speed);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.view_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Toggle oneway";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle_oneway);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Detach";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detach);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Invert";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.invert);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

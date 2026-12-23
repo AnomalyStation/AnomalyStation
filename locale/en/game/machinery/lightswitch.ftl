@@ -8,3 +8,6 @@ starts-unscrewing = { $a1 } starts unscrewing { $a2 }...
 you-start-unscrewing = You start unscrewing { $a1 }...
 unscrews = { $a1 } unscrews { $a2 }!
 you-detach-from-the-wall = You detach { $a1 } from the wall.
+flick-off = Flick off
+flick-on = Flick on
+deconstruct = Deconstruct

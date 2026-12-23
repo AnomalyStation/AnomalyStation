@@ -74,3 +74,27 @@ needs-tram = нужен трам!
 the-resets-the-tram-controller-if-a = <b>Жёлтая кнопка сброса</b> перезагружает контроллер трамвая, если возникла неполадка или требуется перезапуск.
 # machine draft
 the-button-doesnt-appear-to-do-anything = Кнопка, похоже, ничего не делает: у { CASE($a1, "gen") } мигает индикатор отключения питания!
+# machine draft
+close-panel = Закрыть панель
+# machine draft
+engineering-division = { $a1 }: инженерный отдел
+# machine draft
+open-panel = Открыть панель
+# machine draft
+repair-electronics = Починить электронику
+# machine draft
+repair-frame = Починить каркас
+# machine draft
+toggle-lock = Запереть или отпереть
+# machine draft
+access-controls = Открыть управление
+# machine draft
+open-cabinet = Открыть шкаф
+# machine draft
+close-cabinet = Закрыть шкаф
+# machine draft
+unscrew-cabinet = Открутить шкаф
+# machine draft
+emag-controller = Взломать контроллер емагом
+# machine draft
+braking-news = Тормозные новости

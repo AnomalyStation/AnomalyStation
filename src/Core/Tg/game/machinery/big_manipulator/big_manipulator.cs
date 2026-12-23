@@ -41,7 +41,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.length(tasks) >= interaction_point_limit)
         {
-            balloon_alert(user, "task limit reached!");
+            balloon_alert(user, I18n.T(Tx.task_limit_reached));
             return FALSE;
         }
 
@@ -200,19 +200,19 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         object dot = base.add_context(source, context, held_item, user);
 
-        context[SCREENTIP_CONTEXT_RMB] = "Toggle";
-        context[SCREENTIP_CONTEXT_ALT_LMB] = "Eject disk";
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle);
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.eject_disk);
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Interact with wires" : "Open UI";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.interact_with_wires) : I18n.T(Tx.open_ui);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
             context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
-            context[SCREENTIP_CONTEXT_RMB] = "Rotate clockwise";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.rotate_clockwise);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
@@ -222,12 +222,12 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.truthy(is_wire_tool(held_item)) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Interact with wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.interact_with_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -292,7 +292,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
 
-        balloon_alert(user, "overloaded");
+        balloon_alert(user, I18n.T(Tx.overloaded));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
 
         foreach (datum_manipulator_task_cargo_pickup pickup_task in Dm.each<datum_manipulator_task_cargo_pickup>(tasks))
@@ -354,7 +354,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         {
             if (Dm.truthy(on) || Dm.truthy(stopping))
             {
-                balloon_alert(user, "turn it off first!");
+                balloon_alert(user, I18n.T(Tx.turn_it_off_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (task_disk != null)
@@ -365,7 +365,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             task_disk = (obj_item_disk_manipulator)tool;
-            balloon_alert(user, "disk inserted");
+            balloon_alert(user, I18n.T(Tx.disk_inserted));
             SStgui.update_uis(this);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -375,16 +375,16 @@ public partial class obj_machinery_big_manipulator : obj_machinery
             if (id_lock == null)
             {
                 id_lock = (datum_weakref)WEAKREF(tool);
-                balloon_alert(user, "successfully locked");
+                balloon_alert(user, I18n.T(Tx.successfully_locked));
                 return ITEM_INTERACT_SUCCESS;
             }
             if (tool != id_lock.resolve())
             {
-                balloon_alert(user, "locked by another id");
+                balloon_alert(user, I18n.T(Tx.locked_by_another_id));
                 return ITEM_INTERACT_BLOCKING;
             }
             id_lock = null;
-            balloon_alert(user, "successfully unlocked");
+            balloon_alert(user, I18n.T(Tx.successfully_unlocked));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -408,7 +408,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         atom drop_point = over;
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            balloon_alert(user, "turn it off first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_off_first));
             return null;
         }
 
@@ -416,14 +416,14 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         if (poor_monkey == null)
             return null;
 
-        balloon_alert(user, "trying to unbuckle...");
+        balloon_alert(user, I18n.T(Tx.trying_to_unbuckle));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
         {
-            balloon_alert(user, "interrupted");
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return null;
         }
 
-        balloon_alert(user, "unbuckled");
+        balloon_alert(user, I18n.T(Tx.unbuckled));
         await poor_monkey.drop_all_held_items();
         await poor_monkey.forceMove(drop_point);
         return null;
@@ -435,7 +435,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         atom monkey = dropped;
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            balloon_alert(user, "turn it off first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_off_first));
             return null;
         }
 
@@ -448,18 +448,18 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         mob_living_carbon_human poor_monkey = (mob_living_carbon_human)monkey;
         if (Dm.truthy(poor_monkey.mind))
         {
-            balloon_alert(user, "too smart!");
+            balloon_alert(user, I18n.T(Tx.too_smart));
             return null;
         }
 
-        poor_monkey.balloon_alert(user, "trying to buckle...");
+        poor_monkey.balloon_alert(user, I18n.T(Tx.trying_to_buckle));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, poor_monkey)))
         {
-            poor_monkey.balloon_alert(user, "interrupted");
+            poor_monkey.balloon_alert(user, I18n.T(Tx.interrupted));
             return null;
         }
 
-        balloon_alert(user, "buckled");
+        balloon_alert(user, I18n.T(Tx.buckled));
         monkey_worker = (datum_weakref)WEAKREF(poor_monkey);
         await poor_monkey.drop_all_held_items();
         await poor_monkey.forceMove(this);
@@ -496,13 +496,13 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         {
             if (!Dm.truthy(powered__proc()))
             {
-                balloon_alert(user, "no power!");
+                balloon_alert(user, I18n.T(Tx.no_power));
                 return;
             }
 
             if (!Dm.truthy(anchored))
             {
-                balloon_alert(user, "anchor first!");
+                balloon_alert(user, I18n.T(Tx.anchor_first));
                 return;
             }
 
@@ -552,21 +552,21 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.truthy(power_access_wire_cut))
         {
-            balloon_alert(user, "unresponsive!");
+            balloon_alert(user, I18n.T(Tx.unresponsive));
             return;
         }
 
         if (Dm.truthy(stopping))
         {
-            balloon_alert(user, "stopping in progress!");
+            balloon_alert(user, I18n.T(Tx.stopping_in_progress));
             return;
         }
 
         await toggle_power_state(user);
         if (Dm.truthy(on))
-            balloon_alert(user, "activated");
+            balloon_alert(user, I18n.T(Tx.activated));
         else
-            balloon_alert(user, "deactivated");
+            balloon_alert(user, I18n.T(Tx.deactivated));
     }
 
     // tg: code/game/machinery/big_manipulator/big_manipulator.dm:431
@@ -736,7 +736,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
 
             case "reset_tasking_index":
                 master_tasking.current_index = 1;
-                balloon_alert(ui.user, "tasking index reset");
+                balloon_alert(ui.user, I18n.T(Tx.tasking_index_reset));
                 await maybe_wake();
                 return TRUE;
 
@@ -803,7 +803,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            balloon_alert(user, "turn it off first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_off_first));
             return FALSE;
         }
         if (task_disk == null)
@@ -811,11 +811,11 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         obj_item_disk_manipulator ejectable_disk = task_disk;
         task_disk = null;
         if (user != null && Dm.truthy(await user.put_in_hands(ejectable_disk)))
-            balloon_alert(user, "disk ejected");
+            balloon_alert(user, I18n.T(Tx.disk_ejected));
         else
         {
             await ejectable_disk.forceMove((atom)drop_location());
-            balloon_alert(user, "disk dropped");
+            balloon_alert(user, I18n.T(Tx.disk_dropped));
         }
         SStgui.update_uis(this);
         return TRUE;
@@ -826,18 +826,18 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            balloon_alert(user, "turn it off first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_off_first));
             return FALSE;
         }
         if (task_disk == null)
             return FALSE;
         if (Dm.truthy(task_disk.read_only))
         {
-            balloon_alert(user, "disk protected");
+            balloon_alert(user, I18n.T(Tx.disk_protected));
             return FALSE;
         }
         task_disk.set_tasks(Dm.list());
-        balloon_alert(user, "cleared");
+        balloon_alert(user, I18n.T(Tx.cleared));
         SStgui.update_uis(this);
         return TRUE;
     }
@@ -847,14 +847,14 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            balloon_alert(user, "turn it off first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_off_first));
             return FALSE;
         }
         if (task_disk == null)
             return FALSE;
         if (Dm.truthy(task_disk.read_only))
         {
-            balloon_alert(user, "disk protected");
+            balloon_alert(user, I18n.T(Tx.disk_protected));
             return FALSE;
         }
 
@@ -863,7 +863,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
             Dm.append(@out, Dm.list(task.serialize()));
 
         task_disk.set_tasks(@out);
-        balloon_alert(user, "written");
+        balloon_alert(user, I18n.T(Tx.written));
         SStgui.update_uis(this);
         return TRUE;
     }
@@ -873,7 +873,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            balloon_alert(user, "turn it off first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_off_first));
             return FALSE;
         }
         if (task_disk == null)
@@ -929,7 +929,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         }
 
         validate_all_tasks();
-        balloon_alert(user, "loaded");
+        balloon_alert(user, I18n.T(Tx.loaded));
         SStgui.update_uis(this);
         return TRUE;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_cain_and_abel__cain_and_abel;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,13 +95,13 @@ public partial class obj_item_cain_and_abel : obj_item
 
         if (!Dm.truthy(check_wield(user)))
         {
-            user.balloon_alert(user, "offhand busy!");
+            user.balloon_alert(user, I18n.T(Tx.offhand_busy));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(length(current_wisps)))
         {
-            user.balloon_alert(user, "no wisps!");
+            user.balloon_alert(user, I18n.T(Tx.no_wisps));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -118,7 +119,7 @@ public partial class obj_item_cain_and_abel : obj_item
             return dot;
         if (!Dm.truthy(check_wield(user)))
         {
-            user.balloon_alert(user, "offhand busy!");
+            user.balloon_alert(user, I18n.T(Tx.offhand_busy));
             return TRUE;
         }
         return dot;
@@ -150,7 +151,7 @@ public partial class obj_item_cain_and_abel : obj_item
         if (Dm.truthy(dot))
             return TRUE;
         throw_mode = (throw_mode == THROW_MODE_CRYSTALS) ? THROW_MODE_LAUNCH : THROW_MODE_CRYSTALS;
-        user.balloon_alert(user, Dm.text("crystals []", throw_mode == THROW_MODE_CRYSTALS ? "activated" : "deactivated"));
+        user.balloon_alert(user, I18n.T(Tx.crystals, throw_mode == THROW_MODE_CRYSTALS ? "activated" : "deactivated"));
         return TRUE;
     }
 

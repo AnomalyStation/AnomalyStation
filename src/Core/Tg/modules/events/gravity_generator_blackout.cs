@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_gravity_generator_blackout;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_round_event_gravity_generator_blackout : datum_round_
     // tg: code/modules/events/gravity_generator_blackout.dm:28
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(Dm.text("Gravnospheric anomalies detected near []. Manual reset of generators is required.", station_name()), "Anomaly Alert", ANNOUNCER_GRANOMALIES);
+        priority_announce(I18n.T(Tx.gravnospheric_anomalies_detected_near_ma, station_name()), I18n.T(Tx.anomaly_alert), ANNOUNCER_GRANOMALIES);
     }
 
     // tg: code/modules/events/gravity_generator_blackout.dm:31

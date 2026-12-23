@@ -9,3 +9,4 @@ resisting-pressure = resisting pressure!
 youre-holding-onto-the-unrestricted-latc = You're holding onto the unrestricted latch, preventing pressure from pushing you away!
 closes-on-crushing = { $a1 } closes on { $a2 }, crushing { $a3 }!
 closes-on-you-and-crushes-you = { $a1 } closes on you and crushes you!
+open-2 = Open

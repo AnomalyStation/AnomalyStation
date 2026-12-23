@@ -1,3 +1,9 @@
 now-playing = Now playing: { $a1 }
 error-no-music-tracks-have-been-authoriz = Error: No music tracks have been authorized for your station. Petition Central Command to resolve this issue.
 error-you-cannot-change-the-song-until = Error: You cannot change the song until the current one is over.
+must-be-anchored = must be anchored!
+access-denied = access denied!
+on-cooldown-for = on cooldown for { $a1 }!
+unsecure = Unsecure
+secure = Secure
+toggle-playing = Toggle Playing

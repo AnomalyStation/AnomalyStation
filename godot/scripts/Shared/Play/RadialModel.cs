@@ -79,9 +79,16 @@ public enum RadialKind : byte
 /// <param name="BackgroundFocus">Version 15: the hovered slice.</param>
 /// <param name="ClickOnHover">Version 15: tg's <c>click_on_hover</c>: highlighting it picks it.</param>
 /// <param name="NextPage">Version 15: tg's next-page slice.</param>
+/// <param name="Shown">A hint whose label came with its key: the label in the client's language; null otherwise.</param>
 public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickButton Button = ClickButton.None, ClickModifiers Modifiers = ClickModifiers.None, long ItemId = 0,
-    int Element = 0, TableRef Icon = default, TableRef Background = default, TableRef BackgroundFocus = default, bool ClickOnHover = false, bool NextPage = false)
+    int Element = 0, TableRef Icon = default, TableRef Background = default, TableRef BackgroundFocus = default, bool ClickOnHover = false, bool NextPage = false, string Shown = null)
 {
+    /// <summary>What is drawn: <see cref="Label"/> in the client's language (<see cref="Shown"/> when the server sent the key behind it).</summary>
+    public string Text => Shown ?? Loc.T(Label) ?? string.Empty;
+
+    /// <summary>The <see cref="Shown"/> of a server's label; null when the message has no record for it.</summary>
+    public static string ShownOf(ContextHintsMessage hints, string label) => hints?.RecordOf(label) is { } record ? Loc.Name(label, record) : null;
+
     /// <summary>The chord of a hint as tg writes it ("LMB", "Shift-RMB"), empty for the fixed entries.</summary>
     public string Chord
     {
@@ -558,7 +565,7 @@ public sealed class RadialModel
                 ContextHintAction.Extra => RadialKind.Extra,
                 _ => RadialKind.Hint,
             };
-            entries.Add(new RadialEntry(kind, hint.Label, hint.Button, hint.Modifiers));
+            entries.Add(new RadialEntry(kind, hint.Label, hint.Button, hint.Modifiers, Shown: RadialEntry.ShownOf(hints, hint.Label)));
         }
         if (targetIsEntity)
             entries.Add(new RadialEntry(RadialKind.Examine, Tx.examine.Text, ClickButton.Left, ClickModifiers.Shift));

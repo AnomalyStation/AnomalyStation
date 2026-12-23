@@ -32,3 +32,5 @@ unable-to-deploy = не удалось развернуть!
 undeploying = сворачивание...
 # machine draft
 is-not-safe-for-use-with-living = { CAPITALIZE(CASE($a1, "nom")) } не годится для живых существ: они не переживут обратный путь!
+# machine draft
+our-of-network-reach = вне досягаемости сети!

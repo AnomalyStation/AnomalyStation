@@ -101,7 +101,7 @@ public partial class obj_item_pipe_dispenser : obj_item
             obj_machinery_atmospherics atmos_target = target as obj_machinery_atmospherics;
             if (Dm.truthy(atmos_target.pipe_color) && Dm.truthy(atmos_target.piping_layer))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Copy piping color and layer";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.copy_piping_color_and_layer);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }

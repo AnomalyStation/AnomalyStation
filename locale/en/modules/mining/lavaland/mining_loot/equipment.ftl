@@ -9,3 +9,4 @@ is-not-ready-yet = { $a1 } is not ready yet!
 pops-back-into-reality = { $a1 } pops back into reality!
 leaving-a-hole-in-place = { $a1 } { $a2 }, leaving a hole in { $a3 } place!
 its-shaped-an-awful-lot-like = It's shaped an awful lot like { $a1 }.
+interrupted = interrupted!

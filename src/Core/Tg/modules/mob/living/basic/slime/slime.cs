@@ -230,7 +230,7 @@ public partial class mob_living_basic_slime : mob_living_basic
 
         if (isAI(target)) //The aI is not tasty!
         {
-            target.balloon_alert(our_slime, "not tasty!");
+            target.balloon_alert(our_slime, I18n.T(Tx.not_tasty));
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
 

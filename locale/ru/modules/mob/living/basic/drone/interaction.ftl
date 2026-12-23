@@ -64,3 +64,7 @@ from-now-on-these-are-your-laws = С этого момента ваши зако
 s-display-glows-a-content-blue = Дисплей { CASE($a1, "gen") } светится довольным синим!
 # machine draft
 from-now-on-these-are-your-laws-2 = <b>Отныне ваши законы таковы:</b>
+# machine draft
+reactivate-instead = лучше реактивировать!
+# machine draft
+cant-fix = не починить!

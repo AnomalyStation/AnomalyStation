@@ -57,4 +57,15 @@ public class WordHelperTests
         Assert.Subset(new HashSet<string>(words), new HashSet<string> { "he's", "she's", "it's", "they're", "they've", "eyes", "mouth", "left arm stump" });
         Assert.Equal(words.Length, words.Distinct().Count());
     }
+    /// <summary>A duration is made of keyed texts and reads as tg writes it.</summary>
+    [Fact]
+    public void ADurationIsTgsEnglish()
+    {
+        Assert.Equal("right now", DisplayTimeText(0));
+        Assert.Equal("1 second", DisplayTimeText(10));
+        Assert.Equal("2.5 seconds", DisplayTimeText(25));
+        Assert.Equal("1 minute and 30 seconds", DisplayTimeText(900));
+        Assert.Equal("2 hours and 30 minutes", DisplayTimeText(2 * 36000 + 18000));
+        Assert.Equal("1 day and 2 hours", DisplayTimeText(26 * 36000));
+    }
 }

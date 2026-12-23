@@ -64,13 +64,13 @@ public partial class datum_element_cuffsnapping : datum_element
             mob_living_carbon carbon_target = living_target as mob_living_carbon;
             if (Dm.truthy(carbon_target.handcuffed))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Cut Restraints";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.cut_restraints);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
         if (Dm.truthy(living_target.has_status_effect(typeof(datum_status_effect_cuffed_item))))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Remove Binds From Item";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_binds_from_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;

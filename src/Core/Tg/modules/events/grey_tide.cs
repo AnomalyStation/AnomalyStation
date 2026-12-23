@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_grey_tide;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_round_event_grey_tide : datum_round_event
     {
         if (Dm.truthy(fake))
             severity = rand(1, 3);
-        priority_announce(Dm.text("Gr3y.T1d3 virus detected in [] secure locking encryption subroutines. Severity level of []. Recommend station AI involvement.", station_name(), severity), "Security Alert");
+        priority_announce(I18n.T(Tx.gr3y_t1d3_virus_detected_in_secure_locki, station_name(), severity), I18n.T(Tx.security_alert));
     }
 
     // tg: code/modules/events/grey_tide.dm:40

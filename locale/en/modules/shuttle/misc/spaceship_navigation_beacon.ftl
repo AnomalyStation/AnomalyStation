@@ -10,3 +10,5 @@ the-backside-has-instructions-in-various = The backside has instructions in vari
 radio-navigation-gigabeacon = radio navigation gigabeacon
 a-device-that-constantly-transmits-its-p = A device that constantly transmits its position over several different commonly used maritime navigation frequencies. Used to create shuttle navigation waypoints in unexplored or undeveloped areas.
 text = { $a1 } { $a2 }-{ $a3 }
+edit-beacon-name = Edit beacon name
+lock-unlock-beacon = Lock/Unlock beacon

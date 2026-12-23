@@ -1,0 +1,12 @@
+dead = dead!
+unconscious = unconscious!
+in-critical = in critical!
+not-hungry = not hungry!
+cant-move = can't move!
+no-life-energy = no life energy!
+another-slime-in-the-way = another slime in the way!
+cant-eat-slime = can't eat slime!
+not-food = not food!
+feeding-started = feeding started
+latch-failed = latch failed!
+feeding-stopped = feeding stopped

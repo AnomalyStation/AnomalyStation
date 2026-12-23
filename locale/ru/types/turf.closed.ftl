@@ -23,12 +23,12 @@ turf-closed-indestructible-cult = рунная металлическая сте
     .pre = рунной металлической стене
     .gender = female
 # machine draft
-turf-closed-indestructible-fakedoor = Шлюз
-    .gen = Шлюза
-    .dat = Шлюзу
-    .acc = Шлюз
-    .ins = Шлюзом
-    .pre = Шлюзе
+turf-closed-indestructible-fakedoor = шлюз
+    .gen = шлюза
+    .dat = шлюзу
+    .acc = шлюз
+    .ins = шлюзом
+    .pre = шлюзе
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/window.toml
 turf-closed-indestructible-fakeglass = окно

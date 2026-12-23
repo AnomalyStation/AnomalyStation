@@ -32,9 +32,9 @@ public partial class datum_round_event_aurora_caelus : datum_round_event
     // tg: code/modules/events/aurora_caelus.dm:20
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(Dm.text("[]: A harmless cloud of ions is approaching your station, and will exhaust their energy battering the hull. Nanotrasen has approved a short break for all employees to relax and observe this very rare event. During this time, starlight will be bright but gentle, shifting between quiet green and blue colors. Any staff who would like to view these lights for themselves may proceed to the area nearest to them with viewing ports to open space. We hope you enjoy the lights.", station_name()),
+        priority_announce(I18n.T(Tx.a_harmless_cloud_of_ions_is_approaching, station_name()),
             sound: Dm.resource("sound/announcer/notice/notice2.ogg"),
-            sender_override: "Nanotrasen Meteorology Division");
+            sender_override: I18n.T(Tx.nanotrasen_meteorology_division));
         if (Dm.truthy(fake))
             return;
         foreach (object V in Dm.each(GLOB.player_list))
@@ -101,9 +101,9 @@ public partial class datum_round_event_aurora_caelus : datum_round_event
     {
         Waiting.Detach(fade_space());
         Waiting.Detach(fade_kitchen());
-        priority_announce(Dm.text("The aurora caelus event is now ending. Starlight conditions will slowly return to normal. When this has concluded, please return to your workplace and continue work as normal. Have a pleasant shift, [], and thank you for watching with us.", station_name()),
+        priority_announce(I18n.T(Tx.the_aurora_caelus_event_is_now_ending, station_name()),
             sound: Dm.resource("sound/announcer/notice/notice2.ogg"),
-            sender_override: "Nanotrasen Meteorology Division");
+            sender_override: I18n.T(Tx.nanotrasen_meteorology_division));
     }
 
     // tg: code/modules/events/aurora_caelus.dm:75

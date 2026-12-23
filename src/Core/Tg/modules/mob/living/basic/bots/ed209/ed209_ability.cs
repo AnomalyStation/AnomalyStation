@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_ed209_ed209_ability;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_action_cooldown_mob_cooldown_ed209_charge : datum_act
         turf target_turf = get_turf(target);
         if (isclosedturf(target_turf) || isspaceturf(target_turf))
         {
-            owner.balloon_alert(owner, "base not suitable!");
+            owner.balloon_alert(owner, I18n.T(Tx.base_not_suitable));
             return FALSE;
         }
         _addtimer(Dm.@new<datum_callback>(this, nameof(commence_launch), target), telegraph_duration, file: "code/modules/mob/living/basic/bots/ed209/ed209_ability.dm", line: 18);

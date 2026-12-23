@@ -1,1 +1,10 @@
 turns-into-dust-as-removed-from = { $a1 } turns into dust as { $a2 } removed from { $a3 }.
+removing-mount = removing mount...
+fish-mount-removed = fish mount removed
+remove-other-fish-first = remove other fish first!
+fish-not-mountable = fish not mountable!
+mounting-fish = mounting fish...
+fish-mounted = fish mounted
+no-fish-mounted = no fish mounted!
+removing-fish = removing fish...
+fish-removed = fish removed

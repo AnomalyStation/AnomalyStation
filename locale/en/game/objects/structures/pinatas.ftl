@@ -1,0 +1,3 @@
+setting-up-pinata = setting up pinata...
+cancelled = cancelled!
+pinata-setup = pinata setup

@@ -18,8 +18,8 @@ public partial class turf_open_misc_ice : turf_open_misc
 {
     // tg: code/game/turfs/open/ice.dm:19 (var/static/list/tool_screentips)
     private static DmList tool_screentips => TgState.Current.turf_open_misc_ice__tool_screentips ??= Dm.list(
-        Dm.kv(TOOL_SHOVEL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Dig fishing hole"))),
-        Dm.kv(TOOL_MINING, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Dig fishing hole"))));
+        Dm.kv(TOOL_SHOVEL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.dig_fishing_hole)))),
+        Dm.kv(TOOL_MINING, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.dig_fishing_hole)))));
 
     // tg: code/game/turfs/open/ice.dm:28
     public override object Initialize(object mapload = null, params object[] __extra)

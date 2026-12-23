@@ -26,3 +26,14 @@ ore-silo = рудное хранилище
     .gender = neuter
 # machine draft
 an-all-in-one-bluespace-storage-and = Блюспейс-система хранения и передачи «всё в одном» для распределения минералов по станции.
+# BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
+saved-to-multitool-buffer = сохранён в буффер мультитула
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+log-silo = Журнал хранилища

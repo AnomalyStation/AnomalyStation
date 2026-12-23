@@ -32,3 +32,25 @@ s-fax-machine = Факс { CASE($a1, "gen") }
 fax-machine = Факс { CASE($a1, "gen") }
 # machine draft
 an-image-appears-on-screen-for-a = На экране { CASE($a1, "gen") } на мгновение появляется изображение Иана в фуражке офицера Синдиката.
+# machine draft
+close-maintenance-panel = Закрыть техническую панель
+# machine draft
+manipulate-wires = Заняться проводами
+# machine draft
+open-interface = Открыть интерфейс
+# machine draft
+open-maintenance-panel = Открыть техническую панель
+# machine draft
+pulse-wires = Подать импульс на провода
+# machine draft
+secure = Закрепить
+# machine draft
+unsecure = Открепить
+# machine draft
+rename-in-network = Переименовать в сети
+# machine draft
+clean-output-tray = Очистить выходной лоток
+# machine draft
+remove-network-safeties = Снять сетевые предохранители
+# machine draft
+insert-into-fax-machine = Вставить в факс

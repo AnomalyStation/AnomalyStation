@@ -51,7 +51,7 @@ public partial class obj_machinery_plumbing_buffer : obj_machinery_plumbing
     {
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Reset connections";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.reset_connections);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

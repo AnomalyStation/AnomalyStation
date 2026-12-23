@@ -6,3 +6,5 @@ berserk-mode-is-fully-charged = Режим берсерка полностью �
 you-enter-berserk-mode = Вы входите в режим берсерка.
 # machine draft
 you-exit-berserk-mode = Вы выходите из режима берсерка.
+# machine draft
+berserk-charged = берсерк заряжен

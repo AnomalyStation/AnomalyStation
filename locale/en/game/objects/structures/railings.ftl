@@ -7,3 +7,6 @@ you-try-to-cut-apart-the-railing = You try to cut apart the railing, but it's to
 you-cut-apart-the-railing = You cut apart the railing.
 you-begin-to-the-floor = You begin to { $a1 } the floor...
 you-the-floor = You { $a1 } the floor.
+repair = Repair
+anchor-unanchor = Anchor/Unanchor
+deconstruct = Deconstruct

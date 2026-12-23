@@ -45,3 +45,15 @@ m-90gl-carbine = карабин M-90gl
     .gender = male
 # machine draft
 a-three-round-burst-223-toploading-carbi = Карабин калибра .223 с верхней подачей и стрельбой очередями по три патрона, обозначение «M-90gl». Снабжён подствольным гранатомётом.
+# BandaStation: code/modules/projectiles/gun.dm
+click = *щёлк*
+# BandaStation: code/datums/elements/wall_tearer.dm
+interrupted = прервано!
+# machine draft
+heat-distribution-systems-deactivated = система теплоотвода отключена
+# machine draft
+system-reset = система сброшена
+# machine draft
+gun-is-exploding-throw-it = оружие взрывается, бросайте!
+# machine draft
+reset-system = Перезагрузить систему

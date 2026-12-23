@@ -86,27 +86,27 @@ public partial class mob_living_basic_mining_goliath : mob_living_basic_mining
 
         if (!Dm.truthy(tameable))
         {
-            balloon_alert(user, "doesn't fit!");
+            balloon_alert(user, I18n.T(Tx.doesnt_fit));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(saddled))
         {
-            balloon_alert(user, "already saddled!");
+            balloon_alert(user, I18n.T(Tx.already_saddled));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!HAS_TRAIT(this, TRAIT_TAMED))
         {
-            balloon_alert(user, "too rowdy!");
+            balloon_alert(user, I18n.T(Tx.too_rowdy));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, "affixing saddle...");
+        balloon_alert(user, I18n.T(Tx.affixing_saddle));
         if (!Dm.truthy(await do_after(user, delay: 5.5f * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, "ready to ride");
+        balloon_alert(user, I18n.T(Tx.ready_to_ride));
         qdel(tool);
         await make_rideable();
         return ITEM_INTERACT_SUCCESS;

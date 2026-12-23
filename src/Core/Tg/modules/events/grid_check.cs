@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_grid_check;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_round_event_grid_check : datum_round_event
             if (!(controller.announcement_spam_protection <= world.time)) // COOLDOWN_FINISHED
                 return;
         }
-        priority_announce(Dm.text("Abnormal activity detected in []'s powernet. As a precautionary measure, the station's power will be shut off for an indeterminate duration.", station_name()), "Critical Power Failure", ANNOUNCER_POWEROFF);
+        priority_announce(I18n.T(Tx.abnormal_activity_detected_in_s_powernet, station_name()), I18n.T(Tx.critical_power_failure), ANNOUNCER_POWEROFF);
         if (!Dm.truthy(fake)) // Only start the CD if we're real
             controller.announcement_spam_protection = world.time + 30 * SECONDS; // COOLDOWN_START
     }

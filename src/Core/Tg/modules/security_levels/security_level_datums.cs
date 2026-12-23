@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_security_levels_security_level_datums;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,8 +27,17 @@ public partial class datum_security_level : datum
     {
         await base.New(__extra);
         if (lowering_to_configuration_key != null) // I'm not sure about you, but isn't there an easier way to do this?
-            lowering_to_announcement = config.Get(lowering_to_configuration_key);
+            lowering_to_announcement = with_key(config.Get(lowering_to_configuration_key));
         if (elevating_to_configuration_key != null)
-            elevating_to_announcement = config.Get(elevating_to_configuration_key);
+            elevating_to_announcement = with_key(config.Get(elevating_to_configuration_key));
+    }
+
+    // The config's own defaults are texts of the game, so a client can show them in its language; a text the server's owner wrote is not.
+    private static object with_key(object announcement)
+    {
+        foreach (TextKey key in new[] { Tx.all_threats_have_passed, Tx.reliable_information, Tx.immediate_threat_passed, Tx.serious_threat, Tx.destruction_averted, Tx.destruction_imminent })
+            if (Dm.eq(announcement, key.Text))
+                return key.Text;
+        return announcement;
     }
 }

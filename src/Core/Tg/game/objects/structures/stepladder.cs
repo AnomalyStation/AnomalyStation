@@ -143,11 +143,11 @@ public partial class obj_structure_stepladder : obj_structure
     {
         object dot = base.add_context(source, context, held_item, user);
         if (is_above(user))
-            context[SCREENTIP_CONTEXT_LMB] = "Climb down";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.climb_down);
         else
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Climb up";
-            context[SCREENTIP_CONTEXT_RMB] = "Fold up";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.climb_up);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.fold_up);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }

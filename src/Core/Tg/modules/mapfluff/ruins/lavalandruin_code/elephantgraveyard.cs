@@ -25,7 +25,7 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SHOVEL))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? "Cover up" : "Dig open";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? I18n.T(Tx.cover_up) : I18n.T(Tx.dig_open);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_ferry;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_machinery_computer_shuttle_ferry : obj_machinery_comput
     {
         if (!Dm.truthy(allow_emag))
         {
-            balloon_alert(user, "firewall too powerful!");
+            balloon_alert(user, I18n.T(Tx.firewall_too_powerful));
             return FALSE;
         }
         return await base.emag_act(user, emag_card, __extra);

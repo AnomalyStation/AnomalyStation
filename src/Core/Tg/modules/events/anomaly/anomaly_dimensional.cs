@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_anomaly_anomaly_dimensional;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_round_event_anomaly_anomaly_dimensional : datum_round
     {
         if (impact_area == null)
             impact_area = placer.findValidArea() as area;
-        priority_announce(Dm.text("Dimensional instability detected on [] [].", ANOMALY_ANNOUNCE_MEDIUM_TEXT, impact_area.name), "Anomaly Alert");
+        priority_announce(I18n.T(Tx.dimensional_instability_detected_on, ANOMALY_ANNOUNCE_MEDIUM_TEXT, impact_area.name), I18n.T(Tx.anomaly_alert));
     }
 }
 

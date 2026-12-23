@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_breeding;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_component_breed : datum_component
 
         if (!Dm.truthy(ready_to_breed))
         {
-            source.balloon_alert(source, "not ready!");
+            source.balloon_alert(source, I18n.T(Tx.not_ready));
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
 

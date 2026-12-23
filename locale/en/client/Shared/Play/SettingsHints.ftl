@@ -5,3 +5,5 @@ the-cursor-mode-key-frees-the-mouse = The cursor-mode key ({ $a1 }) frees the mo
 to = { $a1 } to { $a2 }
 switches-between-key-sets-each-keeping-y = Switches between key sets, each keeping your own changes: Defaults is the game's keys, tg's own where the game has the action, Classic TG is tg's keys throughout ({ $a1 } and { $a2 } change level, { $a3 } held throws, the keypad aims at body zones; the F keys are the same in every set). SS14 faithful uses WASD only for movement, Shift+F, Shift+G and Shift+H for the pockets and suit storage, and 1 to 9 for the visible abilities. Num 1 to Num 6 select equipment slots. Use the arrows to change ability pages. 'Default keys' puts back the stock keys of the set in use only. The switches below follow the set unless you change them yourself.
 hold-and-speak-your-words-go-into = Hold and speak: your words go into the input (speech to text; { $a1 } does it too while typing)
+type-here-enter-sends-or-esc-returns = Type here; Enter sends, { $a1 } or Esc returns to the game, { $a2 }: channel
+shift-tab-or = Shift+Tab or { $a1 }

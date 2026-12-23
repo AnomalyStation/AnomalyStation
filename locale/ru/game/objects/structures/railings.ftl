@@ -16,3 +16,9 @@ you-cut-apart-the-railing = Вы разрезаете ограждение.
 you-begin-to-the-floor = Вы начинаете возиться с креплением перил к полу...
 # machine draft
 you-the-floor = Вы меняете крепление перил к полу.
+# machine draft
+anchor-unanchor = Закрепить или открепить
+# machine draft
+deconstruct = Разобрать
+# machine draft
+repair = Починить

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -310,7 +311,7 @@ public partial class atom_movable_screen_ai_go_up : atom_movable_screen_ai
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_LMB] = "Go up a floor";
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.go_up_a_floor);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -333,7 +334,7 @@ public partial class atom_movable_screen_ai_go_up_down : atom_movable_screen_ai_
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_LMB] = "Go down a floor";
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.go_down_a_floor);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

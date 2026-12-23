@@ -97,9 +97,11 @@ obj-item-crowbar--desc = Небольшой лом...
   { CASE($a1, "gen") }`).
 - `locale/en/misc/names.ftl` holds names that no key gives (a variable, data) but a language has forms for; the client finds
   them by their English text.
-- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs` and `misc/jobs` hold the small words code passes into
-  sentences (a pronoun, a body zone, an attack verb, a job's title and its superiors). Their entries have forms and a gender as names have. A translation asks for
+- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs`, `misc/jobs`, `misc/says` and `misc/channels` hold the small words code
+  passes into sentences (a pronoun, a body zone, an attack verb, a job's title and its superiors, a say verb, a radio channel). Their entries have forms and a gender as names have. A translation asks for
   them with a function (3.5); they never translate a whole text.
+- `misc/emote_messages` holds the emotes' texts ("laughs.", "points at { $a1 }."), whole texts that the core finds by their English in the
+  types' data (`misc/emotes` holds the emotes' names).
 
 - Arguments are `$a1`, `$a2`, ... in the order the code passes them. An English text may use them in any order.
 - `language.toml` in a language's folder keeps what is not text: the language's own name, its genders, its keyboard
@@ -126,6 +128,8 @@ to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
   once.
 - `I18n.Kept(Tx.<name>, args...)` is the same for a text that something keeps: an atom's name or description made with values.
   Its record lasts as long as the string does (3.4).
+- `I18n.Verbatim(text)` marks a string as what a player wrote, and `I18n.As(text, key, args...)` one as the text of a key whose English
+  code changed before showing it (an emote's "their").
 - `I18n.T(string, ...)` stays only for text that has no key yet (text held in data and passed on); the tool lists
   such calls. A text made that way is never recorded for the wire.
 - An English text is read by Linguini's parser (`TextGroup.Parse`) into a `Dm.text` template: `{ $a1 }` becomes
@@ -137,7 +141,7 @@ to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
 
 A keyed line (`KeyedText`, protocol 125) names each recognised part of a chat line or balloon alert by the hash of
 its key and gives the argument values: a name with the atom's gender and, when the name is its type's own, the
-type; a number; a text with its own key; raw text that is never translated. The server sends this only to clients
+type; a number; a text with its own key; raw text; what a player wrote, which nothing looks up. The server sends this only to clients
 that asked for it (one flag per session that says nothing about the language) and records what it needs only while
 such a client is connected.
 
@@ -147,7 +151,10 @@ holds the string. Both work whether the world records or not, since a thing is n
 name and a string passed as an argument are looked up so first. A player's text that reads the same is another string and has no
 record. A copy made by string work (`"[]"` of a name, `replacetext`) loses the record.
 
-The answer to a hover (`ContextHintsMessage.NameRecord`) carries the record of the name at the crosshair, for the same clients.
+A line above a head (`RunechatMessage.Record`) carries the record of its text when its words are the game's.
+
+The answer to a hover carries the record of the name at the crosshair (`ContextHintsMessage.NameRecord`) and of the labels of what a click
+would do (`LabelRecords`), for the same clients.
 
 ### 3.5 On the client
 
@@ -163,7 +170,7 @@ The answer to a hover (`ContextHintsMessage.NameRecord`) carries the record of t
 - A keyed part is rendered by the language's message; a language that lacks the message shows English.
 - The interface is translated through Godot's translation server as now, until its own step (4.4) gives its
   strings keys.
-- Text that arrives with no key (labels in window data, hint labels, a mob's name tag, an item's name in a storage) is still found by its
+- Text that arrives with no key (labels in window data, a mob's name tag, an item's name in a storage) is still found by its
   English text; each such channel gets keys in step 4.5.
 
 ### 3.6 The tool (`tools/Anomaly.Tools.Locale`)
@@ -174,7 +181,7 @@ The answer to a hover (`ContextHintsMessage.NameRecord`) carries the record of t
 | `update` | Brings every language up to `en`: new keys listed as missing, a changed English text marks its translation `needs review` and keeps it, a removed key's translation is moved to an `obsolete` file, never deleted silently. |
 | `stats`, `check` | Coverage by human text, machine drafts and missing; broken entries (unknown arguments, HTML tags or `%TOKENS` that differ, mixed scripts, a term outside the glossary). `check` also runs in the test suite. |
 | `draft-export`, `draft-apply` | Lists for drafting and their return, marked as machine drafts. `--keys FILE` lists chosen keys with the Russian they have and their call sites; `--replace` puts an answer over a translation that is there. `--name` names the lists. |
-| `words` | Adds to `misc/verbs`, `misc/zones` and `misc/jobs` the attack verbs, zone names and job titles of the types' data that they lack: run after the types are generated anew. |
+| `words` | Adds to `misc/verbs`, `misc/zones`, `misc/jobs`, `misc/says`, `misc/channels` and `misc/emote_messages` the attack verbs, zone names, job titles, say verbs, radio channels and emote texts of the types' data that they lack: run after the types are generated anew. |
 | `pieces` | Lists the messages whose call passes a bare English word (`build/locale/pieces.txt`), for `draft-export --keys`. |
 | `import-banda` | BandaStation's text, by key. |
 
@@ -584,6 +591,93 @@ power: ... Target temperature: ..."), the hover hints "Toggle power", "Rotate le
 "Equip" by the held item. Wording to look at: "Статус дисплей показывает", "Свойства: можно залезть", a table's
 "Это стол. Это стол, за ним едят.", a brand name with a neuter verb ("Getmore Chocolate Corp полностью
 заполнено."). Not seen: an open, locked or welded locker, the lobby, the windows.
+
+**Done (2026-12-23): what is said, balloon alerts, the text above heads, emotes.** What was seen and why: a say line is built in
+`compose_message` from parts, the verb is type data and the words are any text, so no part had a key. Worse, the words were looked up
+like any part: a player who said "Assistant" was shown translated.
+- **The say line.** `generate_messagepart` is a keyed sentence, `{ WORD($a1) }: "{ $a2 }"` in Russian. The words are `Verbatim` when a
+  player's mob speaks, or when no record is found for them; a machine's own text (the arrival announcement) is translated inside the
+  quotes. A verb the player typed ("waves*hello") is theirs too, and so is a player's name in the line. This one function serves speech, radio,
+  whispers, sign language, dead chat, the hive minds, the binary channel, the AI's relayed speech; the frames of those are keyed too.
+- **The channel tag, the job after a name, a thing's name**: `misc/channels` (17), `misc/jobs`, and the name's own key. A click on a
+  name still answers on the line's channel: the client compares the tag with the channel's name in the language.
+- **Say verbs**: `misc/says` (75), most of the Russian from BandaStation.
+- **Emotes**: 207 texts in `misc/emote_messages`, most of the Russian from BandaStation; the wag and wing emotes are whole sentences now.
+- **Above heads**: the runechat message had no record. Emotes and what machines say have one now; a clipped text has none.
+- **Balloon alerts** always went by key where the code had one; 667 calls passed a bare literal and name a key now. Of the 612 new keys,
+  192 took the Russian of the same English elsewhere, 420 have none (listed by `draft-export` as any key without Russian).
+
+Still open here:
+- Balloon texts from data or a variable (about 25 calls: a mech's repair and construction texts, a combo's reset, a firing pin's refusal).
+- A dead chat line with an `:emoji:` in it finds no record (the picture is put in after the line is made): its verb is English, and its words
+  are still looked up like any text. In a deaf listener's line the speaker's name is looked up by its text.
+- The language's name in the tooltip of a line, the voice's description there, and what text to speech says are English.
+- A machine that repeats a player's words (a tape recorder, a hologram) is translated only if those words are, letter for letter, a text the
+  game has made.
+
+**Seen in the game after the speech lines and the balloons (two Russian clients, the showroom map, 2026-12-23).**
+Right: `Beau Brinigh говорит: "Hello there"`, a spoken "Assistant" stays as typed, `восклицает`, `спрашивает`,
+`[Общий] Beau Brinigh говорит: "Проверка связи"`, the arrival line (`[Общий] Автоматическая система оповещения
+докладывает: "Beau Brinigh регистрируется на должность: Ассистент"`), emotes with the name and above the head
+(`смеется.`), a typed emote as typed, the balloons `в доступе отказано!` and `не помещается!`. The drafts of the 420
+balloon texts without Russian are applied (state: 14,053 human, 65,893 machine drafts, 1,162 missing of 81,108).
+Found and corrected:
+- **A whisper lost its first letter** ("это по секрету" arrived as "'то по секрету"): the client turned the letter
+  after `#` into the Latin key of the keyboard layout, as it does after `:` and `.`. `#` whispers and is no key.
+- **An attack on a thing** showed "Вы ineffectively cut шкафчик ..., without leaving a mark!": the code joins
+  "ineffectively " to the verb and passes the ending whole. `WORD` now says a joined phrase word by word when it has
+  no entry as a whole, and `misc/verbs` has "ineffectively", "pulverise(s)" and the two endings.
+Still English there: the hover hints and the held-item bar ("Rotate left", "Headpat", "Use", "Alt use", "Drop",
+"Equip"), the security level announcement, the round-start title. Not seen: a balloon from a tool that refuses.
+
+**Done (2026-12-23): the hover hints, the held-item bar, announcements, the title at the round's start.** What was seen and why:
+- **Hover hints.** The label of a click was a bare literal in most places: of 955 assignments of a label, 233 had a key. The client looks a
+  label up by its English, so "Rotate left" found nothing, while "Hug" was found by a text of another file. 871 calls name
+  a key now (the assignments, the tables of tools and items, the named arguments of the elements), and the answer to a hover carries each
+  label's record (3.4), so "Insert crowbar" is rendered with the crowbar's name in its case. The prompt, the wheel and the pointer's box show
+  the label by its record; the wheel still names the English one to the server. The labels of the types' data (a baton's, a high five's) are in
+  `misc/labels`.
+- **The held-item bar** never asked for a translation. It does now, for its server's labels too.
+- **Announcements.** About 230 texts, titles and senders were bare; they are keyed now, with "Central Command" and the captaincy lines. The security
+  levels' texts are the config's defaults: `security_level_datums` holds their keys, and a text the server's owner wrote is shown as written.
+  A player's text (the captain, the AI, a requests console, a declaration of war, the shuttle call's reason) is `Verbatim`, and since
+  encoding it makes a copy, `priority_announce` and `minor_announce` put it into a frame of its own (`player_text`).
+- **The space heater's line** had a key and a Russian text. The text ends with a line feed, and a line's parts are looked up without the white
+  space around them. The record of such a text is kept under its trimmed form too: this held for every message that begins or ends with white space.
+- **The title at the round's start** is typed out by the server a letter at a time, so no record can stand for it. The client knows its shape
+  (`SpawnTitle`): the job and the area are looked up when their line is whole, and wait until then. The name and the station's name stay.
+- **The chat box's prompt** is two keyed texts. **A tooltip in a chat line** (the language, the voice) is found by its English.
+- "Статус дисплей показывает" and "Дисплей статуса" are "Дисплей состояния" everywhere.
+
+1,015 new keys, 541 with Russian (machine drafts): the labels used most, those of touching a person, a door, a machine's panel and
+its wires, an area's power, and the announcements of nearly every round. 473 have none.
+
+Still open here:
+- Announcements made of pieces or garbled on purpose: the ionospheric anomalies, the shuttle catastrophe, a cult's curse, the hijack, the last
+  lines of a resonance cascade. Pirates' answers and the shuttle loans hold their texts in data. Admin texts stay English.
+- Values inside announcements that are English words: an anomaly's strength ("large"), the reasons picked for a radiation leak, times
+  ("3 minutes").
+- A label whose value comes from data ("Draw on", an ice cream's flavour, a surgery step's name) shows that value in English.
+- The unit in "80 kW", and the time of a countdown on the screen.
+
+**Done (2026-12-23): durations, and what the run after the hints showed.** `DisplayTimeText` joined "2 minutes
+and 30 seconds" from English pieces, and 162 sentences show its answer: the pieces have keys now and Russian
+chooses the noun by the number, in the accusative ("1 минуту"), which most of those sentences need. The 472 hover
+hints and announcements without Russian have drafts (state: 14,045 human, 66,919 machine drafts, 1,164 missing of
+82,128 keys). The quick suite on the hints and announcements work showed the four known failures only.
+
+Seen in the game (two Russian clients, the showroom map): the hover rows ("Включить или выключить", "Повернуть
+налево", "Погладить по голове", "Потащить", "Отпереть"), the held-item bar ("Использовать · Бросить · Надеть"), the
+title card with the job in Russian and no change of language while it types, a Cyrillic whisper whole, an attack
+on a thing ("Вы безрезультатно рубите шкаф с помощью пожарного топора.", "... не оставив и следа!"), the space
+heater's status line, the emote wheel's labels uncut, the shuttle call announcement, a duration ("Это займет
+примерно 1 минуту"). Corrected after it: the progress bar's label "Action" and the name of the thing it hangs on
+were drawn in English; 776 drafted names had a capital their English lacks ("с помощью Механического ящика"); the
+Russian chat prompt is shorter. Left: the held-item bar cuts a long name ("Механический ящик для и..."), the area's
+name on the title card ("TEST ROOM", map data), the unit "kW", two nouns among the verbs of the emote wheel
+("Вздох", "Крик"). Not localization, seen on the way: the minimap covers the start of the title card's lines; the
+port's duration arithmetic can print "0.999999 minutes" (a hand-made time of 2 h 1 min 5 s did); the HUD's pixel
+font draws "а" nearly as "о". Not seen: the security level announcement, a welded locker.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

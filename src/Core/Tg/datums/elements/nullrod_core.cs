@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_nullrod_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_element_nullrod_core : datum_element
         await target.AddComponent(typeof(datum_component_effect_remover),
             Dm.named("success_feedback", "You disrupt the magic of %THEEFFECT with %THEWEAPON."),
             Dm.named("success_forcesay", rune_remove_line),
-            Dm.named("tip_text", "Clear rune"),
+            Dm.named("tip_text", I18n.T(Tx.clear_rune)),
             Dm.named("on_clear_callback", Dm.@new<datum_callback>(this, nameof(on_cult_rune_removed), target)),
             Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_rune), typeof(obj_effect_heretic_rune), typeof(obj_effect_cosmic_rune))));
         await target.AddComponent(typeof(datum_component_cult_kill_tracker));

@@ -471,12 +471,12 @@ mob-living-basic-carp-ella = Элла
 # BandaStation: code/modules/mob/living/basic/space_fauna/carp/carp.dm
 mob-living-basic-carp-ella--desc = Карп-паразит, который живет в своём носителе до созревания и кажется он уже "вылупился".
 # machine draft
-mob-living-basic-carp-magic = Магикарп
-    .gen = Магикарпа
-    .dat = Магикарпу
-    .acc = Магикарпа
-    .ins = Магикарпом
-    .pre = Магикарпе
+mob-living-basic-carp-magic = магикарп
+    .gen = магикарпа
+    .dat = магикарпу
+    .acc = магикарпа
+    .ins = магикарпом
+    .pre = магикарпе
     .gender = male
 # machine draft
 mob-living-basic-carp-magic-chaos = магикарп хаоса
@@ -755,12 +755,12 @@ mob-living-basic-cow-moonicorn = лунорог
     .pre = лунороге
     .gender = male
 # machine draft
-mob-living-basic-cow-wisdom = Корова мудрости
-    .gen = Коровы мудрости
-    .dat = Корове мудрости
-    .acc = Корову мудрости
-    .ins = Коровой мудрости
-    .pre = Корове мудрости
+mob-living-basic-cow-wisdom = корова мудрости
+    .gen = коровы мудрости
+    .dat = корове мудрости
+    .acc = корову мудрости
+    .ins = коровой мудрости
+    .pre = корове мудрости
     .gender = female
 # machine draft
 mob-living-basic-crab = краб
@@ -883,12 +883,12 @@ mob-living-basic-demon-slaughter-engine_demon = демон двигателя
     .pre = демоне двигателя
     .gender = male
 # machine draft
-mob-living-basic-demon-slaughter-laughter = Демон смеха
-    .gen = Демона смеха
-    .dat = Демону смеха
-    .acc = Демона смеха
-    .ins = Демоном смеха
-    .pre = Демоне смеха
+mob-living-basic-demon-slaughter-laughter = демон смеха
+    .gen = демона смеха
+    .dat = демону смеха
+    .acc = демона смеха
+    .ins = демоном смеха
+    .pre = демоне смеха
     .gender = male
 # machine draft
 mob-living-basic-drone-classic = оболочка классического дрона
@@ -1491,12 +1491,12 @@ mob-living-basic-mining-goldgrub-baby = детёныш голдграба
     .pre = детёныше голдграба
     .gender = male
 # machine draft
-mob-living-basic-mining-goliath = Голиаф
-    .gen = Голиафа
-    .dat = Голиафу
-    .acc = Голиафа
-    .ins = Голиафом
-    .pre = Голиафе
+mob-living-basic-mining-goliath = голиаф
+    .gen = голиафа
+    .dat = голиафу
+    .acc = голиафа
+    .ins = голиафом
+    .pre = голиафе
     .gender = male
 # machine draft
 mob-living-basic-mining-goliath-ancient = древний голиаф
@@ -1515,12 +1515,12 @@ mob-living-basic-mining-goliath-ancient-immortal = бессмертный гол
     .pre = бессмертном голиафе
     .gender = male
 # machine draft
-mob-living-basic-mining-gutlunch = Гатланч
-    .gen = Гатланча
-    .dat = Гатланчу
-    .acc = Гатланча
-    .ins = Гатланчем
-    .pre = Гатланче
+mob-living-basic-mining-gutlunch = гатланч
+    .gen = гатланча
+    .dat = гатланчу
+    .acc = гатланча
+    .ins = гатланчем
+    .pre = гатланче
     .gender = male
 # machine draft
 mob-living-basic-mining-gutlunch-grub = граблунч
@@ -1539,12 +1539,12 @@ mob-living-basic-mining-gutlunch-milk = габбак
     .pre = габбаке
     .gender = male
 # machine draft
-mob-living-basic-mining-gutlunch-warrior = Гюнтер
-    .gen = Гюнтера
-    .dat = Гюнтеру
-    .acc = Гюнтера
-    .ins = Гюнтером
-    .pre = Гюнтере
+mob-living-basic-mining-gutlunch-warrior = гюнтер
+    .gen = гюнтера
+    .dat = гюнтеру
+    .acc = гюнтера
+    .ins = гюнтером
+    .pre = гюнтере
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/Hivelord.toml
 mob-living-basic-mining-hivelord = Владыка улья
@@ -1854,12 +1854,12 @@ mob-living-basic-parrot-poly-ghost = призрак Поли
     .ins = призраком Поли
     .pre = призраке Поли
 # machine draft
-mob-living-basic-pet-cat = Кошка
-    .gen = Кошки
-    .dat = Кошке
-    .acc = Кошку
-    .ins = Кошкой
-    .pre = Кошке
+mob-living-basic-pet-cat = кошка
+    .gen = кошки
+    .dat = кошке
+    .acc = кошку
+    .ins = кошкой
+    .pre = кошке
     .gender = female
 # machine draft
 mob-living-basic-pet-cat-_proc = Прок
@@ -2036,12 +2036,12 @@ mob-living-basic-pet-dog-pug-mcgriff = Макгрифф
     .pre = Макгрифф
     .gender = male
 # machine draft
-mob-living-basic-pet-fox = Лиса
-    .gen = Лисы
-    .dat = Лисе
-    .acc = Лису
-    .ins = Лисой
-    .pre = Лисе
+mob-living-basic-pet-fox = лиса
+    .gen = лисы
+    .dat = лисе
+    .acc = лису
+    .ins = лисой
+    .pre = лисе
     .gender = female
 # machine draft
 mob-living-basic-pet-fox-icemoon = лиса ледяной луны
@@ -2104,12 +2104,12 @@ mob-living-basic-pig = Свинья
 # BandaStation: code/modules/mob/living/basic/farm_animals/pig.dm
 mob-living-basic-pig--desc = Жирнюча.
 # machine draft
-mob-living-basic-pony = Пони
-    .gen = Пони
-    .dat = Пони
-    .acc = Пони
-    .ins = Пони
-    .pre = Пони
+mob-living-basic-pony = пони
+    .gen = пони
+    .dat = пони
+    .acc = пони
+    .ins = пони
+    .pre = пони
     .gender = male
 # machine draft
 mob-living-basic-rabbit = кролик
@@ -2738,12 +2738,12 @@ mob-living-basic-stickman-ranged = Злой стрелок-палочка
     .pre = Злом стрелке-палочка
     .gender = male
 # machine draft
-mob-living-basic-stoat = Горностай
-    .gen = Горностая
-    .dat = Горностаю
-    .acc = Горностая
-    .ins = Горностаем
-    .pre = Горностае
+mob-living-basic-stoat = горностай
+    .gen = горностая
+    .dat = горностаю
+    .acc = горностая
+    .ins = горностаем
+    .pre = горностае
     .gender = male
 # machine draft
 mob-living-basic-stoat-kit = детёныш горностая

@@ -92,3 +92,5 @@ turned-on = { CAPITALIZE(CASE($a1, "nom")) } включил{ GENDER($a1) ->
 you-turn-on = Вы включаете { CASE($a1, "acc") }.
 # machine draft
 is-suddenly-occupying-the-same-space-as = { CAPITALIZE(CASE($a1, "nom")) } внезапно занимает то же место, что и { CASE($a2, "nom") }!
+# BandaStation: code/game/machinery/computer/apc_control.dm
+access-controller-shorted = управление доступами замкнуто

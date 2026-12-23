@@ -25,13 +25,13 @@ public partial class obj_machinery_transport_crossing_signal : obj_machinery_tra
         {
             if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_ALT_LMB] = "rotate signal";
-                context[SCREENTIP_CONTEXT_RMB] = "flip signal";
+                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.rotate_signal);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.flip_signal);
             }
         }
 
         if (istype(held_item, typeof(obj_item_card_emag)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            context[SCREENTIP_CONTEXT_LMB] = "disable sensors";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disable_sensors);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -610,11 +610,11 @@ public partial class obj_machinery_transport_guideway_sensor : obj_machinery_tra
         if (Dm.truthy(panel_open))
         {
             if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
-                context[SCREENTIP_CONTEXT_RMB] = "rotate sensor";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.rotate_sensor);
         }
 
         if (istype(held_item, typeof(obj_item_card_emag)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            context[SCREENTIP_CONTEXT_LMB] = "disable sensor";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disable_sensor);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

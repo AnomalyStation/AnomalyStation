@@ -45,12 +45,12 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Remove ingredient";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_ingredient);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.truthy(can_add_ingredient(held_item)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add ingredient";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_ingredient);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

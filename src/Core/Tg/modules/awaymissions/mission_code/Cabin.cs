@@ -125,16 +125,16 @@ public partial class obj_structure_ladder_unbreakable_rune : obj_structure_ladde
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (Dm.truthy(up))
-            context[SCREENTIP_CONTEXT_LMB] = "Warp up";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.warp_up);
         if (Dm.truthy(down))
-            context[SCREENTIP_CONTEXT_RMB] = "Warp down";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.warp_down);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:124
     public override void show_initial_fluff_message(mob user = null, object going_up = null)
     {
-        user.balloon_alert_to_viewers("activating...");
+        user.balloon_alert_to_viewers(I18n.T(Tx.activating));
     }
 
     // tg's override names its second argument going_up, though the ladder passes the destination there.
@@ -142,7 +142,7 @@ public partial class obj_structure_ladder_unbreakable_rune : obj_structure_ladde
     public override void show_final_fluff_message(mob user = null, obj_structure_ladder destination = null, object going_up = null)
     {
         visible_message(span_notice(I18n.T(Tx.activates_and_teleports_away, user, this)));
-        user.balloon_alert_to_viewers("warped in");
+        user.balloon_alert_to_viewers(I18n.T(Tx.warped_in));
     }
 
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:131

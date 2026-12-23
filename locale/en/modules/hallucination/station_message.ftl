@@ -6,3 +6,7 @@ figments-from-an-eldritch-god-are-being = Figments from an eldritch god are bein
 higher-dimensional-affairs = { $a1 } Higher Dimensional Affairs
 meteors-have-been-detected-on-collision = Meteors have been detected on collision course with the station.
 meteor-alert = Meteor Alert
+has-docked-with-the-station-you-have = { $a1 } has docked with the station. You have { $a2 } to board the emergency shuttle.
+emergency-shuttle-arrival = Emergency Shuttle Arrival
+emergency-shuttle-uplink-alert = Emergency Shuttle Uplink Alert
+text = { $a1 } { $a2 } { $a3 }

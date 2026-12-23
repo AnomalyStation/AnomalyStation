@@ -79,25 +79,25 @@ public partial class obj_machinery_iv_drip : obj_machinery
         if (held_item == null)
         {
             if (attachment != null)
-                context[SCREENTIP_CONTEXT_RMB] = "Take needle out";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.take_needle_out);
             else if (reagent_container != null && !Dm.truthy(use_internal_storage))
-                context[SCREENTIP_CONTEXT_RMB] = "Eject container";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.eject_container);
             else if (!Dm.truthy(inject_only))
-                context[SCREENTIP_CONTEXT_RMB] = Dm.text("Set to []", Dm.eq(mode, IV_INJECTING) ? "take blood" : "inject");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.set_to, Dm.eq(mode, IV_INJECTING) ? "take blood" : "inject");
         }
         else
         {
             if (!Dm.truthy(use_internal_storage))
             {
                 if (Dm.truthy(is_type_in_typecache(held_item, drip_containers)) || Dm.truthy(held_item.GetComponent(typeof(datum_component_edible)))) // IS_EDIBLE(held_item)
-                    context[SCREENTIP_CONTEXT_LMB] = "Load container";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.load_container);
             }
         }
 
         if (transfer_rate > MIN_IV_TRANSFER_RATE)
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Set flow to min";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.set_flow_to_min);
         else
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Set flow to max";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.set_flow_to_max);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

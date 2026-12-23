@@ -156,7 +156,7 @@ public partial class obj_machinery_rnd_server : obj_machinery_rnd
         if (stored_research == null)
             return null;
         (tool as obj_item_multitool).set_buffer(stored_research);
-        balloon_alert(user, "saved to multitool buffer");
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return TRUE;
     }
 }
@@ -223,7 +223,7 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         {
             if (Dm.truthy(user.combat_mode))
                 return ITEM_INTERACT_SKIP_TO_ATTACK;
-            balloon_alert(user, "you can't find an obvious maintenance hatch!");
+            balloon_alert(user, I18n.T(Tx.you_cant_find_an_obvious_maintenance_hat));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.tool_act(user, tool, modifiers);
@@ -236,15 +236,15 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         if (tool is not obj_item_disk_computer_hdd_theft)
             return NONE;
         if (Dm.eq(deconstruction_state, HDD_PANEL_CLOSED))
-            balloon_alert(user, "you can't find a place to insert it!");
+            balloon_alert(user, I18n.T(Tx.you_cant_find_a_place_to_insert));
         else if (Dm.eq(deconstruction_state, HDD_PANEL_OPEN))
-            balloon_alert(user, "you weren't trained to install this!");
+            balloon_alert(user, I18n.T(Tx.you_werent_trained_to_install_this));
         else if (Dm.eq(deconstruction_state, HDD_PRIED))
-            balloon_alert(user, "the HDD housing is completely broken, it won't fit!");
+            balloon_alert(user, I18n.T(Tx.the_hdd_housing_is_completely_broken_it));
         else if (Dm.eq(deconstruction_state, HDD_CUT_LOOSE))
-            balloon_alert(user, "the HDD housing is completely broken and all the wires are cut!");
+            balloon_alert(user, I18n.T(Tx.the_hdd_housing_is_completely_broken_and));
         else if (Dm.eq(deconstruction_state, HDD_OVERLOADED))
-            balloon_alert(user, "the inside is scorched and all the wires are burned!");
+            balloon_alert(user, I18n.T(Tx.the_inside_is_scorched_and_all_the));
         return ITEM_INTERACT_BLOCKING;
     }
 

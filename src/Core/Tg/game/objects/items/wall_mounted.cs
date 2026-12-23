@@ -33,7 +33,7 @@ public partial class obj_item_wallframe : obj_item
         object dot = NONE;
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -45,7 +45,7 @@ public partial class obj_item_wallframe : obj_item
         object dot = NONE;
         if (Dm.truthy(find_support_structure(target)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Mount";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.mount);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

@@ -111,7 +111,7 @@ public partial class obj_structure_mirror : obj_structure
     {
         if (!Dm.truthy(deconstructable))
         {
-            balloon_alert(user, "magic prevents detaching!");
+            balloon_alert(user, I18n.T(Tx.magic_prevents_detaching));
             return NONE;
         }
         user.visible_message(span_notice(I18n.T(Tx.starts_detaching, user, this)), span_notice(I18n.T(Tx.you_start_detaching, this)));
@@ -186,7 +186,7 @@ public partial class obj_structure_mirror : obj_structure
         {
             if (Dm.eq(beard_dresser.facial_hairstyle, "Shaved"))
             {
-                balloon_alert(beard_dresser, "nothing to shave!");
+                balloon_alert(beard_dresser, I18n.T(Tx.nothing_to_shave));
                 return;
             }
             object shave_beard = await tgui_alert(beard_dresser, I18n.T(Tx.shave_your_beard), I18n.T(Tx.grooming), Dm.list("Yes", "No"));
@@ -377,12 +377,12 @@ public partial class obj_structure_mirror : obj_structure
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Open Customize Radial";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_customize_radial);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH) && Dm.truthy(deconstructable))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -458,10 +458,10 @@ public partial class obj_structure_mirror : obj_structure
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return TRUE;
 
-        balloon_alert(user, "repairing...");
+        balloon_alert(user, I18n.T(Tx.repairing));
         if (Dm.truthy(await tool.use_tool(this, user, 10, volume: 50)))
         {
-            balloon_alert(user, "repaired");
+            balloon_alert(user, I18n.T(Tx.repaired));
             broken = FALSE;
             icon_state = Dm.initial(GetType(), (obj_structure_mirror m) => m.icon_state);
             desc = Dm.initial(GetType(), (obj_structure_mirror m) => m.desc);

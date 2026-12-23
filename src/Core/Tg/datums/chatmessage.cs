@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_chatmessage;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,13 +83,19 @@ public partial class datum_chatmessage : datum
         owned_by = owner.client;
         // tg: :120  RegisterSignal(owned_by, COMSIG_QDELETING, PROC_REF(on_parent_qdel)): the datum ends at the end of this proc (DV160)
 
+        // the words of a player are never translated: an emote's string knows its maker, speech is a player's when its speaker is
+        bool game_text = (Dm.truthy(extra_classes.Find("emote")) ? I18n.Find(text as string) : game_words(target, text)) != null;
+
         // Remove spans in the message from things like the recorder
         text = Dm.regex(@"<\/?span[^>]*>", "gi").Replace(text, "");
 
         // Clip message
         float maxlen = Dm.num(safe_read_pref(owned_by, typeof(datum_preference_numeric_max_chat_length)));
         if (Dm.length_char(text) > maxlen)
+        {
             text = Dm.add(copytext_char(text, 1, maxlen + 1), "..."); // BYOND index moment
+            game_text = false; // a part of a text has no key
+        }
 
         // Get rid of any URL schemes that might cause BYOND to automatically wrap something in an anchor tag
         text = Dm.regex(@"[A-Za-z][A-Za-z0-9+-\.]*:\/\/", "g").Replace(text, "");
@@ -159,11 +166,12 @@ public partial class datum_chatmessage : datum
         // tg: :188  text = "[prefixes?.Join("&nbsp;")][text]" before apply_message_emphasis: the picture's tag goes in after it, so the
         // recipe's '|' separators are not taken for the italics' |...| (BYOND's \icon tag has none); the radio and emote prefixes are the
         // client's (DV160), so the language icon is the only prefix here
-        string complete_text = Dm.text("<span style='color: []'><span class='center []'>[][]</span></span>", tgt_color, Dm.jointext(extra_classes, " "), prefixes, apply_message_emphasis(text));
+        string words = Dm.str(apply_message_emphasis(text));
+        string complete_text = I18n.Kept(Tx.text, tgt_color, Dm.jointext(extra_classes, " "), prefixes, game_text ? words : I18n.Verbatim(words));
 
         // tg: :195-203  MeasureText and finish_image_generation: the client's (DV160)
         message_loc = isturf(target) ? target : get_atom_on_turf(target as atom_movable) as atom;
-        DmWorldState.Current.Sinks.Messages.Runechat(owned_by, message_loc, MAPTEXT(complete_text), lifespan);
+        DmWorldState.Current.Sinks.Messages.Runechat(owned_by, message_loc, complete_text, lifespan);
         qdel(this);
     }
 }

@@ -12,3 +12,5 @@ still-secured = still secured!
 deconstructing = deconstructing...
 too-hungry-to-workout = too hungry to workout!
 your-hand-slips-causing-to-smash-you = Your hand slips, causing \the { $a1 } to smash you!
+deconstruct = Deconstruct
+anchor = Anchor

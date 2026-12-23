@@ -38,3 +38,14 @@ no-connector = нет коннектора!
 close-connector-panel = закройте панель разъёма!
 # machine draft
 it-should-be-onto-a-connector-port = Для работы нужно <b>прикрутить</b> к коннекторному порту.
+# machine draft
+connect = Подключить
+# machine draft
+deconstruct = Разобрать
+# machine draft
+disconnect = Отключить
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+   *[Open] Открыть панель
+ }

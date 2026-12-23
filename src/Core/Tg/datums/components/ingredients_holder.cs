@@ -36,7 +36,7 @@ public partial class datum_component_ingredients_holder : datum_component
         object ingredient_type = Dm.arg(__extra, 2) ?? CUSTOM_INGREDIENT_TYPE_EDIBLE;
         object max_ingredients = Dm.arg(__extra, 3) ?? MAX_ATOM_OVERLAYS - 3; // The cap is >= MAX_ATOM_OVERLAYS so we reserve 2 for top /bottom of item + 1 to stay under cap
         datum_component_ingredients_holder processed_holder = Dm.arg(__extra, 4) as datum_component_ingredients_holder; //when processing a holder, the results receive their own comps, but need the ingredient names and filling passed down
-        object screentip_verb = Dm.arg(__extra, 5) ?? "Add";
+        object screentip_verb = Dm.arg(__extra, 5) ?? I18n.T(Tx.add);
         if (!isatom(parent))
             return COMPONENT_INCOMPATIBLE;
         atom atom_parent = (atom)parent;
@@ -385,7 +385,7 @@ public partial class datum_component_ingredients_holder : datum_component
         if (held_item == null || !Dm.truthy(valid_ingredient(held_item)))
             return NONE;
 
-        context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] []", screentip_verb, held_item);
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.text_2, screentip_verb, held_item);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

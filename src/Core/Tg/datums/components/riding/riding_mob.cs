@@ -73,7 +73,7 @@ public partial class datum_component_riding_creature : datum_component_riding
             return;
         ridden.Shake(pixelshiftx: 1, pixelshifty: 0, duration: 1 * SECONDS);
         ridden.spin(spintime: 1 * SECONDS, speed: 1);
-        ridden.balloon_alert(rider, "tries to shake you off!");
+        ridden.balloon_alert(rider, I18n.T(Tx.tries_to_shake_you_off));
         Dm.@new<datum_riding_minigame>(ridden, rider);
     }
 
@@ -929,7 +929,7 @@ public partial class datum_component_riding_creature_raptor : datum_component_ri
         mob_living living_parent = parent as mob_living;
         if (Dm.truthy(lavaland_equipment_pressure_check(get_turf(living_parent))) || Dm.length(living_parent.buckled_mobs) == 0)
             return;
-        living_parent.balloon_alert_to_viewers("freaks out!");
+        living_parent.balloon_alert_to_viewers(I18n.T(Tx.freaks_out));
         living_parent.spin(spintime: 2 * SECONDS, speed: 1);
         foreach (mob_living buckled_mob in Dm.each<mob_living>(living_parent.buckled_mobs))
             force_dismount(buckled_mob, throw_range: 2, gentle: TRUE);

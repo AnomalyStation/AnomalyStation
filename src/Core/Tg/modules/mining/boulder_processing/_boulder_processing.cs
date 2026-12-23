@@ -65,20 +65,20 @@ public partial class obj_machinery_bouldertech : obj_machinery
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Remove Boulder";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_boulder);
             return dot;
         }
 
         if (istype(held_item, typeof(obj_item_boulder)))
-            context[SCREENTIP_CONTEXT_LMB] = "Insert boulder";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_boulder);
         else if (istype(held_item, typeof(obj_item_card_id)) && points_held > 0)
-            context[SCREENTIP_CONTEXT_LMB] = "Claim mining points";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.claim_mining_points);
         else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
         else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
         return dot;
     }
 

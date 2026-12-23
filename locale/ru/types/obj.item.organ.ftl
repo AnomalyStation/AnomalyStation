@@ -400,12 +400,12 @@ obj-item-organ-cyberimp-arm-toolkit-surgery = хирургический имп�
     .pre = хирургическом импланте
     .gender = male
 # machine draft
-obj-item-organ-cyberimp-arm-toolkit-surgery-cruel = Имплант жуткого хирургического набора
-    .gen = Импланта жуткого хирургического набора
-    .dat = Импланту жуткого хирургического набора
-    .acc = Имплант жуткого хирургического набора
-    .ins = Имплантом жуткого хирургического набора
-    .pre = Импланте жуткого хирургического набора
+obj-item-organ-cyberimp-arm-toolkit-surgery-cruel = имплант жуткого хирургического набора
+    .gen = импланта жуткого хирургического набора
+    .dat = импланту жуткого хирургического набора
+    .acc = имплант жуткого хирургического набора
+    .ins = имплантом жуткого хирургического набора
+    .pre = импланте жуткого хирургического набора
     .gender = male
 # machine draft
 obj-item-organ-cyberimp-arm-toolkit-surgery-emagged = взломанный имплант хирургического набора
@@ -488,12 +488,12 @@ obj-item-organ-cyberimp-chest-nutriment = имплант питающей пом
     .pre = импланте питающей помпы
     .gender = male
 # machine draft
-obj-item-organ-cyberimp-chest-nutriment-black_market = Имплант насоса питательных веществ Плюс Плюс Плюс
-    .gen = Импланта насоса питательных веществ Плюс Плюс Плюс
-    .dat = Импланту насоса питательных веществ Плюс Плюс Плюс
-    .acc = Имплант насоса питательных веществ Плюс Плюс Плюс
-    .ins = Имплантом насоса питательных веществ Плюс Плюс Плюс
-    .pre = Импланте насоса питательных веществ Плюс Плюс Плюс
+obj-item-organ-cyberimp-chest-nutriment-black_market = имплант насоса питательных веществ Плюс Плюс Плюс
+    .gen = импланта насоса питательных веществ Плюс Плюс Плюс
+    .dat = импланту насоса питательных веществ Плюс Плюс Плюс
+    .acc = имплант насоса питательных веществ Плюс Плюс Плюс
+    .ins = имплантом насоса питательных веществ Плюс Плюс Плюс
+    .pre = импланте насоса питательных веществ Плюс Плюс Плюс
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/nutriment_pump_implant_PLUS.toml
 obj-item-organ-cyberimp-chest-nutriment-plus = имплант питающей помпы ПЛЮС
@@ -818,12 +818,12 @@ obj-item-organ-eyes-night_vision-goliath = глаза голиафа
     .pre = глазах голиафа
     .gender = plural
 # machine draft
-obj-item-organ-eyes-night_vision-maintenance_adapted = Адаптированные глаза
-    .gen = Адаптированных глаз
-    .dat = Адаптированным глазам
-    .acc = Адаптированные глаза
-    .ins = Адаптированными глазами
-    .pre = Адаптированных глазах
+obj-item-organ-eyes-night_vision-maintenance_adapted = адаптированные глаза
+    .gen = адаптированных глаз
+    .dat = адаптированным глазам
+    .acc = адаптированные глаза
+    .ins = адаптированными глазами
+    .pre = адаптированных глазах
     .gender = plural
 # machine draft
 obj-item-organ-eyes-night_vision-mushroom = грибоглаз
@@ -874,12 +874,12 @@ obj-item-organ-eyes-robotic-basic-moth = базовые кибернетичес
     .pre = базовых кибернетических молиных глазах
     .gender = plural
 # machine draft
-obj-item-organ-eyes-robotic-flashlight = Глаза-фонарики
-    .gen = Глаз-фонариков
-    .dat = Глазам-фонарикам
-    .acc = Глаза-фонарики
-    .ins = Глазами-фонариками
-    .pre = Глазах-фонариках
+obj-item-organ-eyes-robotic-flashlight = глаза-фонарики
+    .gen = глаз-фонариков
+    .dat = глазам-фонарикам
+    .acc = глаза-фонарики
+    .ins = глазами-фонариками
+    .pre = глазах-фонариках
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/high_luminosity_eyes.toml
 obj-item-organ-eyes-robotic-glow = люминесцентные глаза
@@ -922,12 +922,12 @@ obj-item-organ-eyes-robotic-shield-moth = кибернетические мол�
     .pre = кибернетических молиных глазах с защитой от вспышек
     .gender = plural
 # machine draft
-obj-item-organ-eyes-robotic-tacvisor = Тактический визор IFF
-    .gen = Тактического визора IFF
-    .dat = Тактическому визору IFF
-    .acc = Тактический визор IFF
-    .ins = Тактическим визором IFF
-    .pre = Тактическом визоре IFF
+obj-item-organ-eyes-robotic-tacvisor = тактический визор IFF
+    .gen = тактического визора IFF
+    .dat = тактическому визору IFF
+    .acc = тактический визор IFF
+    .ins = тактическим визором IFF
+    .pre = тактическом визоре IFF
     .gender = male
 # machine draft
 obj-item-organ-eyes-robotic-tacvisor-deathsquad = IFF-визор Эскадрона смерти
@@ -1026,20 +1026,20 @@ obj-item-organ-fangs-cat = кошачьи клыки
     .pre = кошачьих клыках
     .gender = plural
 # machine draft
-obj-item-organ-fangs-cat-cybernetic = Кибернетические кошачьи клыки
-    .gen = Кибернетических кошачьих клыков
-    .dat = Кибернетическим кошачьим клыкам
-    .acc = Кибернетические кошачьи клыки
-    .ins = Кибернетическими кошачьими клыками
-    .pre = Кибернетических кошачьих клыках
+obj-item-organ-fangs-cat-cybernetic = кибернетические кошачьи клыки
+    .gen = кибернетических кошачьих клыков
+    .dat = кибернетическим кошачьим клыкам
+    .acc = кибернетические кошачьи клыки
+    .ins = кибернетическими кошачьими клыками
+    .pre = кибернетических кошачьих клыках
     .gender = plural
 # machine draft
-obj-item-organ-fangs-cybernetic = Кибернетические клыки
-    .gen = Кибернетических клыков
-    .dat = Кибернетическим клыкам
-    .acc = Кибернетические клыки
-    .ins = Кибернетическими клыками
-    .pre = Кибернетических клыках
+obj-item-organ-fangs-cybernetic = кибернетические клыки
+    .gen = кибернетических клыков
+    .dat = кибернетическим клыкам
+    .acc = кибернетические клыки
+    .ins = кибернетическими клыками
+    .pre = кибернетических клыках
     .gender = plural
 # machine draft
 obj-item-organ-fangs-lizard = клыки ящера
@@ -1794,12 +1794,12 @@ obj-item-organ-tail-cat = кошачий хвост
     .pre = кошачьем хвосте
     .gender = male
 # machine draft
-obj-item-organ-tail-fish = Рыбий хвост
-    .gen = Рыбьего хвоста
-    .dat = Рыбьему хвосту
-    .acc = Рыбий хвост
-    .ins = Рыбьим хвостом
-    .pre = Рыбьем хвосте
+obj-item-organ-tail-fish = рыбий хвост
+    .gen = рыбьего хвоста
+    .dat = рыбьему хвосту
+    .acc = рыбий хвост
+    .ins = рыбьим хвостом
+    .pre = рыбьем хвосте
     .gender = male
 # machine draft
 obj-item-organ-tail-fish-cerulean = огромный рыбий хвост
@@ -1860,12 +1860,12 @@ obj-item-organ-tail-xeno_queen = хвост королевы ксеноморф�
     .pre = хвосте королевы ксеноморфов
     .gender = male
 # machine draft
-obj-item-organ-tongue-abductor = Суперлингвальная матрица
-    .gen = Суперлингвальной матрицы
-    .dat = Суперлингвальной матрице
-    .acc = Суперлингвальную матрицу
-    .ins = Суперлингвальной матрицей
-    .pre = Суперлингвальной матрице
+obj-item-organ-tongue-abductor = суперлингвальная матрица
+    .gen = суперлингвальной матрицы
+    .dat = суперлингвальной матрице
+    .acc = суперлингвальную матрицу
+    .ins = суперлингвальной матрицей
+    .pre = суперлингвальной матрице
     .gender = female
 # machine draft
 obj-item-organ-tongue-alien = ксеноморфный язык

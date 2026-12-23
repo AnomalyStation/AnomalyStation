@@ -107,7 +107,7 @@ public partial class datum_round_event_earthquake : datum_round_event
     // tg: code/modules/events/earthquake.dm:91
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("Planetary monitoring systems indicate a devastating seismic event in the near future.", "Seismic Report");
+        priority_announce(I18n.T(Tx.planetary_monitoring_systems_indicate_a), I18n.T(Tx.seismic_report));
     }
 
     // tg: code/modules/events/earthquake.dm:94

@@ -66,3 +66,12 @@ the-following-design-couldnt-be-imported = Не удалось импортир�
     }: { $a2 }
 # machine draft
 this-fabricator-does-not-have-the-necess = У этого фабрикатора нет ключей, необходимых для расшифровки этого чертежа.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+reset-drop = Сбросить точку выгрузки

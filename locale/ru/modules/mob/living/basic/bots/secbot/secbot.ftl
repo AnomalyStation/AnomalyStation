@@ -23,3 +23,5 @@ securitron = Секьюритрон
     .gender = male
 # machine draft
 a-little-security-robot-he-looks-less = Маленький робот-охранник. Выглядит не особо воодушевлённым.
+# machine draft
+target-assessment-circuits-shorted = микросхемы оценки целей закорочены

@@ -37,7 +37,7 @@ public partial class obj_structure_closet_crate_necropolis_tendril : obj_structu
 
         if (!Dm.truthy(broken) && !Dm.truthy(force) && !Dm.truthy(spawned_loot))
         {
-            balloon_alert(user, "its locked!");
+            balloon_alert(user, I18n.T(Tx.its_locked));
             return FALSE;
         }
 

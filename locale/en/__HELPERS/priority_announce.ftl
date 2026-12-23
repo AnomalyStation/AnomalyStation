@@ -7,3 +7,4 @@ incoming-classified-message = Incoming Classified Message
 attention-security-level-elevated-to = Attention! Security level elevated to { $a1 }:
 attention-security-level-lowered-to = Attention! Security level lowered to { $a1 }:
 update = { $a1 } Update
+text = { $a1 }

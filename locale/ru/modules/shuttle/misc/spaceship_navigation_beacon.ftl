@@ -34,3 +34,7 @@ text = { $a1 } { $a2 }-{ $a3 }
     .ins = { CASE($a1, "ins") } { $a2 }-{ $a3 }
     .pre = { CASE($a1, "pre") } { $a2 }-{ $a3 }
     .gender = { GENDER($a1) }
+# machine draft
+edit-beacon-name = Изменить название маяка
+# machine draft
+lock-unlock-beacon = Запереть или отпереть маяк

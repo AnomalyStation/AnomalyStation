@@ -276,7 +276,7 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         {
             if (Dm.truthy(ruined))
                 return dot;
-            context[SCREENTIP_CONTEXT_LMB] = "Rip up poster";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rip_up_poster);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -284,10 +284,10 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         {
             if (Dm.truthy(ruined))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Clean up remnants";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.clean_up_remnants);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = "Take down poster";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.take_down_poster);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

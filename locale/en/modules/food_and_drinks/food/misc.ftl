@@ -3,3 +3,5 @@ you-do-not-have-enough-iron-to = You do not have enough iron to put { $a1 } on a
 you-stick-the-rod-into-the-stick = You stick the rod into the stick of butter.
 is-inked-by = { $a1 } is inked by { $a2 }!
 youve-been-inked-by = You've been inked by { $a1 }!
+slice = Slice
+cut = Cut

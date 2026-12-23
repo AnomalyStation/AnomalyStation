@@ -58,11 +58,11 @@ public partial class obj_machinery_flatpacker : obj_machinery
         object dot = NONE;
         if (!QDELETED(inserted_board))
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = "Eject board";
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.eject_board);
 
             if (held_item != null && Dm.@in(held_item.type, inserted_board.flatpack_components))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Insert flatpack component";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_flatpack_component);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
 
@@ -73,17 +73,17 @@ public partial class obj_machinery_flatpacker : obj_machinery
         {
             if (held_item is obj_item_circuitboard_machine)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Insert board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }

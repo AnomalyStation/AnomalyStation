@@ -1233,7 +1233,7 @@ public sealed partial class ServerHost
                 // DEVIATION(DV139): tg's "Offer item" of a carbon (carbon_context.dm, the Ctrl+Shift-click, offered with any item in hand) is the wheel's
                 // Offer item extra now, offered only when tg's give would go through; the Ctrl+Shift-click itself is tg's still
                 if (modifiers == (ClickModifiers.Ctrl | ClickModifiers.Shift) && button == ClickButton.Left && PlainLabel(hint.Label) == "Offer item") continue; // tg's words, untranslated there
-                message.Hints.Add(new ContextHint(button, modifiers, Truncate(PlainLabel(hint.Label), Limits.MaxContextLabelBytes)));
+                message.Hints.Add(new ContextHint(button, modifiers, Labelled(s, message, hint.Label)));
             }
 
             // DEVIATION(DV760): the empty hand's pickup of an item on the floor, which tg's screentip never names, by the checks the click runs
@@ -1241,14 +1241,14 @@ public sealed partial class ServerHost
             if (!outOfReach && message.TargetKind == TargetKind.Entity && message.Hints.Count < Limits.MaxContextHints && viewer.mob is mob_living picker
                 && !message.Hints.Exists(h => h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None) && HintExtras.PicksUp(picker, target))
             {
-                pickUp = new ContextHint(ClickButton.Left, ClickModifiers.None, I18n.T("Pick up"));
+                pickUp = new ContextHint(ClickButton.Left, ClickModifiers.None, I18n.T("Pick up")); // found by its English: the client has this label too
                 message.Hints.Add(pickUp.Value);
             }
             // DEVIATION(DV762): the surgery step a tool's click on a prepared patient performs (tg's item_interaction tries it before anything else)
             if (!outOfReach && message.TargetKind == TargetKind.Entity && viewer.mob is mob_living surgeon && HintExtras.SurgeryLabel(surgeon, target) is { } step)
             {
                 message.Hints.RemoveAll(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None);
-                message.Hints.Insert(0, new ContextHint(ClickButton.Left, ClickModifiers.None, step));
+                message.Hints.Insert(0, new ContextHint(ClickButton.Left, ClickModifiers.None, Labelled(s, message, step)));
             }
 
             // DEVIATION(DV1340): outside combat mode a ctrl-click on the mob he pulls lets go (DV66): tg's Grip, Choke or Strangle for that click goes as
@@ -1261,6 +1261,7 @@ public sealed partial class ServerHost
             {
                 if (message.Hints.Count >= Limits.MaxContextHints) break;
                 if (message.Hints.Exists(h => string.Equals(h.Label, label, StringComparison.OrdinalIgnoreCase))) continue;
+                Labelled(s, message, label);
                 message.Hints.Add(kind switch
                 {
                     RadialExtra.Buckle or RadialExtra.Climb or RadialExtra.Enter or RadialExtra.Piggyback => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropSelf),
@@ -1286,7 +1287,9 @@ public sealed partial class ServerHost
                     // DEVIATION(DV764): a click whose tg proc does nothing now is no entry; one with a written name goes as that click, as tg's own
                     // context line would
                     if (HintNames.DoesNothing(clicker, target, click)) continue;
-                    message.Hints.Add(HintNames.Of(clicker, target, click) is string named
+                    string named = HintNames.Of(clicker, target, click);
+                    Labelled(s, message, named ?? click.Label);
+                    message.Hints.Add(named != null
                         ? new ContextHint(button, modifiers, named)
                         : new ContextHint(ClickButton.Left, ClickModifiers.None, click.Label, ContextHintAction.Extra));
                 }
@@ -1309,11 +1312,11 @@ public sealed partial class ServerHost
             {
                 if (target != null)
                 {
-                    message.EmptyHand = TailLabel(HintExtras.EmptyHandLabel(user, target));
+                    message.EmptyHand = TailLabel(s, message, HintExtras.EmptyHandLabel(user, target));
                     message.MoveHere = HintExtras.MovesPulled(user, target);
                 }
                 (string use, string alt, bool equips) = HintExtras.Held(user);
-                (message.HeldUse, message.HeldAlt, message.HeldEquips) = (TailLabel(use), TailLabel(alt), equips);
+                (message.HeldUse, message.HeldAlt, message.HeldEquips) = (TailLabel(s, message, use), TailLabel(s, message, alt), equips);
             }
             finally
             {
@@ -1321,7 +1324,21 @@ public sealed partial class ServerHost
             }
         }
 
-        private static string TailLabel(string label) => PlainLabel(label) is { Length: > 0 } plain ? Truncate(plain, Limits.MaxContextLabelBytes) : null;
+        private static string TailLabel(Session s, ContextHintsMessage message, string label) => Labelled(s, message, label) is { Length: > 0 } shown ? shown : null;
+
+        // The label as the message shows it; for a client of another language the message gets the record behind it.
+        private static string Labelled(Session s, ContextHintsMessage message, string label)
+        {
+            string shown = Truncate(PlainLabel(label), Limits.MaxContextLabelBytes);
+            if (s.Localized && shown.Length > 0 && message.RecordOf(shown) == null && I18n.Find(label) is { } made && ChatRouter.Wire(made, 1) is { } record)
+            {
+                message.LabelRecords ??= new Dictionary<string, TextRecord>();
+                // each with the byte of its place
+                if (message.LabelRecords.Values.Append(record).Sum(r => 1 + TextRecords.SizeOf(r)) <= TextRecords.MaxLabelRecordsBytes)
+                    message.LabelRecords.Add(shown, record);
+            }
+            return shown;
+        }
 
         // DV691: the extras ask tg's own checks (can_perform_action and its overrides), which tell the mob each refusal in the chat; a hover asks
         // twice a second and must not talk, so the hovering session's chat is muted while they are worked out. The call is synchronous on the
@@ -1516,14 +1533,23 @@ public sealed partial class ServerHost
             Anomaly.Core.Locale.LocaleHtml.Translate(text.Html, part =>
             {
                 int place = parts++;
-                if (place < TextRecords.MaxParts && (runs == null || runs.Count < TextRecords.MaxRuns) && I18n.Find(part) is { } record && Wire(record, 1) is { } wire)
-                    (runs ??= new List<TextRun>()).Add(new TextRun(place, wire));
+                // the record is of the line as it was said: "@Name", before the mentions were marked
+                string said = ChatMentionMarks.Unmark(part);
+                if (place < TextRecords.MaxParts && (runs == null || runs.Count < TextRecords.MaxRuns) && I18n.Find(said) is { } record && Wire(record, 1) is { } wire)
+                    (runs ??= new List<TextRun>()).Add(new TextRun(place, ReferenceEquals(said, part) ? wire : Marked(wire)));
                 return null;
             });
             _walked = text.Html;
             _walkedRuns = runs?.ToArray();
             return _walkedRuns == null ? text : text with { Runs = _walkedRuns };
         }
+
+        // The record with the mentions marked in what the players wrote, as they are in the line.
+        private TextRecord Marked(TextRecord record) => record with
+        {
+            Args = Array.ConvertAll(record.Args, arg => arg.Kind == TextArgKind.Verbatim ? arg with { Text = ChatMentionMarks.Mark(arg.Text, 0, _host.Mentionable().Names) }
+                : arg.Nested != null ? arg with { Nested = Marked(arg.Nested) } : arg),
+        };
 
         // A record in the protocol's form; null when it does not fit the message's bounds.
         internal static TextRecord Wire(I18n.Record record, int depth)
@@ -1543,6 +1569,7 @@ public sealed partial class ServerHost
                     I18n.ArgKind.Nested => a.Gender != null ? new TextArg(TextArgKind.Name, shown, Gender: a.Gender) : new TextArg(TextArgKind.Raw, shown),
                     I18n.ArgKind.Name => new TextArg(TextArgKind.Name, shown, Gender: a.Gender, Key: a.Key?.Hash ?? 0),
                     I18n.ArgKind.Number => new TextArg(TextArgKind.Number, shown, (float)a.Number),
+                    I18n.ArgKind.Verbatim => new TextArg(TextArgKind.Verbatim, shown),
                     _ => new TextArg(TextArgKind.Raw, shown),
                 };
             }
@@ -1564,14 +1591,18 @@ public sealed partial class ServerHost
         // Version 38 (DV160): tg's runechat image as the finished line; the client measures, stacks and fades it over the speaker.
         public void Runechat(object viewer, object atom, string maptext, float lifespan)
         {
-            maptext = _host.BareMentions(maptext);
             Session s = viewer is client c ? _host.SessionOfClient(c) : null;
+            // only words of the game are worth their record: a player's stay as they are
+            TextRecord record = s is { Localized: true } && I18n.OfString(maptext) is { } made && made.Args[^1].Kind != I18n.ArgKind.Verbatim ? Wire(made, 1) : null;
+            if (record != null && TextRecords.SizeOf(record) > TextRecords.MaxNameRecordBytes)
+                record = null;
+            maptext = _host.BareMentions(maptext);
             // shortcut: a line over a turf (a turf speaker) or over what the replica does not show is dropped; no translated speaker is one yet
             if (s == null || string.IsNullOrEmpty(maptext) || Encoding.UTF8.GetByteCount(maptext) > Limits.MaxRunechatBytes
                 || !ReplicatedFields.IsEntity(atom, out atom_movable on, out _))
                 return;
             int life = (int)Math.Clamp(MathF.Round(lifespan), 1, Limits.MaxRunechatLifespan);
-            s.SpeechOutbox.Enqueue(Codec.Encode(new RunechatMessage(on.dm_id, maptext, life)));
+            s.SpeechOutbox.Enqueue(Codec.Encode(new RunechatMessage(on.dm_id, maptext, life) { Record = record }));
         }
 
         // Version 63 (D307, DV262): a line the listener's client voices itself, from an entity of the replica or, with no atom, to the

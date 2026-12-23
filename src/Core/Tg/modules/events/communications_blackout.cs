@@ -33,7 +33,7 @@ public partial class datum_round_event_communications_blackout : datum_round_eve
         }
 
         if (prob(30) || Dm.truthy(fake)) //most of the time, we don't want an announcement, so as to allow AIs to fake blackouts.
-            priority_announce(alert, "Anomaly Alert");
+            priority_announce(alert, I18n.T(Tx.anomaly_alert));
     }
 
     // tg: code/modules/events/communications_blackout.dm:30

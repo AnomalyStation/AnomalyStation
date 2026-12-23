@@ -777,8 +777,8 @@ public partial class atom_movable_screen_alert_give : atom_movable_screen_alert
     // tg: code/_onclick/hud/screen_objects/alert.dm:424
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(screentip_override_text) ? screentip_override_text : Dm.text("Take []", offer.offered_item.name);
-        context[SCREENTIP_CONTEXT_SHIFT_LMB] = "Examine";
+        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(screentip_override_text) ? screentip_override_text : I18n.T(Tx.take, offer.offered_item.name);
+        context[SCREENTIP_CONTEXT_SHIFT_LMB] = I18n.T(Tx.examine);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -1033,7 +1033,7 @@ public partial class atom_movable_screen_alert_poll_alert : atom_movable_screen_
                 context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.never_for_this_round, selected_never ? "Cancel " : "");
             }
             if (poll.jump_to_me != null && isobserver(owner))
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Jump To";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.jump_to);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }

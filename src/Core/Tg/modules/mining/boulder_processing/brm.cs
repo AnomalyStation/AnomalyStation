@@ -42,8 +42,8 @@ public partial class obj_machinery_brm : obj_machinery
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Teleport single boulder";
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("Toggle [] automatic boulder retrieval", Dm.truthy(toggled_on) ? "Off" : "On");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.teleport_single_boulder);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_automatic_boulder_retrieval, Dm.truthy(toggled_on) ? "Off" : "On");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -51,17 +51,17 @@ public partial class obj_machinery_brm : obj_machinery
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }

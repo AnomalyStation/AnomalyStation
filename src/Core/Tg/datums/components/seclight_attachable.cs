@@ -178,7 +178,7 @@ public partial class datum_component_seclite_attachable : datum_component
         object successful_toggle = await light.toggle_light(user);
         if (!Dm.truthy(successful_toggle))
             return TRUE;
-        user.balloon_alert(user, Dm.text("[] toggled []", light.name, Dm.truthy(light.light_on) ? "on" : "off"));
+        user.balloon_alert(user, I18n.T(Tx.toggled, light.name, Dm.truthy(light.light_on) ? "on" : "off"));
         update_light();
         return TRUE;
     }

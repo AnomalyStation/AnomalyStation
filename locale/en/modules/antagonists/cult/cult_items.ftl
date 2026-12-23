@@ -55,3 +55,4 @@ has-unbound = { $a1 } has unbound { $a2 }!
 has-bound = { $a1 } has bound { $a2 }!
 text = { $a1 } { $a2 }
 spirit = { $a1 } Spirit
+system-failure = System Failure

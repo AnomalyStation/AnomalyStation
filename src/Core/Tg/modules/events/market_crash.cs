@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_market_crash;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_round_event_market_crash : datum_round_event
             "the \"Nanotrasen+\" social media network's unfortunate success",
             "uhh, bad luck, we guess");
         object reason = pick(poss_reasons);
-        priority_announce(Dm.text("Due to [], prices for on-station vendors will be increased for a short period.", reason), "Nanotrasen Accounting Division");
+        priority_announce(I18n.T(Tx.due_to_prices_for_on_station_vendors, reason), I18n.T(Tx.nanotrasen_accounting_division));
     }
 
     // tg: code/modules/events/market_crash.dm:38
@@ -64,7 +65,7 @@ public partial class datum_round_event_market_crash : datum_round_event
         REMOVE_TRAIT(SSeconomy, TRAIT_MARKET_CRASHING, MARKET_CRASH_EVENT_TRAIT);
         await SSeconomy.price_update();
         SSeconomy.update_vending_prices();
-        priority_announce("Prices for on-station vendors have now stabilized.", "Nanotrasen Accounting Division");
+        priority_announce(I18n.T(Tx.prices_for_on_station_vendors_have_now), I18n.T(Tx.nanotrasen_accounting_division));
     }
 
     // tg: code/modules/events/market_crash.dm:51

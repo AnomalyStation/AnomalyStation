@@ -40,3 +40,7 @@ you-fill-in-the-oil-well-with = Вы засыпаете нефтяную скв�
 the-ground-here-is-too-hard-to = Земля здесь слишком твёрдая, чтобы копать голыми руками. Понадобится лопата.
 # machine draft
 you-triumphantly-surface-out-of-scatteri = Вы триумфально выбираетесь из { CASE($a1, "gen") }, разбрасывая землю вокруг могилы!
+# machine draft
+cover-up = Закопать
+# machine draft
+dig-open = Раскопать

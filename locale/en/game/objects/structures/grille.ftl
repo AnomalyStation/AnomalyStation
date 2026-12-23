@@ -19,3 +19,6 @@ you-start-placing-the-window = You start placing the window...
 you-place-on = You place { $a1 } on { $a2 }.
 grille-rebuilt = grille rebuilt
 window-already-here = window already here!
+deconstruct = Deconstruct
+unanchor = Unanchor
+anchor = Anchor

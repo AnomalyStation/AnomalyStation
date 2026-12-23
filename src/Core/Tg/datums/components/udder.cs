@@ -134,7 +134,7 @@ public partial class obj_item_udder : obj_item
         if (Dm.locate_type(food.GetType(), this) != null)
         {
             if (user != null)
-                user.balloon_alert(user, "already full!");
+                user.balloon_alert(user, I18n.T(Tx.already_full));
             return;
         }
         playsound(udder_mob.loc, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);

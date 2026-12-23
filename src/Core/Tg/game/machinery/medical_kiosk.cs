@@ -46,28 +46,28 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
 
         if (held_item == null && scanner_wand != null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Pick up scanner wand";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.pick_up_scanner_wand);
             return TRUE;
         }
 
         if (held_item != null && Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             return TRUE;
         }
         if (held_item != null && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return TRUE;
         }
         if (held_item != null && Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Close panel" : "Open panel";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
             return TRUE;
         }
         if (held_item is obj_item_scanner_wand)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Return the scanner wand";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.return_the_scanner_wand);
             return TRUE;
         }
         return dot;

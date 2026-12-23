@@ -9,3 +9,5 @@ the-rod-penetrates-you = The rod penetrates you!
 of-sentient-slaying = { $a1 } of sentient slaying +{ $a2 }
 suplexes-into-the-ground = { $a1 } suplexes { $a2 } into the ground!
 as-you-suplex-into-the-ground-your = As you suplex { $a1 } into the ground, your body ripples with power!
+what-the-fuck-was-that = What the fuck was that?!
+general-alert = General Alert

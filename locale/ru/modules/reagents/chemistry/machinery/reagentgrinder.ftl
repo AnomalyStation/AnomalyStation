@@ -84,3 +84,17 @@ drag-this-item-onto-to-dump-its = Перетащите этот предмет �
 shorts-out-as-it-tries-to-juice = { CAPITALIZE(CASE($a1, "nom")) } коротит при попытке выжать сок из { CASE($a2, "gen") } и возвращает всё обратно в хранилище.
 # machine draft
 shorts-out-as-it-tries-to-grind = { CAPITALIZE(CASE($a1, "nom")) } коротит при попытке измельчить { CASE($a2, "acc") } и возвращает всё обратно в хранилище.
+# machine draft
+still-operating = ещё работает!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+insert-beaker = Вставить мензурку
+# machine draft
+insert-item = Вставить предмет
+# machine draft
+remove-beaker = Вынуть мензурку
+# machine draft
+replace-beaker = Заменить мензурку
+# machine draft
+transfer-contents = Переложить содержимое

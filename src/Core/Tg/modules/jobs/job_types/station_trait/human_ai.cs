@@ -81,7 +81,7 @@ public partial class datum_job_human_ai : datum_job
     {
         await base.announce_job(joining_mob);
         if (Dm.truthy(SSticker.HasRoundStarted()))
-            minor_announce(Dm.text("Due to a research mishap, [] has been sent to be your replacement AI at []. Please treat them with respect.", joining_mob, AREACOORD(joining_mob)));
+            minor_announce(I18n.T(Tx.due_to_a_research_mishap_has_been, joining_mob, AREACOORD(joining_mob)));
     }
 
     // tg: code/modules/jobs/job_types/station_trait/human_ai.dm:88

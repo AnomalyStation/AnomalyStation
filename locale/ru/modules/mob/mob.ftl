@@ -79,3 +79,5 @@ a-feeling-of-cold-splashes-on-as = { $a1 ->
         [you] Вас
        *[other] { CAPITALIZE(CASE($a1, "acc")) }
     } обдаёт холодом — ваш лоб отражает магию, проникающую в разум!
+# machine draft
+text-2 = <b>{ CAPITALIZE(CASE($a1, "nom")) }</b> { $a2 }

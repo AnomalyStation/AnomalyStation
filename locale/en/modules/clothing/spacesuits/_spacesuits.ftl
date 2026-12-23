@@ -23,3 +23,4 @@ close = close
 the-thermal-regulator-on-has-no-charge = The thermal regulator on { $a1 } has no charge.
 you-turn-s-thermal-regulator = You turn { $a1 } { $a2 }'s thermal regulator.
 you-feel-s-thermal-regulator-switch-by = You feel { $a1 }'s thermal regulator switch { $a2 } by itself!
+thermal-regulator-restrictions-overridde = thermal regulator restrictions overridden

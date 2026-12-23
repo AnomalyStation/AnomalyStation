@@ -81,3 +81,4 @@ dies-down = dies down...
 lit = lit { $a1 }
 glowstick = glowstick
 a-military-grade-glowstick = A military-grade glowstick.
+toggle-light = Toggle light

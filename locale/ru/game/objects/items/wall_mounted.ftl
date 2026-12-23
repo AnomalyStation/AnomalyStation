@@ -18,3 +18,7 @@ cannot-place-here = здесь не разместить!
 already-something-here = здесь уже что-то есть!
 # machine draft
 you-dismantle = Вы разбираете { CASE($a1, "acc") }.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+mount = Повесить

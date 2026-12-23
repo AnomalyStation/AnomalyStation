@@ -10,3 +10,5 @@ message-from = Сообщение от { CASE($a1, "gen") } -- "{ $a2 }"
 message-sent-to = Сообщение отправлено { CASE($a1, "dat") }: { $a2 }
 # machine draft
 message-from-to = Сообщение от { CASE($a1, "gen") } для { CASE($a2, "gen") } — «{ $a3 }»
+# machine draft
+downloading-logs = загрузка логов

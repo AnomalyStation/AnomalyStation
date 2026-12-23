@@ -6,3 +6,7 @@ need-more-material = нужно больше материала!
 is-in-the-way = { CAPITALIZE(CASE($a1, "nom")) } мешает!
 # BandaStation: code/game/objects/structures/table_frames.dm
 constructing-table = сборка стола...
+# machine draft
+deconstruct = Разобрать
+# machine draft
+construct-table = Собрать стол

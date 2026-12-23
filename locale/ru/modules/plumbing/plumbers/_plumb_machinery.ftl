@@ -27,3 +27,13 @@ plunger = вантуз
 you-start-slicing-apart = Вы начинаете разрезать { CASE($a1, "acc") } на части.
 # machine draft
 you-slice-apart = Вы разрезаете { CASE($a1, "acc") } на части.
+# machine draft
+finished-plunging = прочистка завершена
+# machine draft
+furiously-plunging = яростно прочищает вантузом...
+# BandaStation: code/game/objects/items/rcd/RPLD.dm
+unanchor-first = нужно открутить!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+flush = Смыть

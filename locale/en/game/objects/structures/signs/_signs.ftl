@@ -18,3 +18,6 @@ stand-in-line-with-wall = stand in line with wall!
 fastens-to = { $a1 } fastens { $a2 } to { $a3 }.
 you-attach-the-sign-to = You attach the sign to { $a1 }.
 it-can-be-placed-on-a-wall = { $a1 } It can be placed on a wall.
+repair = Repair
+unfasten = Unfasten
+change-design = Change design

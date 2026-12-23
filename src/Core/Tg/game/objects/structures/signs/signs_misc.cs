@@ -23,7 +23,7 @@ public partial class obj_structure_sign_tram_plate : obj_structure_sign
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "View details";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.view_details);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

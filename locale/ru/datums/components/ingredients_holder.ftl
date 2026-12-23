@@ -12,3 +12,7 @@ transferring = перенос...
 doesnt-go-on-that = это сюда не надевается!
 # machine draft
 too-full = слишком полно!
+# machine draft
+add = Добавить
+# machine draft
+text-2 = Добавить { CASE($a2, "acc") }

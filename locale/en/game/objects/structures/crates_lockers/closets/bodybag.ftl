@@ -36,3 +36,6 @@ you-start-wriggling-attempting-to-climb = You start wriggling, attempting to cli
 climbs-out-of = { $a1 } climbs out of { $a2 }!
 you-successfully-climb-out-of = You successfully climb out of { $a1 }!
 unwinds-into-threads = { $a1 } unwinds into threads!
+fold-up = Fold up
+pin-paper = Pin Paper
+scan-contents = Scan Contents

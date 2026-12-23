@@ -31,12 +31,12 @@ public partial class obj_item_fake_identity_kit : obj_item
         object dot = await base.attack_self(user, modifiers, __extra);
         if (user is not mob_living_carbon_human human_user)
         {
-            balloon_alert(user, "can't pass as employee!");
+            balloon_alert(user, I18n.T(Tx.cant_pass_as_employee));
             return dot;
         }
         if (Dm.truthy(find_record(human_user.real_name)))
         {
-            balloon_alert(user, "records already exist!");
+            balloon_alert(user, I18n.T(Tx.records_already_exist));
             return dot;
         }
 
@@ -131,7 +131,7 @@ public partial class obj_item_arrival_announcer : obj_item
         datum_record manifest_data = find_record(name) as datum_record;
         if (manifest_data == null)
         {
-            balloon_alert(user, "no records found!");
+            balloon_alert(user, I18n.T(Tx.no_records_found));
             return dot;
         }
         object job = manifest_data.rank;

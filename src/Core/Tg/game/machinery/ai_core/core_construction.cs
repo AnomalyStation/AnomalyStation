@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_ai_core_core_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_structure_ai_core : obj_structure
     {
         if (state != CORE_STATE_EMPTY)
         {
-            balloon_alert(user, "frame has to be empty!");
+            balloon_alert(user, I18n.T(Tx.frame_has_to_be_empty));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -49,7 +50,7 @@ public partial class obj_structure_ai_core : obj_structure
         if (state >= CORE_STATE_FINISHED)
         {
             if (!Dm.truthy(silent))
-                balloon_alert(user, "can't be unanchored while operational!");
+                balloon_alert(user, I18n.T(Tx.cant_be_unanchored_while_operational));
             return FAILED_UNFASTEN;
         }
 
@@ -74,35 +75,35 @@ public partial class obj_structure_ai_core : obj_structure
         switch ((int)state)
         {
             case CORE_STATE_EMPTY:
-                balloon_alert(user, "nothing to screw in there!");
+                balloon_alert(user, I18n.T(Tx.nothing_to_screw_in_there));
                 return ITEM_INTERACT_BLOCKING;
             case CORE_STATE_CIRCUIT:
                 if (!Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_CIRCUIT))))
                     return ITEM_INTERACT_BLOCKING;
-                balloon_alert(user, "board secured");
+                balloon_alert(user, I18n.T(Tx.board_secured));
                 UPDATE_STATE(CORE_STATE_SCREWED);
                 return ITEM_INTERACT_SUCCESS;
             case CORE_STATE_SCREWED:
                 if (!Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_SCREWED))))
                     return ITEM_INTERACT_BLOCKING;
-                balloon_alert(user, "board unsecured");
+                balloon_alert(user, I18n.T(Tx.board_unsecured));
                 UPDATE_STATE(CORE_STATE_CIRCUIT);
                 return ITEM_INTERACT_SUCCESS;
             case CORE_STATE_CABLED:
-                balloon_alert(user, "can't reach the board!");
+                balloon_alert(user, I18n.T(Tx.cant_reach_the_board));
                 return ITEM_INTERACT_BLOCKING;
             case CORE_STATE_GLASSED:
             {
                 if (!Dm.truthy(anchored))
                 {
-                    balloon_alert(user, "isn't anchored!");
+                    balloon_alert(user, I18n.T(Tx.isnt_anchored));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 if (!Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_GLASSED))))
                     return ITEM_INTERACT_BLOCKING;
                 if (suicide_check())
                 {
-                    balloon_alert(user, "processor is completely useless!");
+                    balloon_alert(user, I18n.T(Tx.processor_is_completely_useless));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -111,35 +112,35 @@ public partial class obj_structure_ai_core : obj_structure
                     alert_source = (atom_movable)await ai_structure_to_mob() ?? alert_source;
                 else
                     UPDATE_STATE(CORE_STATE_FINISHED);
-                alert_source.balloon_alert(user, Dm.text("connected monitor[]", core_mmi?.brainmob?.mind != null ? " and neural network" : ""));
+                alert_source.balloon_alert(user, I18n.T(Tx.connected_monitor, core_mmi?.brainmob?.mind != null ? " and neural network" : ""));
                 return ITEM_INTERACT_SUCCESS;
             }
             case CORE_STATE_FINISHED:
             {
                 if (core_mmi?.brainmob?.mind == null || suicide_check())
                 {
-                    balloon_alert(user, "processor is inactive!");
+                    balloon_alert(user, I18n.T(Tx.processor_is_inactive));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 if (!Dm.truthy(anchored))
                 {
-                    balloon_alert(user, "anchor it first!");
+                    balloon_alert(user, I18n.T(Tx.anchor_it_first));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
-                balloon_alert(user, "connecting neural network...");
+                balloon_alert(user, I18n.T(Tx.connecting_neural_network));
                 if (!Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_FINISHED))))
                     return ITEM_INTERACT_BLOCKING;
 
                 atom_movable alert_source = await ai_structure_to_mob();
                 if (alert_source == null)
                 {
-                    balloon_alert(user, "processor is inactive!");
+                    balloon_alert(user, I18n.T(Tx.processor_is_inactive));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
-                alert_source.balloon_alert(user, "connected neural network");
+                alert_source.balloon_alert(user, I18n.T(Tx.connected_neural_network));
                 return ITEM_INTERACT_SUCCESS;
             }
         }
@@ -152,7 +153,7 @@ public partial class obj_structure_ai_core : obj_structure
         switch ((int)state)
         {
             case CORE_STATE_EMPTY:
-                balloon_alert(user, "nothing to pry out!");
+                balloon_alert(user, I18n.T(Tx.nothing_to_pry_out));
                 return ITEM_INTERACT_BLOCKING;
             case CORE_STATE_CIRCUIT:
                 if (!Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_CIRCUIT))))
@@ -162,12 +163,12 @@ public partial class obj_structure_ai_core : obj_structure
                 UPDATE_STATE(CORE_STATE_EMPTY);
                 return ITEM_INTERACT_SUCCESS;
             case CORE_STATE_SCREWED:
-                balloon_alert(user, "won't budge!");
+                balloon_alert(user, I18n.T(Tx.wont_budge));
                 return ITEM_INTERACT_BLOCKING;
             case CORE_STATE_CABLED:
                 if (core_mmi == null)
                 {
-                    balloon_alert(user, "nothing to pry out!");
+                    balloon_alert(user, I18n.T(Tx.nothing_to_pry_out));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 if (!Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_CABLED))) || core_mmi == null)
@@ -184,7 +185,7 @@ public partial class obj_structure_ai_core : obj_structure
                 UPDATE_STATE(CORE_STATE_CABLED);
                 return ITEM_INTERACT_SUCCESS;
             case CORE_STATE_FINISHED:
-                balloon_alert(user, "display is on!");
+                balloon_alert(user, I18n.T(Tx.display_is_on));
                 return ITEM_INTERACT_SUCCESS;
         }
         return null;
@@ -195,7 +196,7 @@ public partial class obj_structure_ai_core : obj_structure
     {
         if (state >= CORE_STATE_EMPTY && state <= CORE_STATE_CIRCUIT) // if(CORE_STATE_EMPTY to CORE_STATE_CIRCUIT)
         {
-            balloon_alert(user, "nothing to cut!");
+            balloon_alert(user, I18n.T(Tx.nothing_to_cut));
             return ITEM_INTERACT_BLOCKING;
         }
         switch ((int)state)
@@ -203,7 +204,7 @@ public partial class obj_structure_ai_core : obj_structure
             case CORE_STATE_CABLED:
                 if (core_mmi != null)
                 {
-                    balloon_alert(user, Dm.text("[] in the way!", AI_CORE_BRAIN(core_mmi)));
+                    balloon_alert(user, I18n.T(Tx.in_the_way, AI_CORE_BRAIN(core_mmi)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -214,7 +215,7 @@ public partial class obj_structure_ai_core : obj_structure
                 UPDATE_STATE(CORE_STATE_SCREWED);
                 return ITEM_INTERACT_SUCCESS;
             case CORE_STATE_GLASSED:
-                balloon_alert(user, "nothing left to cut!");
+                balloon_alert(user, I18n.T(Tx.nothing_left_to_cut));
                 return ITEM_INTERACT_BLOCKING;
             case CORE_STATE_FINISHED:
                 if (!Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, 0, 50, CHECK_STATE_CALLBACK(CORE_STATE_FINISHED))))
@@ -266,11 +267,11 @@ public partial class obj_structure_ai_core : obj_structure
 
         if (Dm.num(cable.get_amount()) < 5)
         {
-            balloon_alert(user, Dm.text("not enough []!", Dm.initial(typeof(obj_item_stack_cable_coil), (atom a) => a.name)));
+            balloon_alert(user, I18n.T(Tx.not_enough, Dm.initial(typeof(obj_item_stack_cable_coil), (atom a) => a.name)));
             return FALSE;
         }
 
-        balloon_alert(user, "adding cable...");
+        balloon_alert(user, I18n.T(Tx.adding_cable));
         if (!Dm.truthy(await cable.use_tool(this, user, 2 * SECONDS, 5, 50, CHECK_STATE_CALLBACK(CORE_STATE_SCREWED))))
             return FALSE;
 
@@ -293,7 +294,7 @@ public partial class obj_structure_ai_core : obj_structure
                 return FALSE;
             if (mmi.brainmob != null && HAS_TRAIT(mmi.brainmob, TRAIT_SUICIDED))
             {
-                balloon_alert(user, Dm.text("[] is useless!", AI_CORE_BRAIN(mmi)));
+                balloon_alert(user, I18n.T(Tx.is_useless, AI_CORE_BRAIN(mmi)));
                 return FALSE;
             }
         }
@@ -303,7 +304,7 @@ public partial class obj_structure_ai_core : obj_structure
             if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_allow_ai))) || (mmi_brainmob != null && Dm.truthy(is_banned_from(mmi_brainmob.ckey, JOB_AI)))) /* CONFIG_GET(flag/allow_ai) */
             {
                 if (!QDELETED(this) && !QDELETED(user) && !QDELETED(mmi) && Dm.truthy(user.is_holding(mmi)) && Dm.truthy(await Adjacent(user)))
-                    balloon_alert(user, Dm.text("[] won't fit!", mmi));
+                    balloon_alert(user, I18n.T(Tx.wont_fit, mmi));
                 return FALSE;
             }
         }
@@ -326,12 +327,12 @@ public partial class obj_structure_ai_core : obj_structure
 
         if (core_mmi == null)
         {
-            balloon_alert(user, "needs a processor!");
+            balloon_alert(user, I18n.T(Tx.needs_a_processor));
             return FALSE;
         }
         if (Dm.num(glass.get_amount()) < 2)
         {
-            balloon_alert(user, Dm.text("not enough []!", Dm.initial(typeof(obj_item_stack_sheet_rglass), (atom a) => a.name)));
+            balloon_alert(user, I18n.T(Tx.not_enough, Dm.initial(typeof(obj_item_stack_sheet_rglass), (atom a) => a.name)));
             return FALSE;
         }
 

@@ -270,11 +270,11 @@ public partial class mob : atom_movable
             else
                 name = real_name;
             if (!Dm.eq(name, real_name))
-                alt_name = Dm.text(" (died as [])", real_name);
+                alt_name = " " + I18n.T(Tx.died_as, real_name);
         }
 
         object spanned = generate_messagepart(message);
-        object source = Dm.text("<span class='game'><span class='prefix'>DEAD:</span> <span class='name'>[]</span>[]", name, alt_name);
+        object source = Dm.text("<span class='game'><span class='prefix'>[]</span> <span class='name'>[]</span>[]", I18n.T(Tx.dead), name, alt_name);
         // tg: :155
         object rendered = Dm.text(" <span class='message'>[]</span></span>", emoji_parse(spanned));
         // tg: :156

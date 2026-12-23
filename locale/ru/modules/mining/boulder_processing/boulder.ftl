@@ -37,3 +37,5 @@ looks-weaker = выглядит слабее!
 text = { $a1 } { $a2 }
 # machine draft
 something-falls-out-of = Бум! Что-то выпадает из { CASE($a2, "gen") }!
+# machine draft
+crush-boulder-into-ore = Раздробить валун в руду

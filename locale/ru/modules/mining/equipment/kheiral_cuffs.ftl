@@ -24,3 +24,7 @@ at-the-ripe-age-of-your-cells = В зрелом возрасте { $a1 } { $a1 -
        *[few] лет
         [many] лет
     } ваши клетки не справляются с циклом митоза, позволяя пескам времени захлестнуть вас.
+# machine draft
+gps-activated = GPS включён
+# machine draft
+gps-de-activated = GPS выключен

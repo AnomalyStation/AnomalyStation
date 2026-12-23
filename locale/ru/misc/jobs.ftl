@@ -1665,3 +1665,7 @@ zombie = Зомби
     .ins = Зомби
     .pre = Зомби
     .gender = male
+# machine draft
+machine = Машина
+# machine draft
+no-id = Без ID

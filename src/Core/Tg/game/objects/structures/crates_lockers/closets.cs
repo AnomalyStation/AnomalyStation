@@ -405,18 +405,18 @@ public partial class obj_structure_closet : obj_structure
         {
             if (!Dm.truthy(welded))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(opened) ? "Close" : "Open";
-                context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? "Close" : "Open";
+                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(opened) ? I18n.T(Tx.close) : I18n.T(Tx.open);
+                context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? I18n.T(Tx.close) : I18n.T(Tx.open);
             }
             if (Dm.truthy(secure) && !Dm.truthy(broken))
             {
                 if (Dm.truthy(opened))
-                    context[SCREENTIP_CONTEXT_RMB] = "Close";
+                    context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.close);
                 else
                 {
-                    context[SCREENTIP_CONTEXT_RMB] = !Dm.truthy(locked) ? "Lock" : "Unlock";
+                    context[SCREENTIP_CONTEXT_RMB] = !Dm.truthy(locked) ? I18n.T(Tx.lock_2) : I18n.T(Tx.unlock_2);
                     if (Dm.truthy(locked))
-                        context[SCREENTIP_CONTEXT_LMB] = "Unlock";
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unlock_2);
                 }
             }
             screentip_change = true;
@@ -424,8 +424,8 @@ public partial class obj_structure_closet : obj_structure
 
         if (Dm.truthy(secure) && !Dm.truthy(opened) && held_item is obj_item_card_id)
         {
-            context[SCREENTIP_CONTEXT_LMB] = !Dm.truthy(locked) ? "Lock" : "Unlock";
-            context[SCREENTIP_CONTEXT_RMB] = !Dm.truthy(locked) ? "Lock" : "Unlock";
+            context[SCREENTIP_CONTEXT_LMB] = !Dm.truthy(locked) ? I18n.T(Tx.lock_2) : I18n.T(Tx.unlock_2);
+            context[SCREENTIP_CONTEXT_RMB] = !Dm.truthy(locked) ? I18n.T(Tx.lock_2) : I18n.T(Tx.unlock_2);
             screentip_change = true;
         }
 
@@ -433,19 +433,19 @@ public partial class obj_structure_closet : obj_structure
         {
             if (Dm.truthy(opened))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
                 screentip_change = true;
             }
             else
             {
                 if (!Dm.truthy(welded) && Dm.truthy(can_weld_shut))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Weld";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.weld);
                     screentip_change = true;
                 }
                 else if (Dm.truthy(welded))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Unweld";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld);
                     screentip_change = true;
                 }
             }
@@ -453,7 +453,7 @@ public partial class obj_structure_closet : obj_structure
 
         if ((held_item is obj_item) && Dm.eq(held_item.tool_behaviour, TOOL_WRENCH) && Dm.truthy(anchorable))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(anchored) ? "Unanchor" : "Anchor";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(anchored) ? I18n.T(Tx.unanchor) : I18n.T(Tx.anchor);
             screentip_change = true;
         }
 
@@ -463,7 +463,7 @@ public partial class obj_structure_closet : obj_structure
             {
                 if (!Dm.truthy(broken) && Dm.truthy(can_install_electronics) && held_item is obj_item_electronics_airlock)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Install Electronics";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_electronics);
                     screentip_change = true;
                 }
             }
@@ -471,18 +471,18 @@ public partial class obj_structure_closet : obj_structure
             {
                 if ((held_item is obj_item) && Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Remove Electronics";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_electronics);
                     screentip_change = true;
                 }
                 if (!Dm.truthy(card_reader_installed) && Dm.truthy(Dm.length(access_choices)) && !Dm.truthy(broken) && Dm.truthy(can_install_electronics) && held_item is obj_item_stock_parts_card_reader)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Install Reader";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_reader);
                     screentip_change = true;
                 }
             }
             if (Dm.truthy(card_reader_installed) && (held_item is obj_item) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Remove Reader";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_reader);
                 screentip_change = true;
             }
         }
@@ -491,19 +491,19 @@ public partial class obj_structure_closet : obj_structure
         {
             if (Dm.truthy(id_card) && IS_WRITING_UTENSIL(held_item))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Rename";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rename);
                 screentip_change = true;
             }
             if (Dm.truthy(secure) && Dm.truthy(card_reader_installed) && !Dm.truthy(broken))
             {
                 if (!Dm.truthy(access_locked) && (held_item is obj_item) && !(held_item.GetID() == null))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Change Access";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_access);
                     screentip_change = true;
                 }
                 if ((held_item is obj_item) && (held_item is obj_item) && Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] Access Panel", Dm.truthy(access_locked) ? "Unlock" : "Lock");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.access_panel_2, Dm.truthy(access_locked) ? "Unlock" : "Lock");
                     screentip_change = true;
                 }
             }
@@ -1556,7 +1556,7 @@ public partial class obj_structure_closet : obj_structure
         if (Dm.truthy(secure) && !Dm.truthy(broken))
         {
             visible_message(span_warning(I18n.T(Tx.sparks_fly_from, this)), blind_message: span_hear(I18n.T(Tx.you_hear_a_faint_electrical_spark)));
-            balloon_alert(user, "lock broken open");
+            balloon_alert(user, I18n.T(Tx.lock_broken_open));
             playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             broken = TRUE;
             locked = FALSE;

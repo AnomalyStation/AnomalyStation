@@ -223,7 +223,7 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
         if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)))
             return null;
         if (user != null)
-            balloon_alert(user, "target assessment circuits shorted");
+            balloon_alert(user, I18n.T(Tx.target_assessment_circuits_shorted));
 
         retrieve_emag_message();
         security_mode_flags = Dm.bitand(security_mode_flags, Dm.bitnot(SECBOT_DECLARE_ARRESTS));

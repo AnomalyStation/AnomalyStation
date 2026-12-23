@@ -26,3 +26,7 @@ deconstructing = разборка...
 too-hungry-to-workout = слишком голодны для тренировки!
 # machine draft
 your-hand-slips-causing-to-smash-you = Ваша рука соскальзывает, и { CAPITALIZE(CASE($a1, "nom")) } бьёт вас!
+# machine draft
+anchor = Закрепить
+# machine draft
+deconstruct = Разобрать

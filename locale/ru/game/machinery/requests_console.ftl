@@ -46,3 +46,5 @@ requests-console-2 = консоль заявок
     .gender = female
 # machine draft
 a-console-intended-to-send-requests-to = Консоль для отправки запросов в разные отделы станции.
+# machine draft
+announcement = Оповещение: { $a1 }

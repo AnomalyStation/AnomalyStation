@@ -6,3 +6,7 @@ panel = { $a1 } Panel
 restaurant-portal = restaurant portal
 a-robot-only-gate-into-the-wonders = A robot-only gate into the wonders of Space Station cuisine!
 used-to-indicate-a-place-to-sit = Used to indicate a place to sit for a robot tourist. I better be careful.
+unsecure = Unsecure
+secure = Secure
+deconstruct = Deconstruct
+change-venue = Change Venue

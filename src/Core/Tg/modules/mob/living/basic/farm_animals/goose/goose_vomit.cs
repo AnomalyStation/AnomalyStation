@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_goose_goose_vomit;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,13 +42,13 @@ public partial class datum_action_cooldown_mob_cooldown_goose_vomit : datum_acti
         if (!Dm.truthy(length(owner.contents)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "stomach empty!");
+                owner.balloon_alert(owner, I18n.T(Tx.stomach_empty));
             return FALSE;
         }
         if (!isliving(owner))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "you're not alive!");
+                owner.balloon_alert(owner, I18n.T(Tx.youre_not_alive));
             return FALSE;
         }
         return TRUE;

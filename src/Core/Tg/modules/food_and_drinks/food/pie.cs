@@ -45,7 +45,7 @@ public partial class obj_item_food_pie : obj_item_food
     public override async DmTask make_processable()
     {
         if (slice_type != null)
-            await AddElement(typeof(datum_element_processable), TOOL_KNIFE, slice_type, yield, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+            await AddElement(typeof(datum_element_processable), TOOL_KNIFE, slice_type, yield, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 

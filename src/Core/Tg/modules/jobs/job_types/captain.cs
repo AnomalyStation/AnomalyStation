@@ -19,7 +19,7 @@ public partial class datum_job_captain : datum_job
     // tg: code/modules/jobs/job_types/captain.dm:55
     public override object get_captaincy_announcement(mob_living captain = null)
     {
-        return Dm.text("Captain [] on deck!", captain.real_name);
+        return I18n.T(Tx.captain_on_deck, captain.real_name);
     }
 
     // tg: code/modules/jobs/job_types/captain.dm:58

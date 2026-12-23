@@ -9,3 +9,7 @@ color-too-dark = color too dark!
 set-color-to = set color to { $a1 }
 unset-color = unset color
 lock-broken = lock broken
+short-out-locking-mechanisms = Short Out Locking Mechanisms
+connect-usb-cable = Connect USB Cable
+remove-id-lock = Remove ID Lock
+lock-to-id = Lock To ID

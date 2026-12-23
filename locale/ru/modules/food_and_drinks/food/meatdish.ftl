@@ -16,3 +16,11 @@ text = { CASE($a1, "nom") }
     .ins = { CASE($a1, "ins") }
     .pre = { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
+# machine draft
+chop = Нарубить
+# machine draft
+cut = Разрезать
+# machine draft
+flatten = Раскатать
+# machine draft
+slice = Нарезать

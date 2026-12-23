@@ -4,3 +4,5 @@ signs = жестикулирует
 gurgles = булькает
 # BandaStation: code/modules/mob/living/carbon/human/human_helpers.dm
 unknown = Неизвестный
+# machine draft
+as = { $a1 } (под видом: { $a2 })

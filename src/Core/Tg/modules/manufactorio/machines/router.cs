@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_router;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_machinery_power_manufacturing_router : obj_machinery_po
         float to_toggle = get_dir(this, user);
         if (!Dm.@in(to_toggle, GLOB.cardinals))
         {
-            balloon_alert(user, "stand inline!");
+            balloon_alert(user, I18n.T(Tx.stand_inline));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.@in(to_toggle, disabled_dirs))
@@ -39,7 +40,7 @@ public partial class obj_machinery_power_manufacturing_router : obj_machinery_po
         else
             Dm.append(disabled_dirs, to_toggle);
         update_appearance(UPDATE_OVERLAYS);
-        balloon_alert(user, "toggled output");
+        balloon_alert(user, I18n.T(Tx.toggled_output));
         return ITEM_INTERACT_SUCCESS;
     }
 

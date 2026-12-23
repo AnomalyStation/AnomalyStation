@@ -7,20 +7,20 @@ obj-item-abductor-alien_omnitool = квиззандрический интерф
     .pre = квиззандрическом интерфейсере
     .gender = male
 # machine draft
-obj-item-abductor-gizmo = Научный инструмент
-    .gen = Научного инструмента
-    .dat = Научному инструменту
-    .acc = Научный инструмент
-    .ins = Научным инструментом
-    .pre = Научном инструменте
+obj-item-abductor-gizmo = научный инструмент
+    .gen = научного инструмента
+    .dat = научному инструменту
+    .acc = научный инструмент
+    .ins = научным инструментом
+    .pre = научном инструменте
     .gender = male
 # machine draft
-obj-item-abductor-mind_device = Ментальный интерфейсный прибор
-    .gen = Ментального интерфейсного прибора
-    .dat = Ментальному интерфейсному прибору
-    .acc = Ментальный интерфейсный прибор
-    .ins = Ментальным интерфейсным прибором
-    .pre = Ментальном интерфейсном приборе
+obj-item-abductor-mind_device = ментальный интерфейсный прибор
+    .gen = ментального интерфейсного прибора
+    .dat = ментальному интерфейсному прибору
+    .acc = ментальный интерфейсный прибор
+    .ins = ментальным интерфейсным прибором
+    .pre = ментальном интерфейсном приборе
     .gender = male
 # machine draft
 obj-item-abductor-silencer = глушитель похитителей
@@ -1157,12 +1157,12 @@ obj-item-bait_can-worm-premium = банка с червями делюкс
     .pre = банке с червями делюкс
     .gender = female
 # machine draft
-obj-item-balloon_mallet = Воздушный молот
-    .gen = Воздушного молота
-    .dat = Воздушному молоту
-    .acc = Воздушный молот
-    .ins = Воздушным молотом
-    .pre = Воздушном молоте
+obj-item-balloon_mallet = воздушный молот
+    .gen = воздушного молота
+    .dat = воздушному молоту
+    .acc = воздушный молот
+    .ins = воздушным молотом
+    .pre = воздушном молоте
     .gender = male
 # machine draft
 obj-item-bambostaff = бамбуковый посох
@@ -1319,12 +1319,12 @@ obj-item-bear_armor = груда медвежьей брони
     .pre = груде медвежьей брони
     .gender = female
 # machine draft
-obj-item-bee_smoker = Окуриватель пчёл
-    .gen = Окуривателя пчёл
-    .dat = Окуривателю пчёл
-    .acc = Окуриватель пчёл
-    .ins = Окуривателем пчёл
-    .pre = Окуривателе пчёл
+obj-item-bee_smoker = окуриватель пчёл
+    .gen = окуривателя пчёл
+    .dat = окуривателю пчёл
+    .acc = окуриватель пчёл
+    .ins = окуривателем пчёл
+    .pre = окуривателе пчёл
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/bike_horn.toml
 obj-item-bikehorn = велосипедный гудок
@@ -1335,20 +1335,20 @@ obj-item-bikehorn = велосипедный гудок
     .pre = велосипедном гудке
     .gender = male
 # machine draft
-obj-item-bikehorn-airhorn = Воздушный горн
-    .gen = Воздушного горна
-    .dat = Воздушному горну
-    .acc = Воздушный горн
-    .ins = Воздушным горном
-    .pre = Воздушном горне
+obj-item-bikehorn-airhorn = воздушный горн
+    .gen = воздушного горна
+    .dat = воздушному горну
+    .acc = воздушный горн
+    .ins = воздушным горном
+    .pre = воздушном горне
     .gender = male
 # machine draft
-obj-item-bikehorn-golden = Золотой велосипедный клаксон
-    .gen = Золотого велосипедного клаксона
-    .dat = Золотому велосипедному клаксону
-    .acc = Золотой велосипедный клаксон
-    .ins = Золотым велосипедным клаксоном
-    .pre = Золотом велосипедном клаксоне
+obj-item-bikehorn-golden = золотой велосипедный клаксон
+    .gen = золотого велосипедного клаксона
+    .dat = золотому велосипедному клаксону
+    .acc = золотой велосипедный клаксон
+    .ins = золотым велосипедным клаксоном
+    .pre = золотом велосипедном клаксоне
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/Rubber_Ducky.toml
 obj-item-bikehorn-rubberducky = резиновая уточка
@@ -1655,12 +1655,12 @@ obj-item-bombcore-miniature = малое ядро бомбы
     .pre = малом ядре бомбы
     .gender = neuter
 # machine draft
-obj-item-bombcore-miniature-pizza = Пицца-бомба
-    .gen = Пицца-бомбы
-    .dat = Пицца-бомбе
-    .acc = Пицца-бомбу
-    .ins = Пицца-бомбой
-    .pre = Пицца-бомбе
+obj-item-bombcore-miniature-pizza = пицца-бомба
+    .gen = пицца-бомбы
+    .dat = пицца-бомбе
+    .acc = пицца-бомбу
+    .ins = пицца-бомбой
+    .pre = пицца-бомбе
     .gender = female
 # machine draft
 obj-item-bombcore-syndicate = сверхстабильная боевая часть бомбы Донк Ко.
@@ -1896,36 +1896,36 @@ obj-item-bounty_voucher-stationwide = общестанционный вауче�
     .pre = общестанционном ваучере на награду
     .gender = male
 # machine draft
-obj-item-bouquet = Смешанный букет
-    .gen = Смешанного букета
-    .dat = Смешанному букету
-    .acc = Смешанный букет
-    .ins = Смешанным букетом
-    .pre = Смешанном букете
+obj-item-bouquet = смешанный букет
+    .gen = смешанного букета
+    .dat = смешанному букету
+    .acc = смешанный букет
+    .ins = смешанным букетом
+    .pre = смешанном букете
     .gender = male
 # machine draft
-obj-item-bouquet-poppy = Букет маков
-    .gen = Букета маков
-    .dat = Букету маков
-    .acc = Букет маков
-    .ins = Букетом маков
-    .pre = Букете маков
+obj-item-bouquet-poppy = букет маков
+    .gen = букета маков
+    .dat = букету маков
+    .acc = букет маков
+    .ins = букетом маков
+    .pre = букете маков
     .gender = male
 # machine draft
-obj-item-bouquet-rose = Букет роз
-    .gen = Букета роз
-    .dat = Букету роз
-    .acc = Букет роз
-    .ins = Букетом роз
-    .pre = Букете роз
+obj-item-bouquet-rose = букет роз
+    .gen = букета роз
+    .dat = букету роз
+    .acc = букет роз
+    .ins = букетом роз
+    .pre = букете роз
     .gender = male
 # machine draft
-obj-item-bouquet-sunflower = Букет подсолнухов
-    .gen = Букета подсолнухов
-    .dat = Букету подсолнухов
-    .acc = Букет подсолнухов
-    .ins = Букетом подсолнухов
-    .pre = Букете подсолнухов
+obj-item-bouquet-sunflower = букет подсолнухов
+    .gen = букета подсолнухов
+    .dat = букету подсолнухов
+    .acc = букет подсолнухов
+    .ins = букетом подсолнухов
+    .pre = букете подсолнухов
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/boxcutter.toml
 obj-item-boxcutter = канцелярский нож
@@ -1986,20 +1986,20 @@ obj-item-brass_spear = тусклое латунное копьё
     .pre = тусклом латунном копье
     .gender = neuter
 # machine draft
-obj-item-broadcast_camera = Вещательная камера
-    .gen = Вещательной камеры
-    .dat = Вещательной камере
-    .acc = Вещательную камеру
-    .ins = Вещательной камерой
-    .pre = Вещательной камере
+obj-item-broadcast_camera = вещательная камера
+    .gen = вещательной камеры
+    .dat = вещательной камере
+    .acc = вещательную камеру
+    .ins = вещательной камерой
+    .pre = вещательной камере
     .gender = female
 # machine draft
-obj-item-broadcast_camera-film_studio = Вещательная камера
-    .gen = Вещательной камеры
-    .dat = Вещательной камере
-    .acc = Вещательную камеру
-    .ins = Вещательной камерой
-    .pre = Вещательной камере
+obj-item-broadcast_camera-film_studio = вещательная камера
+    .gen = вещательной камеры
+    .dat = вещательной камере
+    .acc = вещательную камеру
+    .ins = вещательной камерой
+    .pre = вещательной камере
     .gender = female
 # machine draft
 obj-item-broadcast_camera-siren_pirates = камера для прямых трансляций
@@ -2106,12 +2106,12 @@ obj-item-camera-siliconcam-robot_camera = фотокамера киборга
     .pre = фотокамере киборга
     .gender = female
 # machine draft
-obj-item-camera-spooky = Камера-обскура
-    .gen = Камеры-обскуры
-    .dat = Камере-обскуре
-    .acc = Камеру-обскуру
-    .ins = Камерой-обскурой
-    .pre = Камере-обскуре
+obj-item-camera-spooky = камера-обскура
+    .gen = камеры-обскуры
+    .dat = камере-обскуре
+    .acc = камеру-обскуру
+    .ins = камерой-обскурой
+    .pre = камере-обскуре
     .gender = female
 # machine draft
 obj-item-camera-timefreeze = камера с сепией
@@ -2258,12 +2258,12 @@ obj-item-cardpack-series_one = упаковка торговых карт: Се�
     .pre = упаковке торговых карт: Серия 1
     .gender = female
 # machine draft
-obj-item-carpenter_hammer = Плотницкий молоток
-    .gen = Плотницкого молотка
-    .dat = Плотницкому молотку
-    .acc = Плотницкий молоток
-    .ins = Плотницким молотком
-    .pre = Плотницком молотке
+obj-item-carpenter_hammer = плотницкий молоток
+    .gen = плотницкого молотка
+    .dat = плотницкому молотку
+    .acc = плотницкий молоток
+    .ins = плотницким молотком
+    .pre = плотницком молотке
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/cautery.toml
 obj-item-cautery = прижигатель
@@ -2298,12 +2298,12 @@ obj-item-cautery-cruel = свирепый прижигатель
     .pre = свирепом прижигателе
     .gender = male
 # machine draft
-obj-item-cautery-prt = Инструмент ремонта обшивки
-    .gen = Инструмента ремонта обшивки
-    .dat = Инструменту ремонта обшивки
-    .acc = Инструмент ремонта обшивки
-    .ins = Инструментом ремонта обшивки
-    .pre = Инструменте ремонта обшивки
+obj-item-cautery-prt = инструмент ремонта обшивки
+    .gen = инструмента ремонта обшивки
+    .dat = инструменту ремонта обшивки
+    .acc = инструмент ремонта обшивки
+    .ins = инструментом ремонта обшивки
+    .pre = инструменте ремонта обшивки
     .gender = male
 # machine draft
 obj-item-ceremonial_blade = церемониальный клинок
@@ -2324,12 +2324,12 @@ obj-item-chainsaw-doomslayer = ВЕЛИКИЙ КОММУНИКАТОР
     .pre = ВЕЛИКОМ КОММУНИКАТОРЕ
     .gender = male
 # machine draft
-obj-item-chainsaw-dual = Копьё-бензопила с двумя лезвиями
-    .gen = Копья-бензопилы с двумя лезвиями
-    .dat = Копью-бензопиле с двумя лезвиями
-    .acc = Копьё-бензопилу с двумя лезвиями
-    .ins = Копьём-бензопилой с двумя лезвиями
-    .pre = Копье-бензопиле с двумя лезвиями
+obj-item-chainsaw-dual = копьё-бензопила с двумя лезвиями
+    .gen = копья-бензопилы с двумя лезвиями
+    .dat = копью-бензопиле с двумя лезвиями
+    .acc = копьё-бензопилу с двумя лезвиями
+    .ins = копьём-бензопилой с двумя лезвиями
+    .pre = копье-бензопиле с двумя лезвиями
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/chair.toml
 obj-item-chair = стул
@@ -2576,12 +2576,12 @@ obj-item-cigarette-pipe-cobpipe = трубка из кукурузного по�
     .pre = трубке из кукурузного початка
     .gender = female
 # machine draft
-obj-item-cigarette-pipe-crackpipe = Стеклянная трубка
-    .gen = Стеклянной трубки
-    .dat = Стеклянной трубке
-    .acc = Стеклянную трубку
-    .ins = Стеклянной трубкой
-    .pre = Стеклянной трубке
+obj-item-cigarette-pipe-crackpipe = стеклянная трубка
+    .gen = стеклянной трубки
+    .dat = стеклянной трубке
+    .acc = стеклянную трубку
+    .ins = стеклянной трубкой
+    .pre = стеклянной трубке
     .gender = female
 # machine draft
 obj-item-cigarette-rollie = самокрутка
@@ -2616,12 +2616,12 @@ obj-item-cigbutt-greycigbutt = окурок
     .pre = окурке
     .gender = male
 # machine draft
-obj-item-cigbutt-roach = Таракан
-    .gen = Таракана
-    .dat = Таракану
-    .acc = Таракана
-    .ins = Тараканом
-    .pre = Таракане
+obj-item-cigbutt-roach = таракан
+    .gen = таракана
+    .dat = таракану
+    .acc = таракана
+    .ins = тараканом
+    .pre = таракане
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/circular_saw.toml
 obj-item-circular_saw = циркулярная пила
@@ -3116,12 +3116,12 @@ obj-item-crowbar-power-syndicate = челюсти смерти
     .pre = челюстях смерти
     .gender = plural
 # machine draft
-obj-item-crowbar-red-caravan = Экспериментальный лом
-    .gen = Экспериментального лома
-    .dat = Экспериментальному лому
-    .acc = Экспериментальный лом
-    .ins = Экспериментальным ломом
-    .pre = Экспериментальном ломе
+obj-item-crowbar-red-caravan = экспериментальный лом
+    .gen = экспериментального лома
+    .dat = экспериментальному лому
+    .acc = экспериментальный лом
+    .ins = экспериментальным ломом
+    .pre = экспериментальном ломе
     .gender = male
 # machine draft
 obj-item-crusher_trophy = хвостовой шип
@@ -3654,12 +3654,12 @@ obj-item-documents-syndicate-red = красные секретные докум�
     .pre = красных секретных документах
     .gender = plural
 # machine draft
-obj-item-dog_bone = Огромная собачья кость
-    .gen = Огромной собачьей кости
-    .dat = Огромной собачьей кости
-    .acc = Огромную собачью кость
-    .ins = Огромной собачьей костью
-    .pre = Огромной собачьей кости
+obj-item-dog_bone = огромная собачья кость
+    .gen = огромной собачьей кости
+    .dat = огромной собачьей кости
+    .acc = огромную собачью кость
+    .ins = огромной собачьей костью
+    .pre = огромной собачьей кости
     .gender = female
 # machine draft
 obj-item-door_remote = управляющая палочка
@@ -3758,12 +3758,12 @@ obj-item-dragons_blood = бутылка драконьей крови
     .pre = бутылке драконьей крови
     .gender = female
 # machine draft
-obj-item-drake_remains = Останки дракона
-    .gen = Останков дракона
-    .dat = Останкам дракона
-    .acc = Останки дракона
-    .ins = Останками дракона
-    .pre = Останках дракона
+obj-item-drake_remains = останки дракона
+    .gen = останков дракона
+    .dat = останкам дракона
+    .acc = останки дракона
+    .ins = останками дракона
+    .pre = останках дракона
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/double-bladed_energy_sword.toml
 obj-item-dualsaber = двухклинковый энергетический меч
@@ -4048,12 +4048,12 @@ obj-item-encryptionkey-ai_with_binary = ключ шифрования ИИ
     .pre = ключе шифрования ИИ
     .gender = male
 # machine draft
-obj-item-encryptionkey-binary = Ключ бинарного переводчика
-    .gen = Ключа бинарного переводчика
-    .dat = Ключу бинарного переводчика
-    .acc = Ключ бинарного переводчика
-    .ins = Ключом бинарного переводчика
-    .pre = Ключе бинарного переводчика
+obj-item-encryptionkey-binary = ключ бинарного переводчика
+    .gen = ключа бинарного переводчика
+    .dat = ключу бинарного переводчика
+    .acc = ключ бинарного переводчика
+    .ins = ключом бинарного переводчика
+    .pre = ключе бинарного переводчика
     .gender = male
 # machine draft
 obj-item-encryptionkey-heads-captain = ключ шифрования капитана
@@ -4274,12 +4274,12 @@ obj-item-experi_scanner = экспери-сканнер
     .pre = экспери-сканнере
     .gender = male
 # machine draft
-obj-item-extendohand = Удлиняющая рука
-    .gen = Удлиняющей руки
-    .dat = Удлиняющей руке
-    .acc = Удлиняющую руку
-    .ins = Удлиняющей рукой
-    .pre = Удлиняющей руке
+obj-item-extendohand = удлиняющая рука
+    .gen = удлиняющей руки
+    .dat = удлиняющей руке
+    .acc = удлиняющую руку
+    .ins = удлиняющей рукой
+    .pre = удлиняющей руке
     .gender = female
 # machine draft
 obj-item-extendohand-acme = рука-удлинитель АКМЕ
@@ -4468,12 +4468,12 @@ obj-item-fakeartefact = дорогая подделка
     .pre = дорогой подделке
     .gender = female
 # machine draft
-obj-item-feather = Перо
-    .gen = Пера
-    .dat = Перу
-    .acc = Перо
-    .ins = Пером
-    .pre = Пере
+obj-item-feather = перо
+    .gen = пера
+    .dat = перу
+    .acc = перо
+    .ins = пером
+    .pre = пере
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/fire_axe.toml
 obj-item-fireaxe = пожарный топор
@@ -4760,12 +4760,12 @@ obj-item-fishing_line-auto_reel = автоматическая катушка д
     .pre = автоматической катушке для лески
     .gender = female
 # machine draft
-obj-item-fishing_line-bluespace = Блюспейс-леска
-    .gen = Блюспейс-лески
-    .dat = Блюспейс-леске
-    .acc = Блюспейс-леску
-    .ins = Блюспейс-леской
-    .pre = Блюспейс-леске
+obj-item-fishing_line-bluespace = блюспейс-леска
+    .gen = блюспейс-лески
+    .dat = блюспейс-леске
+    .acc = блюспейс-леску
+    .ins = блюспейс-леской
+    .pre = блюспейс-леске
     .gender = female
 # machine draft
 obj-item-fishing_line-bouncy = катушка гибкой рыболовной лески
@@ -4911,12 +4911,12 @@ obj-item-fishing_rod = удочка
     .ins = удочкой
     .pre = удочке
 # machine draft
-obj-item-fishing_rod-bone = Костяная удочка
-    .gen = Костяной удочки
-    .dat = Костяной удочке
-    .acc = Костяную удочку
-    .ins = Костяной удочкой
-    .pre = Костяной удочке
+obj-item-fishing_rod-bone = костяная удочка
+    .gen = костяной удочки
+    .dat = костяной удочке
+    .acc = костяную удочку
+    .ins = костяной удочкой
+    .pre = костяной удочке
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/material_fishing_rod.toml
 obj-item-fishing_rod-material = удочка из материала
@@ -5089,20 +5089,20 @@ obj-item-flashlight-lamp = настольная лампа
     .pre = настольной лампе
     .gender = female
 # machine draft
-obj-item-flashlight-lamp-bananalamp = Банановая лампа
-    .gen = Банановой лампы
-    .dat = Банановой лампе
-    .acc = Банановую лампу
-    .ins = Банановой лампой
-    .pre = Банановой лампе
+obj-item-flashlight-lamp-bananalamp = банановая лампа
+    .gen = банановой лампы
+    .dat = банановой лампе
+    .acc = банановую лампу
+    .ins = банановой лампой
+    .pre = банановой лампе
     .gender = female
 # machine draft
-obj-item-flashlight-lamp-space_bubble = Космическая печь
-    .gen = Космической печи
-    .dat = Космической печи
-    .acc = Космическую печь
-    .ins = Космической печью
-    .pre = Космической печи
+obj-item-flashlight-lamp-space_bubble = космическая печь
+    .gen = космической печи
+    .dat = космической печи
+    .acc = космическую печь
+    .ins = космической печью
+    .pre = космической печи
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/lantern.toml
 obj-item-flashlight-lantern = фонарь
@@ -5129,12 +5129,12 @@ obj-item-flashlight-lantern-heretic = горящий фонарь
     .pre = горящем фонаре
     .gender = male
 # machine draft
-obj-item-flashlight-lantern-jade = Нефритовый фонарь
-    .gen = Нефритового фонаря
-    .dat = Нефритовому фонарю
-    .acc = Нефритовый фонарь
-    .ins = Нефритовым фонарём
-    .pre = Нефритовом фонаре
+obj-item-flashlight-lantern-jade = нефритовый фонарь
+    .gen = нефритового фонаря
+    .dat = нефритовому фонарю
+    .acc = нефритовый фонарь
+    .ins = нефритовым фонарём
+    .pre = нефритовом фонаре
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/suspicious_lantern.toml
 obj-item-flashlight-lantern-syndicate = подозрительный фонарь
@@ -5217,12 +5217,12 @@ obj-item-flatpack-shuttle_engine = маршевый двигатель шатт�
     .pre = маршевом двигателе шаттла
     .gender = male
 # machine draft
-obj-item-flesh_shears = Преобразователь плоти
-    .gen = Преобразователя плоти
-    .dat = Преобразователю плоти
-    .acc = Преобразователь плоти
-    .ins = Преобразователем плоти
-    .pre = Преобразователе плоти
+obj-item-flesh_shears = преобразователь плоти
+    .gen = преобразователя плоти
+    .dat = преобразователю плоти
+    .acc = преобразователь плоти
+    .ins = преобразователем плоти
+    .pre = преобразователе плоти
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/compact_radio_navigation_gigabeacon.toml
 obj-item-folded_navigation_gigabeacon = компактный радионавигационный гигамаячок
@@ -5331,12 +5331,12 @@ obj-item-freeze_cube = морозильный куб
     .pre = морозильном кубе
     .gender = male
 # machine draft
-obj-item-frog_contract = Лягушачий контракт
-    .gen = Лягушачьего контракта
-    .dat = Лягушачьему контракту
-    .acc = Лягушачий контракт
-    .ins = Лягушачьим контрактом
-    .pre = Лягушачьем контракте
+obj-item-frog_contract = лягушачий контракт
+    .gen = лягушачьего контракта
+    .dat = лягушачьему контракту
+    .acc = лягушачий контракт
+    .ins = лягушачьим контрактом
+    .pre = лягушачьем контракте
     .gender = male
 # machine draft
 obj-item-frog_statue = статуя лягушки
@@ -5347,28 +5347,28 @@ obj-item-frog_statue = статуя лягушки
     .pre = статуе лягушки
     .gender = female
 # machine draft
-obj-item-fuel_pellet = Стандартная топливная гранула
-    .gen = Стандартной топливной гранулы
-    .dat = Стандартной топливной грануле
-    .acc = Стандартную топливную гранулу
-    .ins = Стандартной топливной гранулой
-    .pre = Стандартной топливной грануле
+obj-item-fuel_pellet = стандартная топливная гранула
+    .gen = стандартной топливной гранулы
+    .dat = стандартной топливной грануле
+    .acc = стандартную топливную гранулу
+    .ins = стандартной топливной гранулой
+    .pre = стандартной топливной грануле
     .gender = female
 # machine draft
-obj-item-fuel_pellet-advanced = Улучшенная топливная гранула
-    .gen = Улучшенной топливной гранулы
-    .dat = Улучшенной топливной грануле
-    .acc = Улучшенную топливную гранулу
-    .ins = Улучшенной топливной гранулой
-    .pre = Улучшенной топливной грануле
+obj-item-fuel_pellet-advanced = улучшенная топливная гранула
+    .gen = улучшенной топливной гранулы
+    .dat = улучшенной топливной грануле
+    .acc = улучшенную топливную гранулу
+    .ins = улучшенной топливной гранулой
+    .pre = улучшенной топливной грануле
     .gender = female
 # machine draft
-obj-item-fuel_pellet-exotic = Экзотическая топливная гранула
-    .gen = Экзотической топливной гранулы
-    .dat = Экзотической топливной грануле
-    .acc = Экзотическую топливную гранулу
-    .ins = Экзотической топливной гранулой
-    .pre = Экзотической топливной грануле
+obj-item-fuel_pellet-exotic = экзотическая топливная гранула
+    .gen = экзотической топливной гранулы
+    .dat = экзотической топливной грануле
+    .acc = экзотическую топливную гранулу
+    .ins = экзотической топливной гранулой
+    .pre = экзотической топливной грануле
     .gender = female
 # machine draft
 obj-item-fugu_gland = железа вумборианской фугу
@@ -5581,12 +5581,12 @@ obj-item-grapple_gun = крюкомёт
     .pre = крюкомёте
     .gender = male
 # machine draft
-obj-item-greentext = Гринтекст
-    .gen = Гринтекста
-    .dat = Гринтексту
-    .acc = Гринтекст
-    .ins = Гринтекстом
-    .pre = Гринтексте
+obj-item-greentext = гринтекст
+    .gen = гринтекста
+    .dat = гринтексту
+    .acc = гринтекст
+    .ins = гринтекстом
+    .pre = гринтексте
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/banana_peel.toml
 obj-item-grown-bananapeel = банановая кожура
@@ -5781,12 +5781,12 @@ obj-item-gun_maintenance_supplies = набор для обслуживания �
     .pre = наборе для обслуживания оружия
     .gender = male
 # machine draft
-obj-item-gun_maintenance_supplies-makeshift = Самодельный набор для ухода за оружием
-    .gen = Самодельного набора для ухода за оружием
-    .dat = Самодельному набору для ухода за оружием
-    .acc = Самодельный набор для ухода за оружием
-    .ins = Самодельным набором для ухода за оружием
-    .pre = Самодельном наборе для ухода за оружием
+obj-item-gun_maintenance_supplies-makeshift = самодельный набор для ухода за оружием
+    .gen = самодельного набора для ухода за оружием
+    .dat = самодельному набору для ухода за оружием
+    .acc = самодельный набор для ухода за оружием
+    .ins = самодельным набором для ухода за оружием
+    .pre = самодельном наборе для ухода за оружием
     .gender = male
 # machine draft
 obj-item-hallucinated = мираж
@@ -5921,12 +5921,12 @@ obj-item-hardened_spike = шип биомассы
     .pre = шипе биомассы
     .gender = male
 # machine draft
-obj-item-hardened_spike-chem = Хим-шип
-    .gen = Хим-шипа
-    .dat = Хим-шипу
-    .acc = Хим-шип
-    .ins = Хим-шипом
-    .pre = Хим-шипе
+obj-item-hardened_spike-chem = хим-шип
+    .gen = хим-шипа
+    .dat = хим-шипу
+    .acc = хим-шип
+    .ins = хим-шипом
+    .pre = хим-шипе
     .gender = male
 # machine draft
 obj-item-harmalarm = инструмент предотвращения звукового вреда
@@ -6135,12 +6135,12 @@ obj-item-hierophant_club = дубина иерофанта
     .pre = дубине иерофанта
     .gender = female
 # machine draft
-obj-item-highfrequencyblade = Высокочастотный клинок
-    .gen = Высокочастотного клинка
-    .dat = Высокочастотному клинку
-    .acc = Высокочастотный клинок
-    .ins = Высокочастотным клинком
-    .pre = Высокочастотном клинке
+obj-item-highfrequencyblade = высокочастотный клинок
+    .gen = высокочастотного клинка
+    .dat = высокочастотному клинку
+    .acc = высокочастотный клинок
+    .ins = высокочастотным клинком
+    .pre = высокочастотном клинке
     .gender = male
 # machine draft
 obj-item-hilbertshotel = Отель Гильберта
@@ -6401,12 +6401,12 @@ obj-item-implant-exile-noteleport = имплант антителепортац�
     .pre = импланте антителепортации
     .gender = male
 # machine draft
-obj-item-implant-explosive = Имплант микробомбы
-    .gen = Импланта микробомбы
-    .dat = Импланту микробомбы
-    .acc = Имплант микробомбы
-    .ins = Имплантом микробомбы
-    .pre = Импланте микробомбы
+obj-item-implant-explosive = имплант микробомбы
+    .gen = импланта микробомбы
+    .dat = импланту микробомбы
+    .acc = имплант микробомбы
+    .ins = имплантом микробомбы
+    .pre = импланте микробомбы
     .gender = male
 # machine draft
 obj-item-implant-explosive-battle_royale = имплант «Королевская битва»
@@ -6425,28 +6425,28 @@ obj-item-implant-explosive-deathmatch = имплант микробомбы дл
     .pre = импланте микробомбы для детматча
     .gender = male
 # machine draft
-obj-item-implant-explosive-deniability = Имплант тактического отрицания причастности
-    .gen = Импланта тактического отрицания причастности
-    .dat = Импланту тактического отрицания причастности
-    .acc = Имплант тактического отрицания причастности
-    .ins = Имплантом тактического отрицания причастности
-    .pre = Импланте тактического отрицания причастности
+obj-item-implant-explosive-deniability = имплант тактического отрицания причастности
+    .gen = импланта тактического отрицания причастности
+    .dat = импланту тактического отрицания причастности
+    .acc = имплант тактического отрицания причастности
+    .ins = имплантом тактического отрицания причастности
+    .pre = импланте тактического отрицания причастности
     .gender = male
 # machine draft
-obj-item-implant-explosive-macro = Имплант макробомбы
-    .gen = Импланта макробомбы
-    .dat = Импланту макробомбы
-    .acc = Имплант макробомбы
-    .ins = Имплантом макробомбы
-    .pre = Импланте макробомбы
+obj-item-implant-explosive-macro = имплант макробомбы
+    .gen = импланта макробомбы
+    .dat = импланту макробомбы
+    .acc = имплант макробомбы
+    .ins = имплантом макробомбы
+    .pre = импланте макробомбы
     .gender = male
 # machine draft
-obj-item-implant-freedom = Имплант свободы
-    .gen = Импланта свободы
-    .dat = Импланту свободы
-    .acc = Имплант свободы
-    .ins = Имплантом свободы
-    .pre = Импланте свободы
+obj-item-implant-freedom = имплант свободы
+    .gen = импланта свободы
+    .dat = импланту свободы
+    .acc = имплант свободы
+    .ins = имплантом свободы
+    .pre = импланте свободы
     .gender = male
 # machine draft
 obj-item-implant-kaza_ruk = имплант Каза Рук
@@ -6537,12 +6537,12 @@ obj-item-implant-stealth = имплант S3
     .pre = импланте S3
     .gender = male
 # machine draft
-obj-item-implant-storage = Имплант хранилища
-    .gen = Импланта хранилища
-    .dat = Импланту хранилища
-    .acc = Имплант хранилища
-    .ins = Имплантом хранилища
-    .pre = Импланте хранилища
+obj-item-implant-storage = имплант хранилища
+    .gen = импланта хранилища
+    .dat = импланту хранилища
+    .acc = имплант хранилища
+    .ins = имплантом хранилища
+    .pre = импланте хранилища
     .gender = male
 # machine draft
 obj-item-implant-tacmap = имплант тактической карты
@@ -6577,12 +6577,12 @@ obj-item-implant-tracking-c38 = имплант ТРАК
     .pre = импланте ТРАК
     .gender = male
 # machine draft
-obj-item-implant-uplink = Имплант аплинка
-    .gen = Импланта аплинка
-    .dat = Импланту аплинка
-    .acc = Имплант аплинка
-    .ins = Имплантом аплинка
-    .pre = Импланте аплинка
+obj-item-implant-uplink = имплант аплинка
+    .gen = импланта аплинка
+    .dat = импланту аплинка
+    .acc = имплант аплинка
+    .ins = имплантом аплинка
+    .pre = импланте аплинка
     .gender = male
 # machine draft
 obj-item-implant-weapons_auth = имплант авторизации огнестрельного оружия
@@ -7017,20 +7017,20 @@ obj-item-instrument = обычный музыкальный инструмент
     .pre = обычном музыкальном инструменте
     .gender = male
 # machine draft
-obj-item-instrument-accordion = Аккордеон
-    .gen = Аккордеона
-    .dat = Аккордеону
-    .acc = Аккордеон
-    .ins = Аккордеоном
-    .pre = Аккордеоне
+obj-item-instrument-accordion = аккордеон
+    .gen = аккордеона
+    .dat = аккордеону
+    .acc = аккордеон
+    .ins = аккордеоном
+    .pre = аккордеоне
     .gender = male
 # machine draft
-obj-item-instrument-banjo = Банджо
-    .gen = Банджо
-    .dat = Банджо
-    .acc = Банджо
-    .ins = Банджо
-    .pre = Банджо
+obj-item-instrument-banjo = банджо
+    .gen = банджо
+    .dat = банджо
+    .acc = банджо
+    .ins = банджо
+    .pre = банджо
     .gender = neuter
 # machine draft
 obj-item-instrument-bikehorn = позолоченный велосипедный гудок
@@ -7041,44 +7041,44 @@ obj-item-instrument-bikehorn = позолоченный велосипедный
     .pre = позолоченном велосипедном гудке
     .gender = male
 # machine draft
-obj-item-instrument-bilehorn = Желчный горн
-    .gen = Желчного горна
-    .dat = Желчному горну
-    .acc = Желчный горн
-    .ins = Желчным горном
-    .pre = Желчном горне
+obj-item-instrument-bilehorn = желчный горн
+    .gen = желчного горна
+    .dat = желчному горну
+    .acc = желчный горн
+    .ins = желчным горном
+    .pre = желчном горне
     .gender = male
 # machine draft
-obj-item-instrument-eguitar = Электрогитара
-    .gen = Электрогитары
-    .dat = Электрогитаре
-    .acc = Электрогитару
-    .ins = Электрогитарой
-    .pre = Электрогитаре
+obj-item-instrument-eguitar = электрогитара
+    .gen = электрогитары
+    .dat = электрогитаре
+    .acc = электрогитару
+    .ins = электрогитарой
+    .pre = электрогитаре
     .gender = female
 # machine draft
-obj-item-instrument-glockenspiel = Глокеншпиль
-    .gen = Глокеншпиля
-    .dat = Глокеншпилю
-    .acc = Глокеншпиль
-    .ins = Глокеншпилем
-    .pre = Глокеншпиле
+obj-item-instrument-glockenspiel = глокеншпиль
+    .gen = глокеншпиля
+    .dat = глокеншпилю
+    .acc = глокеншпиль
+    .ins = глокеншпилем
+    .pre = глокеншпиле
     .gender = male
 # machine draft
-obj-item-instrument-guitar = Гитара
-    .gen = Гитары
-    .dat = Гитаре
-    .acc = Гитару
-    .ins = Гитарой
-    .pre = Гитаре
+obj-item-instrument-guitar = гитара
+    .gen = гитары
+    .dat = гитаре
+    .acc = гитару
+    .ins = гитарой
+    .pre = гитаре
     .gender = female
 # machine draft
-obj-item-instrument-harmonica = Губная гармоника
-    .gen = Губной гармоники
-    .dat = Губной гармонике
-    .acc = Губную гармонику
-    .ins = Губной гармоникой
-    .pre = Губной гармонике
+obj-item-instrument-harmonica = губная гармоника
+    .gen = губной гармоники
+    .dat = губной гармонике
+    .acc = губную гармонику
+    .ins = губной гармоникой
+    .pre = губной гармонике
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/musical_moth.toml
 obj-item-instrument-musicalmoth = музыкальная моль
@@ -7113,20 +7113,20 @@ obj-item-instrument-piano_synth-headphones-spacepods = наушники-вкла
     .pre = наушниках-вкладышах Нанотрейзен
     .gender = male
 # machine draft
-obj-item-instrument-recorder = Блокфлейта
-    .gen = Блокфлейты
-    .dat = Блокфлейте
-    .acc = Блокфлейту
-    .ins = Блокфлейтой
-    .pre = Блокфлейте
+obj-item-instrument-recorder = блокфлейта
+    .gen = блокфлейты
+    .dat = блокфлейте
+    .acc = блокфлейту
+    .ins = блокфлейтой
+    .pre = блокфлейте
     .gender = female
 # machine draft
-obj-item-instrument-saxophone = Саксофон
-    .gen = Саксофона
-    .dat = Саксофону
-    .acc = Саксофон
-    .ins = Саксофоном
-    .pre = Саксофоне
+obj-item-instrument-saxophone = саксофон
+    .gen = саксофона
+    .dat = саксофону
+    .acc = саксофон
+    .ins = саксофоном
+    .pre = саксофоне
     .gender = male
 # machine draft
 obj-item-instrument-saxophone-spectral = призрачный саксофон
@@ -7205,12 +7205,12 @@ obj-item-jammer = радиоглушилка
     .pre = радиоглушилке
     .gender = female
 # machine draft
-obj-item-jammer-makeshift = Самодельный радиоглушитель
-    .gen = Самодельного радиоглушителя
-    .dat = Самодельному радиоглушителю
-    .acc = Самодельный радиоглушитель
-    .ins = Самодельным радиоглушителем
-    .pre = Самодельном радиоглушителе
+obj-item-jammer-makeshift = самодельный радиоглушитель
+    .gen = самодельного радиоглушителя
+    .dat = самодельному радиоглушителю
+    .acc = самодельный радиоглушитель
+    .ins = самодельным радиоглушителем
+    .pre = самодельном радиоглушителе
     .gender = male
 # machine draft
 obj-item-janicart_upgrade = базовое улучшение
@@ -7237,12 +7237,12 @@ obj-item-janicart_upgrade-vacuum = пылесос для тележки убор
     .pre = пылесосе для тележки уборщика
     .gender = male
 # machine draft
-obj-item-katana = Катана
-    .gen = Катаны
-    .dat = Катане
-    .acc = Катану
-    .ins = Катаной
-    .pre = Катане
+obj-item-katana = катана
+    .gen = катаны
+    .dat = катане
+    .acc = катану
+    .ins = катаной
+    .pre = катане
     .gender = female
 # machine draft
 obj-item-key = ключ
@@ -7277,12 +7277,12 @@ obj-item-key-golfcart = ключ от гольфкара
     .pre = ключе от гольфкара
     .gender = male
 # machine draft
-obj-item-key-lasso = Костяное лассо
-    .gen = Костяного лассо
-    .dat = Костяному лассо
-    .acc = Костяное лассо
-    .ins = Костяным лассо
-    .pre = Костяном лассо
+obj-item-key-lasso = костяное лассо
+    .gen = костяного лассо
+    .dat = костяному лассо
+    .acc = костяное лассо
+    .ins = костяным лассо
+    .pre = костяном лассо
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/Keyboard_Shell.toml
 obj-item-keyboard_shell = оболочка клавиатуры
@@ -7698,12 +7698,12 @@ obj-item-knife-combat = боевой нож
     .pre = боевом ноже
     .gender = male
 # machine draft
-obj-item-knife-combat-bone = Костяной кинжал
-    .gen = Костяного кинжала
-    .dat = Костяному кинжалу
-    .acc = Костяной кинжал
-    .ins = Костяным кинжалом
-    .pre = Костяном кинжале
+obj-item-knife-combat-bone = костяной кинжал
+    .gen = костяного кинжала
+    .dat = костяному кинжалу
+    .acc = костяной кинжал
+    .ins = костяным кинжалом
+    .pre = костяном кинжале
     .gender = male
 # machine draft
 obj-item-knife-combat-cyborg = нож киборга
@@ -7866,12 +7866,12 @@ obj-item-label = этикетка
     .pre = этикетке
     .gender = female
 # machine draft
-obj-item-language_manual-codespeak_manual = Руководство по кодовой речи
-    .gen = Руководства по кодовой речи
-    .dat = Руководству по кодовой речи
-    .acc = Руководство по кодовой речи
-    .ins = Руководством по кодовой речи
-    .pre = Руководстве по кодовой речи
+obj-item-language_manual-codespeak_manual = руководство по кодовой речи
+    .gen = руководства по кодовой речи
+    .dat = руководству по кодовой речи
+    .acc = руководство по кодовой речи
+    .ins = руководством по кодовой речи
+    .pre = руководстве по кодовой речи
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/deluxe_codespeak_manual.toml
 obj-item-language_manual-codespeak_manual-unlimited = роскошный учебник по языку шифров
@@ -8050,12 +8050,12 @@ obj-item-lightreplacer = лампозаменитель
     .pre = лампозаменителе
     .gender = male
 # machine draft
-obj-item-lightreplacer-advanced = Ёмкая замена ламп
-    .gen = Ёмкой замены ламп
-    .dat = Ёмкой замене ламп
-    .acc = Ёмкую замену ламп
-    .ins = Ёмкой заменой ламп
-    .pre = Ёмкой замене ламп
+obj-item-lightreplacer-advanced = ёмкая замена ламп
+    .gen = ёмкой замены ламп
+    .dat = ёмкой замене ламп
+    .acc = ёмкую замену ламп
+    .ins = ёмкой заменой ламп
+    .pre = ёмкой замене ламп
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/bluespace_light_replacer.toml
 obj-item-lightreplacer-blue = блюспейс лампозаменитель
@@ -8122,12 +8122,12 @@ obj-item-lipstick-purple = фиолетовая помада
     .pre = фиолетовой помаде
     .gender = female
 # machine draft
-obj-item-lipstick-random = Помада
-    .gen = Помады
-    .dat = Помаде
-    .acc = Помаду
-    .ins = Помадой
-    .pre = Помаде
+obj-item-lipstick-random = помада
+    .gen = помады
+    .dat = помаде
+    .acc = помаду
+    .ins = помадой
+    .pre = помаде
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/syndie_lipstick.toml
 obj-item-lipstick-syndie = помада синдиката
@@ -8466,12 +8466,12 @@ obj-item-modular_computer-pda-chameleon = планшет
     .pre = планшете
     .gender = male
 # machine draft
-obj-item-modular_computer-pda-clear = Прозрачный КПК
-    .gen = Прозрачного КПК
-    .dat = Прозрачному КПК
-    .acc = Прозрачный КПК
-    .ins = Прозрачным КПК
-    .pre = Прозрачном КПК
+obj-item-modular_computer-pda-clear = прозрачный КПК
+    .gen = прозрачного КПК
+    .dat = прозрачному КПК
+    .acc = прозрачный КПК
+    .ins = прозрачным КПК
+    .pre = прозрачном КПК
     .gender = male
 # machine draft
 obj-item-modular_computer-pda-crew-assistant = КПК ассистента
@@ -9035,12 +9035,12 @@ obj-item-nullrod-claymore-chainsaw_sword = священный меч-бензо�
     .pre = священном мече-бензопиле
     .gender = male
 # machine draft
-obj-item-nullrod-claymore-chainsaw_sword-kyle = Кайл
-    .gen = Кайла
-    .dat = Кайлу
-    .acc = Кайла
-    .ins = Кайлом
-    .pre = Кайле
+obj-item-nullrod-claymore-chainsaw_sword-kyle = кайл
+    .gen = кайла
+    .dat = кайлу
+    .acc = кайла
+    .ins = кайлом
+    .pre = кайле
     .gender = male
 # machine draft
 obj-item-nullrod-claymore-darkblade = тёмный клинок
@@ -9219,12 +9219,12 @@ obj-item-nullrod-tribal_knife = аритмичный нож
     .pre = аритмичном ноже
     .gender = male
 # machine draft
-obj-item-nullrod-vibro = Высокочастотный клинок
-    .gen = Высокочастотного клинка
-    .dat = Высокочастотному клинку
-    .acc = Высокочастотный клинок
-    .ins = Высокочастотным клинком
-    .pre = Высокочастотном клинке
+obj-item-nullrod-vibro = высокочастотный клинок
+    .gen = высокочастотного клинка
+    .dat = высокочастотному клинку
+    .acc = высокочастотный клинок
+    .ins = высокочастотным клинком
+    .pre = высокочастотном клинке
     .gender = male
 # machine draft
 obj-item-nullrod-whip = святой кнут
@@ -9251,12 +9251,12 @@ obj-item-offhand = вторая рука
     .pre = второй руке
     .gender = female
 # machine draft
-obj-item-ore_sensor = Датчик руды
-    .gen = Датчика руды
-    .dat = Датчику руды
-    .acc = Датчик руды
-    .ins = Датчиком руды
-    .pre = Датчике руды
+obj-item-ore_sensor = датчик руды
+    .gen = датчика руды
+    .dat = датчику руды
+    .acc = датчик руды
+    .ins = датчиком руды
+    .pre = датчике руды
     .gender = male
 # machine draft
 obj-item-orion_ship = модель корабля поселенцев
@@ -9458,12 +9458,12 @@ obj-item-pen = ручка
     .pre = ручке
     .gender = female
 # machine draft
-obj-item-pen-charcoal = Угольный стилус
-    .gen = Угольного стилуса
-    .dat = Угольному стилусу
-    .acc = Угольный стилус
-    .ins = Угольным стилусом
-    .pre = Угольном стилусе
+obj-item-pen-charcoal = угольный стилус
+    .gen = угольного стилуса
+    .dat = угольному стилусу
+    .acc = угольный стилус
+    .ins = угольным стилусом
+    .pre = угольном стилусе
     .gender = male
 # machine draft
 obj-item-pen-destroyer = тонкая ручка
@@ -9674,12 +9674,12 @@ obj-item-pickaxe-emergency = инструмент аварийной высад�
     .pre = инструменте аварийной высадки
     .gender = male
 # machine draft
-obj-item-pickaxe-improvised = Самодельная кирка
-    .gen = Самодельной кирки
-    .dat = Самодельной кирке
-    .acc = Самодельную кирку
-    .ins = Самодельной киркой
-    .pre = Самодельной кирке
+obj-item-pickaxe-improvised = самодельная кирка
+    .gen = самодельной кирки
+    .dat = самодельной кирке
+    .acc = самодельную кирку
+    .ins = самодельной киркой
+    .pre = самодельной кирке
     .gender = female
 # machine draft
 obj-item-pickaxe-mini = компактная кирка
@@ -9724,12 +9724,12 @@ obj-item-picket_sign-cyborg = металлический наноплакат
 # BandaStation: code/game/objects/items/signs.dm
 obj-item-picket_sign-cyborg--desc = Высокотехнологичный плакат используемый кремниевыми формами жизни с возможностью в любой момент изменить надпись.
 # machine draft
-obj-item-piggy_bank = Копилка-свинка
-    .gen = Копилки-свинки
-    .dat = Копилке-свинке
-    .acc = Копилку-свинку
-    .ins = Копилкой-свинкой
-    .pre = Копилке-свинке
+obj-item-piggy_bank = копилка-свинка
+    .gen = копилки-свинки
+    .dat = копилке-свинке
+    .acc = копилку-свинку
+    .ins = копилкой-свинкой
+    .pre = копилке-свинке
     .gender = female
 # machine draft
 obj-item-piggy_bank-museum = Пигстон Свайнлорд VI
@@ -9822,12 +9822,12 @@ obj-item-pinpointer-crew-contractor = целеуказатель контрак�
 # BandaStation: code/modules/antagonists/traitor/contractor/contractor_items.dm
 obj-item-pinpointer-crew-contractor--desc = Портативное устройство слежения, которое фиксирует определенные сигналы. Игнорирует датчики костюма, но гораздо менее точен.
 # machine draft
-obj-item-pinpointer-material_sniffer = Нюхач материалов
-    .gen = Нюхача материалов
-    .dat = Нюхачу материалов
-    .acc = Нюхача материалов
-    .ins = Нюхачом материалов
-    .pre = Нюхаче материалов
+obj-item-pinpointer-material_sniffer = нюхач материалов
+    .gen = нюхача материалов
+    .dat = нюхачу материалов
+    .acc = нюхача материалов
+    .ins = нюхачом материалов
+    .pre = нюхаче материалов
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/syndicate_pinpointer.toml
 obj-item-pinpointer-nuke-syndicate = целеуказатель синдиката
@@ -9918,12 +9918,12 @@ obj-item-pipe_dispenser-drone = встроенный быстрый раздат
     .pre = встроенном быстром раздатчике труб
     .gender = male
 # machine draft
-obj-item-pipe_meter = Счётчик
-    .gen = Счётчика
-    .dat = Счётчику
-    .acc = Счётчик
-    .ins = Счётчиком
-    .pre = Счётчике
+obj-item-pipe_meter = счётчик
+    .gen = счётчика
+    .dat = счётчику
+    .acc = счётчик
+    .ins = счётчиком
+    .pre = счётчике
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/pipe_painter.toml
 obj-item-pipe_painter = краситель труб
@@ -10124,12 +10124,12 @@ obj-item-popsicle_stick = палочка от мороженого
     .pre = палочке от мороженого
     .gender = female
 # machine draft
-obj-item-portable_wind_turbine = Портативная ветровая турбина
-    .gen = Портативной ветровой турбины
-    .dat = Портативной ветровой турбине
-    .acc = Портативную ветровую турбину
-    .ins = Портативной ветровой турбиной
-    .pre = Портативной ветровой турбине
+obj-item-portable_wind_turbine = портативная ветровая турбина
+    .gen = портативной ветровой турбины
+    .dat = портативной ветровой турбине
+    .acc = портативную ветровую турбину
+    .ins = портативной ветровой турбиной
+    .pre = портативной ветровой турбине
     .gender = female
 # machine draft
 obj-item-poster = плохо написанный плакат
@@ -10300,12 +10300,12 @@ obj-item-powersink = поглотитель энергии
     .pre = поглотителе энергии
     .gender = male
 # machine draft
-obj-item-pressure_plate = Нажимная плита
-    .gen = Нажимной плиты
-    .dat = Нажимной плите
-    .acc = Нажимную плиту
-    .ins = Нажимной плитой
-    .pre = Нажимной плите
+obj-item-pressure_plate = нажимная плита
+    .gen = нажимной плиты
+    .dat = нажимной плите
+    .acc = нажимную плиту
+    .ins = нажимной плитой
+    .pre = нажимной плите
     .gender = female
 # machine draft
 obj-item-pressure_plate-hologrid = голосетка
@@ -10590,12 +10590,12 @@ obj-item-rcl = быстрый раздатчик спиралей для про�
     .pre = быстром раздатчике спиралей для прочистки труб
     .gender = male
 # machine draft
-obj-item-rcl-ghetto = Самодельный укладчик для быстрой чистки труб
-    .gen = Самодельного укладчика для быстрой чистки труб
-    .dat = Самодельному укладчику для быстрой чистки труб
-    .acc = Самодельный укладчик для быстрой чистки труб
-    .ins = Самодельным укладчиком для быстрой чистки труб
-    .pre = Самодельном укладчике для быстрой чистки труб
+obj-item-rcl-ghetto = самодельный укладчик для быстрой чистки труб
+    .gen = самодельного укладчика для быстрой чистки труб
+    .dat = самодельному укладчику для быстрой чистки труб
+    .acc = самодельный укладчик для быстрой чистки труб
+    .ins = самодельным укладчиком для быстрой чистки труб
+    .pre = самодельном укладчике для быстрой чистки труб
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/reactive_armor_shell.toml
 obj-item-reactive_armor_shell = оболочка реактивной брони
@@ -10614,12 +10614,12 @@ obj-item-reflexhammer = рефлекторный молоток
     .pre = рефлекторном молотке
     .gender = male
 # machine draft
-obj-item-research = Исследования
-    .gen = Исследований
-    .dat = Исследованиям
-    .acc = Исследования
-    .ins = Исследованиями
-    .pre = Исследованиях
+obj-item-research = исследования
+    .gen = исследований
+    .dat = исследованиям
+    .acc = исследования
+    .ins = исследованиями
+    .pre = исследованиях
     .gender = plural
 # BandaStation
 obj-item-research_notes = Исследовательские заметки
@@ -10738,12 +10738,12 @@ obj-item-restraints-legcuffs-beartrap-mega_arachnid = плотяные путы
     .pre = плотяных путах
     .gender = plural
 # machine draft
-obj-item-restraints-legcuffs-bola = Болас
-    .gen = Боласа
-    .dat = Боласу
-    .acc = Болас
-    .ins = Боласом
-    .pre = Боласе
+obj-item-restraints-legcuffs-bola = болас
+    .gen = боласа
+    .dat = боласу
+    .acc = болас
+    .ins = боласом
+    .pre = боласе
     .gender = male
 # machine draft
 obj-item-restraints-legcuffs-bola-cult = бола Нар'Си
@@ -10762,12 +10762,12 @@ obj-item-restraints-legcuffs-bola-energy = энергетическая бола
     .pre = энергетической боле
     .gender = female
 # machine draft
-obj-item-restraints-legcuffs-bola-gonbola = Гонбола
-    .gen = Гонболы
-    .dat = Гонболе
-    .acc = Гонболу
-    .ins = Гонболой
-    .pre = Гонболе
+obj-item-restraints-legcuffs-bola-gonbola = гонбола
+    .gen = гонболы
+    .dat = гонболе
+    .acc = гонболу
+    .ins = гонболой
+    .pre = гонболе
     .gender = female
 # machine draft
 obj-item-restraints-legcuffs-bola-tactical = усиленная бола
@@ -10826,12 +10826,12 @@ obj-item-retractor-cruel = изогнутый ретрактор
     .pre = изогнутом ретракторе
     .gender = male
 # machine draft
-obj-item-reverse_bear_trap = Обратный медвежий капкан
-    .gen = Обратного медвежьего капкана
-    .dat = Обратному медвежьему капкану
-    .acc = Обратный медвежий капкан
-    .ins = Обратным медвежьим капканом
-    .pre = Обратном медвежьем капкане
+obj-item-reverse_bear_trap = обратный медвежий капкан
+    .gen = обратного медвежьего капкана
+    .dat = обратному медвежьему капкану
+    .acc = обратный медвежий капкан
+    .ins = обратным медвежьим капканом
+    .pre = обратном медвежьем капкане
     .gender = male
 # machine draft
 obj-item-riding_offhand = вторая рука
@@ -10950,12 +10950,12 @@ obj-item-rod_of_asclepius = Жезл Асклепия
     .pre = Жезле Асклепия
     .gender = male
 # machine draft
-obj-item-rolling_table_dock = Док для катящегося стола
-    .gen = Дока для катящегося стола
-    .dat = Доку для катящегося стола
-    .acc = Док для катящегося стола
-    .ins = Доком для катящегося стола
-    .pre = Доке для катящегося стола
+obj-item-rolling_table_dock = док для катящегося стола
+    .gen = дока для катящегося стола
+    .dat = доку для катящегося стола
+    .acc = док для катящегося стола
+    .ins = доком для катящегося стола
+    .pre = доке для катящегося стола
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/rolling_paper.toml
 obj-item-rollingpaper = бумага для самокруток
@@ -11152,12 +11152,12 @@ obj-item-screwdriver-abductor = инопланетная отвёртка
     .pre = инопланетной отвёртке
     .gender = female
 # machine draft
-obj-item-screwdriver-caravan = Экспериментальная отвёртка
-    .gen = Экспериментальной отвёртки
-    .dat = Экспериментальной отвёртке
-    .acc = Экспериментальную отвёртку
-    .ins = Экспериментальной отвёрткой
-    .pre = Экспериментальной отвёртке
+obj-item-screwdriver-caravan = экспериментальная отвёртка
+    .gen = экспериментальной отвёртки
+    .dat = экспериментальной отвёртке
+    .acc = экспериментальную отвёртку
+    .ins = экспериментальной отвёрткой
+    .pre = экспериментальной отвёртке
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/automated_screwdriver.toml
 obj-item-screwdriver-cyborg = автоматическая отвёртка
@@ -11194,12 +11194,12 @@ obj-item-screwdriver-power = шуруповёрт
     .pre = шуруповёрте
     .gender = male
 # machine draft
-obj-item-scrying = Шар для гадания
-    .gen = Шара для гадания
-    .dat = Шару для гадания
-    .acc = Шар для гадания
-    .ins = Шаром для гадания
-    .pre = Шаре для гадания
+obj-item-scrying = шар для гадания
+    .gen = шара для гадания
+    .dat = шару для гадания
+    .acc = шар для гадания
+    .ins = шаром для гадания
+    .pre = шаре для гадания
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/scythe.toml
 obj-item-scythe = коса
@@ -11258,12 +11258,12 @@ obj-item-shadowcloak = пояс-невидимка
     .pre = поясе-невидимке
     .gender = male
 # machine draft
-obj-item-shadowcloak-weaker = Пояс скрытности
-    .gen = Пояса скрытности
-    .dat = Поясу скрытности
-    .acc = Пояс скрытности
-    .ins = Поясом скрытности
-    .pre = Поясе скрытности
+obj-item-shadowcloak-weaker = пояс скрытности
+    .gen = пояса скрытности
+    .dat = поясу скрытности
+    .acc = пояс скрытности
+    .ins = поясом скрытности
+    .pre = поясе скрытности
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/shard.toml
 obj-item-shard = осколок
@@ -11338,12 +11338,12 @@ obj-item-shears = ножницы для ампутации
     .pre = ножницах для ампутации
     .gender = plural
 # machine draft
-obj-item-shell = Сборка
-    .gen = Сборки
-    .dat = Сборке
-    .acc = Сборку
-    .ins = Сборкой
-    .pre = Сборке
+obj-item-shell = сборка
+    .gen = сборки
+    .dat = сборке
+    .acc = сборку
+    .ins = сборкой
+    .pre = сборке
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/circuit_airlock_assembly.toml
 obj-item-shell-airlock = сборка схемного шлюза
@@ -11474,20 +11474,20 @@ obj-item-shield-energy-advanced = продвинутый боевой энерг
     .pre = продвинутом боевом энергетическом щите
     .gender = male
 # machine draft
-obj-item-shield-energy-bananium = Энергетический щит из бананиума
-    .gen = Энергетического щита из бананиума
-    .dat = Энергетическому щиту из бананиума
-    .acc = Энергетический щит из бананиума
-    .ins = Энергетическим щитом из бананиума
-    .pre = Энергетическом щите из бананиума
+obj-item-shield-energy-bananium = энергетический щит из бананиума
+    .gen = энергетического щита из бананиума
+    .dat = энергетическому щиту из бананиума
+    .acc = энергетический щит из бананиума
+    .ins = энергетическим щитом из бананиума
+    .pre = энергетическом щите из бананиума
     .gender = male
 # machine draft
-obj-item-shield-improvised = Самодельный щит
-    .gen = Самодельного щита
-    .dat = Самодельному щиту
-    .acc = Самодельный щит
-    .ins = Самодельным щитом
-    .pre = Самодельном щите
+obj-item-shield-improvised = самодельный щит
+    .gen = самодельного щита
+    .dat = самодельному щиту
+    .acc = самодельный щит
+    .ins = самодельным щитом
+    .pre = самодельном щите
     .gender = male
 # machine draft
 obj-item-shield-kite = каплевидный щит
@@ -11618,12 +11618,12 @@ obj-item-shovel-giant_wrench = Большой Хлопун
     .pre = Большом Хлопуне
     .gender = male
 # machine draft
-obj-item-shovel-serrated = Зазубренная костяная лопата
-    .gen = Зазубренной костяной лопаты
-    .dat = Зазубренной костяной лопате
-    .acc = Зазубренную костяную лопату
-    .ins = Зазубренной костяной лопатой
-    .pre = Зазубренной костяной лопате
+obj-item-shovel-serrated = зазубренная костяная лопата
+    .gen = зазубренной костяной лопаты
+    .dat = зазубренной костяной лопате
+    .acc = зазубренную костяную лопату
+    .ins = зазубренной костяной лопатой
+    .pre = зазубренной костяной лопате
     .gender = female
 # machine draft
 obj-item-shovel-serrated-dull = тупая костяная лопата
@@ -11698,12 +11698,12 @@ obj-item-shrapnel-stingball = жалящий шарик
     .pre = жалящем шарике
     .gender = male
 # machine draft
-obj-item-shuttle_blueprints = Чертежи шаттла
-    .gen = Чертежей шаттла
-    .dat = Чертежам шаттла
-    .acc = Чертежи шаттла
-    .ins = Чертежами шаттла
-    .pre = Чертежах шаттла
+obj-item-shuttle_blueprints = чертежи шаттла
+    .gen = чертежей шаттла
+    .dat = чертежам шаттла
+    .acc = чертежи шаттла
+    .ins = чертежами шаттла
+    .pre = чертежах шаттла
     .gender = plural
 # machine draft
 obj-item-shuttle_blueprints-borg = база данных чертежей шаттлов
@@ -11714,12 +11714,12 @@ obj-item-shuttle_blueprints-borg = база данных чертежей шат
     .pre = базе данных чертежей шаттлов
     .gender = female
 # machine draft
-obj-item-shuttle_blueprints-crude = Грубые чертежи шаттла
-    .gen = Грубых чертежей шаттла
-    .dat = Грубым чертежам шаттла
-    .acc = Грубые чертежи шаттла
-    .ins = Грубыми чертежами шаттла
-    .pre = Грубых чертежах шаттла
+obj-item-shuttle_blueprints-crude = грубые чертежи шаттла
+    .gen = грубых чертежей шаттла
+    .dat = грубым чертежам шаттла
+    .acc = грубые чертежи шаттла
+    .ins = грубыми чертежами шаттла
+    .pre = грубых чертежах шаттла
     .gender = plural
 # machine draft
 obj-item-shuttle_curse = проклятая сфера
@@ -11746,20 +11746,20 @@ obj-item-sign = основа для вывески
     .pre = основе для вывески
     .gender = female
 # machine draft
-obj-item-singularityhammer = Молот сингулярности
-    .gen = Молота сингулярности
-    .dat = Молоту сингулярности
-    .acc = Молот сингулярности
-    .ins = Молотом сингулярности
-    .pre = Молоте сингулярности
+obj-item-singularityhammer = молот сингулярности
+    .gen = молота сингулярности
+    .dat = молоту сингулярности
+    .acc = молот сингулярности
+    .ins = молотом сингулярности
+    .pre = молоте сингулярности
     .gender = male
 # machine draft
-obj-item-skeleton_key = Скелетный ключ
-    .gen = Скелетного ключа
-    .dat = Скелетному ключу
-    .acc = Скелетный ключ
-    .ins = Скелетным ключом
-    .pre = Скелетном ключе
+obj-item-skeleton_key = скелетный ключ
+    .gen = скелетного ключа
+    .dat = скелетному ключу
+    .acc = скелетный ключ
+    .ins = скелетным ключом
+    .pre = скелетном ключе
     .gender = male
 # machine draft
 obj-item-skillchip = скилл-чип
@@ -12740,12 +12740,12 @@ obj-item-sparkler = бенгальский огонь
     .pre = бенгальском огне
     .gender = male
 # machine draft
-obj-item-spear = Копьё
-    .gen = Копья
-    .dat = Копью
-    .acc = Копьё
-    .ins = Копьём
-    .pre = Копье
+obj-item-spear = копьё
+    .gen = копья
+    .dat = копью
+    .acc = копьё
+    .ins = копьём
+    .pre = копье
     .gender = neuter
 # machine draft
 obj-item-spear-bamboospear = бамбуковое копьё
@@ -12756,12 +12756,12 @@ obj-item-spear-bamboospear = бамбуковое копьё
     .pre = бамбуковом копье
     .gender = neuter
 # machine draft
-obj-item-spear-bonespear = Костяное копьё
-    .gen = Костяного копья
-    .dat = Костяному копью
-    .acc = Костяное копьё
-    .ins = Костяным копьём
-    .pre = Костяном копье
+obj-item-spear-bonespear = костяное копьё
+    .gen = костяного копья
+    .dat = костяному копью
+    .acc = костяное копьё
+    .ins = костяным копьём
+    .pre = костяном копье
     .gender = neuter
 # machine draft
 obj-item-spear-dragonator = копьё убийцы гигантов
@@ -13363,12 +13363,12 @@ obj-item-suppressor = глушитель
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
 obj-item-suppressor--desc = Универсальный глушитель для малокалиберного оружия, предназначенный для максимальной скрытности.
 # machine draft
-obj-item-surgery_tray = Хирургический поднос
-    .gen = Хирургического подноса
-    .dat = Хирургическому подносу
-    .acc = Хирургический поднос
-    .ins = Хирургическим подносом
-    .pre = Хирургическом подносе
+obj-item-surgery_tray = хирургический поднос
+    .gen = хирургического подноса
+    .dat = хирургическому подносу
+    .acc = хирургический поднос
+    .ins = хирургическим подносом
+    .pre = хирургическом подносе
     .gender = male
 # machine draft
 obj-item-surgery_tray-full-morgue = секционный лоток
@@ -13387,12 +13387,12 @@ obj-item-surgical_drapes = хирургические простыни
     .pre = хирургических простынях
     .gender = plural
 # machine draft
-obj-item-surgical_processor = Хирургический процессор
-    .gen = Хирургического процессора
-    .dat = Хирургическому процессору
-    .acc = Хирургический процессор
-    .ins = Хирургическим процессором
-    .pre = Хирургическом процессоре
+obj-item-surgical_processor = хирургический процессор
+    .gen = хирургического процессора
+    .dat = хирургическому процессору
+    .acc = хирургический процессор
+    .ins = хирургическим процессором
+    .pre = хирургическом процессоре
     .gender = male
 # machine draft
 obj-item-surgical_processor-mod = хирургический процессор МОД
@@ -13451,12 +13451,12 @@ obj-item-survivalcapsule-bathroom = аварийная спасательная 
     .pre = аварийной спасательной капсуле
     .gender = female
 # machine draft
-obj-item-survivalcapsule-fishing = Капсула места рыбалки
-    .gen = Капсулы места рыбалки
-    .dat = Капсуле места рыбалки
-    .acc = Капсулу места рыбалки
-    .ins = Капсулой места рыбалки
-    .pre = Капсуле места рыбалки
+obj-item-survivalcapsule-fishing = капсула места рыбалки
+    .gen = капсулы места рыбалки
+    .dat = капсуле места рыбалки
+    .acc = капсулу места рыбалки
+    .ins = капсулой места рыбалки
+    .pre = капсуле места рыбалки
     .gender = female
 # machine draft
 obj-item-survivalcapsule-luxury = люксовая блюспейс-капсула-убежище
@@ -13500,12 +13500,12 @@ obj-item-swapper = квантовый спиновый инвертер
     .pre = квантовом спиновом инвертере
     .gender = male
 # machine draft
-obj-item-switchblade = Выкидной нож
-    .gen = Выкидного ножа
-    .dat = Выкидному ножу
-    .acc = Выкидной нож
-    .ins = Выкидным ножом
-    .pre = Выкидном ноже
+obj-item-switchblade = выкидной нож
+    .gen = выкидного ножа
+    .dat = выкидному ножу
+    .acc = выкидной нож
+    .ins = выкидным ножом
+    .pre = выкидном ноже
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/suspicious_contact_lens_case.toml
 obj-item-syndicate_contacts = подозрительный контейнер для контактных линз
@@ -13588,12 +13588,12 @@ obj-item-tail_pin = булавка-хвост
     .pre = булавке-хвосте
     .gender = female
 # machine draft
-obj-item-tailclub = Хвост-дубина
-    .gen = Хвоста-дубины
-    .dat = Хвосту-дубине
-    .acc = Хвост-дубину
-    .ins = Хвостом-дубиной
-    .pre = Хвосте-дубине
+obj-item-tailclub = хвост-дубина
+    .gen = хвоста-дубины
+    .dat = хвосту-дубине
+    .acc = хвост-дубину
+    .ins = хвостом-дубиной
+    .pre = хвосте-дубине
     .gender = male
 # machine draft
 obj-item-tank = баллон
@@ -13708,12 +13708,12 @@ obj-item-tank-jetpack-harness = реактивная привязь (кисло�
     .pre = реактивной привязи (кислород)
     .gender = female
 # machine draft
-obj-item-tank-jetpack-improvised = Самодельный реактивный ранец
-    .gen = Самодельного реактивного ранца
-    .dat = Самодельному реактивному ранцу
-    .acc = Самодельный реактивный ранец
-    .ins = Самодельным реактивным ранцем
-    .pre = Самодельном реактивном ранце
+obj-item-tank-jetpack-improvised = самодельный реактивный ранец
+    .gen = самодельного реактивного ранца
+    .dat = самодельному реактивному ранцу
+    .acc = самодельный реактивный ранец
+    .ins = самодельным реактивным ранцем
+    .pre = самодельном реактивном ранце
     .gender = male
 # machine draft
 obj-item-tank-jetpack-security = реактивный ранец службы безопасности (кислород)
@@ -13780,12 +13780,12 @@ obj-item-taster = дегустатор
     .pre = дегустаторе
     .gender = male
 # machine draft
-obj-item-tattoo_kit = Набор для татуировок
-    .gen = Набора для татуировок
-    .dat = Набору для татуировок
-    .acc = Набор для татуировок
-    .ins = Набором для татуировок
-    .pre = Наборе для татуировок
+obj-item-tattoo_kit = набор для татуировок
+    .gen = набора для татуировок
+    .dat = набору для татуировок
+    .acc = набор для татуировок
+    .ins = набором для татуировок
+    .pre = наборе для татуировок
     .gender = male
 # machine draft
 obj-item-tcgcard = Кодер
@@ -13836,12 +13836,12 @@ obj-item-teleportation_scroll-apprentice = малый свиток телепо�
     .pre = малом свитке телепортации
     .gender = male
 # machine draft
-obj-item-tether_anchor = Якорь троса
-    .gen = Якоря троса
-    .dat = Якорю троса
-    .acc = Якорь троса
-    .ins = Якорем троса
-    .pre = Якоре троса
+obj-item-tether_anchor = якорь троса
+    .gen = якоря троса
+    .dat = якорю троса
+    .acc = якорь троса
+    .ins = якорем троса
+    .pre = якоре троса
     .gender = male
 # machine draft
 obj-item-tgui_book = книга
@@ -13860,12 +13860,12 @@ obj-item-tgui_book-manual-infuser = книга ДНК-вливания
     .pre = книге ДНК-вливания
     .gender = female
 # machine draft
-obj-item-thermometer = Термометр
-    .gen = Термометра
-    .dat = Термометру
-    .acc = Термометр
-    .ins = Термометром
-    .pre = Термометре
+obj-item-thermometer = термометр
+    .gen = термометра
+    .dat = термометру
+    .acc = термометр
+    .ins = термометром
+    .pre = термометре
     .gender = male
 # machine draft
 obj-item-throwing_star = метательная звезда
@@ -14004,12 +14004,12 @@ obj-item-trapdoor_kit = набор деталей для люка-ловушки
     .pre = наборе деталей для люка-ловушки
     .gender = male
 # machine draft
-obj-item-trapdoor_remote = Пульт люка
-    .gen = Пульта люка
-    .dat = Пульту люка
-    .acc = Пульт люка
-    .ins = Пультом люка
-    .pre = Пульте люка
+obj-item-trapdoor_remote = пульт люка
+    .gen = пульта люка
+    .dat = пульту люка
+    .acc = пульт люка
+    .ins = пультом люка
+    .pre = пульте люка
     .gender = male
 # machine draft
 obj-item-trash-bee = пчела
@@ -14044,20 +14044,20 @@ obj-item-trash-can-food-beans = банка фасоли
     .pre = банке фасоли
     .gender = female
 # machine draft
-obj-item-trash-can-food-chap = Банка ЧАП
-    .gen = Банки ЧАП
-    .dat = Банке ЧАП
-    .acc = Банку ЧАП
-    .ins = Банкой ЧАП
-    .pre = Банке ЧАП
+obj-item-trash-can-food-chap = банка ЧАП
+    .gen = банки ЧАП
+    .dat = банке ЧАП
+    .acc = банку ЧАП
+    .ins = банкой ЧАП
+    .pre = банке ЧАП
     .gender = female
 # machine draft
-obj-item-trash-can-food-desert_snails = Консервированные пустынные улитки
-    .gen = Консервированных пустынных улиток
-    .dat = Консервированным пустынным улиткам
-    .acc = Консервированных пустынных улиток
-    .ins = Консервированными пустынными улитками
-    .pre = Консервированных пустынных улитках
+obj-item-trash-can-food-desert_snails = консервированные пустынные улитки
+    .gen = консервированных пустынных улиток
+    .dat = консервированным пустынным улиткам
+    .acc = консервированных пустынных улиток
+    .ins = консервированными пустынными улитками
+    .pre = консервированных пустынных улитках
     .gender = plural
 # machine draft
 obj-item-trash-can-food-envirochow = корм «Собака ест собаку»
@@ -14068,12 +14068,12 @@ obj-item-trash-can-food-envirochow = корм «Собака ест собаку
     .pre = корме «Собака ест собаку»
     .gender = male
 # machine draft
-obj-item-trash-can-food-jellyfish = Консервированные медузы-канониры
-    .gen = Консервированных медуз-канониров
-    .dat = Консервированным медузам-канонирам
-    .acc = Консервированных медуз-канониров
-    .ins = Консервированными медузами-канонирами
-    .pre = Консервированных медузах-канонирах
+obj-item-trash-can-food-jellyfish = консервированные медузы-канониры
+    .gen = консервированных медуз-канониров
+    .dat = консервированным медузам-канонирам
+    .acc = консервированных медуз-канониров
+    .ins = консервированными медузами-канонирами
+    .pre = консервированных медузах-канонирах
     .gender = plural
 # machine draft
 obj-item-trash-can-food-larvae = консервированные личинки пчёл
@@ -14100,28 +14100,28 @@ obj-item-trash-can-food-peaches-maint = техтоннельные персик�
     .pre = техтоннельных персиках
     .gender = plural
 # machine draft
-obj-item-trash-can-food-pine_nuts = Консервированные кедровые орехи
-    .gen = Консервированных кедровых орехов
-    .dat = Консервированным кедровым орехам
-    .acc = Консервированные кедровые орехи
-    .ins = Консервированными кедровыми орехами
-    .pre = Консервированных кедровых орехах
+obj-item-trash-can-food-pine_nuts = консервированные кедровые орехи
+    .gen = консервированных кедровых орехов
+    .dat = консервированным кедровым орехам
+    .acc = консервированные кедровые орехи
+    .ins = консервированными кедровыми орехами
+    .pre = консервированных кедровых орехах
     .gender = plural
 # machine draft
-obj-item-trash-can-food-squid_ink = Консервированные чернила кальмара
-    .gen = Консервированных чернил кальмара
-    .dat = Консервированным чернилам кальмара
-    .acc = Консервированные чернила кальмара
-    .ins = Консервированными чернилами кальмара
-    .pre = Консервированных чернилах кальмара
+obj-item-trash-can-food-squid_ink = консервированные чернила кальмара
+    .gen = консервированных чернил кальмара
+    .dat = консервированным чернилам кальмара
+    .acc = консервированные чернила кальмара
+    .ins = консервированными чернилами кальмара
+    .pre = консервированных чернилах кальмара
     .gender = plural
 # machine draft
-obj-item-trash-can-food-tomatoes = Консервированные помидоры Сан-Марцано
-    .gen = Консервированных помидоров Сан-Марцано
-    .dat = Консервированным помидорам Сан-Марцано
-    .acc = Консервированные помидоры Сан-Марцано
-    .ins = Консервированными помидорами Сан-Марцано
-    .pre = Консервированных помидорах Сан-Марцано
+obj-item-trash-can-food-tomatoes = консервированные помидоры Сан-Марцано
+    .gen = консервированных помидоров Сан-Марцано
+    .dat = консервированным помидорам Сан-Марцано
+    .acc = консервированные помидоры Сан-Марцано
+    .ins = консервированными помидорами Сан-Марцано
+    .pre = консервированных помидорах Сан-Марцано
     .gender = plural
 # machine draft
 obj-item-trash-candle = оплавленная свеча
@@ -14602,12 +14602,12 @@ obj-item-warp_cube-red = красный куб
     .pre = красном кубе
     .gender = male
 # machine draft
-obj-item-warp_whistle = Свисток искажения
-    .gen = Свистка искажения
-    .dat = Свистку искажения
-    .acc = Свисток искажения
-    .ins = Свистком искажения
-    .pre = Свистке искажения
+obj-item-warp_whistle = свисток искажения
+    .gen = свистка искажения
+    .dat = свистку искажения
+    .acc = свисток искажения
+    .ins = свистком искажения
+    .pre = свистке искажения
     .gender = male
 # machine draft
 obj-item-watcher_hatchling = детёныш наблюдателя
@@ -14842,12 +14842,12 @@ obj-item-wendigo_skull = череп вендиго
     .pre = черепе вендиго
     .gender = male
 # machine draft
-obj-item-wheelchair = Инвалидное кресло
-    .gen = Инвалидного кресла
-    .dat = Инвалидному креслу
-    .acc = Инвалидное кресло
-    .ins = Инвалидным креслом
-    .pre = Инвалидном кресле
+obj-item-wheelchair = инвалидное кресло
+    .gen = инвалидного кресла
+    .dat = инвалидному креслу
+    .acc = инвалидное кресло
+    .ins = инвалидным креслом
+    .pre = инвалидном кресле
     .gender = neuter
 # machine draft
 obj-item-wheelchair-gold = золотая инвалидная коляска
@@ -14882,12 +14882,12 @@ obj-item-wirecutters-abductor = инопланетные кусачки
     .pre = инопланетных кусачках
     .gender = plural
 # machine draft
-obj-item-wirecutters-caravan = Экспериментальные кусачки
-    .gen = Экспериментальных кусачек
-    .dat = Экспериментальным кусачкам
-    .acc = Экспериментальные кусачки
-    .ins = Экспериментальными кусачками
-    .pre = Экспериментальных кусачках
+obj-item-wirecutters-caravan = экспериментальные кусачки
+    .gen = экспериментальных кусачек
+    .dat = экспериментальным кусачкам
+    .acc = экспериментальные кусачки
+    .ins = экспериментальными кусачками
+    .pre = экспериментальных кусачках
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/powered_wirecutters.toml
 obj-item-wirecutters-cyborg = электрические кусачки
@@ -14962,12 +14962,12 @@ obj-item-wrench-bolter = затворный гаечный ключ
     .pre = затворном гаечном ключе
     .gender = male
 # machine draft
-obj-item-wrench-caravan = Экспериментальный гаечный ключ
-    .gen = Экспериментального гаечного ключа
-    .dat = Экспериментальному гаечному ключу
-    .acc = Экспериментальный гаечный ключ
-    .ins = Экспериментальным гаечным ключом
-    .pre = Экспериментальном гаечном ключе
+obj-item-wrench-caravan = экспериментальный гаечный ключ
+    .gen = экспериментального гаечного ключа
+    .dat = экспериментальному гаечному ключу
+    .acc = экспериментальный гаечный ключ
+    .ins = экспериментальным гаечным ключом
+    .pre = экспериментальном гаечном ключе
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/combat_wrench.toml
 obj-item-wrench-combat = боевой гаечный ключ

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_cain_and_abel_dagger_throw;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,25 +33,25 @@ public partial class obj_item_cain_and_abel : obj_item
     {
         if (!(throw_cooldown <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline
         {
-            user.balloon_alert(user, "on cooldown!");
+            user.balloon_alert(user, I18n.T(Tx.on_cooldown));
             return null;
         }
 
         if (Dm.truthy(user.incapacitated) || HAS_TRAIT(user, TRAIT_NO_THROWING) || !isturf(user.loc) || user.buckled != null)
         {
-            user.balloon_alert(user, "unable!");
+            user.balloon_alert(user, I18n.T(Tx.unable));
             return null;
         }
 
         if (!Dm.truthy(check_wield(user)))
         {
-            user.balloon_alert(user, "offhand busy!");
+            user.balloon_alert(user, I18n.T(Tx.offhand_busy));
             return null;
         }
 
         if (Dm.num(get_dist(target, user)) > 9)
         {
-            user.balloon_alert(user, "too far away!");
+            user.balloon_alert(user, I18n.T(Tx.too_far_away));
             return null;
         }
 

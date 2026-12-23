@@ -41,7 +41,7 @@ public partial class obj_item_storage_medkit : obj_item_storage
 
         obj_item_bot_assembly_medbot medbot_assembly = Dm.@new<obj_item_bot_assembly_medbot>(drop_location());
         medbot_assembly.set_skin(get_medbot_skin());
-        medbot_assembly.balloon_alert(user, "arm added");
+        medbot_assembly.balloon_alert(user, I18n.T(Tx.arm_added));
         medbot_assembly.robot_arm = tool.type;
         medbot_assembly.medkit_type = type;
         qdel(tool);

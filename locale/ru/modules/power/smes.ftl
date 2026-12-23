@@ -50,3 +50,17 @@ terminal-found = Терминал найден.
 no-power-terminal-found = Силовой терминал не найден.
 # machine draft
 open-panel-first = сначала откройте панель!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+rotate = Повернуть
+# machine draft
+install-terminal = Установить терминал
+# machine draft
+cut-terminal = Перерезать терминал

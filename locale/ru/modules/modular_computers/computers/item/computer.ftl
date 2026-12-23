@@ -131,3 +131,29 @@ modular-microcomputer = модульный микрокомпьютер
     .gender = male
 # machine draft
 a-small-portable-microcomputer = Небольшой портативный микрокомпьютер.
+# BandaStation: code/modules/modular_computers/computers/item/computer.dm
+already-emagged = уже емагнут!
+# machine draft
+turn-it-on-first = сначала включите!
+# machine draft
+syndieos-loaded = syndieOS загружена
+# machine draft
+deconstruct = Разобрать
+# machine draft
+insert-id = Вставить ID-карту
+# machine draft
+remove-cell = Вынуть батарею
+# machine draft
+remove-id = Вынуть ID-карту
+# machine draft
+swap-id = Заменить ID-карту
+# machine draft
+swap-secondary-id = Заменить вторую ID-карту
+# machine draft
+insert-secondary-id = Вставить вторую ID-карту
+# machine draft
+remove-secondary-id = Вынуть вторую ID-карту
+# machine draft
+remove-pai = Вынуть пИИ
+# machine draft
+remove-disk = Вынуть диск

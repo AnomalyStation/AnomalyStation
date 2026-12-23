@@ -3,3 +3,4 @@ the-power-light-is-the-safety-mode = The power light is { $a1 }.{"\u000A"}{"\u00
 off = off
 on = on
 fades-away = { $a1 } fades away!
+safeties-disabled = safeties disabled

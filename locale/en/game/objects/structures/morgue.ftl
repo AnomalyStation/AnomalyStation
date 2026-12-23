@@ -18,3 +18,6 @@ you-hear-a-roar-as-the-crematorium = You hear a roar as the crematorium activate
 thats-not-connected-to-anything = That's not connected to anything!
 stuffs-into = { $a1 } stuffs { $a2 } into { $a3 }.
 text = { $a1 } - ({ $a2 })
+open-close = Open/Close
+disable-beeper = disable beeper
+enable-beeper = enable beeper

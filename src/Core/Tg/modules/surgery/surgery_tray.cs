@@ -50,8 +50,8 @@ public partial class obj_item_surgery_tray : obj_item
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_LMB] = "Take a random tool";
-        context[SCREENTIP_CONTEXT_RMB] = "Take a specific tool";
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.take_a_random_tool);
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.take_a_specific_tool);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

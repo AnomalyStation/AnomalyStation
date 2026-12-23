@@ -72,3 +72,5 @@ mars-favourite-rice-beer-brand-200-years = Любимая марка рисов�
 mars-most-middling-rice-beer-brand-not = Самая средненькая марка рисового пива на Марсе. Не так популярна, как «Эбису», но вполне довольна вторым местом.
 # machine draft
 mars-underdog-rice-beer-brand-popular-am = Марка-аутсайдер среди марсианского рисового пива. Популярна у якудза по неизвестным причинам.
+# machine draft
+the-fuse-is-on-fire = фитиль горит!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_pinatas;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,11 +69,11 @@ public partial class obj_item_pinata : obj_item
         turf player_turf = get_turf(user);
         if (player_turf != null && Dm.truthy(await player_turf.is_blocked_turf(TRUE)))
             return FALSE;
-        balloon_alert_to_viewers("setting up pinata...");
+        balloon_alert_to_viewers(I18n.T(Tx.setting_up_pinata));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: get_turf(user))))
-            balloon_alert(user, "cancelled!");
+            balloon_alert(user, I18n.T(Tx.cancelled));
         Dm.@new(pinata_type, get_turf(user));
-        balloon_alert(user, "pinata setup");
+        balloon_alert(user, I18n.T(Tx.pinata_setup));
         qdel(this);
         return null;
     }

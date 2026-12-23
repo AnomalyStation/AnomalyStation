@@ -511,7 +511,7 @@ public static class HtmlText
         style = ChatStyles.Apply(style, AttrOf(raw, "class"));
         // tg's renderer: a span_tooltip's text shows its data-content on hover; a .linkify element's web addresses become links
         if (AttrOf(raw, "data-component") == "Tooltip" && AttrOf(raw, "data-content") is string tip)
-            style = style with { Tip = System.Net.WebUtility.HtmlDecode(tip) };
+            style = style with { Tip = Loc.T(System.Net.WebUtility.HtmlDecode(tip)) };
         if (AttrOf(raw, "class") is string linkClass && linkClass.Split(' ').Contains("linkify"))
             style = style with { Linkify = true };
         if (name == "font" && Maptext.MaptextMarkup.TryColor(AttrOf(raw, "color"), out uint fontColour))

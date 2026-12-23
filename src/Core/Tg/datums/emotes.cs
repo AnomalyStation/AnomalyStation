@@ -2,6 +2,7 @@
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using System.Linq;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
@@ -49,15 +50,22 @@ public partial class datum_emote : datum
     {
         intentional ??= FALSE;
         object msg = select_message_type(user, message, intentional);
+        object own_message = msg; // the type's text that the message is made from; null when it is all given
         if (Dm.truthy(@params))
         {
             if (Dm.truthy(message_param))
+            {
+                own_message = message_param;
                 msg = select_param(user, @params);
+            }
             else
+            {
+                own_message = null;
                 msg = @params;
+            }
         }
 
-        msg = replace_pronoun(user, msg);
+        msg = with_record(user, replace_pronoun(user, msg), own_message, @params);
         if (!Dm.truthy(msg))
             return null;
 
@@ -211,6 +219,24 @@ public partial class datum_emote : datum
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The emote's text <paramref name="msg"/>, known by the key of <paramref name="own_message"/>, the type's text it was made from, so
+    /// that a client can show it in its language; a text that is all the player's is known as theirs.
+    /// </summary>
+    public static object with_record(mob user, object msg, object own_message, object @params)
+    {
+        if (msg is not string text || !I18n.IsRecording(World.CurrentOrNull))
+            return msg;
+        object given = @params is string typed && user.ckey != null ? I18n.Verbatim(typed) : @params;
+        if (own_message is not string source)
+            return user.ckey != null ? I18n.Verbatim(text) : msg;
+        Dictionary<string, TextKey> keys = TgState.Current.datum_emote__message_keys
+            ??= TextKey.All([typeof(Texts.misc_emote_messages)]).Values.ToDictionary(key => key.Template);
+        if (!keys.TryGetValue(source.Replace("%t", "[]"), out TextKey key))
+            return msg;
+        return source.Contains("%t") ? I18n.As(text, key, given) : I18n.As(text, key);
     }
 
     /**
@@ -595,4 +621,10 @@ public static partial class GlobalProcs
             }
         }
     }
+}
+
+public sealed partial class TgState
+{
+    // the keys of the emotes' own texts, by the text (%t as [])
+    internal Dictionary<string, TextKey> datum_emote__message_keys;
 }

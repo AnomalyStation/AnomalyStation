@@ -16,3 +16,5 @@ you-triumphantly-surface-out-of-scatteri = You triumphantly surface out of { $a1
 you-fail-to-dig-yourself-out-of = You fail to dig yourself out of { $a1 }!
 you-touch-the-pool-of-oil-only = You touch the pool of oil, only to get oil all over yourself. It would be wise to wash this off with water.
 you-fill-in-the-oil-well-with = You fill in the oil well with soil.
+cover-up = Cover up
+dig-open = Dig open

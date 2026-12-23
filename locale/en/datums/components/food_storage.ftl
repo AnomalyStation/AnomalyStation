@@ -11,3 +11,5 @@ slowly-pulls-out-of = { $a1 } slowly pulls { $a2 } out of { $a3 }.
 you-slowly-pull-out-of = You slowly pull { $a1 } out of { $a2 }.
 falls-out-of = { $a1 } falls out of { $a2 }.
 it-feels-like-theres-something-in = It feels like there's something in { $a1 }...!
+remove-embedded-item-if-any = Remove embedded item (if any)
+embed-item = Embed item

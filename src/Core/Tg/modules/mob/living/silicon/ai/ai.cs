@@ -1138,7 +1138,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         atom_movable source = speaker.GetSource() as atom_movable ?? speaker; // is the speaker virtual/radio
         object treated_message = source.generate_messagepart(raw_translation, spans, message_mods);
 
-        string start = "Relayed Speech: ";
+        string start = I18n.T(Tx.relayed_speech) + " ";
         object namepart = speaker.get_message_voice();
         string hrefpart = Dm.text("<a href='byond://?src=[];track=[]'>", REF(this), html_encode(namepart));
         string jobpart = "Unknown";
@@ -1162,7 +1162,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             }
         }
 
-        string rendered = Dm.text("<i><span class='game say'>[][]<span class='message'>[]</span></span></i>", start, span_name(Dm.text("[][] ([])</a> ", hrefpart, namepart, jobpart)), treated_message);
+        string rendered = Dm.text("<i><span class='game say'>[][]<span class='message'>[]</span></span></i>", start, span_name(Dm.text("[][] []</a> ", hrefpart, namepart, I18n.T(Tx.text, jobpart))), treated_message);
 
         if (Dm.truthy(safe_read_pref(client, typeof(datum_preference_toggle_enable_runechat))) &&
             (Dm.truthy(safe_read_pref(client, typeof(datum_preference_toggle_enable_runechat_non_mobs))) || ismob(speaker)))

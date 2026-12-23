@@ -374,12 +374,12 @@ obj-structure-closet-crate-grave-fresh = самодельная могила
     .pre = самодельной могиле
     .gender = female
 # machine draft
-obj-structure-closet-crate-hydroponics = Ящик для гидропоники
-    .gen = Ящика для гидропоники
-    .dat = Ящику для гидропоники
-    .acc = Ящик для гидропоники
-    .ins = Ящиком для гидропоники
-    .pre = Ящике для гидропоники
+obj-structure-closet-crate-hydroponics = ящик для гидропоники
+    .gen = ящика для гидропоники
+    .dat = ящику для гидропоники
+    .acc = ящик для гидропоники
+    .ins = ящиком для гидропоники
+    .pre = ящике для гидропоники
     .gender = male
 # machine draft
 obj-structure-closet-crate-interdyne_normal = ящик Интердайн Фармасьютикс
@@ -390,12 +390,12 @@ obj-structure-closet-crate-interdyne_normal = ящик Интердайн Фар
     .pre = ящике Интердайн Фармасьютикс
     .gender = male
 # machine draft
-obj-structure-closet-crate-internals = Ящик с дыхательным оборудованием
-    .gen = Ящика с дыхательным оборудованием
-    .dat = Ящику с дыхательным оборудованием
-    .acc = Ящик с дыхательным оборудованием
-    .ins = Ящиком с дыхательным оборудованием
-    .pre = Ящике с дыхательным оборудованием
+obj-structure-closet-crate-internals = ящик с дыхательным оборудованием
+    .gen = ящика с дыхательным оборудованием
+    .dat = ящику с дыхательным оборудованием
+    .acc = ящик с дыхательным оборудованием
+    .ins = ящиком с дыхательным оборудованием
+    .pre = ящике с дыхательным оборудованием
     .gender = male
 # machine draft
 obj-structure-closet-crate-large = большой ящик
@@ -716,12 +716,12 @@ obj-structure-closet-crate-secure-hydroponics = защищённый ящик г
     .pre = защищённом ящике гидропоники
     .gender = male
 # machine draft
-obj-structure-closet-crate-secure-loot = Заброшенный ящик
-    .gen = Заброшенного ящика
-    .dat = Заброшенному ящику
-    .acc = Заброшенный ящик
-    .ins = Заброшенным ящиком
-    .pre = Заброшенном ящике
+obj-structure-closet-crate-secure-loot = заброшенный ящик
+    .gen = заброшенного ящика
+    .dat = заброшенному ящику
+    .acc = заброшенный ящик
+    .ins = заброшенным ящиком
+    .pre = заброшенном ящике
     .gender = male
 # machine draft
 obj-structure-closet-crate-secure-plasma = плазменный ящик
@@ -1500,12 +1500,12 @@ obj-structure-closet-stasis = стазисное искривляющее пол
     .pre = стазисном искривляющем поле квантовой запутанности
     .gender = neuter
 # machine draft
-obj-structure-closet-supplypod = Грузовая капсула
-    .gen = Грузовой капсулы
-    .dat = Грузовой капсуле
-    .acc = Грузовую капсулу
-    .ins = Грузовой капсулой
-    .pre = Грузовой капсуле
+obj-structure-closet-supplypod = грузовая капсула
+    .gen = грузовой капсулы
+    .dat = грузовой капсуле
+    .acc = грузовую капсулу
+    .ins = грузовой капсулой
+    .pre = грузовой капсуле
     .gender = female
 # machine draft
 obj-structure-closet-supplypod-back_to_station = кроваво-красная капсула снабжения

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_helper_datums_teleport;
 
 namespace Anomaly.Core.Tg;
 
@@ -171,7 +172,7 @@ public static partial class GlobalProcs
         if (destturf == null || (!Dm.truthy(forced) && !Dm.truthy(check_teleport_valid(teleatom, destturf, channel, destination))))
         {
             if (ismob(teleatom))
-                teleatom.balloon_alert(teleatom as mob, "something holds you back!");
+                teleatom.balloon_alert(teleatom as mob, I18n.T(Tx.something_holds_you_back));
             return FALSE;
         }
 

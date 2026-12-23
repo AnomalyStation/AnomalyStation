@@ -7,12 +7,12 @@ obj-item-clothing-accessory = Аксессуар
     .pre = Аксессуаре
     .gender = male
 # machine draft
-obj-item-clothing-accessory-anti_sec_pin = Подрывной значок
-    .gen = Подрывного значка
-    .dat = Подрывному значку
-    .acc = Подрывной значок
-    .ins = Подрывным значком
-    .pre = Подрывном значке
+obj-item-clothing-accessory-anti_sec_pin = подрывной значок
+    .gen = подрывного значка
+    .dat = подрывному значку
+    .acc = подрывной значок
+    .ins = подрывным значком
+    .pre = подрывном значке
     .gender = male
 # machine draft
 obj-item-clothing-accessory-armband = красная повязка
@@ -345,12 +345,12 @@ obj-item-clothing-accessory-press_badge = пресс-бейдж
     .pre = пресс-бейдже
     .gender = male
 # machine draft
-obj-item-clothing-accessory-pride = Значок гордости
-    .gen = Значка гордости
-    .dat = Значку гордости
-    .acc = Значок гордости
-    .ins = Значком гордости
-    .pre = Значке гордости
+obj-item-clothing-accessory-pride = значок гордости
+    .gen = значка гордости
+    .dat = значку гордости
+    .acc = значок гордости
+    .ins = значком гордости
+    .pre = значке гордости
     .gender = male
 # machine draft
 obj-item-clothing-accessory-skilt = юбка из сухожилий
@@ -361,12 +361,12 @@ obj-item-clothing-accessory-skilt = юбка из сухожилий
     .pre = юбке из сухожилий
     .gender = female
 # machine draft
-obj-item-clothing-accessory-skullcodpiece = Гульфик из черепа
-    .gen = Гульфика из черепа
-    .dat = Гульфику из черепа
-    .acc = Гульфик из черепа
-    .ins = Гульфиком из черепа
-    .pre = Гульфике из черепа
+obj-item-clothing-accessory-skullcodpiece = гульфик из черепа
+    .gen = гульфика из черепа
+    .dat = гульфику из черепа
+    .acc = гульфик из черепа
+    .ins = гульфиком из черепа
+    .pre = гульфике из черепа
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/pocket_protector.toml
 obj-item-clothing-accessory-spy_bug = карманный протектор
@@ -377,12 +377,12 @@ obj-item-clothing-accessory-spy_bug = карманный протектор
     .pre = карманном протекторе
     .gender = male
 # machine draft
-obj-item-clothing-accessory-sweatervest = Свитер-жилет
-    .gen = Свитера-жилета
-    .dat = Свитеру-жилету
-    .acc = Свитер-жилет
-    .ins = Свитером-жилетом
-    .pre = Свитере-жилете
+obj-item-clothing-accessory-sweatervest = свитер-жилет
+    .gen = свитера-жилета
+    .dat = свитеру-жилету
+    .acc = свитер-жилет
+    .ins = свитером-жилетом
+    .pre = свитере-жилете
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/bone_talisman.toml
 obj-item-clothing-accessory-talisman = костяной талисман

@@ -22,3 +22,7 @@ chem-dispenser = химический раздатчик
     .gender = male
 # machine draft
 creates-and-dispenses-chemicals = Создаёт и раздаёт химические вещества.
+# BandaStation: code/modules/modular_computers/computers/item/computer.dm
+already-emagged = уже емагнут!
+# machine draft
+safeties-shorted-out = предохранители закорочены

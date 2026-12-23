@@ -153,13 +153,13 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
 
         if (IS_DEAD_OR_FAKING(living_target))
         {
-            balloon_alert(this, "already dead!");
+            balloon_alert(this, I18n.T(Tx.already_dead));
             return FALSE;
         }
 
         if (Dm.truthy(living_target.faction_check_atom(this, exact_match: TRUE)))
         {
-            balloon_alert(this, "one of your soldiers!");
+            balloon_alert(this, I18n.T(Tx.one_of_your_soldiers));
             return FALSE;
         }
 
@@ -182,7 +182,7 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
             return TRUE; // don't return false here because they tried to lick and the do_after was interrupted, otherwise cancelling the do_after will make them hit the target.
 
         await (target.reagents as datum_reagents).add_reagent(typeof(datum_reagent_rat_spit), rand(1, 3), no_react: TRUE);
-        balloon_alert(this, "licked");
+        balloon_alert(this, I18n.T(Tx.licked));
         return TRUE;
     }
 
@@ -191,7 +191,7 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
     {
         if (Dm.num(health) >= Dm.num(maxHealth))
         {
-            balloon_alert(this, "you feel full!");
+            balloon_alert(this, I18n.T(Tx.you_feel_full));
             return;
         }
 

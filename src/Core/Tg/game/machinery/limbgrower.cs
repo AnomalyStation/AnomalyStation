@@ -42,18 +42,18 @@ public partial class obj_machinery_limbgrower : obj_machinery
         object sw__1 = held_item.tool_behaviour;
         if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (istype(held_item, typeof(obj_item_disk_design_disk_limbs)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Load limb designs";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.load_limb_designs);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

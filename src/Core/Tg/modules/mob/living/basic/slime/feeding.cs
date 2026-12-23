@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_slime_feeding;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,18 +26,18 @@ public partial class mob_living_basic_slime
         if (IS_UNCONSCIOUS_OR_CRIT(this))
         {
             if (stat == DEAD)
-                balloon_alert(this, "dead!");
+                balloon_alert(this, I18n.T(Tx.dead));
             else if (IS_UNCONSCIOUS(this))
-                balloon_alert(this, "unconscious!");
+                balloon_alert(this, I18n.T(Tx.unconscious));
             else
-                balloon_alert(this, "in critical!");
+                balloon_alert(this, I18n.T(Tx.in_critical));
             return FALSE;
         }
 
         if (Dm.truthy(hunger_disabled))
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, "not hungry!");
+                balloon_alert(this, I18n.T(Tx.not_hungry));
             return FALSE;
         }
 
@@ -49,41 +50,41 @@ public partial class mob_living_basic_slime
         if (!Dm.truthy(Dm.bitand(mobility_flags, MOBILITY_MOVE)))
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, "can't move!");
+                balloon_alert(this, I18n.T(Tx.cant_move));
             return FALSE;
         }
 
         if (meal.stat == DEAD)
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, "no life energy!");
+                balloon_alert(this, I18n.T(Tx.no_life_energy));
             return FALSE;
         }
 
         if (Dm.locate<mob_living_basic_slime>(meal.buckled_mobs) != null)
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, "another slime in the way!");
+                balloon_alert(this, I18n.T(Tx.another_slime_in_the_way));
             return FALSE;
         }
 
         if (issilicon(meal) || Dm.truthy(Dm.bitand(meal.mob_biotypes, MOB_ROBOTIC)) || Dm.truthy(Dm.bitand(meal.flags_1, HOLOGRAM_1)))
         {
-            balloon_alert(this, "no life energy!");
+            balloon_alert(this, I18n.T(Tx.no_life_energy));
             return FALSE;
         }
 
         if (isslime(meal))
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, "can't eat slime!");
+                balloon_alert(this, I18n.T(Tx.cant_eat_slime));
             return FALSE;
         }
 
         if (Dm.num(GET_PHYSIOLOGY(meal, BRUTE)) <= 0 && Dm.num(GET_PHYSIOLOGY(meal, TOX)) <= 0) //The creature wouldn't take any damage, it must be too weird even for us.
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, "not food!");
+                balloon_alert(this, I18n.T(Tx.not_food));
             return FALSE;
         }
 
@@ -106,10 +107,10 @@ public partial class mob_living_basic_slime
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
             to_chat(this, span_notice(Dm.text("<i>I start feeding on []...</i>", target_mob)));
-            balloon_alert(this, "feeding started");
+            balloon_alert(this, I18n.T(Tx.feeding_started));
         }
         else
-            balloon_alert(this, "latch failed!");
+            balloon_alert(this, I18n.T(Tx.latch_failed));
     }
 
     ///The slime will stop feeding
@@ -122,7 +123,7 @@ public partial class mob_living_basic_slime
         if (!Dm.truthy(silent))
         {
             visible_message(span_warning(Dm.text("[] lets go of []!", this, buckled)), span_notice(Dm.text("You let go of []", buckled)));
-            balloon_alert(this, "feeding stopped");
+            balloon_alert(this, I18n.T(Tx.feeding_stopped));
         }
         remove_offsets(FEEDING_OFFSET);
         layer = Dm.num(initial(this, "layer"));

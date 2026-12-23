@@ -69,7 +69,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         object dot = base.get_message_voice(visible_name);
         if (!Dm.eq(dot, name))
-            dot = Dm.text("[] (as [])", dot, get_id_name("Unknown", honorifics: TRUE));
+            dot = I18n.T(Tx.@as, dot, get_id_name("Unknown", honorifics: TRUE));
         return dot;
     }
 

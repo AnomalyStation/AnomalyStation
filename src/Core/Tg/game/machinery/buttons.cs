@@ -294,7 +294,7 @@ public partial class obj_machinery_button : obj_machinery
         // The device inside can be emagged by swiping the button
         // returning TRUE will prevent feedback (so we can do our own)
         if (device_instance == null || !Dm.truthy(await device_instance.emag_act(user, emag_card)))
-            balloon_alert(user, "access overridden");
+            balloon_alert(user, I18n.T(Tx.access_overridden));
         return TRUE;
     }
 
@@ -471,44 +471,44 @@ public partial class obj_machinery_button : obj_machinery
             {
                 if (board_instance != null && device_instance != null)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Remove Board";
-                    context[SCREENTIP_CONTEXT_RMB] = "Remove Device";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_board);
+                    context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_device);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
                 else if (board_instance != null)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Remove Board";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_board);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
                 else if (device_instance != null)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Remove Device";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_device);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
                 else if (Dm.truthy(can_alter_skin))
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Swap Style";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.swap_style);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
             }
             else if (held_item is obj_item_assembly) // isassembly(held_item), inline (rules 11.1 (a))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Install Device";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_device);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (held_item is obj_item_electronics_airlock)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Install Board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct Button";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct_button);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Close Button";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.close_button);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -516,12 +516,12 @@ public partial class obj_machinery_button : obj_machinery
         {
             if (held_item == null)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Press Button";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.press_button);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Open Button";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_button);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }

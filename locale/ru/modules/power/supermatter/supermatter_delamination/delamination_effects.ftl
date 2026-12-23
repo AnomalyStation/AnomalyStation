@@ -30,3 +30,5 @@ reports-indicate-formation-of-crystallin = Отчёты указывают на 
 nanotrasen-star-observation-association = Ассоциация Обсерваторий Нанотрейзен
 # machine draft
 all-attempts-at-evacuation-have-now-ceas = Все попытки эвакуации прекращены, и все активы изъяты из вашего сектора.{"\u000A"} Оставшимся выжившим с { CASE($a1, "gen") } - прощайте.
+# machine draft
+navigation-protocol-set-to-reorienting-b = Навигационный протокол изменён. Блюспейс-судно переориентируется на вектор выхода. Расчётное время — 15 секунд.

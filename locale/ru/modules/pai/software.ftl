@@ -15,3 +15,24 @@ dna-our-stored-masters-dna = ДНК { $a1 ->
     } с хранимой ДНК Хозяина.
 # machine draft
 is-requesting-a-dna-sample-from-you = { CAPITALIZE(CASE($a1, "nom")) } запрашивает у вас образец ДНК. Разрешить подтвердить вашу личность?
+# machine draft
+software-unavailable = программа недоступна!
+# machine draft
+radio-frequencies = радиочастоты { $a1 ->
+        [enabled] включены
+       *[disabled] отключены
+    }
+# machine draft
+not-being-carried = вас никто не несёт
+# machine draft
+requesting-dna-sample = запрашиваем образец ДНК
+# machine draft
+dna-sample-refused = в образце ДНК отказано!
+# machine draft
+no-dna-detected = ДНК не обнаружена!
+# machine draft
+not-being-carried-2 = вас никто не несёт!
+# machine draft
+no-master-detected = хозяин не обнаружен!
+# machine draft
+master-out-of-range = хозяин вне зоны действия!

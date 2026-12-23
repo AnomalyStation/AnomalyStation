@@ -120,3 +120,19 @@ you-fail-to-juice = Вам не удаётся выжать сок из { CASE($
 you-juice-into-a-fine-liquid = Вы выжимаете { CASE($a1, "acc") } в тонкую жидкость.
 # machine draft
 s-lid-is-too-small-to-fit = Крышка { CASE($a1, "gen") } слишком мала для { CASE($a2, "gen") }!
+# machine draft
+empty = пусто!
+# machine draft
+doused = смочено: { $a1 }
+# machine draft
+ejected = извлечено
+# machine draft
+cut-wires = Перерезать провода
+# machine draft
+toggle-lid = Открыть или закрыть крышку
+# machine draft
+detach-assembly = Отсоединить сборку
+# machine draft
+attach-assembly = Присоединить сборку
+# machine draft
+attach-cell = Подключить батарею

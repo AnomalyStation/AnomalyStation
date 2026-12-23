@@ -38,3 +38,13 @@ chemmaster-3000 = ХимМастер 3000
     .gender = male
 # machine draft
 used-to-separate-chemicals-and-distribut = Используется для разделения химикатов и выдачи их в самых разных формах.
+# machine draft
+still-printing = ещё печатает!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+insert-beaker = Вставить мензурку
+# machine draft
+remove-beaker = Вынуть мензурку
+# machine draft
+replace-beaker = Заменить мензурку

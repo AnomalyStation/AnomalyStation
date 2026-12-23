@@ -72,3 +72,30 @@ computer-frame = рама компьютера
     .ins = рамой компьютера
     .pre = раме компьютера
     .gender = female
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+install-board = Установить плату
+# machine draft
+install-cable = Проложить кабель
+# machine draft
+pry-out-board = Выломать плату
+# machine draft
+unweld-frame = Разварить каркас
+# machine draft
+disassemble-frame = Разобрать каркас
+# machine draft
+secure-board = Закрепить плату
+# machine draft
+unsecure-board = Открепить плату
+# machine draft
+cut-out-cable = Вырезать кабель
+# machine draft
+install-panel = Установить панель
+# machine draft
+pry-out-glass = Выломать стекло
+# machine draft
+complete-frame = Завершить сборку

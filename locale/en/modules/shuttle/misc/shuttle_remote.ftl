@@ -17,3 +17,5 @@ nav-computer-locked = nav computer locked!
 engines-recharging = engines recharging!
 home-dock-occupied = home dock occupied!
 away-dock-occupied = away dock occupied!
+use = Use
+change-shuttle-docks = Change Shuttle Docks

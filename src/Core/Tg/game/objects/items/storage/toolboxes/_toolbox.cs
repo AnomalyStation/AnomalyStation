@@ -174,7 +174,7 @@ public partial class obj_item_storage_toolbox : obj_item_storage
         object new_color = toolbox_colors[type] ?? "#445eb3";
         repair.set_color(new_color);
         repair.update_appearance();
-        repair.balloon_alert(user, "sensor added!");
+        repair.balloon_alert(user, I18n.T(Tx.sensor_added));
         qdel(tool);
         object held_index = user.is_holding(this);
         qdel(this);

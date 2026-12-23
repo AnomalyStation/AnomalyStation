@@ -38,3 +38,6 @@ a-nuclear-device-has-been-armed-in = A nuclear device has been armed in { $a1 }!
 nuke-armed = Nuke Armed
 you-hold-onto-as-goes-off-luckily = You hold onto { $a1 } as { $a2 } goes off. Luckily, as { $a3 } is lead-lined, you survive.
 you-are-shredded-to-atoms-by = You are shredded to atoms by { $a1 }!
+long-range-scanners-indicate-that-the-nu = Long Range Scanners indicate that the nuclear device has detonated on a previously unknown base, we assume the base to be of Syndicate Origin. Good work crew.
+nuclear-operations-command = Nuclear Operations Command
+long-range-scanners-indicate-that-the-nu-2 = Long Range Scanners indicate that the nuclear device has detonated; however seismic activity on the station is minimal. We anticipate that the device has not detonated on the station itself.

@@ -477,7 +477,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_champagne : ob
     {
         if (Dm.truthy(is_open_container()))
             return await base.attack_self(user, modifiers, __extra);
-        balloon_alert(user, "fiddling with cork...");
+        balloon_alert(user, I18n.T(Tx.fiddling_with_cork));
         if (Dm.truthy(await do_after(user, 1 * SECONDS, this)))
             return await pop_cork(user as mob_living, sabrage: FALSE, froth_severity: pick(0, 1));
         return null;
@@ -503,12 +503,12 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_champagne : ob
 
         if (Dm.num(tool.force) < 5)
         {
-            balloon_alert(user, "not strong enough!");
+            balloon_alert(user, I18n.T(Tx.not_strong_enough));
             return ITEM_INTERACT_BLOCKING;
         }
 
         playsound(user, Dm.resource("sound/items/unsheath.ogg"), 25, TRUE);
-        balloon_alert(user, "preparing to swing...");
+        balloon_alert(user, I18n.T(Tx.preparing_to_swing));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this))) //takes longer because you are supposed to take the foil off the bottle first
             return ITEM_INTERACT_BLOCKING;
 

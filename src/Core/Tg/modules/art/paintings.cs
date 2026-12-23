@@ -299,7 +299,7 @@ public partial class obj_item_canvas : obj_item
             return;
         if (!in_range(this, user))
         {
-            user.balloon_alert(user, "too far away!");
+            user.balloon_alert(user, I18n.T(Tx.too_far_away));
             return;
         }
         if (!Dm.truthy(await try_rename(user)))
@@ -421,7 +421,7 @@ public partial class obj_item_canvas : obj_item
             return;
         painting_metadata.frame_type = Dm.str(result);
         var our_frame = (obj_structure_sign_painting)loc;
-        our_frame.balloon_alert(user, Dm.text("frame set to []", result));
+        our_frame.balloon_alert(user, I18n.T(Tx.frame_set_to, result));
         our_frame.update_appearance();
     }
 

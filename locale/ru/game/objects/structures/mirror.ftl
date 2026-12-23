@@ -94,3 +94,15 @@ the-ground-splits-beneath-as-hand-leaves = Земля раскалывается
 perfect-much-better-now-nobody-will-be = Идеально. Гораздо лучше! Теперь <i>никто</i> не сможет устоять пред ва-
 # machine draft
 oh-no-seven-years-of-bad-luck = О нет, семь лет несчастий!
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+repaired = отремонтирован
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+repairing = ремонтируем...
+# machine draft
+magic-prevents-detaching = магия не даёт открепить!
+# machine draft
+nothing-to-shave = нечего брить!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+open-customize-radial = Открыть меню внешности

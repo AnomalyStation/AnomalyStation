@@ -59,9 +59,9 @@ public partial class datum_round_event_ghost_role_sentience : datum_round_event_
         object pets = pick("animals/bots", "bots/animals", "pets", "simple animals", "lesser lifeforms", "[REDACTED]");
         object strength = pick("human", "moderate", "lizard", "security", "command", "clown", "low", "very low", "[REDACTED]");
 
-        sentience_report += Dm.text("Based on [], we believe that [] of the station's [] has developed [] level intelligence, and the ability to communicate.", data, one, pets, strength);
+        sentience_report += I18n.T(Tx.based_on_we_believe_that_of_the, data, one, pets, strength);
 
-        priority_announce(sentience_report, Dm.text("[] Medium-Priority Update", command_name()));
+        priority_announce(sentience_report, I18n.T(Tx.medium_priority_update, command_name()));
     }
 
     // tg: code/modules/events/ghost_role/sentience.dm:53

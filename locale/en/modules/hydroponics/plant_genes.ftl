@@ -15,3 +15,4 @@ smudge = { $a1 } smudge
 battery = { $a1 } battery
 a-rechargeable-plant-based-power-cell-th = A rechargeable plant-based power cell. This one has a rating of { $a1 }, and you should not swallow it.
 text = { $a1 } ({ $a2 })
+make-battery = Make { $a1 } battery

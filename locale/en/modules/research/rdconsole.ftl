@@ -21,3 +21,4 @@ servers-busy = Servers busy!
 no-tech-disk-inserted = No tech disk inserted!
 uploading-technology-disk = Uploading technology disk.
 downloading-to-technology-disk = Downloading to technology disk.
+security-protocols-disabled = security protocols disabled

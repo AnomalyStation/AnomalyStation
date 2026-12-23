@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_battle_royale;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,29 +54,29 @@ public partial class obj_item_royale_implanter : obj_item
         }
         if (!Dm.truthy(linked))
         {
-            balloon_alert(user, "no linked remote!");
+            balloon_alert(user, I18n.T(Tx.no_linked_remote));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, interacting_with)))
         {
-            balloon_alert(user, "busy!");
+            balloon_alert(user, I18n.T(Tx.busy));
             return ITEM_INTERACT_BLOCKING;
         }
         mob_living potential_winner = (mob_living)interacting_with;
         if (IS_UNCONSCIOUS_OR_CRIT(potential_winner))
         {
-            balloon_alert(user, "target unconscious!");
+            balloon_alert(user, I18n.T(Tx.target_unconscious));
             return ITEM_INTERACT_BLOCKING;
         }
         if (potential_winner.mind == null)
         {
-            balloon_alert(user, "target too boring!");
+            balloon_alert(user, I18n.T(Tx.target_too_boring));
             return ITEM_INTERACT_BLOCKING;
         }
         log_combat(user, potential_winner, "tried to implant a battle royale implant into");
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, potential_winner)))
         {
-            balloon_alert(user, "interrupted!");
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -86,7 +87,7 @@ public partial class obj_item_royale_implanter : obj_item
             return ITEM_INTERACT_BLOCKING;
         }
 
-        potential_winner.balloon_alert(user, "implanted");
+        potential_winner.balloon_alert(user, I18n.T(Tx.implanted));
         SEND_SIGNAL(COMSIG_ROYALE_IMPLANTED, Dm.list(this, encouragement_implant));
         return ITEM_INTERACT_SUCCESS;
     }
@@ -123,7 +124,7 @@ public partial class obj_item_royale_remote : obj_item
         float contestant_count = length(implanted_implants);
         if (contestant_count < required_contestants)
         {
-            balloon_alert(user, Dm.text("[] contestants needed!", required_contestants - contestant_count));
+            balloon_alert(user, I18n.T(Tx.contestants_needed, required_contestants - contestant_count));
             return null;
         }
 
@@ -146,12 +147,12 @@ public partial class obj_item_royale_remote : obj_item
         if (Dm.@in(implanter, linked_implanters))
         {
             if (user != null)
-                balloon_alert(user, "already linked!");
+                balloon_alert(user, I18n.T(Tx.already_linked));
             return;
         }
 
         if (user != null)
-            balloon_alert(user, "link established");
+            balloon_alert(user, I18n.T(Tx.link_established));
 
         implanter.linked = TRUE;
         linked_implanters.Add(implanter);

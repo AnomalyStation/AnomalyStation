@@ -20,3 +20,7 @@ you-put-the-on = You put the { $a1 } on { $a2 }.
 unanchor-first = unanchor first!
 barbeque-grill = Barbeque grill
 just-like-the-old-days-smokes-items = Just like the old days. Smokes items over a light heat
+add-fuel = Add fuel
+add-item = Add item
+chor = { $a1 }chor
+deconstruct = Deconstruct

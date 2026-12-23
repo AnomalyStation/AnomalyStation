@@ -37,3 +37,6 @@ fluffy-tail-sake = Fluffy Tail Sake
 inubashiris-home-brew = Inubashiri's Home Brew
 bag-of-pruno = bag of pruno
 fermented-prison-wine-made-from-fruit-su = Fermented prison wine made from fruit, sugar, and despair. You probably shouldn't drink this around Security.
+fiddling-with-cork = fiddling with cork...
+not-strong-enough = not strong enough!
+preparing-to-swing = preparing to swing...

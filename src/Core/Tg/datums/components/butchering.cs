@@ -127,7 +127,7 @@ public partial class datum_component_butchering : datum_component
 
         if (isbodypart(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "(Combat Mode) Butcher limb";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.combat_mode_butcher_limb);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -137,13 +137,13 @@ public partial class datum_component_butchering : datum_component
         mob_living victim = (mob_living)target;
         if (!Dm.eq(victim.stat, DEAD) && (Dm.truthy(victim.butcher_results) || Dm.truthy(victim.guaranteed_butcher_results)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "(Combat Mode) Butcher";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.combat_mode_butcher);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (ishuman(victim))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "(Combat Mode) Butcher";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.combat_mode_butcher);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

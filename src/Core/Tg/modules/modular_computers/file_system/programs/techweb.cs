@@ -41,7 +41,7 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
         if (QDELETED(used_multitool.buffer as datum) || used_multitool.buffer is not datum_techweb techweb)
             return ITEM_INTERACT_BLOCKING;
         stored_research = techweb;
-        computer.balloon_alert(user, "buffer linked!");
+        computer.balloon_alert(user, I18n.T(Tx.buffer_linked));
         return ITEM_INTERACT_SUCCESS;
     }
 

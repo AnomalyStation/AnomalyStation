@@ -41,3 +41,5 @@ is-used-up = Ресурс { CASE($a1, "gen") } исчерпан.
 is-unable-to-interface-with-this-it-2 = { CAPITALIZE(CASE($a1, "nom")) } не может подключиться к этому. Похоже, подключается только к консоли связи.
 # machine draft
 charge = <b>ЗАРЯД №{ $a1 }: { $a2 } ({ $a3 })</b>
+# machine draft
+rigged-to-blow = заряжено на взрыв

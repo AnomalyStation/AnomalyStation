@@ -45,7 +45,7 @@ public partial class datum_element_structure_repair : datum_element
 
         if (Dm.num(target.get_integrity()) >= Dm.num(target.max_integrity))
         {
-            target.balloon_alert(fixer, "not damaged!");
+            target.balloon_alert(fixer, I18n.T(Tx.not_damaged));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 

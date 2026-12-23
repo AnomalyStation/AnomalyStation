@@ -314,6 +314,15 @@ public sealed class ContextHintsMessage
     /// <summary>Version 125: the key and values behind <see cref="Name"/>, for a client that shows another language; null when the server knows none (a player's text) or the client did not ask.</summary>
     public TextRecord NameRecord { get; set; }
 
+    /// <summary>
+    /// Version 125: the keys and values behind the labels (the hints', <see cref="EmptyHand"/>, <see cref="HeldUse"/>, <see cref="HeldAlt"/>), by the
+    /// label, for a client that shows another language; null without any. A label with no record is not in it.
+    /// </summary>
+    public Dictionary<string, TextRecord> LabelRecords { get; set; }
+
+    /// <summary>The record of <paramref name="label"/>, or null.</summary>
+    public TextRecord RecordOf(string label) => label == null ? null : LabelRecords?.GetValueOrDefault(label);
+
     /// <summary>tg's context entries in tg's order of lines (LMB, RMB, Ctrl-LMB, Ctrl-RMB, Alt-LMB, Alt-RMB, Shift-LMB, Ctrl-Shift-LMB), at most <see cref="Limits.MaxContextHints"/>.</summary>
     public List<ContextHint> Hints { get; } = new();
 

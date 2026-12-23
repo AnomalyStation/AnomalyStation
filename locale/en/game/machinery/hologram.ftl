@@ -14,3 +14,4 @@ error = ERROR:
 a-holographic-image-of-flickers-to-life = A holographic image of { $a1 } flickers to life before your eyes!
 unable-to-project-hologram = Unable to project hologram.
 hologram = { $a1 } (Hologram)
+disconnect-all-active-calls = Disconnect all active calls

@@ -330,7 +330,7 @@ public partial class obj_item_extraction_pack_networked : obj_item_extraction_pa
 
         if (!Dm.truthy(length(possible_beacons)))
         {
-            balloon_alert(user, "no beacons");
+            balloon_alert(user, I18n.T(Tx.no_beacons));
             return null;
         }
 
@@ -339,7 +339,7 @@ public partial class obj_item_extraction_pack_networked : obj_item_extraction_pa
             return null;
 
         beacon_ref = WEAKREF(chosen_beacon as datum) as datum_weakref;
-        balloon_alert(user, "linked!");
+        balloon_alert(user, I18n.T(Tx.linked));
         return null;
     }
 
@@ -349,7 +349,7 @@ public partial class obj_item_extraction_pack_networked : obj_item_extraction_pa
         var beacon = beacon_ref?.resolve() as atom_movable;
         if (beacon == null)
         {
-            balloon_alert(user, "not linked!");
+            balloon_alert(user, I18n.T(Tx.not_linked));
             beacon_ref = null;
             return null;
         }
@@ -381,7 +381,7 @@ public partial class obj_item_extraction_pack_networked : obj_item_extraction_pa
             }
         }
 
-        balloon_alert(user, "our of network reach!");
+        balloon_alert(user, I18n.T(Tx.our_of_network_reach));
         return null;
     }
 }

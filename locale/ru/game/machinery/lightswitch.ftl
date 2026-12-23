@@ -22,3 +22,9 @@ you-start-unscrewing = Вы начинаете откручивать { CASE($a1
 unscrews = { CAPITALIZE(CASE($a1, "nom")) } отвинчивает { CASE($a2, "acc") }!
 # machine draft
 you-detach-from-the-wall = Вы отсоединяете { CASE($a1, "acc") } от стены.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+flick-off = Выключить свет
+# machine draft
+flick-on = Включить свет

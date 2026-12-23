@@ -159,12 +159,12 @@ obj-item-storage-belt-holster = наплечная кобура
     .pre = наплечной кобуре
     .gender = female
 # machine draft
-obj-item-storage-belt-holster-chameleon = Кобура Синдиката
-    .gen = Кобуры Синдиката
-    .dat = Кобуре Синдиката
-    .acc = Кобуру Синдиката
-    .ins = Кобурой Синдиката
-    .pre = Кобуре Синдиката
+obj-item-storage-belt-holster-chameleon = кобура Синдиката
+    .gen = кобуры Синдиката
+    .dat = кобуре Синдиката
+    .acc = кобуру Синдиката
+    .ins = кобурой Синдиката
+    .pre = кобуре Синдиката
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/detective's_holster.toml
 obj-item-storage-belt-holster-detective = кобура детектива

@@ -8,6 +8,8 @@ namespace Anomaly.Protocol;
 //   knows the making of, the text's key and the arguments behind the English text (docs/ai/specs/localization.md 3.4).
 //   The client renders its language's text of that key with them; a part it has no translation for stays English.
 // - ContextHintsMessage.NameRecord: the same for the name of the thing at the crosshair.
+// - ContextHintsMessage.LabelRecords: the same for the labels of its actions.
+// - RunechatMessage.Record: the same for a line above a head whose words are the game's (an emote, a machine's speech).
 
 /// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>
 public enum TextArgKind : byte
@@ -23,6 +25,8 @@ public enum TextArgKind : byte
     Number = 2,
     /// <summary>A text of the game with its own record (<see cref="TextArg.Nested"/>); <see cref="TextArg.Text"/> is its English.</summary>
     Nested = 3,
+    /// <summary>What a player wrote, tags included: shown as it is, and nothing in it is looked up.</summary>
+    Verbatim = 4,
 }
 
 /// <summary>One argument of a <see cref="TextRecord"/>.</summary>
@@ -60,8 +64,10 @@ public static class TextRecords
     /// <summary>How many parts a line's walk may have for a run to name one.</summary>
     public const int MaxParts = 4096;
     public const int MaxGenderBytes = 16;
-    /// <summary>The largest <see cref="ContextHintsMessage.NameRecord"/>; the sender leaves a larger one out.</summary>
+    /// <summary>The largest <see cref="ContextHintsMessage.NameRecord"/> and <see cref="RunechatMessage.Record"/>; the sender leaves a larger one out.</summary>
     public const int MaxNameRecordBytes = 2048;
+    /// <summary>The most bytes the <see cref="ContextHintsMessage.LabelRecords"/> of one message take together; the sender leaves out what does not fit.</summary>
+    public const int MaxLabelRecordsBytes = 2048;
 
     /// <summary>At most how many bytes <paramref name="record"/> takes on the wire.</summary>
     public static int SizeOf(TextRecord record)

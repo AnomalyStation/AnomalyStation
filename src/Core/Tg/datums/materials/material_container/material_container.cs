@@ -862,8 +862,8 @@ public partial class datum_material_container : datum
         }
 
         if (isstack(held_item))
-            context[SCREENTIP_CONTEXT_LMB] = "Insert stack";
-        context[SCREENTIP_CONTEXT_RMB] = "Insert";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_stack);
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.insert);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

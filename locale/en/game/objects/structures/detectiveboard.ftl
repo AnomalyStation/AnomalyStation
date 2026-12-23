@@ -8,3 +8,5 @@ please-enter-the-case-name = Please enter the case name
 please-choose-case-color = Please choose case color
 please-enter-the-new-name-for-the = Please enter the new name for the case
 removed-from-board = removed from board
+securing = { $a1 }securing...
+secured = { $a1 }secured

@@ -515,12 +515,12 @@ obj-item-disk-holodisk-ruin-waystation = Операция NUCLEUS - брифин
     .pre = Операции NUCLEUS - брифинг
     .gender = female
 # machine draft
-obj-item-disk-manipulator = Диск задач манипулятора
-    .gen = Диска задач манипулятора
-    .dat = Диску задач манипулятора
-    .acc = Диск задач манипулятора
-    .ins = Диском задач манипулятора
-    .pre = Диске задач манипулятора
+obj-item-disk-manipulator = диск задач манипулятора
+    .gen = диска задач манипулятора
+    .dat = диску задач манипулятора
+    .acc = диск задач манипулятора
+    .ins = диском задач манипулятора
+    .pre = диске задач манипулятора
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/nuclear_authentication_disk.toml
 obj-item-disk-nuclear = диск ядерной аутентификации

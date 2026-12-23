@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_ranged;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class mob_living_basic_guardian_ranged : mob_living_basic_guardia
     {
         if (Dm.truthy(is_deployed()) && summoner != null)
         {
-            balloon_alert(this, "must not be manifested!");
+            balloon_alert(this, I18n.T(Tx.must_not_be_manifested));
             return;
         }
         if (Dm.truthy(has_status_effect(typeof(datum_status_effect_guardian_scout_mode))))
@@ -154,7 +155,7 @@ public partial class datum_status_effect_guardian_scout_mode : datum_status_effe
     [SignalHandler]
     public virtual object on_ranged_attack()
     {
-        owner.balloon_alert(owner, "need to be in ranged mode!");
+        owner.balloon_alert(owner, I18n.T(Tx.need_to_be_in_ranged_mode));
         return COMPONENT_CANCEL_RANGED_ATTACK;
     }
 }
@@ -181,7 +182,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_alarm_snare : d
             return FALSE;
         }
 
-        owner.balloon_alert(owner, "snare deployed"); // We need feedback because they are invisible
+        owner.balloon_alert(owner, I18n.T(Tx.snare_deployed)); // We need feedback because they are invisible
         turf snare_loc = get_turf(owner) as turf;
         obj_effect_abstract_surveillance_snare new_snare = Dm.@new<obj_effect_abstract_surveillance_snare>(snare_loc, owner);
         new_snare.assign_owner(owner as mob_living);

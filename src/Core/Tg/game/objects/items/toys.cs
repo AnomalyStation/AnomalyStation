@@ -1762,7 +1762,7 @@ public sealed partial class TgState
 {
     // tg: code/game/objects/items/toys.dm:621  var/static/list/tool_behaviors = list(TOOL_SCREWDRIVER = list(SCREENTIP_CONTEXT_LMB = "Change blade color"))
     internal DmList obj_item_toy_sword__Initialize__tool_behaviors = Dm.list(
-        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Change blade color"))));
+        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.change_blade_color)))));
 
     // tg: code/game/objects/items/toys.dm:760  var/static/list/transforms (made at the first rumble)
     internal DmList obj_item_toy_windup_toolbox__Rumble__transforms;

@@ -49,7 +49,7 @@ public partial class obj_machinery_modular_computer : obj_machinery
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Toggle processor interaction";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_processor_interaction);
             dot = Dm.bitor(dot, CONTEXTUAL_SCREENTIP_SET);
         }
 
@@ -106,7 +106,7 @@ public partial class obj_machinery_modular_computer : obj_machinery
     {
         if (cpu == null)
         {
-            balloon_alert(user, "turn it on first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_on_first));
             return FALSE;
         }
         return await cpu.emag_act(user);

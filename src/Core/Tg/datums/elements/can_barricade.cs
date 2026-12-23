@@ -83,7 +83,7 @@ public partial class datum_element_can_barricade : datum_element
         // SIGNAL_HANDLER
         if (held_item is obj_item_stack_sheet_mineral_wood && Dm.truthy(Waiting.NoSleep(source.Adjacent(user))))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Construct barricade";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.construct_barricade);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

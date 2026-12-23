@@ -22,3 +22,5 @@ dashes-through-you = { $a1 } dashes through you!
 shatters-over = { $a1 } shatters { $a2 } over { $a3 }!
 you-shatter-over = You shatter { $a1 } over { $a2 }!
 shatters-over-you = { $a1 } shatters { $a2 } over you!
+katana-shattered = katana shattered
+katana-coagulated = katana coagulated

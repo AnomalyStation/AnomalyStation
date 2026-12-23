@@ -141,9 +141,9 @@ public partial class obj_machinery_transport_destination_sign_indicator : obj_ma
     {
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_RMB] = "unanchor";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.unanchor);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
-            context[SCREENTIP_CONTEXT_LMB] = "repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

@@ -24,3 +24,11 @@ cleared-text = текст очищен
 locked = заперто!
 # machine draft
 its-secured-to-the-floor-you-could = Прикреплено к полу, можно использовать <b>гаечный ключ</b>, чтобы открепить и переместить.
+# machine draft
+secure = Закрепить
+# machine draft
+unsecure = Открепить
+# machine draft
+set-displayed-text = Задать текст
+# machine draft
+clear-sign = Очистить табличку

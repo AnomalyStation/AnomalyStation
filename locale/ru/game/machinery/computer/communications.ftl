@@ -56,3 +56,5 @@ the-safe-code-has-already-been-requested = Код от сейфа уже зап�
 the-safe-code-has-already-been-requested-2 = Код от сейфа уже запрошен и доставлен на вашу станцию!
 # machine draft
 due-to-unforseen-circumstances-shuttle-p = В связи с непредвиденными обстоятельствами покупка шаттлов больше недоступна.
+# machine draft
+routing-circuits-scrambled = цепи маршрутизации перепутаны

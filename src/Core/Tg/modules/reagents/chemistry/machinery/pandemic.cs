@@ -108,7 +108,7 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
         {
             if (beaker == null)
             {
-                balloon_alert(user, "no beaker!");
+                balloon_alert(user, I18n.T(Tx.no_beaker));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (tool is obj_item_reagent_containers_syringe && Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
@@ -125,11 +125,11 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
             return ITEM_INTERACT_BLOCKING;
         if (beaker != null)
         {
-            balloon_alert(user, "beaker swapped");
+            balloon_alert(user, I18n.T(Tx.beaker_swapped));
             await try_put_in_hand(beaker, usr as mob_living);
         }
         else
-            balloon_alert(user, "beaker loaded");
+            balloon_alert(user, I18n.T(Tx.beaker_loaded));
         await user.transferItemToLoc(tool, this);
         beaker = (obj_item_reagent_containers)tool;
         update_appearance();
@@ -502,12 +502,12 @@ public sealed partial class TgState
     // tg: code/modules/reagents/chemistry/machinery/pandemic.dm:26  /obj/machinery/computer/pandemic/Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_machinery_computer_pandemic__Initialize__hovering_item_typechecks = Dm.list(
         Dm.kv(typeof(obj_item_reagent_containers_dropper), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, "Use dropper")
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.use_dropper))
         )),
 
         Dm.kv(typeof(obj_item_reagent_containers_syringe), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, "Inject sample"),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, "Draw sample")
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.inject_sample)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.draw_sample))
         ))
     );
 }

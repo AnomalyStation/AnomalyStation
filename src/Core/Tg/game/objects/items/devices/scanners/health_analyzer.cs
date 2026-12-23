@@ -154,11 +154,11 @@ public partial class obj_item_healthanalyzer : obj_item
             return NONE;
 
         if (scanmode == SCANMODE_HEALTH)
-            context[SCREENTIP_CONTEXT_LMB] = "Scan health";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_health);
         else if (scanmode == SCANMODE_WOUND)
-            context[SCREENTIP_CONTEXT_LMB] = "Scan wounds";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_wounds);
 
-        context[SCREENTIP_CONTEXT_RMB] = "Scan chemicals";
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.scan_chemicals);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

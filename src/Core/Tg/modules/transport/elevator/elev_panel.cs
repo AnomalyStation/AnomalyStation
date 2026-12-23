@@ -27,7 +27,7 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
         object dot = base.Initialize(mapload, __extra);
 
         Initialize__tool_behaviors ??= Dm.list(
-            Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Reset Panel"))));
+            Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.reset_panel)))));
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), Initialize__tool_behaviors));
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.send_elevator))));
 

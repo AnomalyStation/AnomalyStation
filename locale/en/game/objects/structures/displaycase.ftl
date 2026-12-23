@@ -55,3 +55,7 @@ account-owner-reset = account owner reset
 s-card-reader-fizzles-and-smokes = { $a1 }'s card reader fizzles and smokes.
 is-for-sale-for = { $a1 } is for sale for { $a2 } { $a3 }.
 is-sparking-and-the-hover-field-generato = { $a1 } is sparking and the hover field generator seems to be overloaded. Use a multitool to fix it.
+deconstruct = Deconstruct
+add-electronics = Add electronics
+construct-vend-a-tray = Construct Vend-A-Tray
+finalize-display-case = Finalize display case

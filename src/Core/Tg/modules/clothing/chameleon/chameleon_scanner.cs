@@ -109,12 +109,12 @@ public partial class obj_item_chameleon_scanner : obj_item
 
         if (scan_cooldown > Dm.world.time) // COOLDOWN_FINISHED, inline
         {
-            balloon_alert(scanner, "not ready yet!");
+            balloon_alert(scanner, I18n.T(Tx.not_ready_yet));
             return null;
         }
         if (Dm.num(get_dist(scanner, mob_copying)) > scan_range)
         {
-            balloon_alert(scanner, "too far away!");
+            balloon_alert(scanner, I18n.T(Tx.too_far_away));
             return null;
         }
         // Very short scan timer, keep you on your toes
@@ -136,7 +136,7 @@ public partial class obj_item_chameleon_scanner : obj_item
 
         if (Dm.length(all_scanned_items) == 0)
         {
-            scanned.balloon_alert(scanner, "nothing to scan!");
+            scanned.balloon_alert(scanner, I18n.T(Tx.nothing_to_scan));
             return null;
         }
 

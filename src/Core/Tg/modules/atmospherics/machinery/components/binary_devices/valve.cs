@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_binary_devices_valve;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,13 +61,13 @@ public partial class obj_machinery_atmospherics_components_binary_valve : obj_ma
             datum_pipeline parent1 = parents[1] as datum_pipeline;
             await parent1.reconcile_air();
             investigate_log(Dm.text("was opened by []", usr != null ? key_name(usr) : "a remote signal"), INVESTIGATE_ATMOS);
-            balloon_alert_to_viewers("valve opened");
+            balloon_alert_to_viewers(I18n.T(Tx.valve_opened));
             vent_movement = Dm.bitor(vent_movement, VENTCRAWL_ALLOWED);
         }
         else
         {
             investigate_log(Dm.text("was closed by []", usr != null ? key_name(usr) : "a remote signal"), INVESTIGATE_ATMOS);
-            balloon_alert_to_viewers("valve closed");
+            balloon_alert_to_viewers(I18n.T(Tx.valve_closed));
             vent_movement = Dm.bitand(vent_movement, Dm.bitnot(VENTCRAWL_ALLOWED));
         }
         return dot;

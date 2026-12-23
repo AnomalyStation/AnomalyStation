@@ -8,3 +8,5 @@ guardian-spirit = Дух-хранитель
     .ins = Духом-хранителем
     .pre = Духе-хранителе
     .gender = male
+# machine draft
+not-tangible = неосязаем!

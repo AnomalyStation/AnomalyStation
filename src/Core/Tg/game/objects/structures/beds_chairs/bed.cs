@@ -111,13 +111,13 @@ public partial class obj_structure_bed : obj_structure
             if (!Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
                 return null;
 
-            context[SCREENTIP_CONTEXT_RMB] = "Dismantle";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.dismantle);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         else if (Dm.truthy(has_buckled_mobs()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Unbuckle";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unbuckle);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;
@@ -180,9 +180,9 @@ public partial class obj_structure_bed_medical : obj_structure_bed
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("[]", Dm.truthy(anchored) ? "Release brakes" : "Apply brakes");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.release_brakes) : I18n.T(Tx.apply_brakes);
         if (foldable_type != null && !Dm.truthy(has_buckled_mobs()))
-            context[SCREENTIP_CONTEXT_RMB] = "Fold up";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.fold_up);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

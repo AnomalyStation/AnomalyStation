@@ -33,3 +33,4 @@ terragov-needs-you = TerraGov needs you!
 a-new-life-in-the-colonies-awaits = A new life in the colonies awaits intrepid adventurers! All registered colonists are guaranteed transport, land and subsidies!
 you-could-join-the-legacy-of-hardworking = You could join the legacy of hardworking humans who settled such new frontiers as Mars, Adasta or Saint Mungo!
 to-apply-inquire-at-your-nearest-colonia = To apply, inquire at your nearest Colonial Affairs office for evaluation. Our locations can be found at www.terra.gov/colonial_affairs.
+it-was-a-ruse = it was a ruse!

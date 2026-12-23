@@ -46,7 +46,7 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar : obj_item
     {
         if (held_organ != null)
         {
-            balloon_alert(user, Dm.text("removed []", held_organ));
+            balloon_alert(user, I18n.T(Tx.removed, held_organ));
             await user.put_in_hands(held_organ);
             held_organ.organ_flags = Dm.bitand(held_organ.organ_flags, Dm.bitnot(ORGAN_FROZEN));
             held_organ = null;
@@ -67,13 +67,13 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar : obj_item
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (held_organ != null)
         {
-            balloon_alert(user, Dm.text("the jar already contains []", held_organ));
+            balloon_alert(user, I18n.T(Tx.the_jar_already_contains, held_organ));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, Dm.text("inserted []", tool));
+        balloon_alert(user, I18n.T(Tx.inserted, tool));
         held_organ = organ;
         name = I18n.Kept(Tx.in_a_jar, tool.name);
         desc = I18n.Kept(Tx.a_jar_with_inside_it, tool);

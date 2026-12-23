@@ -33,20 +33,20 @@ public partial class obj_structure_desk_bell : obj_structure
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.disassemble);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(broken_ringer))
         {
             if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
-                context[SCREENTIP_CONTEXT_LMB] = "Fix";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.fix);
         }
         else
         {
-            string click_context = "Ring";
+            string click_context = I18n.T(Tx.ring);
             if (prob(1))
-                click_context = "Annoy";
+                click_context = I18n.T(Tx.annoy);
             context[SCREENTIP_CONTEXT_LMB] = click_context;
         }
         return CONTEXTUAL_SCREENTIP_SET;
@@ -94,11 +94,11 @@ public partial class obj_structure_desk_bell : obj_structure
     {
         if (Dm.truthy(broken_ringer))
         {
-            balloon_alert(user, "repairing...");
+            balloon_alert(user, I18n.T(Tx.repairing));
             tool.play_tool_sound(this);
             if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS)))
             {
-                balloon_alert_to_viewers("repaired");
+                balloon_alert_to_viewers(I18n.T(Tx.repaired));
                 playsound(user, Dm.resource("sound/items/tools/change_drill.ogg"), 50, vary: TRUE);
                 broken_ringer = FALSE;
                 times_rang = 0;
@@ -113,11 +113,11 @@ public partial class obj_structure_desk_bell : obj_structure
     // tg: code/modules/paperwork/desk_bell.dm:84
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, "taking apart...");
+        balloon_alert(user, I18n.T(Tx.taking_apart));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS)))
         {
-            balloon_alert(user, "disassembled");
+            balloon_alert(user, I18n.T(Tx.disassembled));
             playsound(user, Dm.resource("sound/items/deconstruct.ogg"), 50, vary: TRUE);
             if (!Dm.truthy(broken_ringer)) // Drop 2 if it's not broken.
                 Dm.@new<obj_item_stack_sheet_iron>(drop_location());

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_unloader;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_machinery_power_manufacturing_unloader : obj_machinery_
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
         object dot = await base.multitool_act(user, tool);
-        balloon_alert(user, "flipped");
+        balloon_alert(user, I18n.T(Tx.flipped));
         flip_side = Dm.num(!Dm.truthy(flip_side));
         update_appearance();
         return dot;

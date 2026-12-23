@@ -8,3 +8,5 @@ your-explodes = Your { $a1 } explodes!
 you-hear-a-loud-pop = You hear a loud *pop*!
 explodes = { $a1 } explodes!
 pda = pda
+remove = Remove { $a1 }
+insert = Insert { $a1 }

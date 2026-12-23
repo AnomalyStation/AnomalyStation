@@ -73,3 +73,45 @@ text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
     .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
     .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
     .gender = { GENDER($a2) }
+# machine draft
+circuitry-fried = схемы сгорели
+# machine draft
+triggered-alarm = тревога включена!
+# machine draft
+reset-alarm = тревога сброшена
+# machine draft
+thermal-sensors-unresponsive = термодатчики не отвечают!
+# machine draft
+thermal-sensors = термодатчики { $a1 ->
+        [enabled] включены
+       *[disabled] выключены
+    }
+# machine draft
+examine-wires = Осмотреть провода
+# machine draft
+install-wires = Проложить провода
+# machine draft
+remove-wires = Вынуть провода
+# machine draft
+repair = Починить
+# machine draft
+turn-off = Выключить
+# machine draft
+turn-off-alarm = Выключить тревогу
+# machine draft
+turn-on = Включить
+# machine draft
+turn-on-alarm = Включить тревогу
+# machine draft
+wires-2 = { $a1 ->
+    [Unexpose] Закрыть провода
+   *[Expose] Открыть провода
+ }
+# machine draft
+toggle-automatic-fire-detection = Переключить автоматическое обнаружение пожара
+# machine draft
+remove-circuit = Извлечь плату
+# machine draft
+remove-fire-alarm = Снять пожарную сигнализацию
+# machine draft
+install-circuit = Установить плату

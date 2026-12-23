@@ -83,14 +83,14 @@ public partial class obj_machinery_seed_extractor : obj_machinery
     {
         if (Dm.truthy(held_item?.get_plant_seed()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Make seeds";
-            context[SCREENTIP_CONTEXT_RMB] = "Make & Store seeds";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.make_seeds);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.make_store_seeds);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (istype(held_item, typeof(obj_item_storage_bag_plants)) && Dm.locate<obj_item_seeds>(held_item.contents) != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Store seeds";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.store_seeds);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

@@ -182,7 +182,7 @@ public partial class datum_component_plumbing : datum_component
             datum overlap = ducting_layer_check(parent_obj, -ducting_layer) as datum;
             if (overlap != null)
             {
-                parent_obj.balloon_alert(user, Dm.text("overlapping [] detected!", istype(overlap, typeof(obj_machinery_duct)) ? "duct" : "machine"));
+                parent_obj.balloon_alert(user, I18n.T(Tx.overlapping_detected, istype(overlap, typeof(obj_machinery_duct)) ? "duct" : "machine"));
                 return ITEM_INTERACT_FAILURE;
             }
         }

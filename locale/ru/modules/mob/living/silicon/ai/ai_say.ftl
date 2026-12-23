@@ -10,3 +10,7 @@ please-wait = Пожалуйста, подождите { $a1 }.
 wireless-interface-disabled-unable-to-in = Беспроводной интерфейс отключён, невозможно взаимодействовать с системой оповещения.
 # machine draft
 these-words-are-not-available-on-the = Этих слов нет в системе объявлений: { $a1 }.
+# machine draft
+text = ({ WORD($a1) })
+# machine draft
+announces = { $a1 } объявляет:

@@ -111,13 +111,13 @@ public partial class obj_item_radio : obj_item
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Remove encryption key";
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(unscrewed) ? "Screw in" : "Unscrew";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_encryption_key);
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(unscrewed) ? I18n.T(Tx.screw_in) : I18n.T(Tx.unscrew);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_encryptionkey)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install encryption key";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_encryption_key);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

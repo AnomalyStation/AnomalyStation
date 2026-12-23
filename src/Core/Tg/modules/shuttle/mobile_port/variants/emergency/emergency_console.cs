@@ -176,8 +176,8 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
             if (new_len > 0 && remaining > 0)
             {
                 priority_announce(
-                    Dm.text("[] authorization[] needed until shuttle is launched early.", remaining, remaining == 1 ? "" : "s"),
-                    "Emergency Shuttle Status",
+                    I18n.T(Tx.authorization_needed_until_shuttle_is_la, remaining, remaining == 1 ? "" : "s"),
+                    I18n.T(Tx.emergency_shuttle_status),
                     sound: Dm.resource("sound/announcer/notice/notice1.ogg"),
                     type: ANNOUNCEMENT_TYPE_PRIORITY,
                     has_important_message: TRUE,
@@ -186,8 +186,8 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
             if (repeal)
             {
                 priority_announce(
-                    Dm.text("Early launch authorization revoked, [] authorization[] needed.", remaining, remaining == 1 ? "" : "s"),
-                    "Emergency Shuttle Status",
+                    I18n.T(Tx.early_launch_authorization_revoked_autho, remaining, remaining == 1 ? "" : "s"),
+                    I18n.T(Tx.emergency_shuttle_status),
                     sound: Dm.resource("sound/announcer/notice/notice2.ogg"),
                     type: ANNOUNCEMENT_TYPE_PRIORITY,
                     color_override: "blue");
@@ -252,7 +252,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
         {
             // shuttle timers use 1/10th seconds internally
             SSshuttle.emergency.setTimer(ENGINE_START_TIME);
-            minor_announce(Dm.text("The emergency shuttle will launch in [] seconds", TIME_LEFT), emagged ? "SYSTEM ERROR:" : null, alert: TRUE);
+            minor_announce(I18n.T(Tx.the_emergency_shuttle_will_launch_in_sec, TIME_LEFT), emagged ? I18n.T(Tx.system_error) : null, alert: TRUE);
             return TRUE;
         }
         return FALSE;
@@ -386,7 +386,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
                         : "");
                 break;
         }
-        minor_announce(scramble_message_replace_chars(msg, replaceprob: 10), "Emergency Shuttle", TRUE);
+        minor_announce(scramble_message_replace_chars(msg, replaceprob: 10), I18n.T(Tx.emergency_shuttle), TRUE);
     }
 
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency_console.dm:296
@@ -398,7 +398,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) || ENGINES_STARTED) //SYSTEM ERROR: THE SHUTTLE WILL LA-SYSTEM ERROR: THE SHUTTLE WILL LA-SYSTEM ERROR: THE SHUTTLE WILL LAUNCH IN 10 SECONDS
         {
-            balloon_alert(user, "shuttle already about to launch!");
+            balloon_alert(user, I18n.T(Tx.shuttle_already_about_to_launch));
             return FALSE;
         }
 

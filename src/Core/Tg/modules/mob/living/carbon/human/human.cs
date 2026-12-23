@@ -593,7 +593,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
             if (Dm.truthy(is_mouth_covered()))
             {
-                balloon_alert(this, "remove your mask first!");
+                balloon_alert(this, I18n.T(Tx.remove_your_mask_first));
                 return FALSE;
             }
 
@@ -612,12 +612,12 @@ public partial class mob_living_carbon_human : mob_living_carbon
             obj_item_organ_lungs human_lungs = get_organ_slot(ORGAN_SLOT_LUNGS) as obj_item_organ_lungs;
             if (human_lungs == null)
             {
-                balloon_alert(this, "you don't have lungs!");
+                balloon_alert(this, I18n.T(Tx.you_dont_have_lungs));
                 return FALSE;
             }
             if (Dm.truthy(Dm.bitand(human_lungs.organ_flags, ORGAN_FAILING)))
             {
-                balloon_alert(this, "your lungs are too damaged!");
+                balloon_alert(this, I18n.T(Tx.your_lungs_are_too_damaged));
                 return FALSE;
             }
 
@@ -626,7 +626,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
             if (!Dm.truthy(await do_after(this, delay: Dm.truthy(panicking) ? CPR_PANIC_SPEED : (3 * SECONDS), target: target)))
             {
-                balloon_alert(this, "you fail to perform CPR!");
+                balloon_alert(this, I18n.T(Tx.you_fail_to_perform_cpr));
                 return FALSE;
             }
 

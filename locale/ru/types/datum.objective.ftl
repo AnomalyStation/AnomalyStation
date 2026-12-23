@@ -153,12 +153,12 @@ datum-objective-exile = изгнание
     .pre = изгнании
     .gender = neuter
 # machine draft
-datum-objective-heretic_research = Исследования
-    .gen = Исследований
-    .dat = Исследованиям
-    .acc = Исследования
-    .ins = Исследованиями
-    .pre = Исследованиях
+datum-objective-heretic_research = исследования
+    .gen = исследований
+    .dat = исследованиям
+    .acc = исследования
+    .ins = исследованиями
+    .pre = исследованиях
     .gender = plural
 # machine draft
 datum-objective-heretic_summon = призыв монстров
@@ -229,12 +229,12 @@ datum-objective-minor_sacrifice = малая жертва
     .pre = малой жертве
     .gender = female
 # machine draft
-datum-objective-mutiny = Мятеж
-    .gen = Мятежа
-    .dat = Мятежу
-    .acc = Мятеж
-    .ins = Мятежом
-    .pre = Мятеже
+datum-objective-mutiny = мятеж
+    .gen = мятежа
+    .dat = мятежу
+    .acc = мятеж
+    .ins = мятежом
+    .pre = мятеже
     .gender = male
 # machine draft
 datum-objective-nuclear = ядерный взрыв

@@ -1,10 +1,10 @@
 # machine draft
-obj-item-circuitboard = Плата
-    .gen = Платы
-    .dat = Плате
-    .acc = Плату
-    .ins = Платой
-    .pre = Плате
+obj-item-circuitboard = плата
+    .gen = платы
+    .dat = плате
+    .acc = плату
+    .ins = платой
+    .pre = плате
     .gender = female
 # machine draft
 obj-item-circuitboard-aicore = Ядро ИИ

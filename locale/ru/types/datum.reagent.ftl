@@ -463,12 +463,12 @@ datum-reagent-catalyst_agent = Катализатор
     .pre = Катализаторе
     .gender = male
 # machine draft
-datum-reagent-catalyst_agent-ph = Катализатор pH
-    .gen = Катализатора pH
-    .dat = Катализатору pH
-    .acc = Катализатор pH
-    .ins = Катализатором pH
-    .pre = Катализаторе pH
+datum-reagent-catalyst_agent-ph = катализатор pH
+    .gen = катализатора pH
+    .dat = катализатору pH
+    .acc = катализатор pH
+    .ins = катализатором pH
+    .pre = катализаторе pH
     .gender = male
 # machine draft
 datum-reagent-catalyst_agent-ph-generic = Ионный модулятор

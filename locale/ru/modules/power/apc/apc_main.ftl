@@ -67,3 +67,11 @@ area-power-controller = локальный контроллер питания
     .gender = male
 # machine draft
 a-control-terminal-for-the-areas-electri = Терминал управления электросистемами помещения.
+# machine draft
+toggle-environment-power = Питание системы среды
+# machine draft
+toggle-equipment-power = Питание оборудования
+# machine draft
+toggle-lighting-power = Питание освещения
+# machine draft
+toggle-power = Включить или выключить

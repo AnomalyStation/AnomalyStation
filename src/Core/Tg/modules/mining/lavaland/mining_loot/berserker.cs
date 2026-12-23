@@ -94,7 +94,7 @@ public partial class obj_item_clothing_head_hooded_berserker : obj_item_clothing
         {
             datum_action_item_action_berserk_mode ragemode = Dm.locate<datum_action_item_action_berserk_mode>(actions);
             to_chat(owner, span_cult_large(I18n.T(Tx.berserk_mode_is_fully_charged)));
-            balloon_alert(owner, "berserk charged");
+            balloon_alert(owner, I18n.T(Tx.berserk_charged));
             if (ragemode != null)
                 await ragemode.build_all_button_icons(UPDATE_BUTTON_STATUS);
         }

@@ -767,12 +767,12 @@ obj-effect-landmark-start-station_engineer = Инженер станции
 # BandaStation
 obj-effect-landmark-start-warden = Смотритель
 # machine draft
-obj-effect-landmark-start-wizard = Волшебник
-    .gen = Волшебника
-    .dat = Волшебнику
-    .acc = Волшебника
-    .ins = Волшебником
-    .pre = Волшебнике
+obj-effect-landmark-start-wizard = волшебник
+    .gen = волшебника
+    .dat = волшебнику
+    .acc = волшебника
+    .ins = волшебником
+    .pre = волшебнике
     .gender = male
 # machine draft
 obj-effect-landmark-transport-nav_beacon-tram = пункт назначения трамвая

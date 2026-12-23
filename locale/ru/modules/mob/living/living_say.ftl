@@ -1,7 +1,7 @@
 # BandaStation: code/modules/mob/mob_say.dm
 message-not-sent-due-to-slowmode-please = Сообщение не было отправлено из-за слоумода. Пожалуйста, ждите { $a1 } секунд между сообщениями.{"\u000A"}"{ $a2 }"
-# BandaStation: code/modules/mob/living/living_say.dm
-something-but-the-motions-are-too-subtle = { $a1 } { $a2 } что-то, но движения едва заметны, чтобы разобрать их.
+# machine draft
+something-but-the-motions-are-too-subtle = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } что-то, но движения едва заметны, чтобы разобрать их.
 # machine draft
 something-but-you-are-too-far-away = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } что-то, но вы слишком далеко, чтобы услышать { CASE($a3, "acc") }.
 # machine draft

@@ -928,8 +928,8 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
             case DETONATION_HIT_SYNDIE_BASE:
             {
                 priority_announce(
-                    "Long Range Scanners indicate that the nuclear device has detonated on a previously unknown base, we assume the base to be of Syndicate Origin. Good work crew.",
-                    "Nuclear Operations Command");
+                    I18n.T(Tx.long_range_scanners_indicate_that_the_nu),
+                    I18n.T(Tx.nuclear_operations_command));
 
                 var syndicate_base = await SSmapping.lazy_load_template(LAZY_TEMPLATE_KEY_NUKIEBASE) as datum_turf_reservation;
                 Waiting.Detach(gib_the_base(syndicate_base));
@@ -938,8 +938,8 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
 
             default:
                 priority_announce(
-                    "Long Range Scanners indicate that the nuclear device has detonated; however seismic activity on the station is minimal. We anticipate that the device has not detonated on the station itself.",
-                    "Nuclear Operations Command");
+                    I18n.T(Tx.long_range_scanners_indicate_that_the_nu_2),
+                    I18n.T(Tx.nuclear_operations_command));
                 break;
         }
 

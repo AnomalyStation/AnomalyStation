@@ -350,14 +350,14 @@ public static partial class GlobalProcs
     {
         if (QDELETED(GLOB.cult_narsie)) // uno
         {
-            priority_announce("Status report? We detected an anomaly, but it disappeared almost immediately.", Dm.text("[] Higher Dimensional Affairs", command_name()), "sound/announcer/notice/notice1.ogg");
+            priority_announce(I18n.T(Tx.status_report_we_detected_an_anomaly_but), I18n.T(Tx.higher_dimensional_affairs, command_name()), "sound/announcer/notice/notice1.ogg");
             GLOB.cult_narsie = null;
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(cult_ending_helper), CULT_FAILURE_NARSIE_KILLED), 2 * SECONDS, file: "code/modules/power/singularity/narsie.dm", line: 261);
             return;
         }
         priority_announce(
-            text: "An acausal dimensional event has been detected in your sector. Event has been flagged EXTINCTION-CLASS. Directing all available assets toward simulating solutions. SOLUTION ETA: 60 SECONDS.",
-            title: Dm.text("[] Higher Dimensional Affairs", command_name()),
+            text: I18n.T(Tx.an_acausal_dimensional_event_has_been_de),
+            title: I18n.T(Tx.higher_dimensional_affairs, command_name()),
             sound: "sound/announcer/alarm/airraid.ogg");
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(narsie_end_second_check)), 50 * SECONDS, file: "code/modules/power/singularity/narsie.dm", line: 268);
     }
@@ -368,12 +368,12 @@ public static partial class GlobalProcs
     {
         if (QDELETED(GLOB.cult_narsie)) // dos
         {
-            priority_announce("Simulations aborted, sensors report that the acasual event is normalizing. Good work, crew.", Dm.text("[] Higher Dimensional Affairs", command_name()), "sound/announcer/notice/notice1.ogg");
+            priority_announce(I18n.T(Tx.simulations_aborted_sensors_report_that), I18n.T(Tx.higher_dimensional_affairs, command_name()), "sound/announcer/notice/notice1.ogg");
             GLOB.cult_narsie = null;
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(cult_ending_helper), CULT_FAILURE_NARSIE_KILLED), 2 * SECONDS, file: "code/modules/power/singularity/narsie.dm", line: 275);
             return;
         }
-        priority_announce("Simulations on acausal dimensional event complete. Deploying solution package now. Deployment ETA: ONE MINUTE. ", Dm.text("[] Higher Dimensional Affairs", command_name()));
+        priority_announce(I18n.T(Tx.simulations_on_acausal_dimensional_event), I18n.T(Tx.higher_dimensional_affairs, command_name()));
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(narsie_start_destroy_station)), 5 * SECONDS, file: "code/modules/power/singularity/narsie.dm", line: 278);
     }
 
@@ -393,7 +393,7 @@ public static partial class GlobalProcs
     {
         if (QDELETED(GLOB.cult_narsie)) // tres
         {
-            priority_announce("Normalization detected! Abort the solution package!", Dm.text("[] Higher Dimensional Affairs", command_name()), "sound/announcer/notice/notice1.ogg");
+            priority_announce(I18n.T(Tx.normalization_detected_abort_the_solutio), I18n.T(Tx.higher_dimensional_affairs, command_name()), "sound/announcer/notice/notice1.ogg");
             SSshuttle.clearHostileEnvironment(GLOB.cult_narsie);
             GLOB.cult_narsie = null;
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(narsie_last_second_win)), 2 * SECONDS, file: "code/modules/power/singularity/narsie.dm", line: 294);

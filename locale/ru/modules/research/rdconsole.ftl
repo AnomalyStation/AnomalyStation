@@ -44,3 +44,5 @@ no-tech-disk-inserted = Технологический диск не встав�
 uploading-technology-disk = Загрузка технологии на диск.
 # BandaStation: code/modules/research/rdconsole.dm
 downloading-to-technology-disk = Загрузка на технологический диск.
+# machine draft
+security-protocols-disabled = протоколы безопасности отключены

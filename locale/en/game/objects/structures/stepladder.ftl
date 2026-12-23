@@ -17,3 +17,6 @@ you-fold = You fold { $a1 }.
 stepladder = stepladder
 a-folding-two-sided-stepladder-unfold-it = A folding two-sided stepladder. Unfold it under an opening to climb to the deck above.
 a-two-sided-stepladder-its-platform-reac = A two-sided stepladder. Its platform reaches the deck above.
+climb-down = Climb down
+climb-up = Climb up
+fold-up = Fold up

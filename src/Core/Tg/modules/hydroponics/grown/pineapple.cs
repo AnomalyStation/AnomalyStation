@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_pineapple;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,6 +29,6 @@ public partial class obj_item_food_grown_pineapple : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/pineapple.dm:36
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_pineappleslice), 3, 15, Dm.named("screentip_verb", "Cut"));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_pineappleslice), 3, 15, Dm.named("screentip_verb", I18n.T(Tx.cut)));
     }
 }

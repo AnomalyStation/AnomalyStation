@@ -52,7 +52,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
 
     // tg: code/game/machinery/portagrav.dm:50 (Initialize's var/static/list/tool_behaviors)
     private static DmList tool_behaviors => TgState.Current.obj_machinery_power_portagrav__tool_behaviors ??= Dm.list(
-        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Anchor"))));
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.anchor)))));
 
     // tg: code/game/machinery/portagrav.dm:38
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -65,7 +65,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
 
         Waiting.NoSleep(AddElement(
             typeof(datum_element_contextual_screentip_bare_hands),
-            Dm.named("rmb_text", "Toggle power")));
+            Dm.named("rmb_text", I18n.T(Tx.toggle_power))));
 
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
         return dot;
@@ -148,12 +148,12 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
             return NONE;
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, "must open panel!");
+            balloon_alert(user, I18n.T(Tx.must_open_panel));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(cell))
         {
-            balloon_alert(user, "already has a cell!");
+            balloon_alert(user, I18n.T(Tx.already_has_a_cell));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -184,7 +184,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
         object dot = await base.wrench_act(user, tool);
         if (Dm.truthy(on))
         {
-            balloon_alert(user, "turn off first!");
+            balloon_alert(user, I18n.T(Tx.turn_off_first));
             return dot;
         }
         await default_unfasten_wrench(user, tool);
@@ -231,7 +231,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
         visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
         if (user != null)
         {
-            balloon_alert(user, "unsafe gravity unlocked");
+            balloon_alert(user, I18n.T(Tx.unsafe_gravity_unlocked));
             user.log_message(Dm.text("emagged [].", this), LOG_ATTACK);
         }
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
@@ -253,17 +253,17 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
         if (!Dm.truthy(anchored))
         {
             if (user != null)
-                balloon_alert(user, "not anchored!");
+                balloon_alert(user, I18n.T(Tx.not_anchored));
             return FALSE;
         }
         if ((!Dm.truthy(wire_mode) && Dm.num(cell_obj?.charge) < draw_per_range * Dm.num(range)) || (Dm.truthy(wire_mode) && Dm.num(surplus()) < draw_per_range * Dm.num(range)))
         {
             if (user != null)
-                balloon_alert(user, "not enough power!");
+                balloon_alert(user, I18n.T(Tx.not_enough_power));
             return FALSE;
         }
         if (user != null)
-            balloon_alert(user, "turned on");
+            balloon_alert(user, I18n.T(Tx.turned_on));
         on = TRUE;
         START_PROCESSING(SSmachines, this);
         gravity_field = await Dm.new_async<datum_proximity_monitor_advanced_gravity_subtle_effect>(this, Dm.named("range", range), Dm.named("gravity", grav_strength));
@@ -276,7 +276,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
     {
         on = FALSE;
         if (user != null)
-            balloon_alert(user, "turned off");
+            balloon_alert(user, I18n.T(Tx.turned_off));
         STOP_PROCESSING(SSmachines, this);
         QDEL_NULL(ref gravity_field);
         update_appearance();

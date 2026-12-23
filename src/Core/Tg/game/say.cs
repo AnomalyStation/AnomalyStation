@@ -253,9 +253,14 @@ public partial class atom_movable : atom
         //Start name span.
         string spanpart2 = "<span class='name'>";
         //Radio freq/name display
-        string freqpart = Dm.truthy(radio_freq) ? Dm.text("\\[[]\\] ", get_radio_name(radio_freq, radio_freq_name)) : "";
+        string freqpart = Dm.truthy(radio_freq) ? I18n.T(Tx.text, get_radio_name(radio_freq, radio_freq_name)) + " " : "";
         //Speaker name
         object namepart = (message_mods[MODE_SPEAKER_NAME_OVERRIDE] is var or__1 && Dm.truthy(or__1) ? or__1 : speaker.get_message_voice(visible_name));
+
+        // a player's name is shown as it is, also when it reads the same as a text of the game
+        string nametext = Dm.str(namepart);
+        if (I18n.Find(nametext) == null)
+            nametext = I18n.T(Tx.name_of_the_speaker, I18n.Verbatim(nametext));
 
         //End name span.
         string endspanpart = "</span>";
@@ -283,7 +288,7 @@ public partial class atom_movable : atom
 
         object speaker_voice_description = (message_mods[MODE_SPEAKER_GENDER_OVERRIDE] is var or__3 && Dm.truthy(or__3) ? or__3 : speaker.get_voice_description());
 
-        return Dm.text("[][][][][][][][][]", spanpart1, spanpart2, freqpart, languageicon, compose_track_href(speaker, namepart), span_tooltip_subtle(Dm.str(speaker_voice_description), Dm.str(namepart)), compose_job(speaker, message_language, raw_message, radio_freq), endspanpart, messagepart);
+        return Dm.text("[][][][][][][][][]", spanpart1, spanpart2, freqpart, languageicon, compose_track_href(speaker, namepart), span_tooltip_subtle(Dm.str(speaker_voice_description), nametext), compose_job(speaker, message_language, raw_message, radio_freq), endspanpart, messagepart);
     }
 
     // tg: code/game/say.dm:191
@@ -352,7 +357,7 @@ public partial class atom_movable : atom
         message_mods ??= Dm.list();
         // If we only care about the emote part, early return.
         if (Dm.truthy(message_mods[MODE_CUSTOM_SAY_ERASE_INPUT]))
-            return apply_message_emphasis(message_mods[MODE_CUSTOM_SAY_EMOTE]);
+            return I18n.T(Tx.custom_emote, I18n.Verbatim(Dm.str(apply_message_emphasis(message_mods[MODE_CUSTOM_SAY_EMOTE]))));
 
         // Otherwise, we format our full quoted message.
         if (!Dm.truthy(input))
@@ -368,12 +373,17 @@ public partial class atom_movable : atom
 
         /* all inputs should be fully figured out past this point */
 
+        bool players_words = game_words(this, input) == null; // before the markup goes in
         object processed_input = apply_message_emphasis(input); //This MUST be done first so that we don't get clipped by spans
         processed_input = attach_spans(processed_input, spans);
 
         object processed_say_mod = apply_message_emphasis(say_mod);
 
-        return Dm.text("[], \"[]\"", processed_say_mod, processed_input);
+        if (players_words)
+            processed_input = I18n.Verbatim(Dm.str(processed_input));
+        if (Dm.truthy(message_mods[MODE_CUSTOM_SAY_EMOTE]))
+            processed_say_mod = I18n.Verbatim(Dm.str(processed_say_mod));
+        return I18n.T(Tx.says, processed_say_mod, processed_input);
     }
 
     // tg: code/game/say.dm:243
@@ -446,7 +456,7 @@ public partial class atom : datum
     public virtual object get_voice(float? add_id_name = null)
     {
         add_id_name ??= FALSE;
-        return Dm.text("[]", this); //Returns the atom's name, prepended with 'The' if it's not a proper noun
+        return I18n.Kept(Tx.voice, this); //Returns the atom's name, prepended with 'The' if it's not a proper noun
     }
 
     /**
@@ -463,6 +473,16 @@ public partial class atom : datum
 
 public static partial class GlobalProcs
 {
+    /// <summary>The record of what <paramref name="speaker"/> says when the words are the game's own; null for words of a player, which no language translates.</summary>
+    public static I18n.Record game_words(atom speaker, object words)
+    {
+        if (speaker is atom_movable_virtualspeaker { source: not null } radio)
+            speaker = radio.source;
+        if (speaker is mob { ckey: not null } || words is not string text)
+            return null;
+        return I18n.Find(text) ?? I18n.Find(html_decode(text)); // say() encodes what it is given
+    }
+
     /**
      * Replaces player chat emphasis characters with the corresponding HTML tags in the input string.
      *
@@ -486,7 +506,8 @@ public static partial class GlobalProcs
             apply_message_emphasis__emphasis_regex = Dm.regex(Dm.text("(\\\\\\\\?(?:[]))(.+?)\\\\1", jointext(escaped_emphasis_characters, "|")), "g"); // the template keeps DM's escapes, as tg's source writes them
         }
 
-        return apply_message_emphasis__emphasis_regex.Replace_char(input, "/proc/" + nameof(GlobalProcs.__replace_message_emphasis));
+        object output = apply_message_emphasis__emphasis_regex.Replace_char(input, "/proc/" + nameof(GlobalProcs.__replace_message_emphasis));
+        return I18n.IsVerbatim(input as string) ? I18n.Verbatim(Dm.str(output)) : output;
     }
 
     // tg: code/game/say.dm:273  apply_message_emphasis's var/static/regex/emphasis_regex

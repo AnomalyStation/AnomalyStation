@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_sorter_filters;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,7 +161,7 @@ public partial class datum_sortrouter_filter_is_path_specific : datum_sortrouter
         {
             name = "awaiting item";
             to_chat(user, "Hit the sorter with the item of choice to set the filter.");
-            sorter.balloon_alert(user, "awaiting item!");
+            sorter.balloon_alert(user, I18n.T(Tx.awaiting_item));
             currently_listening = TRUE;
             RegisterSignal(sorter, COMSIG_ATOM_ATTACKBY, nameof(sorter_hit));
         }
@@ -177,7 +178,7 @@ public partial class datum_sortrouter_filter_is_path_specific : datum_sortrouter
         currently_listening = FALSE;
         value = attacking_item.type;
         name = attacking_item.name;
-        sorter.balloon_alert(user as mob, "filter set");
+        sorter.balloon_alert(user as mob, I18n.T(Tx.filter_set));
         UnregisterSignal(sorter, COMSIG_ATOM_ATTACKBY);
         return COMPONENT_NO_AFTERATTACK;
     }

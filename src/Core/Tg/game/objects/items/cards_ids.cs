@@ -1839,11 +1839,11 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
         // return ITEM_INTERACT_BLOCKING to cancel any part of the following the attack chain.
         if (interacting_with is mob_living_carbon_human human_target)
         {
-            interacting_with.balloon_alert(user, "scanning ID card...");
+            interacting_with.balloon_alert(user, I18n.T(Tx.scanning_id_card));
 
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, interacting_with, cog_icon: null)))
             {
-                interacting_with.balloon_alert(user, "interrupted!");
+                interacting_with.balloon_alert(user, I18n.T(Tx.interrupted));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -1851,12 +1851,12 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
 
             if (Dm.length(target_id_cards) == 0)
             {
-                interacting_with.balloon_alert(user, "no IDs!");
+                interacting_with.balloon_alert(user, I18n.T(Tx.no_ids));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             object selected_id = pick(target_id_cards);
-            interacting_with.balloon_alert(user, "IDs synced");
+            interacting_with.balloon_alert(user, I18n.T(Tx.ids_synced));
             theft_target = WEAKREF(selected_id as datum) as datum_weakref;
             await ui_interact(user);
             return ITEM_INTERACT_SUCCESS;
@@ -1864,7 +1864,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
 
         if (interacting_with is obj_item target_item)
         {
-            interacting_with.balloon_alert(user, "scanning ID card...");
+            interacting_with.balloon_alert(user, I18n.T(Tx.scanning_id_card));
 
             DmList target_id_cards = target_item.get_all_contents_type(typeof(obj_item_card_id)) as DmList;
             object target_item_id = target_item.GetID();
@@ -1874,12 +1874,12 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
 
             if (Dm.length(target_id_cards) == 0)
             {
-                interacting_with.balloon_alert(user, "no IDs!");
+                interacting_with.balloon_alert(user, I18n.T(Tx.no_ids));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             object selected_id = pick(target_id_cards);
-            interacting_with.balloon_alert(user, "IDs synced");
+            interacting_with.balloon_alert(user, I18n.T(Tx.ids_synced));
             theft_target = WEAKREF(selected_id as datum) as datum_weakref;
             await ui_interact(user);
             return ITEM_INTERACT_SUCCESS;
@@ -2349,12 +2349,12 @@ public partial class obj_item_card_cardboard : obj_item_card
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null || held_item == this)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Show ID";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.show_id);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (IS_WRITING_UTENSIL(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Modify";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.modify);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

@@ -95,12 +95,12 @@ obj-item-wallframe-firealarm = рама пожарной сигнализаци�
     .pre = раме пожарной сигнализации
     .gender = female
 # machine draft
-obj-item-wallframe-fireaxecabinet = Шкаф с пожарным топором
-    .gen = Шкафа с пожарным топором
-    .dat = Шкафу с пожарным топором
-    .acc = Шкаф с пожарным топором
-    .ins = Шкафом с пожарным топором
-    .pre = Шкафе с пожарным топором
+obj-item-wallframe-fireaxecabinet = шкаф с пожарным топором
+    .gen = шкафа с пожарным топором
+    .dat = шкафу с пожарным топором
+    .acc = шкаф с пожарным топором
+    .ins = шкафом с пожарным топором
+    .pre = шкафе с пожарным топором
     .gender = male
 # machine draft
 obj-item-wallframe-fireaxecabinet-jawsofrecovery = шкафчик для гидравлических спасательных клещей
@@ -166,12 +166,12 @@ obj-item-wallframe-light_switch = переключатель света
     .pre = переключателе света
     .gender = male
 # machine draft
-obj-item-wallframe-mirror = Зеркало
-    .gen = Зеркала
-    .dat = Зеркалу
-    .acc = Зеркало
-    .ins = Зеркалом
-    .pre = Зеркале
+obj-item-wallframe-mirror = зеркало
+    .gen = зеркала
+    .dat = зеркалу
+    .acc = зеркало
+    .ins = зеркалом
+    .pre = зеркале
     .gender = neuter
 # machine draft
 obj-item-wallframe-mirror-broken = разбитое зеркало

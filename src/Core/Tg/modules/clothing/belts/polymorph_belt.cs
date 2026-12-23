@@ -60,21 +60,21 @@ public partial class obj_item_polymorph_belt : obj_item
 
         if (Dm.truthy(active))
         {
-            balloon_alert(user, "core already inserted!");
+            balloon_alert(user, I18n.T(Tx.core_already_inserted));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, "inserting...");
+        balloon_alert(user, I18n.T(Tx.inserting));
 
         if (!Dm.truthy(await do_after(user, delay: 3 * SECONDS, target: this)))
         {
-            balloon_alert(user, "interrupted!");
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(active))
         {
-            balloon_alert(user, "core already inserted!");
+            balloon_alert(user, I18n.T(Tx.core_already_inserted));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -96,30 +96,30 @@ public partial class obj_item_polymorph_belt : obj_item
             return dot;
         if (!isanimal_or_basicmob(target_mob))
         {
-            balloon_alert(user, "target too complex!");
+            balloon_alert(user, I18n.T(Tx.target_too_complex));
             return TRUE;
         }
         if (Dm.truthy(Dm.bitand(target_mob.mob_biotypes, Dm.bitor(Dm.bitor(MOB_HUMANOID, MOB_ROBOTIC), Dm.bitor(Dm.bitor(MOB_SPECIAL, MOB_SPIRIT), MOB_UNDEAD)))))
         {
-            balloon_alert(user, "incompatible!");
+            balloon_alert(user, I18n.T(Tx.incompatible));
             return TRUE;
         }
         if (!Dm.truthy(target_mob.compare_sentience_type(SENTIENCE_ORGANIC)))
         {
-            balloon_alert(user, "target too intelligent!");
+            balloon_alert(user, I18n.T(Tx.target_too_intelligent));
             return TRUE;
         }
         if (Dm.eq(stored_mob_type, target_mob.type))
         {
-            balloon_alert(user, "already scanned!");
+            balloon_alert(user, I18n.T(Tx.already_scanned));
             return TRUE;
         }
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, target_mob)))
         {
-            balloon_alert(user, "busy!");
+            balloon_alert(user, I18n.T(Tx.busy));
             return TRUE;
         }
-        balloon_alert(user, "scanning...");
+        balloon_alert(user, I18n.T(Tx.scanning));
         visible_message(span_notice(I18n.T(Tx.begins_scanning_with, user, target_mob, this)));
         if (!Dm.truthy(await do_after(user, delay: 5 * SECONDS, target: target_mob)))
             return TRUE;
@@ -186,7 +186,7 @@ public partial class datum_action_cooldown_spell_shapeshift_polymorph_belt : dat
         animate(Dm.named("transform", Dm.mul(matrix(), 1.3f)), Dm.named("time", animate_step), Dm.named("easing", SINE_EASING));
         animate(Dm.named("transform", Dm.mul(matrix(), 0.1f)), Dm.named("time", animate_step), Dm.named("easing", SINE_EASING));
 
-        cast_on.balloon_alert(cast_on as mob, "transforming...");
+        cast_on.balloon_alert(cast_on as mob, I18n.T(Tx.transforming));
         if (!Dm.truthy(await do_after(cast_on as atom_movable, delay: channel_time, target: cast_on)))
         {
             animate(cast_on, Dm.named("transform", matrix()), Dm.named("time", 0), Dm.named("easing", SINE_EASING));

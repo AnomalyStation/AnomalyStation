@@ -126,14 +126,14 @@ public partial class obj_machinery_incident_display : obj_machinery
         mob_living living_user = (mob_living)user;
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && !Dm.truthy(living_user.combat_mode) && Dm.num(atom_integrity) < max_integrity)
-            context[SCREENTIP_CONTEXT_LMB] = "repair display";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_display);
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL) && !Dm.truthy(living_user.combat_mode))
         {
             if (sign_features == DISPLAY_TRAM)
-                context[SCREENTIP_CONTEXT_LMB] = "change to delam mode";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_to_delam_mode);
             else
-                context[SCREENTIP_CONTEXT_LMB] = "change to tram mode";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_to_tram_mode);
         }
 
         return CONTEXTUAL_SCREENTIP_SET;

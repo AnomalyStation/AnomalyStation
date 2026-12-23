@@ -214,12 +214,12 @@ obj-item-gun-ballistic-automatic-wt550 = автомат WT-550
 # BandaStation
 obj-item-gun-ballistic-bow = поклон
 # machine draft
-obj-item-gun-ballistic-bow-ashenbow = Пепельный лук
-    .gen = Пепельного лука
-    .dat = Пепельному луку
-    .acc = Пепельный лук
-    .ins = Пепельным луком
-    .pre = Пепельном луке
+obj-item-gun-ballistic-bow-ashenbow = пепельный лук
+    .gen = пепельного лука
+    .dat = пепельному луку
+    .acc = пепельный лук
+    .ins = пепельным луком
+    .pre = пепельном луке
     .gender = male
 # machine draft
 obj-item-gun-ballistic-bow-divine = божественный лук
@@ -238,12 +238,12 @@ obj-item-gun-ballistic-bow-longbow = длинный лук
     .pre = длинном луке
     .gender = male
 # machine draft
-obj-item-gun-ballistic-bow-shortbow = Короткий лук
-    .gen = Короткого лука
-    .dat = Короткому луку
-    .acc = Короткий лук
-    .ins = Коротким луком
-    .pre = Коротком луке
+obj-item-gun-ballistic-bow-shortbow = короткий лук
+    .gen = короткого лука
+    .dat = короткому луку
+    .acc = короткий лук
+    .ins = коротким луком
+    .pre = коротком луке
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/.357_revolver.toml
 obj-item-gun-ballistic-revolver = револьвер .357 калибра
@@ -390,20 +390,20 @@ obj-item-gun-ballistic-rifle-boltaction-harpoon = баллистическое �
     .pre = баллистическом гарпунном ружье
     .gender = neuter
 # machine draft
-obj-item-gun-ballistic-rifle-boltaction-pipegun = Трубное ружьё
-    .gen = Трубного ружья
-    .dat = Трубному ружью
-    .acc = Трубное ружьё
-    .ins = Трубным ружьём
-    .pre = Трубном ружье
+obj-item-gun-ballistic-rifle-boltaction-pipegun = трубное ружьё
+    .gen = трубного ружья
+    .dat = трубному ружью
+    .acc = трубное ружьё
+    .ins = трубным ружьём
+    .pre = трубном ружье
     .gender = neuter
 # machine draft
-obj-item-gun-ballistic-rifle-boltaction-pipegun-pistol = Трубный пистолет
-    .gen = Трубного пистолета
-    .dat = Трубному пистолету
-    .acc = Трубный пистолет
-    .ins = Трубным пистолетом
-    .pre = Трубном пистолете
+obj-item-gun-ballistic-rifle-boltaction-pipegun-pistol = трубный пистолет
+    .gen = трубного пистолета
+    .dat = трубному пистолету
+    .acc = трубный пистолет
+    .ins = трубным пистолетом
+    .pre = трубном пистолете
     .gender = male
 # machine draft
 obj-item-gun-ballistic-rifle-boltaction-pipegun-pistol-prime = королевский трубчатый пистолет
@@ -414,12 +414,12 @@ obj-item-gun-ballistic-rifle-boltaction-pipegun-pistol-prime = королевс�
     .pre = королевском трубчатом пистолете
     .gender = male
 # machine draft
-obj-item-gun-ballistic-rifle-boltaction-pipegun-prime = Королевское трубное ружьё
-    .gen = Королевского трубного ружья
-    .dat = Королевскому трубному ружью
-    .acc = Королевское трубное ружьё
-    .ins = Королевским трубным ружьём
-    .pre = Королевском трубном ружье
+obj-item-gun-ballistic-rifle-boltaction-pipegun-prime = королевское трубное ружьё
+    .gen = королевского трубного ружья
+    .dat = королевскому трубному ружью
+    .acc = королевское трубное ружьё
+    .ins = королевским трубным ружьём
+    .pre = королевском трубном ружье
     .gender = neuter
 # machine draft
 obj-item-gun-ballistic-rifle-boltaction-prime = спортивная винтовка Сахно-Жихао
@@ -456,12 +456,12 @@ obj-item-gun-ballistic-rifle-lionhunter = винтовка Охотника на
 # BandaStation: code/modules/antagonists/heretic/items/hunter_rifle.dm
 obj-item-gun-ballistic-rifle-lionhunter--desc = Антикварная винтовка, которая выглядит безупречно, несмотря на свою явную старость.
 # machine draft
-obj-item-gun-ballistic-rifle-rebarxbow = Нагретый арбалет для арматуры
-    .gen = Нагретого арбалета для арматуры
-    .dat = Нагретому арбалету для арматуры
-    .acc = Нагретый арбалет для арматуры
-    .ins = Нагретым арбалетом для арматуры
-    .pre = Нагретом арбалете для арматуры
+obj-item-gun-ballistic-rifle-rebarxbow = нагретый арбалет для арматуры
+    .gen = нагретого арбалета для арматуры
+    .dat = нагретому арбалету для арматуры
+    .acc = нагретый арбалет для арматуры
+    .ins = нагретым арбалетом для арматуры
+    .pre = нагретом арбалете для арматуры
     .gender = male
 # machine draft
 obj-item-gun-ballistic-rifle-rebarxbow-forced = напряжённый арбалет из арматуры
@@ -472,12 +472,12 @@ obj-item-gun-ballistic-rifle-rebarxbow-forced = напряжённый арба�
     .pre = напряжённом арбалете из арматуры
     .gender = male
 # machine draft
-obj-item-gun-ballistic-rifle-rebarxbow-syndie = Арбалет Синдиката для арматуры
-    .gen = Арбалета Синдиката для арматуры
-    .dat = Арбалету Синдиката для арматуры
-    .acc = Арбалет Синдиката для арматуры
-    .ins = Арбалетом Синдиката для арматуры
-    .pre = Арбалете Синдиката для арматуры
+obj-item-gun-ballistic-rifle-rebarxbow-syndie = арбалет Синдиката для арматуры
+    .gen = арбалета Синдиката для арматуры
+    .dat = арбалету Синдиката для арматуры
+    .acc = арбалет Синдиката для арматуры
+    .ins = арбалетом Синдиката для арматуры
+    .pre = арбалете Синдиката для арматуры
     .gender = male
 # machine draft
 obj-item-gun-ballistic-rifle-sks = Полуавтоматическая винтовка Сахно СКС
@@ -544,12 +544,12 @@ obj-item-gun-ballistic-shotgun-automatic-combat-compact = компактный �
     .pre = компактном боевом дробовике
     .gender = male
 # machine draft
-obj-item-gun-ballistic-shotgun-automatic-dual_tube = Дробовик-циклер
-    .gen = Дробовика-циклера
-    .dat = Дробовику-циклеру
-    .acc = Дробовик-циклер
-    .ins = Дробовиком-циклером
-    .pre = Дробовике-циклере
+obj-item-gun-ballistic-shotgun-automatic-dual_tube = дробовик-циклер
+    .gen = дробовика-циклера
+    .dat = дробовику-циклеру
+    .acc = дробовик-циклер
+    .ins = дробовиком-циклером
+    .pre = дробовике-циклере
     .gender = male
 # machine draft
 obj-item-gun-ballistic-shotgun-automatic-dual_tube-bounty = призовой циклерный дробовик
@@ -968,12 +968,12 @@ obj-item-gun-energy-laser-musket-prime = героический лазерный
     .pre = героическом лазерном мушкете
     .gender = male
 # machine draft
-obj-item-gun-energy-laser-musket-repeater = Репитер иконоборца
-    .gen = Репитера иконоборца
-    .dat = Репитеру иконоборца
-    .acc = Репитер иконоборца
-    .ins = Репитером иконоборца
-    .pre = Репитере иконоборца
+obj-item-gun-energy-laser-musket-repeater = репитер иконоборца
+    .gen = репитера иконоборца
+    .dat = репитеру иконоборца
+    .acc = репитер иконоборца
+    .ins = репитером иконоборца
+    .pre = репитере иконоборца
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/Type_5_C_laser_pistol.toml
 obj-item-gun-energy-laser-pistol = лазерный пистолет Тип 5/C
@@ -1248,20 +1248,20 @@ obj-item-gun-energy-recharge-kinetic_accelerator-bdm = инфернальный 
     .pre = инфернальном прото-кинетическом ускорителе
     .gender = male
 # machine draft
-obj-item-gun-energy-recharge-shrink_ray = Бластер уменьшающего луча
-    .gen = Бластера уменьшающего луча
-    .dat = Бластеру уменьшающего луча
-    .acc = Бластер уменьшающего луча
-    .ins = Бластером уменьшающего луча
-    .pre = Бластере уменьшающего луча
+obj-item-gun-energy-recharge-shrink_ray = бластер уменьшающего луча
+    .gen = бластера уменьшающего луча
+    .dat = бластеру уменьшающего луча
+    .acc = бластер уменьшающего луча
+    .ins = бластером уменьшающего луча
+    .pre = бластере уменьшающего луча
     .gender = male
 # machine draft
-obj-item-gun-energy-recharge-shrink_ray-one_shot = Бластер уменьшающего луча
-    .gen = Бластера уменьшающего луча
-    .dat = Бластеру уменьшающего луча
-    .acc = Бластер уменьшающего луча
-    .ins = Бластером уменьшающего луча
-    .pre = Бластере уменьшающего луча
+obj-item-gun-energy-recharge-shrink_ray-one_shot = бластер уменьшающего луча
+    .gen = бластера уменьшающего луча
+    .dat = бластеру уменьшающего луча
+    .acc = бластер уменьшающего луча
+    .ins = бластером уменьшающего луча
+    .pre = бластере уменьшающего луча
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/taser_gun.toml
 obj-item-gun-energy-taser = электрошоковый пистолет
@@ -1370,12 +1370,12 @@ obj-item-gun-magic-midas_hand = Рука Мидаса
     .pre = Руке Мидаса
     .gender = female
 # machine draft
-obj-item-gun-magic-staff-animate = Посох оживления
-    .gen = Посоха оживления
-    .dat = Посоху оживления
-    .acc = Посох оживления
-    .ins = Посохом оживления
-    .pre = Посохе оживления
+obj-item-gun-magic-staff-animate = посох оживления
+    .gen = посоха оживления
+    .dat = посоху оживления
+    .acc = посох оживления
+    .ins = посохом оживления
+    .pre = посохе оживления
     .gender = male
 # machine draft
 obj-item-gun-magic-staff-babel = посох Вавилона
@@ -1386,22 +1386,22 @@ obj-item-gun-magic-staff-babel = посох Вавилона
     .pre = посохе Вавилона
     .gender = male
 # machine draft
-obj-item-gun-magic-staff-change = Посох превращения
-    .gen = Посоха превращения
-    .dat = Посоху превращения
-    .acc = Посох превращения
-    .ins = Посохом превращения
-    .pre = Посохе превращения
+obj-item-gun-magic-staff-change = посох превращения
+    .gen = посоха превращения
+    .dat = посоху превращения
+    .acc = посох превращения
+    .ins = посохом превращения
+    .pre = посохе превращения
     .gender = male
 # BandaStation: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm
 obj-item-gun-magic-staff-change--desc = Артефакт, извергающий потоки сотрясающей энергии, которая заставляет саму форму цели изменяться.
 # machine draft
-obj-item-gun-magic-staff-chaos = Посох хаоса
-    .gen = Посоха хаоса
-    .dat = Посоху хаоса
-    .acc = Посох хаоса
-    .ins = Посохом хаоса
-    .pre = Посохе хаоса
+obj-item-gun-magic-staff-chaos = посох хаоса
+    .gen = посоха хаоса
+    .dat = посоху хаоса
+    .acc = посох хаоса
+    .ins = посохом хаоса
+    .pre = посохе хаоса
     .gender = male
 # machine draft
 obj-item-gun-magic-staff-chaos-true_wabbajack = Вабаджек
@@ -1412,12 +1412,12 @@ obj-item-gun-magic-staff-chaos-true_wabbajack = Вабаджек
     .pre = Вабаджеке
     .gender = male
 # machine draft
-obj-item-gun-magic-staff-door = Посох создания дверей
-    .gen = Посоха создания дверей
-    .dat = Посоху создания дверей
-    .acc = Посох создания дверей
-    .ins = Посохом создания дверей
-    .pre = Посохе создания дверей
+obj-item-gun-magic-staff-door = посох создания дверей
+    .gen = посоха создания дверей
+    .dat = посоху создания дверей
+    .acc = посох создания дверей
+    .ins = посохом создания дверей
+    .pre = посохе создания дверей
     .gender = male
 # machine draft
 obj-item-gun-magic-staff-flying = посох полёта
@@ -1428,12 +1428,12 @@ obj-item-gun-magic-staff-flying = посох полёта
     .pre = посохе полёта
     .gender = male
 # machine draft
-obj-item-gun-magic-staff-healing = Посох исцеления
-    .gen = Посоха исцеления
-    .dat = Посоху исцеления
-    .acc = Посох исцеления
-    .ins = Посохом исцеления
-    .pre = Посохе исцеления
+obj-item-gun-magic-staff-healing = посох исцеления
+    .gen = посоха исцеления
+    .dat = посоху исцеления
+    .acc = посох исцеления
+    .ins = посохом исцеления
+    .pre = посохе исцеления
     .gender = male
 # machine draft
 obj-item-gun-magic-staff-honk = посох хонкоматери
@@ -1444,12 +1444,12 @@ obj-item-gun-magic-staff-honk = посох хонкоматери
     .pre = посохе хонкоматери
     .gender = male
 # machine draft
-obj-item-gun-magic-staff-locker = Посох шкафа
-    .gen = Посоха шкафа
-    .dat = Посоху шкафа
-    .acc = Посох шкафа
-    .ins = Посохом шкафа
-    .pre = Посохе шкафа
+obj-item-gun-magic-staff-locker = посох шкафа
+    .gen = посоха шкафа
+    .dat = посоху шкафа
+    .acc = посох шкафа
+    .ins = посохом шкафа
+    .pre = посохе шкафа
     .gender = male
 # machine draft
 obj-item-gun-magic-staff-necropotence = посох некропотенции
@@ -1460,20 +1460,20 @@ obj-item-gun-magic-staff-necropotence = посох некропотенции
     .pre = посохе некропотенции
     .gender = male
 # machine draft
-obj-item-gun-magic-staff-shrink = Посох уменьшения
-    .gen = Посоха уменьшения
-    .dat = Посоху уменьшения
-    .acc = Посох уменьшения
-    .ins = Посохом уменьшения
-    .pre = Посохе уменьшения
+obj-item-gun-magic-staff-shrink = посох уменьшения
+    .gen = посоха уменьшения
+    .dat = посоху уменьшения
+    .acc = посох уменьшения
+    .ins = посохом уменьшения
+    .pre = посохе уменьшения
     .gender = male
 # machine draft
-obj-item-gun-magic-staff-spellblade = Заклинательный клинок
-    .gen = Заклинательного клинка
-    .dat = Заклинательному клинку
-    .acc = Заклинательный клинок
-    .ins = Заклинательным клинком
-    .pre = Заклинательном клинке
+obj-item-gun-magic-staff-spellblade = заклинательный клинок
+    .gen = заклинательного клинка
+    .dat = заклинательному клинку
+    .acc = заклинательный клинок
+    .ins = заклинательным клинком
+    .pre = заклинательном клинке
     .gender = male
 # machine draft
 obj-item-gun-magic-staff-wipe = посох одержимости

@@ -53,3 +53,10 @@ you-have-been-uploaded-to-a-stationary = Вы загружены в стацио
 exe-installed-and-executed-successfully = { $a1 } ({ $a2 }.exe): установка и запуск выполнены успешно. Локальная копия удалена.
 # machine draft
 the-monitor-can-be-screwed-in-the = Монитор можно <b>привинтить</b>, а панель — <b>поддеть</b> и снять.
+# machine draft
+core-saved-to-buffer = ядро сохранено в буфер
+# machine draft
+transmitters = передатчики { $a1 ->
+        [activated] включены
+       *[deactivated] выключены
+    }

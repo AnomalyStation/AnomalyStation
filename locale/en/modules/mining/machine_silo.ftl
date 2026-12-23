@@ -6,3 +6,7 @@ you-press-the-button-to-ban-s = You press the button to { $a1 }ban { $a2 }'s acc
 it-can-be-linked-to-techfabs-circuit = It can be linked to techfabs, circuit printers and protolathes with a multitool.
 ore-silo = ore silo
 an-all-in-one-bluespace-storage-and = An all-in-one bluespace storage and transmission system for the station's mineral distribution needs.
+saved-to-multitool-buffer = saved to multitool buffer
+panel = { $a1 } Panel
+log-silo = Log Silo
+deconstruct = Deconstruct

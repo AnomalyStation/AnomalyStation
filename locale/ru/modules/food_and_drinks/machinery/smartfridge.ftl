@@ -76,4 +76,28 @@ the-whole-rack-can-be-apart = Всю стойку можно разобрать 
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
-the-status-display-reads-this-unit-can = На дисплее статуса написано: это устройство вмещает не более <b>{ $a1 }</b> предметов.
+the-status-display-reads-this-unit-can = На дисплее состояния написано: это устройство вмещает не более <b>{ $a1 }</b> предметов.
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+deconstruct = Разобрать
+# machine draft
+nchor = { $a1 ->
+    [Una] Открепить
+   *[A] Закрепить
+ }
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+repair = Починить
+# machine draft
+unweld = Разварить
+# machine draft
+weld-down = Приварить

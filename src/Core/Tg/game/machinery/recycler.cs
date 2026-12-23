@@ -117,7 +117,7 @@ public partial class obj_machinery_recycler : obj_machinery
             update_appearance();
         }
         playsound(this, SFX_SPARKS, 75, TRUE, SILENCED_SOUND_EXTRARANGE);
-        balloon_alert(user, "safeties disabled");
+        balloon_alert(user, I18n.T(Tx.safeties_disabled));
         await DmTask.CompletedTask;
         return FALSE;
     }

@@ -166,19 +166,19 @@ public partial class obj_machinery_ore_silo : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Log Silo";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.log_silo);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -213,7 +213,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
         ((obj_item_multitool)tool).set_buffer(this);
-        balloon_alert(user, "saved to multitool buffer");
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
     }

@@ -12,3 +12,5 @@ its-a-little-piece-of-eden-the = Это маленький кусочек Эде
         [worm] Червяк пропал
        *[other] Кое-что пропало
     }.
+# machine draft
+slice = Нарезать

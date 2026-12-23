@@ -92,11 +92,11 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle : obj_i
     {
         base.add_context(source, context, held_item, user);
 
-        context[SCREENTIP_CONTEXT_ALT_LMB] = (Dm.truthy(is_open_container()) ? "Add Pump Cap" : "Remove Pump Cap");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = (Dm.truthy(is_open_container()) ? I18n.T(Tx.add_pump_cap) : I18n.T(Tx.remove_pump_cap));
         if (IS_WRITING_UTENSIL(held_item))
-            context[SCREENTIP_CONTEXT_LMB] = "Write Label";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.write_label);
         else if (Dm.truthy(is_open_container()) && Dm.truthy(held_item?.is_refillable()))
-            context[SCREENTIP_CONTEXT_LMB] = "Use Pump";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.use_pump);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

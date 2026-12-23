@@ -23,3 +23,6 @@ not-ready-to-adjust = not ready to adjust!
 vent-on = vent on
 vent-off = vent off
 must-be-off = must be off!
+close-valve = Close valve
+open-valve = Open valve
+deconstruct = Deconstruct

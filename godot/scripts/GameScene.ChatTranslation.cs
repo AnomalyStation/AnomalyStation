@@ -89,7 +89,7 @@ public partial class GameScene
     // the text over another speaker's head waits for its translation (a fraction of a second) and shows it alone
     private async void OnRunechat(RunechatMessage message)
     {
-        string maptext = message.Maptext;
+        string maptext = message.Record == null ? message.Maptext : Loc.Name(message.Maptext, message.Record); // the game's own words, in the interface language
         if (message.Target != _feed?.OwnEntity && ChatTranslation.TryMaptextWords(maptext, out int start, out int length))
         {
             string words = HtmlText.ToPlain(maptext.Substring(start, length));

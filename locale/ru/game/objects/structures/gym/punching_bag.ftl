@@ -8,3 +8,7 @@ secured = закреплено
 still-secured = всё ещё закреплено!
 # BandaStation: code/game/objects/structures/table_frames.dm
 deconstructing = разборка...
+# machine draft
+anchor = Закрепить
+# machine draft
+deconstruct = Разобрать

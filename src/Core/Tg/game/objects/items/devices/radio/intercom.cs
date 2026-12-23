@@ -75,14 +75,14 @@ public partial class obj_item_radio_intercom : obj_item_radio
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(unscrewed) ? "Secure to wall" : "Unscrew from wall";
-            context[SCREENTIP_CONTEXT_LMB] = keyslot == null ? context[SCREENTIP_CONTEXT_RMB] : "Remove encryption key"; // sometimes same behavior
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(unscrewed) ? I18n.T(Tx.secure_to_wall) : I18n.T(Tx.unscrew_from_wall);
+            context[SCREENTIP_CONTEXT_LMB] = keyslot == null ? context[SCREENTIP_CONTEXT_RMB] : I18n.T(Tx.remove_encryption_key); // sometimes same behavior
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && Dm.truthy(unscrewed))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Detach from wall";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.detach_from_wall);
             context[SCREENTIP_CONTEXT_LMB] = context[SCREENTIP_CONTEXT_LMB]; // same behavior
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
@@ -231,7 +231,7 @@ public partial class obj_item_radio_intercom : obj_item_radio
 
         if (!Dm.truthy(freqlock) && !Dm.truthy(keylock))
         {
-            balloon_alert(user, "no locks to break!");
+            balloon_alert(user, I18n.T(Tx.no_locks_to_break));
             return dot;
         }
 
@@ -245,12 +245,12 @@ public partial class obj_item_radio_intercom : obj_item_radio
 
         if (message == "")
         {
-            balloon_alert(user, Dm.text("can't break lock[]!", Dm.truthy(freqlock) && Dm.truthy(keylock) ? "s" : ""));
+            balloon_alert(user, I18n.T(Tx.cant_break_lock, Dm.truthy(freqlock) && Dm.truthy(keylock) ? "s" : ""));
             playsound(this, "sound/machines/buzz/buzz-two.ogg", 50, FALSE, SILENCED_SOUND_EXTRARANGE);
             return dot;
         }
 
-        balloon_alert(user, Dm.text("[] broken", message));
+        balloon_alert(user, I18n.T(Tx.broken, message));
         playsound(this, SFX_SPARKS, 75, TRUE, SILENCED_SOUND_EXTRARANGE);
         if (Dm.eq(freqlock, RADIO_FREQENCY_EMAGGABLE_LOCK))
             freqlock = RADIO_FREQENCY_UNLOCKED;

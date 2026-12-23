@@ -364,7 +364,7 @@ public partial class obj_machinery_photocopier : obj_machinery
                 var tempAI = (mob_living_silicon_ai)usr;
                 if (!Dm.truthy(Dm.length(tempAI.aicamera.stored)))
                 {
-                    balloon_alert(usr, "no images saved!");
+                    balloon_alert(usr, I18n.T(Tx.no_images_saved));
                     return FALSE;
                 }
                 var selection = await tempAI.aicamera.selectpicture(usr) as datum_picture;

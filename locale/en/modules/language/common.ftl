@@ -1,0 +1,1 @@
+galactic-common = Galactic Common

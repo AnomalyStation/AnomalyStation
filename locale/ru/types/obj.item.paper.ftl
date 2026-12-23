@@ -631,12 +631,12 @@ obj-item-paper-fluff-junkmail_redpill = смазанная бумага
     .pre = смазанной бумаге
     .gender = female
 # machine draft
-obj-item-paper-fluff-museum-chefs_ultimatum = Старая записка
-    .gen = Старой записки
-    .dat = Старой записке
-    .acc = Старую записку
-    .ins = Старой запиской
-    .pre = Старой записке
+obj-item-paper-fluff-museum-chefs_ultimatum = старая записка
+    .gen = старой записки
+    .dat = старой записке
+    .acc = старую записку
+    .ins = старой запиской
+    .pre = старой записке
     .gender = female
 # machine draft
 obj-item-paper-fluff-museum-noend = зашифрованная записка
@@ -689,12 +689,12 @@ obj-item-paper-fluff-overwatch = ЗАМЕТКИ OVERWATCH №1
 # BandaStation
 obj-item-paper-fluff-radiation_nebula = Радиоактивный щит «Небула»
 # machine draft
-obj-item-paper-fluff-radiation_nebula_virologist = Радиоактивный резонанс
-    .gen = Радиоактивного резонанса
-    .dat = Радиоактивному резонансу
-    .acc = Радиоактивный резонанс
-    .ins = Радиоактивным резонансом
-    .pre = Радиоактивном резонансе
+obj-item-paper-fluff-radiation_nebula_virologist = радиоактивный резонанс
+    .gen = радиоактивного резонанса
+    .dat = радиоактивному резонансу
+    .acc = радиоактивный резонанс
+    .ins = радиоактивным резонансом
+    .pre = радиоактивном резонансе
     .gender = male
 # machine draft
 obj-item-paper-fluff-ruins-allamericandiner = Уведомление о консервации
@@ -1323,12 +1323,12 @@ obj-item-paper-fluff-ruins-spacehotel-notice = !УВЕДОМЛЕНИЕ!
     .pre = !УВЕДОМЛЕНИЕ!
     .gender = neuter
 # machine draft
-obj-item-paper-fluff-ruins-the_outlet-amos_note = Официальная жалоба от Амоса Родригеса
-    .gen = Официальной жалобы от Амоса Родригеса
-    .dat = Официальной жалобе от Амоса Родригеса
-    .acc = Официальную жалобу от Амоса Родригеса
-    .ins = Официальной жалобой от Амоса Родригеса
-    .pre = Официальной жалобе от Амоса Родригеса
+obj-item-paper-fluff-ruins-the_outlet-amos_note = официальная жалоба от Амоса Родригеса
+    .gen = официальной жалобы от Амоса Родригеса
+    .dat = официальной жалобе от Амоса Родригеса
+    .acc = официальную жалобу от Амоса Родригеса
+    .ins = официальной жалобой от Амоса Родригеса
+    .pre = официальной жалобе от Амоса Родригеса
     .gender = female
 # machine draft
 obj-item-paper-fluff-ruins-the_outlet-tanners_steps = Формула идеальной кожи
@@ -1427,12 +1427,12 @@ obj-item-paper-fluff-ruins-waystation-toilet = НАПОМИНАНИЕ!!
     .pre = НАПОМИНАНИЕ!!
     .gender = neuter
 # machine draft
-obj-item-paper-fluff-ruins-whiteship-cere-cargo_vent = Записка
-    .gen = Записки
-    .dat = Записке
-    .acc = Записку
-    .ins = Запиской
-    .pre = Записке
+obj-item-paper-fluff-ruins-whiteship-cere-cargo_vent = записка
+    .gen = записки
+    .dat = записке
+    .acc = записку
+    .ins = запиской
+    .pre = записке
     .gender = female
 # machine draft
 obj-item-paper-fluff-ruins-whiteship-cere-comical_foreshadowing = запись в дневнике
@@ -1797,12 +1797,12 @@ obj-item-paper-paperslip-bitrunning_error = Письмо с извинениям
     .pre = Письме с извинениями
     .gender = neuter
 # machine draft
-obj-item-paper-paperslip-corporate = Корпоративная пластиковая карта
-    .gen = Корпоративной пластиковой карты
-    .dat = Корпоративной пластиковой карте
-    .acc = Корпоративную пластиковую карту
-    .ins = Корпоративной пластиковой картой
-    .pre = Корпоративной пластиковой карте
+obj-item-paper-paperslip-corporate = корпоративная пластиковая карта
+    .gen = корпоративной пластиковой карты
+    .dat = корпоративной пластиковой карте
+    .acc = корпоративную пластиковую карту
+    .ins = корпоративной пластиковой картой
+    .pre = корпоративной пластиковой карте
     .gender = female
 # machine draft
 obj-item-paper-paperslip-corporate-fluff-emergency_spare_id_safe_code = Заявка на аварийный запасной код сейфа ID

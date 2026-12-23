@@ -37,13 +37,13 @@ public partial class obj_structure_mop_bucket : obj_structure
 
         if (held_item is obj_item_mop)
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("Wet []", held_item);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.wet, held_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_reagent_containers)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Fill mop bucket";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.fill_mop_bucket);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -58,18 +58,18 @@ public partial class obj_structure_mop_bucket : obj_structure
             var tool_holder = (datum_reagents)tool.reagents;
             if (tool_holder.total_volume >= tool_holder.maximum_volume)
             {
-                balloon_alert(user, "already soaked!");
+                balloon_alert(user, I18n.T(Tx.already_soaked));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!CART_HAS_MINIMUM_REAGENT_VOLUME)
             {
-                balloon_alert(user, "empty!");
+                balloon_alert(user, I18n.T(Tx.empty));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             await ((datum_reagents)reagents).trans_to(tool, tool_holder.maximum_volume, transferred_by: user);
-            balloon_alert(user, "doused mop");
+            balloon_alert(user, I18n.T(Tx.doused_mop));
             playsound(this, Dm.resource("sound/effects/slosh.ogg"), 25, vary: TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -197,56 +197,56 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (mymop != null)
             {
-                context[SCREENTIP_CONTEXT_RMB] = Dm.text("Remove []", mymop);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove, mymop);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             if (contents.len == 1)
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("Remove []", contents[1]);
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove, contents[1]);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = "Search cart";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.search_cart);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_mop && mymop == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_pushbroom && mybroom == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_storage_bag_trash && mybag == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_reagent_containers_spray_cleaner && myspray == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_clothing_suit_caution && held_signs.len < max_signs)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_lightreplacer && myreplacer == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item != null && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && CART_HAS_MINIMUM_REAGENT_VOLUME)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Dump []'s mop bucket on []", this, get_turf(this));
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.dump_s_mop_bucket_on, this, get_turf(this));
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item != null && mybag?.atom_storage != null && mybag.atom_storage.max_specific_storage >= Dm.num(held_item.w_class))
         {
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("Insert [] into []", held_item, mybag);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.insert_into, held_item, mybag);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -260,14 +260,14 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (mymop != null)
             {
-                balloon_alert(user, Dm.text("already has \\a []!", mymop));
+                balloon_alert(user, I18n.T(Tx.already_has, mymop));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, Dm.text("placed []", tool));
+            balloon_alert(user, I18n.T(Tx.placed, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -275,14 +275,14 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (mybroom != null)
             {
-                balloon_alert(user, Dm.text("already has \\a []!", mybroom));
+                balloon_alert(user, I18n.T(Tx.already_has, mybroom));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, Dm.text("placed []", tool));
+            balloon_alert(user, I18n.T(Tx.placed, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -290,20 +290,20 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (mybag != null)
             {
-                balloon_alert(user, Dm.text("already has \\a []!", mybag));
+                balloon_alert(user, I18n.T(Tx.already_has, mybag));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(insert.insertable))
             {
-                balloon_alert(user, "cannot be inserted!");
+                balloon_alert(user, I18n.T(Tx.cannot_be_inserted));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, Dm.text("attached []", tool));
+            balloon_alert(user, I18n.T(Tx.attached, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -311,14 +311,14 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (myspray != null)
             {
-                balloon_alert(user, Dm.text("already has \\a []!", myspray));
+                balloon_alert(user, I18n.T(Tx.already_has, myspray));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, Dm.text("placed []", tool));
+            balloon_alert(user, I18n.T(Tx.placed, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -326,14 +326,14 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (myreplacer != null)
             {
-                balloon_alert(user, Dm.text("already has \\a []!", myreplacer));
+                balloon_alert(user, I18n.T(Tx.already_has, myreplacer));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, Dm.text("placed []", tool));
+            balloon_alert(user, I18n.T(Tx.placed, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -341,14 +341,14 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         {
             if (held_signs.len >= max_signs)
             {
-                balloon_alert(user, "sign rack is full!");
+                balloon_alert(user, I18n.T(Tx.sign_rack_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, Dm.text("placed []", tool));
+            balloon_alert(user, I18n.T(Tx.placed, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -360,14 +360,14 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
     {
         if (!CART_HAS_MINIMUM_REAGENT_VOLUME)
         {
-            balloon_alert(user, "mop bucket is empty!");
+            balloon_alert(user, I18n.T(Tx.mop_bucket_is_empty));
             return ITEM_INTERACT_SUCCESS;
         }
-        user.balloon_alert_to_viewers(Dm.text("starts dumping []...", this), Dm.text("started dumping []...", this));
+        user.balloon_alert_to_viewers(I18n.T(Tx.starts_dumping, this), I18n.T(Tx.started_dumping, this));
         user.visible_message(span_notice(I18n.T(Tx.begins_to_dumping_the_contents_of_s, user, this)), span_notice(I18n.T(Tx.you_begin_to_dump_the_contents_of, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
         {
-            balloon_alert(user, Dm.text("dumped []", this));
+            balloon_alert(user, I18n.T(Tx.dumped, this));
             // DEVIATION(DV954): over a custodial floor drain the load goes down the drain: no exposure and no puddle.
             obj_structure_fluff_shower_drain_custodial drain = FloorPuddle.DrainUnder(this);
             if (drain != null)
@@ -444,31 +444,31 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
             case "Trash bag":
                 if (mybag == null)
                     return dot;
-                balloon_alert(user, Dm.text("detached []", mybag));
+                balloon_alert(user, I18n.T(Tx.detached, mybag));
                 await user.put_in_hands(mybag);
                 break;
             case "Mop":
                 if (mymop == null)
                     return dot;
-                balloon_alert(user, Dm.text("removed []", mymop));
+                balloon_alert(user, I18n.T(Tx.removed, mymop));
                 await user.put_in_hands(mymop);
                 break;
             case "Broom":
                 if (mybroom == null)
                     return dot;
-                balloon_alert(user, Dm.text("removed []", mybroom));
+                balloon_alert(user, I18n.T(Tx.removed, mybroom));
                 await user.put_in_hands(mybroom);
                 break;
             case "Spray bottle":
                 if (myspray == null)
                     return dot;
-                balloon_alert(user, Dm.text("removed []", myspray));
+                balloon_alert(user, I18n.T(Tx.removed, myspray));
                 await user.put_in_hands(myspray);
                 break;
             case "Light replacer":
                 if (myreplacer == null)
                     return dot;
-                balloon_alert(user, Dm.text("removed []", myreplacer));
+                balloon_alert(user, I18n.T(Tx.removed, myreplacer));
                 await user.put_in_hands(myreplacer);
                 break;
             case "Sign":
@@ -477,9 +477,9 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
                     return dot;
                 var removed_sign = held_signs[1] as obj_item_clothing_suit_caution;
                 if (length(held_signs) > 1)
-                    balloon_alert(user, Dm.text("removed \\a []", removed_sign));
+                    balloon_alert(user, I18n.T(Tx.removed_2, removed_sign));
                 else
-                    balloon_alert(user, Dm.text("removed []", removed_sign));
+                    balloon_alert(user, I18n.T(Tx.removed, removed_sign));
                 await user.put_in_hands(removed_sign);
                 break;
             }
@@ -494,7 +494,7 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
     {
         if (mymop == null)
             return SECONDARY_ATTACK_CONTINUE_CHAIN;
-        balloon_alert(user, Dm.text("removed []", mymop));
+        balloon_alert(user, I18n.T(Tx.removed, mymop));
         await user.put_in_hands(mymop);
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }

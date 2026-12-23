@@ -599,7 +599,7 @@ public partial class datum_plant_gene_trait_battery : datum_plant_gene_trait
         if (Dm.num(cabling.amount) < cables_needed_per_battery)
             return NONE;
 
-        context[SCREENTIP_CONTEXT_LMB] = Dm.text("Make [] battery", source.name);
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.make_battery, source.name);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

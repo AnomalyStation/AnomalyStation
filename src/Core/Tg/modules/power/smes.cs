@@ -128,28 +128,28 @@ public partial class obj_machinery_power_smes : obj_machinery_power
 
         if (istype(held_item, typeof(obj_item_stack_cable_coil)) && terminal == null && Dm.truthy(can_place_terminal(user as mob_living, held_item as obj_item_stack_cable_coil, TRUE)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install terminal";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_terminal);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Rotate";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rotate);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER) && terminal != null && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Cut terminal";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_terminal);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && terminal == null && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

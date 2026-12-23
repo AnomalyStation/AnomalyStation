@@ -36,3 +36,7 @@ has-been-taken-apart = { CAPITALIZE(CASE($a1, "nom")) } разобран{ GENDER
         [neuter] о
         [plural] ы
     }.
+# machine draft
+take-a-random-tool = Взять случайный инструмент
+# machine draft
+take-a-specific-tool = Взять нужный инструмент

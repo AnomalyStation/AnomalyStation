@@ -58,12 +58,12 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
 
         if (!QDELETED(beaker1))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Eject input beaker";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.eject_input_beaker);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (!QDELETED(beaker2))
         {
-            context[SCREENTIP_CONTEXT_ALT_RMB] = "Eject output beaker";
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.eject_output_beaker);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -73,14 +73,14 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
         if (Dm.truthy(held_item.is_chem_container()))
         {
             if (QDELETED(beaker1))
-                context[SCREENTIP_CONTEXT_LMB] = "Insert input beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_input_beaker);
             else
-                context[SCREENTIP_CONTEXT_LMB] = "Replace input beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.replace_input_beaker);
 
             if (QDELETED(beaker2))
-                context[SCREENTIP_CONTEXT_RMB] = "Insert output beaker";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.insert_output_beaker);
             else
-                context[SCREENTIP_CONTEXT_RMB] = "Replace output beaker";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.replace_output_beaker);
 
             return CONTEXTUAL_SCREENTIP_SET;
         }
@@ -97,7 +97,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
         }
         else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -197,7 +197,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
         obj_item item = tool;
         if (Dm.truthy(processing_reagents))
         {
-            balloon_alert(user, "still processing!");
+            balloon_alert(user, I18n.T(Tx.still_processing));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -221,7 +221,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
         object dot = ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(processing_reagents))
         {
-            balloon_alert(user, "still processing!");
+            balloon_alert(user, I18n.T(Tx.still_processing));
             return dot;
         }
 
@@ -235,7 +235,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
     {
         if (Dm.truthy(processing_reagents))
         {
-            balloon_alert(user, "still processing!");
+            balloon_alert(user, I18n.T(Tx.still_processing));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -248,7 +248,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
     {
         if (Dm.truthy(processing_reagents))
         {
-            balloon_alert(user, "still processing!");
+            balloon_alert(user, I18n.T(Tx.still_processing));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -582,7 +582,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
     {
         if (Dm.truthy(processing_reagents))
         {
-            balloon_alert(user, "still processing!");
+            balloon_alert(user, I18n.T(Tx.still_processing));
             return CLICK_ACTION_BLOCKING;
         }
         await replace_beaker(user as mob_living, TRUE);
@@ -594,7 +594,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
     {
         if (Dm.truthy(processing_reagents))
         {
-            balloon_alert(user, "still processing!");
+            balloon_alert(user, I18n.T(Tx.still_processing));
             return null;
         }
         await replace_beaker(user as mob_living, FALSE);

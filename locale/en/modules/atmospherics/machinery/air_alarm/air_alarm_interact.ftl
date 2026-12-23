@@ -17,3 +17,4 @@ fabricates-a-circuit-and-places-it-into = { $a1 } fabricates a circuit and place
 you-adapt-an-air-alarm-circuit-and = You adapt an air alarm circuit and slot it into the assembly.
 cannot-place-in-this-area = cannot place in this area!
 circuit-installed = circuit installed
+authentication-sensors-scrambled = authentication sensors scrambled

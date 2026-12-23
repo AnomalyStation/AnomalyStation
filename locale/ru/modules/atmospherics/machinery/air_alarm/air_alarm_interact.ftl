@@ -42,3 +42,5 @@ you-adapt-an-air-alarm-circuit-and = Вы подгоняете схему воз
 cannot-place-in-this-area = нельзя размещать в этой зоне!
 # machine draft
 circuit-installed = схема установлена
+# machine draft
+authentication-sensors-scrambled = датчики авторизации перепутаны

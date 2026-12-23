@@ -161,7 +161,7 @@ public partial class obj_item_food_meat_slab : obj_item_food_meat
     // tg: code/modules/food_and_drinks/food/meatslab.dm:53
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_plain), MEATSLAB_PROCESSED_AMOUNT, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_plain), MEATSLAB_PROCESSED_AMOUNT, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -170,7 +170,7 @@ public partial class obj_item_food_meat_slab_gondola : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:415
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_gondola), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_gondola), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:418
@@ -191,7 +191,7 @@ public partial class obj_item_food_meat_slab_human : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:67
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_plain_human), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_plain_human), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -248,7 +248,7 @@ public partial class obj_item_food_meat_slab_killertomato : obj_item_food_meat_s
     // tg: code/modules/food_and_drinks/food/meatslab.dm:268
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_killertomato), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_killertomato), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -257,7 +257,7 @@ public partial class obj_item_food_meat_slab_bear : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:284
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_bear), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_bear), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:287
@@ -272,7 +272,7 @@ public partial class obj_item_food_meat_slab_xeno : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:307
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_xeno), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_xeno), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:310
@@ -287,7 +287,7 @@ public partial class obj_item_food_meat_slab_spider : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:326
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_spider), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_spider), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:329
@@ -303,7 +303,7 @@ public partial class obj_item_food_meat_slab_penguin : obj_item_food_meat_slab
     public override async DmTask make_processable()
     {
         await base.make_processable();
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_penguin), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_penguin), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:435
@@ -327,7 +327,7 @@ public partial class obj_item_food_meat_slab_chicken : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:475
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_chicken), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_meat_rawcutlet_chicken), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:478

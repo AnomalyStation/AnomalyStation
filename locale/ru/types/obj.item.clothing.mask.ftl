@@ -673,12 +673,12 @@ obj-item-clothing-mask-muzzle = намордник
     .pre = наморднике
     .gender = male
 # machine draft
-obj-item-clothing-mask-muzzle-tape = Кусок ленты
-    .gen = Куска ленты
-    .dat = Куску ленты
-    .acc = Кусок ленты
-    .ins = Куском ленты
-    .pre = Куске ленты
+obj-item-clothing-mask-muzzle-tape = кусок ленты
+    .gen = куска ленты
+    .dat = куску ленты
+    .acc = кусок ленты
+    .ins = куском ленты
+    .pre = куске ленты
     .gender = male
 # machine draft
 obj-item-clothing-mask-muzzle-tape-pointy = острый кусок скотча

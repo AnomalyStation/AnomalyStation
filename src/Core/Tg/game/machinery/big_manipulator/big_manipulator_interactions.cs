@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_big_manipulator_big_manipulator_interactions;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         if (!Dm.truthy(await use_energy(active_power_usage, force: FALSE)))
         {
             on = FALSE;
-            balloon_alert_to_viewers("not enough power!");
+            balloon_alert_to_viewers(I18n.T(Tx.not_enough_power));
             return FALSE;
         }
 

@@ -53,3 +53,13 @@ dismantling-sensor = разборка датчика
 sensor-dismanteled = датчик разобран
 # machine draft
 use-a-multitool-to-link-it-to = Используйте мультитул, чтобы связать его с инжектором, вентиляцией или воздушной сигнализацией либо сбросить порты.
+# machine draft
+dismantle = Разобрать
+# machine draft
+unwrench = Открутить
+# machine draft
+wrench = Закрутить
+# machine draft
+link-logged-injectors-vents = Привязать записанные инжекторы и вентиляции
+# machine draft
+reset-all-i-o-ports = Сбросить все порты ввода-вывода

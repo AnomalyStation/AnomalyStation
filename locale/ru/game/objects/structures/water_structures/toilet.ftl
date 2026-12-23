@@ -121,3 +121,32 @@ you-need-to-open-s-cistern-first = Сначала нужно открыть ба
 doesnt-have-a-water-reclaimer-installed = В { CASE($a1, "pre") } не установлен водяной рекуператор.
 # machine draft
 you-remove-the-water-reclaimer-from = Вы снимаете рекуператор воды с { CASE($a1, "gen") }.
+# machine draft
+finished-plunging = прочистка завершена
+# machine draft
+furiously-plunging = яростно прочищает вантузом...
+# machine draft
+flush = Смыть
+# machine draft
+give-swirlie = Макнуть головой в унитаз
+# machine draft
+insert-item = Вставить предмет
+# machine draft
+lid = { $a1 ->
+    [Close] Закрыть крышку
+    [Add] Закрыть крышку
+    [Remove] Снять крышку
+   *[Open] Открыть крышку
+ }
+# machine draft
+grab-fish = Достать рыбу
+# machine draft
+insert-fish = Посадить рыбу
+# machine draft
+unclog = Прочистить
+# machine draft
+check-cistern = Проверить бачок
+# machine draft
+remove-reclaimer = Снять регенератор
+# machine draft
+install-reclaimer = Установить регенератор

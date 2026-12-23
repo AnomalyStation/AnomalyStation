@@ -36,9 +36,9 @@ public partial class obj_structure_ladder : obj_structure
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (up != null)
-            context[SCREENTIP_CONTEXT_LMB] = "Climb up";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.climb_up);
         if (down != null)
-            context[SCREENTIP_CONTEXT_RMB] = "Climb down";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.climb_down);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

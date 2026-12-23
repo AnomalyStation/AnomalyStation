@@ -9,3 +9,5 @@ deploying = deploying!
 deploys = { $a1 } deploys!
 from-bottom-to-top-this-cart-contains = From bottom to top, this cart contains:
 full = full!
+load-pack = Load pack
+deploy = Deploy

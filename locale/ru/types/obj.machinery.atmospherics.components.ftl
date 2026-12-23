@@ -1,10 +1,10 @@
 # machine draft
-obj-machinery-atmospherics-components-binary-circulator = Циркулятор/теплообменник
-    .gen = Циркулятора/теплообменника
-    .dat = Циркулятору/теплообменнику
-    .acc = Циркулятор/теплообменник
-    .ins = Циркулятором/теплообменником
-    .pre = Циркуляторе/теплообменнике
+obj-machinery-atmospherics-components-binary-circulator = циркулятор/теплообменник
+    .gen = циркулятора/теплообменника
+    .dat = циркулятору/теплообменнику
+    .acc = циркулятор/теплообменник
+    .ins = циркулятором/теплообменником
+    .pre = циркуляторе/теплообменнике
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/crystallizer.toml
 obj-machinery-atmospherics-components-binary-crystallizer = кристаллизатор
@@ -31,28 +31,28 @@ obj-machinery-atmospherics-components-binary-dp_vent_pump-high_volume = боль
     .pre = большой двухпортовой воздушной вентиляции
     .gender = female
 # machine draft
-obj-machinery-atmospherics-components-binary-passive_gate = Пассивный клапан
-    .gen = Пассивного клапана
-    .dat = Пассивному клапану
-    .acc = Пассивный клапан
-    .ins = Пассивным клапаном
-    .pre = Пассивном клапане
+obj-machinery-atmospherics-components-binary-passive_gate = пассивный клапан
+    .gen = пассивного клапана
+    .dat = пассивному клапану
+    .acc = пассивный клапан
+    .ins = пассивным клапаном
+    .pre = пассивном клапане
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-pressure_valve = Клапан давления
-    .gen = Клапана давления
-    .dat = Клапану давления
-    .acc = Клапан давления
-    .ins = Клапаном давления
-    .pre = Клапане давления
+obj-machinery-atmospherics-components-binary-pressure_valve = клапан давления
+    .gen = клапана давления
+    .dat = клапану давления
+    .acc = клапан давления
+    .ins = клапаном давления
+    .pre = клапане давления
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-pump = Насос давления
-    .gen = Насоса давления
-    .dat = Насосу давления
-    .acc = Насос давления
-    .ins = Насосом давления
-    .pre = Насосе давления
+obj-machinery-atmospherics-components-binary-pump = насос давления
+    .gen = насоса давления
+    .dat = насосу давления
+    .acc = насос давления
+    .ins = насосом давления
+    .pre = насосе давления
     .gender = male
 # machine draft
 obj-machinery-atmospherics-components-binary-pump-off-scrubbers = труба скрубберов
@@ -95,44 +95,44 @@ obj-machinery-atmospherics-components-binary-tank_compressor = компресс�
     .pre = компрессоре для канистр
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-temperature_gate = Температурный клапан
-    .gen = Температурного клапана
-    .dat = Температурному клапану
-    .acc = Температурный клапан
-    .ins = Температурным клапаном
-    .pre = Температурном клапане
+obj-machinery-atmospherics-components-binary-temperature_gate = температурный клапан
+    .gen = температурного клапана
+    .dat = температурному клапану
+    .acc = температурный клапан
+    .ins = температурным клапаном
+    .pre = температурном клапане
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-temperature_pump = Температурный насос
-    .gen = Температурного насоса
-    .dat = Температурному насосу
-    .acc = Температурный насос
-    .ins = Температурным насосом
-    .pre = Температурном насосе
+obj-machinery-atmospherics-components-binary-temperature_pump = температурный насос
+    .gen = температурного насоса
+    .dat = температурному насосу
+    .acc = температурный насос
+    .ins = температурным насосом
+    .pre = температурном насосе
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-valve = Ручной вентиль
-    .gen = Ручного вентиля
-    .dat = Ручному вентилю
-    .acc = Ручной вентиль
-    .ins = Ручным вентилем
-    .pre = Ручном вентиле
+obj-machinery-atmospherics-components-binary-valve = ручной вентиль
+    .gen = ручного вентиля
+    .dat = ручному вентилю
+    .acc = ручной вентиль
+    .ins = ручным вентилем
+    .pre = ручном вентиле
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-valve-digital = Цифровой вентиль
-    .gen = Цифрового вентиля
-    .dat = Цифровому вентилю
-    .acc = Цифровой вентиль
-    .ins = Цифровым вентилем
-    .pre = Цифровом вентиле
+obj-machinery-atmospherics-components-binary-valve-digital = цифровой вентиль
+    .gen = цифрового вентиля
+    .dat = цифровому вентилю
+    .acc = цифровой вентиль
+    .ins = цифровым вентилем
+    .pre = цифровом вентиле
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-binary-volume_pump = Объёмный насос
-    .gen = Объёмного насоса
-    .dat = Объёмному насосу
-    .acc = Объёмный насос
-    .ins = Объёмным насосом
-    .pre = Объёмном насосе
+obj-machinery-atmospherics-components-binary-volume_pump = объёмный насос
+    .gen = объёмного насоса
+    .dat = объёмному насосу
+    .acc = объёмный насос
+    .ins = объёмным насосом
+    .pre = объёмном насосе
     .gender = male
 # machine draft
 obj-machinery-atmospherics-components-tank = резервуар давления
@@ -151,12 +151,12 @@ obj-machinery-atmospherics-components-tank-air = резервуар давлен
     .pre = резервуаре давления (воздух)
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-trinary-filter = Газовый фильтр
-    .gen = Газового фильтра
-    .dat = Газовому фильтру
-    .acc = Газовый фильтр
-    .ins = Газовым фильтром
-    .pre = Газовом фильтре
+obj-machinery-atmospherics-components-trinary-filter = газовый фильтр
+    .gen = газового фильтра
+    .dat = газовому фильтру
+    .acc = газовый фильтр
+    .ins = газовым фильтром
+    .pre = газовом фильтре
     .gender = male
 # machine draft
 obj-machinery-atmospherics-components-trinary-filter-atmos-antinoblium = фильтр антинобелия
@@ -495,28 +495,28 @@ obj-machinery-atmospherics-components-trinary-mixer-airmix = воздушный 
     .pre = воздушном смесителе
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-unary-airlock_pump = Внешний шлюзовой насос
-    .gen = Внешнего шлюзового насоса
-    .dat = Внешнему шлюзовому насосу
-    .acc = Внешний шлюзовой насос
-    .ins = Внешним шлюзовым насосом
-    .pre = Внешнем шлюзовом насосе
+obj-machinery-atmospherics-components-unary-airlock_pump = внешний шлюзовой насос
+    .gen = внешнего шлюзового насоса
+    .dat = внешнему шлюзовому насосу
+    .acc = внешний шлюзовой насос
+    .ins = внешним шлюзовым насосом
+    .pre = внешнем шлюзовом насосе
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-unary-heat_exchanger = Теплообменник
-    .gen = Теплообменника
-    .dat = Теплообменнику
-    .acc = Теплообменник
-    .ins = Теплообменником
-    .pre = Теплообменнике
+obj-machinery-atmospherics-components-unary-heat_exchanger = теплообменник
+    .gen = теплообменника
+    .dat = теплообменнику
+    .acc = теплообменник
+    .ins = теплообменником
+    .pre = теплообменнике
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-unary-hypertorus = Термомашина
-    .gen = Термомашины
-    .dat = Термомашине
-    .acc = Термомашину
-    .ins = Термомашиной
-    .pre = Термомашине
+obj-machinery-atmospherics-components-unary-hypertorus = термомашина
+    .gen = термомашины
+    .dat = термомашине
+    .acc = термомашину
+    .ins = термомашиной
+    .pre = термомашине
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/HFR_fuel_input_port.toml
 obj-machinery-atmospherics-components-unary-hypertorus-fuel_input = входной порт топлива ТРГ
@@ -751,12 +751,12 @@ obj-machinery-atmospherics-components-unary-outlet_injector-monitored-zauker_inp
     .pre = входном инжекторе резервуара заукера
     .gender = male
 # machine draft
-obj-machinery-atmospherics-components-unary-passive_vent = Пассивная вентиляция
-    .gen = Пассивной вентиляции
-    .dat = Пассивной вентиляции
-    .acc = Пассивную вентиляцию
-    .ins = Пассивной вентиляцией
-    .pre = Пассивной вентиляции
+obj-machinery-atmospherics-components-unary-passive_vent = пассивная вентиляция
+    .gen = пассивной вентиляции
+    .dat = пассивной вентиляции
+    .acc = пассивную вентиляцию
+    .ins = пассивной вентиляцией
+    .pre = пассивной вентиляции
     .gender = female
 # machine draft
 obj-machinery-atmospherics-components-unary-portables_connector = порт подключения

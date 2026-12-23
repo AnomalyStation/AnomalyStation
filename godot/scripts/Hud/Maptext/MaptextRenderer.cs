@@ -68,7 +68,7 @@ public sealed class MaptextRenderer
         int boxWidth = MaptextClip.BoxWidth(item.Width), boxHeight = MaptextClip.BoxHeight(item.Height);
         if (!_layouts.TryGetValue((item.Text, boxWidth, boxHeight), out Placed placedText))
         {
-            MaptextDocument doc = MaptextMarkup.Parse(item.Text);
+            MaptextDocument doc = MaptextMarkup.Parse(SpawnTitle.InLanguage(item.Text));
             MaptextLayoutResult layout = MaptextLayout.Place(doc, _fonts, boxWidth, boxHeight);
             placedText = new Placed(MaptextClip.Visible(layout, _fonts, boxWidth, boxHeight));
             if (_layouts.Count > 2048) _layouts.Clear();

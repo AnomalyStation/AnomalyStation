@@ -62,3 +62,5 @@ begins-hitting-neck-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } нач
 is-beating-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } избивает себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
 # machine draft
 is-putting-head-inside-the-it-looks = { CAPITALIZE(CASE($a1, "nom")) } засовывает голову в { CASE($a3, "acc") }, похоже на попытку самоубийства!
+# machine draft
+arm-added = рука добавлена

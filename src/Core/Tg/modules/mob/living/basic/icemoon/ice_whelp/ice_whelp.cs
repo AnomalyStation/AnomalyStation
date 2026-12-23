@@ -55,7 +55,7 @@ public partial class mob_living_basic_mining_ice_whelp : mob_living_basic_mining
     // tg: code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp.dm:71
     public virtual async DmTask create_sculpture(atom target = null)
     {
-        balloon_alert(this, "sculpting...");
+        balloon_alert(this, I18n.T(Tx.sculpting));
         if (!Dm.truthy(await do_after(this, 5 * SECONDS, target: target)))
             return;
         obj_structure_statue_custom dragon_statue = Dm.@new<obj_structure_statue_custom>(get_turf(target));
@@ -71,7 +71,7 @@ public partial class mob_living_basic_mining_ice_whelp : mob_living_basic_mining
     public virtual async DmTask cannibalize_victim(mob_living target = null)
     {
         await start_pulling(target);
-        balloon_alert(this, "devouring...");
+        balloon_alert(this, I18n.T(Tx.devouring));
         if (!Dm.truthy(await do_after(this, 5 * SECONDS, target)))
             return;
         await target.gib(DROP_ALL_REMAINS);

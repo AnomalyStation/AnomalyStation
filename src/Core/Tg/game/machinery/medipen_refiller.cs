@@ -40,32 +40,32 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Close panel" : "Open panel";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Refill machine";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.refill_machine);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (istype(held_item, typeof(obj_item_reagent_containers_hypospray_medipen)) && Dm.truthy(((datum_reagents)reagents).has_reagent(allowed_pens[held_item.type])))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Refill medipen";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.refill_medipen);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (istype(held_item, typeof(obj_item_plunger)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Plunge machine";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.plunge_machine);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

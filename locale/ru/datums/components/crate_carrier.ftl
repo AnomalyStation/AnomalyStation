@@ -6,3 +6,11 @@ crates = { $a1 ->
     [few] { $a1 } ящика
    *[other] { $a1 } ящиков
     }
+# machine draft
+crate-too-heavy = ящик слишком тяжёлый!
+# machine draft
+too-many-crates = слишком много ящиков!
+# machine draft
+grabbed-crate = ящик схвачен
+# machine draft
+dropped-crate = ящик отпущен

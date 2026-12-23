@@ -25,3 +25,7 @@ remote-access-canceled-interface-locked = Remote access canceled. Interface lock
 the-apc-does-not-respond-to-the = The APC does not respond to the command!
 area-power-controller = area power controller
 a-control-terminal-for-the-areas-electri = A control terminal for the area's electrical systems.
+toggle-power = Toggle power
+toggle-equipment-power = Toggle equipment power
+toggle-lighting-power = Toggle lighting power
+toggle-environment-power = Toggle environment power

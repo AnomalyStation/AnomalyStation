@@ -18,3 +18,10 @@ you-can-turn-the-stovetop-burners-with = Конфорки плиты можно 
         [off] выключить
        *[on] включить
     } <i>правым кликом</i>.
+# machine draft
+turn-burner = { $a1 ->
+    [off] Выключить горелку
+   *[on] Включить горелку
+ }
+# machine draft
+place-container = Поставить ёмкость

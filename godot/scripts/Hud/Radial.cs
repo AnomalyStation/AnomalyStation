@@ -139,7 +139,7 @@ public partial class Radial : Control
         for (int i = 0; i < entries.Count; i++)
         {
             string chord = RadialWheel.ChordOf(entries[i], BindingsOf?.Invoke());
-            labels[i] = font.GetStringSize(entries[i].Label ?? string.Empty, HorizontalAlignment.Left, -1, labelSize).X;
+            labels[i] = font.GetStringSize(entries[i].Text, HorizontalAlignment.Left, -1, labelSize).X;
             float chordWidth = chord.Length > 0 ? font.GetStringSize(chord, HorizontalAlignment.Left, -1, chordSize).X + s.ChordGap : 0f;
             boxes[i] = labels[i] + chordWidth + 2f * s.PadX;
         }
@@ -274,14 +274,14 @@ public partial class Radial : Control
             if (!l.Wrapped)
             {
                 float textY = l.Top + l.Height / 2f + s.Scale;
-                Baseline(font, entry.Label ?? string.Empty, new Vector2(l.Left + s.PadX, textY), labelSize, labelInk);
+                Baseline(font, entry.Text, new Vector2(l.Left + s.PadX, textY), labelSize, labelInk);
                 if (chord.Length > 0)
                     Baseline(font, chord, new Vector2(l.Left + s.PadX + labelWidths[l.Index] + s.ChordGap, textY + 0.5f * s.Scale), chordSize, chordInk);
                 continue;
             }
             // ui-overhaul.md 18: a box the screen left too little width for: its label on two lines, the chord after it (cut only past two lines)
             float room = Mathf.Max(1f, l.Width - 2f * s.PadX), chordWidth = chord.Length > 0 ? font.GetStringSize(chord, HorizontalAlignment.Left, -1, chordSize).X : 0f;
-            (List<string> wrapped, bool chordAlone) = RadialWheel.WrapLabel(entry.Label, chord, room, text => font.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X, chordWidth, s.ChordGap);
+            (List<string> wrapped, bool chordAlone) = RadialWheel.WrapLabel(entry.Text, chord, room, text => font.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X, chordWidth, s.ChordGap);
             float y0 = l.Top + l.Height / 2f - s.LineStep / 2f + s.Scale;
             for (int k = 0; k < wrapped.Count; k++)
                 Baseline(font, wrapped[k], new Vector2(l.Left + s.PadX, y0 + k * s.LineStep), labelSize, labelInk);
@@ -321,7 +321,7 @@ public partial class Radial : Control
             string name = RadialWheel.Ellipsized(Loc.T(Title ?? string.Empty).ToUpperInvariant(), inner - 30f * s.Scale,
                 text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X);
             Centred(Bold, name, c + new Vector2(0f, -30f * s.Scale), nameSize, t.Dim);
-            List<string> lines = RadialWheel.Wrap(entry.Label, inner - 22f * s.Scale, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, aimedSize).X);
+            List<string> lines = RadialWheel.Wrap(entry.Text, inner - 22f * s.Scale, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, aimedSize).X);
             for (int k = 0; k < lines.Count; k++)
                 Centred(Bold, lines[k], c + new Vector2(0f, (-2f + (k - (lines.Count - 1) / 2f) * 19f) * s.Scale), aimedSize, t.Text);
             string chord = RadialWheel.ChordOf(entry, BindingsOf?.Invoke());
@@ -378,7 +378,7 @@ public partial class Radial : Control
             float middle = y + row / 2;
             DrawEntryIcon(entry, font, new Vector2(box.Left + row / 2 + 2, middle), 15 * scale, seconds, ink);
             float left = box.Left + row + 5 * scale, right = box.Right - pad;
-            var fitted = ItemListLayout.FitRow(entry.Label, RadialWheel.ChordOf(entry, bindings), right - left, pad,
+            var fitted = ItemListLayout.FitRow(entry.Text, RadialWheel.ChordOf(entry, bindings), right - left, pad,
                 text => font.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X,
                 text => font.GetStringSize(text, HorizontalAlignment.Left, -1, keySize).X);
             if (fitted.ChordWidth > 0)
@@ -481,7 +481,7 @@ public partial class Radial : Control
             if (i < 9)
                 DrawString(font, at + new Vector2(10f * scale, 15f * scale), (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment.Left, -1, numberSize, new Color(1f, 1f, 1f, 0.8f));
         }
-        string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? Loc.T(entries[_model.Highlight].Label) : (_model.ServerCloseButton ? Loc.T(Tx.close_menu.Text) : string.Empty);
+        string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? entries[_model.Highlight].Text : (_model.ServerCloseButton ? Loc.T(Tx.close_menu.Text) : string.Empty);
         if (_model.ServerPage.Length > 0)
             label = (label.Length > 0 ? label + "   " : string.Empty) + "(" + _model.ServerPage + ")";
         if (label.Length > 0)

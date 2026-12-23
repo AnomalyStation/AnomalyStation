@@ -30,3 +30,4 @@ no-symptoms-recorded-this-is-an-error = No symptoms recorded - this is an error.
 advanced-disease = Advanced Disease
 a-catch-all-category-for-diseases-that = A catch-all category for diseases that are too complex to document in their entirety. The Virology department is known for bio-engineering these diseases, as such their danger can vary wildly. These diseases are often a combination of various symptoms, each cataloged in this book individually.
 varies-by-symptom-combination = Varies by symptom combination
+read = Read

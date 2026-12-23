@@ -36,3 +36,5 @@ hologram = голограмма { $a1 }
     .ins = голограммой { $a1 }
     .pre = голограмме { $a1 }
     .gender = female
+# machine draft
+disconnect-all-active-calls = Отключить все активные вызовы

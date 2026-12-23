@@ -68,3 +68,13 @@ the-dock-is-empty = Док пуст!
 s-bed = кровать { CASE($a1, "gen") }
 # machine draft
 s-bed-looks-comfy = Кровать { CASE($a1, "gen") }! Выглядит удобно.
+# machine draft
+apply-brakes = Поставить на тормоз
+# machine draft
+dismantle = Разобрать
+# machine draft
+fold-up = Сложить
+# machine draft
+release-brakes = Снять с тормоза
+# machine draft
+unbuckle = Отстегнуть

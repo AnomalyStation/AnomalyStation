@@ -1,5 +1,5 @@
 # machine draft
-the-status-display-reads-efficiency-at = Дисплей статуса показывает: КПД <b>{ $a1 }</b>%.
+the-status-display-reads-efficiency-at = Дисплей состояния показывает: КПД <b>{ $a1 }</b>%.
 # machine draft
 someones-inside = Кто-то внутри { CASE($a1, "gen") }!
 # machine draft
@@ -74,3 +74,27 @@ door = дверь { $a1 ->
 starts-shoving-inside = { CAPITALIZE(CASE($a1, "nom")) } начинает заталкивать { CASE($a2, "acc") } внутрь { CASE($a3, "gen") }.
 # machine draft
 you-start-shoving-inside = Вы начинаете заталкивать { CASE($a1, "acc") } внутрь { CASE($a2, "gen") }.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+door-2 = { $a1 ->
+    [Close] Закрыть дверь
+   *[Open] Открыть дверь
+ }
+# machine draft
+insert-beaker = Вставить мензурку
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+pry-open = Вскрыть
+# machine draft
+rotate = Повернуть
+# machine draft
+turn = { $a1 ->
+    [off] Выключить
+   *[on] Включить
+ }

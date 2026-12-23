@@ -12,3 +12,15 @@ narsie-hungers-for-your-soul = НАР'СИ ЖАЖДЕТ ВАШЕЙ ДУШИ.
 narsie-has-chosen-you-to-lead-her = НАР'СИ ВЫБРАЛА ВАС, ЧТОБЫ ПРИВЕСТИ ЕЁ К СЛЕДУЮЩЕЙ ТРАПЕЗЕ.
 # machine draft
 you-feel-conscious-thought-crumble-away = Вы смотрите на { CASE($a1, "acc") } и чувствуете, как ваше сознание мгновенно рассыпается...
+# machine draft
+higher-dimensional-affairs = { $a1 }: Отдел паранормальных явлений
+# machine draft
+status-report-we-detected-an-anomaly-but = Доклад обстановки? Мы засекли аномалию, но она почти сразу исчезла.
+# machine draft
+an-acausal-dimensional-event-has-been-de = В вашем секторе обнаружено акаузальное межпространственное событие. Событию присвоен КЛАСС ВЫМИРАНИЯ. Все доступные ресурсы направлены на моделирование решений. РАСЧЁТНОЕ ВРЕМЯ РЕШЕНИЯ: 60 СЕКУНД.
+# machine draft
+simulations-aborted-sensors-report-that = Моделирование прервано: датчики сообщают, что акаузальное событие нормализуется. Отличная работа, экипаж.
+# machine draft
+simulations-on-acausal-dimensional-event = Моделирование акаузального межпространственного события завершено. Запускаем пакет решения. Расчётное время развёртывания: ОДНА МИНУТА.{" "}
+# machine draft
+normalization-detected-abort-the-solutio = Зафиксирована нормализация! Отменить пакет решения!

@@ -12,3 +12,5 @@ the-has-no-materials-that-can-be = The { $a1 } has no materials that can be acce
 no-materials-that-can-be-accepted-by = { $a1 }{ $a2 } no materials that can be accepted by { $a3 }!
 the-was-rejected-by = The { $a1 } was rejected by { $a2 }!
 rejected-by = { $a1 }{ $a2 } rejected by { $a3 }!
+insert-stack = Insert stack
+insert = Insert
