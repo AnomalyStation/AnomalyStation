@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosRecords;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,11 +18,11 @@ public static class NtosRecords
         IReadOnlyList<UiValue> records = data.Arr("records");
 
         var content = new UiNode(UiKind.Box) { Scrollable = true, Fill = true }.With(
-            new UiNode(UiKind.Section) { Key = "head", TextAlign = "center", Text = "NANOTRASEN PERSONNEL RECORDS (CLASSIFIED)" },
+            new UiNode(UiKind.Section) { Key = "head", TextAlign = "center", Text = Tx.nanotrasen_personnel_records_classified.Text },
             new UiNode(UiKind.Section) { Key = "search" }.With(new UiNode(UiKind.Input)
             {
                 Key = "filter",
-                Tooltip = "Filter results...",
+                Tooltip = Tx.filter_results.Text,
                 TextValue = searchTerm,
                 Fluid = true,
                 TextAlign = "center",
@@ -41,12 +42,12 @@ public static class NtosRecords
                 string wanted = record.Str("wanted");
                 content.With(new UiNode(UiKind.Section) { Key = "record:" + i }.With(
                     new UiNode(UiKind.Box) { Key = "name", Bold = true, Icon = "user", Text = record.Str("name") },
-                    new UiNode(UiKind.Box) { Key = "rank", Text = "Rank: " + record.Str("rank") },
-                    new UiNode(UiKind.Box) { Key = "species", Text = "Species: " + record.Str("species") },
-                    new UiNode(UiKind.Box) { Key = "gender", Text = "Gender: " + record.Str("gender") },
-                    new UiNode(UiKind.Box) { Key = "age", Text = "Age: " + Plain(record.Get("age")) },
-                    new UiNode(UiKind.Box) { Key = "fingerprint", Text = "Fingerprint Hash: " + record.Str("fingerprint") },
-                    new UiNode(UiKind.Box) { Key = "wanted", Text = "Criminal Status: " + (string.IsNullOrEmpty(wanted) ? "DELETED" : wanted) }));
+                    new UiNode(UiKind.Box) { Key = "rank", Text = Loc.T(Tx.rank, record.Str("rank")) },
+                    new UiNode(UiKind.Box) { Key = "species", Text = Loc.T(Tx.species, record.Str("species")) },
+                    new UiNode(UiKind.Box) { Key = "gender", Text = Loc.T(Tx.gender, record.Str("gender")) },
+                    new UiNode(UiKind.Box) { Key = "age", Text = Loc.T(Tx.age, Plain(record.Get("age"))) },
+                    new UiNode(UiKind.Box) { Key = "fingerprint", Text = Loc.T(Tx.fingerprint_hash, record.Str("fingerprint")) },
+                    new UiNode(UiKind.Box) { Key = "wanted", Text = Loc.T(Tx.criminal_status, string.IsNullOrEmpty(wanted) ? Tx.deleted.Text : wanted) }));
             }
         }
         if (mode == "medical")
@@ -61,12 +62,12 @@ public static class NtosRecords
                     continue;
                 var section = new UiNode(UiKind.Section) { Key = "record:" + i }.With(
                     new UiNode(UiKind.Box) { Key = "name", Bold = true, Icon = "user", Text = record.Str("name") },
-                    new UiNode(UiKind.Box) { Key = "bloodtype", Text = "Bloodtype: " + record.Str("bloodtype") },
-                    new UiNode(UiKind.Box) { Key = "minor", Text = "Minor Disabilities:" });
+                    new UiNode(UiKind.Box) { Key = "bloodtype", Text = Loc.T(Tx.bloodtype, record.Str("bloodtype")) },
+                    new UiNode(UiKind.Box) { Key = "minor", Text = Tx.minor_disabilities.Text });
                 AddEntries(section, "mi", record.Get("mi_dis"));
-                section.With(new UiNode(UiKind.Box) { Key = "major", Text = "Major Disabilities:" });
+                section.With(new UiNode(UiKind.Box) { Key = "major", Text = Tx.major_disabilities.Text });
                 AddEntries(section, "ma", record.Get("ma_dis"));
-                section.With(new UiNode(UiKind.Box) { Key = "notes", Text = "Notes: " + record.Str("notes") });
+                section.With(new UiNode(UiKind.Box) { Key = "notes", Text = Loc.T(Tx.notes, record.Str("notes")) });
                 content.With(section);
             }
         }

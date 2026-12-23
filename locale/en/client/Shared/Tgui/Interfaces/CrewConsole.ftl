@@ -1,0 +1,11 @@
+job = Job
+name = Name
+area = Area
+vitals = Vitals
+crew-monitor = Crew Monitor
+position = Position
+tracking = Tracking
+search-for-name = Search for name...
+alive = Alive
+dead = Dead
+track = Track

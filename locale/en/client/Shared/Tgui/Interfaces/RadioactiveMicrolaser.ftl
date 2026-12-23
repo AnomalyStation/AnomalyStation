@@ -1,0 +1,16 @@
+radioactive-microlaser = Radioactive Microlaser
+laser-status = Laser Status
+recharging = Recharging
+ready = Ready
+scanner-controls = Scanner Controls
+irradiation = Irradiation
+on = On
+off = Off
+stealth-mode = Stealth Mode
+scan-mode = Scan Mode
+scan-reagents = Scan Reagents
+scan-health = Scan Health
+laser-settings = Laser Settings
+radiation-intensity = Radiation Intensity
+radiation-wavelength = Radiation Wavelength
+laser-cooldown = Laser Cooldown

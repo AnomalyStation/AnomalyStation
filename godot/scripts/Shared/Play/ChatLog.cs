@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Text.RegularExpressions;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ChatLog;
 
 namespace Anomaly.Client.Shared;
 
@@ -101,28 +102,28 @@ public sealed class ChatLog
     public static readonly IReadOnlyList<ChatMessageType> MessageTypes = new ChatMessageType[]
     {
         // Always-on types
-        new(TypeSystem, "System Messages", "Messages from your client, always enabled", ".boldannounce", Important: true),
+        new(TypeSystem, Tx.system_messages.Text, Tx.messages_from_your_client_always_enabled.Text, ".boldannounce", Important: true),
         // Basic types
-        new(TypeLocalChat, "Local", "In-character local messages (say, emote, etc)", ".say, .emote"),
-        new(TypeRadio, "Radio", "All departments of radio messages",
+        new(TypeLocalChat, Tx.local.Text, Tx.in_character_local_messages_say_emote_et.Text, ".say, .emote"),
+        new(TypeRadio, Tx.radio.Text, Tx.all_departments_of_radio_messages.Text,
             ".alert, .minorannounce, .syndradio, .centcomradio, .aiprivradio, .comradio, .secradio, .gangradio, .engradio, .medradio, .sciradio, .suppradio, .servradio, .radio, .deptradio, .binarysay, .resonate, .abductor, .alien, .changeling"),
-        new(TypeEntertainment, "Entertainment", "Entertainment and newscaster broadcasts", ".enteradio, .newscaster"),
-        new(TypeInfo, "Info", "Non-urgent messages from the game and items",
+        new(TypeEntertainment, Tx.entertainment.Text, Tx.entertainment_and_newscaster_broadcasts.Text, ".enteradio, .newscaster"),
+        new(TypeInfo, Tx.info.Text, Tx.non_urgent_messages_from_the_game_and.Text,
             ".notice:not(.pm), .adminnotice, .info, .sinister, .cult, .infoplain, .announce, .hear, .smallnotice, .holoparasite, .boldnotice"),
-        new(TypeWarning, "Warnings", "Urgent messages from the game and items", ".warning:not(.pm), .critical, .userdanger, .italics, .alertsyndie, .warningplain"),
-        new(TypeDeadChat, "Deadchat", "All of deadchat", ".deadsay, .ghostalert"),
-        new(TypeOoc, "OOC", "The bluewall of global OOC messages", ".ooc, .adminooc, .adminobserverooc, .oocplain"),
-        new(TypeAdminPm, "Admin PMs", "Messages to/from admins (adminhelp)", ".pm, .adminhelp"),
-        new(TypeCombat, "Combat Log", "Urist McTraitor has stabbed you with a knife!", ".danger"),
-        new(TypePda, "Messages", "PDA messages sent and received (the port's, DV171)"),
-        new(TypeUnknown, "Unsorted", "Everything we could not sort, always enabled"),
+        new(TypeWarning, Tx.warnings.Text, Tx.urgent_messages_from_the_game_and_items.Text, ".warning:not(.pm), .critical, .userdanger, .italics, .alertsyndie, .warningplain"),
+        new(TypeDeadChat, Tx.deadchat.Text, Tx.all_of_deadchat.Text, ".deadsay, .ghostalert"),
+        new(TypeOoc, Tx.ooc.Text, Tx.the_bluewall_of_global_ooc_messages.Text, ".ooc, .adminooc, .adminobserverooc, .oocplain"),
+        new(TypeAdminPm, Tx.admin_pms.Text, Tx.messages_to_from_admins_adminhelp.Text, ".pm, .adminhelp"),
+        new(TypeCombat, Tx.combat_log.Text, Tx.urist_mctraitor_has_stabbed_you_with_a.Text, ".danger"),
+        new(TypePda, Tx.messages.Text, Tx.pda_messages_sent_and_received_the_ports.Text),
+        new(TypeUnknown, Tx.unsorted.Text, Tx.everything_we_could_not_sort_always_enab.Text),
         // Admin stuff
-        new(TypeAdminChat, "Admin Chat", "ASAY messages", ".admin_channel, .adminsay", Admin: true),
-        new(TypeModChat, "Mod Chat", "MSAY messages", ".mod_channel", Admin: true),
-        new(TypePrayer, "Prayers", "Prayers from players", Admin: true),
-        new(TypeAdminLog, "Admin Log", "ADMIN LOG: Urist McAdmin has jumped to coordinates X, Y, Z", ".log_message", Admin: true),
-        new(TypeAttackLog, "Attack Log", "Urist McTraitor has shot John Doe", Admin: true),
-        new(TypeDebug, "Debug Log", "DEBUG: SSPlanets subsystem Recover().", Admin: true),
+        new(TypeAdminChat, Tx.admin_chat.Text, Tx.asay_messages.Text, ".admin_channel, .adminsay", Admin: true),
+        new(TypeModChat, Tx.mod_chat.Text, Tx.msay_messages.Text, ".mod_channel", Admin: true),
+        new(TypePrayer, Tx.prayers.Text, Tx.prayers_from_players.Text, Admin: true),
+        new(TypeAdminLog, Tx.admin_log.Text, Tx.admin_log_urist_mcadmin_has_jumped_to.Text, ".log_message", Admin: true),
+        new(TypeAttackLog, Tx.attack_log.Text, Tx.urist_mctraitor_has_shot_john_doe.Text, Admin: true),
+        new(TypeDebug, Tx.debug_log.Text, Tx.debug_ssplanets_subsystem_recover.Text, Admin: true),
     };
 
     private readonly List<ChatEntry> _messages = new();
@@ -167,13 +168,13 @@ public sealed class ChatLog
             page.AcceptedTypes[type] = true;
             return page;
         }
-        return new List<ChatPage> { main, With("local", "Local", TypeLocalChat), With("radio", "Radio", TypeRadio), With("combat", "Combat", TypeCombat), With("ooc", "OOC", TypeOoc), With("messages", "Messages", TypePda), With("dead", "Dead", TypeDeadChat) }; // M10x slice B: dead chat
+        return new List<ChatPage> { main, With("local", Tx.local.Text, TypeLocalChat), With("radio", Tx.radio.Text, TypeRadio), With("combat", Tx.combat.Text, TypeCombat), With("ooc", Tx.ooc.Text, TypeOoc), With("messages", Tx.messages.Text, TypePda), With("dead", Tx.dead.Text, TypeDeadChat) }; // M10x slice B: dead chat
     }
 
     // tg: chat/model.ts createMainPage
     private static ChatPage MainPage()
     {
-        ChatPage main = CreatePage("main", "All", true);
+        ChatPage main = CreatePage("main", Tx.all.Text, true);
         foreach (ChatMessageType type in MessageTypes)
             main.AcceptedTypes[type.Type] = true;
         return main;
@@ -313,7 +314,7 @@ public sealed class ChatLog
     /// <summary>tg's addChatPage: a "New Tab" page with the important types on, made current.</summary>
     public ChatPage AddPage()
     {
-        ChatPage page = CreatePage(Guid.NewGuid().ToString("N"), "New Tab", false);
+        ChatPage page = CreatePage(Guid.NewGuid().ToString("N"), Tx.new_tab.Text, false);
         Pages.Add(page);
         ChangePage(page);
         return page;
@@ -404,7 +405,7 @@ public sealed class ChatLog
         ChangePage(Pages.FirstOrDefault(p => p.Id == saved.Current) ?? Pages[0]);
         foreach (SavedMessage message in saved.Messages ?? new List<SavedMessage>())
             Add(message.Type, message.Html, now);
-        Add(TypeReconnected, "<span class='internal'>Reconnected</span>", now);
+        Add(TypeReconnected, Tx.reconnected.Text, now);
         return true;
     }
 

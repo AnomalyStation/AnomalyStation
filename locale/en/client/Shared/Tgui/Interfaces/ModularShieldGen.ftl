@@ -1,0 +1,13 @@
+modular-shield-generator = Modular Shield Generator
+shield-strength = Shield Strength
+regeneration-and-radius = Regeneration and Radius
+regeneration = Regeneration { $a1 }/{ $a2 }
+radius = Radius { $a1 }/{ $a2 }
+settings = Settings
+set-radius = Set Radius
+limitations = Limitations
+external-only = External only
+internal-external = Internal & External
+toggle-power = Toggle Power
+on = On
+off = Off

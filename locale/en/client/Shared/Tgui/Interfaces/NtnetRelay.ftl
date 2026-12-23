@@ -1,0 +1,10 @@
+gq-gq = { $a1 } GQ / { $a2 } GQ
+network-buffer-overflow = NETWORK BUFFER OVERFLOW
+overload-recovery-mode = OVERLOAD RECOVERY MODE
+administrator-override = ADMINISTRATOR OVERRIDE
+caution-data-loss-may-occur = CAUTION - DATA LOSS MAY OCCUR
+purge-buffer = PURGE BUFFER
+ntnet-quantum-relay = NtNet Quantum Relay
+network-buffer = Network Buffer
+enabled = ENABLED
+disabled = DISABLED

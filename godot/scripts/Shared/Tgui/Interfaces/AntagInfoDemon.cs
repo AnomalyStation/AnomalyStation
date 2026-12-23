@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoDemon;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -67,20 +68,17 @@ public static class AntagInfoDemon
                             new UiNode(UiKind.Box) { Key = "fluff", TextAlign = "center", Color = "red", FontSize = "20px", Wrap = true, Text = fluff }),
                         new UiNode(UiKind.StackItem) { Key = "objectives" }.With(
                             Objectives.ObjectivePrintout(objectives, objectiveTextSize: "20px",
-                                titleMessage: "It is in your nature to accomplish these goals"))))));
+                                titleMessage: Tx.it_is_in_your_nature_to_accomplish.Text))))));
         // tg: AntagInfoDemon.tsx:55  {!!explain_attack && <Section fill title="Demonic Powers">}
         if (explain_attack)
             middle.With(new UiNode(UiKind.StackItem) { Key = "powers" }.With(
-                new UiNode(UiKind.Section) { Key = "powers", Title = "Demonic Powers", Fill = true }.With(
+                new UiNode(UiKind.Section) { Key = "powers", Title = Tx.demonic_powers.Text, Fill = true }.With(
                     new UiNode(UiKind.Stack) { Key = "powers", Vertical = true }.With(
                         new UiNode(UiKind.StackItem) { Key = "jaunt" }.With(Html("jaunt",
-                            Span(JauntColor, "Blood Jaunt:") + WebUtility.HtmlEncode(" You can dive in and out of blood to travel anywhere you need to be. "
-                                + "You will gain a speed boost upon leaving the jaunt for surprise attacks. You can drag victims you have disabled "
-                                + "through the blood, consuming them and restoring health."))),
+                            Span(JauntColor, Tx.blood_jaunt.Text) + WebUtility.HtmlEncode(Tx.you_can_dive_in_and_out_of.Text))),
                         new UiNode(UiKind.Divider) { Key = "divider" },
                         new UiNode(UiKind.StackItem) { Key = "strike" }.With(Html("strike",
-                            Span(InjureColor, "Monstrous strike:") + WebUtility.HtmlEncode(" You can launch a devastating slam attack by right-clicking, "
-                                + "capable of smashing bones in one strike. Great for preventing the escape of your victims, as their wounds will slow them.")))))));
+                            Span(InjureColor, Tx.monstrous_strike.Text) + WebUtility.HtmlEncode(Tx.you_can_launch_a_devastating_slam_attack.Text)))))));
 
         // tg: AntagInfoDemon.tsx:26  <Window width={620} height={356} theme="syndicate"><Window.Content style={{ backgroundImage: 'none' }}>
         // The host's title bar, resize row and border take 25 px of tgui's height (StripMenu's HostChrome, DV158): given back here,

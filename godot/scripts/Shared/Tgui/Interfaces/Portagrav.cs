@@ -1,5 +1,6 @@
 using System.Globalization;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Portagrav;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -28,24 +29,24 @@ public static class Portagrav
         // tg: Portagrav.tsx:28
         string power = !wiremode && percentage != null && percentage.Kind != UiValueKind.Null
             ? Num(percentage) + "%"
-            : wiremode ? "WIRE POWERED" : "NO CELL";
+            : wiremode ? Tx.wire_powered.Text : Tx.no_cell.Text;
         return c.Window(320, 320, null,
             new UiNode(UiKind.Box) { Key = "power", Width = "100%", Bold = true, FontSize = "18px", TextAlign = "center", Text = power + " - " + gravity + "G" },
             // tg: Portagrav.tsx:42
-            new UiNode(UiKind.Box) { Key = "draw", Width = "100%", Bold = true, FontSize = "18px", TextAlign = "center", Text = (on ? draw : "OFF") + " / Rng: " + range + "/" + maxrange },
+            new UiNode(UiKind.Box) { Key = "draw", Width = "100%", Bold = true, FontSize = "18px", TextAlign = "center", Text = Loc.T(Tx.rng, on ? draw : Tx.off.Text, range, maxrange) },
             new UiNode(UiKind.Section) { Height = "65%" }.With(
                 new UiNode(UiKind.Stack).With(
                     // tg: Portagrav.tsx:51
                     new UiNode(UiKind.StackItem) { Width = "30%" }.With(
                         new UiNode(UiKind.Stack) { Vertical = true }.With(
-                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "Power" }),
+                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.power.Text }),
                             new UiNode(UiKind.Divider),
-                            new UiNode(UiKind.StackItem).With(Key(c, "toggle_wire", "plug", "toggle_wire", null, "Toggles if to take power from cable.")),
+                            new UiNode(UiKind.StackItem).With(Key(c, "toggle_wire", "plug", "toggle_wire", null, Tx.toggles_if_to_take_power_from_cable.Text)),
                             new UiNode(UiKind.StackItem).With(Key(c, "toggle_power", "power-off", "toggle_power", null)))),
                     // tg: Portagrav.tsx:81
                     new UiNode(UiKind.StackItem).With(
                         new UiNode(UiKind.Stack) { Vertical = true }.With(
-                            new UiNode(UiKind.Box) { TextAlign = "center", Text = "Gravity Control" },
+                            new UiNode(UiKind.Box) { TextAlign = "center", Text = Tx.gravity_control.Text },
                             new UiNode(UiKind.Divider),
                             new UiNode(UiKind.StackItem).With(Key(c, "grav_up", "arrow-up", "adjust_grav", 1)),
                             new UiNode(UiKind.Divider),
@@ -54,7 +55,7 @@ public static class Portagrav
                     // tg: Portagrav.tsx:107
                     new UiNode(UiKind.StackItem).With(
                         new UiNode(UiKind.Stack) { Vertical = true }.With(
-                            new UiNode(UiKind.Box) { TextAlign = "center", Text = "Range Control" },
+                            new UiNode(UiKind.Box) { TextAlign = "center", Text = Tx.range_control.Text },
                             new UiNode(UiKind.Divider),
                             new UiNode(UiKind.StackItem).With(Key(c, "range_up", "arrow-up", "adjust_range", 1)),
                             new UiNode(UiKind.Divider),

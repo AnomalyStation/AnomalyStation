@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CameraConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -74,7 +75,7 @@ public static class CameraConsole
                 Key = "searchText",
                 AutoFocus = true,
                 Fluid = true,
-                Tooltip = "Search for a camera",
+                Tooltip = Tx.search_for_a_camera.Text,
                 TextValue = searchText,
                 OnInput = v => c.SetState("searchText", v),
             }),
@@ -105,10 +106,10 @@ public static class CameraConsole
             new UiNode(UiKind.StackItem) { Key = "bar" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "notice", Grow = 1 }.With(live
                     ? new UiNode(UiKind.NoticeBox) { Color = "info", Text = activeCamera.Str("name") }
-                    : new UiNode(UiKind.NoticeBox) { Color = "danger", Text = "No input signal" }),
+                    : new UiNode(UiKind.NoticeBox) { Color = "danger", Text = Tx.no_input_signal.Text }),
                 // tg: CameraConsole.tsx:181
                 new UiNode(UiKind.StackItem) { Key = "spy" }.With(c.Data.Truthy("can_spy")
-                    ? new UiNode(UiKind.Button) { Key = "track", Icon = "magnifying-glass", Tooltip = "Track Person", OnClick = () => c.Act("start_tracking") }
+                    ? new UiNode(UiKind.Button) { Key = "track", Icon = "magnifying-glass", Tooltip = Tx.track_person.Text, OnClick = () => c.Act("start_tracking") }
                     : null),
                 new UiNode(UiKind.StackItem) { Key = "prev" }.With(new UiNode(UiKind.Button)
                 {

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_InputModals;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -56,7 +57,7 @@ public static class NumberInputModal
                                 Disabled = value == min_value,
                                 Icon = "angle-double-left",
                                 OnClick = () => c.SetState("value", min_value),
-                                Tooltip = min_value != 0 ? $"Min ({TguiFormat.JsNumber(min_value)})" : "Min",
+                                Tooltip = min_value != 0 ? Loc.T(Tx.min, TguiFormat.JsNumber(min_value)) : Tx.min_2.Text,
                             }),
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                             {
@@ -94,7 +95,7 @@ public static class NumberInputModal
                                 Disabled = value == max_value,
                                 Icon = "angle-double-right",
                                 OnClick = () => c.SetState("value", max_value),
-                                Tooltip = max_value != 0 ? $"Max ({TguiFormat.JsNumber(max_value)})" : "Max",
+                                Tooltip = max_value != 0 ? Loc.T(Tx.max, TguiFormat.JsNumber(max_value)) : Tx.max_2.Text,
                             }),
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                             {
@@ -102,7 +103,7 @@ public static class NumberInputModal
                                 Disabled = value == init_value,
                                 Icon = "redo",
                                 OnClick = () => c.SetState("value", init_value),
-                                Tooltip = init_value != 0 ? $"Reset ({TguiFormat.JsNumber(init_value)})" : "Reset",
+                                Tooltip = init_value != 0 ? Loc.T(Tx.reset, TguiFormat.JsNumber(init_value)) : Tx.reset_2.Text,
                             }))),
                     new UiNode(UiKind.StackItem).With(
                         InputButtons.Render(c, () => c.UseState("value", init_value), disabled: !isValid)))));
@@ -173,7 +174,7 @@ public static class TextInputModal
                             AutoFocus = true,
                             Fluid = true,
                             MaxLength = max_length,
-                            Tooltip = "Type something...",
+                            Tooltip = Tx.type_something.Text,
                             TextValue = input,
                             OnInput = OnType,
                             OnEnter = c.OnEnter,
@@ -255,8 +256,8 @@ public static class ListInputWindow
                 Icon = searchBarVisible ? "search" : "font",
                 Selected = true,
                 Tooltip = searchBarVisible
-                    ? "Search Mode. Type to search or use arrow keys to select manually."
-                    : "Hotkey Mode. Type a letter to jump to the first match. Enter to select.",
+                    ? Tx.search_mode_type_to_search_or_use.Text
+                    : Tx.hotkey_mode_type_a_letter_to_jump.Text,
                 OnClick = OnSearchBarToggle,
             },
         }.With(
@@ -268,7 +269,7 @@ public static class ListInputWindow
                     {
                         Key = "search",
                         Fluid = true,
-                        Tooltip = "Search...",
+                        Tooltip = Tx.search.Text,
                         TextValue = searchQuery,
                         OnInput = OnSearch,
                         OnEnter = () => on_selected(Entry(c.UseState("selected", 0))),
@@ -346,7 +347,7 @@ public static class CheckboxInput
                 {
                     Key = "search",
                     Fluid = true,
-                    Tooltip = "Search",
+                    Tooltip = Tx.search_2.Text,
                     TextValue = searchQuery,
                     OnInput = query => c.SetState("searchQuery", query),
                 }),
@@ -457,7 +458,7 @@ public static class ColorPickerModal
         string default_color = data.Str("default_color", "#000000");
         string title = data.Str("title");
         if (string.IsNullOrEmpty(title))
-            title = "Colour Editor";
+            title = Tx.colour_editor.Text;
         if (string.IsNullOrEmpty(default_color))
             default_color = "#000000";
 
@@ -500,7 +501,7 @@ public static class InputButtons
             TextAlign = "center",
             Tooltip = large_buttons ? message : null,
             Width = !large_buttons ? 6 : null,
-            Text = large_buttons ? "SUBMIT" : "Submit",
+            Text = large_buttons ? Tx.submit.Text : Tx.submit_2.Text,
         };
         var cancelButton = new UiNode(UiKind.Button)
         {
@@ -511,7 +512,7 @@ public static class InputButtons
             OnClick = on_cancel_actual,
             TextAlign = "center",
             Width = !large_buttons ? 6 : null,
-            Text = large_buttons ? "CANCEL" : "Cancel",
+            Text = large_buttons ? Tx.cancel.Text : Tx.cancel_2.Text,
         };
         // tg: :73  <Flex direction={!swapped_buttons ? 'row' : 'row-reverse'} justify="space-around">
         return new UiNode(UiKind.Stack) { Align = "center", Fill = true, Justify = "space-around", Reverse = swapped_buttons }.With(

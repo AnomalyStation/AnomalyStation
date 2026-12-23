@@ -4,6 +4,7 @@ using Anomaly.Client.Hud.Tgui;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_ThingsGridView;
 
 namespace Anomaly.Client.Hud;
 
@@ -59,10 +60,10 @@ public partial class ThingsGridView : Control
     }
 
     /// <summary>The chips of the footer: the primary and secondary click's mouse buttons (null: none bound; the owner sets them from the player's bindings).</summary>
-    public string PrimaryKey { get; set; } = "LMB";
+    public string PrimaryKey { get; set; } = Tx.lmb.Text;
 
     /// <summary>See <see cref="PrimaryKey"/>.</summary>
-    public string SecondaryKey { get; set; } = "RMB";
+    public string SecondaryKey { get; set; } = Tx.rmb.Text;
 
     public override void _Draw()
     {
@@ -86,7 +87,7 @@ public partial class ThingsGridView : Control
         float headerMid = l.Header.Top + l.Header.Height / 2f;
         if (FontAwesomeFont.Glyph("boxes") is string boxes)
             Centred(font, boxes, new Vector2(p.Left + 18f * s, headerMid), Px(13f * s), C(t.Dim));
-        Left(Bold, "Things here", new Vector2(p.Left + 34f * s, headerMid), Px(13f * s), C(t.Text));
+        Left(Bold, Tx.things_here.Text, new Vector2(p.Left + 34f * s, headerMid), Px(13f * s), C(t.Text));
         string count = l.Count.ToString(CultureInfo.InvariantCulture);
         int countSize = Px(12f * s);
         Left(font, count, new Vector2(p.Right - 12f * s - font.GetStringSize(count, HorizontalAlignment.Left, -1, countSize).X, headerMid), countSize, C(t.Dim));
@@ -130,7 +131,7 @@ public partial class ThingsGridView : Control
         }
         float x = p.Left + 12f * s, chipY = f.Top + 37f * s;
         int chipSize = Px(11f * s);
-        foreach ((string key, string what) in new[] { (PrimaryKey, "click it"), (SecondaryKey, "its wheel"), ("Esc", "close") })
+        foreach ((string key, string what) in new[] { (PrimaryKey, Tx.click_it.Text), (SecondaryKey, Tx.its_wheel.Text), (Tx.esc.Text, "close") })
         {
             if (key == null)
                 continue; // that click has no mouse button bound

@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PortablePump;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,8 +21,8 @@ public static class PortablePump
         double defaultPressure = data.Num("defaultPressure");
         double minPressure = data.Num("minPressure");
         double maxPressure = data.Num("maxPressure");
-        string pump_or_port = connected ? "Port" : "Pump";
-        string area_or_tank = hasHolding ? "Tank" : "Area";
+        string pump_or_port = connected ? Tx.port.Text : Tx.pump.Text;
+        string area_or_tank = hasHolding ? Tx.tank.Text : Tx.area.Text;
 
         // tg: PortablePump.tsx:36  <Window width={300} height={340}>
         return c.Window(300, 340, null,
@@ -29,7 +30,7 @@ public static class PortablePump
             // tg: PortablePump.tsx:39
             new UiNode(UiKind.Section)
             {
-                Title = "Pumping",
+                Title = Tx.pumping.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "direction",
@@ -40,7 +41,7 @@ public static class PortablePump
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: PortablePump.tsx:55
-                    new UiNode(UiKind.LabeledItem) { Label = "Output" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.output.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "pressure",
@@ -53,7 +54,7 @@ public static class PortablePump
                             OnChange = value => c.Act("pressure", ("pressure", value)),
                         }),
                     // tg: PortablePump.tsx:70
-                    new UiNode(UiKind.LabeledItem) { Label = "Presets" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.presets.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "min",

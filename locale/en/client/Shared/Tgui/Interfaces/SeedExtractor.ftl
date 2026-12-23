@@ -1,0 +1,2 @@
+scrap = Scrap
+take = Take

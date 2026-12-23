@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_JobSelection;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -30,7 +31,7 @@ public static class JobSelection
         var title = new UiNode(UiKind.Stack) { Vertical = true };
         if (!string.IsNullOrEmpty(shuttle))
             title.With(new UiNode(UiKind.NoticeBox) { Key = "shuttle", Text = shuttle, Color = "info" });
-        title.With(new UiNode(UiKind.Box) { Key = "duration", Color = "label", Text = "It is currently " + duration + " into the shift." });
+        title.With(new UiNode(UiKind.Box) { Key = "duration", Color = "label", Text = Loc.T(Tx.it_is_currently_into_the_shift, duration) });
 
         // columns: 20em, filled in order and balanced by their jobs
         int total = departments.Sum(d => 1 + (d.Static.Get("jobs")?.Fields.Count ?? 0));
@@ -53,8 +54,8 @@ public static class JobSelection
 
         var random = new UiNode(UiKind.Button)
         {
-            Key = "random", Text = "Random Job!",
-            Tooltip = "Roll target random job. You can re-roll or cancel your random job if you don't like it.",
+            Key = "random", Text = Tx.random_job.Text,
+            Tooltip = Tx.roll_target_random_job_you_can_re.Text,
             OnClick = () => c.Act("select_job", ("job", "Random")),
         };
 
@@ -77,7 +78,7 @@ public static class JobSelection
             Title = name,
             Background = color,
             Color = Darken(color, 80),
-            Buttons = new UiNode(UiKind.Box) { Key = "slots", Color = Darken(color, 60), Text = slots + (one ? " slot" : " slots") + " available" },
+            Buttons = new UiNode(UiKind.Box) { Key = "slots", Color = Darken(color, 60), Text = Loc.T(Tx.available, slots + (one ? Tx.slot.Text : Tx.slots.Text)) },
         }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(jobs));
     }
 
@@ -103,7 +104,7 @@ public static class JobSelection
             Background = unavailable != null ? "#949494" : prioritized ? "#16fc0f" : Darken(departmentColor, 10),
             Color = unavailable != null ? "#616161" : Darken(departmentColor, 90),
             FontSize = "1.1rem",
-            Tooltip = unavailable ?? (prioritized ? "The HoP wants more people in this job!\n" + statics.Str("description") : statics.Str("description")),
+            Tooltip = unavailable ?? (prioritized ? Loc.T(Tx.the_hop_wants_more_people_in_this, statics.Str("description")) : statics.Str("description")),
             OnClick = () =>
             {
                 if (unavailable == null)

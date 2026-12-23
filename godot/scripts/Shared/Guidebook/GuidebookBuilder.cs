@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Text.RegularExpressions;
+using Tx = Anomaly.Client.Texts.client_Shared_Guidebook_GuidebookBuilder;
 
 namespace Anomaly.Client.Shared.Guidebook;
 
@@ -19,7 +20,7 @@ public sealed class GuidebookBuilder
 
     /// <summary>The contents groups in order (the mockup's, without the groups the curation emptied; the game's own pages come in the client).</summary>
     public static readonly string[] Groups =
-        { "Guides", "Jobs", "Game modes and antagonists", "Chemistry", "Species", "Objects", "Locations", "More" };
+        { Tx.guides.Text, Tx.jobs.Text, Tx.game_modes_and_antagonists.Text, Tx.chemistry.Text, Tx.species.Text, Tx.objects.Text, Tx.locations.Text, Tx.more.Text };
 
     private readonly IReadOnlyList<WikiPage> _pages;
     private readonly IReadOnlyDictionary<string, string> _redirects;
@@ -75,14 +76,14 @@ public sealed class GuidebookBuilder
 
     public static string GroupOf(IReadOnlyList<string> categories)
     {
-        if (categories.Contains("Guides")) return "Guides";
-        if (categories.Contains("Jobs")) return "Jobs";
-        if (categories.Contains("Game Modes")) return "Game modes and antagonists";
-        if (categories.Contains("Chemistry")) return "Chemistry";
-        if (categories.Contains("Races")) return "Species";
-        if (categories.Contains("Objects")) return "Objects";
-        if (categories.Contains("Locations")) return "Locations";
-        return "More";
+        if (categories.Contains("Guides")) return Tx.guides.Text;
+        if (categories.Contains("Jobs")) return Tx.jobs.Text;
+        if (categories.Contains("Game Modes")) return Tx.game_modes_and_antagonists.Text;
+        if (categories.Contains("Chemistry")) return Tx.chemistry.Text;
+        if (categories.Contains("Races")) return Tx.species.Text;
+        if (categories.Contains("Objects")) return Tx.objects.Text;
+        if (categories.Contains("Locations")) return Tx.locations.Text;
+        return Tx.more.Text;
     }
 
     public const int MaxNameLength = 100;

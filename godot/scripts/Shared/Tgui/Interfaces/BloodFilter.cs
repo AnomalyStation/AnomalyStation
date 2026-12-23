@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BloodFilter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -11,5 +12,5 @@ public static class BloodFilter
     public static UiNode Render(TguiContext c) =>
         c.Window(500, 300, null,
             new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { Grow = 1 }.With(ChemFilter.ChemFilterPane(c, "Whitelist", c.Data.Arr("whitelist"), "green"))));
+                new UiNode(UiKind.StackItem) { Grow = 1 }.With(ChemFilter.ChemFilterPane(c, Tx.whitelist.Text, c.Data.Arr("whitelist"), "green"))));
 }

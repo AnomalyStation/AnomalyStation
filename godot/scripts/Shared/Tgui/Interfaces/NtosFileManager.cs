@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosFileManager;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,7 +33,7 @@ public static class NtosFileManager
         };
         if (usbConnected)
         {
-            content.Add(new UiNode(UiKind.Section) { Key = "usb", Title = "Data Disk" }.With(FileTable(c, "usb", usbFiles, usbConnected, true,
+            content.Add(new UiNode(UiKind.Section) { Key = "usb", Title = Tx.data_disk.Text }.With(FileTable(c, "usb", usbFiles, usbConnected, true,
                 upload: name => c.Act("PRG_copyfromusb", ("name", name)),
                 delete: name => c.Act("PRG_usbdeletefile", ("name", name)),
                 rename: (name, newName) => c.Act("PRG_usbrenamefile", ("name", name), ("new_name", newName)),
@@ -97,13 +98,13 @@ public static class NtosFileManager
                 Width = Math.Round(width * pixelRatio) + "px",
                 Height = Math.Round(height * pixelRatio) + "px",
             }));
-        return new UiNode(UiKind.Section) { Key = "dialog", Title = "Print", Background = "primary" }.With(new UiNode(UiKind.Stack) { Fill = true, Justify = "space-between" }.With(
-            new UiNode(UiKind.StackItem) { Key = "formats" }.With(new UiNode(UiKind.Section) { Title = "Formats" }.With(
+        return new UiNode(UiKind.Section) { Key = "dialog", Title = Tx.print.Text, Background = "primary" }.With(new UiNode(UiKind.Stack) { Fill = true, Justify = "space-between" }.With(
+            new UiNode(UiKind.StackItem) { Key = "formats" }.With(new UiNode(UiKind.Section) { Title = Tx.formats.Text }.With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(formats))),
             new UiNode(UiKind.StackItem) { Key = "settings", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "preview", Grow = 1, Align = "center" }.With(preview),
                 new UiNode(UiKind.StackItem) { Key = "offsets" }.With(new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Key = "x", Label = "X Offset" }.With(new UiNode(UiKind.Slider)
+                    new UiNode(UiKind.LabeledItem) { Key = "x", Label = Tx.x_offset.Text }.With(new UiNode(UiKind.Slider)
                     {
                         Key = "offsetX",
                         MinValue = imageWider ? -maxOffsetX : minOffsetX,
@@ -111,7 +112,7 @@ public static class NtosFileManager
                         Value = imageWider ? -offsetX : offsetX,
                         OnChange = value => c.SetState("offsetX", imageWider ? -value : value),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Key = "y", Label = "Y Offset" }.With(new UiNode(UiKind.Slider)
+                    new UiNode(UiKind.LabeledItem) { Key = "y", Label = Tx.y_offset.Text }.With(new UiNode(UiKind.Slider)
                     {
                         Key = "offsetY",
                         MinValue = imageTaller ? -maxOffsetY : minOffsetY,
@@ -122,7 +123,7 @@ public static class NtosFileManager
                 new UiNode(UiKind.StackItem) { Key = "buttons" }.With(new UiNode(UiKind.Stack) { Justify = "end" }.With(
                     new UiNode(UiKind.StackItem) { Key = "print" }.With(new UiNode(UiKind.Button)
                     {
-                        Text = "Print",
+                        Text = Tx.print.Text,
                         OnClick = () =>
                         {
                             c.Act(fromUsb ? "PRG_usbprint" : "PRG_print", ("name", name), ("width", width), ("height", height), ("typepath", printType.Str("typepath")),
@@ -130,7 +131,7 @@ public static class NtosFileManager
                             Close();
                         },
                     }),
-                    new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Text = "Cancel", OnClick = Close })))))));
+                    new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Text = Tx.cancel.Text, OnClick = Close })))))));
     }
 
     private static string Key(UiValue printType) => printType.Str("typepath") + ":" + TguiFormat.JsNumber(printType.Num("width")) + "x" + TguiFormat.JsNumber(printType.Num("height"));
@@ -142,9 +143,9 @@ public static class NtosFileManager
         var rows = new List<UiNode>
         {
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "File" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Type" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Size" }),
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.file.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.type.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.size.Text }),
         };
         foreach (UiValue file in files)
         {
@@ -154,16 +155,16 @@ public static class NtosFileManager
             if (file.Truthy("alert_able"))
             {
                 bool silenced = file.Truthy("alert_silenced");
-                buttons.Add(new UiNode(UiKind.Button) { Key = "silence", Icon = silenced ? "bell-slash" : "bell", Color = silenced ? "red" : "default", Tooltip = silenced ? "Unmute Alerts" : "Mute Alerts", OnClick = () => toggleSilence?.Invoke(name) });
+                buttons.Add(new UiNode(UiKind.Button) { Key = "silence", Icon = silenced ? "bell-slash" : "bell", Color = silenced ? "red" : "default", Tooltip = silenced ? Tx.unmute_alerts.Text : Tx.mute_alerts.Text, OnClick = () => toggleSilence?.Invoke(name) });
             }
             if (!undeletable)
             {
-                buttons.Add(c.ButtonConfirm(table + ":delete:" + name, new UiNode(UiKind.Button) { Icon = "trash", Tooltip = "Delete", OnClick = () => delete(name) }));
+                buttons.Add(c.ButtonConfirm(table + ":delete:" + name, new UiNode(UiKind.Button) { Icon = "trash", Tooltip = Tx.delete.Text, OnClick = () => delete(name) }));
                 if (usbConnected)
-                    buttons.Add(new UiNode(UiKind.Button) { Key = "transfer", Icon = usbMode ? "download" : "upload", Tooltip = usbMode ? "Download" : "Upload", OnClick = () => upload(name) });
+                    buttons.Add(new UiNode(UiKind.Button) { Key = "transfer", Icon = usbMode ? "download" : "upload", Tooltip = usbMode ? Tx.download.Text : Tx.upload.Text, OnClick = () => upload(name) });
             }
             if (file.Truthy("printable"))
-                buttons.Add(new UiNode(UiKind.Button) { Key = "print", Icon = "print", Tooltip = "Print", OnClick = () => print(name) });
+                buttons.Add(new UiNode(UiKind.Button) { Key = "print", Icon = "print", Tooltip = Tx.print.Text, OnClick = () => print(name) });
             rows.Add(new UiNode(UiKind.TableRow) { Key = "file:" + name, Candystripe = true }.With(
                 new UiNode(UiKind.TableCell).With(!undeletable
                     ? new UiNode(UiKind.Input) { Key = "rename", Fluid = true, TextValue = name, OnCommit = v => rename(name, v) }

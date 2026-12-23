@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CargoExpress;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,7 +21,7 @@ public static class CargoExpress
                 new UiNode(UiKind.Stack) { Key = "lockStack", Fill = true, Vertical = true, TextAlign = "center", Justify = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "lockItem", Bold = true, Color = "red" }.With(
                         new UiNode(UiKind.Icon) { Key = "lockIcon", Icon = "lock", Size = 7.5 },
-                        new UiNode(UiKind.Box) { Key = "lockText", Text = "Swipe a Cargo Technician-level ID card to unlock this interface." })));
+                        new UiNode(UiKind.Box) { Key = "lockText", Text = Tx.swipe_a_cargo_technician_level_id_card.Text })));
         }
         else
         {
@@ -37,16 +38,16 @@ public static class CargoExpress
     {
         UiValue data = c.Data;
         bool usingBeacon = data.Truthy("using_beacon");
-        var location = new UiNode(UiKind.LabeledItem) { Key = "landing", Label = "Landing Location" }.With(
-            new UiNode(UiKind.Button) { Key = "cargoBay", Selected = !usingBeacon, Text = "Cargo Bay", OnClick = () => c.Act("LZCargo") },
+        var location = new UiNode(UiKind.LabeledItem) { Key = "landing", Label = Tx.landing_location.Text }.With(
+            new UiNode(UiKind.Button) { Key = "cargoBay", Selected = !usingBeacon, Text = Tx.cargo_bay.Text, OnClick = () => c.Act("LZCargo") },
             new UiNode(UiKind.Button) { Key = "beacon", Selected = usingBeacon, Disabled = !data.Truthy("hasBeacon"), Tooltip = data.Str("beaconzone"), Text = data.Str("beaconName"), OnClick = () => c.Act("LZBeacon") },
             new UiNode(UiKind.Button) { Key = "printBeacon", Disabled = !data.Truthy("canBuyBeacon"), Text = data.Str("printMsg"), OnClick = () => c.Act("printBeacon") });
         return new UiNode(UiKind.Stack) { Key = "contentStack", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.Section)
             {
                 Key = "expressSection",
-                Title = "Cargo Express",
-                Buttons = new UiNode(UiKind.Box) { Key = "points", Bold = true, Text = TguiFormat.JsNumber(Math.Round(data.Num("points"), MidpointRounding.AwayFromZero)) + " credits" },
+                Title = Tx.cargo_express.Text,
+                Buttons = new UiNode(UiKind.Box) { Key = "points", Bold = true, Text = Loc.T(Tx.credits, TguiFormat.JsNumber(Math.Round(data.Num("points"), MidpointRounding.AwayFromZero))) },
             }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(location))),
             new UiNode(UiKind.StackItem) { Key = "catalog", Grow = 1 }.With(Cargo.Catalog(c, express: true)));
     }

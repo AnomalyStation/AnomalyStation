@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Electrolyzer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,13 +22,13 @@ public static class Electrolyzer
         return c.Window(400, 305, null,
             new UiNode(UiKind.Section)
             {
-                Title = "Power",
+                Title = Tx.power.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "eject",
                         Icon = "eject",
-                        Text = "Eject Cell",
+                        Text = Tx.eject_cell.Text,
                         Disabled = !hasPowercell || !open,
                         OnClick = () => c.Act("eject"),
                     },
@@ -35,7 +36,7 @@ public static class Electrolyzer
                     {
                         Key = "power",
                         Icon = on ? "power-off" : "times",
-                        Text = on ? "On" : "Off",
+                        Text = on ? Tx.on.Text : Tx.off.Text,
                         Selected = on,
                         Disabled = !hasPowercell && !anchored,
                         OnClick = () => c.Act("power"),
@@ -44,13 +45,13 @@ public static class Electrolyzer
                 new UiNode(UiKind.LabeledList).With(
                     // tg: Electrolyzer.tsx:47  the cell's charge bar, or 'None' in red
                     hasPowercell
-                        ? new UiNode(UiKind.LabeledItem) { Label = "Cell" }.With(
+                        ? new UiNode(UiKind.LabeledItem) { Label = Tx.cell.Text }.With(
                             new UiNode(UiKind.ProgressBar)
                             {
                                 Key = "cell",
                                 Value = powerLevel / 100,
                                 Ranges = new[] { ("good", 0.6, double.PositiveInfinity), ("average", 0.3, 0.6), ("bad", double.NegativeInfinity, 0.3) },
                             })
-                        : new UiNode(UiKind.LabeledItem) { Label = "Cell", Color = "bad", Text = "None" })));
+                        : new UiNode(UiKind.LabeledItem) { Label = Tx.cell.Text, Color = "bad", Text = Tx.none.Text })));
     }
 }

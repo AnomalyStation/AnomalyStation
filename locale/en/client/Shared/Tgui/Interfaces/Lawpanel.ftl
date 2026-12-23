@@ -1,0 +1,15 @@
+this-cyborg-is-linked-to = This cyborg is linked to "{ $a1 }".
+modify-their-laws-instead = Modify their laws instead.
+edit = Edit
+add-law = Add Law
+this-silicon-has-a-null-law-datum = This silicon has a null law datum. This isn't supposed to ever happen! Issue report and then click this this give them one.
+force-state-laws = Force State Laws
+forces-the-silicon-to-state-laws-only = Forces the silicon to state laws. Only states inherent / core laws.
+privately-announce-laws = Privately Announce Laws
+displays-all-of-the-silicons-laws-in = Displays all of the silicon's laws in their chat box. Also shows to all linked cyborgs for AIs.
+laws-updated-alert = "Laws Updated" Alert
+throws-a-screen-alert-to-the-silicon = Throws a screen alert to the silicon that their laws have been updated. Also displays the laws in chat and alerts deadchat.
+there-are-no-silicons-in-existence = There are no silicons in existence.
+law-panel = Law Panel
+all-silicon-laws = All Silicon Laws
+logs = Logs

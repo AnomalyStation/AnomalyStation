@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosRadar;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,13 +42,13 @@ public static class NtosRadar
         {
             Key = "scan",
             Icon = "redo-alt",
-            Text = scanning ? "Scanning..." : "Scan",
+            Text = scanning ? Tx.scanning.Text : Tx.scan.Text,
             Color = "blue",
             Disabled = scanning,
             OnClick = () => c.Act("scan"),
         });
         if (objects.Count == 0 && !scanning)
-            section.With(new UiNode(UiKind.Box) { Text = "No trackable signals found" });
+            section.With(new UiNode(UiKind.Box) { Text = Tx.no_trackable_signals_found.Text });
         if (!scanning)
         {
             section.With(objects.Select((o, i) =>
@@ -90,7 +91,7 @@ public static class NtosRadar
                 Width = 504,
                 FontSize = "30px",
                 TextAlign = "center",
-                Text = "Signal Lost",
+                Text = Tx.signal_lost.Text,
             });
         }
         if (target.Truthy("userot"))

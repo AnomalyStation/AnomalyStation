@@ -1,0 +1,17 @@
+control = Control
+on = On
+off = Off
+tag = Tag
+scan-mode = Scan Mode
+auto = AUTO
+manual = MANUAL
+range = Range
+maximum = MAXIMUM
+local = LOCAL
+current-location = Current Location
+name = Name
+direction = Direction
+coordinates = Coordinates
+detected-signals = Detected Signals
+search-by-name = Search by name...
+global-positioning-system = Global Positioning System

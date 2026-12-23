@@ -1,0 +1,15 @@
+atmospherics = Atmospherics
+disposals = Disposals
+transit-tubes = Transit Tubes
+dispense = Dispense
+connect = Connect
+destroy = Destroy
+reprogram = Reprogram
+color = Color
+modes = Modes
+category = Category
+layer = Layer
+build-on-multiple-pipe-layers-simultaneo = Build on multiple pipe layers simultaneously
+multi = Multi
+shift-mouse-wheel-turn-it = {"\u000A"}Shift + mouse wheel: turn it
+this-is-a-panel-for-blocking-certain = This is a panel for blocking certain connection directions for the smart pipes. The button in the center resets to default (all directions can connect)

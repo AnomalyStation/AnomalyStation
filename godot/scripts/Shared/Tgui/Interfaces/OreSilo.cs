@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OreSilo;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,10 +39,10 @@ public static class OreSilo
             OnClick = () => c.SetState(TabKey, tab),
         };
         // tg: OreSilo.tsx:87  <Window title="Ore Silo" width={620} height={600}>
-        return c.Window(620, 600, "Ore Silo",
+        return c.Window(620, 600, Tx.ore_silo.Text,
             new UiNode(UiKind.Stack) { Key = "root", Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "tabs" }.With(
-                    new UiNode(UiKind.Tabs) { Fluid = true }.With(Tab(Machines, "plug", "Connections"), Tab(Logs, "book-bookmark", "Logs"))),
+                    new UiNode(UiKind.Tabs) { Fluid = true }.With(Tab(Machines, "plug", Tx.connections.Text), Tab(Logs, "book-bookmark", Tx.logs.Text))),
                 new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(
                     currentTab == Machines ? MachineList(c, data.Arr("machines")) : LogsList(c, data.Arr("logs"))),
                 new UiNode(UiKind.StackItem) { Key = "bar" }.With(
@@ -54,7 +55,7 @@ public static class OreSilo
     private static UiNode MachineList(TguiContext c, IReadOnlyList<UiValue> machines)
     {
         if (machines.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No machines connected!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_machines_connected.Text };
         var list = new UiNode(UiKind.Section) { Key = "machines", Fill = true, Scrollable = true };
         for (int index = 0; index < machines.Count; index++)
         {
@@ -84,11 +85,11 @@ public static class OreSilo
                 {
                     Key = "pause",
                     Icon = onHold ? "circle-play" : "circle-pause",
-                    Tooltip = onHold ? $"Resume {name} usage." : $"Put {name} on hold.",
+                    Tooltip = onHold ? Loc.T(Tx.resume_usage, name) : Loc.T(Tx.put_on_hold, name),
                     OnClick = onPause,
                 }),
             new UiNode(UiKind.StackItem) { Key = "remove" }.With(
-                new UiNode(UiKind.Button) { Key = "remove", Icon = "trash-can", Tooltip = $"Disconnect {name}.", OnClick = onRemove }));
+                new UiNode(UiKind.Button) { Key = "remove", Icon = "trash-can", Tooltip = Loc.T(Tx.disconnect, name), OnClick = onRemove }));
     }
 
     // tg: OreSilo.tsx:235
@@ -99,7 +100,7 @@ public static class OreSilo
         {
             Key = "restrict",
             Color = idRequired ? "bad" : "good",
-            Text = idRequired ? "Disable ID Requirement" : "Enable ID Requirement",
+            Text = idRequired ? Tx.disable_id_requirement.Text : Tx.enable_id_requirement.Text,
             OnClick = () => c.Act("toggle_restrict"),
         };
     }
@@ -124,11 +125,11 @@ public static class OreSilo
             foreach ((int i, UiValue log) in shown)
                 entries.With(LogEntry(c, i, log));
         else
-            entries.With(new UiNode(UiKind.NoticeBox) { Key = "empty", TextAlign = "center", Text = query.Length > 0 ? "No logs seem to match your request." : "Nothing here..." });
+            entries.With(new UiNode(UiKind.NoticeBox) { Key = "empty", TextAlign = "center", Text = query.Length > 0 ? Tx.no_logs_seem_to_match_your_request.Text : Tx.nothing_here.Text });
 
         return new UiNode(UiKind.Stack) { Key = "logs", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "head" }.With(
-                new UiNode(UiKind.Section) { Key = "search", Title = "Action Logs", Buttons = RestrictButton(c) }.With(
+                new UiNode(UiKind.Section) { Key = "search", Title = Tx.action_logs.Text, Buttons = RestrictButton(c) }.With(
                     new UiNode(UiKind.Stack) { Key = "row" }.With(
                         new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(
                             new UiNode(UiKind.Input)
@@ -137,7 +138,7 @@ public static class OreSilo
                                 Fluid = true,
                                 AutoFocus = true,
                                 TextValue = query,
-                                Tooltip = "Search for names, locations and resources...",
+                                Tooltip = Tx.search_for_names_locations_and_resources.Text,
                                 OnInput = value => c.SetState(QueryKey, value),
                             }),
                         new UiNode(UiKind.StackItem) { Key = "clear" }.With(
@@ -154,14 +155,14 @@ public static class OreSilo
         string name = user.Str("name", "NAME_RES_FAIL");
         var row = new UiNode(UiKind.Stack) { Key = "user", Align = "center" }.With(
             new UiNode(UiKind.StackItem) { Key = "name", Text = name + "," },
-            new UiNode(UiKind.StackItem) { Key = "assignment", Text = user.Str("assignment", "ASSGN-RES_FAIL") });
+            new UiNode(UiKind.StackItem) { Key = "assignment", Text = user.Str("assignment", Tx.assgn_res_fail.Text) });
         // tg's UserData names id_read_failure and silicon_override; ID_DATA keys them by tg's defines' text
         if (!user.Truthy("id_read_failure") && !user.Truthy("silicon_override"))
             row.With(new UiNode(UiKind.StackItem) { Key = "ban" }.With(new UiNode(UiKind.Button)
             {
                 Key = "ban",
                 Color = banned ? "bad" : "good",
-                Text = (banned ? "Unrestrict" : "Restrict") + " access",
+                Text = Loc.T(Tx.access, banned ? Tx.unrestrict.Text : Tx.restrict.Text),
                 OnClick = () => c.Act("toggle_ban", ("user_data", user)),
             }));
         return row;
@@ -209,11 +210,11 @@ public static class OreSilo
             UiNode Row(string rowKey, string label, UiNode value) => new UiNode(UiKind.TableRow) { Key = rowKey, Candystripe = true }.With(
                 new UiNode(UiKind.TableCell) { Key = "label", Text = label }, value);
             entry.With(new UiNode(UiKind.Table) { Key = "details" }.With(
-                Row("time", "Time", new UiNode(UiKind.TableCell) { Key = "value", Text = log.Str("time") }),
-                Row("machine", "Machine", new UiNode(UiKind.TableCell) { Key = "value", Text = TguiFormat.Capitalize(log.Str("machine_name")) }),
-                Row("location", "Location", new UiNode(UiKind.TableCell) { Key = "value", Text = log.Str("area_name") }),
-                Row("materials", "Materials", new UiNode(UiKind.TableCell) { Key = "value", Color = amount > 0 ? "good" : "bad", Text = log.Str("raw_materials") }),
-                Row("user", "User", new UiNode(UiKind.TableCell) { Key = "value" }.With(UserItem(c, user)))));
+                Row("time", Tx.time.Text, new UiNode(UiKind.TableCell) { Key = "value", Text = log.Str("time") }),
+                Row("machine", Tx.machine.Text, new UiNode(UiKind.TableCell) { Key = "value", Text = TguiFormat.Capitalize(log.Str("machine_name")) }),
+                Row("location", Tx.location.Text, new UiNode(UiKind.TableCell) { Key = "value", Text = log.Str("area_name") }),
+                Row("materials", Tx.materials.Text, new UiNode(UiKind.TableCell) { Key = "value", Color = amount > 0 ? "good" : "bad", Text = log.Str("raw_materials") }),
+                Row("user", Tx.user.Text, new UiNode(UiKind.TableCell) { Key = "value" }.With(UserItem(c, user)))));
         }
         return entry;
     }

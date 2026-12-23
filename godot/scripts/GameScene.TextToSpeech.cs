@@ -7,6 +7,7 @@ using Anomaly.Client.Shared.Audio;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Speech;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_GameScene_TextToSpeech;
 
 namespace Anomaly.Client;
 
@@ -116,7 +117,7 @@ public partial class GameScene
     // D311: in the character's voice once the client has heard it, else in the first voice.
     private static readonly Dictionary<string, string> TestLines = new()
     {
-        ["en"] = "Hello, this is my voice.", // tg's tts_play_voice
+        ["en"] = Tx.hello_this_is_my_voice.Text, // tg's tts_play_voice
         ["ru"] = "Привет, это мой голос.",
     };
 
@@ -128,7 +129,7 @@ public partial class GameScene
     {
         if (!_options.TextToSpeech)
         {
-            _balloon.Add("Text to speech is off (Settings, Speech)", App.NowSeconds);
+            _balloon.Add(Tx.text_to_speech_is_off_settings_speech.Text, App.NowSeconds);
             return;
         }
         if (!SpeechStore.IsInstalled(SpeechModel.Tts))

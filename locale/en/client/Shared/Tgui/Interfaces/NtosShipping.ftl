@@ -1,0 +1,15 @@
+ntos-shipping-hub = NTOS Shipping Hub.
+eject-id = Eject Id
+current-user = Current User
+n-a = N/A
+inserted-card = Inserted Card
+available-paper = Available Paper
+profit-on-sale = Profit on Sale
+shipping-options = Shipping Options
+the-currently-id-card-will-become-the = The currently ID card will become the current user.
+set-current-id = Set Current ID
+print-a-barcode-to-use-on-a = Print a barcode to use on a wrapped package.
+print-barcode = Print Barcode
+set-how-much-profit-youd-like-on = Set how much profit you'd like on your package.
+set-profit-margin = Set Profit Margin
+reset-id = Reset ID

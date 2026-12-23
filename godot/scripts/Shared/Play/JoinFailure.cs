@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_JoinFailure;
 
 namespace Anomaly.Client.Shared;
 
@@ -17,24 +18,24 @@ public readonly record struct JoinFailure(string Title, string Text, string Deta
     /// <param name="duringGame">True when the connection ended after the game had started.</param>
     public static JoinFailure Of(DisconnectReason code, string reason, bool duringGame)
     {
-        string title = duringGame ? "Connection lost" : "Couldn't connect";
+        string title = duringGame ? Tx.connection_lost.Text : Tx.couldnt_connect.Text;
         (string text, bool retry) = code switch
         {
-            DisconnectReason.ServerFull => ("The server is full. Try again in a few minutes.", true),
-            DisconnectReason.WrongVersion => ("This server runs another version of the game. Join it from the launcher, which gets the right version.", false),
-            DisconnectReason.NotReady => ("The server is still starting. Try again in a minute.", true),
-            DisconnectReason.NameInUse => ("Someone is already playing under your name on this server.", true),
-            DisconnectReason.BadToken => ("The server didn't recognise your character. Try again.", true),
-            DisconnectReason.InvalidName => ("The server didn't accept this name.", false),
-            DisconnectReason.BadHello => ("The server didn't accept this game's request to join.", false),
-            DisconnectReason.Kicked => ("You were kicked from the server.", true),
-            DisconnectReason.Flooding or DisconnectReason.ProtocolViolation => ("The server closed the connection: the game sent too much at once.", true),
-            DisconnectReason.ServerShutdown => ("The server is shutting down. Try again when it is back.", true),
-            DisconnectReason.Replaced => ("You joined this server from another window or computer.", true),
-            DisconnectReason.Banned => ("You are banned from this server.", false),
-            DisconnectReason.LoginRequired => ("This server needs a login from the launcher. Start the game from the launcher and pick this server there.", false),
-            _ when duringGame => ("The connection to the server was lost.", true),
-            _ => ("The server didn't answer. It may be offline or restarting.", true),
+            DisconnectReason.ServerFull => (Tx.the_server_is_full_try_again_in.Text, true),
+            DisconnectReason.WrongVersion => (Tx.this_server_runs_another_version_of_the.Text, false),
+            DisconnectReason.NotReady => (Tx.the_server_is_still_starting_try_again.Text, true),
+            DisconnectReason.NameInUse => (Tx.someone_is_already_playing_under_your_na.Text, true),
+            DisconnectReason.BadToken => (Tx.the_server_didnt_recognise_your_characte.Text, true),
+            DisconnectReason.InvalidName => (Tx.the_server_didnt_accept_this_name.Text, false),
+            DisconnectReason.BadHello => (Tx.the_server_didnt_accept_this_games_reque.Text, false),
+            DisconnectReason.Kicked => (Tx.you_were_kicked_from_the_server.Text, true),
+            DisconnectReason.Flooding or DisconnectReason.ProtocolViolation => (Tx.the_server_closed_the_connection_the_gam.Text, true),
+            DisconnectReason.ServerShutdown => (Tx.the_server_is_shutting_down_try_again.Text, true),
+            DisconnectReason.Replaced => (Tx.you_joined_this_server_from_another_wind.Text, true),
+            DisconnectReason.Banned => (Tx.you_are_banned_from_this_server.Text, false),
+            DisconnectReason.LoginRequired => (Tx.this_server_needs_a_login_from_the.Text, false),
+            _ when duringGame => (Tx.the_connection_to_the_server_was_lost.Text, true),
+            _ => (Tx.the_server_didnt_answer_it_may_be.Text, true),
         };
         string detail = string.IsNullOrWhiteSpace(reason) ? string.Empty : char.ToUpperInvariant(reason.Trim()[0]) + reason.Trim().Substring(1);
         return new JoinFailure(title, text, detail, retry);

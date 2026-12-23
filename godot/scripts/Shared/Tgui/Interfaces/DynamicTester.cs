@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DynamicTester;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,7 +16,7 @@ public static class DynamicTester
     // tg: DynamicTester.tsx:31 TABS
     private static readonly (string Key, string Report)[] Tabs =
     {
-        ("Roundstart", "roundstart_ruleset_report"), ("LightMidrounds", "light_midround_ruleset_report"), ("HeavyMidrounds", "heavy_midround_ruleset_report"),
+        (Tx.roundstart.Text, "roundstart_ruleset_report"), ("LightMidrounds", "light_midround_ruleset_report"), ("HeavyMidrounds", "heavy_midround_ruleset_report"),
     };
 
     // tg: DynamicTester.tsx:37
@@ -28,11 +29,11 @@ public static class DynamicTester
         double totalWeight = report.Sum(r => r.Num("weight"));
         var table = new UiNode(UiKind.Table) { Key = "report" }.With(
             new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Key = "h:name", Text = "Ruleset" },
-                new UiNode(UiKind.TableCell) { Key = "h:weight", Text = "Weight" },
-                new UiNode(UiKind.TableCell) { Key = "h:odds", Text = "Odds" },
-                new UiNode(UiKind.TableCell) { Key = "h:max", Text = "Max Antags" },
-                new UiNode(UiKind.TableCell) { Key = "h:min", Text = "Min Antags" }));
+                new UiNode(UiKind.TableCell) { Key = "h:name", Text = Tx.ruleset.Text },
+                new UiNode(UiKind.TableCell) { Key = "h:weight", Text = Tx.weight.Text },
+                new UiNode(UiKind.TableCell) { Key = "h:odds", Text = Tx.odds.Text },
+                new UiNode(UiKind.TableCell) { Key = "h:max", Text = Tx.max_antags.Text },
+                new UiNode(UiKind.TableCell) { Key = "h:min", Text = Tx.min_antags.Text }));
         foreach (UiValue r in report.OrderBy(r => r.Str("name"), StringComparer.Ordinal))
         {
             double weight = r.Num("weight");
@@ -47,18 +48,18 @@ public static class DynamicTester
                 new UiNode(UiKind.TableCell) { Key = "min", Text = Num(r.Num("min_candidates")) }));
         }
 
-        return c.Window(500, 400, "Dynamic Weight Tester",
+        return c.Window(500, 400, Tx.dynamic_weight_tester.Text,
             new UiNode(UiKind.Section) { Key = "tester", Scrollable = true, Height = "100%", Width = "100%" }.With(
                 new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "tier" }.With(new UiNode(UiKind.Stack).With(
-                        new UiNode(UiKind.StackItem) { Key = "label" }.With(new UiNode(UiKind.Box) { Text = "Tier:" }),
+                        new UiNode(UiKind.StackItem) { Key = "label" }.With(new UiNode(UiKind.Box) { Text = Tx.tier.Text }),
                         new UiNode(UiKind.StackItem) { Key = "input" }.With(new UiNode(UiKind.NumberInput)
                         {
                             Key = "tier", Value = data.Num("tier"), MinValue = 1, MaxValue = 4, Step = 1,
                             OnChange = v => c.Act("set_tier", ("tier", v)),
                         }))),
                     new UiNode(UiKind.StackItem) { Key = "players" }.With(new UiNode(UiKind.Stack).With(
-                        new UiNode(UiKind.StackItem) { Key = "label" }.With(new UiNode(UiKind.Box) { Text = "Number of players:" }),
+                        new UiNode(UiKind.StackItem) { Key = "label" }.With(new UiNode(UiKind.Box) { Text = Tx.number_of_players.Text }),
                         new UiNode(UiKind.StackItem) { Key = "input" }.With(new UiNode(UiKind.NumberInput)
                         {
                             Key = "num_players", Value = data.Num("num_players"), MinValue = 1, MaxValue = 200, Step = 1,

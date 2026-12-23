@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MechBayPowerConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,25 +24,25 @@ public static class MechBayPowerConsole
         bool hasPort = port?.Truthy ?? false, hasMech = mech?.Truthy ?? false, hasCell = cell?.Truthy ?? false;
 
         UiNode Missing(bool needsCell)
-            => !hasPort ? Notice("No power port detected. Please re-sync.")
-             : !hasMech ? Notice("No mech detected.")
-             : needsCell && !hasCell ? Notice("No cell is installed.")
+            => !hasPort ? Notice(Tx.no_power_port_detected_please_re_sync.Text)
+             : !hasMech ? Notice(Tx.no_mech_detected.Text)
+             : needsCell && !hasCell ? Notice(Tx.no_cell_is_installed.Text)
              : null;
 
         // tg: MechBayPowerConsole.jsx:20  <Window width={400} height={200}>
         return c.Window(400, 200, null,
             new UiNode(UiKind.Section)
             {
-                Title = "Mech status",
+                Title = Tx.mech_status.Text,
                 TextAlign = "center",
-                Buttons = new UiNode(UiKind.Button) { Key = "reconnect", Icon = "sync", Text = "Sync", OnClick = () => c.Act("reconnect") },
+                Buttons = new UiNode(UiKind.Button) { Key = "reconnect", Icon = "sync", Text = Tx.sync.Text, OnClick = () => c.Act("reconnect") },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: MechBayPowerConsole.jsx:33
-                    new UiNode(UiKind.LabeledItem) { Label = "Integrity" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.integrity.Text }.With(
                         Missing(false) ?? new UiNode(UiKind.ProgressBar) { Value = mech.Num("health") / mech.Num("maxhealth"), Ranges = Ranges }),
                     // tg: MechBayPowerConsole.jsx:48
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         Missing(true) ?? new UiNode(UiKind.ProgressBar)
                         {
                             Value = cell.Num("charge") / cell.Num("maxcharge"),

@@ -6,6 +6,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_HudLayer;
 
 namespace Anomaly.Client.Hud;
 
@@ -1359,7 +1360,7 @@ void fragment() {
             }
             _stripShownCells.Add(cell);
         }
-        string label = highlight >= 0 ? LiveHud.HintName(items[highlight].Name, float.PositiveInfinity, _ => 0f) : storage?.Locked == true ? Anomaly.Core.DmShim.I18n.T("Locked") : Anomaly.Core.DmShim.I18n.T("empty");
+        string label = highlight >= 0 ? LiveHud.HintName(items[highlight].Name, float.PositiveInfinity, _ => 0f) : storage?.Locked == true ? Tx.locked.Text : Tx.empty.Text;
         float top = cells.Length > 0 ? cells[0].Bottom + MathF.Round(4f * unit) : MathF.Round(metrics.Height / 2f + UiTokens.SlotStripDrop * unit);
         _slotStrip.Show(_stripShownCells, label, new Vector2(metrics.Width / 2f, top), unit, _view.LabelPercent);
     }

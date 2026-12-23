@@ -3,72 +3,9 @@ using Xunit;
 
 namespace Anomaly.Core.Tests.Locale;
 
-/// <summary>The language-neutral locale core: PO files, a language's folder, and the forms of names in its messages.</summary>
+/// <summary>The language-neutral locale core: a language's folder, and the forms of names in its messages.</summary>
 public class LocaleCoreTests
 {
-    [Fact]
-    public void PoFile_ReadsEntriesFlagsAndMultilineText()
-    {
-        PoFile po = PoFile.Parse("""
-            msgid ""
-            msgstr ""
-            "Language: ru\n"
-
-            # imported
-            #, fuzzy
-            msgid "can't reach!"
-            msgstr "не дотянуться!"
-
-            msgctxt "verb"
-            msgid "Open"
-            msgstr "Открыть"
-
-            msgid ""
-            "two "
-            "lines\n"
-            msgstr "две \"строки\"\n"
-
-            #~ msgid "old"
-            #~ msgstr "старое"
-            """);
-        Assert.Equal("Language: ru\n", po.Header);
-        Assert.Equal(3, po.Entries.Count);
-        Assert.True(po.Entries[0].Fuzzy);
-        Assert.Equal("# imported", Assert.Single(po.Entries[0].Comments));
-        Assert.Equal("verb", po.Entries[1].Context);
-        Assert.Equal("two lines\n", po.Entries[2].Id);
-        Assert.Equal("две \"строки\"\n", po.Entries[2].Str);
-    }
-
-    [Fact]
-    public void PoFile_WritesWhatItReads()
-    {
-        var po = new PoFile { Header = "Language: ru\n" };
-        po.Entries.Add(new PoEntry { Id = "a \"b\"\n\\c", Str = "д\tе", Fuzzy = true, Context = "x", Comments = { "# note" } });
-        PoFile again = PoFile.Parse(po.ToString());
-        PoEntry e = Assert.Single(again.Entries);
-        Assert.Equal("a \"b\"\n\\c", e.Id);
-        Assert.Equal("д\tе", e.Str);
-        Assert.True(e.Fuzzy);
-        Assert.Equal("x", e.Context);
-        Assert.Equal("# note", Assert.Single(e.Comments));
-        Assert.Equal(po.Header, again.Header);
-    }
-
-    [Fact]
-    public void Text_CapitalizesTheEntryOfTheSameTextWithoutACapital()
-    {
-        var lang = new LocaleData { Code = "ru" };
-        lang.Add("can't reach!", "не дотянуться!");
-        lang.Add(PoFile.Parse("msgctxt \"verb\"\nmsgid \"Open\"\nmsgstr \"Открыть\"\n\nmsgid \"Open\"\nmsgstr \"Открыто\"\n"));
-        Assert.Equal("не дотянуться!", lang.Text("can't reach!"));
-        Assert.Equal("Не дотянуться!", lang.Text("Can't reach!"));
-        Assert.Equal("Открыть", lang.Text("Open", "verb"));
-        Assert.Equal("Открыто", lang.Text("Open"));
-        Assert.Null(lang.Text("no such text"));
-        Assert.Null(lang.Text(""));
-    }
-
     [Fact]
     public void Message_TakesANamesFormsAndGenderFromTheAttributesOfItsEntry()
     {
@@ -103,13 +40,11 @@ public class LocaleCoreTests
         try
         {
             System.IO.File.WriteAllText(System.IO.Path.Combine(ru, "language.toml"), "name = \"Русский\"\ngenders = \"male female neuter plural\"\n");
-            System.IO.File.WriteAllText(System.IO.Path.Combine(ru, "ui.po"), "msgid \"Settings\"\nmsgstr \"Настройки\"\n");
             System.IO.Directory.CreateDirectory(System.IO.Path.Combine(root, "not-a-language"));
 
             Assert.Equal(new[] { ("ru", "Русский") }, LocaleData.List(root));
             LocaleData lang = LocaleData.Load(ru);
             Assert.Equal("ru", lang.Code);
-            Assert.Equal("Настройки", lang.Text("Settings"));
             Assert.Equal(4, lang.Genders.Length);
         }
         finally { System.IO.Directory.Delete(root, true); }
@@ -119,15 +54,14 @@ public class LocaleCoreTests
 /// <summary>Whole-text translation inside the game's HTML lines.</summary>
 public class LocaleHtmlTests
 {
-    static LocaleData Language()
+    static string Lookup(string english) => english switch
     {
-        var lang = new LocaleData { Code = "ru" };
-        lang.Add("You hear a click.", "Вы слышите щелчок.");
-        lang.Add("can't reach!", "не дотянуться!");
-        lang.Add("This is <b>bold</b> text.", "Это <b>жирный</b> текст.");
-        lang.Add("crowbar", "лом");
-        return lang;
-    }
+        "You hear a click." => "Вы слышите щелчок.",
+        "can't reach!" => "не дотянуться!",
+        "This is <b>bold</b> text." => "Это <b>жирный</b> текст.",
+        "crowbar" => "лом",
+        _ => null,
+    };
 
     [Theory]
     [InlineData("can't reach!", "не дотянуться!")]
@@ -139,15 +73,15 @@ public class LocaleHtmlTests
     [InlineData("<b>crowbar</b><br/><i>crowbar", "<b>лом</b><br/><i>лом")]
     [InlineData("a < b", "a < b")]
     [InlineData("", "")]
-    public void Translate(string html, string expected) => Assert.Equal(expected, LocaleHtml.Translate(html, Language()));
+    public void Translate(string html, string expected) => Assert.Equal(expected, LocaleHtml.Translate(html, Lookup));
 
     [Fact]
     public void Translate_ReportsUntranslatedTextRuns()
     {
         var missed = new List<string>();
-        LocaleHtml.Translate("<span>Unknown <b>crowbar</b> 12 </span>", Language(), missed.Add);
+        LocaleHtml.Translate("<span>Unknown <b>crowbar</b> 12 </span>", Lookup, missed.Add);
         Assert.Equal(new[] { "Unknown" }, missed);
-        Assert.Equal("<b>x</b>", LocaleHtml.Translate("<b>x</b>", (LocaleData)null));
+        Assert.Equal("<b>x</b>", LocaleHtml.Translate("<b>x</b>", null));
     }
 }
 
@@ -156,11 +90,8 @@ public class LocaleRecordSupportTests
 {
     [Fact]
     public void Html_ResolvesCharacterReferencesForTheLookup()
-    {
-        var lang = new LocaleData { Code = "ru" };
-        lang.Add("can't reach <it>!", "не достать <это>!");
-        Assert.Equal("не достать &lt;это&gt;!", LocaleHtml.Translate("can&#39;t reach &lt;it&gt;!", lang));
-    }
+        => Assert.Equal("не достать &lt;это&gt;!",
+            LocaleHtml.Translate("can&#39;t reach &lt;it&gt;!", english => english == "can't reach <it>!" ? "не достать <это>!" : null));
 
     [Fact]
     public void Html_ALookupThatAnswersNothingSeesEveryCandidate()

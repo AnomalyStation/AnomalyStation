@@ -4,6 +4,7 @@ using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Speech;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_FirstSetup;
 
 namespace Anomaly.Client.Hud;
 
@@ -36,7 +37,7 @@ public partial class OptionsPanel
         (_describeTab, _describeGroup) = ("", ""); // the guidebook lists Settings' own rows only
 
         VBoxContainer controls = _setup.PageOf(FirstSetupPage.Controls);
-        controls.AddChild(Row("Control preset", PresetPick(options)));
+        controls.AddChild(Row(Tx.control_preset.Text, PresetPick(options)));
         var keys = new GridContainer { Columns = 4 }; // two actions a row, so the page fits a 720p screen
         keys.AddThemeConstantOverride("h_separation", 24);
         controls.AddChild(keys);
@@ -64,27 +65,27 @@ public partial class OptionsPanel
         VBoxContainer ui = _setup.PageOf(FirstSetupPage.Interface);
         AddThemeRows(ui, options);
         HudOptions hud = options.Hud;
-        ui.AddChild(HudPair("HUD layout", "Upstream", "Docked", () => hud.Layout == HudLayoutKind.Docked,
+        ui.AddChild(HudPair(Tx.hud_layout.Text, Tx.upstream.Text, Tx.docked.Text, () => hud.Layout == HudLayoutKind.Docked,
             dock => hud.Layout = dock ? HudLayoutKind.Docked : HudLayoutKind.Upstream, true));
-        ui.AddChild(BaseSlider("Interface size", HudSizes.Minimum, HudSizes.MaxOverall, HudSizes.Step, () => options.Sizes.Overall, v => options.Sizes.Overall = v, "%"));
+        ui.AddChild(BaseSlider(Tx.interface_size.Text, HudSizes.Minimum, HudSizes.MaxOverall, HudSizes.Step, () => options.Sizes.Overall, v => options.Sizes.Overall = v, "%"));
 
         VBoxContainer translation = _setup.PageOf(FirstSetupPage.Translation);
         translation.AddChild(TranslationSwitch(options));
-        translation.AddChild(Row("Translate the chat into", TranslationPick(options)));
+        translation.AddChild(Row(Tx.translate_the_chat_into.Text, TranslationPick(options)));
         Label translationStatus = Note(translation);
         Label sample = Result(translation);
-        translation.AddChild(SetupButton("Translate a sample line", async () =>
+        translation.AddChild(SetupButton(Tx.translate_a_sample_line.Text, async () =>
         {
             if (!options.ChatTranslation || !SpeechStore.IsInstalled(ChatTranslation.Model))
             {
-                Show(sample, options.ChatTranslation ? "The translator is still downloading." : "Turn the translation on first.");
+                Show(sample, options.ChatTranslation ? Tx.the_translator_is_still_downloading.Text : Tx.turn_the_translation_on_first.Text);
                 return;
             }
-            string line = options.ChatTranslationLanguage == "en" ? "Привет! Кто-нибудь знает, где медбей?" : "Hello! Does anyone know where the medbay is?";
-            Show(sample, "Translating...");
+            string line = options.ChatTranslationLanguage == "en" ? "Привет! Кто-нибудь знает, где медбей?" : Tx.hello_does_anyone_know_where_the_medbay.Text;
+            Show(sample, Tx.translating.Text);
             string translated = TranslateSample == null ? null : await TranslateSample(line);
             if (IsInstanceValid(sample))
-                Show(sample, translated == null ? "No translation this time; try again in a moment." : $"{line}\n→ {translated}");
+                Show(sample, translated == null ? Tx.no_translation_this_time_try_again_in.Text : $"{line}\n→ {translated}");
         }));
         translation.MoveChild(sample, -1); // the result under the button
 
@@ -95,28 +96,28 @@ public partial class OptionsPanel
         var tests = new HBoxContainer();
         void Test(bool radio)
         {
-            Show(ttsNote, !options.TextToSpeech ? "Turn text to speech on first."
-                : !SpeechStore.IsInstalled(SpeechModel.Tts) ? "The voices are still downloading." : "");
+            Show(ttsNote, !options.TextToSpeech ? Tx.turn_text_to_speech_on_first.Text
+                : !SpeechStore.IsInstalled(SpeechModel.Tts) ? Tx.the_voices_are_still_downloading.Text : "");
             if (ttsNote.Text.Length == 0)
                 VoiceTested?.Invoke(radio);
         }
-        tests.AddChild(SetupButton("Test voice", () => Test(false)));
-        tests.AddChild(SetupButton("Test over the radio", () => Test(true)));
+        tests.AddChild(SetupButton(Tx.test_voice.Text, () => Test(false)));
+        tests.AddChild(SetupButton(Tx.test_over_the_radio.Text, () => Test(true)));
         tts.AddChild(tests);
         tts.MoveChild(ttsNote, -1); // the result under the buttons
 
         VBoxContainer stt = _setup.PageOf(FirstSetupPage.SpeechToText);
         stt.AddChild(SpeechToTextSwitch(options));
-        stt.AddChild(Row("Microphone", Microphones(options)));
-        stt.AddChild(Row("Speech to text language", RecognitionPick(options)));
+        stt.AddChild(Row(Tx.microphone.Text, Microphones(options)));
+        stt.AddChild(Row(Tx.speech_to_text_language.Text, RecognitionPick(options)));
         Label sttStatus = Note(stt);
-        var hold = new Button { Text = "Hold here and speak", FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        var hold = new Button { Text = Tx.hold_here_and_speak.Text, FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         hold.ButtonDown += () => SetupMicHeld?.Invoke(true);
         hold.ButtonUp += () => SetupMicHeld?.Invoke(false);
         stt.AddChild(hold);
         _setupHeard = Result(stt);
 
-        _setup.PageOf(FirstSetupPage.Done).AddChild(SetupButton("Open Settings", () => Visible = true));
+        _setup.PageOf(FirstSetupPage.Done).AddChild(SetupButton(Tx.open_settings.Text, () => Visible = true));
 
         _setup.Tick = () =>
         {
@@ -130,14 +131,14 @@ public partial class OptionsPanel
 
     // Settings' and the setup's twins: each made the same way and kept in step with the option (_refreshHandSettings)
 
-    private CheckButton TextToSpeechSwitch(PlayOptions options) => HudSwitch("Text to speech: voice what characters say", () => options.TextToSpeech, v =>
+    private CheckButton TextToSpeechSwitch(PlayOptions options) => HudSwitch(Tx.text_to_speech_voice_what_characters_say.Text, () => options.TextToSpeech, v =>
     {
         options.TextToSpeech = v;
         if (v)
             SpeechDownloads.Ensure(SpeechModel.Tts);
     });
 
-    private CheckButton SpeechToTextSwitch(PlayOptions options) => HudSwitch("Speech to text: hold the push to talk key and speak to type", () => options.SpeechToText, v =>
+    private CheckButton SpeechToTextSwitch(PlayOptions options) => HudSwitch(Tx.speech_to_text_hold_the_push_to.Text, () => options.SpeechToText, v =>
     {
         options.SpeechToText = v;
         if (v)
@@ -145,7 +146,7 @@ public partial class OptionsPanel
     });
 
     private CheckButton TranslationSwitch(PlayOptions options) => HudSwitch(
-        "Translate other players' chat lines, the original under the translation (Tencent's Hy-MT3 model, Apache-2.0)", () => options.ChatTranslation, v =>
+        Tx.translate_other_players_chat_lines_the_o.Text, () => options.ChatTranslation, v =>
         {
             options.ChatTranslation = v;
             if (v)

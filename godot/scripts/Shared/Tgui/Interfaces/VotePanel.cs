@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_VotePanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,7 +24,7 @@ public static class VotePanel
         bool voting = currentVote is { Kind: UiValueKind.Object };
         UiValue user = data.Get("user");
 
-        string windowTitle = "Vote";
+        string windowTitle = Tx.vote.Text;
         if (voting)
         {
             string question = currentVote.Str("question", null);
@@ -38,15 +39,15 @@ public static class VotePanel
             new UiNode(UiKind.StackItem).With(
                 new UiNode(UiKind.Section)
                 {
-                    Title = "New Vote",
+                    Title = Tx.new_vote.Text,
                     Buttons = lowerAdmin
                         ? new UiNode(UiKind.Stack).With(
-                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetCooldown", Icon = "refresh", Disabled = lastVoteTime + voteCd <= 0, Text = "Reset cooldown", OnClick = () => c.Act("resetCooldown") }),
-                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "toggleDeadVote", Disabled = !user.Truthy("isUpperAdmin"), Checkbox = !data.Truthy("deadVoteEnabled"), Color = "primary", Text = "Dead votes", OnClick = () => c.Act("toggleDeadVote") }))
+                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetCooldown", Icon = "refresh", Disabled = lastVoteTime + voteCd <= 0, Text = Tx.reset_cooldown.Text, OnClick = () => c.Act("resetCooldown") }),
+                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "toggleDeadVote", Disabled = !user.Truthy("isUpperAdmin"), Checkbox = !data.Truthy("deadVoteEnabled"), Color = "primary", Text = Tx.dead_votes.Text, OnClick = () => c.Act("toggleDeadVote") }))
                         : null,
                 }.With(VoteOptions(c, user, lastVoteTime, voteCd))),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                new UiNode(UiKind.Section) { Key = "active", Fill = true, Scrollable = true, Title = "Active Vote" }.With(ChoicesPanel(c, voting ? currentVote : null, user))),
+                new UiNode(UiKind.Section) { Key = "active", Fill = true, Scrollable = true, Title = Tx.active_vote.Text }.With(ChoicesPanel(c, voting ? currentVote : null, user))),
             new UiNode(UiKind.StackItem).With(
                 new UiNode(UiKind.Section).With(TimePanel(c, voting ? currentVote : null, lowerAdmin)))));
     }
@@ -56,7 +57,7 @@ public static class VotePanel
     {
         if (lastVoteTime + voteCd > 0)
             return new UiNode(UiKind.Box) { Key = "cooldown", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { FontSize = 2, Bold = true, Text = "Vote Cooldown" },
+                new UiNode(UiKind.Box) { FontSize = 2, Bold = true, Text = Tx.vote_cooldown.Text },
                 new UiNode(UiKind.Box) { FontSize = 1.5, Text = Math.Floor((voteCd + lastVoteTime) / 10) + "s" });
 
         bool lowerAdmin = user.Truthy("isLowerAdmin"), upperAdmin = user.Truthy("isUpperAdmin");
@@ -73,13 +74,13 @@ public static class VotePanel
                     Color = "primary",
                     Checkbox = config == ConfigEnabled || config == ConfigNone,
                     Disabled = !upperAdmin || config == ConfigNone,
-                    Tooltip = config == ConfigNone ? "This vote cannot be disabled." : null,
-                    Text = "Active",
+                    Tooltip = config == ConfigNone ? Tx.this_vote_cannot_be_disabled.Text : null,
+                    Text = Tx.active.Text,
                     OnClick = () => c.Act("toggleVote", ("voteName", name)),
                 }));
             row.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "call-" + name, Disabled = !option.Truthy("canBeInitiated"), Icon = "play", OnClick = () => c.Act("callVote", ("voteName", name)) }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "name-" + name, Tooltip = option.Str("message"), Text = name + " Vote" }));
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "name-" + name, Tooltip = option.Str("message"), Text = Loc.T(Tx.vote_2, name) }));
             list.With(new UiNode(UiKind.StackItem) { Key = name }.With(row));
         }
         return list;
@@ -89,7 +90,7 @@ public static class VotePanel
     private static UiNode ChoicesPanel(TguiContext c, UiValue currentVote, UiValue user)
     {
         if (currentVote == null)
-            return new UiNode(UiKind.NoticeBox) { Text = "No vote active!" };
+            return new UiNode(UiKind.NoticeBox) { Text = Tx.no_vote_active.Text };
 
         double countMethod = currentVote.Num("countMethod");
         bool multi = countMethod == VoteMulti;
@@ -112,7 +113,7 @@ public static class VotePanel
                 content.With(new UiNode(UiKind.Icon) { Key = "mine", Align = "right", Color = multi ? "blue" : "green", Icon = "vote-yea" });
             // the single vote shows the counts only with public statistics (or to an admin); the multiple one always
             if (multi || currentVote.Truthy("displayStatistics") || user.Truthy("isLowerAdmin"))
-                content.With(new UiNode(UiKind.Box) { Key = "votes", Text = votes + " Votes" });
+                content.With(new UiNode(UiKind.Box) { Key = "votes", Text = Loc.T(Tx.votes, votes) });
             labeled.With(
                 new UiNode(UiKind.LabeledItem)
                 {
@@ -122,16 +123,16 @@ public static class VotePanel
                     Buttons = new UiNode(UiKind.Button)
                     {
                         Key = "vote-" + name,
-                        Tooltip = ghost ? "Ghost voting was disabled by an admin." : null,
+                        Tooltip = ghost ? Tx.ghost_voting_was_disabled_by_an_admin.Text : null,
                         Disabled = ghost || !multi && single == name,
-                        Text = "Vote",
+                        Text = Tx.vote.Text,
                         OnClick = () => c.Act(multi ? "voteMulti" : "voteSingle", ("voteOption", name)),
                     },
                 }.With(content),
                 new UiNode(UiKind.Divider) { Key = "divider-" + name });
         }
         return new UiNode(UiKind.Fragment).With(
-            new UiNode(UiKind.NoticeBox) { Color = "green", Text = multi ? "Select any number of options" : "Select one option" },
+            new UiNode(UiKind.NoticeBox) { Color = "green", Text = multi ? Tx.select_any_number_of_options.Text : Tx.select_one_option.Text },
             choices.Count != 0 ? labeled : null);
     }
 
@@ -139,11 +140,11 @@ public static class VotePanel
     private static UiNode TimePanel(TguiContext c, UiValue currentVote, bool lowerAdmin)
     {
         var row = new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
-            new UiNode(UiKind.Box) { FontSize = 1.5, Text = currentVote != null ? $"Time remaining: {currentVote.Num("timeRemaining")}s" : "No current vote" });
+            new UiNode(UiKind.Box) { FontSize = 1.5, Text = currentVote != null ? Loc.T(Tx.time_remaining_s, currentVote.Num("timeRemaining")) : Tx.no_current_vote.Text });
         if (lowerAdmin)
             row.With(new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "endNow", Color = "green", Disabled = currentVote == null, Text = "End Now", OnClick = () => c.Act("endNow") }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "cancel", Color = "red", Disabled = currentVote == null, Text = "Cancel", OnClick = () => c.Act("cancel") })));
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "endNow", Color = "green", Disabled = currentVote == null, Text = Tx.end_now.Text, OnClick = () => c.Act("endNow") }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "cancel", Color = "red", Disabled = currentVote == null, Text = Tx.cancel.Text, OnClick = () => c.Act("cancel") })));
         return row;
     }
 

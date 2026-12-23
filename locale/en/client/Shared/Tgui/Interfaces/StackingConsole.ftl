@@ -1,0 +1,9 @@
+no-connected-stacking-machine = No connected stacking machine
+rotate = Rotate
+stored-materials = Stored Materials
+no-stored-materials = No stored materials
+unknown = Unknown
+release = Release
+stacking-amount = Stacking Amount
+input = Input
+output = Output

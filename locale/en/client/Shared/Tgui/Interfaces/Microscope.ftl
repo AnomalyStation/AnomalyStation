@@ -1,0 +1,11 @@
+petri-dish-sample = Petri Dish Sample
+no-petri-dish = No Petri Dish
+take-dish = Take Dish
+no-micro-organisms-found = No micro-organisms found
+consume-units-of-every-nutrient-per-seco = Consume { $a1 } units of every nutrient per second to grow by { $a2 }%.
+reduced-by-when-infected-with-viruses = Reduced by { $a1 }% when infected with viruses.
+required-reagents = Required Reagents
+supplements = Supplements
+supressives = Supressives
+put-the-sample-into-a-growing-vat = Put the sample into a Growing Vat and pour the required reagents.
+reduces-growth-of-other-cell-lines-when = Reduces growth of other cell lines when not suppressed by Spaceacillin.

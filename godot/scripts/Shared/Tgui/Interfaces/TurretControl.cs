@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TurretControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,29 +24,29 @@ public static class TurretControl
             AirAlarm.InterfaceLockNoticeBox(c),
             new UiNode(UiKind.Section) { Key = "settings" }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Turret Status" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.turret_status.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "power",
                         Icon = enabled ? "power-off" : "times",
-                        Text = enabled ? "Enabled" : "Disabled",
+                        Text = enabled ? Tx.enabled.Text : Tx.disabled.Text,
                         Selected = enabled,
                         Disabled = isLocked,
                         OnClick = () => c.Act("power"),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Turret Mode" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.turret_mode.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "mode",
                         Icon = lethal ? "exclamation-triangle" : "minus-circle",
-                        Text = lethal ? "Lethal" : "Stun",
+                        Text = lethal ? Tx.lethal.Text : Tx.stun.Text,
                         Color = lethal ? "bad" : "average",
                         Disabled = isLocked,
                         OnClick = () => c.Act("mode"),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Target Cyborgs" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.target_cyborgs.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "shoot_silicons",
                         Icon = shootCyborgs ? "check" : "times",
-                        Text = shootCyborgs ? "Yes" : "No",
+                        Text = shootCyborgs ? Tx.yes.Text : Tx.no.Text,
                         Selected = shootCyborgs,
                         Disabled = isLocked,
                         OnClick = () => c.Act("shoot_silicons"),

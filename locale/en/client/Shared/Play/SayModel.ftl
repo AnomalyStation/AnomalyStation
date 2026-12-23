@@ -1,0 +1,13 @@
+hive = Hive
+cmd = Cmd
+engi = Engi
+cling = Cling
+med = Med
+sci = Sci
+ai = AI
+ent = Ent
+sec = Sec
+synd = Synd
+supp = Supp
+svc = Svc
+ccom = CCom

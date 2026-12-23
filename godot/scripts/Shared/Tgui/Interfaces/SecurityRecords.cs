@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SecurityRecords;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -26,11 +27,11 @@ public static class SecurityRecords
 
     private static readonly Dictionary<string, string> CrimeStatus2Desc = new()
     {
-        ["Arrest"] = "Arrest. Target must have valid crimes to set this status.",
-        ["Discharged"] = "Discharged. Individual has been acquitted from wrongdoing.",
-        ["Incarcerated"] = "Incarcerated. Individual is currently serving a sentence.",
-        ["Parole"] = "Parole. Released from prison, but still under supervision.",
-        ["Suspected"] = "Suspected. Monitor closely for criminal activity.",
+        ["Arrest"] = Tx.arrest_target_must_have_valid_crimes_to.Text,
+        ["Discharged"] = Tx.discharged_individual_has_been_acquitted.Text,
+        ["Incarcerated"] = Tx.incarcerated_individual_is_currently_ser.Text,
+        ["Parole"] = Tx.parole_released_from_prison_but_still_un.Text,
+        ["Suspected"] = Tx.suspected_monitor_closely_for_criminal_a.Text,
     };
 
     // tg: SecurityRecords/types.ts:42  enum SECURETAB
@@ -51,7 +52,7 @@ public static class SecurityRecords
     public static UiNode Render(TguiContext c)
     {
         bool authenticated = c.Data.Truthy("authenticated");
-        return c.Window(750, 550, "Security Records",
+        return c.Window(750, 550, Tx.security_records.Text,
             new UiNode(UiKind.Stack) { Key = "root", Fill = true }.With(!authenticated ? new[] { RestrictedView(c) } : AuthView(c)));
     }
 
@@ -63,10 +64,10 @@ public static class SecurityRecords
             new UiNode(UiKind.StackItem) { Key = "logo", Align = "center", Grow = 2 }.With(
                 new UiNode(UiKind.Icon) { Color = "average", Icon = "exclamation-triangle", Size = 15 }),
             new UiNode(UiKind.StackItem) { Key = "brand", Align = "center", Grow = 1 }.With(
-                new UiNode(UiKind.Box) { Color = "red", FontSize = "18px", Bold = true, Text = "Nanotrasen SecurityHUB" }),
+                new UiNode(UiKind.Box) { Color = "red", FontSize = "18px", Bold = true, Text = Tx.nanotrasen_securityhub.Text }),
             new UiNode(UiKind.StackItem) { Key = "loginRow" }.With(
-                MedicalRecords.NoticeRow(null, "You are not logged in.",
-                    new UiNode(UiKind.Button) { Key = "login", Icon = "lock-open", Text = "Login", OnClick = () => c.Act("login") }))));
+                MedicalRecords.NoticeRow(null, Tx.you_are_not_logged_in.Text,
+                    new UiNode(UiKind.Button) { Key = "login", Icon = "lock-open", Text = Tx.login.Text, OnClick = () => c.Act("login") }))));
 
     /** Logged in view */
     // tg: SecurityRecords/index.tsx:54
@@ -77,8 +78,8 @@ public static class SecurityRecords
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "recordView", Grow = 1 }.With(RecordView(c)),
                 new UiNode(UiKind.StackItem) { Key = "logoutRow" }.With(
-                    MedicalRecords.NoticeRow("info", "Secure Your Workspace.",
-                        new UiNode(UiKind.Button) { Key = "logout", Icon = "lock", Color = "good", Text = "Log Out", OnClick = () => c.Act("logout") })))),
+                    MedicalRecords.NoticeRow("info", Tx.secure_your_workspace.Text,
+                        new UiNode(UiKind.Button) { Key = "logout", Icon = "lock", Color = "good", Text = Tx.log_out.Text, OnClick = () => c.Act("logout") })))),
     };
 
     /// <summary>tg's getSecurityRecord (helpers.ts:10): the selected record as the data has it now, or null.</summary>
@@ -93,9 +94,9 @@ public static class SecurityRecords
     // tg: SecurityRecords/helpers.ts:47
     public static string DefaultPrintHeader(string printType) => printType switch
     {
-        PrintRapsheet => "Record",
-        PrintWanted => "WANTED",
-        PrintMissing => "MISSING",
+        PrintRapsheet => Tx.record.Text,
+        PrintWanted => Tx.wanted.Text,
+        PrintMissing => Tx.missing.Text,
         _ => null,
     };
 
@@ -117,7 +118,7 @@ public static class SecurityRecords
         IReadOnlyList<UiValue> records = data.Arr("records");
         bool station_z = data.Truthy("station_z");
 
-        string errorMessage = records.Count == 0 ? "No records found." : "No match. Refine your search.";
+        string errorMessage = records.Count == 0 ? Tx.no_records_found.Text : Tx.no_match_refine_your_search.Text;
 
         string search = c.UseState("search", "");
 
@@ -137,7 +138,7 @@ public static class SecurityRecords
             {
                 Key = "search",
                 Fluid = true,
-                Tooltip = "Name/Job/Fingerprints",
+                Tooltip = Tx.name_job_fingerprints.Text,
                 TextValue = search,
                 OnInput = value => c.SetState("search", value),
             }),
@@ -150,15 +151,15 @@ public static class SecurityRecords
                         Key = "create",
                         Disabled = true,
                         Icon = "plus",
-                        Tooltip = "Add new records by inserting a 1 by 1 meter photo into the terminal. You do not need this screen open.",
-                        Text = "Create",
+                        Tooltip = Tx.add_new_records_by_inserting_a_1.Text,
+                        Text = Tx.create.Text,
                     }),
                     new UiNode(UiKind.StackItem) { Key = "purgeItem" }.With(c.ButtonConfirm("purge", new UiNode(UiKind.Button)
                     {
-                        Text = "Purge",
+                        Text = Tx.purge.Text,
                         Disabled = !higher_access || !station_z,
                         Icon = "trash",
-                        Tooltip = "Wipe criminal record data.",
+                        Tooltip = Tx.wipe_criminal_record_data.Text,
                         OnClick = () => c.Act("purge_records"),
                     })))));
     }
@@ -210,7 +211,7 @@ public static class SecurityRecords
     {
         UiValue foundRecord = SelectedRecord(c);
         if (foundRecord == null)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "Nothing selected." };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.nothing_selected.Text };
 
         string assigned_view = c.Data.Str("assigned_view");
         bool open = c.UseState(PrintOpenKey, false);
@@ -277,25 +278,25 @@ public static class SecurityRecords
                         Key = "print",
                         Height = "1.7rem",
                         Icon = "print",
-                        Tooltip = "Print a rapsheet or poster.",
-                        Text = "Print",
+                        Tooltip = Tx.print_a_rapsheet_or_poster.Text,
+                        Text = Tx.print.Text,
                         OnClick = () => c.SetState(PrintOpenKey, true),
                     }),
                     new UiNode(UiKind.StackItem) { Key = "deleteItem" }.With(c.ButtonConfirm("delete", new UiNode(UiKind.Button)
                     {
                         Icon = "trash",
-                        Tooltip = "Delete record data.",
-                        Text = "Delete",
+                        Tooltip = Tx.delete_record_data.Text,
+                        Text = Tx.delete.Text,
                         OnClick = () => c.Act("delete_record", ("crew_ref", crew_ref)),
                     }))),
             }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status", Buttons = statusButtons }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text, Buttons = statusButtons }.With(
                     new UiNode(UiKind.Box) { Color = CrimeStatus2Color.GetValueOrDefault(wanted_status), Text = wanted_status })))),
             new UiNode(UiKind.StackItem) { Key = "fieldsRow", Grow = 2 }.With(
                 new UiNode(UiKind.Section) { Key = "fieldsSection", Fill = true, Scrollable = true }.With(new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name" }.With(EditableText.Render(c, "name", crew_ref, name)),
-                    new UiNode(UiKind.LabeledItem) { Key = "job", Label = "Job" }.With(EditableText.Render(c, "rank", crew_ref, rank)),
-                    new UiNode(UiKind.LabeledItem) { Key = "age", Label = "Age" }.With(new UiNode(UiKind.NumberInput)
+                    new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text }.With(EditableText.Render(c, "name", crew_ref, name)),
+                    new UiNode(UiKind.LabeledItem) { Key = "job", Label = Tx.job.Text }.With(EditableText.Render(c, "rank", crew_ref, rank)),
+                    new UiNode(UiKind.LabeledItem) { Key = "age", Label = Tx.age.Text }.With(new UiNode(UiKind.NumberInput)
                     {
                         Key = ageKey,
                         MinValue = min_age,
@@ -310,11 +311,11 @@ public static class SecurityRecords
                                 c.Act("edit_field", ("crew_ref", crew_ref), ("field", "age"), ("value", c.Local.Get(ageKey, foundRecord.Num("age"))));
                         },
                     }),
-                    new UiNode(UiKind.LabeledItem) { Key = "species", Label = "Species" }.With(EditableText.Render(c, "species", crew_ref, species)),
-                    new UiNode(UiKind.LabeledItem) { Key = "gender", Label = "Gender" }.With(EditableText.Render(c, "gender", crew_ref, gender)),
-                    new UiNode(UiKind.LabeledItem) { Key = "fingerprint", Label = "Fingerprint", Color = "good" }.With(EditableText.Render(c, "fingerprint", crew_ref, fingerprint, "good")),
-                    new UiNode(UiKind.LabeledItem) { Key = "voice", Label = "Voice" }.With(EditableText.Render(c, "voice", crew_ref, voice)),
-                    new UiNode(UiKind.LabeledItem) { Key = "note", Label = "Note" }.With(EditableText.Render(c, "security_note", crew_ref, note))))));
+                    new UiNode(UiKind.LabeledItem) { Key = "species", Label = Tx.species.Text }.With(EditableText.Render(c, "species", crew_ref, species)),
+                    new UiNode(UiKind.LabeledItem) { Key = "gender", Label = Tx.gender.Text }.With(EditableText.Render(c, "gender", crew_ref, gender)),
+                    new UiNode(UiKind.LabeledItem) { Key = "fingerprint", Label = Tx.fingerprint.Text, Color = "good" }.With(EditableText.Render(c, "fingerprint", crew_ref, fingerprint, "good")),
+                    new UiNode(UiKind.LabeledItem) { Key = "voice", Label = Tx.voice.Text }.With(EditableText.Render(c, "voice", crew_ref, voice)),
+                    new UiNode(UiKind.LabeledItem) { Key = "note", Label = Tx.note.Text }.With(EditableText.Render(c, "security_note", crew_ref, note))))));
     }
 
     /** Displays a list of crimes and allows to add new ones. */
@@ -327,9 +328,9 @@ public static class SecurityRecords
 
         return new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Tabs) { Key = "crimeTabs", Fluid = true }.With(
-                new UiNode(UiKind.Tab) { Key = "crimes", Selected = selectedTab == TabCrimes, Text = "Crimes: " + crimes.Count, OnClick = () => c.SetState(SelectedTabKey, TabCrimes) },
-                new UiNode(UiKind.Tab) { Key = "citations", Selected = selectedTab == TabCitations, Text = "Citations: " + citations.Count, OnClick = () => c.SetState(SelectedTabKey, TabCitations) },
-                new UiNode(UiKind.Tab) { Key = "add", Selected = selectedTab == TabAdd, Icon = "plus", Tooltip = "Add a new crime or citation", OnClick = () => c.SetState(SelectedTabKey, TabAdd) })),
+                new UiNode(UiKind.Tab) { Key = "crimes", Selected = selectedTab == TabCrimes, Text = Loc.T(Tx.crimes, crimes.Count), OnClick = () => c.SetState(SelectedTabKey, TabCrimes) },
+                new UiNode(UiKind.Tab) { Key = "citations", Selected = selectedTab == TabCitations, Text = Loc.T(Tx.citations, citations.Count), OnClick = () => c.SetState(SelectedTabKey, TabCitations) },
+                new UiNode(UiKind.Tab) { Key = "add", Selected = selectedTab == TabAdd, Icon = "plus", Tooltip = Tx.add_a_new_crime_or_citation.Text, OnClick = () => c.SetState(SelectedTabKey, TabAdd) })),
             new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(
                 new UiNode(UiKind.Section) { Key = "crimeSection", Fill = true, Scrollable = true }.With(
                     selectedTab < TabAdd ? CrimeList(c, foundRecord, selectedTab) : CrimeAuthor(c, foundRecord))));
@@ -343,7 +344,7 @@ public static class SecurityRecords
         var stack = new UiNode(UiKind.Stack) { Key = "crimeList", Fill = true, Vertical = true };
         if (toDisplay.Count == 0)
             stack.With(new UiNode(UiKind.StackItem) { Key = "empty" }.With(
-                new UiNode(UiKind.NoticeBox) { Text = "No " + (tab == TabCrimes ? "crimes" : "citations") + " found." }));
+                new UiNode(UiKind.NoticeBox) { Text = Loc.T(Tx.no_found, tab == TabCrimes ? "crimes" : "citations") }));
         else
             for (int index = 0; index < toDisplay.Count; index++)
                 stack.With(CrimeDisplay(c, foundRecord, toDisplay[index], index));
@@ -367,7 +368,7 @@ public static class SecurityRecords
         bool valid = item.Truthy("valid");
         string voider = item.Str("voider");
         bool fineDue = hasFine && !fineValue.IsNull && fine > 0;
-        string showFine = fineDue ? ": " + TguiFormat.JsNumber(fine) + " cr" : ": PAID OFF";
+        string showFine = fineDue ? ": " + TguiFormat.JsNumber(fine) + " cr" : Tx.paid_off.Text;
 
         string collapsibleColor = "";
         if (!valid)
@@ -384,26 +385,26 @@ public static class SecurityRecords
         bool cannotEdit = !valid || (!higher_access && author != current_user);
 
         var list = new UiNode(UiKind.LabeledList) { Key = "info" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "time", Label = "Time" }.With(new UiNode(UiKind.Box) { Text = item.Str("time") }),
-            new UiNode(UiKind.LabeledItem) { Key = "author", Label = "Author" }.With(new UiNode(UiKind.Box) { Text = author }),
-            new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status", Color = !valid ? "bad" : "good" }.With(
-                new UiNode(UiKind.Box) { Color = !valid ? "bad" : "good", Text = !valid ? "Void" : "Active" }),
+            new UiNode(UiKind.LabeledItem) { Key = "time", Label = Tx.time.Text }.With(new UiNode(UiKind.Box) { Text = item.Str("time") }),
+            new UiNode(UiKind.LabeledItem) { Key = "author", Label = Tx.author.Text }.With(new UiNode(UiKind.Box) { Text = author }),
+            new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text, Color = !valid ? "bad" : "good" }.With(
+                new UiNode(UiKind.Box) { Color = !valid ? "bad" : "good", Text = !valid ? Tx.@void.Text : Tx.active.Text }),
             !valid
-                ? new UiNode(UiKind.LabeledItem) { Key = "voider", Label = "Voided by", Color = !string.IsNullOrEmpty(voider) ? "gold" : "good" }.With(
-                    new UiNode(UiKind.Box) { Color = !string.IsNullOrEmpty(voider) ? "gold" : "good", Text = string.IsNullOrEmpty(voider) ? "Automation" : voider })
+                ? new UiNode(UiKind.LabeledItem) { Key = "voider", Label = Tx.voided_by.Text, Color = !string.IsNullOrEmpty(voider) ? "gold" : "good" }.With(
+                    new UiNode(UiKind.Box) { Color = !string.IsNullOrEmpty(voider) ? "gold" : "good", Text = string.IsNullOrEmpty(voider) ? Tx.automation.Text : voider })
                 : null,
             fineDue
-                ? new UiNode(UiKind.LabeledItem) { Key = "fine", Label = "Fine", Color = "bad" }.With(
-                    new UiNode(UiKind.Box) { Color = "bad", Text = TguiFormat.JsNumber(fine) + "cr" }, new UiNode(UiKind.Icon) { Color = "gold", Icon = "coins" })
+                ? new UiNode(UiKind.LabeledItem) { Key = "fine", Label = Tx.fine.Text, Color = "bad" }.With(
+                    new UiNode(UiKind.Box) { Color = "bad", Text = Loc.T(Tx.cr, TguiFormat.JsNumber(fine)) }, new UiNode(UiKind.Icon) { Color = "gold", Icon = "coins" })
                 : null,
             fineDue
-                ? new UiNode(UiKind.LabeledItem) { Key = "paid", Label = "Paid", Color = "good" }.With(
-                    new UiNode(UiKind.Box) { Color = "good", Text = item.Str("paid") + "cr" }, new UiNode(UiKind.Icon) { Color = "gold", Icon = "coins" })
+                ? new UiNode(UiKind.LabeledItem) { Key = "paid", Label = Tx.paid.Text, Color = "good" }.With(
+                    new UiNode(UiKind.Box) { Color = "good", Text = Loc.T(Tx.cr, item.Str("paid")) }, new UiNode(UiKind.Icon) { Color = "gold", Icon = "coins" })
                 : null);
 
         var collapsible = new UiNode(UiKind.Collapsible) { Key = "crime:" + crime_ref, Color = collapsibleColor, Open = editing, Title = displayTitle }.With(
             list,
-            new UiNode(UiKind.Box) { Key = "detailsLabel", Color = "label", Text = "Details:" },
+            new UiNode(UiKind.Box) { Key = "detailsLabel", Color = "label", Text = Tx.details.Text },
             // tg's BlockQuote
             new UiNode(UiKind.Box) { Key = "details", Color = "label", Wrap = true, Text = details });
 
@@ -415,12 +416,12 @@ public static class SecurityRecords
                     Key = "edit",
                     Disabled = cannotEdit,
                     Icon = "pen",
-                    Text = "Edit",
+                    Text = Tx.edit.Text,
                     OnClick = () => c.SetState(editingKey, true),
                 },
                 c.ButtonConfirm("invalidate:" + crime_ref, new UiNode(UiKind.Button)
                 {
-                    Text = "Invalidate",
+                    Text = Tx.invalidate.Text,
                     Disabled = cannotEdit,
                     Icon = "ban",
                     OnClick = () => c.Act("invalidate_crime", ("crew_ref", crew_ref), ("crime_ref", crime_ref)),
@@ -436,7 +437,7 @@ public static class SecurityRecords
                     Key = nameKey,
                     Fluid = true,
                     MaxLength = 25,
-                    Tooltip = "Enter a new name",
+                    Tooltip = Tx.enter_a_new_name.Text,
                     OnEnter = () =>
                     {
                         c.SetState(editingKey, false);
@@ -448,7 +449,7 @@ public static class SecurityRecords
                     Key = descKey,
                     Fluid = true,
                     MaxLength = 1025,
-                    Tooltip = "Enter a new description",
+                    Tooltip = Tx.enter_a_new_description.Text,
                     OnEnter = () =>
                     {
                         c.SetState(editingKey, false);
@@ -497,27 +498,27 @@ public static class SecurityRecords
 
         return new UiNode(UiKind.Stack) { Key = "author", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "nameRow", Color = "label" }.With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "Name" },
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.name.Text },
                 new UiNode(UiKind.Input)
                 {
                     Key = "crimeName",
                     Fluid = true,
                     MaxLength = 25,
-                    Tooltip = "Brief overview",
+                    Tooltip = Tx.brief_overview.Text,
                     OnInput = _ => c.SetState(NameKey, c.Local.Get(NameKey, "")), // a redraw: the Create button reads the name
                 }),
             new UiNode(UiKind.StackItem) { Key = "detailsRow", Color = "label" }.With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "Details" },
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.details_2.Text },
                 new UiNode(UiKind.TextArea)
                 {
                     Key = "crimeDetails",
                     Fluid = true,
                     Height = 4,
                     MaxLength = 1025,
-                    Tooltip = "Type some details...",
+                    Tooltip = Tx.type_some_details.Text,
                 }),
             new UiNode(UiKind.StackItem) { Key = "fineRow", Color = "label" }.With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "Fine (leave blank to arrest)" },
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.fine_leave_blank_to_arrest.Text },
                 new UiNode(UiKind.NumberInput)
                 {
                     Key = FineKey,
@@ -532,8 +533,8 @@ public static class SecurityRecords
             {
                 Disabled = !nameMeetsReqs || !crimeFineIsValid,
                 Icon = "plus",
-                Tooltip = !nameMeetsReqs ? "Name must be at least 3 characters." : "",
-                Text = "Create",
+                Tooltip = !nameMeetsReqs ? Tx.name_must_be_at_least_3_characters.Text : "",
+                Text = Tx.create.Text,
                 OnClick = CreateCrime,
             })));
     }
@@ -584,12 +585,12 @@ public static class SecurityRecords
             c.SetState(TypeKey, tab);
         }
 
-        UiNode Reload(string key, System.Action clear) => new UiNode(UiKind.Button) { Key = key, Icon = "sync", Tooltip = "Reset", OnClick = clear };
+        UiNode Reload(string key, System.Action clear) => new UiNode(UiKind.Button) { Key = key, Icon = "sync", Tooltip = Tx.reset.Text, OnClick = clear };
 
         return new UiNode(UiKind.Section)
         {
             Key = "print",
-            Title = "Print Record",
+            Title = Tx.print_record.Text,
             Fill = true,
             Scrollable = true,
             Buttons = new UiNode(UiKind.Fragment).With(
@@ -598,8 +599,8 @@ public static class SecurityRecords
                     Key = "missing",
                     Icon = "question",
                     Selected = printType == PrintMissing,
-                    Tooltip = "Prints a poster with mugshot and description.",
-                    Text = "Missing",
+                    Tooltip = Tx.prints_a_poster_with_mugshot_and_descrip.Text,
+                    Text = Tx.missing_2.Text,
                     OnClick = () => SwapTabs(PrintMissing),
                 },
                 new UiNode(UiKind.Button)
@@ -608,8 +609,8 @@ public static class SecurityRecords
                     Disabled = innocent,
                     Icon = "file-alt",
                     Selected = printType == PrintRapsheet,
-                    Tooltip = "Prints a standard paper with the record on it." + (innocent ? " (Requires crimes)" : ""),
-                    Text = "Rapsheet",
+                    Tooltip = Loc.T(Tx.prints_a_standard_paper_with_the_record, innocent ? Tx.requires_crimes.Text : ""),
+                    Text = Tx.rapsheet.Text,
                     OnClick = () => SwapTabs(PrintRapsheet),
                 },
                 new UiNode(UiKind.Button)
@@ -618,22 +619,22 @@ public static class SecurityRecords
                     Disabled = innocent,
                     Icon = "handcuffs",
                     Selected = printType == PrintWanted,
-                    Tooltip = "Prints a poster with mugshot and crimes." + (innocent ? " (Requires crimes)" : ""),
-                    Text = "Wanted",
+                    Tooltip = Loc.T(Tx.prints_a_poster_with_mugshot_and_crimes, innocent ? Tx.requires_crimes.Text : ""),
+                    Text = Tx.wanted_2.Text,
                     OnClick = () => SwapTabs(PrintWanted),
                 },
                 new UiNode(UiKind.Button) { Key = "close", Color = "bad", Icon = "times", OnClick = Reset }),
         }.With(new UiNode(UiKind.Stack) { Key = "form", Color = "label", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "headerRow" }.With(
-                new UiNode(UiKind.Box) { Text = "Enter a Header:" },
+                new UiNode(UiKind.Box) { Text = Tx.enter_a_header.Text },
                 new UiNode(UiKind.Input) { Key = "printHeader", MaxLength = 7, TextValue = header },
                 Reload("resetHeader", () => c.SetState(HeaderKey, DefaultPrintHeader(printType)))),
             new UiNode(UiKind.StackItem) { Key = "aliasRow" }.With(
-                new UiNode(UiKind.Box) { Text = "Enter an Alias:" },
+                new UiNode(UiKind.Box) { Text = Tx.enter_an_alias.Text },
                 new UiNode(UiKind.Input) { Key = "printAlias", MaxLength = 42, TextValue = alias, Width = "55%" },
                 Reload("resetAlias", () => c.SetState(AliasKey, name))),
             new UiNode(UiKind.StackItem) { Key = "descriptionRow" }.With(
-                new UiNode(UiKind.Box) { Text = "Enter a Description:" },
+                new UiNode(UiKind.Box) { Text = Tx.enter_a_description.Text },
                 new UiNode(UiKind.Stack) { Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "field", Grow = 1 }.With(
                         new UiNode(UiKind.Input) { Key = "printDescription", Fluid = true, MaxLength = 150, TextValue = description }),
@@ -641,7 +642,7 @@ public static class SecurityRecords
                         Reload("resetDescription", () => c.SetState(DescriptionKey, DefaultPrintDescription(name, printType)))))),
             new UiNode(UiKind.StackItem) { Key = "actions" }.With(
                 new UiNode(UiKind.Box) { TextAlign = "right" }.With(
-                    new UiNode(UiKind.Button) { Key = "cancel", Color = "bad", Text = "Cancel", OnClick = () => c.SetState(PrintOpenKey, false) },
-                    new UiNode(UiKind.Button) { Key = "doPrint", Color = "good", Text = "Print", OnClick = PrintSheet }))));
+                    new UiNode(UiKind.Button) { Key = "cancel", Color = "bad", Text = Tx.cancel.Text, OnClick = () => c.SetState(PrintOpenKey, false) },
+                    new UiNode(UiKind.Button) { Key = "doPrint", Color = "good", Text = Tx.print.Text, OnClick = PrintSheet }))));
     }
 }

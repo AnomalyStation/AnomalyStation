@@ -41,6 +41,32 @@ public static class Loc
     /// <summary>The translation of an English text, or the text itself.</summary>
     public static string T(string english) => Find(english) ?? english;
 
+    /// <summary>
+    /// The text of <paramref name="key"/> with its values, in the language in use; in English the text with each value
+    /// put in as <c>+</c> would. A number stays a number, so the language chooses its plural form by it; a value that is
+    /// a text is translated too. A language that lacks the message shows English.
+    /// </summary>
+    public static string T(TextKey key, params object[] args)
+    {
+        args ??= [null];
+        var shown = new object[args.Length];
+        for (int i = 0; i < args.Length; i++) shown[i] = args[i]?.ToString() ?? "";
+        var (group, name) = Entry(key);
+        if (Messages is not { } messages || !messages.Has(group, name)) return I18n.T(key, shown);
+        var values = new LocaleArg[args.Length];
+        for (int i = 0; i < args.Length; i++)
+        {
+            var text = (string)shown[i];
+            // windows pass many numbers already written out; one that reads back the same is still a number
+            values[i] = double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double number)
+                    && number.ToString(System.Globalization.CultureInfo.InvariantCulture) == text ? new LocaleArg(text, number)
+                // a name keeps its entry, for its grammatical forms
+                : EntryOf(text) != null ? new LocaleArg(text)
+                : new LocaleArg(T(text)) { Raw = true };
+        }
+        return messages.Render(group, name, values) ?? I18n.T(key, shown);
+    }
+
     // What Find answered for each text asked (null: no translation). Labels are asked for again on every redraw
     // and layout, so the answer is remembered; texts that change all the time (counters) only fill it, so it is
     // emptied when it grows large.
@@ -54,44 +80,43 @@ public static class Loc
     /// </summary>
     public static string Find(string english)
     {
-        LocaleData lang = Current;
-        if (lang == null || string.IsNullOrEmpty(english)) return null;
+        if (Messages == null || string.IsNullOrEmpty(english)) return null;
         lock (Cache)
         {
             if (Cache.TryGetValue(english, out string known)) return known;
-            string found = Whole(lang, english) ?? Parts(lang, english);
+            string found = Whole(english) ?? Parts(english);
             if (Cache.Count >= CacheLimit) Cache.Clear();
             Cache[english] = found;
             return found;
         }
     }
 
-    private static string Parts(LocaleData lang, string text)
+    private static string Parts(string text)
     {
         int colon = text.IndexOf(": ", StringComparison.Ordinal);
         if (colon > 0)
         {
             string head = text.Substring(0, colon), tail = text.Substring(colon + 2);
-            string headFound = Whole(lang, head) ?? Whole(lang, head + ":")?.TrimEnd(':') ?? Words(lang, head, record: false);
-            string tailFound = Whole(lang, tail) ?? Words(lang, tail, record: false);
+            string headFound = Whole(head) ?? Whole(head + ":")?.TrimEnd(':') ?? Words(head, record: false);
+            string tailFound = Whole(tail) ?? Words(tail, record: false);
             if (headFound != null || tailFound != null)
             {
                 if (headFound == null) Miss(head);
                 return (headFound ?? head) + ": " + (tailFound ?? tail);
             }
         }
-        return Words(lang, text, record: true);
+        return Words(text, record: true);
     }
 
     // the text between the first and the last letter, translated, with what is around it kept
-    private static string Words(LocaleData lang, string text, bool record)
+    private static string Words(string text, bool record)
     {
         int start = 0, end = text.Length;
         while (start < end && !char.IsLetter(text[start])) start++;
         while (end > start && !char.IsLetter(text[end - 1])) end--;
         if (start == end) return null;
         string core = text.Substring(start, end - start);
-        string found = start == 0 && end == text.Length ? null : Whole(lang, core);
+        string found = start == 0 && end == text.Length ? null : Whole(core);
         if (found == null)
         {
             if (record) Miss(core);
@@ -118,13 +143,14 @@ public static class Loc
 
     // The keys whose text takes no argument, by that text (ignoring case): how a name inside a message, and a text
     // that arrives with no key (a label in window data, a name tag, a line whose record the server no longer had),
-    // is found. The names of types come first, then their descriptions, the other names, and the messages.
+    // is found. The interface's own texts come first, then its labels that the code holds with no key (misc/labels),
+    // the emotes, the names of types, their descriptions, the other names, and the messages.
     private static ILookup<string, TextKey> _byText;
 
     private static void ReadKeys()
     {
         if (_keys != null) return;
-        System.Type[] classes = Anomaly.Core.Tg.Texts.TextKeyClasses.All;
+        System.Type[] classes = [.. Anomaly.Client.Texts.TextKeyClasses.All, .. Anomaly.Core.Tg.Texts.TextKeyClasses.All];
         // each class reads its file when it is first used: on every core at once, four times faster than one by one
         // (here and not in the core, which starts no threads)
         System.Threading.Tasks.Parallel.ForEach(classes, type => System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle));
@@ -134,8 +160,14 @@ public static class Loc
     }
 
     private static int Rank(TextKey key)
-        => key.Id.StartsWith("types/", StringComparison.Ordinal) ? (key.Id.EndsWith("--desc", StringComparison.Ordinal) ? 1 : 0)
+        => key.Id.StartsWith("client/", StringComparison.Ordinal) ? -3
+            : key.Id.StartsWith("misc/labels/", StringComparison.Ordinal) ? -2
+            : key.Id.StartsWith("misc/emotes/", StringComparison.Ordinal) ? -1
+            : key.Id.StartsWith("types/", StringComparison.Ordinal) ? (key.Id.EndsWith("--desc", StringComparison.Ordinal) ? 1 : 0)
             : key.Id.StartsWith("misc/names/", StringComparison.Ordinal) ? 2 : 3;
+
+    private static bool IsName(TextKey key) => Rank(key) is 0 or 2;
+    private static bool IsInterface(TextKey key) => Rank(key) < 0;
 
     // a key's id is its group, a slash and its name
     private static (string Group, string Name) Entry(TextKey key)
@@ -146,16 +178,17 @@ public static class Loc
 
     // The key the language has a text for whose English is this one: the same text, else the same but for the case
     // of its first letter, else ignoring case. Only a name is matched ignoring case; any other text must be the same,
-    // or the same with a capital that the entry's English lacks. Null when there is none.
-    private static TextKey KeyOf(FluentMessages messages, string english, bool names = false)
+    // or the same with a capital that the entry's English lacks. With <c>of</c>, only the keys it accepts
+    // are looked at. Null when there is none.
+    private static TextKey KeyOf(FluentMessages messages, string english, Func<TextKey, bool> of = null)
     {
         if (messages == null || _byText == null || string.IsNullOrEmpty(english)) return null;
         TextKey found = null;
         int best = 0;
         foreach (TextKey key in _byText[english])
         {
-            bool isName = Rank(key) is 0 or 2;
-            if (names && !isName) continue;
+            if (of?.Invoke(key) == false) continue;
+            bool isName = IsName(key);
             string shown = key.Shown;
             int fit = shown == english ? 3 : string.CompareOrdinal(shown, 1, english, 1, english.Length) == 0 ? 2 : 1;
             if (!isName && (fit == 1 || (fit == 2 && !char.IsUpper(english[0])))) continue;
@@ -172,14 +205,14 @@ public static class Loc
     /// language's messages find the forms of a name by. Never a description or a message: a player may be called "Will".
     /// </summary>
     public static (string Group, string Name)? EntryOf(string english)
-        => KeyOf(Messages, english, names: true) is { } key ? Entry(key) : null;
+        => KeyOf(Messages, english, IsName) is { } key ? Entry(key) : null;
 
     // A text found with no key, by its English. tg capitalizes names and the starts of sentences in code, so a text
     // with a capital that the entry's own English lacks is shown with a capital.
-    private static string Plain(string english)
+    private static string Whole(string english, Func<TextKey, bool> of = null)
     {
         FluentMessages messages = Messages;
-        if (KeyOf(messages, english) is not { } key) return null;
+        if (KeyOf(messages, english, of) is not { } key) return null;
         var (group, name) = Entry(key);
         string text = messages.Render(group, name, null);
         return text != null && char.IsUpper(english[0]) && !char.IsUpper(key.Shown[0]) ? LocaleData.Capitalize(text) : text;
@@ -192,10 +225,9 @@ public static class Loc
     /// </summary>
     public static string Html(string html, Anomaly.Protocol.TextRun[] runs = null)
     {
-        LocaleData lang = Current;
-        if (lang == null) return html;
+        if (Messages == null) return html;
         Action<string> missed = Missed == null ? null : text => Miss(text);
-        if (runs == null || runs.Length == 0) return LocaleHtml.Translate(html, part => Whole(lang, part), missed);
+        if (runs == null || runs.Length == 0) return LocaleHtml.Translate(html, part => Whole(part), missed);
 
         // A run names its part by the part's place in the walk over the line: the same walk the server did, with a
         // lookup that answers nothing, gives the parts in that order.
@@ -205,14 +237,11 @@ public static class Loc
         foreach (Anomaly.Protocol.TextRun run in runs)
             if (run.Part < parts.Count) recorded.TryAdd(parts[run.Part], run.Record);
         return LocaleHtml.Translate(html, part =>
-            recorded.TryGetValue(part, out Anomaly.Protocol.TextRecord record) ? Render(lang, record) ?? Whole(lang, part) : Whole(lang, part), missed);
+            recorded.TryGetValue(part, out Anomaly.Protocol.TextRecord record) ? Render(record) ?? Whole(part) : Whole(part), missed);
     }
 
-    // a whole text that came with no key: the interface's texts, then the game's
-    private static string Whole(LocaleData lang, string part) => lang.Text(part) ?? Plain(part);
-
     // A record in the language: null when the language has no message for its key.
-    private static string Render(LocaleData lang, Anomaly.Protocol.TextRecord record)
+    private static string Render(Anomaly.Protocol.TextRecord record)
     {
         FluentMessages messages = Messages;
         if (messages == null) return null;
@@ -225,11 +254,11 @@ public static class Loc
             {
                 case Anomaly.Protocol.TextArgKind.Raw: args[i] = new LocaleArg(a.Text) { Raw = true }; break;
                 case Anomaly.Protocol.TextArgKind.Number: args[i] = new LocaleArg(a.Text, a.Number); break;
-                case Anomaly.Protocol.TextArgKind.Name: args[i] = Name(lang, messages, a); break;
+                case Anomaly.Protocol.TextArgKind.Name: args[i] = Name(messages, a); break;
                 case Anomaly.Protocol.TextArgKind.Nested:
                     // a text with its own record: rendered and then shown as it is; untranslated, it is still a name
-                    string nested = Render(lang, a.Nested);
-                    args[i] = nested != null ? new LocaleArg(nested, gender: a.Gender) { Raw = true } : Name(lang, messages, a);
+                    string nested = Render(a.Nested);
+                    args[i] = nested != null ? new LocaleArg(nested, gender: a.Gender) { Raw = true } : Name(messages, a);
                     break;
                 default: args[i] = new LocaleArg(a.Text); break;
             }
@@ -240,11 +269,11 @@ public static class Loc
 
     // A name inside a message: by its type's key, else by its English text, else the interface's translation of that
     // text, which has no forms.
-    private static LocaleArg Name(LocaleData lang, FluentMessages messages, Anomaly.Protocol.TextArg a)
+    private static LocaleArg Name(FluentMessages messages, Anomaly.Protocol.TextArg a)
     {
         var arg = new LocaleArg(a.Text, gender: a.Gender);
         if (_keys.TryGetValue(a.Key, out TextKey key) && Entry(key) is var (group, name) && messages.Has(group, name)) arg.Entry = (group, name);
-        else if (EntryOf(a.Text) == null && lang.Text(a.Text) is { } plain) return new LocaleArg(plain, gender: a.Gender) { Raw = true };
+        else if (EntryOf(a.Text) == null && Whole(a.Text, IsInterface) is { } plain) return new LocaleArg(plain, gender: a.Gender) { Raw = true };
         return arg;
     }
 

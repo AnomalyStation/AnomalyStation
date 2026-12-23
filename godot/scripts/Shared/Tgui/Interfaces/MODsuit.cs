@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MODsuit;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,7 +48,7 @@ public static class MODsuit
         bool interfaceBreak = data.Field("suit_status").Truthy("interface_break");
         c.WindowTheme = data.Str("ui_theme", null);
         // tg: MODsuit.tsx:136  <Window width={600} height={600} theme={ui_theme} title="MOD Interface Panel">
-        return c.Window(600, 600, "MOD Interface Panel",
+        return c.Window(600, 600, Tx.mod_interface_panel.Text,
             new UiNode(UiKind.Box) { Key = "content", Fill = true, Scrollable = !interfaceBreak }.With(Content(c)));
     }
 
@@ -70,28 +71,28 @@ public static class MODsuit
     private static UiNode LockedInterface() =>
         new UiNode(UiKind.Section) { Key = "locked", TextAlign = "center", Fill = true }.With(
             new UiNode(UiKind.Icon) { Key = "locked_icon", Color = "red", Icon = "exclamation-triangle", Size = 15 },
-            new UiNode(UiKind.Box) { Key = "locked_text", FontSize = "30px", Color = "red", Text = "ERROR: INTERFACE UNRESPONSIVE" });
+            new UiNode(UiKind.Box) { Key = "locked_text", FontSize = "30px", Color = "red", Text = Tx.error_interface_unresponsive.Text });
 
     // tg: MODsuit.tsx:304  <Dimmer><Stack><Stack.Item fontSize="16px" color="blue">SUIT UNPOWERED</Stack.Item></Stack></Dimmer>
     private static UiNode LockedModule() =>
-        new UiNode(UiKind.Box) { Key = "unpowered", FontSize = "16px", Color = "blue", TextAlign = "center", Text = "SUIT UNPOWERED" };
+        new UiNode(UiKind.Box) { Key = "unpowered", FontSize = "16px", Color = "blue", TextAlign = "center", Text = Tx.suit_unpowered.Text };
 
     // tg: MODsuit.tsx:344
     private static string ModuleTypeAction(double type) => type switch
     {
-        1 => "Use",
-        2 => "Toggle",
-        3 => "Select",
+        1 => Tx.use.Text,
+        2 => Tx.toggle.Text,
+        3 => Tx.select.Text,
         _ => null,
     };
 
     // tg: MODsuit.tsx:355
     private static string RadiationLevels(double level) => level switch
     {
-        1 => "Low",
-        2 => "Medium",
-        3 => "High",
-        4 => "Extreme",
+        1 => Tx.low.Text,
+        2 => Tx.medium.Text,
+        3 => Tx.high.Text,
+        4 => Tx.extreme.Text,
         _ => "undefined",
     };
 
@@ -108,47 +109,47 @@ public static class MODsuit
         string linkCall = suit.Str("link_call", null);
         bool hasFreq = !string.IsNullOrEmpty(linkFreq);
         bool calling = !string.IsNullOrEmpty(linkCall);
-        string status = malfunctioning ? "Malfunctioning" : active ? "Active" : "Inactive";
+        string status = malfunctioning ? Tx.malfunctioning.Text : active ? Tx.active.Text : Tx.inactive.Text;
 
         var list = new UiNode(UiKind.LabeledList) { Key = "suit_list" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "charge_row", Label = "Charge" }.With(new UiNode(UiKind.ProgressBar)
+            new UiNode(UiKind.LabeledItem) { Key = "charge_row", Label = Tx.charge.Text }.With(new UiNode(UiKind.ProgressBar)
             {
                 Key = "charge",
                 Value = Ratio(suit.Num("charge_current"), suit.Num("charge_max")),
                 Color = suit.Str("chargebar_color", null),
                 Text = suit.Str("chargebar_string"),
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "lock_row", Label = "ID Lock" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Key = "lock_row", Label = Tx.id_lock.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "lock",
                 Icon = locked ? "lock" : "lock-open",
                 Color = locked ? "good" : "default",
-                Text = locked ? "Locked" : "Unlocked",
+                Text = locked ? Tx.locked.Text : Tx.unlocked.Text,
                 OnClick = () => c.Act("lock"),
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "link_row", Label = "MODLink" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Key = "link_row", Label = Tx.modlink.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "call",
                 Icon = "wifi",
                 Color = calling ? "good" : "default",
                 Disabled = !hasFreq,
-                Tooltip = hasFreq ? "" : "Set a frequency with a multitool!",
-                Text = hasFreq ? (calling ? "Calling (" + linkCall + ")" : "Call (" + suit.Str("link_id") + ")") : "Frequency Unset",
+                Tooltip = hasFreq ? "" : Tx.set_a_frequency_with_a_multitool.Text,
+                Text = hasFreq ? (calling ? Loc.T(Tx.calling, linkCall) : Loc.T(Tx.call, suit.Str("link_id"))) : Tx.frequency_unset.Text,
                 OnClick = () => c.Act("call"),
             }),
             suit.Truthy("open")
-                ? new UiNode(UiKind.LabeledItem) { Key = "cover_row", Label = "Cover" }.With(new UiNode(UiKind.Box) { Key = "cover", Color = "red", Text = "Open" })
+                ? new UiNode(UiKind.LabeledItem) { Key = "cover_row", Label = Tx.cover.Text }.With(new UiNode(UiKind.Box) { Key = "cover", Color = "red", Text = Tx.open.Text })
                 : null,
             suit.Truthy("seconds_electrified")
-                ? new UiNode(UiKind.LabeledItem) { Key = "circuits_row", Label = "Circuits" }.With(new UiNode(UiKind.Box) { Key = "circuits", Color = "red", Text = "Shorted" })
+                ? new UiNode(UiKind.LabeledItem) { Key = "circuits_row", Label = Tx.circuits.Text }.With(new UiNode(UiKind.Box) { Key = "circuits", Color = "red", Text = Tx.shorted.Text })
                 : null,
             suit.Truthy("ai_name")
-                ? new UiNode(UiKind.LabeledItem) { Key = "pai_row", Label = "pAI Control" }.With(suit.Truthy("has_pai")
+                ? new UiNode(UiKind.LabeledItem) { Key = "pai_row", Label = Tx.pai_control.Text }.With(suit.Truthy("has_pai")
                     ? new UiNode(UiKind.Button)
                     {
                         Key = "eject_pai",
                         Icon = "eject",
-                        Text = "Eject pAI",
+                        Text = Tx.eject_pai.Text,
                         Disabled = suit.Truthy("is_ai"),
                         OnClick = () => c.Act("eject_pai"),
                     }
@@ -158,7 +159,7 @@ public static class MODsuit
         var section = new UiNode(UiKind.Section)
         {
             Key = "suit_status",
-            Title = "Suit Status",
+            Title = Tx.suit_status.Text,
             Fill = true,
             Buttons = new UiNode(UiKind.Button)
             {
@@ -174,10 +175,10 @@ public static class MODsuit
         if (custom.Truthy("display_time"))
         {
             string shiftId = custom.Str("shift_id");
-            section.With(new UiNode(UiKind.Section) { Key = "operation", Title = "Operation" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "time_row", Label = "Time" }.With(
+            section.With(new UiNode(UiKind.Section) { Key = "operation", Title = Tx.operation.Text }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "time_row", Label = Tx.time.Text }.With(
                     new UiNode(UiKind.Box) { Key = "time", Text = active ? custom.Str("shift_time") : "00:00:00" }),
-                new UiNode(UiKind.LabeledItem) { Key = "number_row", Label = "Number" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "number_row", Label = Tx.number.Text }.With(
                     new UiNode(UiKind.Box) { Key = "number", Text = active && !string.IsNullOrEmpty(shiftId) ? shiftId : "???" })));
         }
         return section;
@@ -191,14 +192,14 @@ public static class MODsuit
         string coreName = suit.Str("core_name");
         string aiName = suit.Str("ai_name");
         var list = new UiNode(UiKind.LabeledList) { Key = "hardware_list" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "control_row", Label = "Control Unit" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "control_row", Label = Tx.control_unit.Text }.With(
                 new UiNode(UiKind.Box) { Key = "control", Text = data.Str("control") }),
-            new UiNode(UiKind.LabeledItem) { Key = "core_row", Label = "Core" }.With(
-                new UiNode(UiKind.Box) { Key = "core", Text = string.IsNullOrEmpty(coreName) ? "No Core Detected" : coreName }));
+            new UiNode(UiKind.LabeledItem) { Key = "core_row", Label = Tx.core.Text }.With(
+                new UiNode(UiKind.Box) { Key = "core", Text = string.IsNullOrEmpty(coreName) ? Tx.no_core_detected.Text : coreName }));
         list.With(ModParts(c));
-        list.With(new UiNode(UiKind.LabeledItem) { Key = "ai_row", Label = "AI Assistant" }.With(
-            new UiNode(UiKind.Box) { Key = "ai", Text = string.IsNullOrEmpty(aiName) ? "No AI Detected" : aiName }));
-        return new UiNode(UiKind.Section) { Key = "hardware", Title = "Hardware" }.With(list);
+        list.With(new UiNode(UiKind.LabeledItem) { Key = "ai_row", Label = Tx.ai_assistant.Text }.With(
+            new UiNode(UiKind.Box) { Key = "ai", Text = string.IsNullOrEmpty(aiName) ? Tx.no_ai_detected.Text : aiName }));
+        return new UiNode(UiKind.Section) { Key = "hardware", Title = Tx.hardware.Text }.With(list);
     }
 
     // tg: MODsuit.tsx:505
@@ -212,13 +213,13 @@ public static class MODsuit
             yield return new UiNode(UiKind.LabeledItem)
             {
                 Key = "part:" + slot,
-                Label = slot + " Slot",
+                Label = Loc.T(Tx.slot, slot),
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "deploy:" + slot,
                     Selected = deployed,
                     Icon = deployed ? "arrow-down" : "arrow-up",
-                    Text = deployed ? "Retract" : "Deploy",
+                    Text = deployed ? Tx.retract.Text : Tx.deploy.Text,
                     OnClick = () => c.Act("deploy", ("ref", partRef)),
                 },
             }.With(new UiNode(UiKind.Box) { Key = "part_name:" + slot, Text = part.Str("name") });
@@ -253,43 +254,43 @@ public static class MODsuit
         {
             double level = custom.Num("background_radiation_level");
             UiNode shown = !active
-                ? new UiNode(UiKind.Box) { Key = "radiation", Text = "Unknown" }
+                ? new UiNode(UiKind.Box) { Key = "radiation", Text = Tx.unknown.Text }
                 : custom.Truthy("is_user_irradiated")
-                    ? new UiNode(UiKind.NoticeBox) { Key = "radiation", Color = "danger", Text = "User Irradiated" }
+                    ? new UiNode(UiKind.NoticeBox) { Key = "radiation", Color = "danger", Text = Tx.user_irradiated.Text }
                     : level != 0
-                        ? new UiNode(UiKind.NoticeBox) { Key = "radiation", Text = "Background: " + RadiationLevels(level) }
-                        : new UiNode(UiKind.NoticeBox) { Key = "radiation", Color = "info", Text = "Not Detected" };
-            radiation = new UiNode(UiKind.LabeledItem) { Key = "radiation_row", Label = "Radiation" }.With(shown);
+                        ? new UiNode(UiKind.NoticeBox) { Key = "radiation", Text = Loc.T(Tx.background, RadiationLevels(level)) }
+                        : new UiNode(UiKind.NoticeBox) { Key = "radiation", Color = "info", Text = Tx.not_detected.Text };
+            radiation = new UiNode(UiKind.LabeledItem) { Key = "radiation_row", Label = Tx.radiation.Text }.With(shown);
         }
 
         var list = new UiNode(UiKind.LabeledList) { Key = "user_list" }.With(
-            Bar("health", "Health", "health", HealthRanges, healthMax),
-            Bar("brute", "Brute Damage", "loss_brute", DamageRanges, healthMax),
-            Bar("burn", "Burn Damage", "loss_fire", DamageRanges, healthMax),
-            Bar("oxy", "Oxy Damage", "loss_oxy", DamageRanges, healthMax),
-            Bar("tox", "Tox Damage", "loss_tox", DamageRanges, healthMax),
+            Bar("health", Tx.health.Text, "health", HealthRanges, healthMax),
+            Bar("brute", Tx.brute_damage.Text, "loss_brute", DamageRanges, healthMax),
+            Bar("burn", Tx.burn_damage.Text, "loss_fire", DamageRanges, healthMax),
+            Bar("oxy", Tx.oxy_damage.Text, "loss_oxy", DamageRanges, healthMax),
+            Bar("tox", Tx.tox_damage.Text, "loss_tox", DamageRanges, healthMax),
             radiation,
             Has("body_temperature")
-                ? new UiNode(UiKind.LabeledItem) { Key = "temp_row", Label = "Body Temp" }.With(
+                ? new UiNode(UiKind.LabeledItem) { Key = "temp_row", Label = Tx.body_temp.Text }.With(
                     new UiNode(UiKind.Box) { Key = "temp", Text = TguiFormat.JsNumber(active ? JsRound(custom.Num("body_temperature")) : 0) + " K" })
                 : null,
             Has("nutrition")
-                ? new UiNode(UiKind.LabeledItem) { Key = "nutrition_row", Label = "Satiety Level" }.With(
+                ? new UiNode(UiKind.LabeledItem) { Key = "nutrition_row", Label = Tx.satiety_level.Text }.With(
                     new UiNode(UiKind.Box) { Key = "nutrition", Text = TguiFormat.JsNumber(active ? JsRound(custom.Num("nutrition")) : 0) })
                 : null,
-            new UiNode(UiKind.LabeledItem) { Key = "name_row", Label = "Name" }.With(new UiNode(UiKind.Box) { Key = "user_name", Text = user.Str("user_name") }),
-            new UiNode(UiKind.LabeledItem) { Key = "assignment_row", Label = "Assignment" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "name_row", Label = Tx.name.Text }.With(new UiNode(UiKind.Box) { Key = "user_name", Text = user.Str("user_name") }),
+            new UiNode(UiKind.LabeledItem) { Key = "assignment_row", Label = Tx.assignment.Text }.With(
                 new UiNode(UiKind.Box) { Key = "user_assignment", Text = user.Str("user_assignment") }),
             Has("dna_unique_identity")
-                ? new UiNode(UiKind.LabeledItem) { Key = "fingerprints_row", Label = "Fingerprints" }.With(
+                ? new UiNode(UiKind.LabeledItem) { Key = "fingerprints_row", Label = Tx.fingerprints.Text }.With(
                     new UiNode(UiKind.Box) { Key = "fingerprints", Wrap = true, Text = active ? custom.Str("dna_unique_identity") : "???" })
                 : null,
             Has("dna_unique_enzymes")
-                ? new UiNode(UiKind.LabeledItem) { Key = "enzymes_row", Label = "Enzymes" }.With(
+                ? new UiNode(UiKind.LabeledItem) { Key = "enzymes_row", Label = Tx.enzymes.Text }.With(
                     new UiNode(UiKind.Box) { Key = "enzymes", Wrap = true, Text = active ? custom.Str("dna_unique_enzymes") : "???" })
                 : null);
 
-        var section = new UiNode(UiKind.Section) { Key = "user_status", Title = "User Status", Fill = true };
+        var section = new UiNode(UiKind.Section) { Key = "user_status", Title = Tx.user_status.Text, Fill = true };
         if (!active)
             section.With(LockedModule());
         section.With(list);
@@ -297,16 +298,16 @@ public static class MODsuit
         // tg: MODsuit.tsx:689  the diseases
         if (custom.Truthy("viruses"))
         {
-            var diseases = new UiNode(UiKind.Section) { Key = "diseases", Title = "Diseases" };
+            var diseases = new UiNode(UiKind.Section) { Key = "diseases", Title = Tx.diseases.Text };
             foreach (UiValue virus in custom.Arr("viruses"))
             {
                 string name = virus.Str("name");
                 diseases.With(new UiNode(UiKind.Collapsible) { Key = "virus:" + name, Title = name }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Spread" }.With(new UiNode(UiKind.Box) { Text = virus.Str("type") }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Stage" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.spread.Text }.With(new UiNode(UiKind.Box) { Text = virus.Str("type") }),
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.stage.Text }.With(
                             new UiNode(UiKind.Box) { Key = "stage:" + name, Text = virus.Str("stage") + "/" + virus.Str("maxstage") }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Cure" }.With(new UiNode(UiKind.Box) { Text = virus.Str("cure") }))));
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.cure.Text }.With(new UiNode(UiKind.Box) { Text = virus.Str("cure") }))));
             }
             section.With(diseases);
         }
@@ -322,30 +323,30 @@ public static class MODsuit
         var section = new UiNode(UiKind.Section)
         {
             Key = "modules",
-            Title = "Modules",
+            Title = Tx.modules.Text,
             Fill = true,
             Buttons = new UiNode(UiKind.Box)
             {
                 Key = "complexity",
-                Text = data.Field("suit_status").Str("complexity") + " of " + data.Str("complexity_max") + " complexity used",
+                Text = Loc.T(Tx.of_complexity_used, data.Field("suit_status").Str("complexity"), data.Str("complexity_max")),
             },
         };
         if (modules.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "no_modules", Text = "No Modules Detected" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "no_modules", Text = Tx.no_modules_detected.Text });
 
         UiNode HeaderIcon(string key, string icon, string tooltip) =>
             new UiNode(UiKind.TableCell) { Key = "header_" + key, Width = 1, TextAlign = "center" }.With(
                 new UiNode(UiKind.Button) { Color = "transparent", Icon = icon, Tooltip = tooltip });
 
         var table = new UiNode(UiKind.Table) { Key = "module_table" }.With(new UiNode(UiKind.TableRow) { Key = "headers" }.With(
-            new UiNode(UiKind.TableCell) { Key = "header_actions", Bold = true, Text = "Actions" },
+            new UiNode(UiKind.TableCell) { Key = "header_actions", Bold = true, Text = Tx.actions.Text },
             new UiNode(UiKind.TableCell) { Key = "header_actions_2" },
             new UiNode(UiKind.TableCell) { Key = "header_actions_3" },
-            new UiNode(UiKind.TableCell) { Key = "header_name", Bold = true, Text = "Name" },
-            HeaderIcon("idle", "plug", "Idle Power Cost (Watts)"),
-            HeaderIcon("active", "lightbulb", "Active Power Cost (Watts)"),
-            HeaderIcon("use", "bolt", "Use Energy Cost (Joules)"),
-            HeaderIcon("complexity", "save", "Complexity")));
+            new UiNode(UiKind.TableCell) { Key = "header_name", Bold = true, Text = Tx.name.Text },
+            HeaderIcon("idle", "plug", Tx.idle_power_cost_watts.Text),
+            HeaderIcon("active", "lightbulb", Tx.active_power_cost_watts.Text),
+            HeaderIcon("use", "bolt", Tx.use_energy_cost_joules.Text),
+            HeaderIcon("complexity", "save", Tx.complexity.Text)));
 
         foreach (UiValue module in modules)
         {
@@ -380,7 +381,7 @@ public static class MODsuit
                     Key = "configure:" + moduleRef,
                     Icon = "cog",
                     Selected = configuring,
-                    Tooltip = "Configure",
+                    Tooltip = Tx.configure.Text,
                     // tg's configuration_data.length === 0: an empty list arrives as [] (an array), a filled one as an object
                     Disabled = module.Get("configuration_data") is { Kind: UiValueKind.Array } empty && empty.Items.Count == 0,
                     OnClick = () => c.SetState("configureState", configureState == moduleRef ? "" : moduleRef),
@@ -390,7 +391,7 @@ public static class MODsuit
                     Key = "pin:" + moduleRef,
                     Icon = "thumbtack",
                     Selected = module.Truthy("pinned"),
-                    Tooltip = "Pin",
+                    Tooltip = Tx.pin.Text,
                     Disabled = moduleType == 0,
                     OnClick = () => c.Act("pin", ("ref", moduleRef)),
                 }),
@@ -469,7 +470,7 @@ public static class MODsuit
                 Key = key,
                 Icon = "thumbtack",
                 Selected = value?.Truthy ?? false,
-                Tooltip = "Pin",
+                Tooltip = Tx.pin.Text,
                 OnClick = () => c.Act("configure", ("key", name), ("value", !(value?.Truthy ?? false)), ("ref", moduleRef)),
             },
             _ => null,

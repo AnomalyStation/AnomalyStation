@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Clipboard;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,24 +25,24 @@ public static class Clipboard
             !string.IsNullOrEmpty(pen)
                 ? new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem)
                 {
-                    Label = "Pen",
+                    Label = Tx.pen.Text,
                     Buttons = new UiNode(UiKind.Button) { Key = "remove_pen", Icon = "eject", OnClick = () => c.Act("remove_pen") },
                 }.With(new UiNode(UiKind.Box) { Text = pen }))
-                : new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = integrated_pen ? "There is a pen integrated into the clipboard's clip." : "No pen attached!" });
+                : new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = integrated_pen ? Tx.there_is_a_pen_integrated_into_the.Text : Tx.no_pen_attached.Text });
 
         var rows = new List<UiNode> { penSection, new UiNode(UiKind.Divider) { Rule = true } };
         // tg: Clipboard.tsx:56
         if (!string.IsNullOrEmpty(top_paper))
             rows.Add(PaperRow(c, top_paper, top_paper_ref, pen, false));
         else
-            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = "The clipboard is empty!" }));
+            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = Tx.the_clipboard_is_empty.Text }));
         if (paper.Count > 0)
             rows.Add(new UiNode(UiKind.Divider) { Rule = true });
         for (int index = 0; index < paper.Count; index++)
             rows.Add(PaperRow(c, paper[index].AsStr(), index < paper_ref.Count ? paper_ref[index].AsStr() : "", pen, true));
 
         // tg: Clipboard.tsx:27  <Window title="Clipboard" width={400} height={500}> <Window.Content backgroundColor="#704D25" scrollable>
-        return c.Window(400, 500, "Clipboard", PaperworkWindows.Content("#704D25", rows.ToArray()));
+        return c.Window(400, 500, Tx.clipboard.Text, PaperworkWindows.Content("#704D25", rows.ToArray()));
     }
 
     // tg: Clipboard.tsx:57 (the top paper) and :91 (the papers under it, with the move-to-top arrow)

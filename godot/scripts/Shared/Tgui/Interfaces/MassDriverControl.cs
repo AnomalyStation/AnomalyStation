@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MassDriverControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,8 +25,8 @@ public static class MassDriverControl
             content.With(new UiNode(UiKind.Section)
             {
                 Key = "auto",
-                Title = "Auto Launch",
-                Buttons = new UiNode(UiKind.Button) { Key = "time", Icon = "clock-o", Text = timing ? "Stop" : "Start", Selected = timing, OnClick = () => c.Act("time") },
+                Title = Tx.auto_launch.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "time", Icon = "clock-o", Text = timing ? Tx.stop.Text : Tx.start.Text, Selected = timing, OnClick = () => c.Act("time") },
             }.With(
                 Adjust(c, "fast-backward", -30, timing),
                 Adjust(c, "backward", -1, timing),
@@ -38,20 +39,20 @@ public static class MassDriverControl
                 new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem)
                 {
                     Key = "power",
-                    Label = "Power Level",
-                    Buttons = new UiNode(UiKind.Button) { Key = "driver_test", Icon = "bomb", Text = "Test Fire", Disabled = timing, OnClick = () => c.Act("driver_test") },
+                    Label = Tx.power_level.Text,
+                    Buttons = new UiNode(UiKind.Button) { Key = "driver_test", Icon = "bomb", Text = Tx.test_fire.Text, Disabled = timing, OnClick = () => c.Act("driver_test") },
                 }.With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "power-input", Value = data.Num("power"), Width = "40px", Step = 1, MinValue = 0.25, MaxValue = 16,
                     OnChange = value => c.Act("set_power", ("power", value)),
                 })),
-                new UiNode(UiKind.Button) { Key = "launch", Fluid = true, Text = "Launch", Disabled = timing, Icon = "arrow-up", TextAlign = "center", OnClick = () => c.Act("launch") })
-            : new UiNode(UiKind.Box) { Key = "none", Color = "bad", Text = "No connected mass driver" };
+                new UiNode(UiKind.Button) { Key = "launch", Fluid = true, Text = Tx.launch.Text, Disabled = timing, Icon = "arrow-up", TextAlign = "center", OnClick = () => c.Act("launch") })
+            : new UiNode(UiKind.Box) { Key = "none", Color = "bad", Text = Tx.no_connected_mass_driver.Text };
         content.With(new UiNode(UiKind.Section)
         {
             Key = "controls",
-            Title = "Controls",
-            Buttons = new UiNode(UiKind.Button) { Key = "door", Icon = "toggle-on", Text = "Toggle Outer Door", Disabled = timing || !poddoor, OnClick = () => c.Act("door") },
+            Title = Tx.controls.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "door", Icon = "toggle-on", Text = Tx.toggle_outer_door.Text, Disabled = timing || !poddoor, OnClick = () => c.Act("door") },
         }.With(controls));
         return c.Window(300, connected ? 215 : 107, c.ConfigTitle, content);
     }

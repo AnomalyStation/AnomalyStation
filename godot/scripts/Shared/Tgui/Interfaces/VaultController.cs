@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_VaultController;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,23 +28,23 @@ public static class VaultController
         return c.Window(300, 120, null, new UiNode(UiKind.Section)
         {
             Key = "lock",
-            Title = "Lock Status: ",
+            Title = Tx.lock_status.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "togglelock",
-                Text = locked ? "Locked" : "Unlocked",
+                Text = locked ? Tx.locked.Text : Tx.unlocked.Text,
                 Icon = locked ? "lock" : "unlock",
                 Disabled = stored < max,
                 OnClick = () => c.Act("togglelock"),
             },
         }.With(new UiNode(UiKind.LabeledList).With(
             // tg: VaultController.tsx:48  VaultList
-            new UiNode(UiKind.LabeledItem) { Label = "Charge" }.With(new UiNode(UiKind.ProgressBar)
+            new UiNode(UiKind.LabeledItem) { Label = Tx.charge.Text }.With(new UiNode(UiKind.ProgressBar)
             {
                 Key = "charge",
                 Value = max != 0 ? stored / max : 0,
                 Ranges = ChargeRanges,
-                Text = TguiFormat.ToFixed(stored / 1000) + " / " + TguiFormat.ToFixed(max / 1000) + " kW",
+                Text = Loc.T(Tx.kw, TguiFormat.ToFixed(stored / 1000), TguiFormat.ToFixed(max / 1000)),
             }))));
     }
 }

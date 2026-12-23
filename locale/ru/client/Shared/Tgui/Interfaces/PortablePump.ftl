@@ -1,0 +1,14 @@
+# machine draft
+port = Порт
+# machine draft
+pump = Помпа
+# machine draft
+tank = Баллон
+# machine draft
+area = Область
+# machine draft
+pumping = Перекачка
+# machine draft
+output = Выход
+# machine draft
+presets = Пресеты

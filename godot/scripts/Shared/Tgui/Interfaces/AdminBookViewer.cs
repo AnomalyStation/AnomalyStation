@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AdminBookViewer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -12,7 +13,7 @@ public static class AdminBookViewer
     public static UiNode Render(TguiContext c)
     {
         UiValue data = c.Data;
-        return c.Window(400, 400, "Reading: " + data.Str("title"),
+        return c.Window(400, 400, Loc.T(Tx.reading, data.Str("title")),
             new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(
                 data.Truthy("view_raw") ? new UiNode(UiKind.Box) { Key = "raw", Wrap = true, Text = data.Str("content") } : new UiNode(UiKind.Html) { Key = "markdown", TextValue = PaperSheet.MarkdownToHtml(data.Str("content") ?? "") }));
     }

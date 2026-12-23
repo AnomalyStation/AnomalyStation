@@ -1,0 +1,2 @@
+interface-theme = Interface theme
+the-colours-of-the-interface-settings-th = The colours of the interface: Settings, the Esc menu, the chat window, machine and console windows (a vending machine, a dispenser) and the HUD's panels (the storage, character and strip panels, the alert chips, the minimap's frame). Classic is the game's own look; Midnight to Detective are tg's HUD styles, in tg's own colours, and draw the hands, slots and buttons in that style's art.

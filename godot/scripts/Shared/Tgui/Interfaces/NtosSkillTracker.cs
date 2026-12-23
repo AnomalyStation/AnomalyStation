@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosSkillTracker;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,9 +26,9 @@ public static class NtosSkillTracker
             var rows = new List<UiNode>
             {
                 new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(
-                    new UiNode(UiKind.TableCell) { Key = "head_level", TextAlign = "center", Text = "Level" },
-                    new UiNode(UiKind.TableCell) { Key = "head_progress", TextAlign = "center", Text = "Level Progress" },
-                    new UiNode(UiKind.TableCell) { Key = "head_overall", TextAlign = "center", Text = "Overall Progress" }),
+                    new UiNode(UiKind.TableCell) { Key = "head_level", TextAlign = "center", Text = Tx.level.Text },
+                    new UiNode(UiKind.TableCell) { Key = "head_progress", TextAlign = "center", Text = Tx.level_progress.Text },
+                    new UiNode(UiKind.TableCell) { Key = "head_overall", TextAlign = "center", Text = Tx.overall_progress.Text }),
                 new UiNode(UiKind.TableRow) { Key = "values", Candystripe = true }.With(
                     new UiNode(UiKind.TableCell) { Key = "level", TextAlign = "center", Text = skill.Str("lvl_name") },
                     Percent("progress", skill.Num("progress_percent")),
@@ -39,7 +40,7 @@ public static class NtosSkillTracker
                     {
                         Key = "reward_button",
                         Icon = "trophy",
-                        Text = $"Contact the Professional {skill.Str("title")} Association",
+                        Text = Loc.T(Tx.contact_the_professional_association, skill.Str("title")),
                         OnClick = () => c.Act("PRG_reward", ("skill", name)),
                     })));
             sections.Add(new UiNode(UiKind.Section) { Key = "skill_" + idx, Title = name }.With(
@@ -47,7 +48,7 @@ public static class NtosSkillTracker
                 new UiNode(UiKind.Section) { Key = "table_section" }.With(new UiNode(UiKind.Table) { Key = "table" }.With(rows.ToArray()))));
         }
         // tg: NtosSkillTracker.jsx:17  <NtosWindow width={500} height={600}>, <NtosWindow.Content scrollable>
-        return NtosWindow.Render(c, 500, 600, null, new UiNode(UiKind.Section) { Key = "tracker", Title = "Skill Tracker" }.With(sections.ToArray()));
+        return NtosWindow.Render(c, 500, 600, null, new UiNode(UiKind.Section) { Key = "tracker", Title = Tx.skill_tracker.Text }.With(sections.ToArray()));
     }
 
     // tg: NtosSkillTracker.jsx:37  a percentage bar, or a dash when the value is 0 or absent

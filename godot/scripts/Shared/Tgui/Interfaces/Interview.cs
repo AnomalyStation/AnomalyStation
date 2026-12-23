@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Interview;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,46 +39,46 @@ public static class Interview
         c.CanClose = isAdmin || status == Approved;
 
         UiNode top = !readOnly
-            ? new UiNode(UiKind.Section) { Key = "welcome", Title = "Welcome!" }.With(
+            ? new UiNode(UiKind.Section) { Key = "welcome", Title = Tx.welcome.Text }.With(
                 new UiNode(UiKind.Box) { Key = "welcome-text", Wrap = true, Text = LinkifyText(data.Str("welcome_message")) })
             : RenderedStatus(status, data.Str("queue_pos"));
 
         UiNode buttons = new UiNode(UiKind.Stack) { Key = "buttons" }.With(
             new UiNode(UiKind.Button)
             {
-                Key = "submit", Icon = "envelope", Text = readOnly ? "Submitted" : "Submit",
+                Key = "submit", Icon = "envelope", Text = readOnly ? Tx.submitted.Text : Tx.submit.Text,
                 Disabled = readOnly || !allAnswered || questions.Count == 0,
-                Tooltip = !allAnswered ? "Please answer all questions.\n" + numAnswered + " / " + questions.Count : null,
+                Tooltip = !allAnswered ? Loc.T(Tx.please_answer_all_questions, numAnswered, questions.Count) : null,
                 OnClick = () => c.Act("submit"),
             });
         if (isAdmin && status == Pending)
         {
             buttons.With(
-                new UiNode(UiKind.Button) { Key = "adminpm", Text = "Admin PM", Disabled = !connected, OnClick = () => c.Act("adminpm") },
-                new UiNode(UiKind.Button) { Key = "approve", Text = "Approve", Color = "good", OnClick = () => c.Act("approve") },
-                new UiNode(UiKind.Button) { Key = "deny", Text = "Deny", Color = "bad", OnClick = () => c.Act("deny") });
+                new UiNode(UiKind.Button) { Key = "adminpm", Text = Tx.admin_pm.Text, Disabled = !connected, OnClick = () => c.Act("adminpm") },
+                new UiNode(UiKind.Button) { Key = "approve", Text = Tx.approve.Text, Color = "good", OnClick = () => c.Act("approve") },
+                new UiNode(UiKind.Button) { Key = "deny", Text = Tx.deny.Text, Color = "bad", OnClick = () => c.Act("deny") });
             if (data.Truthy("centcom_connected"))
             {
                 bool permabans = data.Truthy("has_permabans");
                 buttons.With(new UiNode(UiKind.Button)
                 {
-                    Key = "centcom", Text = "Check Centcom", Color = permabans ? "bad" : "average",
-                    Tooltip = permabans ? "This user has permabans in their history!" : null,
+                    Key = "centcom", Text = Tx.check_centcom.Text, Color = permabans ? "bad" : "average",
+                    Tooltip = permabans ? Tx.this_user_has_permabans_in_their_history.Text : null,
                     OnClick = () => c.Act("check_centcom"),
                 });
             }
         }
 
-        var questionnaire = new UiNode(UiKind.Section) { Key = "questionnaire", Title = "Questionnaire", Buttons = buttons };
+        var questionnaire = new UiNode(UiKind.Section) { Key = "questionnaire", Title = Tx.questionnaire.Text, Buttons = buttons };
         if (!readOnly)
         {
             questionnaire.With(
                 new UiNode(UiKind.Box) { Key = "instructions", Color = "label", Wrap = true }.With(
-                    new UiNode(UiKind.Box) { Key = "please", Text = "Please answer the following questions." },
-                    new UiNode(UiKind.Box) { Key = "li-1", Text = "• You can press enter key or the save button to save an answer." },
-                    new UiNode(UiKind.Box) { Key = "li-2", Text = "• You can edit your answers until you press the submit button." },
-                    new UiNode(UiKind.Box) { Key = "li-3", Text = "• Press SUBMIT when you are done." }),
-                new UiNode(UiKind.NoticeBox) { Key = "notice", Color = "info", TextAlign = "center", Text = "You will not be able to edit your answers after submitting." });
+                    new UiNode(UiKind.Box) { Key = "please", Text = Tx.please_answer_the_following_questions.Text },
+                    new UiNode(UiKind.Box) { Key = "li-1", Text = Tx.you_can_press_enter_key_or_the.Text },
+                    new UiNode(UiKind.Box) { Key = "li-2", Text = Tx.you_can_edit_your_answers_until_you.Text },
+                    new UiNode(UiKind.Box) { Key = "li-3", Text = Tx.press_submit_when_you_are_done.Text }),
+                new UiNode(UiKind.NoticeBox) { Key = "notice", Color = "info", TextAlign = "center", Text = Tx.you_will_not_be_able_to_edit.Text });
         }
         foreach (UiValue question in questions)
             questionnaire.With(QuestionArea(c, question, isAdmin, readOnly));
@@ -88,9 +89,9 @@ public static class Interview
     // tg: Interview.tsx:153  RenderedStatus
     private static UiNode RenderedStatus(string status, string queuePos) => status switch
     {
-        Approved => new UiNode(UiKind.NoticeBox) { Key = "status", Color = "good", Text = "This interview was approved." },
-        Denied => new UiNode(UiKind.NoticeBox) { Key = "status", Color = "bad", Text = "This interview was denied." },
-        _ => new UiNode(UiKind.NoticeBox) { Key = "status", Color = "info", Text = "Your answers have been submitted. You are position " + queuePos + " in queue." },
+        Approved => new UiNode(UiKind.NoticeBox) { Key = "status", Color = "good", Text = Tx.this_interview_was_approved.Text },
+        Denied => new UiNode(UiKind.NoticeBox) { Key = "status", Color = "bad", Text = Tx.this_interview_was_denied.Text },
+        _ => new UiNode(UiKind.NoticeBox) { Key = "status", Color = "info", Text = Loc.T(Tx.your_answers_have_been_submitted_you_are, queuePos) },
     };
 
     // tg: Interview.tsx:175  QuestionArea: the answer typed is the window's own until saved
@@ -110,22 +111,22 @@ public static class Interview
 
         var section = new UiNode(UiKind.Section)
         {
-            Key = "question:" + qidx, Title = "Question " + qidx,
+            Key = "question:" + qidx, Title = Loc.T(Tx.question, qidx),
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "save:" + qidx, Disabled = !saveAvailable, Icon = isSaved ? "check" : "save", Text = isSaved ? "Saved" : "Save",
+                Key = "save:" + qidx, Disabled = !saveAvailable, Icon = isSaved ? "check" : "save", Text = isSaved ? Tx.saved.Text : Tx.save.Text,
                 OnClick = SaveResponse,
             },
         };
         section.With(new UiNode(UiKind.Box) { Key = "text:" + qidx, Wrap = true, Text = LinkifyText(question.Str("question")) });
         if (readOnly || isAdmin)
-            section.With(new UiNode(UiKind.Box) { Key = "quote:" + qidx, Color = "label", Wrap = true, Text = string.IsNullOrEmpty(response) ? "No response." : response });
+            section.With(new UiNode(UiKind.Box) { Key = "quote:" + qidx, Color = "label", Wrap = true, Text = string.IsNullOrEmpty(response) ? Tx.no_response.Text : response });
         else
         {
             section.With(new UiNode(UiKind.TextArea)
             {
                 Key = "input:" + qidx, Fluid = true, Height = "120px", Wrap = true, MaxLength = 500,
-                Tooltip = "Write your response here, max of 500 characters. Press enter to submit.",
+                Tooltip = Tx.write_your_response_here_max_of_500.Text,
                 TextValue = userInput ?? "",
                 OnInput = v => c.SetState(key, v),
                 OnEnter = SaveResponse,

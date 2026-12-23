@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_SeedTable;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces.Common;
 
@@ -33,23 +34,23 @@ public static class SeedTable
             {
                 Key = "searchInput",
                 AutoFocus = true,
-                Tooltip = "Search...",
+                Tooltip = Tx.search.Text,
                 TextValue = searchText,
                 Fluid = true,
                 OnInput = value => c.SetState("searchText", value),
             }),
             new UiNode(UiKind.TableCell) { Key = "spacer1" },
             new UiNode(UiKind.TableCell) { Key = "spacer2" },
-            SortCell(c, "potency", "PTN", "Potency: Determines product mass, reagent volume and strength of effects."),
-            SortCell(c, "yield", "YLD", "Yield: The number of products gathered in a single harvest."),
-            SortCell(c, "instability", "INS", "Instability: The likelihood of the plant to randomize stats or mutate. Affects quality of resulting food & drinks."),
-            SortCell(c, "endurance", "END", "Endurance: The health pool of the plant that delays death. Improves quality of resulting food & drinks."),
-            SortCell(c, "lifespan", "LFS", "Lifespan: The age at which the plant starts decaying. Improves quality of resulting food & drinks."),
-            SortCell(c, "maturation", "MTR", "Maturation: The age required for the first harvest."),
-            SortCell(c, "production", "PRD", "Production: The period of product regrowth."),
+            SortCell(c, "potency", Tx.ptn.Text, Tx.potency_determines_product_mass_reagent.Text),
+            SortCell(c, "yield", Tx.yld.Text, Tx.yield_the_number_of_products_gathered_in.Text),
+            SortCell(c, "instability", Tx.ins.Text, Tx.instability_the_likelihood_of_the_plant.Text),
+            SortCell(c, "endurance", Tx.end.Text, Tx.endurance_the_health_pool_of_the_plant.Text),
+            SortCell(c, "lifespan", Tx.lfs.Text, Tx.lifespan_the_age_at_which_the_plant.Text),
+            SortCell(c, "maturation", Tx.mtr.Text, Tx.maturation_the_age_required_for_the_firs.Text),
+            SortCell(c, "production", Tx.prd.Text, Tx.production_the_period_of_product_regrowt.Text),
             new UiNode(UiKind.TableCell) { Key = "reset", TextAlign = "right" }.With(
                 sortField != "name"
-                    ? new[] { new UiNode(UiKind.Button) { Key = "resetSort", Icon = "refresh", Tooltip = "Reset sorting", OnClick = () => c.SetState("sortField", "name") } }
+                    ? new[] { new UiNode(UiKind.Button) { Key = "resetSort", Icon = "refresh", Tooltip = Tx.reset_sorting.Text, OnClick = () => c.SetState("sortField", "name") } }
                     : Array.Empty<UiNode>()));
         table.With(header);
 
@@ -67,13 +68,13 @@ public static class SeedTable
             }
             IReadOnlyList<UiValue> mutatelist = item.Arr("mutatelist");
             if (mutatelist.Count > 0)
-                icons.Add(new UiNode(UiKind.Icon) { Key = key + ":dna", Icon = "dna", Tooltip = "Mutates into: " + string.Join(", ", mutatelist.Select(m => m.AsStr())) });
+                icons.Add(new UiNode(UiKind.Icon) { Key = key + ":dna", Icon = "dna", Tooltip = Loc.T(Tx.mutates_into, string.Join(", ", mutatelist.Select(m => m.AsStr()))) });
             if (item.Arr("reagents").Count > 0)
                 icons.Add(new UiNode(UiKind.Floating) { Key = key + ":reagents", Content = () => ReagentTooltip(item) }.With(new UiNode(UiKind.Icon) { Icon = "blender" }));
             if (item.Str("juice_name").Length > 0)
-                icons.Add(new UiNode(UiKind.Icon) { Key = key + ":juice", Icon = "glass-water", Tooltip = "Juicing result: " + item.Str("juice_name") });
+                icons.Add(new UiNode(UiKind.Icon) { Key = key + ":juice", Icon = "glass-water", Tooltip = Loc.T(Tx.juicing_result, item.Str("juice_name")) });
             if (item.Str("distill_reagent").Length > 0)
-                icons.Add(new UiNode(UiKind.Icon) { Key = key + ":distill", Icon = "wine-bottle", Tooltip = "Ferments into: " + item.Str("distill_reagent") });
+                icons.Add(new UiNode(UiKind.Icon) { Key = key + ":distill", Icon = "wine-bottle", Tooltip = Loc.T(Tx.ferments_into, item.Str("distill_reagent")) });
 
             table.With(new UiNode(UiKind.TableRow) { Key = "seed:" + key }.With(
                 // tg: SeedTable.tsx:180  <DmIcon icon={item.icon} icon_state={item.icon_state} width="32px" height="32px" />
@@ -93,7 +94,7 @@ public static class SeedTable
         var section = new UiNode(UiKind.Section) { Key = "seedtable" }.With(table);
         // tg: SeedTable.tsx:276
         if (seeds_sorted.Count == 0)
-            section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No seeds found." });
+            section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_seeds_found.Text });
         return section;
     }
 
@@ -135,7 +136,7 @@ public static class SeedTable
             reagent_volumes.Add(Math.Max(Math.Round(volume_units * (potency / 100) * (reagent.Num("rate") / Math.Max(1, rate_total)) * volume_mod, MidpointRounding.AwayFromZero), 1));
         }
         var table = new UiNode(UiKind.Table) { Key = "reagentTooltip" }.With(
-            new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(new UiNode(UiKind.TableCell) { Text = "Reagents on grind:" }));
+            new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.reagents_on_grind.Text }));
         for (int i = 0; i < reagents.Count; i++)
         {
             table.With(new UiNode(UiKind.TableRow) { Key = "r" + i }.With(
@@ -145,16 +146,16 @@ public static class SeedTable
         }
         table.With(
             new UiNode(UiKind.TableRow) { Key = "total", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Text = "Total" },
+                new UiNode(UiKind.TableCell) { Text = Tx.total.Text },
                 new UiNode(UiKind.TableCell) { TextAlign = "right", Text = TguiFormat.JsNumber(Math.Round(reagent_volumes.Sum(), MidpointRounding.AwayFromZero)) + "u" },
                 new UiNode(UiKind.TableCell) { TextAlign = "right", Text = TguiFormat.JsNumber(Math.Round(rate_total * 100, MidpointRounding.AwayFromZero)) + "%" }),
             new UiNode(UiKind.TableRow) { Key = "capacity", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Text = "Capacity" },
+                new UiNode(UiKind.TableCell) { Text = Tx.capacity.Text },
                 new UiNode(UiKind.TableCell) { TextAlign = "right", Text = TguiFormat.JsNumber(volume_units) + "u" },
                 new UiNode(UiKind.TableCell)));
         if (grind_results.Count > 0)
         {
-            table.With(new UiNode(UiKind.TableRow) { Key = "grindHead", Bold = true }.With(new UiNode(UiKind.TableCell) { Text = "Nutriments turn into:" }));
+            table.With(new UiNode(UiKind.TableRow) { Key = "grindHead", Bold = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.nutriments_turn_into.Text }));
             for (int i = 0; i < grind_results.Count; i++)
                 table.With(new UiNode(UiKind.TableRow) { Key = "g" + i }.With(new UiNode(UiKind.TableCell) { Text = grind_results[i].AsStr() }));
         }
@@ -171,12 +172,12 @@ public static class SeedTable
         {
             var table = new UiNode(UiKind.Table) { Key = "traitTooltip" };
             if (grafting)
-                table.With(new UiNode(UiKind.TableRow) { Key = "graft" }.With(new UiNode(UiKind.TableCell) { Text = "Graft gains the following trait:" }));
+                table.With(new UiNode(UiKind.TableRow) { Key = "graft" }.With(new UiNode(UiKind.TableCell) { Text = Tx.graft_gains_the_following_trait.Text }));
             table.With(new UiNode(UiKind.TableRow) { Key = "name", Bold = true }.With(new UiNode(UiKind.TableCell).With(
                 new UiNode(UiKind.Icon) { Icon = trait.Str("icon") },
                 new UiNode(UiKind.Box) { Text = trait.Str("name") })));
             if (removable)
-                table.With(new UiNode(UiKind.TableRow) { Key = "removable" }.With(new UiNode(UiKind.TableCell) { Text = "Removable trait." }));
+                table.With(new UiNode(UiKind.TableRow) { Key = "removable" }.With(new UiNode(UiKind.TableCell) { Text = Tx.removable_trait.Text }));
             if (trait.Str("description").Length > 0)
                 table.With(new UiNode(UiKind.TableRow) { Key = "desc" }.With(new UiNode(UiKind.TableCell) { Text = trait.Str("description") }));
             return table;

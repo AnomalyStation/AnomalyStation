@@ -1,0 +1,10 @@
+voice-changer-settings = Voice changer settings
+power = Power
+on = On
+off = Off
+accent = Accent
+verb = Verb
+volume = Volume
+loudmode-on = Loudmode on
+loudmode-off = Loudmode Off
+fake-name = Fake name

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ApcControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,14 +23,14 @@ public static class ApcControl
     public static UiNode Render(TguiContext c)
     {
         bool authenticated = c.Data.Truthy("authenticated");
-        return c.Window(550, 500, "APC Controller", authenticated ? LoggedIn(c) : LoggedOut(c));
+        return c.Window(550, 500, Tx.apc_controller.Text, authenticated ? LoggedIn(c) : LoggedOut(c));
     }
 
     // tg: ApcControl.tsx:65
     private static UiNode LoggedOut(TguiContext c)
     {
         bool emagged = c.Data.Truthy("emagged");
-        string text = emagged ? "Open" : "Log In";
+        string text = emagged ? Tx.open.Text : Tx.log_in.Text;
 
         return new UiNode(UiKind.Section) { Key = "loggedout", Fill = true }.With(
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
@@ -37,20 +38,19 @@ public static class ApcControl
                     new UiNode(UiKind.Stack) { Fill = true, Vertical = true, Justify = "center", Align = "center" }.With(
                         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Key = "bolt", Icon = "bolt-lightning", Color = "yellow", Size = 8 }),
                         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "version", Bold = true, Text = "Zeus™ Controller Version 0.19" }),
-                        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "copyright", Color = "label", Text = "Copyright 2526 Nanotrasen" }))),
+                        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "copyright", Color = "label", Text = Tx.copyright_2526_nanotrasen.Text }))),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box)
                 {
                     Key = "disclaimer",
                     Color = "#2a2a2a",
                     Wrap = true,
-                    Text = "Nanotrasen and its affiliates do not endorse this product. Risk of serious bodily injury or death is inherent in the use "
-                        + "of any device that generates electricity. Nanotrasen is not responsible for any damages caused by the use of this product.",
+                    Text = Tx.nanotrasen_and_its_affiliates_do_not_end.Text,
                 }),
                 new UiNode(UiKind.StackItem).With(
                     // tg: ApcControl.tsx:90  <NoticeBox style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     new UiNode(UiKind.NoticeBox) { Key = "notice" }.With(
                         new UiNode(UiKind.Stack) { Justify = "space-between", Align = "center" }.With(
-                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "Authorized personnel only." }),
+                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.authorized_personnel_only.Text }),
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                             {
                                 Key = "login",
@@ -72,7 +72,7 @@ public static class ApcControl
                 new UiNode(UiKind.Tab)
                 {
                     Key = "tab:apcs",
-                    Text = "APC Control Panel",
+                    Text = Tx.apc_control_panel.Text,
                     Selected = tabIndex == ControlPanelScreen,
                     OnClick = () =>
                     {
@@ -83,7 +83,7 @@ public static class ApcControl
                 new UiNode(UiKind.Tab)
                 {
                     Key = "tab:logs",
-                    Text = "Log View Panel",
+                    Text = Tx.log_view_panel.Text,
                     Selected = tabIndex == LogViewScreen,
                     OnClick = () =>
                     {
@@ -93,7 +93,7 @@ public static class ApcControl
                 })));
         // tg: ApcControl.tsx:146  <Dimmer fontSize="32px"><Icon name="cog" spin />{' Resetting...'}</Dimmer>
         if (restoring)
-            stack.With(new UiNode(UiKind.Modal) { Key = "restoring" }.With(new UiNode(UiKind.Box) { Key = "resetting", Icon = "cog", FontSize = "32px", Text = " Resetting..." }));
+            stack.With(new UiNode(UiKind.Modal) { Key = "restoring" }.With(new UiNode(UiKind.Box) { Key = "resetting", Icon = "cog", FontSize = "32px", Text = Tx.resetting.Text }));
 
         var body = new UiNode(UiKind.StackItem) { Grow = 1 };
         if (tabIndex == ControlPanelScreen)
@@ -127,17 +127,17 @@ public static class ApcControl
         if (emagged)
         {
             right.With(
-                new UiNode(UiKind.Button) { Key = "toggle-logs", Color = logging ? "bad" : "good", Text = logging ? "Stop Logging" : "Restore Logging", OnClick = () => c.Act("toggle-logs") },
-                new UiNode(UiKind.Button) { Key = "restore", Text = "Reset Console", OnClick = () => c.Act("restore-console") });
+                new UiNode(UiKind.Button) { Key = "toggle-logs", Color = logging ? "bad" : "good", Text = logging ? Tx.stop_logging.Text : Tx.restore_logging.Text, OnClick = () => c.Act("toggle-logs") },
+                new UiNode(UiKind.Button) { Key = "restore", Text = Tx.reset_console.Text, OnClick = () => c.Act("restore-console") });
         }
-        right.With(new UiNode(UiKind.Button) { Key = "logout", Icon = "sign-out-alt", Color = "bad", Text = "Log Out", OnClick = () => c.Act("log-out") });
+        right.With(new UiNode(UiKind.Button) { Key = "logout", Icon = "sign-out-alt", Color = "bad", Text = Tx.log_out.Text, OnClick = () => c.Act("log-out") });
 
         return new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
             new UiNode(UiKind.StackItem).With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "Sort by:" },
-                SortBox("name", "Name"),
-                SortBox("charge", "Charge"),
-                SortBox("draw", "Draw")),
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.sort_by.Text },
+                SortBox("name", Tx.name.Text),
+                SortBox("charge", Tx.charge.Text),
+                SortBox("draw", Tx.draw.Text)),
             new UiNode(UiKind.StackItem),
             right);
     }
@@ -168,13 +168,13 @@ public static class ApcControl
 
         var table = new UiNode(UiKind.Table) { Key = "apcs" }.With(
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "On/Off" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Area" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Charge" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Draw", TextAlign = "right" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Eqp" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Lgt" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Env" }));
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.on_off.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.area.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.charge.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.draw.Text, TextAlign = "right" },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.eqp.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.lgt.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.env.Text }));
         foreach (Apc apc in sorted)
         {
             table.With(new UiNode(UiKind.TableRow) { Key = "apc:" + apc.Id, Candystripe = true }.With(

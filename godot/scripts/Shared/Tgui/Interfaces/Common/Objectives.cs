@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_Objectives;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,7 +15,7 @@ public static class Objectives
     {
         var lines = new UiNode(UiKind.StackItem) { Key = key + ":list" };
         if (objectives.Count == 0)
-            lines.With(new UiNode(UiKind.Box) { Key = key + ":none", Text = "None!" });
+            lines.With(new UiNode(UiKind.Box) { Key = key + ":none", Text = Tx.none.Text });
         else
         {
             foreach (UiValue objective in objectives)
@@ -29,7 +30,7 @@ public static class Objectives
         var stack = new UiNode(UiKind.Stack) { Key = key, Fill = fill, Vertical = true }.With(
             // tg: Objectives.tsx:52  <Stack.Item bold>{titleMessage || `Your current objectives`}:</Stack.Item>
             new UiNode(UiKind.StackItem) { Key = key + ":title" }.With(
-                new UiNode(UiKind.Box) { Bold = true, Wrap = true, Text = (string.IsNullOrEmpty(titleMessage) ? "Your current objectives" : titleMessage) + ":" }),
+                new UiNode(UiKind.Box) { Bold = true, Wrap = true, Text = (string.IsNullOrEmpty(titleMessage) ? Tx.your_current_objectives.Text : titleMessage) + ":" }),
             lines);
         if (objectiveFollowup != null)
             stack.With(new UiNode(UiKind.StackItem) { Key = key + ":followup" }.With(objectiveFollowup));

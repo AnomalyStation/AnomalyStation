@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ScannerGate;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -10,10 +11,10 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class ScannerGate
 {
     // tg: ScannerGate.jsx:6
-    private static readonly string[] DiseaseThresholds = { "Positive", "Harmless", "Minor", "Medium", "Harmful", "Dangerous", "BIOHAZARD" };
+    private static readonly string[] DiseaseThresholds = { Tx.positive.Text, Tx.harmless.Text, Tx.minor.Text, Tx.medium.Text, Tx.harmful.Text, Tx.dangerous.Text, Tx.biohazard.Text };
 
     // tg: ScannerGate.jsx:16
-    private static readonly (string Name, double Value)[] TargetNutrition = { ("Starving", 150), ("Obese", 600) };
+    private static readonly (string Name, double Value)[] TargetNutrition = { (Tx.starving.Text, 150), (Tx.obese.Text, 600) };
 
     // tg: ScannerGate.jsx:27
     public static UiNode Render(TguiContext c)
@@ -29,8 +30,8 @@ public static class ScannerGate
     // tg: ScannerGate.jsx:42  SCANNER_GATE_ROUTES
     private static string Title(string mode) => mode switch
     {
-        "Wanted" or "Guns" or "Mindshield" or "Disease" or "Species" or "Nutrition" => "Scanner Mode: " + mode,
-        _ => "Scanner Mode: Off",
+        "Wanted" or "Guns" or "Mindshield" or "Disease" or "Species" or "Nutrition" => Loc.T(Tx.scanner_mode, mode),
+        _ => Tx.scanner_mode_off.Text,
     };
 
     // tg: ScannerGate.jsx:73
@@ -39,9 +40,9 @@ public static class ScannerGate
         string mode = data.Str("scan_mode");
         UiNode body = mode switch
         {
-            "Wanted" => Described(c, data, "warrants", "any warrants for their arrest."),
-            "Guns" => Described(c, data, "guns", "any guns."),
-            "Mindshield" => Described(c, data, "mindshield", "a mindshield."),
+            "Wanted" => Described(c, data, "warrants", Tx.any_warrants_for_their_arrest.Text),
+            "Guns" => Described(c, data, "guns", Tx.any_guns.Text),
+            "Mindshield" => Described(c, data, "mindshield", Tx.a_mindshield.Text),
             "Disease" => Disease(c, data),
             "Species" => Species(c, data),
             "Nutrition" => Nutrition(c, data),
@@ -62,9 +63,9 @@ public static class ScannerGate
     {
         UiNode ModeButton(string mode) => new UiNode(UiKind.Button) { Key = "mode:" + mode, Text = mode, OnClick = () => c.Act("set_mode", ("new_mode", mode)) };
         return new UiNode(UiKind.Box).With(
-            new UiNode(UiKind.Box) { Key = "hint", Text = "Select a scanning mode below." },
+            new UiNode(UiKind.Box) { Key = "hint", Text = Tx.select_a_scanning_mode_below.Text },
             new UiNode(UiKind.Box) { Key = "modes" }.With(
-                ModeButton("Wanted"), ModeButton("Guns"), ModeButton("Mindshield"), ModeButton("Disease"), ModeButton("Species"), ModeButton("Nutrition")));
+                ModeButton(Tx.wanted.Text), ModeButton(Tx.guns.Text), ModeButton(Tx.mindshield.Text), ModeButton(Tx.disease.Text), ModeButton(Tx.species.Text), ModeButton(Tx.nutrition.Text)));
     }
 
     // tg: ScannerGate.jsx:131, :146, :161
@@ -72,7 +73,7 @@ public static class ScannerGate
     {
         bool reverse = data.Truthy("reverse");
         return new UiNode(UiKind.Box).With(
-            new UiNode(UiKind.Box) { Key = "trigger:" + key, Text = "Trigger if the person scanned " + (reverse ? "does not have" : "has") + " " + what },
+            new UiNode(UiKind.Box) { Key = "trigger:" + key, Text = Loc.T(Tx.trigger_if_the_person_scanned, reverse ? Tx.does_not_have.Text : "has", what) },
             Mode(c, data));
     }
 
@@ -82,7 +83,7 @@ public static class ScannerGate
         bool reverse = data.Truthy("reverse");
         string threshold = data.Str("disease_threshold");
         return new UiNode(UiKind.Box).With(
-            new UiNode(UiKind.Box) { Key = "trigger:disease", Text = "Trigger if the person scanned " + (reverse ? "does not have" : "has") + " a disease equal or worse than " + threshold + "." },
+            new UiNode(UiKind.Box) { Key = "trigger:disease", Text = Loc.T(Tx.trigger_if_the_person_scanned_a_disease, reverse ? Tx.does_not_have.Text : "has", threshold) },
             new UiNode(UiKind.Box) { Key = "thresholds" }.With(DiseaseThresholds.Select(t => new UiNode(UiKind.Button)
             {
                 Key = "threshold:" + t,
@@ -104,8 +105,7 @@ public static class ScannerGate
             new UiNode(UiKind.Box)
             {
                 Key = "trigger:species",
-                Text = "Trigger if the person scanned is " + (reverse ? "not" : "") + " of the " + species?.Str("specie_name") + " species."
-                    + (data.Truthy("target_zombie") ? " All zombie types will be detected, including dormant zombies." : ""),
+                Text = Loc.T(Tx.trigger_if_the_person_scanned_is_of, reverse ? "not" : "", species?.Str("specie_name"), data.Truthy("target_zombie") ? Tx.all_zombie_types_will_be_detected_includ.Text : ""),
             },
             new UiNode(UiKind.Box) { Key = "species" }.With(available.Select(s => new UiNode(UiKind.Button)
             {
@@ -124,7 +124,7 @@ public static class ScannerGate
         double target = data.Num("target_nutrition");
         string name = TargetNutrition.FirstOrDefault(n => n.Value == target).Name;
         return new UiNode(UiKind.Box).With(
-            new UiNode(UiKind.Box) { Key = "trigger:nutrition", Text = "Trigger if the person scanned " + (reverse ? "does not have" : "has") + " the " + name + " nutrition level." },
+            new UiNode(UiKind.Box) { Key = "trigger:nutrition", Text = Loc.T(Tx.trigger_if_the_person_scanned_the_nutrit, reverse ? Tx.does_not_have.Text : "has", name) },
             new UiNode(UiKind.Box) { Key = "nutrition" }.With(TargetNutrition.Select(n => new UiNode(UiKind.Button)
             {
                 Key = "nutrition:" + n.Name,
@@ -140,10 +140,10 @@ public static class ScannerGate
     {
         bool reverse = data.Truthy("reverse");
         return new UiNode(UiKind.LabeledList) { Key = "scanning_mode" }.With(
-            new UiNode(UiKind.LabeledItem) { Label = "Scanning Mode" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Label = Tx.scanning_mode.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "toggle_reverse",
-                Text = reverse ? "Inverted" : "Default",
+                Text = reverse ? Tx.inverted.Text : Tx.@default.Text,
                 Icon = reverse ? "random" : "long-arrow-alt-right",
                 Color = reverse ? "bad" : "good",
                 OnClick = () => c.Act("toggle_reverse"),

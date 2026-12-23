@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosFaxBond;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,15 +16,15 @@ public static class NtosFaxBond
         IReadOnlyList<UiValue> faxes_info = c.Data.Arr("faxes_info");
         var content = new List<UiNode>
         {
-            new UiNode(UiKind.NoticeBox) { Text = "Scan any fax to be notified when it receives a message." },
+            new UiNode(UiKind.NoticeBox) { Text = Tx.scan_any_fax_to_be_notified_when.Text },
         };
         if (faxes_info.Count > 0)
         {
             var table = new UiNode(UiKind.Table).With(
                 new UiNode(UiKind.TableRow).With(
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "ID" },
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Name" },
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Location" },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.id.Text },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.name.Text },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.location.Text },
                     new UiNode(UiKind.TableCell)));
             foreach (UiValue fax in faxes_info)
             {
@@ -40,14 +41,14 @@ public static class NtosFaxBond
                             Fluid = true,
                             Icon = muted ? "bell-slash" : "bell",
                             Color = muted ? "red" : null,
-                            Tooltip = muted ? "Unmute Notifications" : "Mute Notifications",
+                            Tooltip = muted ? Tx.unmute_notifications.Text : Tx.mute_notifications.Text,
                             OnClick = () => c.Act("mute", ("id", id)),
                         }),
                         new UiNode(UiKind.StackItem).With(c.ButtonConfirm("unsubscribe:" + id, new UiNode(UiKind.Button)
                         {
                             Fluid = true,
                             Icon = "link-slash",
-                            Tooltip = "Unsubscribe",
+                            Tooltip = Tx.unsubscribe.Text,
                             OnClick = () => c.Act("unsubscribe", ("id", id)),
                         }))))));
             }

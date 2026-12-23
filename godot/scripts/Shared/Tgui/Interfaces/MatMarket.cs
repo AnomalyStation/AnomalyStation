@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MatMarket;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -35,18 +36,18 @@ public static class MatMarket
                 Key = "toggle",
                 Checkbox = orderingPrive,
                 Icon = orderingPrive ? "fa-regular fa-square" : "square-check",
-                Tooltip = "Place order from cargo budget.",
+                Tooltip = Tx.place_order_from_cargo_budget.Text,
                 Color = orderingPrive ? "transparent" : "green",
-                Text = orderingPrive ? "Order via Cargo Budget?" : "Ordering via Cargo Budget",
+                Text = orderingPrive ? Tx.order_via_cargo_budget.Text : Tx.ordering_via_cargo_budget.Text,
                 OnClick = () => c.Act("toggle_budget"),
             }
             : null;
-        content.With(new UiNode(UiKind.Section) { Key = "header", Title = "Materials for sale", Buttons = toggle }.With(
+        content.With(new UiNode(UiKind.Section) { Key = "header", Title = Tx.materials_for_sale.Text, Buttons = toggle }.With(
             new UiNode(UiKind.Section) { Key = "summary" }.With(new UiNode(UiKind.Stack) { Key = "summaryStack" }.With(
-                new UiNode(UiKind.StackItem) { Key = "balance", Width = "15%", Text = "Balance: " + TguiFormat.FormatMoney(creditBalance) + " cr." },
-                new UiNode(UiKind.StackItem) { Key = "order", Width = "15%", Text = "Order: " + TguiFormat.FormatMoney(orderBalance) + " cr." },
-                new UiNode(UiKind.StackItem) { Key = "update", Width = "20%", Color = updateTime > 150 ? "green" : "#ad7526", Text = TguiFormat.JsNumber(Math.Round(updateTime / 10, MidpointRounding.AwayFromZero)) + " seconds until next update" },
-                new UiNode(UiKind.StackItem) { Key = "clearItem" }.With(new UiNode(UiKind.Button) { Key = "clear", Icon = "times", Color = "transparent", Text = "Clear", OnClick = () => c.Act("clear") })))));
+                new UiNode(UiKind.StackItem) { Key = "balance", Width = "15%", Text = Loc.T(Tx.balance_cr, TguiFormat.FormatMoney(creditBalance)) },
+                new UiNode(UiKind.StackItem) { Key = "order", Width = "15%", Text = Loc.T(Tx.order_cr, TguiFormat.FormatMoney(orderBalance)) },
+                new UiNode(UiKind.StackItem) { Key = "update", Width = "20%", Color = updateTime > 150 ? "green" : "#ad7526", Text = Loc.T(Tx.seconds_until_next_update, TguiFormat.JsNumber(Math.Round(updateTime / 10, MidpointRounding.AwayFromZero))) },
+                new UiNode(UiKind.StackItem) { Key = "clearItem" }.With(new UiNode(UiKind.Button) { Key = "clear", Icon = "times", Color = "transparent", Text = Tx.clear.Text, OnClick = () => c.Act("clear") })))));
 
         int index = 0;
         foreach (UiValue material in data.Get("materials").Items.OrderBy(m => m.Num("rarity")))
@@ -62,17 +63,17 @@ public static class MatMarket
 
             var row = new UiNode(UiKind.Stack) { Key = "row" }.With(
                 new UiNode(UiKind.StackItem) { Key = "name", Color = string.IsNullOrEmpty(material.Str("color")) ? "white" : material.Str("color"), FontSize = "125%", Width = "15%", Text = title },
-                new UiNode(UiKind.StackItem) { Key = "elastic", Width = "10%", Color = elastic < 33 ? "red" : elastic < 66 ? "orange" : "green", Text = "Elasticity: " + TguiFormat.JsNumber(Math.Round(elastic, MidpointRounding.AwayFromZero)) + "%" },
-                new UiNode(UiKind.StackItem) { Key = "price", Width = "15%", Underline = true, Tooltip = RangeText(minThreshold, material.Num("max_threshold")), Text = "Trading at " + TguiFormat.FormatMoney(price) + " cr." });
+                new UiNode(UiKind.StackItem) { Key = "elastic", Width = "10%", Color = elastic < 33 ? "red" : elastic < 66 ? "orange" : "green", Text = Loc.T(Tx.elasticity, TguiFormat.JsNumber(Math.Round(elastic, MidpointRounding.AwayFromZero))) },
+                new UiNode(UiKind.StackItem) { Key = "price", Width = "15%", Underline = true, Tooltip = RangeText(minThreshold, material.Num("max_threshold")), Text = Loc.T(Tx.trading_at_cr, TguiFormat.FormatMoney(price)) });
             if (price < minThreshold)
-                row.With(new UiNode(UiKind.StackItem) { Key = "stock", Width = "33%", Color = "grey", Text = "Material price critical! Trading temporarily suspended." });
+                row.With(new UiNode(UiKind.StackItem) { Key = "stock", Width = "33%", Color = "grey", Text = Tx.material_price_critical_trading_temporar.Text });
             else
             {
                 row.With(new UiNode(UiKind.StackItem) { Key = "stock", Width = "33%" }.With(
-                    new UiNode(UiKind.Box) { Key = "trading", Color = quantity == 0 ? "grey" : "white", Text = (quantity != 0 ? TguiFormat.JsNumber(quantity) : "Zero") + " sheets of " + name + " trading." },
-                    new UiNode(UiKind.Box) { Key = "ordered", Bold = requested != 0, Color = requested > 0 ? "lightblue" : "white", Text = (requested != 0 ? TguiFormat.JsNumber(requested) : "Zero") + " sheets ordered." }));
+                    new UiNode(UiKind.Box) { Key = "trading", Color = quantity == 0 ? "grey" : "white", Text = Loc.T(Tx.sheets_of_trading, quantity != 0 ? TguiFormat.JsNumber(quantity) : Tx.zero.Text, name) },
+                    new UiNode(UiKind.Box) { Key = "ordered", Bold = requested != 0, Color = requested > 0 ? "lightblue" : "white", Text = Loc.T(Tx.sheets_ordered, requested != 0 ? TguiFormat.JsNumber(requested) : Tx.zero.Text) }));
             }
-            row.With(new UiNode(UiKind.StackItem) { Key = "trend", Width = "20%", Color = trend == "up" ? "green" : trend == "down" ? "red" : "white", Text = title + " is trending " + trend + "." });
+            row.With(new UiNode(UiKind.StackItem) { Key = "trend", Width = "20%", Color = trend == "up" ? "green" : trend == "down" ? "red" : "white", Text = Loc.T(Tx.is_trending, title, trend) });
 
             var buttons = new UiNode(UiKind.StackItem) { Key = "buttons" };
             foreach (int amount in Quantities)
@@ -83,7 +84,7 @@ public static class MatMarket
                     Key = "buy:" + qty,
                     Disabled = catastrophe || price < minThreshold || creditBalance - totalOrderCost < price * qty * multiplier || requested + qty > quantity,
                     Tooltip = TguiFormat.JsNumber(price * qty),
-                    Text = qty == 1 ? "Buy 1" : qty.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    Text = qty == 1 ? Tx.buy_1.Text : qty.ToString(System.Globalization.CultureInfo.InvariantCulture),
                     OnClick = () => c.Act("buy", ("quantity", qty), ("material", name)),
                 });
             }
@@ -92,25 +93,25 @@ public static class MatMarket
                 buttons)));
         }
 
-        content.With(new UiNode(UiKind.NoticeBox) { Key = "instructionsBox", Color = "info" }.With(new UiNode(UiKind.Collapsible) { Key = "instructions", Title = "Instructions", Color = "blue" }.With(
+        content.With(new UiNode(UiKind.NoticeBox) { Key = "instructionsBox", Color = "info" }.With(new UiNode(UiKind.Collapsible) { Key = "instructions", Title = Tx.instructions.Text, Color = "blue" }.With(
             new UiNode(UiKind.Box)
             {
                 Key = "text",
-                Text = "Buy orders for material sheets placed here will be ordered on the next cargo shipment.\n\nTo sell materials, please insert sheets or similar stacks of materials. All minerals sold on the market directly are subject to a scaling value decrease per material, but this will recover over time. To prevent market manipulation, all registered traders can buy a total of 10 full stacks of materials at a time.\n\nWhen selling materials, prices will be decreased based on the elastic modifier of the material, which will recover over time.\n\nAll new purchases will include the cost of the shipped crate, which may be recycled afterwards.",
+                Text = Tx.buy_orders_for_material_sheets_placed_he.Text,
             })));
         return c.Window(990, 615, null, content);
     }
 
     // tg: MatMarket.tsx:310
     private static UiNode MarketCrashModal() => new UiNode(UiKind.Modal) { Key = "crash", TextAlign = "center" }.With(
-        new UiNode(UiKind.Box) { Key = "l1", Text = "ATTENTION! THE MARKET HAS CRASHED" },
-        new UiNode(UiKind.Box) { Key = "l2", Text = "ALL MATERIALS ARE NOW WORTHLESS" },
-        new UiNode(UiKind.Box) { Key = "l3", Text = "TRADING CIRCUIT BREAKER HAS BEEN ENGAGED FOR ALL TRADERS" },
-        new UiNode(UiKind.Box) { Key = "l4", Bold = true, Text = "DO NOT PANIC, WE ARE FIXING THIS" });
+        new UiNode(UiKind.Box) { Key = "l1", Text = Tx.attention_the_market_has_crashed.Text },
+        new UiNode(UiKind.Box) { Key = "l2", Text = Tx.all_materials_are_now_worthless.Text },
+        new UiNode(UiKind.Box) { Key = "l3", Text = Tx.trading_circuit_breaker_has_been_engaged.Text },
+        new UiNode(UiKind.Box) { Key = "l4", Bold = true, Text = Tx.do_not_panic_we_are_fixing_this.Text });
 
     // tg: MatMarket.tsx:330  rangeText
     private static string RangeText(double minPrice, double maxPrice) =>
-        "This material can be bought and sold between " + TguiFormat.FormatMoney(minPrice) + " - " + TguiFormat.FormatMoney(maxPrice) + " cr.";
+        Loc.T(Tx.this_material_can_be_bought_and_sold, TguiFormat.FormatMoney(minPrice), TguiFormat.FormatMoney(maxPrice));
 
     // tgui-core's toTitleCase: each word capitalized
     private static string TitleCase(string text) => string.Join(' ', (text ?? "").Split(' ').Select(word => word.Length == 0 ? word : char.ToUpperInvariant(word[0]) + word[1..]));

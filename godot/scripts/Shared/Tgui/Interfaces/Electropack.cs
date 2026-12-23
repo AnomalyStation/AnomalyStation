@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Electropack;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,19 +20,19 @@ public static class Electropack
         return c.Window(260, 137, null,
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
                             Icon = power ? "power-off" : "times",
                             Selected = power,
-                            Text = power ? "On" : "Off",
+                            Text = power ? Tx.on.Text : Tx.off.Text,
                             OnClick = () => c.Act("power"),
                         }),
                     new UiNode(UiKind.LabeledItem)
                     {
-                        Label = "Frequency",
-                        Buttons = new UiNode(UiKind.Button) { Key = "resetfreq", Icon = "sync", Text = "Reset", OnClick = () => c.Act("reset", ("reset", "freq")) },
+                        Label = Tx.frequency.Text,
+                        Buttons = new UiNode(UiKind.Button) { Key = "resetfreq", Icon = "sync", Text = Tx.reset.Text, OnClick = () => c.Act("reset", ("reset", "freq")) },
                     }.With(
                         new UiNode(UiKind.NumberInput)
                         {
@@ -49,8 +50,8 @@ public static class Electropack
                         }),
                     new UiNode(UiKind.LabeledItem)
                     {
-                        Label = "Code",
-                        Buttons = new UiNode(UiKind.Button) { Key = "resetcode", Icon = "sync", Text = "Reset", OnClick = () => c.Act("reset", ("reset", "code")) },
+                        Label = Tx.code.Text,
+                        Buttons = new UiNode(UiKind.Button) { Key = "resetcode", Icon = "sync", Text = Tx.reset.Text, OnClick = () => c.Act("reset", ("reset", "code")) },
                     }.With(
                         new UiNode(UiKind.NumberInput)
                         {

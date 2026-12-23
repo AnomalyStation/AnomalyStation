@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MechpadConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -28,12 +29,12 @@ public static class MechpadConsole
                     OnCommit = value => c.Act("rename", ("name", value)),
                 }),
             new UiNode(UiKind.StackItem).With(
-                new UiNode(UiKind.Button) { Key = "remove", Icon = "times", Text = "Remove", Color = "bad", OnClick = () => c.Act("remove") }));
+                new UiNode(UiKind.Button) { Key = "remove", Icon = "times", Text = Tx.remove.Text, Color = "bad", OnClick = () => c.Act("remove") }));
         UiNode body = !connected
-            ? new UiNode(UiKind.Box) { Key = "no-pad", Color = "bad", TextAlign = "center", Text = "No Launch Pad Connected." }
+            ? new UiNode(UiKind.Box) { Key = "no-pad", Color = "bad", TextAlign = "center", Text = Tx.no_launch_pad_connected.Text }
             : new UiNode(UiKind.Button)
             {
-                Key = "launch", Fluid = true, Icon = "upload", Disabled = !padActive, Text = mechonly ? "Launch (Mech Only)" : "Launch",
+                Key = "launch", Fluid = true, Icon = "upload", Disabled = !padActive, Text = mechonly ? Tx.launch_mech_only.Text : Tx.launch.Text,
                 Color = mechonly ? "default" : "good", TextAlign = "center", OnClick = () => c.Act("launch"),
             };
         return new UiNode(UiKind.Section) { Key = "control" }.With(header, body);
@@ -47,7 +48,7 @@ public static class MechpadConsole
         double selectedId = data.Num("selected_id");
         UiNode content;
         if (mechpads.Count == 0)
-            content = new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No Pads Connected" };
+            content = new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_pads_connected.Text };
         else
         {
             var padList = new UiNode(UiKind.StackItem) { Key = "pads", Width = "140px" };
@@ -66,7 +67,7 @@ public static class MechpadConsole
                     padList,
                     new UiNode(UiKind.StackItem) { Key = "divider" }.With(new UiNode(UiKind.Divider) { Key = "div", Vertical = true }),
                     new UiNode(UiKind.StackItem) { Key = "selected", Grow = 1 }.With(
-                        selectedId != 0 ? MechpadControl(c) : new UiNode(UiKind.Box) { Key = "select", Text = "Please select a pad" })));
+                        selectedId != 0 ? MechpadControl(c) : new UiNode(UiKind.Box) { Key = "select", Text = Tx.please_select_a_pad.Text })));
         }
         return c.Window(475, 130, c.ConfigTitle, content);
     }

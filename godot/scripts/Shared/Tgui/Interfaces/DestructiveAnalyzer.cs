@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DestructiveAnalyzer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,35 +24,35 @@ public static class DestructiveAnalyzer
         // tg: DestructiveAnalyzer.tsx:34
         if (!serverConnected)
         {
-            return c.Window(400, 260, "Destructive Analyzer",
-                new UiNode(UiKind.NoticeBox) { Key = "server", TextAlign = "center", Color = "danger", Text = "Not connected to a server. Please sync one using a multitool." });
+            return c.Window(400, 260, Tx.destructive_analyzer.Text,
+                new UiNode(UiKind.NoticeBox) { Key = "server", TextAlign = "center", Color = "danger", Text = Tx.not_connected_to_a_server_please_sync.Text });
         }
         // tg: DestructiveAnalyzer.tsx:45
         if (string.IsNullOrEmpty(loadedItem))
         {
-            return c.Window(400, 260, "Destructive Analyzer",
-                new UiNode(UiKind.NoticeBox) { Key = "empty", TextAlign = "center", Color = "danger", Text = "No item loaded!\nPut any item inside to see what it's capable of!" });
+            return c.Window(400, 260, Tx.destructive_analyzer.Text,
+                new UiNode(UiKind.NoticeBox) { Key = "empty", TextAlign = "center", Color = "danger", Text = Tx.no_item_loaded_put_any_item_inside.Text });
         }
 
         // tg: DestructiveAnalyzer.tsx:77
-        var methods = new UiNode(UiKind.Section) { Key = "methods", Title = "Deconstruction Methods" };
+        var methods = new UiNode(UiKind.Section) { Key = "methods", Title = Tx.deconstruction_methods.Text };
         if (!indestructible)
-            methods.With(new UiNode(UiKind.NoticeBox) { Key = "indestructible", TextAlign = "center", Color = "danger", Text = "This item can't be deconstructed!" });
+            methods.With(new UiNode(UiKind.NoticeBox) { Key = "indestructible", TextAlign = "center", Color = "danger", Text = Tx.this_item_cant_be_deconstructed.Text });
         if (indestructible)
         {
             if (!string.IsNullOrEmpty(recoverablePoints))
             {
                 methods.With(
-                    new UiNode(UiKind.Box) { Key = "points-title", FontSize = "14px", Text = "Research points from deconstruction" },
+                    new UiNode(UiKind.Box) { Key = "points-title", FontSize = "14px", Text = Tx.research_points_from_deconstruction.Text },
                     new UiNode(UiKind.Box) { Key = "points", Text = recoverablePoints });
             }
             methods.With(c.ButtonConfirm("deconstruct", new UiNode(UiKind.Button)
             {
                 Icon = "hammer",
                 Tooltip = alreadyDeconstructed
-                    ? "This item item has already been deconstructed, and will not give any additional information."
-                    : "Destroys the object currently residing in the machine.",
-                Text = "Deconstruct",
+                    ? Tx.this_item_item_has_already_been_deconstr.Text
+                    : Tx.destroys_the_object_currently_residing_i.Text,
+                Text = Tx.deconstruct.Text,
                 OnClick = () => c.Act("deconstruct"),
             }));
         }
@@ -64,19 +65,19 @@ public static class DestructiveAnalyzer
             {
                 Icon = "cash-register",
                 Disabled = !nodeHidden,
-                Tooltip = nodeHidden ? "Deconstruct this to research the selected node." : "This node has already been researched.",
+                Tooltip = nodeHidden ? Tx.deconstruct_this_to_research_the_selecte.Text : Tx.this_node_has_already_been_researched.Text,
                 Text = node.Str("node_name"),
                 OnClick = () => c.Act("deconstruct", ("deconstruct_path", nodePath)),
             })));
         }
 
         // tg: DestructiveAnalyzer.tsx:58  <Window width={400} height={260} title="Destructive Analyzer"> <Window.Content scrollable>
-        return c.Window(400, 260, "Destructive Analyzer",
+        return c.Window(400, 260, Tx.destructive_analyzer.Text,
             new UiNode(UiKind.Section)
             {
                 Key = "item",
                 Title = loadedItem,
-                Buttons = new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Tooltip = "Ejects the item currently inside the machine.", OnClick = () => c.Act("eject_item") },
+                Buttons = new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Tooltip = Tx.ejects_the_item_currently_inside_the_mac.Text, OnClick = () => c.Act("eject_item") },
             }.With(
                 // tg: DestructiveAnalyzer.tsx:70  <Image src={`data:image/jpeg;base64,${item_icon}`} height="64px" width="64px" />
                 itemIcon is { IsNull: false }

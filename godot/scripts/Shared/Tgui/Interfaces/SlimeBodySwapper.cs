@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SlimeBodySwapper;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,9 +21,9 @@ public static class SlimeBodySwapper
     // tg: SlimeBodySwapper.jsx:14
     private static string OccupiedText(string occupied) => occupied switch
     {
-        "owner" => "You Are Here",
-        "stranger" => "Occupied",
-        "available" => "Swap",
+        "owner" => Tx.you_are_here.Text,
+        "stranger" => Tx.occupied.Text,
+        "available" => Tx.swap.Text,
         _ => null,
     };
 
@@ -43,11 +44,11 @@ public static class SlimeBodySwapper
             },
         }.With(
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status", Bold = true, Color = StatusColor(body.Str("status")) }
+                new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text, Bold = true, Color = StatusColor(body.Str("status")) }
                     .With(new UiNode(UiKind.Box) { Text = body.Str("status") }),
-                new UiNode(UiKind.LabeledItem) { Key = "jelly", Label = "Jelly" }
+                new UiNode(UiKind.LabeledItem) { Key = "jelly", Label = Tx.jelly.Text }
                     .With(new UiNode(UiKind.Box) { Text = TguiFormat.ToFixed(body.Num("exoticblood"), 0) }),
-                new UiNode(UiKind.LabeledItem) { Key = "location", Label = "Location" }
+                new UiNode(UiKind.LabeledItem) { Key = "location", Label = Tx.location.Text }
                     .With(new UiNode(UiKind.Box) { Text = body.Str("area") })));
 
     // tg: SlimeBodySwapper.jsx:52

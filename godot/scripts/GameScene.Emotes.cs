@@ -2,6 +2,7 @@ using Godot;
 using Anomaly.Client.Hud;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_GameScene_Emotes;
 
 namespace Anomaly.Client;
 
@@ -50,7 +51,7 @@ public partial class GameScene
         else
         {
             _wheelChannels = channels ? _chatInput.Choices() : null;
-            _emoteRadial.Title = channels ? "Chat channel" : "Emote";
+            _emoteRadial.Title = channels ? Tx.chat_channel.Text : Tx.emote.Text;
             _emoteWheel.Press(App.NowSeconds, channels ? EmoteWheel.Channels(_wheelChannels) : null);
         }
         GetViewport().SetInputAsHandled();

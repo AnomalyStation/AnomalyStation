@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AdventureBrowser;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,18 +17,18 @@ public static class AdventureBrowser
         string feedback = data.Str("feedback_message");
         UiNode shown = data.Truthy("play_mode") ? DebugPlayer(c) : AdventureList(c);
         return string.IsNullOrEmpty(feedback)
-            ? c.Window(600, 400, "Adventure Overview", shown)
-            : c.Window(600, 400, "Adventure Overview", new UiNode(UiKind.NoticeBox) { Key = "feedback", Text = feedback }, shown);
+            ? c.Window(600, 400, Tx.adventure_overview.Text, shown)
+            : c.Window(600, 400, Tx.adventure_overview.Text, new UiNode(UiKind.NoticeBox) { Key = "feedback", Text = feedback }, shown);
     }
 
     // tg: AdventureBrowser.tsx:28
     private static UiNode AdventureList(TguiContext c)
     {
         var table = new UiNode(UiKind.Table) { Key = "adventures" }.With(new UiNode(UiKind.TableRow) { Key = "header" }.With(
-            new UiNode(UiKind.TableCell) { Key = "filename", Color = "label", Text = "Filename" },
-            new UiNode(UiKind.TableCell) { Key = "title", Color = "label", Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "author", Color = "label", Text = "Author" },
-            new UiNode(UiKind.TableCell) { Key = "playtest", Color = "label", Text = "Playtest" }));
+            new UiNode(UiKind.TableCell) { Key = "filename", Color = "label", Text = Tx.filename.Text },
+            new UiNode(UiKind.TableCell) { Key = "title", Color = "label", Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "author", Color = "label", Text = Tx.author.Text },
+            new UiNode(UiKind.TableCell) { Key = "playtest", Color = "label", Text = Tx.playtest.Text }));
         foreach (UiValue adventure in c.Data.Arr("adventures"))
         {
             string reference = adventure.Str("ref");
@@ -36,7 +37,7 @@ public static class AdventureBrowser
                 new UiNode(UiKind.TableCell) { Key = "title", Text = adventure.Str("name") },
                 new UiNode(UiKind.TableCell) { Key = "author", Text = adventure.Str("uploader") },
                 new UiNode(UiKind.TableCell) { Key = "playtest" }.With(
-                    new UiNode(UiKind.Button) { Key = "play", Color = "good", Text = "Play", OnClick = () => c.Act("play", ("ref", reference)) })));
+                    new UiNode(UiKind.Button) { Key = "play", Color = "good", Text = Tx.play.Text, OnClick = () => c.Act("play", ("ref", reference)) })));
         }
         return table;
     }
@@ -49,10 +50,10 @@ public static class AdventureBrowser
         return new UiNode(UiKind.Section)
         {
             Key = "playtest",
-            Title = "Playtest",
-            Buttons = new UiNode(UiKind.Button) { Key = "end", Text = "End Playtest", OnClick = () => c.Act("end_play") },
+            Title = Tx.playtest.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "end", Text = Tx.end_playtest.Text, OnClick = () => c.Act("end_play") },
         }.With(delayTime > 0
-            ? new UiNode(UiKind.Box) { Key = "delay", Text = "DELAY " + TguiFormat.FormatTime(delayTime) + " / " + data.Str("delay_message") }
+            ? new UiNode(UiKind.Box) { Key = "delay", Text = Loc.T(Tx.delay, TguiFormat.FormatTime(delayTime), data.Str("delay_message")) }
             : ExodroneConsole.AdventureScreen(c, data.Field("adventure_data")));
     }
 }

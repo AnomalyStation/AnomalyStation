@@ -1,0 +1,14 @@
+rmb = RMB
+mmb = MMB
+lmb = LMB
+turn-over = turn over
+turn-around = turn around
+use-in-hand = use in hand
+release-pet = release pet
+examine = Examine
+throw-at = Throw at
+swap-hand = Swap hand
+sleep = Sleep
+succumb = Succumb
+things-here = Things here
+cancel = Cancel

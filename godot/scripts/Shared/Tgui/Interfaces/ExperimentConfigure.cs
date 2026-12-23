@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ExperimentConfigure;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -78,7 +79,7 @@ public static class ExperimentConfigure
                 header.With(new UiNode(UiKind.StackItem) { Key = "connect" }.With(new UiNode(UiKind.Button)
                 {
                     Key = "connect",
-                    Text = selected ? "Disconnect" : "Connect",
+                    Text = selected ? Tx.disconnect.Text : Tx.connect.Text,
                     Color = selected ? "good" : null,
                     Background = selected ? null : "#00000066", // rgba(0, 0, 0, 0.4)
                     OnClick = () =>
@@ -98,7 +99,7 @@ public static class ExperimentConfigure
             list.With(new UiNode(UiKind.Box) { Key = "web" + index++, Background = Black }.With(
                 new UiNode(UiKind.Box) { Key = "header", Background = Primary }.With(header),
                 new UiNode(UiKind.Box) { Key = "content" }.With(
-                    new UiNode(UiKind.Box) { Key = "intro", Text = "Connectivity to this web is maintained by the following servers...", Wrap = true },
+                    new UiNode(UiKind.Box) { Key = "intro", Text = Tx.connectivity_to_this_web_is_maintained_b.Text, Wrap = true },
                     servers)));
         }
         return list;
@@ -191,21 +192,21 @@ public static class ExperimentConfigure
 
         string textContent;
         if (experiments.Count == 0)
-            textContent = "No experiments found on this web";
+            textContent = Tx.no_experiments_found_on_this_web.Text;
         else if (alwaysActive)
-            textContent = "This device is configured to attempt to perform all available experiments, so no further configuration is necessary.";
+            textContent = Tx.this_device_is_configured_to_attempt_to.Text;
         else
-            textContent = "Select one of the following experiments...";
+            textContent = Tx.select_one_of_the_following_experiments.Text;
 
-        var servers = new UiNode(UiKind.Section) { Key = "servers", Title = "Servers" }.With(
-            new UiNode(UiKind.Box) { Key = "intro", Color = "label", Text = webs.Count > 0 ? "Please select a techweb to connect to..." : "Found no servers connected to a techweb!" });
+        var servers = new UiNode(UiKind.Section) { Key = "servers", Title = Tx.servers.Text }.With(
+            new UiNode(UiKind.Box) { Key = "intro", Color = "label", Text = webs.Count > 0 ? Tx.please_select_a_techweb_to_connect_to.Text : Tx.found_no_servers_connected_to_a_techweb.Text });
         foreach ((string webId, List<UiValue> webTechwebs) in webs)
             servers.With(new UiNode(UiKind.Box) { Key = "web:" + webId }.With(TechwebServer(c, webTechwebs)));
 
         var column = new UiNode(UiKind.Stack) { Key = "column", Vertical = true };
         if (techwebs.Any(e => e.Truthy("selected")))
         {
-            var section = new UiNode(UiKind.Section) { Key = "experiments", Title = "Experiments" }.With(
+            var section = new UiNode(UiKind.Section) { Key = "experiments", Title = Tx.experiments.Text }.With(
                 new UiNode(UiKind.Box) { Key = "text", Color = "label", Text = textContent, Wrap = true });
             foreach (UiValue exp in experiments)
                 section.With(Experiment(c, exp));
@@ -221,7 +222,7 @@ public static class ExperimentConfigure
                 TextAlign = "center",
                 Disabled = !experiments.Any(e => e.Truthy("selected")),
                 Icon = "flask",
-                Text = "Perform Experiment",
+                Text = Tx.perform_experiment.Text,
                 OnClick = () => c.Act("start_experiment_callback"),
             }));
         }

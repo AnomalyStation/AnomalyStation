@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MassSpec;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -33,46 +34,46 @@ public static class MassSpec
         {
             Key = act,
             Icon = "eject",
-            Tooltip = !hasBeakerInHand ? "You need to hold a container in your hand" : null,
-            Text = "Insert",
+            Tooltip = !hasBeakerInHand ? Tx.you_need_to_hold_a_container_in.Text : null,
+            Text = Tx.insert.Text,
             OnClick = () => c.Act(act),
         };
         UiNode BeakerButtons(UiValue beaker, bool has, string eject, string insert) => has
             ? new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = TguiFormat.JsNumber(beaker.Num("currentVolume")) + " / " + TguiFormat.JsNumber(beaker.Num("maxVolume")) + " units " },
-                new UiNode(UiKind.Button) { Key = eject, Icon = "eject", Text = "Eject", OnClick = () => c.Act(eject) })
+                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = Loc.T(Tx.units, TguiFormat.JsNumber(beaker.Num("currentVolume")), TguiFormat.JsNumber(beaker.Num("maxVolume"))) },
+                new UiNode(UiKind.Button) { Key = eject, Icon = "eject", Text = Tx.eject.Text, OnClick = () => c.Act(eject) })
             : Insert(insert);
 
         // tg: MassSpec.tsx:65  the Start button and its tooltip
-        string startTooltip = !beaker1HasContents ? "Missing input reagents!" : !hasBeaker2 ? "Missing an output beaker!" : eta <= 0 ? "No work to be done" : "Begin purifying";
+        string startTooltip = !beaker1HasContents ? Tx.missing_input_reagents.Text : !hasBeaker2 ? Tx.missing_an_output_beaker.Text : eta <= 0 ? Tx.no_work_to_be_done.Text : Tx.begin_purifying.Text;
         UiNode spectroscopy = new UiNode(UiKind.Section)
         {
             Key = "spectroscopy",
-            Title = "Mass Spectroscopy",
+            Title = Tx.mass_spectroscopy.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "start",
                 Icon = "power-off",
                 Disabled = processing || eta <= 0 || !beaker1HasContents || !hasBeaker2,
                 Tooltip = startTooltip,
-                Text = "Start",
+                Text = Tx.start.Text,
                 OnClick = () => c.Act("activate"),
             },
         }.With(beaker1HasContents
             ? MassSpectroscopy(c, lowerRange, centerValue, upperRange, graphUpperRange, peakHeight, beaker1.Arr("contents"))
-            : new UiNode(UiKind.Box) { Key = "please", Text = "Please insert an input beaker with reagents!" });
+            : new UiNode(UiKind.Box) { Key = "please", Text = Tx.please_insert_an_input_beaker_with_reage.Text });
 
-        UiNode input = new UiNode(UiKind.Section) { Key = "input", Title = "Input beaker", Buttons = BeakerButtons(beaker1, hasBeaker1, "eject1", "insert1") }.With(
+        UiNode input = new UiNode(UiKind.Section) { Key = "input", Title = Tx.input_beaker.Text, Buttons = BeakerButtons(beaker1, hasBeaker1, "eject1", "insert1") }.With(
             BeakerMassProfile(lowerRange, upperRange, hasBeaker1 ? beaker1 : null),
-            beaker1HasContents ? new UiNode(UiKind.Box) { Key = "eta", Text = "Eta of selection: " + TguiFormat.JsNumber(TguiFormat.Round(eta, 0)) + " seconds" } : null);
-        UiNode output = new UiNode(UiKind.Section) { Key = "output", Title = "Output beaker", Buttons = BeakerButtons(beaker2, hasBeaker2, "eject2", "insert2") }.With(
+            beaker1HasContents ? new UiNode(UiKind.Box) { Key = "eta", Text = Loc.T(Tx.eta_of_selection_seconds, TguiFormat.JsNumber(TguiFormat.Round(eta, 0))) } : null);
+        UiNode output = new UiNode(UiKind.Section) { Key = "output", Title = Tx.output_beaker.Text, Buttons = BeakerButtons(beaker2, hasBeaker2, "eject2", "insert2") }.With(
             BeakerMassProfile(lowerRange, upperRange, hasBeaker2 ? beaker2 : null));
 
         // tg: MassSpec.tsx:57  <Dimmer fontSize="32px"><Icon name="cog" spin /> Purifying... {round(eta, 0)}s</Dimmer>
         UiNode dimmer = processing
             ? new UiNode(UiKind.NoticeBox) { Key = "dimmer", FontSize = "32px" }.With(
                 new UiNode(UiKind.Icon) { Key = "cog", Icon = "cog", Spin = true },
-                new UiNode(UiKind.Box) { Key = "text", Text = " Purifying... " + TguiFormat.JsNumber(TguiFormat.Round(eta, 0)) + "s" })
+                new UiNode(UiKind.Box) { Key = "text", Text = Loc.T(Tx.purifying_s, TguiFormat.JsNumber(TguiFormat.Round(eta, 0))) })
             : null;
 
         // tg: MassSpec.tsx:55  <Window width={1050} height={650}><Window.Content scrollable>
@@ -83,10 +84,10 @@ public static class MassSpec
     private static UiNode BeakerMassProfile(double lowerRange, double upperRange, UiValue beaker)
     {
         if (beaker == null)
-            return new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = "No beaker loaded." };
+            return new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = Tx.no_beaker_loaded.Text };
         IReadOnlyList<UiValue> contents = beaker.Arr("contents");
         if (contents.Count == 0)
-            return new UiNode(UiKind.Box) { Key = "empty", Color = "label", Text = "Beaker is empty." };
+            return new UiNode(UiKind.Box) { Key = "empty", Color = "label", Text = Tx.beaker_is_empty.Text };
 
         UiNode table = new UiNode(UiKind.Table) { Key = "profile" }.With(new UiNode(UiKind.TableRow) { Key = "head" }.With(
             new[] { "Reagent", "Mass", "Volume", "Purity", "Type", "Status" }.Select(h => new UiNode(UiKind.TableCell) { Key = h, Bold = true, Color = "label", Text = h }).ToArray()));
@@ -155,9 +156,9 @@ public static class MassSpec
             new UiNode(UiKind.Stack) { Key = "graphRow" }.With(
                 new UiNode(UiKind.StackItem).With(chart),
                 new UiNode(UiKind.StackItem).With(yAxis),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "au", Bold = true, Text = "Absorbance (AU)" })),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "au", Bold = true, Text = Tx.absorbance_au.Text })),
             xAxis,
-            new UiNode(UiKind.Box) { Key = "massLabel", Bold = true, TextAlign = "center", Width = baseWidth + "px", Text = "Mass (G)" },
+            new UiNode(UiKind.Box) { Key = "massLabel", Bold = true, TextAlign = "center", Width = baseWidth + "px", Text = Tx.mass_g.Text },
             // tg: :420  the sliders: the lower bound up to the centre, the upper from the centre, and the centre itself
             new UiNode(UiKind.Stack) { Key = "sliders", Width = baseWidth + "px" }.With(
                 new UiNode(UiKind.StackItem) { Width = (graphUpperRange > 0 ? centerValue / graphUpperRange * baseWidth : 0) + "px" }.With(new UiNode(UiKind.Slider)

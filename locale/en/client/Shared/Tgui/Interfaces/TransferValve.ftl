@@ -1,0 +1,10 @@
+valve-status = Valve Status
+open = Open
+closed = Closed
+valve-attachment = Valve Attachment
+configure = Configure
+attachment = Attachment
+no-assembly = No Assembly
+attachment-one = Attachment One
+attachment-two = Attachment Two
+no-tank = No Tank

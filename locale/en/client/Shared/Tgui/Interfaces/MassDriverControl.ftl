@@ -1,0 +1,9 @@
+auto-launch = Auto Launch
+stop = Stop
+start = Start
+power-level = Power Level
+test-fire = Test Fire
+launch = Launch
+no-connected-mass-driver = No connected mass driver
+controls = Controls
+toggle-outer-door = Toggle Outer Door

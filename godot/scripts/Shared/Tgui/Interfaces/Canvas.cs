@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Canvas;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -35,8 +36,8 @@ public static class Canvas
 
     // tg: Canvas.tsx:43  ZoomButtons
     private static UiNode ZoomButtons(TguiContext c, double zoom, double ppu) => new UiNode(UiKind.Stack) { Key = "zoom" }.With(
-        new UiNode(UiKind.StackItem) { Key = "out" }.With(new UiNode(UiKind.Button) { Key = "out", Icon = "search-minus", Tooltip = "Zoom Out", Disabled = zoom <= 1, OnClick = () => c.SetState("zoom", Math.Max(1, zoom - 1 / ppu)) }),
-        new UiNode(UiKind.StackItem) { Key = "in" }.With(new UiNode(UiKind.Button) { Key = "in", Icon = "search-plus", Tooltip = "Zoom In", Disabled = zoom >= 3, OnClick = () => c.SetState("zoom", Math.Min(3, zoom + 1 / ppu)) }));
+        new UiNode(UiKind.StackItem) { Key = "out" }.With(new UiNode(UiKind.Button) { Key = "out", Icon = "search-minus", Tooltip = Tx.zoom_out.Text, Disabled = zoom <= 1, OnClick = () => c.SetState("zoom", Math.Max(1, zoom - 1 / ppu)) }),
+        new UiNode(UiKind.StackItem) { Key = "in" }.With(new UiNode(UiKind.Button) { Key = "in", Icon = "search-plus", Tooltip = Tx.zoom_in.Text, Disabled = zoom >= 3, OnClick = () => c.SetState("zoom", Math.Min(3, zoom + 1 / ppu)) }));
 
     // tg: Canvas.tsx:96  EditableCanvas
     private static UiNode Editable(TguiContext c, UiValue data, UiValue editor, UiPixels pixels, int width, int height, double renderWidth, double renderHeight, double zoom, double ppu)
@@ -93,7 +94,7 @@ public static class Canvas
                 new UiNode(UiKind.StackItem) { Key = "zoom" }.With(ZoomButtons(c, zoom, ppu)))),
             new UiNode(UiKind.StackItem) { Key = "picture", Grow = 1, TextAlign = "center" }.With(picture),
             new UiNode(UiKind.StackItem) { Key = "finalize", TextAlign = "center" }.With(
-                c.ButtonConfirm("finalize", new UiNode(UiKind.Button) { Key = "finalize", Text = "Finalize", OnClick = () => c.Act("finalize") })));
+                c.ButtonConfirm("finalize", new UiNode(UiKind.Button) { Key = "finalize", Text = Tx.finalize.Text, OnClick = () => c.Act("finalize") })));
         UiNode content = hasSidebar
             ? new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "sidebar" }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true, Width = "350px" }.With(sidebar.ToArray())),
@@ -106,7 +107,7 @@ public static class Canvas
     internal static UiNode Palette(TguiContext c, UiValue editor, string selected, int maxColors)
     {
         IReadOnlyList<UiValue> colours = editor.Arr("serverPalette");
-        var list = new UiNode(UiKind.Section) { Title = "Palette", Fill = true };
+        var list = new UiNode(UiKind.Section) { Title = Tx.palette.Text, Fill = true };
         for (int i = 0; i < colours.Count; i++)
         {
             string colour = colours[i].AsStr();
@@ -120,10 +121,10 @@ public static class Canvas
                     Selected = string.Equals(colour, selected, StringComparison.OrdinalIgnoreCase),
                     OnClick = () => c.Act(editor.Str("onSelectServerColor", "onSelectColor"), ("color", colour)),
                 }.With(new UiNode(UiKind.ColorBox) { Key = "box", Color = colour })),
-                new UiNode(UiKind.StackItem) { Key = "remove" }.With(new UiNode(UiKind.Button) { Key = "remove", Icon = "trash", Tooltip = "Remove", OnClick = () => c.Act(editor.Str("onRemoveServerColor", "onRemovePaletteColor"), ("index", index)) })));
+                new UiNode(UiKind.StackItem) { Key = "remove" }.With(new UiNode(UiKind.Button) { Key = "remove", Icon = "trash", Tooltip = Tx.remove.Text, OnClick = () => c.Act(editor.Str("onRemoveServerColor", "onRemovePaletteColor"), ("index", index)) })));
         }
         if (colours.Count < maxColors && !string.IsNullOrEmpty(selected))
-            list.Children.Add(new UiNode(UiKind.Button) { Key = "add", Icon = "plus", Text = "Add " + selected, OnClick = () => c.Act(editor.Str("onAddServerColor", "onAddPaletteColor"), ("color", selected)) });
+            list.Children.Add(new UiNode(UiKind.Button) { Key = "add", Icon = "plus", Text = Loc.T(Tx.add, selected), OnClick = () => c.Act(editor.Str("onAddServerColor", "onAddPaletteColor"), ("color", selected)) });
         return list;
     }
 
@@ -145,8 +146,8 @@ public static class Canvas
         string colour = selected.Length == 7 ? selected + "ff" : selected;
         UiValue point = UiValue.ListOf(new[] { UiValue.Of(px), UiValue.Of(py) });
         UiValue transaction = tool == "bucket"
-            ? UiValue.ObjectOf(("type", UiValue.Of("bucket")), ("name", UiValue.Of("Flood Fill")), ("layer", UiValue.Of(1)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("point", point))
-            : UiValue.ObjectOf(("type", UiValue.Of("pencil")), ("name", UiValue.Of("Pencil")), ("layer", UiValue.Of(1)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("points", UiValue.ListOf(new[] { point })));
+            ? UiValue.ObjectOf(("type", UiValue.Of("bucket")), ("name", UiValue.Of(Tx.flood_fill.Text)), ("layer", UiValue.Of(1)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("point", point))
+            : UiValue.ObjectOf(("type", UiValue.Of("pencil")), ("name", UiValue.Of(Tx.pencil.Text)), ("layer", UiValue.Of(1)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("points", UiValue.ListOf(new[] { point })));
         c.Act("spriteEditorCommand", ("command", "transaction"), ("transaction", transaction));
     }
 
@@ -166,7 +167,7 @@ public static class Canvas
                 new UiNode(UiKind.Box) { Key = "title", FontSize = "18px", Bold = true, Text = System.Net.WebUtility.HtmlDecode(meta.Str("title")) },
                 new UiNode(UiKind.Box) { Key = "author", Bold = true, Text = meta.Str("author") + year },
                 new UiNode(UiKind.Box) { Key = "medium", Text = meta.Str("medium") },
-                new UiNode(UiKind.Box) { Key = "patron", Text = string.IsNullOrEmpty(patron) ? "" : "Sponsored by " + patron }.With(
+                new UiNode(UiKind.Box) { Key = "patron", Text = string.IsNullOrEmpty(patron) ? "" : Loc.T(Tx.sponsored_by, patron) }.With(
                     new UiNode(UiKind.Button) { Key = "patronage", Icon = "hand-holding-usd", Color = "transparent", OnClick = () => c.Act("patronage") })) : null));
     }
 

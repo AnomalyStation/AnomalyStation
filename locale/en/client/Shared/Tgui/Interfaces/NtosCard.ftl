@@ -1,0 +1,16 @@
+templates = Templates
+will-attempt-to-apply-all-access-for = Will attempt to apply all access for the template to the ID card.{"\u000A"}Does not use wildcards unless the template specifies them.
+templates-require-a-trim-already-applied = Templates require a trim already applied to the card. Please use an ID Painter to apply a trim.
+terminate-employment = Terminate Employment
+fire-employee = Fire Employee?
+login = Login: { $a1 }
+please-log-in-to-continue = Please log in to continue.
+insert-id = Insert ID
+log-out = Log Out
+log-in = Log In
+print-report = Print Report
+details = Details:
+years = Years
+assignment = Assignment:
+select-a-template = Select a template...
+none = None

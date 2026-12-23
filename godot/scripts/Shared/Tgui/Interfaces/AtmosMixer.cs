@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosMixer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,17 +23,17 @@ public static class AtmosMixer
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: AtmosMixer.tsx:39
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
                             Icon = on ? "power-off" : "times",
-                            Text = on ? "On" : "Off",
+                            Text = on ? Tx.on.Text : Tx.off.Text,
                             Selected = on,
                             OnClick = () => c.Act("power"),
                         }),
                     // tg: AtmosMixer.tsx:48
-                    new UiNode(UiKind.LabeledItem) { Label = "Output Pressure" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.output_pressure.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "pressure",
@@ -48,12 +49,12 @@ public static class AtmosMixer
                         {
                             Key = "pressure-max",
                             Icon = "plus",
-                            Text = "Max",
+                            Text = Tx.max.Text,
                             Disabled = set_pressure == max_pressure,
                             OnClick = () => c.Act("pressure", ("pressure", "max")),
                         }),
                     // tg: AtmosMixer.tsx:70
-                    new UiNode(UiKind.LabeledItem) { Label = "Main Node", LabelColor = "green" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.main_node.Text, LabelColor = "green" }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "node1",
@@ -67,7 +68,7 @@ public static class AtmosMixer
                             OnChange = value => c.Act("node1", ("concentration", value)),
                         }),
                     // tg: AtmosMixer.tsx:88
-                    new UiNode(UiKind.LabeledItem) { Label = "Side Node", LabelColor = "blue" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.side_node.Text, LabelColor = "blue" }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "node2",

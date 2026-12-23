@@ -1,0 +1,12 @@
+destructive-analyzer = Destructive Analyzer
+not-connected-to-a-server-please-sync = Not connected to a server. Please sync one using a multitool.
+no-item-loaded-put-any-item-inside = No item loaded!{"\u000A"}Put any item inside to see what it's capable of!
+deconstruction-methods = Deconstruction Methods
+this-item-cant-be-deconstructed = This item can't be deconstructed!
+research-points-from-deconstruction = Research points from deconstruction
+this-item-item-has-already-been-deconstr = This item item has already been deconstructed, and will not give any additional information.
+destroys-the-object-currently-residing-i = Destroys the object currently residing in the machine.
+deconstruct = Deconstruct
+deconstruct-this-to-research-the-selecte = Deconstruct this to research the selected node.
+this-node-has-already-been-researched = This node has already been researched.
+ejects-the-item-currently-inside-the-mac = Ejects the item currently inside the machine.

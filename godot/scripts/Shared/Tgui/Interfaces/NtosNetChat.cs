@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosNetChat;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,8 +20,8 @@ public static class NtosNetChat
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "grin-beam", Color = "green", FontSize = "100px" }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "comment-dots", FontSize = "100px" }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "smile", Color = "green", FontSize = "100px" }))),
-            new UiNode(UiKind.StackItem) { Key = "hint", FontSize = "18px", Text = "Click a channel to start chatting!" },
-            new UiNode(UiKind.StackItem) { Key = "hint2", FontSize = "15px", Text = "(If you're new, you may want to set your name in the bottom left!)" }));
+            new UiNode(UiKind.StackItem) { Key = "hint", FontSize = "18px", Text = Tx.click_a_channel_to_start_chatting.Text },
+            new UiNode(UiKind.StackItem) { Key = "hint2", FontSize = "15px", Text = Tx.if_youre_new_you_may_want_to.Text }));
 
     // tg: NtosNetChat.jsx:48
     public static UiNode Render(TguiContext c)
@@ -52,7 +53,7 @@ public static class NtosNetChat
         {
             Key = "newchannel",
             Fluid = true,
-            Tooltip = "New Channel...",
+            Tooltip = Tx.new_channel.Text,
             TextValue = "",
             OnCommit = value => c.Act("PRG_newchannel", ("new_channel_name", value)),
         });
@@ -70,7 +71,7 @@ public static class NtosNetChat
             });
         }
         var user = new UiNode(UiKind.StackItem) { Key = "user" }.With(
-            new UiNode(UiKind.Box) { Text = "Username:" },
+            new UiNode(UiKind.Box) { Text = Tx.username.Text },
             new UiNode(UiKind.Input)
             {
                 Key = "username",
@@ -85,7 +86,7 @@ public static class NtosNetChat
                 Key = "adminmode",
                 Fluid = true,
                 Bold = true,
-                Text = "ADMIN MODE: " + (adminmode ? "ON" : "OFF"),
+                Text = Loc.T(Tx.admin_mode, adminmode ? Tx.on.Text : Tx.off.Text),
                 Color = adminmode ? "bad" : "good",
                 OnClick = () => c.Act("PRG_toggleadmin"),
             });
@@ -102,8 +103,8 @@ public static class NtosNetChat
             {
                 messages.With(new UiNode(UiKind.Box) { Key = "locked", TextAlign = "center" }.With(
                     new UiNode(UiKind.Icon) { Icon = "exclamation-triangle", FontSize = "40px" },
-                    new UiNode(UiKind.Box) { Bold = true, FontSize = "18px", Text = "THIS CHANNEL IS PASSWORD PROTECTED" },
-                    new UiNode(UiKind.Box) { Text = "INPUT PASSWORD TO ACCESS" }));
+                    new UiNode(UiKind.Box) { Bold = true, FontSize = "18px", Text = Tx.this_channel_is_password_protected.Text },
+                    new UiNode(UiKind.Box) { Text = Tx.input_password_to_access.Text }));
             }
         }
         else
@@ -122,7 +123,7 @@ public static class NtosNetChat
                 Key = "say",
                 Background = muted ? "red" : null,
                 Height = "22px",
-                Tooltip = muted ? "You are muted!" : "Message " + title,
+                Tooltip = muted ? Tx.you_are_muted.Text : Loc.T(Tx.message, title),
                 Fluid = true,
                 Disabled = muted,
                 TextValue = line,
@@ -150,7 +151,7 @@ public static class NtosNetChat
                         Key = "ping",
                         Disabled = muted,
                         Icon = "bullhorn",
-                        Tooltip = !muted ? "Ping" : "You are muted!",
+                        Tooltip = !muted ? Tx.ping.Text : Tx.you_are_muted.Text,
                         OnClick = () => c.Act("PRG_ping_user", ("ref", reference)),
                     }));
                     if (isOperator)
@@ -161,23 +162,23 @@ public static class NtosNetChat
                             Key = "mute",
                             Icon = !clientMuted ? "volume-up" : "volume-mute",
                             Color = !clientMuted ? "green" : "red",
-                            Tooltip = !clientMuted ? "Mute this User" : "Unmute this User",
+                            Tooltip = !clientMuted ? Tx.mute_this_user.Text : Tx.unmute_this_user.Text,
                             OnClick = () => c.Act("PRG_mute_user", ("ref", reference)),
                         }));
                     }
                 }
                 clientList.With(entry);
             }
-            var settings = new UiNode(UiKind.Stack) { Vertical = true }.With(new UiNode(UiKind.StackItem) { Key = "settings-title", Text = "Settings for " + title + ":" });
+            var settings = new UiNode(UiKind.Stack) { Vertical = true }.With(new UiNode(UiKind.StackItem) { Key = "settings-title", Text = Loc.T(Tx.settings_for, title) });
             if (inChannel && authorized)
                 settings.With(
-                    new UiNode(UiKind.Input) { Key = "savelog", Fluid = true, Tooltip = "Save log as...", TextValue = "", OnCommit = value => c.Act("PRG_savelog", ("log_name", value)) },
-                    c.ButtonConfirm("leave", new UiNode(UiKind.Button) { Fluid = true, Text = "Leave Channel", OnClick = () => c.Act("PRG_leavechannel") }));
+                    new UiNode(UiKind.Input) { Key = "savelog", Fluid = true, Tooltip = Tx.save_log_as.Text, TextValue = "", OnCommit = value => c.Act("PRG_savelog", ("log_name", value)) },
+                    c.ButtonConfirm("leave", new UiNode(UiKind.Button) { Fluid = true, Text = Tx.leave_channel.Text, OnClick = () => c.Act("PRG_leavechannel") }));
             if (isOperator && authed)
                 settings.With(
-                    c.ButtonConfirm("delete", new UiNode(UiKind.Button) { Fluid = true, Disabled = strong, Text = "Delete Channel", OnClick = () => c.Act("PRG_deletechannel") }),
-                    new UiNode(UiKind.Input) { Key = "renamechannel", Fluid = true, Disabled = strong, Tooltip = "Rename Channel...", TextValue = "", OnCommit = value => c.Act("PRG_renamechannel", ("new_name", value)) },
-                    new UiNode(UiKind.Input) { Key = "setpassword", Fluid = true, Tooltip = "Set Password...", TextValue = "", OnCommit = value => c.Act("PRG_setpassword", ("new_password", value)) });
+                    c.ButtonConfirm("delete", new UiNode(UiKind.Button) { Fluid = true, Disabled = strong, Text = Tx.delete_channel.Text, OnClick = () => c.Act("PRG_deletechannel") }),
+                    new UiNode(UiKind.Input) { Key = "renamechannel", Fluid = true, Disabled = strong, Tooltip = Tx.rename_channel.Text, TextValue = "", OnCommit = value => c.Act("PRG_renamechannel", ("new_name", value)) },
+                    new UiNode(UiKind.Input) { Key = "setpassword", Fluid = true, Tooltip = Tx.set_password.Text, TextValue = "", OnCommit = value => c.Act("PRG_setpassword", ("new_password", value)) });
             row.With(
                 new UiNode(UiKind.Divider) { Key = "div2" },
                 new UiNode(UiKind.StackItem) { Key = "clients", Grow = 2 }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(

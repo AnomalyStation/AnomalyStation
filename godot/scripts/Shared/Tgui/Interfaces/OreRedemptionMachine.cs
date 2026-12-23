@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OreRedemptionMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,11 +19,11 @@ public static class OreRedemptionMachine
         bool compact = c.UseState(CompactKey, false);
         string searchItem = c.UseState(SearchKey, "");
         // tg: OreRedemptionMachine.tsx:48  <Window title="Ore Redemption Machine" width={435} height={500}>
-        return c.Window(435, 500, "Ore Redemption Machine",
+        return c.Window(435, 500, Tx.ore_redemption_machine.Text,
             new UiNode(UiKind.Stack) { Key = "root", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "id" }.With(IdSection(c, compact)),
                 new UiNode(UiKind.StackItem) { Key = "points" }.With(PointsSection(c)),
-                new UiNode(UiKind.NoticeBox) { Key = "notice", Color = "info", Text = "This machine only accepts ore. Gibtonite and Slag are not accepted." },
+                new UiNode(UiKind.NoticeBox) { Key = "notice", Color = "info", Text = Tx.this_machine_only_accepts_ore_gibtonite.Text },
                 new UiNode(UiKind.StackItem) { Key = "search" }.With(MaterialSearchHeader(c, searchItem)),
                 new UiNode(UiKind.StackItem) { Key = "materials", Grow = 1 }.With(MaterialSection(c, compact, searchItem))));
     }
@@ -48,7 +49,7 @@ public static class OreRedemptionMachine
                 {
                     Key = "x1",
                     Color = "transparent",
-                    Tooltip = value != 0 ? TguiFormat.JsNumber(value) + " cr" : "No cost",
+                    Tooltip = value != 0 ? Loc.T(Tx.cr, TguiFormat.JsNumber(value)) : Tx.no_cost.Text,
                     Text = "x1",
                     OnClick = () => Release(c, material, 1),
                 },
@@ -56,7 +57,7 @@ public static class OreRedemptionMachine
                 {
                     Key = "x5",
                     Color = "transparent",
-                    Tooltip = value != 0 ? TguiFormat.JsNumber(value * print_amount) + " cr" : "No cost",
+                    Tooltip = value != 0 ? Loc.T(Tx.cr, TguiFormat.JsNumber(value * print_amount)) : Tx.no_cost.Text,
                     Text = "x" + print_amount,
                     OnClick = () => Release(c, material, print_amount),
                 },
@@ -64,7 +65,7 @@ public static class OreRedemptionMachine
                 {
                     Key = "max",
                     Width = 6.0,
-                    Tooltip = "[Max: " + TguiFormat.JsNumber(sheet_amounts < max_sheets ? sheet_amounts : max_sheets) + "]",
+                    Tooltip = Loc.T(Tx.max, TguiFormat.JsNumber(sheet_amounts < max_sheets ? sheet_amounts : max_sheets)),
                     OnCommit = text => Release(c, material, text),
                 }));
     }
@@ -91,14 +92,14 @@ public static class OreRedemptionMachine
                     new UiNode(UiKind.Icon) { Key = "idcard", Icon = "id-card", Size = 3, Color = hasUser ? "green" : "red" }),
                 new UiNode(UiKind.StackItem) { Key = "info", Grow = 1 }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name", Text = string.IsNullOrEmpty(name) ? "No Name Detected" : name },
-                        new UiNode(UiKind.LabeledItem) { Key = "balance", Label = "Point Balance", Text = string.IsNullOrEmpty(cash) || cash == "0" ? "No Balance Detected" : cash })),
+                        new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text, Text = string.IsNullOrEmpty(name) ? Tx.no_name_detected.Text : name },
+                        new UiNode(UiKind.LabeledItem) { Key = "balance", Label = Tx.point_balance.Text, Text = string.IsNullOrEmpty(cash) || cash == "0" ? Tx.no_balance_detected.Text : cash })),
                 new UiNode(UiKind.StackItem) { Key = "compact" }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "compact",
                         Color = compact ? "red" : "green",
-                        Text = "Compact",
+                        Text = Tx.compact.Text,
                         OnClick = () => c.SetState(CompactKey, !compact),
                     })));
     }
@@ -113,13 +114,13 @@ public static class OreRedemptionMachine
             new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "points", Grow = 1 }.With(
                     new UiNode(UiKind.Icon) { Key = "coins", Icon = "coins", Color = "gold" },
-                    new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = " Unclaimed points:" },
+                    new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = Tx.unclaimed_points.Text },
                     new UiNode(UiKind.Box) { Key = "value", Text = " " + TguiFormat.JsNumber(unclaimedPoints) }),
                 new UiNode(UiKind.StackItem) { Key = "claim" }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "claim",
-                        Text = "Claim",
+                        Text = Tx.claim.Text,
                         Disabled = unclaimedPoints == 0 || !string.IsNullOrEmpty(disconnected),
                         Tooltip = string.IsNullOrEmpty(disconnected) ? null : disconnected,
                         OnClick = () => c.Act("Claim"),
@@ -161,7 +162,7 @@ public static class OreRedemptionMachine
         return new UiNode(UiKind.Section) { Key = "searchSection" }.With(
             new UiNode(UiKind.Stack) { Key = "row" }.With(
                 new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(
-                    new UiNode(UiKind.Tabs).With(Tab("material", "Materials"), Tab("alloy", "Alloys"))),
+                    new UiNode(UiKind.Tabs).With(Tab("material", Tx.materials.Text), Tab("alloy", Tx.alloys.Text))),
                 new UiNode(UiKind.StackItem) { Key = "search" }.With(
                     // <SearchBar expensive query={searchItem} placeholder="Search Material..." onSearch=...>
                     new UiNode(UiKind.Input)
@@ -169,7 +170,7 @@ public static class OreRedemptionMachine
                         Key = "search",
                         Icon = "search",
                         TextValue = searchItem,
-                        Tooltip = "Search Material...",
+                        Tooltip = Tx.search_material.Text,
                         OnInput = value =>
                         {
                             c.SetState(SearchKey, value);

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SimpleBot;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -28,15 +29,15 @@ public static class SimpleBot
     {
         UiValue data = c.Data;
         bool access = !data.Truthy("locked") || data.Truthy("can_hack");
-        return new UiNode(UiKind.Section) { Title = "Settings", Buttons = TabDisplay(c) }.With(
-            !access ? new UiNode(UiKind.NoticeBox) { Text = "Locked!" } : SettingsDisplay(c));
+        return new UiNode(UiKind.Section) { Title = Tx.settings.Text, Buttons = TabDisplay(c) }.With(
+            !access ? new UiNode(UiKind.NoticeBox) { Text = Tx.locked.Text } : SettingsDisplay(c));
     }
 
     // tg: SimpleBot.tsx:71
     public static UiNode BotControl(TguiContext c)
     {
         UiValue controls = c.Data.Field("custom_controls");
-        var section = new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Controls" };
+        var section = new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = Tx.controls.Text };
         var list = new UiNode(UiKind.LabeledControls) { Wrap = true };
         if (controls != null)
         {
@@ -68,8 +69,8 @@ public static class SimpleBot
                     Color = "danger",
                     Icon = emagged ? "bug" : "lock",
                     Selected = !emagged,
-                    Text = emagged ? "Malfunctional" : "Safety Lock",
-                    Tooltip = !emagged ? "Unlocks the safety protocols." : "Resets the bot operating system.",
+                    Text = emagged ? Tx.malfunctional.Text : Tx.safety_lock.Text,
+                    Tooltip = !emagged ? Tx.unlocks_the_safety_protocols.Text : Tx.resets_the_bot_operating_system.Text,
                     OnClick = () => c.Act("hack"),
                 }
                 : null,
@@ -79,8 +80,8 @@ public static class SimpleBot
                 Key = "rename",
                 Color = "transparent",
                 Icon = "fa-poll-h",
-                Text = "Rename",
-                Tooltip = "Update the bot's name registration.",
+                Text = Tx.rename.Text,
+                Tooltip = Tx.update_the_bots_name_registration.Text,
                 OnClick = () => c.Act("rename"),
             },
             new UiNode(UiKind.Button)
@@ -90,8 +91,8 @@ public static class SimpleBot
                 Disabled = !has_access && !can_hack,
                 Icon = locked ? "lock" : "lock-open",
                 Selected = locked,
-                Text = "Controls Lock",
-                Tooltip = (locked ? "Unlock" : "Lock") + " the control panel.",
+                Text = Tx.controls_lock.Text,
+                Tooltip = Loc.T(Tx.the_control_panel, locked ? Tx.unlock.Text : Tx.@lock.Text),
                 OnClick = () => c.Act("lock"),
             });
     }
@@ -107,15 +108,15 @@ public static class SimpleBot
                 Key = "pai",
                 Color = "transparent",
                 Icon = "robot",
-                Text = "No PAI Inserted",
-                Tooltip = "Insert an active PAI card to control this device.",
+                Text = Tx.no_pai_inserted.Text,
+                Tooltip = Tx.insert_an_active_pai_card_to_control.Text,
             };
         return new UiNode(UiKind.Button)
         {
             Key = "pai",
             Icon = "eject",
-            Text = "Eject PAI",
-            Tooltip = "Ejects the current PAI.",
+            Text = Tx.eject_pai.Text,
+            Tooltip = Tx.ejects_the_current_pai.Text,
             OnClick = () => c.Act("eject_pai"),
         };
     }
@@ -133,12 +134,12 @@ public static class SimpleBot
         bool allow_possession = Set("allow_possession");
         bool possession_enabled = Set("possession_enabled");
         return new UiNode(UiKind.LabeledControls).With(
-            Setting(c, "Power", "power", "power-off", power ? "good" : "gray", "Powers " + (power ? "off" : "on") + " the bot."),
-            Setting(c, "Airplane Mode", "airplane", "plane", airplane_mode ? "yellow" : "gray", (!airplane_mode ? "Disables" : "Enables") + " remote access via console."),
-            Setting(c, "Patrol Station", "patrol", "map-signs", patrol_station ? "good" : "gray", (patrol_station ? "Disables" : "Enables") + " automatic station patrol."),
-            Setting(c, "Maintenance Lock", "maintenance", "toolbox", maintenance_lock ? "yellow" : "gray", maintenance_lock ? "Opens the maintenance hatch for repairs." : "Closes the maintenance hatch."),
+            Setting(c, Tx.power.Text, "power", "power-off", power ? "good" : "gray", "Powers " + (power ? "off" : "on") + " the bot."),
+            Setting(c, Tx.airplane_mode.Text, "airplane", "plane", airplane_mode ? "yellow" : "gray", (!airplane_mode ? Tx.disables.Text : Tx.enables.Text) + " remote access via console."),
+            Setting(c, Tx.patrol_station.Text, "patrol", "map-signs", patrol_station ? "good" : "gray", (patrol_station ? Tx.disables.Text : Tx.enables.Text) + " automatic station patrol."),
+            Setting(c, Tx.maintenance_lock.Text, "maintenance", "toolbox", maintenance_lock ? "yellow" : "gray", maintenance_lock ? Tx.opens_the_maintenance_hatch_for_repairs.Text : Tx.closes_the_maintenance_hatch.Text),
             allow_possession
-                ? Setting(c, "Personality", "toggle_personality", "robot", possession_enabled ? "good" : "gray", possession_enabled ? "Resets personality to factory default." : "Enables download of a unique personality.")
+                ? Setting(c, Tx.personality.Text, "toggle_personality", "robot", possession_enabled ? "good" : "gray", possession_enabled ? Tx.resets_personality_to_factory_default.Text : Tx.enables_download_of_a_unique_personality.Text)
                 : null);
     }
 
@@ -154,7 +155,7 @@ public static class SimpleBot
             return new UiNode(UiKind.Slider)
             {
                 Key = control,
-                Tooltip = "Adjusts the sensitivity for damage treatment.",
+                Tooltip = Tx.adjusts_the_sensitivity_for_damage_treat.Text,
                 MinValue = 5,
                 MaxValue = 75,
                 Step = 5,

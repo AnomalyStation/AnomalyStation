@@ -1,0 +1,15 @@
+free-products = ~ Free Products: { $a1 } / { $a2 }
+shopping = Shopping
+checkout = Checkout
+expand = Expand
+condense = Condense
+search-item = Search item...
+checkout-list = Checkout list:
+nothing = Nothing!
+go-order-something-will-ya = (Go order something, will ya?)
+free = Free
+total-must-be-above-or-equal-to = Total must be above or equal to { $a1 }
+purchase = Purchase: { $a1 } { $a2 }
+order-at-least-1-item = Order at least 1 item
+express = Express: { $a1 } { $a2 }
+order-sent-machine-on-cooldown = Order sent! Machine on cooldown...

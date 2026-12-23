@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RepairbotResources;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,17 +39,17 @@ public static class RepairbotResources
                     {
                         Key = "eject:" + reference,
                         Width = "75px",
-                        Text = "Eject",
+                        Text = Tx.eject.Text,
                         OnClick = () => c.Act("eject", ("item_reference", reference)),
                     }))))));
         }
 
         // tg: RepairbotResources.tsx:32  <Window title="Resource Management" width={405} height={260} theme="ntos">
-        return c.Window(405, 260, "Resource Management",
+        return c.Window(405, 260, Tx.resource_management.Text,
             new UiNode(UiKind.Section)
             {
                 Fill = true,
-                Title = "Resource Management",
+                Title = Tx.resource_management.Text,
                 TextAlign = "center",
                 Scrollable = true,
                 Buttons = new UiNode(UiKind.ImageButton) { Key = "smile", DmIcon = data.Str("repairbot_icon"), DmIconState = data.Str("repairbot_icon_state") },

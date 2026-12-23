@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Autolathe;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,7 +33,7 @@ public static class Autolathe
             availableMaterials[material.Str("name") ?? ""] = material.Num("amount");
 
         var totals = new UiNode(UiKind.LabeledList) { Key = "totals" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "total", Label = "Total Materials" }.With(new UiNode(UiKind.ProgressBar)
+            new UiNode(UiKind.LabeledItem) { Key = "total", Label = Tx.total_materials.Text }.With(new UiNode(UiKind.ProgressBar)
             {
                 Key = "totalBar",
                 Value = materialtotal,
@@ -44,21 +45,21 @@ public static class Autolathe
                     ("average", materialsmax * 0.25, materialsmax * 0.85),
                     ("bad", 0.0, materialsmax * 0.25),
                 },
-                Text = TguiFormat.JsNumber(materialtotal / sheetMaterialAmount) + "/" + TguiFormat.JsNumber(materialsmax / sheetMaterialAmount) + " sheets",
+                Text = Loc.T(Tx.sheets, TguiFormat.JsNumber(materialtotal / sheetMaterialAmount), TguiFormat.JsNumber(materialsmax / sheetMaterialAmount)),
             }),
             new UiNode(UiKind.LabeledItem) { Key = "materials" }.With(
                 filteredMaterials.Count > 0
-                    ? new UiNode(UiKind.Collapsible) { Key = "materialList", Title = "Materials" }.With(
+                    ? new UiNode(UiKind.Collapsible) { Key = "materialList", Title = Tx.materials.Text }.With(
                         new UiNode(UiKind.LabeledList) { Key = "list" }.With(filteredMaterials.Select(material => MaterialRow(c, material, materialsmax, sheetMaterialAmount))))
                     : null));
 
         var content = new UiNode(UiKind.Stack) { Key = "root", Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.Section) { Key = "totalSection", Title = "Total Materials" }.With(totals)),
+            new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.Section) { Key = "totalSection", Title = Tx.total_materials.Text }.With(totals)),
             new UiNode(UiKind.StackItem) { Key = "browser", Grow = 1 }.With(
                 DesignBrowser.Render(c, designs, design => AutolatheRecipe(c, design, availableMaterials, sheetMaterialAmount), busy: active)));
 
         // <Window title="Autolathe" width={670} height={600}>
-        return c.Window(670, 600, "Autolathe", content);
+        return c.Window(670, 600, Tx.autolathe.Text, content);
     }
 
     // tg: Autolathe.tsx:84  a material's row: its sheets and its eject buttons
@@ -75,9 +76,9 @@ public static class Autolathe
                 Value = amount,
                 MaxValue = materialsmax,
                 Color = material.Str("color"),
-                Text = TguiFormat.JsNumber(amount / sheetMaterialAmount) + " sheets",
+                Text = Loc.T(Tx.sheets_2, TguiFormat.JsNumber(amount / sheetMaterialAmount)),
             }),
-            new UiNode(UiKind.StackItem) { Key = "eject" }.With(new UiNode(UiKind.Box) { Key = "label", Text = "Eject:" }));
+            new UiNode(UiKind.StackItem) { Key = "eject" }.With(new UiNode(UiKind.Box) { Key = "label", Text = Tx.eject.Text }));
 
         // [1, 5, Math.floor(material.amount / SHEET_MATERIAL_AMOUNT)].sort(): JavaScript sorts the numbers as text
         double[] amounts = new[] { 1, 5, Math.Floor(amount / sheetMaterialAmount) }
@@ -153,7 +154,7 @@ public static class Autolathe
             {
                 Key = "max",
                 Width = 6.0,
-                Tooltip = "[Max: " + TguiFormat.JsNumber(maxmult) + "]",
+                Tooltip = Loc.T(Tx.max, TguiFormat.JsNumber(maxmult)),
                 OnCommit = value => c.Act("make", ("design_path", path), ("multiplier", value)),
             }));
     }

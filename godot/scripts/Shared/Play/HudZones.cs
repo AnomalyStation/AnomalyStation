@@ -1,5 +1,6 @@
 using System.Globalization;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_HudZones;
 
 namespace Anomaly.Client.Shared;
 
@@ -139,12 +140,12 @@ public static class HealthZones
     /// <summary>The words of a zone for a label.</summary>
     public static string ZoneName(string zone) => zone switch
     {
-        "head" => "Head",
-        "chest" => "Chest",
-        "l_arm" => "L arm",
-        "r_arm" => "R arm",
-        "l_leg" => "L leg",
-        "r_leg" => "R leg",
+        "head" => Tx.head.Text,
+        "chest" => Tx.chest.Text,
+        "l_arm" => Tx.l_arm.Text,
+        "r_arm" => Tx.r_arm.Text,
+        "l_leg" => Tx.l_leg.Text,
+        "r_leg" => Tx.r_leg.Text,
         _ => zone,
     };
 
@@ -155,9 +156,9 @@ public static class HealthZones
         return state.Kind switch
         {
             ZoneKind.Level => string.Create(CultureInfo.InvariantCulture, $"{name} {state.Level}/{MaxLevel}"),
-            ZoneKind.Missing => name + " missing",
-            ZoneKind.Disabled => name + " disabled",
-            _ => name + " dead",
+            ZoneKind.Missing => Loc.T(Tx.missing, name),
+            ZoneKind.Disabled => Loc.T(Tx.disabled, name),
+            _ => Loc.T(Tx.dead, name),
         };
     }
 

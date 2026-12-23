@@ -1,0 +1,15 @@
+no-exosuits-detected = No exosuits detected
+integrity = Integrity
+charge = Charge
+not-found = Not Found
+airtank = Airtank
+kpa = { $a1 } kPa
+not-equipped = Not Equipped
+pilot = Pilot
+none = None
+location = Location
+unknown = Unknown
+used-cargo-space = Used Cargo Space
+message = Message
+recharging = Recharging...
+emp-burst = EMP Burst

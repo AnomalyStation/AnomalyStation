@@ -13,16 +13,17 @@ locale/
   ru/          the Russian text, the same folders and file names as en/
     game/objects/items/tools/engineering/crowbar.ftl    messages
     types/obj.item.ftl                                  names and descriptions of things
+    client/Hud/OptionsPanel.ftl                         the interface: menus, settings, HUD, windows
     misc/names.ftl                                      other names
+    misc/emotes.ftl                                     emote names
+    misc/labels.ftl                                     other interface labels
 godot/assets/locale/
   ru/
     language.toml    the language's own name, genders and keyboard layout
-    ui.po            the interface: menus, settings, HUD, windows
-    extra.po         emote names
   fonts/             fonts for letters the game's pixel fonts lack
 ```
 
-To translate a message, search `locale/en` for its English words. The translation goes into the file with the same
+To translate a text, search `locale/en` for its English words. The translation goes into the file with the same
 path under `locale/ru`, with the same key.
 
 English is a language too. The game reads its English text from `locale/en`. To change a sentence, edit it there and
@@ -71,7 +72,8 @@ Fluent drops spaces at the start of a text, and at the end. Where one is needed,
 has-called-the-shuttle-at = {" "}вызвал шаттл в { CASE($a1, "pre") }.
 ```
 
-`{""}` means "nothing". In `\[ghost\]` the square brackets are real text: keep the backslashes.
+`{""}` means "nothing". English entries write a square bracket that is real text with a backslash, as in `\[ghost\]`.
+In a translation write it without one, `[ghost]`: a backslash there would be shown.
 
 ### Grammatical case
 
@@ -159,20 +161,25 @@ When you have checked a draft, **delete its `# machine draft` line**. The tool c
 human text. For `# needs review`, compare the old English in the comment with the current text in `locale/en`, fix the
 translation, then delete the line.
 
-## Interface text (`.po` files)
+## Interface text
 
-For now the interface is translated in standard gettext files, not in `.ftl`. `msgid` is the English text (do not
-change it) and `msgstr` is the translation. `[]` stands for a value the game puts in:
+The interface works as the messages do. Its files are in `client/`, one for each code file that shows the text, so the
+texts of one window or settings page are together:
 
-```po
+```ftl
+# locale/en/client/ConnectScreen.ftl
+cancel = Cancel
+
+# locale/ru/client/ConnectScreen.ftl
 # machine draft
-#, fuzzy
-msgid "Ping [] ms | [] FPS"
-msgstr "Пинг [] мс | [] FPS"
+cancel = Отмена
 ```
 
-After checking a draft, delete both the `# machine draft` and the `#, fuzzy` lines. A PO editor such as Poedit also
-opens these files.
+A text with no arguments is found by its English when it is drawn. So if two files have the same English text without
+arguments, the game may show one of the two translations in both places: give both the same translation.
+
+`misc/labels.ftl` holds labels that have no file under `client/` yet: values the server sends, such as a criminal
+status, and some fixed texts. `misc/emotes.ftl` holds the names of emotes.
 
 ## The tool
 
@@ -187,23 +194,20 @@ Before a pull request, run `check` and `stats`. `check` must report no problems.
 
 | Command | What it does |
 |---|---|
-| `stats` | counts human text, machine drafts and missing text; `--machine` also lists the drafts in `.po` files |
+| `stats` | counts human text, machine drafts and missing text |
 | `check` | finds broken translations: invalid Fluent, unknown keys or arguments, different HTML tags or `%` words, words that mix alphabets, wrong forms or genders |
 | `update` | brings translations up to date with English (see below) |
-| `extract` | rebuilds the English list of interface strings (`templates/ui.pot`) from the code |
-| `draft-export --file messages` | writes the untranslated entries as numbered lists into `build/locale/drafts` |
-| `draft-apply --file messages` | puts the answered lists back, marked as machine drafts |
-| `assign-keys` | for developers: gives new text in the code a key and writes it into `locale/en` |
+| `draft-export` | writes the untranslated entries as numbered lists into `build/locale/drafts` |
+| `draft-apply` | puts the answered lists back, marked as machine drafts |
+| `assign-keys` | for developers: gives new text in the code a key and writes it into `locale/en`; `--client` does it for the interface |
 | `import-banda` | does not work at the moment |
 
-`--lang CODE` limits `update`, `stats` and `check` to one language. The two draft commands use `ru` without it. They
-also work on a `.po` file: `--file ui.po`.
+`--lang CODE` limits `update`, `stats` and `check` to one language. The two draft commands use `ru` without it.
 
 `check` does not notice an argument you left out, so compare with the English yourself.
 
-`update` does three things:
+`update` does two things:
 
-- adds new interface strings to `ui.po` and drops the ones that are gone;
 - moves translations whose key is gone to `locale/<code>/_obsolete/`;
 - marks `# needs review` where the English differs from the last commit. Use `--since REF` to compare with another
   commit or branch, for example `update --since main`.
@@ -224,6 +228,21 @@ languages are marked for review.
   the text of existing entries.
 - A built server has its own copy of `locale/en` beside the program. Edit that one and restart the server.
 
+## Adding interface text (developers)
+
+Write the text in the client's code as a plain English string, then run `assign-keys --client`. It gives each shown text
+a key, writes the English into `locale/en/client/` and changes the code to name the key: `Tx.cancel.Text`, or
+`Loc.T(Tx.connecting_to, host, port)` for a text with values. Look at the diff before you commit it.
+
+`build/locale/client-left.txt` lists the strings the tool left alone, each with the reason. If one of them is shown to
+the player, change the code so that the tool can see it, or add its English to `locale/en/misc/labels.ftl`.
+
+**Some shown labels are also used by the code.** A label may be sent to the server, or compared in the code with a fixed
+string. Changing its English in `locale/en/client` breaks that, and no build error tells you. Before you change a short
+label, search the code for it. The entries marked `pattern` in `client-left.txt` are labels the code matches this way.
+The English in `misc/labels.ftl` is also written in the code or sent by the server: change both together, or the
+translation is no longer found. Translations are always safe to change.
+
 ## Adding a language
 
 1. Make `godot/assets/locale/<code>/language.toml`. The folder name is the language code, such as `de`. The Russian
@@ -242,20 +261,18 @@ languages are marked for review.
      that radio channel keys work without switching the layout. The two must be the same length. Otherwise leave
      both out.
 
-2. Run `update --lang <code>`. It creates `ui.po` with every interface string.
-3. Make the folder `locale/<code>/`. `update` does **not** create message files. Add a file with the same path as in
-   `locale/en` and write only the entries you translate. Do not copy English text into it, or it counts as translated.
-   `stats` shows how much is missing, and `draft-export --file messages --lang <code>` lists it.
-4. Start with the interface and the names: players see them first.
-5. If the pixel fonts lack your letters, add a `.ttf` font to `godot/assets/locale/fonts/`, named after the font it
+2. Make the folder `locale/<code>/`. `update` does not create its files: add a file with the same path as in `locale/en` and
+   write only the entries you translate. Do not copy English text into it, or it counts as translated.
+   `stats` shows how much is missing, and `draft-export --lang <code>` lists it.
+3. Start with the interface (`client/`) and the names: players see them first.
+4. If the pixel fonts lack your letters, add a `.ttf` font to `godot/assets/locale/fonts/`, named after the font it
    stands in for (for example `Pixellari.<anything>.ttf`). Note its licence in `LICENSE.txt` there; the licence must
    allow redistribution.
-6. Start the game and choose the language in the settings. The option `--locale-misses=FILE` (with a full path) writes
-   the texts that had no translation to FILE when the game closes.
+5. Start the game and choose the language in the settings. The option `--locale-misses=FILE` (with a full path) writes
+   the texts that had no translation to FILE, one a line, when the game closes.
 
 ## Not translated yet
 
-- The interface still uses `.po` files; it will move to `.ftl` later.
 - Most descriptions have no Russian text.
 - Some names and descriptions are set by the game's code, some of them while it runs. These have no type entry.
 - Some text still appears in English, for example the messages shown when you join.

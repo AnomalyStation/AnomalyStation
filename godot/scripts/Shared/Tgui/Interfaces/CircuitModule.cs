@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CircuitModule;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class CircuitModule
                     {
                         Key = is_input ? "add_input_port" : "add_output_port",
                         Fluid = true,
-                        Text = is_input ? "Add Input Port" : "Add Output Port",
+                        Text = is_input ? Tx.add_input_port.Text : Tx.add_output_port.Text,
                         Color = "good",
                         Icon = "plus",
                         OnClick = () => c.Act(is_input ? "add_input_port" : "add_output_port"),
@@ -33,14 +34,14 @@ public static class CircuitModule
             new UiNode(UiKind.StackItem) { Key = "open" }.With(new UiNode(UiKind.Button)
             {
                 Key = "open_internal_circuit",
-                Text = "View Internal Circuit",
+                Text = Tx.view_internal_circuit.Text,
                 TextAlign = "center",
                 Fluid = true,
                 OnClick = () => c.Act("open_internal_circuit"),
             }),
             new UiNode(UiKind.StackItem) { Key = "ports" }.With(new UiNode(UiKind.Stack) { Key = "ports" }.With(
-                new UiNode(UiKind.StackItem) { Key = "inputs", Grow = 1 }.With(Ports("Input Ports", "input_ports", true)),
-                new UiNode(UiKind.StackItem) { Key = "outputs", Grow = 1 }.With(Ports("Output Ports", "output_ports", false))))));
+                new UiNode(UiKind.StackItem) { Key = "inputs", Grow = 1 }.With(Ports(Tx.input_ports.Text, "input_ports", true)),
+                new UiNode(UiKind.StackItem) { Key = "outputs", Grow = 1 }.With(Ports(Tx.output_ports.Text, "output_ports", false))))));
     }
 
     // tg: CircuitModule.jsx:110  PortEntry
@@ -49,7 +50,7 @@ public static class CircuitModule
             new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
                 Key = "name",
-                Tooltip = "Name",
+                Tooltip = Tx.name.Text,
                 TextValue = val.Str("name"),
                 Fluid = true,
                 CommitOnly = true,

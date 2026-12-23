@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SpawnersMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,23 +17,23 @@ public static class SpawnersMenu
         {
             string name = spawner.Str("name");
             var buttons = new UiNode(UiKind.Stack) { Key = "buttons" }.With(
-                new UiNode(UiKind.StackItem) { Key = "left", FontSize = "14px", Color = "green", Text = spawner.Truthy("infinite") ? "Infinite" : TguiFormat.JsNumber(spawner.Num("amount_left")) + " left" },
+                new UiNode(UiKind.StackItem) { Key = "left", FontSize = "14px", Color = "green", Text = spawner.Truthy("infinite") ? Tx.infinite.Text : Loc.T(Tx.left, TguiFormat.JsNumber(spawner.Num("amount_left"))) },
                 new UiNode(UiKind.StackItem) { Key = "act" }.With(
-                    new UiNode(UiKind.Button) { Key = "jump", Text = "Jump", OnClick = () => c.Act("jump", ("name", name)) },
-                    new UiNode(UiKind.Button) { Key = "spawn", Text = "Spawn", OnClick = () => c.Act("spawn", ("name", name)) }));
+                    new UiNode(UiKind.Button) { Key = "jump", Text = Tx.jump.Text, OnClick = () => c.Act("jump", ("name", name)) },
+                    new UiNode(UiKind.Button) { Key = "spawn", Text = Tx.spawn.Text, OnClick = () => c.Act("spawn", ("name", name)) }));
             string desc = spawner.Str("desc");
             var list = new UiNode(UiKind.LabeledList);
             if (!string.IsNullOrEmpty(desc))
-                list.With(Item("desc", "Description", null, desc));
+                list.With(Item("desc", Tx.description.Text, null, desc));
             else
                 list.With(
-                    Item("origin", "Origin", null, Or(spawner.Str("you_are_text"), "Unknown")),
-                    Item("directives", "Directives", null, Or(spawner.Str("flavor_text"), "None")),
-                    Item("conditions", "Conditions", "bad", Or(spawner.Str("important_text"), "None")));
+                    Item("origin", Tx.origin.Text, null, Or(spawner.Str("you_are_text"), Tx.unknown.Text)),
+                    Item("directives", Tx.directives.Text, null, Or(spawner.Str("flavor_text"), Tx.none.Text)),
+                    Item("conditions", Tx.conditions.Text, "bad", Or(spawner.Str("important_text"), Tx.none.Text)));
             stack.With(new UiNode(UiKind.StackItem) { Key = name }.With(
                 new UiNode(UiKind.Section) { Key = "section", Fill = true, Title = TguiFormat.CapitalizeAll(name), Buttons = buttons }.With(list)));
         }
-        return c.Window(700, 525, "Spawners Menu", new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(stack));
+        return c.Window(700, 525, Tx.spawners_menu.Text, new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(stack));
     }
 
     // a labeled item whose long text wraps at the window's width (a wrapping box, as the kit's labels do not wrap)

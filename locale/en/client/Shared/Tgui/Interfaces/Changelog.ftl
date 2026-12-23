@@ -1,0 +1,3 @@
+anomaly-station = Anomaly Station
+changelog = Changelog
+loading-changelog-data = Loading changelog data...

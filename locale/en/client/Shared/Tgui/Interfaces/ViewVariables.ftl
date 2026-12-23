@@ -1,0 +1,12 @@
+icon-state = icon: { $a1 }, state: { $a2 }
+marked-object = Marked Object
+var-edited = Var Edited
+deleted = Deleted
+refresh = Refresh
+actions = Actions
+search = Search...
+edit = Edit
+change = Change
+mass-modify = Mass modify
+remove = Remove
+read-only = (READ ONLY)

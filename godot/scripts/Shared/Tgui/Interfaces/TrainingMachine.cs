@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TrainingMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -11,8 +12,8 @@ public static class TrainingMachine
     public static UiNode Render(TguiContext c)
     {
         // tg: TrainingMachine.tsx:23  <Window width={230} height={150} title="AURUMILL">
-        return c.Window(230, 150, "AURUMILL",
-            new UiNode(UiKind.Section) { Title = "Training Machine", Fill = true }.With(TrainingControls(c)));
+        return c.Window(230, 150, Tx.aurumill.Text,
+            new UiNode(UiKind.Section) { Title = Tx.training_machine.Text, Fill = true }.With(TrainingControls(c)));
     }
 
     /** Creates a labeledlist of controls */
@@ -25,7 +26,7 @@ public static class TrainingMachine
         bool moving = data.Truthy("moving");
 
         return new UiNode(UiKind.LabeledControls).With(
-            new UiNode(UiKind.LabeledControl) { Label = "Speed" }.With(
+            new UiNode(UiKind.LabeledControl) { Label = Tx.speed.Text }.With(
                 new UiNode(UiKind.Knob)
                 {
                     Key = "movespeed",
@@ -37,7 +38,7 @@ public static class TrainingMachine
                     MaxValue = 10,
                     OnChange = value => c.Act("movespeed", ("movespeed", value)),
                 }),
-            new UiNode(UiKind.LabeledControl) { Label = "Range" }.With(
+            new UiNode(UiKind.LabeledControl) { Label = Tx.range.Text }.With(
                 new UiNode(UiKind.Knob)
                 {
                     Key = "range",
@@ -61,7 +62,7 @@ public static class TrainingMachine
                     Bold = true,
                     FontSize = "1.4em",
                     TextAlign = "center",
-                    Text = moving ? "END" : "BEGIN",
+                    Text = moving ? Tx.end.Text : Tx.begin.Text,
                     OnClick = () => c.Act("toggle"),
                 }));
     }

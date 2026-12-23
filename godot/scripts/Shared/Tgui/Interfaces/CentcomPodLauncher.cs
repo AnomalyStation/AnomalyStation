@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CentcomPodLauncher;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,67 +28,67 @@ public static class CentcomPodLauncher
     // tg: constants.ts:107
     private static readonly Effect[] EffectsLoad =
     {
-        new("launchAll", "globe", "Launch All Turfs", "launchChoice", 0),
-        new("launchOrdered", "sort-amount-down-alt", "Launch Turf Ordered", "launchChoice", 1),
-        new("launchRandomTurf", "dice", "Pick Random Turf", "launchChoice", 2),
+        new("launchAll", "globe", Tx.launch_all_turfs.Text, "launchChoice", 0),
+        new("launchOrdered", "sort-amount-down-alt", Tx.launch_turf_ordered.Text, "launchChoice", 1),
+        new("launchRandomTurf", "dice", Tx.pick_random_turf.Text, "launchChoice", 2),
         Divider,
-        new("launchWholeTurf", "expand", "Launch Whole Turf", "launchRandomItem", 0),
-        new("launchRandomItem", "dice", "Pick Random Item", "launchRandomItem", 1),
+        new("launchWholeTurf", "expand", Tx.launch_whole_turf.Text, "launchRandomItem", 0),
+        new("launchRandomItem", "dice", Tx.pick_random_item.Text, "launchRandomItem", 1),
         Divider,
-        new("launchClone", "clone", "Clone", "launchClone"),
+        new("launchClone", "clone", Tx.clone.Text, "launchClone"),
     };
 
     // tg: constants.ts:155
     private static readonly Effect[] EffectsNormal =
     {
-        new("effectTarget", "user-check", "Specific Target", "effectTarget"),
-        new("effectBluespace", "hand-paper", "Pod Stays", "effectBluespace", 0),
-        new("effectStealth", "user-ninja", "Stealth", "effectStealth"),
-        new("effectQuiet", "volume-mute", "Quiet", "effectQuiet"),
-        new("effectMissile", "rocket", "Missile Mode", "effectMissile"),
-        new("effectBurst", "certificate", "Burst Launch", "effectBurst"),
-        new("effectCircle", "ruler-combined", "Any Descent Angle", "effectCircle"),
-        new("effectAnnounce", "ghost", "No Ghost Alert\n(If you dont want to\nentertain bored ghosts)", "effectAnnounce", 0),
+        new("effectTarget", "user-check", Tx.specific_target.Text, "effectTarget"),
+        new("effectBluespace", "hand-paper", Tx.pod_stays.Text, "effectBluespace", 0),
+        new("effectStealth", "user-ninja", Tx.stealth.Text, "effectStealth"),
+        new("effectQuiet", "volume-mute", Tx.quiet.Text, "effectQuiet"),
+        new("effectMissile", "rocket", Tx.missile_mode.Text, "effectMissile"),
+        new("effectBurst", "certificate", Tx.burst_launch.Text, "effectBurst"),
+        new("effectCircle", "ruler-combined", Tx.any_descent_angle.Text, "effectCircle"),
+        new("effectAnnounce", "ghost", Tx.no_ghost_alert_if_you_dont_want.Text, "effectAnnounce", 0),
     };
 
     // tg: constants.ts:204
     private static readonly Effect[] EffectsHarm =
     {
-        new("create_sparks", "certificate", "Create sparks; May cause fires if there is plasma in the air", "create_sparks", 1),
+        new("create_sparks", "certificate", Tx.create_sparks_may_cause_fires_if_there.Text, "create_sparks", 1),
         Divider,
-        new("explosionCustom", "bomb", "Explosion Custom", "explosionChoice", 1),
-        new("explosionBus", "bomb", "Adminbus Explosion\nWhat are they gonna do, ban you?", "explosionChoice", 2),
+        new("explosionCustom", "bomb", Tx.explosion_custom.Text, "explosionChoice", 1),
+        new("explosionBus", "bomb", Tx.adminbus_explosion_what_are_they_gonna_d.Text, "explosionChoice", 2),
         Divider,
-        new("damageCustom", "skull", "Custom Damage", "damageChoice", 1),
-        new("damageGib", "skull-crossbones", "Gib", "damageChoice", 2),
+        new("damageCustom", "skull", Tx.custom_damage.Text, "damageChoice", 1),
+        new("damageGib", "skull-crossbones", Tx.gib.Text, "damageChoice", 2),
         Divider,
-        new("effectShrapnel", "cloud-meatball", "Projectile Cloud", "effectShrapnel", Details: true),
-        new("effectStun", "sun", "Stun", "effectStun"),
-        new("effectLimb", "socks", "Delimb", "effectLimb"),
-        new("effectOrgans", "book-dead", "Yeet Organs", "effectOrgans"),
+        new("effectShrapnel", "cloud-meatball", Tx.projectile_cloud.Text, "effectShrapnel", Details: true),
+        new("effectStun", "sun", Tx.stun.Text, "effectStun"),
+        new("effectLimb", "socks", Tx.delimb.Text, "effectLimb"),
+        new("effectOrgans", "book-dead", Tx.yeet_organs.Text, "effectOrgans"),
     };
 
     // tg: constants.ts:44  REVERSE_OPTIONS: title, key (when it differs), icon
     private static readonly (string Title, string Key, string Icon)[] ReverseOptions =
     {
-        ("Mobs", null, "user"),
-        ("Unanchored\nObjects", "Unanchored", "cube"),
-        ("Anchored\nObjects", "Anchored", "anchor"),
-        ("Under-Floor", "Underfloor", "eye-slash"),
-        ("Wall-Mounted", "Wallmounted", "link"),
-        ("Floors", null, "border-all"),
-        ("Walls", null, "square"),
-        ("Mechs", "Mecha", "truck"),
+        (Tx.mobs.Text, null, "user"),
+        (Tx.unanchored_objects.Text, Tx.unanchored.Text, "cube"),
+        (Tx.anchored_objects.Text, Tx.anchored.Text, "anchor"),
+        (Tx.under_floor.Text, Tx.underfloor.Text, "eye-slash"),
+        (Tx.wall_mounted.Text, Tx.wallmounted.Text, "link"),
+        (Tx.floors.Text, null, "border-all"),
+        (Tx.walls.Text, null, "square"),
+        (Tx.mechs.Text, Tx.mecha.Text, "truck"),
     };
 
-    private static readonly string[] Delays = { "Pre", "Fall", "Open", "Exit" };
+    private static readonly string[] Delays = { Tx.pre.Text, Tx.fall.Text, Tx.open.Text, Tx.exit.Text };
 
     private static readonly (string Title, string Act, string Tooltip)[] Sounds =
     {
-        ("Fall", "fallingSound", "Plays during fall, ends on land"),
-        ("Land", "landingSound", "Plays after pod lands"),
-        ("Open", "openingSound", "Plays when pod opens"),
-        ("Exit", "leavingSound", "Plays when pod leaves"),
+        (Tx.fall.Text, "fallingSound", Tx.plays_during_fall_ends_on_land.Text),
+        (Tx.land.Text, "landingSound", Tx.plays_after_pod_lands.Text),
+        (Tx.open.Text, "openingSound", Tx.plays_when_pod_opens.Text),
+        (Tx.exit.Text, "leavingSound", Tx.plays_when_pod_leaves.Text),
     };
 
     // a preset the admin saved in this window: the pod's whole data, as tg's saves it
@@ -99,7 +100,7 @@ public static class CentcomPodLauncher
         bool compact = c.UseState("compact", false);
         UiValue d = c.Data;
 
-        return c.Window(compact ? 460 : 730, compact ? 360 : 440, "Supply Pod Menu (Use against Helen Weinstein)",
+        return c.Window(compact ? 460 : 730, compact ? 360 : 440, Tx.supply_pod_menu_use_against_helen_weinst.Text,
             new UiNode(UiKind.Stack) { Key = "root", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "status" }.With(StatusPage(c, compact)),
                 new UiNode(UiKind.StackItem) { Key = "main", Grow = 1 }.With(
@@ -122,30 +123,30 @@ public static class CentcomPodLauncher
     private static UiNode Launch(TguiContext c, bool compact) => new UiNode(UiKind.Button)
     {
         Key = "giveLauncher", Fluid = true, Selected = c.Data.Truthy("giveLauncher"), TextAlign = "center",
-        Tooltip = "You should know what the\nCodex Astartes says about this",
+        Tooltip = Tx.you_should_know_what_the_codex_astartes.Text,
         OnClick = () => c.Act("giveLauncher"),
-    }.With(new UiNode(UiKind.Box) { Bold = true, FontSize = "1.4em", Text = "LAUNCH" });
+    }.With(new UiNode(UiKind.Box) { Bold = true, FontSize = "1.4em", Text = Tx.launch.Text });
 
     // tg: PodStatusPage.tsx:9
     private static UiNode StatusPage(TguiContext c, bool compact)
     {
-        var groups = new (string Label, Effect[] List)[] { ("Load From", EffectsLoad), ("Normal Effects", EffectsNormal), ("Harmful Effects", EffectsHarm) };
+        var groups = new (string Label, Effect[] List)[] { (Tx.load_from.Text, EffectsLoad), (Tx.normal_effects.Text, EffectsNormal), (Tx.harmful_effects.Text, EffectsHarm) };
         var row = new UiNode(UiKind.Stack) { Key = "effects" };
         foreach ((string label, Effect[] list) in groups)
         {
             row.Children.Add(new UiNode(UiKind.StackItem) { Key = "group:" + label }.With(
-                new UiNode(UiKind.Box) { Bold = true, Color = "label", Text = compact ? "" : (label == "Load From" ? "Load" : label) + ":" },
+                new UiNode(UiKind.Box) { Bold = true, Color = "label", Text = compact ? "" : (label == Tx.load_from.Text ? Tx.load.Text : label) + ":" },
                 new UiNode(UiKind.Box).With(list.Select((effect, i) => EffectButton(c, effect, i, list.Length > 1)))));
             row.Children.Add(new UiNode(UiKind.Divider) { Key = "divider:" + label });
         }
         row.Children.Add(new UiNode(UiKind.StackItem) { Key = "extras" }.With(
-            new UiNode(UiKind.Box) { Bold = true, Color = "label", Text = "Extras:" },
+            new UiNode(UiKind.Box) { Bold = true, Color = "label", Text = Tx.extras.Text },
             new UiNode(UiKind.Box).With(
-                new UiNode(UiKind.Button) { Key = "gamePanel", Color = "transparent", Icon = "list-alt", Tooltip = "Game Panel", OnClick = () => c.Act("gamePanel") },
-                new UiNode(UiKind.Button) { Key = "buildMode", Color = "transparent", Icon = "hammer", Tooltip = "Build Mode", OnClick = () => c.Act("buildMode") },
+                new UiNode(UiKind.Button) { Key = "gamePanel", Color = "transparent", Icon = "list-alt", Tooltip = Tx.game_panel.Text, OnClick = () => c.Act("gamePanel") },
+                new UiNode(UiKind.Button) { Key = "buildMode", Color = "transparent", Icon = "hammer", Tooltip = Tx.build_mode.Text, OnClick = () => c.Act("buildMode") },
                 new UiNode(UiKind.Button)
                 {
-                    Key = "compact", Color = "transparent", Icon = compact ? "expand" : "compress", Tooltip = compact ? "Expand mode" : "Compact mode",
+                    Key = "compact", Color = "transparent", Icon = compact ? "expand" : "compress", Tooltip = compact ? Tx.expand_mode.Text : Tx.compact_mode.Text,
                     OnClick = () =>
                     {
                         c.SetState("compact", !compact);
@@ -165,7 +166,7 @@ public static class CentcomPodLauncher
         // a choice button is selected when its field holds its number; a plain toggle, when its field is set
         bool selected = effect.Selected != null && (effect.Choice == 1 && IsToggle(effect) ? c.Data.Truthy(effect.Selected) : c.Data.Num(effect.Selected, -1) == effect.Choice);
         string tooltip = effect.Details && c.Data.Truthy("effectShrapnel")
-            ? effect.Title + "\n" + c.Data.Str("shrapnelType") + "\nMagnitude:" + c.Data.Str("shrapnelMagnitude")
+            ? Loc.T(Tx.magnitude, effect.Title, c.Data.Str("shrapnelType"), c.Data.Str("shrapnelMagnitude"))
             : effect.Title;
         return new UiNode(UiKind.Button) { Key = effect.Act, Icon = effect.Icon, Selected = selected, Tooltip = tooltip, OnClick = () => c.Act(effect.Act) };
     }
@@ -185,13 +186,13 @@ public static class CentcomPodLauncher
         });
         return new UiNode(UiKind.Section)
         {
-            Key = "bays", Fill = true, Title = "Bay",
+            Key = "bays", Fill = true, Title = Tx.bay.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Button) { Key = "clearBay", Color = "transparent", Icon = "trash", Tooltip = "Clears everything\nfrom the selected bay", OnClick = () => c.Act("clearBay") },
+                new UiNode(UiKind.Button) { Key = "clearBay", Color = "transparent", Icon = "trash", Tooltip = Tx.clears_everything_from_the_selected_bay.Text, OnClick = () => c.Act("clearBay") },
                 new UiNode(UiKind.Button)
                 {
                     Key = "bay-help", Color = "transparent", Icon = "question",
-                    Tooltip = "Each option corresponds\nto an area on centcom.\nLaunched pods will\nbe filled with items\nin these areas according\nto the \"Load from Bay\"\noptions at the top left.",
+                    Tooltip = Tx.each_option_corresponds_to_an_area_on.Text,
                 }),
         }.With(buttons);
     }
@@ -203,13 +204,13 @@ public static class CentcomPodLauncher
         bool reversing = c.Data.Truthy("effectReverse");
         return new UiNode(UiKind.Section)
         {
-            Key = "timing", Fill = true, Title = "Time",
+            Key = "timing", Fill = true, Title = Tx.time.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Button) { Key = "resetTiming", Color = "transparent", Icon = "undo", Tooltip = "Reset all pod\ntimings/delays", OnClick = () => c.Act("resetTiming") },
+                new UiNode(UiKind.Button) { Key = "resetTiming", Color = "transparent", Icon = "undo", Tooltip = Tx.reset_all_pod_timings_delays.Text, OnClick = () => c.Act("resetTiming") },
                 new UiNode(UiKind.Button)
                 {
                     Key = "toggleRevDelays", Color = "transparent", Disabled = !reversing, Icon = customReverse ? "toggle-on" : "toggle-off", Selected = customReverse,
-                    Tooltip = "Toggle Reverse Delays\nNote: Top set is\nnormal delays, bottom set\nis reversing pod's delays",
+                    Tooltip = Tx.toggle_reverse_delays_note_top_set_is.Text,
                     OnClick = () => c.Act("toggleRevDelays"),
                 }),
         }.With(
@@ -249,10 +250,10 @@ public static class CentcomPodLauncher
         double volume = c.Data.Num("soundVolume"), defaultVolume = c.Data.Num("defaultSoundVolume");
         return new UiNode(UiKind.Section)
         {
-            Key = "sounds", Fill = true, Title = "Sounds",
+            Key = "sounds", Fill = true, Title = Tx.sounds.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "soundVolume", Color = "transparent", Icon = "volume-up", Selected = volume != defaultVolume, Tooltip = "Sound Volume:" + volume.ToString(CultureInfo.InvariantCulture),
+                Key = "soundVolume", Color = "transparent", Icon = "volume-up", Selected = volume != defaultVolume, Tooltip = Loc.T(Tx.sound_volume, volume.ToString(CultureInfo.InvariantCulture)),
                 OnClick = () => c.Act("soundVolume"),
             },
         }.With(Sounds.Select(s => new UiNode(UiKind.Button) { Key = s.Act, Text = s.Title, Selected = c.Data.Truthy(s.Act), Tooltip = s.Tooltip, OnClick = () => c.Act(s.Act) }));
@@ -264,10 +265,10 @@ public static class CentcomPodLauncher
         string styleChoice = c.Data.Str("styleChoice");
         return new UiNode(UiKind.Section)
         {
-            Key = "style", Fill = true, Scrollable = true, Title = "Style",
+            Key = "style", Fill = true, Scrollable = true, Title = Tx.style.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "effectName", Color = "transparent", Icon = "edit", Text = "Name", Selected = c.Data.Truthy("effectName"), Tooltip = "Edit pod's\nname/desc.",
+                Key = "effectName", Color = "transparent", Icon = "edit", Text = Tx.name.Text, Selected = c.Data.Truthy("effectName"), Tooltip = Tx.edit_pods_name_desc.Text,
                 OnClick = () => c.Act("effectName"),
             },
         }.With(c.Data.Arr("podStyles").Select(page =>
@@ -302,11 +303,11 @@ public static class CentcomPodLauncher
         if (reversing)
             body = new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "dropoff" }.With(
-                    new UiNode(UiKind.Button) { Key = "pickDropoffTurf", Text = "Dropoff Turf", Selected = c.Data.Truthy("picking_dropoff_turf"), Tooltip = "Where reverse pods\ngo after landing", OnClick = () => c.Act("pickDropoffTurf") },
+                    new UiNode(UiKind.Button) { Key = "pickDropoffTurf", Text = Tx.dropoff_turf.Text, Selected = c.Data.Truthy("picking_dropoff_turf"), Tooltip = Tx.where_reverse_pods_go_after_landing.Text, OnClick = () => c.Act("pickDropoffTurf") },
                     new UiNode(UiKind.Button)
                     {
                         Key = "clearDropoffTurf", Disabled = !c.Data.Truthy("customDropoff"), Icon = "trash",
-                        Tooltip = "Clears the custom dropoff\nlocation. Reverse pods will\ninstead dropoff at the\nselected bay.",
+                        Tooltip = Tx.clears_the_custom_dropoff_location_rever.Text,
                         OnClick = () =>
                         {
                             c.Act("clearDropoffTurf");
@@ -326,10 +327,10 @@ public static class CentcomPodLauncher
 
         return new UiNode(UiKind.Section)
         {
-            Key = "reverse", Fill = true, Title = "Reverse",
+            Key = "reverse", Fill = true, Title = Tx.reverse.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "effectReverse", Icon = reversing ? "toggle-on" : "toggle-off", Selected = reversing, Tooltip = "Doesn't send items.\nAfer landing, returns to\ndropoff turf (or bay\nif none specified).",
+                Key = "effectReverse", Icon = reversing ? "toggle-on" : "toggle-off", Selected = reversing, Tooltip = Tx.doesnt_send_items_afer_landing_returns_t.Text,
                 OnClick = () =>
                 {
                     c.Act("effectReverse");
@@ -356,28 +357,28 @@ public static class CentcomPodLauncher
 
         UiNode GoBack() => new UiNode(UiKind.Button)
         {
-            Key = "teleportBack", Disabled = oldArea.Length == 0, Icon = "undo-alt", Text = oldArea.Length > 0 ? oldArea[..Math.Min(oldArea.Length, 17)] : "Go Back",
+            Key = "teleportBack", Disabled = oldArea.Length == 0, Icon = "undo-alt", Text = oldArea.Length > 0 ? oldArea[..Math.Min(oldArea.Length, 17)] : Tx.go_back.Text,
             OnClick = () => c.Act("teleportBack"),
         };
 
         // tg: Tabs.tsx:6  the note under the pod view, and the teleport buttons under the others
         UiNode page = tab switch
         {
-            TabPod => new UiNode(UiKind.Box) { Color = "label", Text = "Note: You can right click on this\nblueprint pod and edit vars directly" },
-            TabBay => new UiNode(UiKind.Fragment).With(new UiNode(UiKind.Button) { Key = "teleportCentcom", Icon = "street-view", Text = "Teleport", OnClick = () => c.Act("teleportCentcom") }, GoBack()),
-            _ => new UiNode(UiKind.Fragment).With(new UiNode(UiKind.Button) { Key = "teleportDropoff", Icon = "street-view", Text = "Teleport", OnClick = () => c.Act("teleportDropoff") }, GoBack()),
+            TabPod => new UiNode(UiKind.Box) { Color = "label", Text = Tx.note_you_can_right_click_on_this.Text },
+            TabBay => new UiNode(UiKind.Fragment).With(new UiNode(UiKind.Button) { Key = "teleportCentcom", Icon = "street-view", Text = Tx.teleport.Text, OnClick = () => c.Act("teleportCentcom") }, GoBack()),
+            _ => new UiNode(UiKind.Fragment).With(new UiNode(UiKind.Button) { Key = "teleportDropoff", Icon = "street-view", Text = Tx.teleport.Text, OnClick = () => c.Act("teleportDropoff") }, GoBack()),
         };
 
         string mapRef = c.Data.Str("mapRef");
         return new UiNode(UiKind.Section)
         {
-            Key = "view", Fill = true, Title = "View",
+            Key = "view", Fill = true, Title = Tx.view.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
-                c.Data.Truthy("customDropoff") && c.Data.Truthy("effectReverse") ? TabButton("tab-dropoff", "arrow-circle-down", "View Dropoff Location", TabDropoff) : null,
-                TabButton("tab-pod", "rocket", "View Pod", TabPod),
-                TabButton("tab-bay", "th", "View Source Bay", TabBay),
+                c.Data.Truthy("customDropoff") && c.Data.Truthy("effectReverse") ? TabButton("tab-dropoff", "arrow-circle-down", Tx.view_dropoff_location.Text, TabDropoff) : null,
+                TabButton("tab-pod", "rocket", Tx.view_pod.Text, TabPod),
+                TabButton("tab-bay", "th", Tx.view_source_bay.Text, TabBay),
                 new UiNode(UiKind.Box) { Key = "bar", Color = Grey, Text = "|" },
-                new UiNode(UiKind.Button) { Key = "refreshView", Color = "transparent", Icon = "sync-alt", Tooltip = "Refresh view window in case it breaks", OnClick = () => c.Act("refreshView") }),
+                new UiNode(UiKind.Button) { Key = "refreshView", Color = "transparent", Icon = "sync-alt", Tooltip = Tx.refresh_view_window_in_case_it_breaks.Text, OnClick = () => c.Act("refreshView") }),
         }.With(
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "page" }.With(page),
@@ -420,14 +421,14 @@ public static class CentcomPodLauncher
 
         var buttons = new List<UiNode>();
         if (!editing)
-            buttons.Add(Tool("new", "plus", "New Preset", () => c.SetState("presetEditing", true)));
-        buttons.Add(Tool("save", "download", "Saves preset", () =>
+            buttons.Add(Tool("new", "plus", Tx.new_preset.Text, () => c.SetState("presetEditing", true)));
+        buttons.Add(Tool("save", "download", Tx.saves_preset.Text, () =>
         {
             if (selectedId.Length > 0)
                 c.SetState("presets", presets.Select(p => p.Id == selectedId ? p with { Data = c.Data } : p).ToList());
         }));
-        buttons.Add(Tool("load", "upload", "Loads preset", () => Load(selectedId)));
-        buttons.Add(Tool("delete", "trash", "Deletes the selected preset", () =>
+        buttons.Add(Tool("load", "upload", Tx.loads_preset.Text, () => Load(selectedId)));
+        buttons.Add(Tool("delete", "trash", Tx.deletes_the_selected_preset.Text, () =>
         {
             c.SetState("presets", presets.Where(p => p.Id != selectedId).ToList());
             c.SetState("presetId", "");
@@ -437,10 +438,10 @@ public static class CentcomPodLauncher
         if (editing)
             body.Add(new UiNode(UiKind.Stack) { Key = "editing", Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "name" }.With(
-                    new UiNode(UiKind.Input) { Key = "presetName", AutoFocus = true, Tooltip = "Preset Name", TextValue = name, OnInput = v => c.SetState("presetName", v) },
+                    new UiNode(UiKind.Input) { Key = "presetName", AutoFocus = true, Tooltip = Tx.preset_name.Text, TextValue = name, OnInput = v => c.SetState("presetName", v) },
                     new UiNode(UiKind.Button)
                     {
-                        Key = "confirm", Icon = "check", Tooltip = "Confirm",
+                        Key = "confirm", Icon = "check", Tooltip = Tx.confirm.Text,
                         OnClick = () =>
                         {
                             if (name.Trim().Length > 0)
@@ -449,22 +450,22 @@ public static class CentcomPodLauncher
                             c.SetState("presetEditing", false);
                         },
                     },
-                    new UiNode(UiKind.Button) { Key = "cancel", Icon = "window-close", Tooltip = "Cancel", OnClick = () => { c.SetState("presetName", ""); c.SetState("presetEditing", false); } }),
+                    new UiNode(UiKind.Button) { Key = "cancel", Icon = "window-close", Tooltip = Tx.cancel.Text, OnClick = () => { c.SetState("presetName", ""); c.SetState("presetEditing", false); } }),
                 new UiNode(UiKind.StackItem) { Key = "hue" }.With(
-                    new UiNode(UiKind.Box) { Text = "Hue:" },
+                    new UiNode(UiKind.Box) { Text = Tx.hue.Text },
                     new UiNode(UiKind.NumberInput) { Key = "presetHue", MinValue = 0, MaxValue = 360, Step = 5, StepPixelSize = 5, Value = hue, Width = "40px", OnChange = v => c.SetState("presetHue", (int)v) },
                     new UiNode(UiKind.ColorBox) { Key = "hue-swatch", Color = HueColor(hue), Width = "20px", Height = "20px" }),
                 new UiNode(UiKind.Divider) { Key = "editing-divider", Rule = true }));
         if (presets.Count == 0)
-            body.Add(new UiNode(UiKind.Box) { Key = "empty", Color = Grey, Text = "Click [+] to define a new preset. They are kept while this window is open." });
+            body.Add(new UiNode(UiKind.Box) { Key = "empty", Color = Grey, Text = Tx.click_to_define_a_new_preset_they.Text });
         foreach (Preset preset in presets)
             body.Add(new UiNode(UiKind.Button)
             {
                 Key = "preset:" + preset.Id, Fluid = true, Text = preset.Title, Background = HueColor(preset.Hue), Selected = selectedId == preset.Id,
                 OnClick = () => c.SetState("presetId", preset.Id), OnDoubleClick = () => Load(preset.Id),
             });
-        body.Add(new UiNode(UiKind.Box) { Key = "note", Color = Grey, Text = "NOTE: Custom sounds from outside the base game files will not save!" });
+        body.Add(new UiNode(UiKind.Box) { Key = "note", Color = Grey, Text = Tx.note_custom_sounds_from_outside_the_base.Text });
 
-        return new UiNode(UiKind.Section) { Key = "presets", Fill = true, Scrollable = true, Title = "Presets", Buttons = new UiNode(UiKind.Fragment).With(buttons) }.With(body);
+        return new UiNode(UiKind.Section) { Key = "presets", Fill = true, Scrollable = true, Title = Tx.presets.Text, Buttons = new UiNode(UiKind.Fragment).With(buttons) }.With(body);
     }
 }

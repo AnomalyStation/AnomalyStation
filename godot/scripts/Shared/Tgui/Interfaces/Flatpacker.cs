@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Flatpacker;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,12 +28,12 @@ public static class Flatpacker
                 {
                     Key = "label",
                     FontSize = "18px",
-                    Text = hasDesign ? TguiFormat.ToTitleCase(design.Str("name") ?? "") : "No Board!",
+                    Text = hasDesign ? TguiFormat.ToTitleCase(design.Str("name") ?? "") : Tx.no_board.Text,
                 })),
             new UiNode(UiKind.StackItem) { Key = "eject" }.With(new UiNode(UiKind.Button)
             {
                 Key = "ejectBoard",
-                Tooltip = "Eject Board",
+                Tooltip = Tx.eject_board.Text,
                 Icon = "eject",
                 Width = "37px",
                 Height = "37px",
@@ -44,7 +45,7 @@ public static class Flatpacker
             ? new UiNode(UiKind.Stack) { Key = "design", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "preview", Width = "15em" }.With(BoardPreview(c, design)),
                 new UiNode(UiKind.StackItem) { Key = "cost", Grow = 1 }.With(CostPreview(design.Arr("requiredMaterials"), sheetMaterialAmount)))
-            : new UiNode(UiKind.NoticeBox) { Key = "noboard", Text = "No circuit present!" };
+            : new UiNode(UiKind.NoticeBox) { Key = "noboard", Text = Tx.no_circuit_present.Text };
 
         var content = new UiNode(UiKind.Stack) { Key = "root", Vertical = true, Fill = true, Align = "stretch" }.With(
             new UiNode(UiKind.StackItem) { Key = "header" }.With(header),
@@ -55,9 +56,9 @@ public static class Flatpacker
         // tg: Flatpacker.tsx:44  {!!busy && <Dimmer><Icon name="cog" spin />{' Flatpacking...'}</Dimmer>}
         UiNode window = busy
             ? new UiNode(UiKind.Dimmer) { Key = "busy", Fill = true }.With(content,
-                new UiNode(UiKind.Box) { Key = "busyText", FontSize = "2em", TextAlign = "center", Icon = "cog", Spin = true, Text = " Flatpacking..." })
+                new UiNode(UiKind.Box) { Key = "busyText", FontSize = "2em", TextAlign = "center", Icon = "cog", Spin = true, Text = Tx.flatpacking.Text })
             : content;
-        return c.Window(670, 400, "Flatpacker", window);
+        return c.Window(670, 400, Tx.flatpacker.Text, window);
     }
 
     // tg: Flatpacker.tsx:127  BoardPreview
@@ -76,7 +77,7 @@ public static class Flatpacker
                     Icon = "cog",
                     FontSize = "1.2em",
                     TextAlign = "center",
-                    Text = "Print",
+                    Text = Tx.print.Text,
                     Disabled = disableReason != "",
                     Tooltip = disableReason,
                     OnClick = () => c.Act("build"),
@@ -88,7 +89,7 @@ public static class Flatpacker
     {
         var section = new UiNode(UiKind.Section) { Key = "costs", Fill = true, Scrollable = true };
         if (materials.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "nomats", Text = "No materials required!" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "nomats", Text = Tx.no_materials_required.Text });
         var table = new UiNode(UiKind.Table) { Key = "costTable" };
         foreach (UiValue material in materials)
         {

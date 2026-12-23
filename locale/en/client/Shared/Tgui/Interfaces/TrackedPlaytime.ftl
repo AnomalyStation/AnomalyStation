@@ -1,0 +1,11 @@
+this-server-has-disabled-tracking = This server has disabled tracking.
+you-have-no-records = You have no records.
+total = Total
+ghost = Ghost
+living = Living
+admin = Admin
+jobs = Jobs
+job-playtime-exempt = Job Playtime Exempt
+special = Special
+tracked-playtime = Tracked Playtime
+no-recorded-playtime-hours-for-this-sect = No recorded playtime hours for this section.

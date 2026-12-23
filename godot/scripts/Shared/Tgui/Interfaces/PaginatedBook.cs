@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PaginatedBook;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -84,7 +85,7 @@ internal static class PaginatedBook
         foreach (PageEntry entry in entryDisplay)
             stack.With(new UiNode(UiKind.StackItem) { Key = "entry-item:" + entry.Entry.Str("id") }.With(new UiNode(UiKind.Section) { Key = "entry:" + entry.Entry.Str("id") }.With(renderEntry(entry.Entry))));
         if (tocDisplay.Count == 0 && entryDisplay.Count == 0)
-            stack.With(blankPage?.Invoke() ?? new UiNode(UiKind.StackItem) { Key = "blank", Text = "This page intentionally left blank." });
+            stack.With(blankPage?.Invoke() ?? new UiNode(UiKind.StackItem) { Key = "blank", Text = Tx.this_page_intentionally_left_blank.Text });
         return new UiNode(UiKind.Section) { Key = key, Fill = true }.With(stack);
     }
 
@@ -135,7 +136,7 @@ internal static class PaginatedBook
         c.WindowTheme = "ntos_lightmode";
         return c.Window(765, windowHeight, title, new UiNode(UiKind.Stack) { Key = "book", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "turner" }.With(new UiNode(UiKind.Section) { Key = "turner" }.With(
-                PageTurn(c, page, page <= finalTocPage ? "Table of Contents" : title, lastPage))),
+                PageTurn(c, page, page <= finalTocPage ? Tx.table_of_contents.Text : title, lastPage))),
             new UiNode(UiKind.StackItem) { Key = "pages", Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "left", Grow = 1 }.With(FakePage(c, "left", allTocWithPages.Where(e => e.DisplayedPage == page).ToList(),
                     allEntriesWithPages.Where(e => e.Page == page).ToList(), renderEntry, renderTocEntry, blankPage)),
@@ -144,5 +145,5 @@ internal static class PaginatedBook
     }
 
     // tg: DSMBook.tsx:4 and IDCBook.tsx:4  the DeForest logo of a blank page (styles/interfaces/DeForestLogo.scss): its company name
-    internal static UiNode DeForestPage() => new UiNode(UiKind.StackItem) { Key = "deforest_logo", TextAlign = "center", Grow = 1, Color = "label", Text = "DeForest Medical Corporation" };
+    internal static UiNode DeForestPage() => new UiNode(UiKind.StackItem) { Key = "deforest_logo", TextAlign = "center", Grow = 1, Color = "label", Text = Tx.deforest_medical_corporation.Text };
 }

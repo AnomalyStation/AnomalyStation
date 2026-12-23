@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OutfitManager;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,22 +28,22 @@ public static class OutfitManager
                 }),
                 new UiNode(UiKind.StackItem) { Key = "save" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "save-button", Icon = "save", Tooltip = "Save this outfit to a file", OnClick = () => c.Act("save", ("outfit", reference)),
+                    Key = "save-button", Icon = "save", Tooltip = Tx.save_this_outfit_to_a_file.Text, OnClick = () => c.Act("save", ("outfit", reference)),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "delete" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "delete-button", Icon = "trash-alt", Color = "bad", Tooltip = "Delete this outfit", OnClick = () => c.Act("delete", ("outfit", reference)),
+                    Key = "delete-button", Icon = "trash-alt", Color = "bad", Tooltip = Tx.delete_this_outfit.Text, OnClick = () => c.Act("delete", ("outfit", reference)),
                 }))));
         }
 
-        return c.Window(300, 300, "Outfit Manager",
+        return c.Window(300, 300, Tx.outfit_manager.Text,
             new UiNode(UiKind.Section)
             {
-                Key = "manager", Fill = true, Scrollable = true, Title = "Custom Outfit Manager",
+                Key = "manager", Fill = true, Scrollable = true, Title = Tx.custom_outfit_manager.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    HeaderButton("load", "file-upload", "Load an outfit from its json text", "load"),
-                    HeaderButton("copy", "copy", "Copy an already existing outfit", "copy"),
-                    HeaderButton("new", "plus", "Create a new outfit", "new")),
+                    HeaderButton("load", "file-upload", Tx.load_an_outfit_from_its_json_text.Text, "load"),
+                    HeaderButton("copy", "copy", Tx.copy_an_already_existing_outfit.Text, "copy"),
+                    HeaderButton("new", "plus", Tx.create_a_new_outfit.Text, "new")),
             }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(rows)));
     }
 }

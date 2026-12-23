@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PlayerTicketHistory;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,16 +19,16 @@ public static class PlayerTicketHistory
     {
         UiValue d = c.Data;
         if (!d.Truthy("db_connected"))
-            return c.Window(300, 300, "Player Ticket History",
-                new UiNode(UiKind.NoticeBox) { Key = "disconnected", Text = "The database is not connected." });
+            return c.Window(300, 300, Tx.player_ticket_history.Text,
+                new UiNode(UiKind.NoticeBox) { Key = "disconnected", Text = Tx.the_database_is_not_connected.Text });
 
         string target = d.Str("target_ckey");
         int page = c.UseState("page", target.Length > 0 ? PageTicketHistory : PageCache);
 
-        return c.Window(300, 300, "Player Ticket History" + (target.Length > 0 ? " - " + target : ""),
+        return c.Window(300, 300, Loc.T(Tx.player_ticket_history_2, target.Length > 0 ? " - " + target : ""),
             new UiNode(UiKind.Tabs) { Key = "tabs" }.With(
-                new UiNode(UiKind.Tab) { Key = "cache", Selected = page == PageCache, Text = "Cache", OnClick = () => c.SetState("page", PageCache) },
-                new UiNode(UiKind.Tab) { Key = "history", Selected = page == PageTicketHistory, Text = "Ticket History", OnClick = () => c.SetState("page", PageTicketHistory) }),
+                new UiNode(UiKind.Tab) { Key = "cache", Selected = page == PageCache, Text = Tx.cache.Text, OnClick = () => c.SetState("page", PageCache) },
+                new UiNode(UiKind.Tab) { Key = "history", Selected = page == PageTicketHistory, Text = Tx.ticket_history.Text, OnClick = () => c.SetState("page", PageTicketHistory) }),
             page == PageTicketHistory ? TicketHistory(c) : Cache(c));
     }
 
@@ -36,7 +37,7 @@ public static class PlayerTicketHistory
     {
         UiValue d = c.Data;
         if (d.Get("ticket_cache") == null)
-            return new UiNode(UiKind.Section) { Key = "history" }.With(new UiNode(UiKind.NoticeBox) { Text = "No player selected." });
+            return new UiNode(UiKind.Section) { Key = "history" }.With(new UiNode(UiKind.NoticeBox) { Text = Tx.no_player_selected.Text });
 
         // sort by round then ticket number, descending
         List<UiValue> tickets = d.Arr("ticket_cache")
@@ -60,11 +61,11 @@ public static class PlayerTicketHistory
         }
 
         return new UiNode(UiKind.Section) { Key = "history" }.With(
-            new UiNode(UiKind.Box) { Key = "intro", Text = "Tickets in order of most recent to oldest:" },
+            new UiNode(UiKind.Box) { Key = "intro", Text = Tx.tickets_in_order_of_most_recent_to.Text },
             new UiNode(UiKind.Divider) { Key = "d1" },
             new UiNode(UiKind.Section) { Key = "tickets", Scrollable = true }.With(new UiNode(UiKind.Stack).With(buttons)),
             new UiNode(UiKind.Divider) { Key = "d2" },
-            activeTicket == null ? new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No ticket selected." } : TicketView(c, activeTicket));
+            activeTicket == null ? new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_ticket_selected.Text } : TicketView(c, activeTicket));
     }
 
     // tg: PlayerTicketHistory.tsx:80
@@ -81,7 +82,7 @@ public static class PlayerTicketHistory
 
         return new UiNode(UiKind.Section) { Key = "cache" }.With(
             new UiNode(UiKind.Box) { Key = "query" }.With(
-                new UiNode(UiKind.Box) { Key = "label", Text = "Query and cache: " },
+                new UiNode(UiKind.Box) { Key = "label", Text = Tx.query_and_cache.Text },
                 new UiNode(UiKind.Input) { Key = "input", TextValue = cacheInput, OnCommit = value => c.SetState("cacheInput", value.ToLowerInvariant()) },
                 new UiNode(UiKind.NumberInput) { Key = "count", Step = 1, MinValue = 1, MaxValue = 20, Value = cacheCount, OnChange = value => c.SetState("cacheCount", value) },
                 new UiNode(UiKind.Button)

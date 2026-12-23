@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OrionGame;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,15 +23,15 @@ public static class OrionGame
     // tg: OrionGame.jsx:50
     private static readonly (string Title, string Blurb)[] LocationInfo =
     {
-        ("Pluto", "Pluto, long since occupied with long-range sensors and scanners, stands ready to, and indeed continues to probe the far reaches of the galaxy."),
-        ("Asteroid Belt", "At the edge of the Sol system lies a treacherous asteroid belt. Many have been crushed by stray asteroids and misguided judgement."),
-        ("Proxima Centauri", "The nearest star system to Sol, in ages past it stood as a reminder of the boundaries of sub-light travel, now a low-population sanctuary for adventurers and traders."),
-        ("Dead Space", "This region of space is particularly devoid of matter. Such low-density pockets are known to exist, but the vastness of it is astounding."),
-        ("Rigel Prime", "Rigel Prime, the center of the Rigel system, burns hot, basking its planetary bodies in warmth and radiation."),
-        ("Tau Ceti Beta", "Tau Ceti Beta has recently become a waypoint for colonists headed towards Orion. There are many ships and makeshift stations in the vicinity."),
-        ("Space Bugs", "You see some space bugs out your window. They contort in various reality bending ways, and it makes you sick. You know it's Galactic Policy to report all sightings of space bugs."),
-        ("Space Outpost Beta-9", "You have come into range of the first man-made structure in this region of space. It has been constructed not by travellers from Sol, but by colonists from Orion. It stands as a monument to the colonists' success."),
-        ("Orion Prime", "You have made it to Orion! Congratulations! Your crew is one of the few to start a new foothold for mankind!"),
+        (Tx.pluto.Text, Tx.pluto_long_since_occupied_with_long_rang.Text),
+        (Tx.asteroid_belt.Text, Tx.at_the_edge_of_the_sol_system.Text),
+        (Tx.proxima_centauri.Text, Tx.the_nearest_star_system_to_sol_in.Text),
+        (Tx.dead_space.Text, Tx.this_region_of_space_is_particularly_dev.Text),
+        (Tx.rigel_prime.Text, Tx.rigel_prime_the_center_of_the_rigel.Text),
+        (Tx.tau_ceti_beta.Text, Tx.tau_ceti_beta_has_recently_become_a.Text),
+        (Tx.space_bugs.Text, Tx.you_see_some_space_bugs_out_your.Text),
+        (Tx.space_outpost_beta_9.Text, Tx.you_have_come_into_range_of_the.Text),
+        (Tx.orion_prime.Text, Tx.you_have_made_it_to_orion_congratulation.Text),
     };
 
     // tg: code/modules/asset_cache/assets/moods.dm:5  the moods sheet's colours, mood1 to mood9
@@ -65,11 +66,11 @@ public static class OrionGame
 
     private static UiNode Supplies(string food, string fuel, string hull, string electronics, string engine) =>
         new UiNode(UiKind.Stack) { Key = "supplies", Vertical = true, Fill = true, Justify = "center" }.With(
-            Supply("food", "hamburger", "Food Left: " + food, "green"),
-            Supply("fuel", "gas-pump", "Fuel Left: " + fuel, "olive"),
-            Supply("hull", "wrench", "Hull Parts: " + hull, "average"),
-            Supply("electronics", "server", "Electronics: " + electronics, "blue"),
-            Supply("engine", "rocket", "Engine Parts: " + engine, "violet"));
+            Supply("food", "hamburger", Loc.T(Tx.food_left, food), "green"),
+            Supply("fuel", "gas-pump", Loc.T(Tx.fuel_left, fuel), "olive"),
+            Supply("hull", "wrench", Loc.T(Tx.hull_parts, hull), "average"),
+            Supply("electronics", "server", Loc.T(Tx.electronics, electronics), "blue"),
+            Supply("engine", "rocket", Loc.T(Tx.engine_parts, engine), "violet"));
 
     // tg: OrionGame.jsx:101
     private static UiNode AdventureStatus(TguiContext c, UiValue data)
@@ -85,7 +86,7 @@ public static class OrionGame
                 new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Text = who },
                 new UiNode(UiKind.StackItem) { Key = "kill" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "kill:" + who, Fluid = true, Color = "red", TextAlign = "center", Icon = "skull", Text = "KILL", Disabled = lingsSuspected || inEvent,
+                    Key = "kill:" + who, Fluid = true, Color = "red", TextAlign = "center", Icon = "skull", Text = Tx.kill.Text, Disabled = lingsSuspected || inEvent,
                     OnClick = () => c.Act("target_kill", ("who", who)),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "mood" }.With(Mood("mood:" + who, (int)moods.Num(who) + 1))));
@@ -93,12 +94,12 @@ public static class OrionGame
         return new UiNode(UiKind.Section)
         {
             Key = "adventure-status",
-            Title = "Adventure Status",
+            Title = Tx.adventure_status.Text,
             Fill = true,
             Buttons = lingsSuspected
                 ? new UiNode(UiKind.Button)
                 {
-                    Key = "random-kill", Fluid = true, Color = "black", TextAlign = "center", Icon = "skull", Text = "RANDOM KILL", Disabled = inEvent,
+                    Key = "random-kill", Fluid = true, Color = "black", TextAlign = "center", Icon = "skull", Text = Tx.random_kill.Text, Disabled = inEvent,
                     OnClick = () => c.Act("random_kill"),
                 }
                 : null,
@@ -115,45 +116,45 @@ public static class OrionGame
         new UiNode(UiKind.Section) { Key = "start", Fill = true }.With(new UiNode(UiKind.Stack) { Key = "start-stack", Vertical = true, Fill = true, Justify = "center" }.With(
             new UiNode(UiKind.StackItem) { Key = "gap1", Grow = 1 },
             new UiNode(UiKind.StackItem) { Key = "gamename", FontSize = "32px", TextAlign = "center", Text = data.Str("gamename") },
-            new UiNode(UiKind.StackItem) { Key = "tagline", Grow = 1, FontSize = "15px", Color = "label", TextAlign = "center", Text = "\"Experience the journey of your ancestors!\"" },
-            new UiNode(UiKind.StackItem) { Key = "begin" }.With(new UiNode(UiKind.Button) { Key = "start_game", Fluid = true, FontSize = "15px", Icon = "play", Text = "Begin Game", OnClick = () => c.Act("start_game") }),
-            new UiNode(UiKind.StackItem) { Key = "instructions" }.With(new UiNode(UiKind.Button) { Key = "instructions-button", Fluid = true, FontSize = "15px", Icon = "info", Text = "Instructions", OnClick = () => c.Act("instructions") }),
+            new UiNode(UiKind.StackItem) { Key = "tagline", Grow = 1, FontSize = "15px", Color = "label", TextAlign = "center", Text = Tx.experience_the_journey_of_your_ancestors.Text },
+            new UiNode(UiKind.StackItem) { Key = "begin" }.With(new UiNode(UiKind.Button) { Key = "start_game", Fluid = true, FontSize = "15px", Icon = "play", Text = Tx.begin_game.Text, OnClick = () => c.Act("start_game") }),
+            new UiNode(UiKind.StackItem) { Key = "instructions" }.With(new UiNode(UiKind.Button) { Key = "instructions-button", Fluid = true, FontSize = "15px", Icon = "info", Text = Tx.instructions.Text, OnClick = () => c.Act("instructions") }),
             new UiNode(UiKind.StackItem) { Key = "gap2", Grow = 3 }));
 
     // tg: OrionGame.jsx:224
     private static UiNode Instructions(TguiContext c)
     {
-        string[] fakeSettlers = { "John", "William", "Alice", "Tom" };
+        string[] fakeSettlers = { Tx.john.Text, Tx.william.Text, Tx.alice.Text, Tx.tom.Text };
         var example = new UiNode(UiKind.StackItem) { Key = "example-settlers", Grow = 1 };
         foreach (string settler in fakeSettlers)
         {
             example.Children.Add(new UiNode(UiKind.Stack) { Key = "settler:" + settler, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Text = settler },
-                new UiNode(UiKind.StackItem) { Key = "kill" }.With(new UiNode(UiKind.Button) { Key = "kill", Fluid = true, Color = "red", TextAlign = "center", Icon = "skull", Text = "KILL" }),
+                new UiNode(UiKind.StackItem) { Key = "kill" }.With(new UiNode(UiKind.Button) { Key = "kill", Fluid = true, Color = "red", TextAlign = "center", Icon = "skull", Text = Tx.kill.Text }),
                 new UiNode(UiKind.StackItem) { Key = "mood" }.With(Mood("mood", 5))));
         }
         return new UiNode(UiKind.Fragment) { Key = "instructions-screen" }.With(
             new UiNode(UiKind.Section)
             {
-                Key = "objective", Color = "label", Title = "Objective",
-                Buttons = new UiNode(UiKind.Button) { Key = "back", Text = "Back to Main Menu", OnClick = () => c.Act("back_to_menu") },
+                Key = "objective", Color = "label", Title = Tx.objective.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "back", Text = Tx.back_to_main_menu.Text, OnClick = () => c.Act("back_to_menu") },
             }.With(new UiNode(UiKind.Box)
             {
                 Key = "objective-text", Wrap = true, FontSize = "11px",
-                Text = "In the 2200's, the Orion trail was established as a dangerous yet opportunistic trail through space for those willing to risk it. Many pioneers seeking new lives on the galactic frontier would find exactly what they were seeking... or lose their lives on the way.",
+                Text = Tx.in_the_2200s_the_orion_trail_was.Text,
             }),
-            new UiNode(UiKind.Section) { Key = "status-example", Title = "Status Example" }.With(new UiNode(UiKind.Stack) { Key = "status-stack" }.With(
+            new UiNode(UiKind.Section) { Key = "status-example", Title = Tx.status_example.Text }.With(new UiNode(UiKind.Stack) { Key = "status-stack" }.With(
                 example,
                 new UiNode(UiKind.Divider) { Key = "divider", Vertical = true },
                 new UiNode(UiKind.StackItem) { Key = "status-text" }.With(
-                    new UiNode(UiKind.Box) { Key = "p1", Wrap = true, Text = "This is the status panel for your pioneers. Each one requires 1 food every time you continue towards Orion. You can find more crew on your journey, and lose them as fast as you found 'em." },
-                    new UiNode(UiKind.Box) { Key = "p2", Wrap = true, Text = "If you run out of food or crew, it's GAME OVER for you!" }))),
-            new UiNode(UiKind.Section) { Key = "resources", Title = "Resources" }.With(new UiNode(UiKind.Stack) { Key = "resources-stack" }.With(
+                    new UiNode(UiKind.Box) { Key = "p1", Wrap = true, Text = Tx.this_is_the_status_panel_for_your.Text },
+                    new UiNode(UiKind.Box) { Key = "p2", Wrap = true, Text = Tx.if_you_run_out_of_food_or.Text }))),
+            new UiNode(UiKind.Section) { Key = "resources", Title = Tx.resources.Text }.With(new UiNode(UiKind.Stack) { Key = "resources-stack" }.With(
                 new UiNode(UiKind.StackItem) { Key = "resources-text", Grow = 1 }.With(
-                    new UiNode(UiKind.Box) { Key = "intro", Wrap = true, Text = "If you want to make it to Orion, you'll need to manage your resources:" },
-                    new UiNode(UiKind.Box) { Key = "food", Wrap = true, Text = "Food: Your crewmembers consume it. More crew means this goes down faster!", Color = "lightgreen" },
-                    new UiNode(UiKind.Box) { Key = "fuel", Wrap = true, Text = "Fuel: You use 5u of fuel with every movement. Don't let it run out.", Color = "olive" },
-                    new UiNode(UiKind.Box) { Key = "parts", Wrap = true, Text = "Parts: Used to repair breakdowns. Nobody likes wasting time on repairs!", Color = "yellow" }),
+                    new UiNode(UiKind.Box) { Key = "intro", Wrap = true, Text = Tx.if_you_want_to_make_it_to.Text },
+                    new UiNode(UiKind.Box) { Key = "food", Wrap = true, Text = Tx.food_your_crewmembers_consume_it_more_cr.Text, Color = "lightgreen" },
+                    new UiNode(UiKind.Box) { Key = "fuel", Wrap = true, Text = Tx.fuel_you_use_5u_of_fuel_with.Text, Color = "olive" },
+                    new UiNode(UiKind.Box) { Key = "parts", Wrap = true, Text = Tx.parts_used_to_repair_breakdowns_nobody_l.Text, Color = "yellow" }),
                 new UiNode(UiKind.Divider) { Key = "divider", Vertical = true },
                 new UiNode(UiKind.StackItem) { Key = "supplies-item" }.With(Supplies("80", "60", "1", "1", "1")))));
     }
@@ -183,9 +184,9 @@ public static class OrionGame
             }
         }
         else
-            buttons.Children.Add(Centred("response:continue", new UiNode(UiKind.Button) { Key = "continue", Width = "16em", Icon = "arrow-right", Text = "Continue", OnClick = () => c.Act("continue") }));
+            buttons.Children.Add(Centred("response:continue", new UiNode(UiKind.Button) { Key = "continue", Width = "16em", Icon = "arrow-right", Text = Tx.@continue.Text, OnClick = () => c.Act("continue") }));
         return new UiNode(UiKind.Stack) { Key = "normal", Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "location-item", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "location", Title = !string.IsNullOrEmpty(eventName) ? "Event" : "Location", Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "location-item", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "location", Title = !string.IsNullOrEmpty(eventName) ? Tx.@event.Text : Tx.location.Text, Fill = true }.With(
                 new UiNode(UiKind.Stack) { Key = "location-stack", Fill = true, TextAlign = "center", Vertical = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "text", Grow = 1 }.With(
                         new UiNode(UiKind.Box) { Key = "title", Bold = true, FontSize = "15px", TextAlign = "center", Wrap = true, Text = !string.IsNullOrEmpty(eventName) ? eventName : location.Title },
@@ -198,9 +199,9 @@ public static class OrionGame
     private static UiNode GameOver(TguiContext c, UiValue data) =>
         new UiNode(UiKind.Section) { Key = "gameover", Fill = true }.With(new UiNode(UiKind.Stack) { Key = "gameover-stack", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "gap1", Grow = 1 },
-            new UiNode(UiKind.StackItem) { Key = "title", Color = "red", FontSize = "32px", TextAlign = "center", Text = "Game Over" },
+            new UiNode(UiKind.StackItem) { Key = "title", Color = "red", FontSize = "32px", TextAlign = "center", Text = Tx.game_over.Text },
             new UiNode(UiKind.StackItem) { Key = "reason", Wrap = true, Grow = 1, FontSize = "15px", Color = "label", TextAlign = "center", Text = data.Str("reason") },
-            new UiNode(UiKind.StackItem) { Key = "menu" }.With(new UiNode(UiKind.Button) { Key = "back_to_menu", Fluid = true, FontSize = "15px", Icon = "arrow-left", Text = "Main Menu", OnClick = () => c.Act("back_to_menu") }),
+            new UiNode(UiKind.StackItem) { Key = "menu" }.With(new UiNode(UiKind.Button) { Key = "back_to_menu", Fluid = true, FontSize = "15px", Icon = "arrow-left", Text = Tx.main_menu.Text, OnClick = () => c.Act("back_to_menu") }),
             new UiNode(UiKind.StackItem) { Key = "gap2", Grow = 3 }));
 
     private static UiNode MarketButton(TguiContext c, string key, string icon, string text, string color, string action, params (string Key, object Value)[] parameters) =>
@@ -213,41 +214,41 @@ public static class OrionGame
         int turns = (int)data.Num("turns");
         var stack = new UiNode(UiKind.Stack) { Key = "market-stack", Fill = true, TextAlign = "center", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "welcome", Grow = 1 }.With(
-                new UiNode(UiKind.Box) { Key = "port", Bold = true, FontSize = "15px", Text = turns == 4 ? "Tau Ceti Beta" : "Small Space Port" },
+                new UiNode(UiKind.Box) { Key = "port", Bold = true, FontSize = "15px", Text = turns == 4 ? Tx.tau_ceti_beta.Text : Tx.small_space_port.Text },
                 raided
-                    ? new UiNode(UiKind.Box) { Key = "raided", Wrap = true, FontSize = "14px", Color = "red", Text = "You are lucky to have escaped with your life. Attempting to dock again would be certain death." }
-                    : new UiNode(UiKind.Box) { Key = "hello", Wrap = true, FontSize = "14px", Text = "Hello, Pioneer! We have supplies for you to help you reach Orion. They aren't free, though!" }));
+                    ? new UiNode(UiKind.Box) { Key = "raided", Wrap = true, FontSize = "14px", Color = "red", Text = Tx.you_are_lucky_to_have_escaped_with.Text }
+                    : new UiNode(UiKind.Box) { Key = "hello", Wrap = true, FontSize = "14px", Text = Tx.hello_pioneer_we_have_supplies_for_you.Text }));
         if (raided)
         {
-            stack.Children.Add(new UiNode(UiKind.StackItem) { Key = "security", Wrap = true, Text = "The Port is under high security. Any possibility of purchasing goods has long since sailed." });
+            stack.Children.Add(new UiNode(UiKind.StackItem) { Key = "security", Wrap = true, Text = Tx.the_port_is_under_high_security_any.Text });
             stack.Children.Add(new UiNode(UiKind.StackItem) { Key = "gap", Grow = 1 });
         }
         else
         {
-            stack.Children.Add(new UiNode(UiKind.StackItem) { Key = "general", Text = "General Markets:" });
+            stack.Children.Add(new UiNode(UiKind.StackItem) { Key = "general", Text = Tx.general_markets.Text });
             stack.Children.Add(new UiNode(UiKind.StackItem) { Key = "markets" }.With(new UiNode(UiKind.Stack) { Key = "columns", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "left", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "left-stack", Vertical = true }.With(
-                    MarketButton(c, "food-to-fuel", "gas-pump", "5 Food -> 5 Fuel", "green", "trade", ("what", 2)),
+                    MarketButton(c, "food-to-fuel", "gas-pump", Tx.n5_food_5_fuel.Text, "green", "trade", ("what", 2)),
                     new UiNode(UiKind.Divider) { Key = "divider" },
-                    new UiNode(UiKind.StackItem) { Key = "hangar", Text = "Port Hangar Bay:" },
-                    MarketButton(c, "hull", "wrench", "5 Fuel for Hull Plates", "average", "buyparts", ("part", 2)),
-                    MarketButton(c, "electronics", "server", "5 Fuel for Electronics", "blue", "buyparts", ("part", 3)),
-                    MarketButton(c, "engine", "rocket", "5 Fuel for Engine Parts", "violet", "buyparts", ("part", 1)))),
+                    new UiNode(UiKind.StackItem) { Key = "hangar", Text = Tx.port_hangar_bay.Text },
+                    MarketButton(c, "hull", "wrench", Tx.n5_fuel_for_hull_plates.Text, "average", "buyparts", ("part", 2)),
+                    MarketButton(c, "electronics", "server", Tx.n5_fuel_for_electronics.Text, "blue", "buyparts", ("part", 3)),
+                    MarketButton(c, "engine", "rocket", Tx.n5_fuel_for_engine_parts.Text, "violet", "buyparts", ("part", 1)))),
                 new UiNode(UiKind.StackItem) { Key = "right", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "right-stack", Vertical = true }.With(
-                    MarketButton(c, "fuel-to-food", "hamburger", "5 Fuel -> 5 Food", "olive", "trade", ("what", 1)),
+                    MarketButton(c, "fuel-to-food", "hamburger", Tx.n5_fuel_5_food.Text, "olive", "trade", ("what", 1)),
                     new UiNode(UiKind.Divider) { Key = "divider" },
-                    new UiNode(UiKind.StackItem) { Key = "bar", Text = "Port Bar:" },
-                    MarketButton(c, "buycrew", "user-plus", "10 Food, 10 Fuel for Crew", "white", "buycrew"),
-                    MarketButton(c, "sellcrew", "user-minus", "Crew for 7 Food, 7 Fuel", "black", "sellcrew"),
-                    MarketButton(c, "oddcrew", "meteor", "Odd Crew (Same Price)", "purple", "buycrew", ("odd", 1)))))));
+                    new UiNode(UiKind.StackItem) { Key = "bar", Text = Tx.port_bar.Text },
+                    MarketButton(c, "buycrew", "user-plus", Tx.n10_food_10_fuel_for_crew.Text, "white", "buycrew"),
+                    MarketButton(c, "sellcrew", "user-minus", Tx.crew_for_7_food_7_fuel.Text, "black", "sellcrew"),
+                    MarketButton(c, "oddcrew", "meteor", Tx.odd_crew_same_price.Text, "purple", "buycrew", ("odd", 1)))))));
         }
         return new UiNode(UiKind.Stack) { Key = "market", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "market-item", Grow = 1 }.With(new UiNode(UiKind.Section)
             {
-                Key = "market-section", Title = "Market", Fill = true,
+                Key = "market-section", Title = Tx.market.Text, Fill = true,
                 Buttons = new UiNode(UiKind.Fragment) { Key = "market-buttons" }.With(
-                    new UiNode(UiKind.Button) { Key = "raid", Text = "Raid", Icon = "skull", Color = "black", Disabled = raided, OnClick = () => c.Act("raid_spaceport") },
-                    new UiNode(UiKind.Button) { Key = "leave", Text = "Leave", Icon = "arrow-right", OnClick = () => c.Act("leave_spaceport") }),
+                    new UiNode(UiKind.Button) { Key = "raid", Text = Tx.raid.Text, Icon = "skull", Color = "black", Disabled = raided, OnClick = () => c.Act("raid_spaceport") },
+                    new UiNode(UiKind.Button) { Key = "leave", Text = Tx.leave.Text, Icon = "arrow-right", OnClick = () => c.Act("leave_spaceport") }),
             }.With(stack)),
             new UiNode(UiKind.StackItem) { Key = "status-item" }.With(AdventureStatus(c, data)));
     }

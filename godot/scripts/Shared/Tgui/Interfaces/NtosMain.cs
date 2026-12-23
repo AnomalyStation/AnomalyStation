@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosMain;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,7 +48,7 @@ public static class NtosMain
                 Key = "alertlevel",
                 Color = alertStyle == AlertRelevancySafe ? "transparent" : alertColor,
                 // textColor (alert_color on a safe level, else black): the kit's button has no text colour; the level's name shows
-                Tooltip = "The current alert level. Indicator becomes more intense when there is a threat, moreso if your department is responsible for handling it.",
+                Tooltip = Tx.the_current_alert_level_indicator_become.Text,
                 Text = alertName,
                 Selected = alertStyle == AlertRelevancyPertinent, // tgui's alertBlink
             }));
@@ -70,12 +71,12 @@ public static class NtosMain
             buttons.Add(new UiNode(UiKind.Button) { Key = "lightcolor", OnClick = () => c.Act("PC_light_color") }.With(new UiNode(UiKind.ColorBox) { Key = "colorbox", Color = lightColor }));
             buttons.Add(new UiNode(UiKind.Button) { Key = "light", Icon = "lightbulb", Color = lightOn ? "good" : "bad", Selected = lightOn, OnClick = () => c.Act("PC_toggle_light") });
         }
-        buttons.Add(new UiNode(UiKind.Button) { Key = "ejectid", Icon = "eject", Text = "Eject ID", Disabled = !proposed.Truthy("IDInserted"), OnClick = () => c.Act("PC_Eject_Disk", ("name", "ID")) });
+        buttons.Add(new UiNode(UiKind.Button) { Key = "ejectid", Icon = "eject", Text = Tx.eject_id.Text, Disabled = !proposed.Truthy("IDInserted"), OnClick = () => c.Act("PC_Eject_Disk", ("name", "ID")) });
         if (showImprint)
         {
             string proposedName = proposed.Str("IDName");
             bool same = proposedName == login.Str("IDName") && proposed.Str("IDJob") == login.Str("IDJob");
-            buttons.Add(new UiNode(UiKind.Button) { Key = "imprint", Icon = "dna", Text = "Imprint ID", Disabled = string.IsNullOrEmpty(proposedName) || same, OnClick = () => c.Act("PC_Imprint_ID", ("name", "ID")) });
+            buttons.Add(new UiNode(UiKind.Button) { Key = "imprint", Icon = "dna", Text = Tx.imprint_id.Text, Disabled = string.IsNullOrEmpty(proposedName) || same, OnClick = () => c.Act("PC_Imprint_ID", ("name", "ID")) });
         }
 
         string Line(string field)
@@ -86,20 +87,20 @@ public static class NtosMain
                 : proposedValue ?? "";
         }
 
-        content.Add(new UiNode(UiKind.Section) { Key = "details", Title = "Details", Buttons = new UiNode(UiKind.Fragment).With(buttons) }.With(
+        content.Add(new UiNode(UiKind.Section) { Key = "details", Title = Tx.details.Text, Buttons = new UiNode(UiKind.Fragment).With(buttons) }.With(
             new UiNode(UiKind.Table).With(
-                new UiNode(UiKind.TableRow) { Key = "idname" }.With(new UiNode(UiKind.TableCell) { Key = "idname", Text = "ID Name: " + Line("IDName") }),
-                new UiNode(UiKind.TableRow) { Key = "assignment" }.With(new UiNode(UiKind.TableCell) { Key = "assignment", Text = "Assignment: " + Line("IDJob") }))));
+                new UiNode(UiKind.TableRow) { Key = "idname" }.With(new UiNode(UiKind.TableCell) { Key = "idname", Text = Loc.T(Tx.id_name, Line("IDName")) }),
+                new UiNode(UiKind.TableRow) { Key = "assignment" }.With(new UiNode(UiKind.TableCell) { Key = "assignment", Text = Loc.T(Tx.assignment, Line("IDJob")) }))));
 
         if (pai)
         {
             content.Add(new UiNode(UiKind.Section) { Key = "pai", Title = "pAI" }.With(new UiNode(UiKind.Table).With(
-                new UiNode(UiKind.TableRow) { Key = "ejectpai" }.With(new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button) { Key = "ejectpai", Fluid = true, Icon = "eject", Color = "transparent", Text = "Eject pAI", OnClick = () => c.Act("PC_Pai_Interact", ("option", "eject")) })),
-                new UiNode(UiKind.TableRow) { Key = "configpai" }.With(new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button) { Key = "configpai", Fluid = true, Icon = "cat", Color = "transparent", Text = "Configure pAI", OnClick = () => c.Act("PC_Pai_Interact", ("option", "interact")) })))));
+                new UiNode(UiKind.TableRow) { Key = "ejectpai" }.With(new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button) { Key = "ejectpai", Fluid = true, Icon = "eject", Color = "transparent", Text = Tx.eject_pai.Text, OnClick = () => c.Act("PC_Pai_Interact", ("option", "eject")) })),
+                new UiNode(UiKind.TableRow) { Key = "configpai" }.With(new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button) { Key = "configpai", Fluid = true, Icon = "cat", Color = "transparent", Text = Tx.configure_pai.Text, OnClick = () => c.Act("PC_Pai_Interact", ("option", "interact")) })))));
         }
 
         // tg: NtosMain.tsx:205  ProgramsTable
-        content.Add(new UiNode(UiKind.Section) { Key = "programs", Title = "Programs" }.With(new UiNode(UiKind.Table).With(
+        content.Add(new UiNode(UiKind.Section) { Key = "programs", Title = Tx.programs.Text }.With(new UiNode(UiKind.Table).With(
             programs.Where(program => !program.Truthy("header_program")).Select(program => new UiNode(UiKind.TableRow) { Key = "program:" + program.Str("name") }.With(
                 new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button)
                 {
@@ -111,11 +112,11 @@ public static class NtosMain
                     OnClick = () => c.Act("PC_runprogram", ("name", program.Str("name"))),
                 }),
                 new UiNode(UiKind.TableCell) { Width = "18px" } /* collapsing */.With(program.Truthy("running")
-                    ? new UiNode(UiKind.Button) { Key = "kill", Color = "transparent", Icon = "times", Tooltip = "Close program", OnClick = () => c.Act("PC_killprogram", ("name", program.Str("name"))) }
+                    ? new UiNode(UiKind.Button) { Key = "kill", Color = "transparent", Icon = "times", Tooltip = Tx.close_program.Text, OnClick = () => c.Act("PC_killprogram", ("name", program.Str("name"))) }
                     : null))))));
 
         // <NtosWindow.Content scrollable>: one growing, scrolled item
-        return NtosWindow.Render(c, 400, 500, theme == "syndicate" ? "Syndix Main Menu" : "NtOS Main Menu",
+        return NtosWindow.Render(c, 400, 500, theme == "syndicate" ? Tx.syndix_main_menu.Text : Tx.ntos_main_menu.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1, Scrollable = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(content))));
     }

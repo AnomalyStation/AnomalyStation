@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Vending;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -76,7 +77,7 @@ public static class Vending
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "id-card", Size = 1.5 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box)
                 {
-                    Text = hasUser ? (userName.Length > 0 ? userName : "Unknown") + " | " + user.Str("job") : "No ID detected! Contact the Head of Personnel.",
+                    Text = hasUser ? (userName.Length > 0 ? userName : Tx.unknown.Text) + " | " + user.Str("job") : Tx.no_id_detected_contact_the_head_of.Text,
                 })));
     }
 
@@ -111,7 +112,7 @@ public static class Vending
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
             {
                 Key = "search",
-                Tooltip = "Search...",
+                Tooltip = Tx.search.Text,
                 TextValue = stockSearch,
                 OnInput = value => c.SetState("stockSearch", value),
             }),
@@ -120,7 +121,7 @@ public static class Vending
         IEnumerable<UiValue> shown = inventory.Where(product =>
             stockSearch.Length == 0 && product.Get("category") != null ? product.Str("category") == selectedCategory : true);
 
-        var section = new UiNode(UiKind.Section) { Key = "products", Fill = true, Scrollable = true, Title = "Products", Buttons = buttons };
+        var section = new UiNode(UiKind.Section) { Key = "products", Fill = true, Scrollable = true, Title = Tx.products.Text, Buttons = buttons };
         // tgui-core's non-fluid ImageButtons are inline blocks that wrap; the fluid ones stand one per row
         UiNode products = fluid ? new UiNode(UiKind.Box) { Key = "list" } : new UiNode(UiKind.Stack) { Key = "grid", Wrap = true };
         foreach (UiValue product in shown)
@@ -174,7 +175,7 @@ public static class Vending
                 new UiNode(UiKind.StackItem) { Grow = 1, TextAlign = "left" }.With(new UiNode(UiKind.Box) { Text = name }),
                 new UiNode(UiKind.StackItem) { Width = 3.5 }.With(new UiNode(UiKind.Box)
                 {
-                    Text = TguiFormat.JsNumber(remaining) + " left",
+                    Text = Loc.T(Tx.left, TguiFormat.JsNumber(remaining)),
                     FontSize = 0.8,
                     Color = "rgba(255, 255, 255, 0.5)",
                 }),
@@ -202,7 +203,7 @@ public static class Vending
             Width = fluid ? "32px" : "20px",
             Icon = "palette",
             Color = "transparent",
-            Tooltip = "Change color",
+            Tooltip = Tx.change_color.Text,
             Disabled = disabled, // tg: pointerEvents none and opacity 0.5 when disabled
             OnClick = () => c.Act("select_colors", ("ref", reference)),
         };
@@ -214,7 +215,7 @@ public static class Vending
     {
         string standardPrice = TguiFormat.JsNumber(product.Num("price"));
         if (free)
-            standardPrice = "FREE";
+            standardPrice = Tx.free.Text;
         else if (discount)
             standardPrice = TguiFormat.JsNumber(redPrice);
         return new UiNode(UiKind.Box)
@@ -256,7 +257,7 @@ public static class Vending
         {
             Key = "layout",
             Icon = state == LayoutGrid ? "list" : "border-all",
-            Tooltip = state == LayoutGrid ? "View as List" : "View as Grid",
+            Tooltip = state == LayoutGrid ? Tx.view_as_list.Text : Tx.view_as_grid.Text,
             OnClick = () =>
             {
                 string newState = state == LayoutGrid ? LayoutList : LayoutGrid;

@@ -1,6 +1,7 @@
 using Godot;
 using Anomaly.Client.Shared;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Interface;
 
 namespace Anomaly.Client.Hud;
 
@@ -50,53 +51,53 @@ public partial class OptionsPanel
     {
         Label note = HudNote("");
         void Explain() => note.Text = !options.Sizes.Calibrated
-            ? I18n.T("Your earlier settings supply the base sizes. Sizes applies percentages on top. Reset sizes restores the new defaults.")
-            : I18n.T("Sizes applies percentages on top of these base values. Reset sizes also restores the matching base values.");
+            ? Tx.your_earlier_settings_supply_the_base_si.Text
+            : Tx.sizes_applies_percentages_on_top_of_thes.Text;
         Explain();
         BaseSizesChanged += Explain;
         parts.AddChild(note);
-        parts.AddChild(BaseSlider("HUD scale", PlayOptions.MinUiScale, PlayOptions.MaxUiScale, 5,
+        parts.AddChild(BaseSlider(Tx.hud_scale.Text, PlayOptions.MinUiScale, PlayOptions.MaxUiScale, 5,
             () => options.UiScalePercent, v => options.UiScalePercent = v, "%"));
-        parts.AddChild(BaseSlider("Hands and equipment (bottom)", PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
+        parts.AddChild(BaseSlider(Tx.hands_and_equipment_bottom.Text, PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
             () => options.BarScalePercent, v => options.BarScalePercent = v, "%"));
-        parts.AddChild(BaseSlider("Action buttons (top left)", PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
+        parts.AddChild(BaseSlider(Tx.action_buttons_top_left.Text, PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
             () => options.ActionsScalePercent, v => options.ActionsScalePercent = v, "%"));
-        parts.AddChild(Tip(BaseSlider("Minimap size", 50, 300, 10, () => options.MinimapSizePercent, v => options.MinimapSizePercent = v, "%"),
-            "Sizes the floating map. The docked map fills its pane. HUD scale applies to both."));
+        parts.AddChild(Tip(BaseSlider(Tx.minimap_size.Text, 50, 300, 10, () => options.MinimapSizePercent, v => options.MinimapSizePercent = v, "%"),
+            Tx.sizes_the_floating_map_the_docked_map.Text));
     }
 
     private void AddDetailSizes(VBoxContainer page, PlayOptions options)
     {
-        var details = Group(page, "sizes.details", I18n.T("Crosshair, tooltips, minimap text and dev windows"), false, out var expand);
-        details.AddChild(BaseSlider("Crosshair size", 50, 400, 10, () => options.CrosshairScalePercent, v => options.CrosshairScalePercent = v, "%"));
-        details.AddChild(BaseSlider("Tooltip beside the cursor", PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
+        var details = Group(page, "sizes.details", Tx.crosshair_tooltips_minimap_text_and_dev.Text, false, out var expand);
+        details.AddChild(BaseSlider(Tx.crosshair_size.Text, 50, 400, 10, () => options.CrosshairScalePercent, v => options.CrosshairScalePercent = v, "%"));
+        details.AddChild(BaseSlider(Tx.tooltip_beside_the_cursor.Text, PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
             () => options.TipScalePercent, v => options.TipScalePercent = v, "%"));
-        details.AddChild(BaseSlider("Minimap text size", 50, 400, 10, () => options.MinimapTextPercent, v => options.MinimapTextPercent = v, "%"));
-        var developer = BaseSlider("Dev windows scale", 50, 400, 10, () => options.DevUiScalePercent, v => options.DevUiScalePercent = v, "%");
+        details.AddChild(BaseSlider(Tx.minimap_text_size.Text, 50, 400, 10, () => options.MinimapTextPercent, v => options.MinimapTextPercent = v, "%"));
+        var developer = BaseSlider(Tx.dev_windows_scale.Text, 50, 400, 10, () => options.DevUiScalePercent, v => options.DevUiScalePercent = v, "%");
         details.AddChild(developer);
-        _developerSizeLink = SizeLink(I18n.T("Developer window size →"), expand, developer);
+        _developerSizeLink = SizeLink(Tx.developer_window_size.Text, expand, developer);
 
-        var status = Group(page, "sizes.status", I18n.T("Status and indicators"), false);
+        var status = Group(page, "sizes.status", Tx.status_and_indicators.Text, false);
         (string Text, Func<int> Read, Action<int> Set)[] partScales =
         {
-            ("Character status (bottom right)", () => options.VitalsScalePercent, v => options.VitalsScalePercent = v),
-            ("Buttons (bottom right)", () => options.CornerScalePercent, v => options.CornerScalePercent = v),
-            ("Status effects (right)", () => options.AlertsScalePercent, v => options.AlertsScalePercent = v),
-            ("Ping and FPS (top right)", () => options.StatsScalePercent, v => options.StatsScalePercent = v),
+            (Tx.character_status_bottom_right.Text, () => options.VitalsScalePercent, v => options.VitalsScalePercent = v),
+            (Tx.buttons_bottom_right.Text, () => options.CornerScalePercent, v => options.CornerScalePercent = v),
+            (Tx.status_effects_right.Text, () => options.AlertsScalePercent, v => options.AlertsScalePercent = v),
+            (Tx.ping_and_fps_top_right.Text, () => options.StatsScalePercent, v => options.StatsScalePercent = v),
         };
         foreach ((string text, Func<int> read, Action<int> set) in partScales)
             status.AddChild(BaseSlider(text, PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5, read, set, "%"));
-        AddBaseSizes(Group(page, "interface.base", I18n.T("Advanced HUD base sizes"), false), options);
+        AddBaseSizes(Group(page, "interface.base", Tx.advanced_hud_base_sizes.Text, false), options);
     }
 
     private void AddInteractionRows(VBoxContainer ui, PlayOptions options)
     {
-        ui.AddChild(Tip(Check(I18n.T("Show right-click actions as a list"), options.InventoryList, v => options.InventoryList = v),
-            I18n.T("Hold right-click in the world or right-click an item in your inventory, Nearby or Things here. Click an action to choose it. Click outside or press Esc to cancel. Change the list size in Sizes.")));
+        ui.AddChild(Tip(Check(Tx.show_right_click_actions_as_a_list.Text, options.InventoryList, v => options.InventoryList = v),
+            Tx.hold_right_click_in_the_world_or.Text));
         HudOptions hud = options.Hud;
         bool Docked() => hud.Layout == HudLayoutKind.Docked;
-        Control containers = Choice(I18n.T("Open containers"),
-            new[] { (I18n.T("In the inventory"), (int)ContainerView.Inventory), (I18n.T("Compact panel"), (int)ContainerView.Compact) },
+        Control containers = Choice(Tx.open_containers.Text,
+            new[] { (Tx.in_the_inventory.Text, (int)ContainerView.Inventory), (Tx.compact_panel.Text, (int)ContainerView.Compact) },
             (int)hud.ContainersShown, v =>
             {
                 if (Docked())
@@ -104,15 +105,15 @@ public partial class OptionsPanel
                 else
                     hud.Containers = (ContainerView)v;
             });
-        ui.AddChild(Tip(containers, I18n.T("Show contents in the inventory or in a compact panel above the hands or in the dock. Esc closes the panel. Small screens use the inventory.")));
+        ui.AddChild(Tip(containers, Tx.show_contents_in_the_inventory_or_in.Text));
         _refreshHandSettings += () =>
             containers.GetChild<OptionButton>(1).Selected = hud.ContainersShown == ContainerView.Inventory ? 0 : 1;
     }
 
     private void AddOpacityRows(VBoxContainer ui, PlayOptions options)
     {
-        ui.AddChild(Slider("Windows opacity", 10, 100, 5, options.WindowOpacityPercent, v => options.WindowOpacityPercent = (int)v, "%"));
-        ui.AddChild(Slider("HUD text opacity (top right corner, camera mode)", 10, 100, 5, options.HudTextOpacityPercent, v => options.HudTextOpacityPercent = (int)v, "%"));
-        ui.AddChild(Slider("Wheel opacity", 10, 100, 5, options.RadialOpacityPercent, v => options.RadialOpacityPercent = (int)v, "%"));
+        ui.AddChild(Slider(Tx.windows_opacity.Text, 10, 100, 5, options.WindowOpacityPercent, v => options.WindowOpacityPercent = (int)v, "%"));
+        ui.AddChild(Slider(Tx.hud_text_opacity_top_right_corner_camera.Text, 10, 100, 5, options.HudTextOpacityPercent, v => options.HudTextOpacityPercent = (int)v, "%"));
+        ui.AddChild(Slider(Tx.wheel_opacity.Text, 10, 100, 5, options.RadialOpacityPercent, v => options.RadialOpacityPercent = (int)v, "%"));
     }
 }

@@ -3,6 +3,7 @@ using System.Linq;
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using Tx = Anomaly.Client.Texts.client_Shared_Guidebook_GuidebookGenerated;
 
 namespace Anomaly.Client.Shared.Guidebook;
 
@@ -26,7 +27,7 @@ public static class GuidebookGenerated
     public static bool IsGenerated(GuidebookPageInfo info) => info.Group == Group;
 
     /// <summary>A preset's name as the guidebook and Settings show it (DV720).</summary>
-    public static string PresetName(ControlPreset preset) => preset switch { ControlPreset.ClassicTg => "Classic tg", ControlPreset.Ss14 => "SS14 faithful", _ => "Defaults" };
+    public static string PresetName(ControlPreset preset) => preset switch { ControlPreset.ClassicTg => Tx.classic_tg.Text, ControlPreset.Ss14 => Tx.ss14_faithful.Text, _ => Tx.defaults.Text };
 
     /// <summary>
     /// The controls page: every action (in the Settings window's order and words) and the keys <paramref name="bindings"/> give it, under the
@@ -50,7 +51,7 @@ public static class GuidebookGenerated
             Cells(text, GuidebookData.Escape(KeyBindings.TitleOf(action)), differs ? "[b]" + keys + "[/b] (changed)" : keys, differs ? KeysText(stock.KeysOf(action)) : "");
         }
         text.Append("[/table]");
-        return Page(ControlsTitle, "The keys set in Settings, Controls, now.", ("", text.ToString()));
+        return Page(ControlsTitle, Tx.the_keys_set_in_settings_controls_now.Text, ("", text.ToString()));
     }
 
     /// <summary>Whether an action's keys differ from the preset's (the same keys in another order count as the same).</summary>
@@ -67,11 +68,11 @@ public static class GuidebookGenerated
     public static GuidebookPage Maps(IReadOnlyList<GuidebookMap> maps)
     {
         var text = new StringBuilder("[table=2]");
-        Cells(text, "[b]Map[/b]", "[b]Name on the server[/b]");
+        Cells(text, "[b]Map[/b]", Tx.b_name_on_the_server_b.Text);
         foreach (GuidebookMap map in maps)
             Cells(text, GuidebookData.Escape(map.Name), GuidebookData.Escape(map.Id));
         text.Append("[/table]");
-        return Page(MapsTitle, "The maps folder's map_jsons.", ("", text.ToString()));
+        return Page(MapsTitle, Tx.the_maps_folders_map_jsons.Text, ("", text.ToString()));
     }
 
     /// <summary>
@@ -138,7 +139,7 @@ public static class GuidebookGenerated
                 first = false;
             }
         }
-        GuidebookPage page = Page(SettingsTitle, "The Settings window's rows.");
+        GuidebookPage page = Page(SettingsTitle, Tx.the_settings_windows_rows.Text);
         var anchors = new HashSet<string>(StringComparer.Ordinal);
         foreach ((string heading, int level, string text) in sections)
             page.Sections.Add(new GuidebookSection { Heading = heading, Level = level, Anchor = Anchor(heading, anchors), Text = text });

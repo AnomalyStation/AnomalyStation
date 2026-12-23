@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ProbingConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,20 +19,20 @@ public static class ProbingConsole
         return c.Window(330, 207, null,
             new UiNode(UiKind.Section) { Key = "report" }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Machine Report", Text = data.Str("feedback") })),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.machine_report.Text, Text = data.Str("feedback") })),
             new UiNode(UiKind.Section)
             {
                 Key = "scanner",
-                Title = "Scanner",
-                Buttons = new UiNode(UiKind.Button) { Key = "door", Icon = open ? "sign-out-alt" : "sign-in-alt", Text = open ? "Close" : "Open", OnClick = () => c.Act("door") },
+                Title = Tx.scanner.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "door", Icon = open ? "sign-out-alt" : "sign-in-alt", Text = open ? Tx.close.Text : Tx.open.Text, OnClick = () => c.Act("door") },
             }.With(occupant
                 ? new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Name", Text = data.Str("occupant_name") },
-                    new UiNode(UiKind.LabeledItem) { Label = "Status", Color = status == 3 ? "bad" : status == 2 ? "average" : "good", Text = status == 3 ? "Deceased" : status == 2 ? "Unconscious" : "Conscious" },
-                    new UiNode(UiKind.LabeledItem) { Label = "Experiments" }.With(
-                        new UiNode(UiKind.Button) { Key = "probe", Icon = "thermometer", Text = "Probe", OnClick = () => c.Act("experiment", ("experiment_type", 1)) },
-                        new UiNode(UiKind.Button) { Key = "dissect", Icon = "brain", Text = "Dissect", OnClick = () => c.Act("experiment", ("experiment_type", 2)) },
-                        new UiNode(UiKind.Button) { Key = "analyze", Icon = "search", Text = "Analyze", OnClick = () => c.Act("experiment", ("experiment_type", 3)) }))
-                : new UiNode(UiKind.NoticeBox) { Key = "nosubject", Text = "No Subject" }));
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.name.Text, Text = data.Str("occupant_name") },
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.status.Text, Color = status == 3 ? "bad" : status == 2 ? "average" : "good", Text = status == 3 ? Tx.deceased.Text : status == 2 ? Tx.unconscious.Text : Tx.conscious.Text },
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.experiments.Text }.With(
+                        new UiNode(UiKind.Button) { Key = "probe", Icon = "thermometer", Text = Tx.probe.Text, OnClick = () => c.Act("experiment", ("experiment_type", 1)) },
+                        new UiNode(UiKind.Button) { Key = "dissect", Icon = "brain", Text = Tx.dissect.Text, OnClick = () => c.Act("experiment", ("experiment_type", 2)) },
+                        new UiNode(UiKind.Button) { Key = "analyze", Icon = "search", Text = Tx.analyze.Text, OnClick = () => c.Act("experiment", ("experiment_type", 3)) }))
+                : new UiNode(UiKind.NoticeBox) { Key = "nosubject", Text = Tx.no_subject.Text }));
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CellularEmporium;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -56,8 +57,8 @@ public static class CellularEmporium
         var readapt = new UiNode(UiKind.Button)
         {
             Key = "readapt", Icon = "undo", Color = "good", Disabled = can_readapt == 0,
-            Tooltip = can_readapt != 0 ? "Un-evolve all abilities and refund genetic points." : "Need more DNA to readapt.",
-            Text = "Readapt (" + TguiFormat.JsNumber(can_readapt) + ")",
+            Tooltip = can_readapt != 0 ? Tx.un_evolve_all_abilities_and_refund_genet.Text : Tx.need_more_dna_to_readapt.Text,
+            Text = Loc.T(Tx.readapt, TguiFormat.JsNumber(can_readapt)),
             OnClick = () => c.Act("readapt"),
         };
 
@@ -83,28 +84,28 @@ public static class CellularEmporium
         var left = new UiNode(UiKind.Stack) { Key = "left", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
             {
-                Key = "search", AutoFocus = true, Fluid = true, TextValue = searchText, Tooltip = "Search...",
+                Key = "search", AutoFocus = true, Fluid = true, TextValue = searchText, Tooltip = Tx.search.Text,
                 OnInput = value => c.SetState(SearchKey, value),
             }),
             new UiNode(UiKind.StackItem) { Key = "compact" }.With(new UiNode(UiKind.Button)
             {
                 Key = "compact", Fluid = true, TextAlign = "center",
                 Icon = compactMode ? "maximize" : "minimize",
-                Tooltip = compactMode ? "Detailed view" : "Compact view",
+                Tooltip = compactMode ? Tx.detailed_view.Text : Tx.compact_view.Text,
                 OnClick = () => c.SetState(CompactKey, !compactMode),
             }),
             new UiNode(UiKind.StackItem) { Key = "categories", Grow = 1 }.With(tabs));
 
         // tg: CellularEmporium.tsx:166
         UiNode right = filteredItems.Count == 0
-            ? new UiNode(UiKind.NoticeBox) { Key = "empty", Text = searchText.Length > 0 ? "No abilities found." : "No abilities in this category." }
+            ? new UiNode(UiKind.NoticeBox) { Key = "empty", Text = searchText.Length > 0 ? Tx.no_abilities_found.Text : Tx.no_abilities_in_this_category.Text }
             : ItemList(c, searchText.Length > 0 || compactMode, filteredItems, owned_abilities, genetic_points_count, absorb_count, dna_count);
 
         // tg: CellularEmporium.tsx:88  <Window width={900} height={520}>
         return c.Window(900, 520, null,
             new UiNode(UiKind.Section)
             {
-                Key = "emporium", Fill = true, Title = TguiFormat.JsNumber(genetic_points_count) + " DNA", Color = "#DD66DD", Buttons = readapt,
+                Key = "emporium", Fill = true, Title = Loc.T(Tx.dna, TguiFormat.JsNumber(genetic_points_count)), Color = "#DD66DD", Buttons = readapt,
             }.With(new UiNode(UiKind.Stack) { Key = "body", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "left", Width = "180px" }.With(left),
                 new UiNode(UiKind.StackItem) { Key = "right", Grow = 1 }.With(right))));
@@ -135,8 +136,8 @@ public static class CellularEmporium
 
             // tg: CellularEmporium.tsx:239  costDisplay
             string costDisplay = ability.DnaRequired > 0
-                ? "Cost: " + TguiFormat.JsNumber(ability.DnaRequired) + " DNA"
-                : "Cost: " + TguiFormat.JsNumber(ability.GeneticPointRequired) + " DNA";
+                ? Loc.T(Tx.cost_dna, TguiFormat.JsNumber(ability.DnaRequired))
+                : Loc.T(Tx.cost_dna, TguiFormat.JsNumber(ability.GeneticPointRequired));
 
             // tg: CellularEmporium.tsx:249  the changeling background under the ability's icon
             var picture = new UiNode(UiKind.Overlay) { Key = "picture", Width = iconSize, Height = iconSize }.With(
@@ -170,7 +171,7 @@ public static class CellularEmporium
                     Key = "buy", Disabled = owned || !canAfford, Color = owned ? "good" : canAfford ? "average" : "bad", Tooltip = requirementTooltip,
                     Text = costDisplay, OnClick = () => HandleBuy(c, bought),
                 };
-                var section = new UiNode(UiKind.Section) { Key = "ability", Title = owned ? ability.Name + " (Owned)" : ability.Name, Buttons = buy }.With(
+                var section = new UiNode(UiKind.Section) { Key = "ability", Title = owned ? Loc.T(Tx.owned, ability.Name) : ability.Name, Buttons = buy }.With(
                     new UiNode(UiKind.Box) { Key = "desc", Opacity = 0.8, Text = ability.Desc, Wrap = true });
                 if (!string.IsNullOrEmpty(ability.Helptext))
                     section.With(new UiNode(UiKind.Box) { Key = "helptext", Color = "#44bd46", Text = ability.Helptext, Wrap = true });

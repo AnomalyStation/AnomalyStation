@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ManufacturingSorter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -33,7 +34,7 @@ public static class ManufacturingSorter
             string @ref = filter.Str("ref");
             // tg: ManufacturingSorter.tsx:65
             list.With(new UiNode(UiKind.LabeledItem) { Key = "filter:" + @ref, Label = $"{i + 1}. {filter.Str("name")}" }.With(
-                new UiNode(UiKind.Button) { Key = "rotate:" + @ref, Icon = Dir2Icon(filter.Num("dir")), Text = "Output", OnClick = () => c.Act("rotate", ("ref", @ref)) },
+                new UiNode(UiKind.Button) { Key = "rotate:" + @ref, Icon = Dir2Icon(filter.Num("dir")), Text = Tx.output.Text, OnClick = () => c.Act("rotate", ("ref", @ref)) },
                 new UiNode(UiKind.Button) { Key = "edit:" + @ref, Icon = "pencil", OnClick = () => c.Act("edit", ("ref", @ref)) },
                 new UiNode(UiKind.Button) { Key = "del:" + @ref, Icon = "trash", Color = "red", OnClick = () => c.Act("del_filter", ("ref", @ref)) },
                 new UiNode(UiKind.Button) { Key = "up:" + @ref, Icon = "arrow-up", OnClick = () => c.Act("shift", ("ref", @ref), ("amount", -1)) },
@@ -41,22 +42,22 @@ public static class ManufacturingSorter
         }
 
         // tg: ManufacturingSorter.tsx:46  <Window width={450} height={350} title="Manufacturing Sorter">
-        return c.Window(450, 350, "Manufacturing Sorter",
+        return c.Window(450, 350, Tx.manufacturing_sorter.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Height = "90%" }.With(
                     // tg: ManufacturingSorter.tsx:51
                     new UiNode(UiKind.Section)
                     {
                         Key = "filters",
-                        Title = "Filters",
+                        Title = Tx.filters.Text,
                         Height = "100%",
                         Scrollable = true,
-                        Buttons = new UiNode(UiKind.Button) { Key = "new_filter", Color = "green", Icon = "plus", Text = "New filter", OnClick = () => c.Act("new_filter") },
+                        Buttons = new UiNode(UiKind.Button) { Key = "new_filter", Color = "green", Icon = "plus", Text = Tx.new_filter.Text, OnClick = () => c.Act("new_filter") },
                     }.With(list)),
                 // tg: ManufacturingSorter.tsx:105
                 new UiNode(UiKind.StackItem).With(
                     new UiNode(UiKind.Stack).With(
-                        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "If no criteria is met, outputting to:" }),
+                        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.if_no_criteria_is_met_outputting_to.Text }),
                         new UiNode(UiKind.StackItem).With(
                             new UiNode(UiKind.Button) { Key = "rotate_unmet", Icon = Dir2Icon(unmetDir), OnClick = () => c.Act("rotate_unmet") })))));
     }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DopplerArray;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,16 +25,16 @@ public static class DopplerArray
         string activeRecordName = c.UseState("activeRecordrecord", records.Count > 0 ? records[0].Str("name") : null);
         UiValue activeRecord = records.FirstOrDefault(record => record.Str("name") == activeRecordName);
 
-        UiNode footer = new UiNode(UiKind.Section) { Key = "footer", Title = !string.IsNullOrEmpty(disk) ? disk + " (" + storage + ")" : "No Disk Inserted" }.With(
+        UiNode footer = new UiNode(UiKind.Section) { Key = "footer", Title = !string.IsNullOrEmpty(disk) ? disk + " (" + storage + ")" : Tx.no_disk_inserted.Text }.With(
             new UiNode(UiKind.Button)
             {
-                Key = "eject_disk", TextAlign = "center", Fluid = true, Icon = "eject", Text = "Eject Disk", Disabled = string.IsNullOrEmpty(disk),
+                Key = "eject_disk", TextAlign = "center", Fluid = true, Icon = "eject", Text = Tx.eject_disk.Text, Disabled = string.IsNullOrEmpty(disk),
                 OnClick = () => c.Act("eject_disk"),
             });
 
         UiNode body;
         if (records.Count == 0)
-            body = new UiNode(UiKind.NoticeBox) { Key = "no-records", Text = "No Records" };
+            body = new UiNode(UiKind.NoticeBox) { Key = "no-records", Text = Tx.no_records.Text };
         else
         {
             UiNode tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Vertical = true }.With(records.Select(record =>
@@ -47,7 +48,7 @@ public static class DopplerArray
             }));
             UiNode detail = activeRecord != null
                 ? new UiNode(UiKind.StackItem).With(RecordSection(c, activeRecord, disk))
-                : new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { Key = "no-selection", Text = "No Record Selected" });
+                : new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { Key = "no-selection", Text = Tx.no_record_selected.Text });
             body = new UiNode(UiKind.Section) { Key = "records" }.With(
                 new UiNode(UiKind.Stack).With(new UiNode(UiKind.StackItem).With(tabs), detail));
         }
@@ -64,7 +65,7 @@ public static class DopplerArray
         IReadOnlyList<UiValue> reactions = record.Arr("reaction_results");
         UiNode causes = reactions.Count > 0
             ? new UiNode(UiKind.Fragment).With(reactions.Select(r => new UiNode(UiKind.Box) { Key = "cause-" + r.AsStr(), Text = r.AsStr() }))
-            : new UiNode(UiKind.Box) { Key = "no-cause", Text = "No information available" };
+            : new UiNode(UiKind.Box) { Key = "no-cause", Text = Tx.no_information_available.Text };
         return new UiNode(UiKind.Section)
         {
             Key = "record",
@@ -72,21 +73,21 @@ public static class DopplerArray
             Buttons = new UiNode(UiKind.Fragment).With(
                 c.ButtonConfirm("delete_record", new UiNode(UiKind.Button)
                 {
-                    Icon = "trash", Text = "Delete", Color = "bad", OnClick = () => c.Act("delete_record", ("ref", @ref)),
+                    Icon = "trash", Text = Tx.delete.Text, Color = "bad", OnClick = () => c.Act("delete_record", ("ref", @ref)),
                 }),
                 new UiNode(UiKind.Button)
                 {
-                    Key = "save_record", Icon = "floppy-disk", Text = "Save", Disabled = string.IsNullOrEmpty(disk),
-                    Tooltip = "Save the record selected to an inserted data disk.", OnClick = () => c.Act("save_record", ("ref", @ref)),
+                    Key = "save_record", Icon = "floppy-disk", Text = Tx.save.Text, Disabled = string.IsNullOrEmpty(disk),
+                    Tooltip = Tx.save_the_record_selected_to_an_inserted.Text, OnClick = () => c.Act("save_record", ("ref", @ref)),
                 }),
         }.With(new UiNode(UiKind.LabeledList).With(
-            Item("timestamp", "Timestamp", record.Str("timestamp")),
-            Item("coordinates", "Coordinates", record.Str("coordinates")),
-            Item("displacement", "Displacement", record.Str("displacement") + " seconds"),
-            Item("epicenter", "Epicenter Radius", Radius(record, "epicenter")),
-            Item("outer", "Outer Radius", Radius(record, "outer")),
-            Item("shockwave", "Shockwave Radius", Radius(record, "shockwave")),
-            new UiNode(UiKind.LabeledItem) { Key = "causes", Label = "Possible Cause(s)" }.With(causes)));
+            Item("timestamp", Tx.timestamp.Text, record.Str("timestamp")),
+            Item("coordinates", Tx.coordinates.Text, record.Str("coordinates")),
+            Item("displacement", Tx.displacement.Text, Loc.T(Tx.seconds, record.Str("displacement"))),
+            Item("epicenter", Tx.epicenter_radius.Text, Radius(record, "epicenter")),
+            Item("outer", Tx.outer_radius.Text, Radius(record, "outer")),
+            Item("shockwave", Tx.shockwave_radius.Text, Radius(record, "shockwave")),
+            new UiNode(UiKind.LabeledItem) { Key = "causes", Label = Tx.possible_cause_s.Text }.With(causes)));
     }
 
     // The factual radius, with " (Theoretical: n)" when the record has a theoretical one (DopplerArray.jsx:102-122).

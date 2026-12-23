@@ -1,0 +1,14 @@
+reset = Reset
+download-prg = Download: { $a1 }.prg ({ $a2 }%)
+prg-downloaded = { $a1 }.prg downloaded
+hard-drive = Hard drive
+gq-free-of-gq = { $a1 } GQ free of { $a2 } GQ
+search-program-name = Search program name...
+download = Download
+awaiting-download-completion = Awaiting download completion...
+installed = Installed
+incompatible = Incompatible
+no-access = No Access
+no-space = No Space
+gq = { $a1 } GQ
+unverified-source-please-note-that-nanot = Unverified source. Please note that Nanotrasen does not recommend download and usage of software from non-official servers.

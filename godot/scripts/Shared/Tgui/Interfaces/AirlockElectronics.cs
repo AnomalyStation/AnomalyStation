@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AirlockElectronics;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -39,29 +40,29 @@ public static class AirlockElectronics
             new UiNode(UiKind.StackItem).With(
                 new UiNode(UiKind.Section) { Fill = true }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Integrated Circuit Shell" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.integrated_circuit_shell.Text }.With(
                             new UiNode(UiKind.Button)
                             {
                                 Key = "shell",
                                 Checkbox = shell,
                                 OnClick = () => c.Act("set_shell", ("on", !shell)),
-                                Tooltip = "Whether this airlock can have an integrated circuit placed inside of it or not.",
-                                Text = "Shell",
+                                Tooltip = Tx.whether_this_airlock_can_have_an_integra.Text,
+                                Text = Tx.shell.Text,
                             }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Access Required" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.access_required.Text }.With(
                             new UiNode(UiKind.Button)
                             {
                                 Key = "one_access",
                                 Icon = oneAccess ? "unlock" : "lock",
                                 OnClick = () => c.Act("one_access"),
-                                Text = oneAccess ? "One" : "All",
+                                Text = oneAccess ? Tx.one.Text : Tx.all.Text,
                             }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Unrestricted Access" }.With(
-                            Direction(1, "North"),
-                            Direction(2, "South"),
-                            Direction(4, "East"),
-                            Direction(8, "West")),
-                        new UiNode(UiKind.LabeledItem) { Label = "Airlock Name" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.unrestricted_access.Text }.With(
+                            Direction(1, Tx.north.Text),
+                            Direction(2, Tx.south.Text),
+                            Direction(4, Tx.east.Text),
+                            Direction(8, Tx.west.Text)),
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.airlock_name.Text }.With(
                             new UiNode(UiKind.Input)
                             {
                                 Key = "passedName",
@@ -70,7 +71,7 @@ public static class AirlockElectronics
                                 TextValue = passedName,
                                 OnCommit = value => c.Act("passedName", ("passedName", value)),
                             }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Cycling Id" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.cycling_id.Text }.With(
                             new UiNode(UiKind.Input)
                             {
                                 Key = "passedCycleId",
@@ -145,10 +146,10 @@ public static class AccessConfig
         return new UiNode(UiKind.Section)
         {
             Fill = true,
-            Title = "Access",
+            Title = Tx.access.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Button) { Key = "grant_all", Icon = "check-double", Color = "good", OnClick = grantAll, Text = "Grant All" },
-                new UiNode(UiKind.Button) { Key = "deny_all", Icon = "undo", Color = "bad", OnClick = denyAll, Text = "Deny All" }),
+                new UiNode(UiKind.Button) { Key = "grant_all", Icon = "check-double", Color = "good", OnClick = grantAll, Text = Tx.grant_all.Text },
+                new UiNode(UiKind.Button) { Key = "deny_all", Icon = "undo", Color = "bad", OnClick = denyAll, Text = Tx.deny_all.Text }),
         }.With(
             new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem).With(
@@ -182,9 +183,9 @@ public static class AccessConfig
             new UiNode(UiKind.StackItem).With(
                 new UiNode(UiKind.Stack) { Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                        new UiNode(UiKind.Button) { Key = "grant_region", Fluid = true, Icon = "check", Color = "good", OnClick = () => grantDep(region), Text = "Grant Region" }),
+                        new UiNode(UiKind.Button) { Key = "grant_region", Fluid = true, Icon = "check", Color = "good", OnClick = () => grantDep(region), Text = Tx.grant_region.Text }),
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                        new UiNode(UiKind.Button) { Key = "deny_region", Fluid = true, Icon = "times", Color = "bad", OnClick = () => denyDep(region), Text = "Deny Region" }))),
+                        new UiNode(UiKind.Button) { Key = "deny_region", Fluid = true, Icon = "times", Color = "bad", OnClick = () => denyDep(region), Text = Tx.deny_region.Text }))),
             new UiNode(UiKind.Divider),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                 new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(

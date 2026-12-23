@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Roulette;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,11 +18,11 @@ public static class Roulette
     private static readonly int[] FirstRow = { 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36 };
     private static readonly int[] SecondRow = { 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35 };
     private static readonly int[] ThirdRow = { 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34 };
-    private static readonly (string Value, string Text)[] FourthRow = { ("s1-12", "1st 12"), ("s13-24", "2nd 12"), ("s25-36", "3rd 12") };
+    private static readonly (string Value, string Text)[] FourthRow = { ("s1-12", Tx.n1st_12.Text), ("s13-24", Tx.n2nd_12.Text), ("s25-36", Tx.n3rd_12.Text) };
     private static readonly (string Color, string Text, string Value)[] FifthRow =
     {
-        ("transparent", "1-18", "s1-18"), ("transparent", "Even", "even"), ("black", "Black", "black"),
-        ("red", "Red", "red"), ("transparent", "Odd", "odd"), ("transparent", "19-36", "s19-36"),
+        ("transparent", "1-18", "s1-18"), ("transparent", Tx.even.Text, "even"), ("black", Tx.black.Text, "black"),
+        ("red", Tx.red.Text, "red"), ("transparent", Tx.odd.Text, "odd"), ("transparent", "19-36", "s19-36"),
     };
 
     // tg: Roulette/index.tsx:5
@@ -55,9 +56,9 @@ public static class Roulette
     {
         UiNode zero = Cell(c, "transparent", "0", "0", 1, "96px");
         var numbers = new UiNode(UiKind.Stack) { Key = "numbers", Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "row1" }.With(Row("row1", FirstRow.Select(n => Cell(c, NumberColor(n), n.ToString(), n.ToString())).Append(Cell(c, "transparent", "2 to 1", "s3rd col")))),
-            new UiNode(UiKind.StackItem) { Key = "row2" }.With(Row("row2", SecondRow.Select(n => Cell(c, NumberColor(n), n.ToString(), n.ToString())).Append(Cell(c, "transparent", "2 to 1", "s2nd col")))),
-            new UiNode(UiKind.StackItem) { Key = "row3" }.With(Row("row3", ThirdRow.Select(n => Cell(c, NumberColor(n), n.ToString(), n.ToString())).Append(Cell(c, "transparent", "2 to 1", "s1st col")))),
+            new UiNode(UiKind.StackItem) { Key = "row1" }.With(Row("row1", FirstRow.Select(n => Cell(c, NumberColor(n), n.ToString(), n.ToString())).Append(Cell(c, "transparent", Tx.n2_to_1.Text, Tx.s3rd_col.Text)))),
+            new UiNode(UiKind.StackItem) { Key = "row2" }.With(Row("row2", SecondRow.Select(n => Cell(c, NumberColor(n), n.ToString(), n.ToString())).Append(Cell(c, "transparent", Tx.n2_to_1.Text, Tx.s2nd_col.Text)))),
+            new UiNode(UiKind.StackItem) { Key = "row3" }.With(Row("row3", ThirdRow.Select(n => Cell(c, NumberColor(n), n.ToString(), n.ToString())).Append(Cell(c, "transparent", Tx.n2_to_1.Text, Tx.s1st_col.Text)))),
             new UiNode(UiKind.StackItem) { Key = "row4" }.With(Row("row4", FourthRow.Select(d => Cell(c, "transparent", d.Text, d.Value, 4)))),
             new UiNode(UiKind.StackItem) { Key = "row5" }.With(Row("row5", FifthRow.Select(o => Cell(c, o.Color, o.Text, o.Value, 2)))));
         return new UiNode(UiKind.Box) { Key = "board", TextAlign = "center" }.With(new UiNode(UiKind.Stack) { Key = "board-stack", Justify = "center" }.With(
@@ -78,23 +79,23 @@ public static class Roulette
 
         UiNode Amount(double amount) => new UiNode(UiKind.Button)
         {
-            Key = "amount:" + amount, Fluid = true, Text = "Bet " + TguiFormat.JsNumber(amount) + " cr", OnClick = () => c.Act("ChangeBetAmount", ("amount", amount)),
+            Key = "amount:" + amount, Fluid = true, Text = Loc.T(Tx.bet_cr, TguiFormat.JsNumber(amount)), OnClick = () => c.Act("ChangeBetAmount", ("amount", amount)),
         };
 
         return new UiNode(UiKind.Table) { Key = "bet-table" }.With(
             new UiNode(UiKind.TableRow) { Key = "header" }.With(
-                new UiNode(UiKind.TableCell) { Key = "last-header", Bold = true, TextAlign = "center", Text = "Last Spin:" },
-                new UiNode(UiKind.TableCell) { Key = "bet-header", Bold = true, TextAlign = "center", Text = "Current Bet:" }),
+                new UiNode(UiKind.TableCell) { Key = "last-header", Bold = true, TextAlign = "center", Text = Tx.last_spin.Text },
+                new UiNode(UiKind.TableCell) { Key = "bet-header", Bold = true, TextAlign = "center", Text = Tx.current_bet.Text }),
             new UiNode(UiKind.TableRow) { Key = "values" }.With(
                 new UiNode(UiKind.TableCell) { Key = "last-spin", TextAlign = "center", FontSize = "40px", Bold = true, Text = TguiFormat.JsNumber(lastSpin), Color = NumberColor(lastSpin) },
                 // tg's cell holds two blocks, the bet over the bet buttons (a table cell here lays its children in a row: one box keeps them stacked)
                 new UiNode(UiKind.TableCell) { Key = "bets" }.With(new UiNode(UiKind.Box) { Key = "bets-column" }.With(
-                    new UiNode(UiKind.Box) { Key = "current", Bold = true, FontSize = "20px", TextAlign = "center", Text = TguiFormat.JsNumber(data.Num("BetAmount")) + " cr on " + betType },
+                    new UiNode(UiKind.Box) { Key = "current", Bold = true, FontSize = "20px", TextAlign = "center", Text = Loc.T(Tx.cr_on, TguiFormat.JsNumber(data.Num("BetAmount")), betType) },
                     new UiNode(UiKind.Box) { Key = "amounts" }.With(Amount(10), Amount(50), Amount(100), Amount(500),
                     new UiNode(UiKind.Stack) { Key = "custom" }.With(
                         new UiNode(UiKind.StackItem) { Key = "custom-button", Grow = 1 }.With(new UiNode(UiKind.Button)
                         {
-                            Key = "custom-bet", Fluid = true, Text = "Bet custom amount...", OnClick = () => c.Act("ChangeBetAmount", ("amount", customBet)),
+                            Key = "custom-bet", Fluid = true, Text = Tx.bet_custom_amount.Text, OnClick = () => c.Act("ChangeBetAmount", ("amount", customBet)),
                         }),
                         new UiNode(UiKind.StackItem) { Key = "custom-input" }.With(new UiNode(UiKind.NumberInput)
                         {
@@ -102,12 +103,12 @@ public static class Roulette
                             OnChange = value => c.SetState("custom-bet", value),
                         })))))),
             new UiNode(UiKind.TableRow) { Key = "swipe" }.With(
-                new UiNode(UiKind.TableCell) { Key = "swipe-cell", Bold = true, FontSize = "14px", TextAlign = "center", Text = "Swipe an ID card with a connected account to spin!" }),
+                new UiNode(UiKind.TableCell) { Key = "swipe-cell", Bold = true, FontSize = "14px", TextAlign = "center", Text = Tx.swipe_an_id_card_with_a_connected.Text }),
             new UiNode(UiKind.TableRow) { Key = "house" }.With(
-                new UiNode(UiKind.TableCell) { Key = "house-balance", Text = "House Balance: " + (houseBalance != 0 ? TguiFormat.JsNumber(houseBalance) + " cr" : "None") },
+                new UiNode(UiKind.TableCell) { Key = "house-balance", Text = Loc.T(Tx.house_balance, houseBalance != 0 ? TguiFormat.JsNumber(houseBalance) + " cr" : Tx.none.Text) },
                 new UiNode(UiKind.TableCell) { Key = "bolts-cell" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "anchor", Fluid = true, Color = "transparent", TextAlign = "center", Text = data.Truthy("IsAnchored") ? "Bolted" : "Unbolted",
+                    Key = "anchor", Fluid = true, Color = "transparent", TextAlign = "center", Text = data.Truthy("IsAnchored") ? Tx.bolted.Text : Tx.unbolted.Text,
                     OnClick = () => c.Act("anchor"),
                 })));
     }

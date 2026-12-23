@@ -1,0 +1,9 @@
+flag = Flag { $a1 }
+responses = Responses
+add-response = Add Response
+parameters = Parameters
+add-parameter = Add Parameter
+signal-id = Signal ID
+global = Global
+submit = Submit
+name = Name

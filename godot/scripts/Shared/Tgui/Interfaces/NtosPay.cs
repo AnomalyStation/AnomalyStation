@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosPay;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,7 +21,7 @@ public static class NtosPay
     {
         string name = c.Data.Str("name", null);
         if (string.IsNullOrEmpty(name))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-id", Text = "You need to insert your ID card into the card slot in order to use this application." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-id", Text = Tx.you_need_to_insert_your_id_card.Text };
 
         return new UiNode(UiKind.Stack) { Key = "pay", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "intro" }.With(Introduction(c)),
@@ -34,11 +35,11 @@ public static class NtosPay
     {
         double money = c.Data.Num("money");
         return new UiNode(UiKind.Section) { Key = "introduction", TextAlign = "center" }.With(new UiNode(UiKind.Table).With(
-            new UiNode(UiKind.TableRow) { Key = "hi" }.With(new UiNode(UiKind.TableCell) { Text = "Hi, " + c.Data.Str("name") + "." }),
-            new UiNode(UiKind.TableRow) { Key = "token" }.With(new UiNode(UiKind.TableCell) { Text = "Your pay token is " + c.Data.Str("owner_token") + "." }),
+            new UiNode(UiKind.TableRow) { Key = "hi" }.With(new UiNode(UiKind.TableCell) { Text = Loc.T(Tx.hi, c.Data.Str("name")) }),
+            new UiNode(UiKind.TableRow) { Key = "token" }.With(new UiNode(UiKind.TableCell) { Text = Loc.T(Tx.your_pay_token_is, c.Data.Str("owner_token")) }),
             new UiNode(UiKind.TableRow) { Key = "balance" }.With(new UiNode(UiKind.TableCell)
             {
-                Text = "Account balance: " + TguiFormat.JsNumber(money) + " credit" + (money == 1 ? "" : "s"),
+                Text = Loc.T(Tx.account_balance_credit, TguiFormat.JsNumber(money), money == 1 ? "" : "s"),
             })));
     }
 
@@ -53,12 +54,12 @@ public static class NtosPay
         bool moneyToSendIsValid = c.UseState("moneyToSendIsValid", true);
 
         return new UiNode(UiKind.Stack) { Key = "transfer-row" }.With(
-            new UiNode(UiKind.StackItem) { Key = "send" }.With(new UiNode(UiKind.Section) { Key = "transfer-money", Title = "Transfer Money" }.With(
+            new UiNode(UiKind.StackItem) { Key = "send" }.With(new UiNode(UiKind.Section) { Key = "transfer-money", Title = Tx.transfer_money.Text }.With(
                 new UiNode(UiKind.Box) { Key = "token-box" }.With(new UiNode(UiKind.Input)
                 {
                     Key = "token",
                     Width = "190px",
-                    Tooltip = "Pay Token",
+                    Tooltip = Tx.pay_token.Text,
                     TextValue = token,
                     OnInput = value => c.SetState("token", value ?? ""),
                 }),
@@ -75,24 +76,24 @@ public static class NtosPay
                 new UiNode(UiKind.Button)
                 {
                     Key = "send-credits",
-                    Text = "Send credits",
+                    Text = Tx.send_credits.Text,
                     Disabled = !moneyToSendIsValid,
                     OnClick = () => c.Act("Transaction", ("token", token), ("amount", moneyToSend)),
                 })),
-            new UiNode(UiKind.StackItem) { Key = "lookup" }.With(new UiNode(UiKind.Section) { Key = "get-token", Title = "Get Token", Width = "270px", Height = "98px" }.With(
+            new UiNode(UiKind.StackItem) { Key = "lookup" }.With(new UiNode(UiKind.Section) { Key = "get-token", Title = Tx.get_token.Text, Width = "270px", Height = "98px" }.With(
                 new UiNode(UiKind.Box) { Key = "name-box" }.With(
                     new UiNode(UiKind.Input)
                     {
                         Key = "wanted-name",
                         Width = "190px",
-                        Tooltip = "Full name of account.",
+                        Tooltip = Tx.full_name_of_account.Text,
                         TextValue = nameToToken,
                         OnInput = value => c.SetState("nameToToken", value ?? ""),
                     },
                     new UiNode(UiKind.Button)
                     {
                         Key = "get-it",
-                        Text = "Get it",
+                        Text = Tx.get_it.Text,
                         OnClick = () => c.Act("GetPayToken", ("wanted_name", nameToToken)),
                     }),
                 new UiNode(UiKind.Divider) { Key = "divider" },
@@ -115,9 +116,9 @@ public static class NtosPay
         }
         // tg: NtosPay.tsx:194  TableHeaders, the sticky title of the inner section
         var headers = new UiNode(UiKind.Table) { Key = "headers" }.With(new UiNode(UiKind.TableRow).With(
-            new UiNode(UiKind.TableCell) { Key = "amount-header", Color = "label", Width = "100px", Text = "Amount" },
-            new UiNode(UiKind.TableCell) { Key = "reason-header", Color = "label", TextAlign = "center", Text = "Reason" }));
-        return new UiNode(UiKind.Section) { Key = "transaction-history", Fill = true, Title = "Transaction History" }.With(
+            new UiNode(UiKind.TableCell) { Key = "amount-header", Color = "label", Width = "100px", Text = Tx.amount.Text },
+            new UiNode(UiKind.TableCell) { Key = "reason-header", Color = "label", TextAlign = "center", Text = Tx.reason.Text }));
+        return new UiNode(UiKind.Section) { Key = "transaction-history", Fill = true, Title = Tx.transaction_history.Text }.With(
             new UiNode(UiKind.Section) { Key = "history-table", Fill = true, Scrollable = true }.With(headers, table));
     }
 }

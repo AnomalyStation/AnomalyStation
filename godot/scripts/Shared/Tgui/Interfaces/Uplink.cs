@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Uplink;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -99,13 +100,13 @@ public static class Uplink
         if (primary_objectives != null)
         {
             header.With(new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true }.With(
-                new UiNode(UiKind.Tab) { Key = "tab:objectives", Icon = "star", Text = "Primary Objectives", Selected = currentTab == 0, OnClick = () => c.SetState(TabKey, 0) },
-                new UiNode(UiKind.Tab) { Key = "tab:market", Icon = "store", Text = "Market", Selected = currentTab == 2, OnClick = () => c.SetState(TabKey, 2) })));
+                new UiNode(UiKind.Tab) { Key = "tab:objectives", Icon = "star", Text = Tx.primary_objectives.Text, Selected = currentTab == 0, OnClick = () => c.SetState(TabKey, 0) },
+                new UiNode(UiKind.Tab) { Key = "tab:market", Icon = "store", Text = Tx.market.Text, Selected = currentTab == 2, OnClick = () => c.SetState(TabKey, 2) })));
         }
         if (lockable)
         {
             header.With(new UiNode(UiKind.StackItem) { Key = "lock" }.With(
-                new UiNode(UiKind.Button) { Key = "lock", Icon = "lock", Color = "transparent", TextAlign = "center", Text = "Lock", OnClick = () => c.Act("lock") }));
+                new UiNode(UiKind.Button) { Key = "lock", Icon = "lock", Color = "transparent", TextAlign = "center", Text = Tx.@lock.Text, OnClick = () => c.Act("lock") }));
         }
 
         var body = new UiNode(UiKind.StackItem) { Key = "body", Grow = 1, ModalHost = true }; // SHOP LOCKED dims the market, not the tabs and Lock
@@ -113,12 +114,12 @@ public static class Uplink
             body.With(PrimaryObjectiveMenu(c, primary_objectives, can_renegotiate));
         else
         {
-            body.With(GenericUplink(c, TguiFormat.JsNumber(telecrystals) + " TC", allCategories, items));
+            body.With(GenericUplink(c, Loc.T(Tx.tc, TguiFormat.JsNumber(telecrystals)), allCategories, items));
             // tg: index.tsx:300  <Dimmer>SHOP LOCKED</Dimmer> over the market
             if (shop_locked && !debug)
             {
                 body.With(new UiNode(UiKind.Modal) { Key = "locked" }.With(
-                    new UiNode(UiKind.Box) { Key = "locked", Color = "red", FontSize = "36px", Text = "SHOP LOCKED" }));
+                    new UiNode(UiKind.Box) { Key = "locked", Color = "red", FontSize = "36px", Text = Tx.shop_locked.Text }));
             }
         }
 
@@ -165,18 +166,18 @@ public static class Uplink
                 {
                     Key = "compact", Fluid = true, TextAlign = "center",
                     Icon = compactMode ? "maximize" : "minimize",
-                    Tooltip = compactMode ? "Detailed view" : "Compact view",
+                    Tooltip = compactMode ? Tx.detailed_view.Text : Tx.compact_view.Text,
                     OnClick = () => c.SetState(CompactKey, !compactMode),
                 }))),
             new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
             {
-                Key = "search", AutoFocus = true, Fluid = true, TextValue = searchText, Tooltip = "Search...",
+                Key = "search", AutoFocus = true, Fluid = true, TextValue = searchText, Tooltip = Tx.search.Text,
                 OnInput = value => c.SetState(SearchKey, value),
             }),
             new UiNode(UiKind.StackItem) { Key = "categories", Grow = 1 }.With(tabs));
 
         UiNode right = items.Count == 0
-            ? new UiNode(UiKind.NoticeBox) { Key = "empty", Text = searchText.Length == 0 ? "No items in this category." : "No results found." }
+            ? new UiNode(UiKind.NoticeBox) { Key = "empty", Text = searchText.Length == 0 ? Tx.no_items_in_this_category.Text : Tx.no_results_found.Text }
             : ItemList(c, searchText.Length > 0 || compactMode, items, handleBuy ?? (item => HandleBuy(c, item)));
 
         return new UiNode(UiKind.Stack) { Key = "generic", Fill = true }.With(
@@ -257,21 +258,21 @@ public static class Uplink
             objectives.With(new UiNode(UiKind.StackItem) { Key = "objective:" + index++ }.With(ObjectiveElement(prim_obj.Str("task_name"), prim_obj.Str("task_text"))));
 
         var section = new UiNode(UiKind.Section) { Key = "primary", Fill = true, Scrollable = true }.With(
-            new UiNode(UiKind.Box) { Key = "welcome", Bold = true, FontSize = "1.2em", Color = "green", TextAlign = "center", Text = "WELCOME, AGENT." },
-            new UiNode(UiKind.Box) { Key = "intro", Bold = true, FontSize = "1.2em", TextAlign = "center", Text = "Your Primary Objectives are as follows. Complete these at all costs." },
+            new UiNode(UiKind.Box) { Key = "welcome", Bold = true, FontSize = "1.2em", Color = "green", TextAlign = "center", Text = Tx.welcome_agent.Text },
+            new UiNode(UiKind.Box) { Key = "intro", Bold = true, FontSize = "1.2em", TextAlign = "center", Text = Tx.your_primary_objectives_are_as_follows_c.Text },
             objectives);
         if (can_renegotiate)
         {
             section.With(new UiNode(UiKind.Box) { Key = "renegotiate", TextAlign = "center" }.With(new UiNode(UiKind.Button)
             {
-                Key = "renegotiate", Text = "Renegotiate Contract",
-                Tooltip = "Replace your existing primary objectives with a custom one. This action can only be performed once.",
+                Key = "renegotiate", Text = Tx.renegotiate_contract.Text,
+                Tooltip = Tx.replace_your_existing_primary_objectives.Text,
                 OnClick = () => c.Act("renegotiate_objectives"),
             }));
         }
         section.With(
             new UiNode(UiKind.Box) { Key = "version", FontSize = "0.8em", TextAlign = "center", Text = "SyndOS Version 3.17" },
-            new UiNode(UiKind.Box) { Key = "secure", FontSize = "0.8em", Color = "green", TextAlign = "center", Text = "Connection Secure" });
+            new UiNode(UiKind.Box) { Key = "secure", FontSize = "0.8em", Color = "green", TextAlign = "center", Text = Tx.connection_secure.Text });
         return section;
     }
 

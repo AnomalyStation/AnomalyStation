@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_KeycardAuth;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class KeycardAuth
         return c.Window(375, 145, null,
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.Box).With(
-                    waiting == 1 ? new UiNode(UiKind.Box) { Text = "Waiting for another device to confirm your request..." } : null),
+                    waiting == 1 ? new UiNode(UiKind.Box) { Text = Tx.waiting_for_another_device_to_confirm_yo.Text } : null),
                 new UiNode(UiKind.Box).With(
                     waiting == 0 && awaitingConfirmation
                         ? new UiNode(UiKind.Button)
@@ -32,13 +33,13 @@ public static class KeycardAuth
                             Color = "red",
                             TextAlign = "center",
                             Fluid = true,
-                            Text = "Authorize",
+                            Text = Tx.authorize.Text,
                             OnClick = () => c.Act("auth_swipe"),
                         }
                         : null,
-                    waiting == 0 && nothingPending ? Choice("red_alert", "exclamation-triangle", "Red Alert") : null,
-                    waiting == 0 && nothingPending ? Choice("emergency_maint", "wrench", "Emergency Maintenance Access") : null,
-                    waiting == 0 && nothingPending ? Choice("bsa_unlock", "meteor", "Bluespace Artillery Unlock") : null,
-                    waiting == 0 && nothingPending ? Choice("give_janitor_access", "key", "Grant Janitor Access") : null)));
+                    waiting == 0 && nothingPending ? Choice("red_alert", "exclamation-triangle", Tx.red_alert.Text) : null,
+                    waiting == 0 && nothingPending ? Choice("emergency_maint", "wrench", Tx.emergency_maintenance_access.Text) : null,
+                    waiting == 0 && nothingPending ? Choice("bsa_unlock", "meteor", Tx.bluespace_artillery_unlock.Text) : null,
+                    waiting == 0 && nothingPending ? Choice("give_janitor_access", "key", Tx.grant_janitor_access.Text) : null)));
     }
 }

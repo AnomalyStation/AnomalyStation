@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ServerMonitor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -30,11 +31,11 @@ public static class ServerMonitor
                 new UiNode(UiKind.StackItem) { Text = packet.Str("name") },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "delete", Icon = "trash", Color = "red", OnClick = () => c.Act("delete_packet", ("ref", packet.Str("ref"))) })),
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Data Type", Text = packet.Str("type") },
-                new UiNode(UiKind.LabeledItem) { Label = "Source", Text = packet.Str("source") + (string.IsNullOrEmpty(job) ? "" : " (" + job + ")") },
-                new UiNode(UiKind.LabeledItem) { Label = "Class", Text = packet.Str("race") },
-                new UiNode(UiKind.LabeledItem) { Label = "Contents", Text = packet.Str("message") },
-                new UiNode(UiKind.LabeledItem) { Label = "Language", Text = packet.Str("language") }),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.data_type.Text, Text = packet.Str("type") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.source.Text, Text = packet.Str("source") + (string.IsNullOrEmpty(job) ? "" : " (" + job + ")") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.@class.Text, Text = packet.Str("race") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.contents.Text, Text = packet.Str("message") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.language.Text, Text = packet.Str("language") }),
             new UiNode(UiKind.Divider) { Rule = true });
     }
 
@@ -48,17 +49,17 @@ public static class ServerMonitor
         return new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section)
             {
-                Title = "Server Information",
-                Buttons = new UiNode(UiKind.Button) { Key = "home", Icon = "home", Text = "Main Menu", OnClick = () => c.Act("return_home") },
+                Title = Tx.server_information.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "home", Icon = "home", Text = Tx.main_menu.Text, OnClick = () => c.Act("return_home") },
             }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Network", Text = c.Data.Str("network") },
-                new UiNode(UiKind.LabeledItem) { Label = "Server", Text = server.Str("name") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.network.Text, Text = c.Data.Str("network") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.server.Text, Text = server.Str("name") },
                 new UiNode(UiKind.LabeledItem)
                 {
-                    Label = "Total Recorded Traffic",
-                    Text = traffic >= 1024 ? TguiFormat.JsNumber(traffic / 1024) + " TB" : TguiFormat.JsNumber(traffic) + " GB",
+                    Label = Tx.total_recorded_traffic.Text,
+                    Text = traffic >= 1024 ? Loc.T(Tx.tb, TguiFormat.JsNumber(traffic / 1024)) : Loc.T(Tx.gb, TguiFormat.JsNumber(traffic)),
                 }))),
-            new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Stored Packets" }.With(
+            new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = Tx.stored_packets.Text }.With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(packets.Select(p => PacketInfo(c, p))))));
     }
 
@@ -76,25 +77,25 @@ public static class ServerMonitor
                 {
                     Key = "networkId",
                     TextValue = networkId,
-                    Tooltip = "Network ID",
+                    Tooltip = Tx.network_id.Text,
                     OnInput = v => c.SetState("networkId", v),
                     OnEnter = () => c.Act("scan_network", ("network_id", c.UseState("networkId", network))),
                 },
-                new UiNode(UiKind.Button) { Key = "scan", Text = "Scan", OnClick = () => c.Act("scan_network", ("network_id", networkId)) })),
+                new UiNode(UiKind.Button) { Key = "scan", Text = Tx.scan.Text, OnClick = () => c.Act("scan_network", ("network_id", networkId)) })),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section)
             {
                 Fill = true,
                 Scrollable = true,
-                Title = "Detected Telecommunication Servers",
-                Buttons = new UiNode(UiKind.Button) { Key = "clear", Text = "Clear Buffer", Icon = "trash", Color = "red", Disabled = servers.Count == 0, OnClick = () => c.Act("clear_buffer") },
+                Title = Tx.detected_telecommunication_servers.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "clear", Text = Tx.clear_buffer.Text, Icon = "trash", Color = "red", Disabled = servers.Count == 0, OnClick = () => c.Act("clear_buffer") },
             }.With(new UiNode(UiKind.Table).With(
                 new[]
                 {
                     // tg: <Table.Row header>
                     new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                        new UiNode(UiKind.TableCell) { Bold = true, Text = "Address" },
-                        new UiNode(UiKind.TableCell) { Bold = true, Text = "Identification String" },
-                        new UiNode(UiKind.TableCell) { Bold = true, Text = "Name" }),
+                        new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.address.Text },
+                        new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.identification_string.Text },
+                        new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.name.Text }),
                 }.Concat(servers.Select(s => new UiNode(UiKind.TableRow) { Key = "server:" + s.Str("ref") }.With(
                     new UiNode(UiKind.TableCell) { Text = s.Str("ref") },
                     new UiNode(UiKind.TableCell) { Text = s.Str("id") },

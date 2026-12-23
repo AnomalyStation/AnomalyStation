@@ -1,6 +1,7 @@
 using Godot;
 using Anomaly.Client.Shared;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Hud;
 
 namespace Anomaly.Client.Hud;
 
@@ -32,15 +33,15 @@ public partial class OptionsPanel
         HudOptions hud = options.Hud;
         bool Docked() => hud.Layout == HudLayoutKind.Docked;
 
-        Section(ui, I18n.T("HUD layout"), () =>
+        Section(ui, Tx.hud_layout.Text, () =>
         {
-            ui.AddChild(Tip(HudPair(I18n.T("HUD layout"), I18n.T("Upstream"), I18n.T("Docked"), Docked,
+            ui.AddChild(Tip(HudPair(Tx.hud_layout.Text, Tx.upstream.Text, Tx.docked.Text, Docked,
                 dock => hud.Layout = dock ? HudLayoutKind.Docked : HudLayoutKind.Upstream),
-                I18n.T("Docked puts the map, Info and Status in a side bar. Chat can stay in the bar or float. In cursor mode, drag headers to move panes and dividers to resize them.")));
-            _dockFallback = HudNote(I18n.T("Docked needs more room at this HUD scale. Using the Upstream arrangement until it fits."));
+                Tx.docked_puts_the_map_info_and_status.Text));
+            _dockFallback = HudNote(Tx.docked_needs_more_room_at_this_hud.Text);
             _dockFallback.Visible = false;
             ui.AddChild(_dockFallback);
-            var side = HudPair(I18n.T("Dock side"), I18n.T("Left"), I18n.T("Right"),
+            var side = HudPair(Tx.dock_side.Text, Tx.left.Text, Tx.right.Text,
                 () => hud.BarSide == DockSide.Right, right => hud.BarSide = right ? DockSide.Right : DockSide.Left, true);
             ui.AddChild(side);
             _refreshHandSettings += () =>
@@ -52,27 +53,27 @@ public partial class OptionsPanel
             AddThemeRows(ui, options);
         });
 
-        var abilities = Group(ui, "hud.abilities", I18n.T("Abilities"), true);
-        abilities.AddChild(Tip(HudSwitch(I18n.T("Top action bar"), () => hud.ActionBar, v => hud.ActionBar = v),
-            I18n.T("The keys and actions menu still work with the bar hidden.")));
-        abilities.AddChild(HudNote(I18n.T("Emotes, spells and item abilities.")));
-        var empty = HudSwitch(I18n.T("Show empty action slots"), () => hud.ActionRow, v => hud.ActionRow = v);
+        var abilities = Group(ui, "hud.abilities", Tx.abilities.Text, true);
+        abilities.AddChild(Tip(HudSwitch(Tx.top_action_bar.Text, () => hud.ActionBar, v => hud.ActionBar = v),
+            Tx.the_keys_and_actions_menu_still_work.Text));
+        abilities.AddChild(HudNote(Tx.emotes_spells_and_item_abilities.Text));
+        var empty = HudSwitch(Tx.show_empty_action_slots.Text, () => hud.ActionRow, v => hud.ActionRow = v);
         var indent = new MarginContainer();
         indent.AddThemeConstantOverride("margin_left", 16);
         indent.AddChild(_keyTipRows.ActionRow = Tip(empty, ActionRowTip(options.Bindings)));
         abilities.AddChild(indent);
         _refreshHandSettings += () => empty.Disabled = !hud.ActionBar;
 
-        var bottom = Group(ui, "hud.bottom", I18n.T("Bottom row"), true);
-        bottom.AddChild(Tip(HudSwitch(I18n.T("Equipment slots"), () => hud.RowFor(false).Equipment, shown =>
+        var bottom = Group(ui, "hud.bottom", Tx.bottom_row.Text, true);
+        bottom.AddChild(Tip(HudSwitch(Tx.equipment_slots.Text, () => hud.RowFor(false).Equipment, shown =>
         {
             if (Docked())
                 hud.DockEquipment = shown;
             else
                 hud.UpstreamEquipment = shown;
-        }), I18n.T("Hiding slots keeps their shortcuts.")));
-        bottom.AddChild(HudNote(I18n.T("Suit storage, ID, worn belt, back and pockets.")));
-        bottom.AddChild(Tip(HudPair(I18n.T("Hand placement"), I18n.T("Together"), I18n.T("Split"),
+        }), Tx.hiding_slots_keeps_their_shortcuts.Text));
+        bottom.AddChild(HudNote(Tx.suit_storage_id_worn_belt_back_and.Text));
+        bottom.AddChild(Tip(HudPair(Tx.hand_placement.Text, Tx.together.Text, Tx.split.Text,
             () => (Docked() ? hud.DockHands : hud.Hands) == HandsArrangement.Split, split =>
             {
                 var placement = split ? HandsArrangement.Split : HandsArrangement.Together;
@@ -80,8 +81,8 @@ public partial class OptionsPanel
                     hud.DockHands = placement;
                 else
                     SettingsLayout.PlaceHands(hud, placement);
-            }, true), I18n.T("Put both hands in the middle or one at each end. Docked keeps them together when there are no surrounding slots.")));
-        bottom.AddChild(HudSwitch(I18n.T("Wearables button"), () => hud.WornTabShown, shown =>
+            }, true), Tx.put_both_hands_in_the_middle_or.Text));
+        bottom.AddChild(HudSwitch(Tx.wearables_button.Text, () => hud.WornTabShown, shown =>
         {
             if (Docked())
                 hud.DockWornTab = shown;
@@ -90,7 +91,7 @@ public partial class OptionsPanel
         }));
         Label wear = HudNote("");
         bottom.AddChild(wear);
-        var headset = new Button { Text = I18n.T("Try the headset menu →"), Flat = true };
+        var headset = new Button { Text = Tx.try_the_headset_menu.Text, Flat = true };
         headset.Pressed += () =>
         {
             SetPreviewOnly(true);
@@ -99,13 +100,13 @@ public partial class OptionsPanel
         bottom.AddChild(headset);
         _refreshHandSettings += () =>
         {
-            wear.Text = !hud.WornTabShown ? I18n.T("Show the bag at the bottom left of this HUD.")
-                : hud.WornOpen ? I18n.T("Click the bottom-left bag again to close worn slots.")
-                : I18n.T("Click the bottom-left bag in cursor mode to show clothing.");
+            wear.Text = !hud.WornTabShown ? Tx.show_the_bag_at_the_bottom_left.Text
+                : hud.WornOpen ? Tx.click_the_bottom_left_bag_again_to.Text
+                : Tx.click_the_bottom_left_bag_in_cursor.Text;
         };
 
-        var details = Group(ui, "hud.details", I18n.T("Details"), true);
-        details.AddChild(HudSwitch(I18n.T("Show status shortcuts"), () => Docked() ? hud.KeyButtons : hud.ShowStatusShortcuts, shown =>
+        var details = Group(ui, "hud.details", Tx.details.Text, true);
+        details.AddChild(HudSwitch(Tx.show_status_shortcuts.Text, () => Docked() ? hud.KeyButtons : hud.ShowStatusShortcuts, shown =>
         {
             if (Docked())
                 hud.KeyButtons = shown;
@@ -114,12 +115,12 @@ public partial class OptionsPanel
         }));
         var dockOptions = new VBoxContainer();
         details.AddChild(dockOptions);
-        var ticks = Group(dockOptions, "hud.shortcuts", I18n.T("Choose Docked shortcuts"), false);
+        var ticks = Group(dockOptions, "hud.shortcuts", Tx.choose_docked_shortcuts.Text, false);
         (TgKeyButton Key, string Text)[] shortcuts =
         {
-            (TgKeyButton.Run, I18n.T("Run / walk")), (TgKeyButton.Pull, I18n.T("Pull")), (TgKeyButton.Throw, I18n.T("Throw")),
-            (TgKeyButton.Rest, I18n.T("Rest")), (TgKeyButton.Resist, I18n.T("Resist")), (TgKeyButton.Drop, I18n.T("Drop")),
-            (TgKeyButton.Swap, I18n.T("Swap hands")),
+            (TgKeyButton.Run, Tx.run_walk.Text), (TgKeyButton.Pull, Tx.pull.Text), (TgKeyButton.Throw, Tx.@throw.Text),
+            (TgKeyButton.Rest, Tx.rest.Text), (TgKeyButton.Resist, Tx.resist.Text), (TgKeyButton.Drop, Tx.drop.Text),
+            (TgKeyButton.Swap, Tx.swap_hands.Text),
         };
         foreach ((TgKeyButton key, string text) in shortcuts)
         {
@@ -127,23 +128,23 @@ public partial class OptionsPanel
             ticks.AddChild(tick);
             _refreshHandSettings += () => tick.Disabled = !hud.KeyButtons;
         }
-        _describeGroup = I18n.T("Details");
-        dockOptions.AddChild(Tip(ShortcutTick(hud, TgKeyButton.FloorChanger, I18n.T("Show floor changer")),
-            I18n.T("The floor button appears above body targeting where the server offers it, even with status shortcuts hidden.")));
+        _describeGroup = Tx.details.Text;
+        dockOptions.AddChild(Tip(ShortcutTick(hud, TgKeyButton.FloorChanger, Tx.show_floor_changer.Text),
+            Tx.the_floor_button_appears_above_body_targ.Text));
         _refreshHandSettings += () => dockOptions.Visible = Docked();
-        details.AddChild(HudSwitch(I18n.T("Show key labels"), () => hud.ShowKeyLabels, shown => hud.ShowKeyLabels = shown));
-        details.AddChild(HudSwitch(I18n.T("Show chat"), () => hud.ShowChat, shown => hud.ShowChat = shown));
-        details.AddChild(Tip(Check(I18n.T("Show minimap"), options.Minimap, v => options.Minimap = v),
-            I18n.T("Drag the map to look around, drag the edge to move it and use the wheel to zoom.")));
-        details.AddChild(PageLink("Chat", I18n.T("Chat placement and highlights →")));
-        AddInteractionRows(Group(ui, "hud.interaction", I18n.T("Menus and interaction"), true), options);
+        details.AddChild(HudSwitch(Tx.show_key_labels.Text, () => hud.ShowKeyLabels, shown => hud.ShowKeyLabels = shown));
+        details.AddChild(HudSwitch(Tx.show_chat.Text, () => hud.ShowChat, shown => hud.ShowChat = shown));
+        details.AddChild(Tip(Check(Tx.show_minimap.Text, options.Minimap, v => options.Minimap = v),
+            Tx.drag_the_map_to_look_around_drag.Text));
+        details.AddChild(PageLink(Tx.chat.Text, Tx.chat_placement_and_highlights.Text));
+        AddInteractionRows(Group(ui, "hud.interaction", Tx.menus_and_interaction.Text, true), options);
         var dock = new VBoxContainer();
         ui.AddChild(dock);
         // Keep the saved fold choice from the former docked group.
-        AddDockedRows(Group(dock, "interface.docked", I18n.T("Docked layout"), false), hud);
+        AddDockedRows(Group(dock, "interface.docked", Tx.docked_layout.Text, false), hud);
         _refreshHandSettings += () => dock.Visible = Docked();
-        AddHintRows(Group(ui, "hud.hints", I18n.T("Hints"), false), options);
-        AddOpacityRows(Group(ui, "hud.opacity", I18n.T("Opacity"), false), options);
+        AddHintRows(Group(ui, "hud.hints", Tx.hints.Text, false), options);
+        AddOpacityRows(Group(ui, "hud.opacity", Tx.opacity.Text, false), options);
     }
 
     private static Label HudNote(string text)
@@ -179,20 +180,20 @@ public partial class OptionsPanel
 
     private void AddDockedRows(VBoxContainer ui, HudOptions hud)
     {
-        ui.AddChild(Tip(Choice(I18n.T("Centre the view in"), new[] { (I18n.T("Free space"), (int)ViewCentring.Free), (I18n.T("Screen middle"), (int)ViewCentring.Screen) },
+        ui.AddChild(Tip(Choice(Tx.centre_the_view_in.Text, new[] { (Tx.free_space.Text, (int)ViewCentring.Free), (Tx.screen_middle.Text, (int)ViewCentring.Screen) },
             (int)hud.ViewCentre, v => hud.ViewCentre = (ViewCentring)v),
-            I18n.T("Free space centres the view, the crosshair and the wheels in what the bar leaves. Screen middle keeps them on the screen's middle, and the bar covers the view's edge.")));
-        ui.AddChild(Tip(Choice(I18n.T("Equipment inspection (strip menu)"), new[]
+            Tx.free_space_centres_the_view_the_crosshai.Text));
+        ui.AddChild(Tip(Choice(Tx.equipment_inspection_strip_menu.Text, new[]
         {
-            (I18n.T("Layout default"), 0), (I18n.T("In the inventory"), 1), (I18n.T("Separate window"), 2)
+            (Tx.layout_default.Text, 0), (Tx.in_the_inventory.Text, 1), (Tx.separate_window.Text, 2)
         }, hud.StripMenu switch { null => 0, StripMenuView.Inventory => 1, _ => 2 },
             v => hud.StripMenu = v switch { 1 => StripMenuView.Inventory, 2 => StripMenuView.Tg, _ => null }),
-            I18n.T("Where another character's worn equipment opens. The layout default is a separate window in Docked and the inventory in Upstream.")));
+            Tx.where_another_characters_worn_equipment.Text));
 
-        var locked = Check(I18n.T("Lock resize grips"), hud.PanesLocked, v => hud.PanesLocked = v);
+        var locked = Check(Tx.lock_resize_grips.Text, hud.PanesLocked, v => hud.PanesLocked = v);
         ui.AddChild(locked);
         RefreshDockControls += () => locked.SetPressedNoSignal(hud.PanesLocked);
-        var reset = new Button { Text = I18n.T("Reset pane positions and order") };
+        var reset = new Button { Text = Tx.reset_pane_positions_and_order.Text };
         reset.Pressed += () => Apply(() => hud.Arrangement.Reset());
         ui.AddChild(reset);
     }
@@ -200,31 +201,31 @@ public partial class OptionsPanel
     private void AddLayoutSizes(VBoxContainer page, PlayOptions options, VBoxContainer details)
     {
         HudOptions hud = options.Hud;
-        var size = Tip(Choice(I18n.T("Hand box size"), new[]
+        var size = Tip(Choice(Tx.hand_box_size.Text, new[]
         {
-            (I18n.T("Active larger"), (int)HandsArrangement.Split), (I18n.T("Nearly even"), (int)HandsArrangement.Together)
+            (Tx.active_larger.Text, (int)HandsArrangement.Split), (Tx.nearly_even.Text, (int)HandsArrangement.Together)
         }, (int)hud.HandBoxSize(false), value => ChangeSize(() => hud.SlotHandSize = (HandsArrangement)value)),
-            I18n.T("Choose how much larger the active hand looks when using equipment keys."));
+            Tx.choose_how_much_larger_the_active_hand.Text);
         details.AddChild(size);
 
         var dock = new VBoxContainer();
         page.AddChild(dock);
-        var ui = Group(dock, "sizes.docked", I18n.T("Docked icons and pane heights"), false);
-        ui.AddChild(Choice(I18n.T("Status icon size"), new[]
+        var ui = Group(dock, "sizes.docked", Tx.docked_icons_and_pane_heights.Text, false);
+        ui.AddChild(Choice(Tx.status_icon_size.Text, new[]
         {
-            (I18n.T("Compact"), (int)VitalsSize.Compact), (I18n.T("Normal"), (int)VitalsSize.Normal), (I18n.T("Large"), (int)VitalsSize.Large)
+            (Tx.compact.Text, (int)VitalsSize.Compact), (Tx.normal.Text, (int)VitalsSize.Normal), (Tx.large.Text, (int)VitalsSize.Large)
         }, (int)hud.VitalsSize, v => ChangeSize(() => hud.VitalsSize = (VitalsSize)v)));
-        AddHeight(ui, I18n.T("Map pane height"), () => hud.MapHeightPercent, value =>
+        AddHeight(ui, Tx.map_pane_height.Text, () => hud.MapHeightPercent, value =>
         {
             if (DockMapHeightChanged is { } resize)
                 resize(value);
             else
                 hud.MapHeightPercent = value;
         });
-        AddHeight(ui, I18n.T("Status pane height"), () => hud.StatusHeightPercent, v => hud.StatusHeightPercent = v);
+        AddHeight(ui, Tx.status_pane_height.Text, () => hud.StatusHeightPercent, v => hud.StatusHeightPercent = v);
         var chatHeight = new VBoxContainer();
         ui.AddChild(chatHeight);
-        AddHeight(chatHeight, I18n.T("Chat pane height"), () => hud.ChatHeightPercent, v => hud.ChatHeightPercent = v);
+        AddHeight(chatHeight, Tx.chat_pane_height.Text, () => hud.ChatHeightPercent, v => hud.ChatHeightPercent = v);
         _refreshHandSettings += () =>
         {
             var visible = SettingsLayout.SizeControls(options);
@@ -250,10 +251,10 @@ public partial class OptionsPanel
         void Resize(int value) => ChangeSize(() => { set(value); RefreshDockOptions(); });
         Control row = Slider(label, 0, 100, 1, read(), value => Resize((int)value), "%");
         HSlider slider = row.GetChild<HSlider>(1);
-        var automatic = new Button { Text = I18n.T("Automatic"), TooltipText = I18n.T("Fit this pane automatically.") };
+        var automatic = new Button { Text = Tx.automatic.Text, TooltipText = Tx.fit_this_pane_automatically.Text };
         automatic.Pressed += () => Apply(() => Resize(0));
         row.AddChild(automatic);
-        row.TooltipText = I18n.T("Manual height requests a share of the bar. Available room can limit the result.");
+        row.TooltipText = Tx.manual_height_requests_a_share_of_the.Text;
         RefreshDockControls += () =>
         {
             bool was = _building;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ForensicScanner;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,15 +17,15 @@ public static class ForensicScanner
         IReadOnlyList<UiValue> logs = data.Arr("logs");
         return c.Window(512, 512, null,
             logs.Count == 0
-                ? new UiNode(UiKind.NoticeBox) { Text = "Log empty." }
+                ? new UiNode(UiKind.NoticeBox) { Text = Tx.log_empty.Text }
                 : new UiNode(UiKind.Section)
                 {
-                    Title = "Scan history",
+                    Title = Tx.scan_history.Text,
                     Fill = true,
                     Scrollable = true,
                     Buttons = new UiNode(UiKind.Fragment).With(
-                        c.ButtonConfirm("clear", new UiNode(UiKind.Button) { Icon = "trash", Color = "danger", Text = "Clear logs", OnClick = () => c.Act("clear") }),
-                        new UiNode(UiKind.Button) { Key = "print", Icon = "print", Text = "Print report", OnClick = () => c.Act("print") }),
+                        c.ButtonConfirm("clear", new UiNode(UiKind.Button) { Icon = "trash", Color = "danger", Text = Tx.clear_logs.Text, OnClick = () => c.Act("clear") }),
+                        new UiNode(UiKind.Button) { Key = "print", Icon = "print", Text = Tx.print_report.Text, OnClick = () => c.Act("print") }),
                 }.With(logs.Select((log, index) => ForensicLogs(c, log, index)).Reverse()));
     }
 
@@ -38,10 +39,10 @@ public static class ForensicScanner
         return new UiNode(UiKind.Section)
         {
             Key = "log-" + index,
-            Title = $"{capitalized} scan at {log.Str("scanTime")} ",
+            Title = Loc.T(Tx.scan_at, capitalized, log.Str("scanTime")),
             Buttons = new UiNode(UiKind.Button) { Key = "delete-" + index, Icon = "trash", Color = "transparent", OnClick = () => c.Act("delete", ("index", index)) },
         }.With(dataEntries.Count == 0
-            ? new UiNode(UiKind.Box) { Opacity = 0.5, Text = "No forensic traces found." }
+            ? new UiNode(UiKind.Box) { Opacity = 0.5, Text = Tx.no_forensic_traces_found.Text }
             : new UiNode(UiKind.LabeledList).With(dataEntries.Select(entry =>
             {
                 UiValue category = categories?.Get(entry.Str("category"));

@@ -6,6 +6,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_ContainerWindow;
 
 namespace Anomaly.Client.Hud;
 
@@ -38,7 +39,7 @@ public partial class ContainerWindow : Control, IHudSurface
     private float _zoom = 1f;
 
     /// <summary>The window's title (drawn over it).</summary>
-    protected string Title = "Container";
+    protected string Title = Tx.container.Text;
 
     /// <summary>The layout the window shows (for the tests and the scene).</summary>
     public IContainerView View => _layout;
@@ -79,10 +80,10 @@ public partial class ContainerWindow : Control, IHudSurface
         _zoom = options.WindowScales.TryGetValue(key, out int percent) ? percent / 100f : 1f;
         if (options.WindowPositions.TryGetValue(key, out (int X, int Y) at))
             _placed = new Vector2(at.X, at.Y);
-        _bar = new Control { MouseDefaultCursorShape = CursorShape.Move, TooltipText = "Drag to move" };
+        _bar = new Control { MouseDefaultCursorShape = CursorShape.Move, TooltipText = Tx.drag_to_move.Text };
         _bar.GuiInput += OnBarInput;
         AddChild(_bar);
-        _grip = new ResizeGrip { TooltipText = "Drag to scale" };
+        _grip = new ResizeGrip { TooltipText = Tx.drag_to_scale.Text };
         _grip.Dragged += delta => _zoom = Mathf.Clamp(_zoom * (_frame.Size.X + delta.X) / Math.Max(1f, _frame.Size.X), PlayOptions.MinWindowScale / 100f, PlayOptions.MaxWindowScale / 100f);
         _grip.Released += () =>
         {
@@ -283,7 +284,7 @@ public partial class ContainerWindow : Control, IHudSurface
                 DrawRect(r, new Color(1f, 0.7f, 0.7f), false, 2f);
                 DrawLine(r.Position + r.Size * 0.28f, r.Position + r.Size * 0.72f, Colors.White, 3f);
                 DrawLine(r.Position + new Vector2(r.Size.X * 0.72f, r.Size.Y * 0.28f), r.Position + new Vector2(r.Size.X * 0.28f, r.Size.Y * 0.72f), Colors.White, 3f);
-                DrawString(font, r.Position + new Vector2(0, r.Size.Y + 12), Loc.T("Close"), HorizontalAlignment.Left, -1, 11, Colors.White);
+                DrawString(font, r.Position + new Vector2(0, r.Size.Y + 12), Loc.T(Tx.close.Text), HorizontalAlignment.Left, -1, 11, Colors.White);
                 continue;
             }
             if (!storage)

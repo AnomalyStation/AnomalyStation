@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_WarrantConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,7 +42,7 @@ public static class WarrantConsole
 
         UiNode content;
         if (records.Count == 0)
-            content = new UiNode(UiKind.NoticeBox) { Key = "empty", Text = "No citations issued." };
+            content = new UiNode(UiKind.NoticeBox) { Key = "empty", Text = Tx.no_citations_issued.Text };
         else
         {
             content = new UiNode(UiKind.Tabs) { Key = "records", Vertical = true };
@@ -64,8 +65,8 @@ public static class WarrantConsole
             Key = "citations",
             Fill = true,
             Scrollable = true,
-            Title = "Citations",
-            Buttons = new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Tooltip = "Refresh", OnClick = () => c.Act("refresh") },
+            Title = Tx.citations.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Tooltip = Tx.refresh.Text, OnClick = () => c.Act("refresh") },
         }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(content));
     }
 
@@ -93,15 +94,15 @@ public static class WarrantConsole
         bool payingIsValid = c.UseState(payingKey + ":valid", true);
 
         var list = new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Key = "details", Label = "Details" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "details", Label = Tx.details.Text }.With(
                 // tg's BlockQuote
                 new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = citation.Str("details") }),
-            new UiNode(UiKind.LabeledItem) { Key = "author", Label = "Author", Text = citation.Str("author") },
-            new UiNode(UiKind.LabeledItem) { Key = "time", Label = "Time", Text = citation.Str("time") },
-            new UiNode(UiKind.LabeledItem) { Key = "fine", Label = "Fine", Text = TguiFormat.JsNumber(fine) },
-            new UiNode(UiKind.LabeledItem) { Key = "paid", Label = "Paid", Text = TguiFormat.JsNumber(citation.Num("paid")) },
+            new UiNode(UiKind.LabeledItem) { Key = "author", Label = Tx.author.Text, Text = citation.Str("author") },
+            new UiNode(UiKind.LabeledItem) { Key = "time", Label = Tx.time.Text, Text = citation.Str("time") },
+            new UiNode(UiKind.LabeledItem) { Key = "fine", Label = Tx.fine.Text, Text = TguiFormat.JsNumber(fine) },
+            new UiNode(UiKind.LabeledItem) { Key = "paid", Label = Tx.paid.Text, Text = TguiFormat.JsNumber(citation.Num("paid")) },
             fine > 0
-                ? new UiNode(UiKind.LabeledItem) { Key = "pay", Label = "Pay" }.With(
+                ? new UiNode(UiKind.LabeledItem) { Key = "pay", Label = Tx.pay.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = payingKey,
@@ -114,7 +115,7 @@ public static class WarrantConsole
                     c.ButtonConfirm("pay:" + fine_ref, new UiNode(UiKind.Button)
                     {
                         Disabled = !payingIsValid,
-                        Text = "Pay",
+                        Text = Tx.pay.Text,
                         OnClick = () => c.Act("pay", ("amount", paying), ("crew_ref", crew_ref), ("fine_ref", fine_ref)),
                     }))
                 : null);
@@ -129,7 +130,7 @@ public static class WarrantConsole
                 Key = "print",
                 Disabled = fine <= 0,
                 Icon = "print",
-                Text = "Print",
+                Text = Tx.print.Text,
                 OnClick = () => c.Act("print", ("crew_ref", crew_ref), ("fine_ref", fine_ref)),
             },
         }.With(list);

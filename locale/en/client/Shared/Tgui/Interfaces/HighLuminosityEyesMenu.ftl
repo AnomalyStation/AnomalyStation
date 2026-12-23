@@ -1,0 +1,13 @@
+color = Color
+brings-up-a-color-pick-window-to = Brings up a color pick window to change the light color.
+randomizes-the-light-color = Randomizes the light color.
+high-luminosity-eyes = High Luminosity Eyes
+settings = Settings
+range = Range
+reduces-the-light-range = Reduces the light range.
+increases-the-light-range = Increases the light range.
+match-color = Match Color
+toggles-whether-eyecolor-matches-the-col = Toggles whether eyecolor matches the color of the light.
+left-eye = Left Eye
+randomizes-the-eye-color = Randomizes the eye color.
+right-eye = Right Eye

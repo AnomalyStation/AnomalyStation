@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ElevatorPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -51,9 +52,9 @@ public static class ElevatorPanel
                 Key = "reset",
                 Width = "65%",
                 Icon = "door-closed",
-                Tooltip = "Closes all elevator doors, except those on the level of the elevator.",
+                Tooltip = Tx.closes_all_elevator_doors_except_those_o.Text,
                 OnClick = () => c.Act("reset_doors"),
-                Text = "Reset Doors",
+                Text = Tx.reset_doors.Text,
             }
             : new UiNode(UiKind.Button)
             {
@@ -62,9 +63,9 @@ public static class ElevatorPanel
                 Icon = "door-open",
                 Disabled = !is_emergency,
                 Color = "bad",
-                Tooltip = is_emergency ? "In case of emergency, opens all lift doors." : $"The station is only at {emergency_level} alert.",
+                Tooltip = is_emergency ? Tx.in_case_of_emergency_opens_all_lift.Text : Loc.T(Tx.the_station_is_only_at_alert, emergency_level),
                 OnClick = () => c.Act("emergency_door"),
-                Text = "Emergency",
+                Text = Tx.emergency.Text,
             };
 
         // tg: ElevatorPanel.tsx:70  <Window width={200} height={calculatedHeight} theme="retro">
@@ -73,7 +74,7 @@ public static class ElevatorPanel
             !lift_exists ? NoLiftDimmer() : null,
             new UiNode(UiKind.Stack) { Key = "body", Vertical = true, Height = "100%" }.With(
                 new UiNode(UiKind.StackItem) { Key = "top" }.With(
-                    new UiNode(UiKind.Section) { Key = "floor", Title = "Floor", TextAlign = "center" }.With(FloorPanel(c))),
+                    new UiNode(UiKind.Section) { Key = "floor", Title = Tx.floor.Text, TextAlign = "center" }.With(FloorPanel(c))),
                 new UiNode(UiKind.StackItem) { Key = "middle", Grow = 1 }.With(
                     new UiNode(UiKind.Section) { Key = "floors", Fill = true, TextAlign = "center" }.With(
                         currently_moving ? MovingDimmer() : null,
@@ -87,14 +88,14 @@ public static class ElevatorPanel
         => new UiNode(UiKind.NoticeBox) { Key = "no-lift", TextAlign = "center" }.With(
             new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "icon", Icon = "exclamation", Size = 8 }),
-                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "16px", Text = "No elevator connected." }));
+                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "16px", Text = Tx.no_elevator_connected.Text }));
 
     // tg: ElevatorPanel.tsx:151
     private static UiNode MovingDimmer()
         => new UiNode(UiKind.NoticeBox) { Key = "moving", TextAlign = "center" }.With(
             new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "icon", Icon = "spinner", Spin = true, Size = 8 }),
-                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "16px", Text = "Moving..." }));
+                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "16px", Text = Tx.moving.Text }));
 
     // tg: ElevatorPanel.tsx:164
     private static UiNode FloorPanel(TguiContext c)

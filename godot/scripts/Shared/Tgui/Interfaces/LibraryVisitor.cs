@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LibraryVisitor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -10,14 +11,14 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class LibraryVisitor
 {
     // tg: LibraryVisitor.jsx:18
-    public static UiNode Render(TguiContext c) => c.Window(702, 421, "Library Lookup Console", BookListing(c));
+    public static UiNode Render(TguiContext c) => c.Window(702, 421, Tx.library_lookup_console.Text, BookListing(c));
 
     // tg: LibraryVisitor.jsx:26
     private static UiNode BookListing(TguiContext c)
     {
         UiValue data = c.Data;
         if (!data.Truthy("can_connect"))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-connection", Text = "Unable to retrieve book listings. Please contact your system administrator for assistance." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-connection", Text = Tx.unable_to_retrieve_book_listings_please.Text };
         return new UiNode(UiKind.Stack) { Key = "listing", Fill = true, Vertical = true, Justify = "space-between" }.With(
             new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(SearchAndDisplay(c))),
             new UiNode(UiKind.StackItem) { Key = "pages", Align = "center" }.With(LibraryConsole.PageSelect(c, "pages", 1, data.Num("page_count"), data.Num("our_page"),
@@ -29,9 +30,9 @@ public static class LibraryVisitor
     {
         var table = new UiNode(UiKind.Table) { Key = "records" }.With(new UiNode(UiKind.TableRow) { Key = "header" }.With(
             new UiNode(UiKind.TableCell) { Key = "number", FontSize = "1.5rem", Text = "#" },
-            new UiNode(UiKind.TableCell) { Key = "category", FontSize = "1.5rem", Text = "Category" },
-            new UiNode(UiKind.TableCell) { Key = "title", FontSize = "1.5rem", Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "author", FontSize = "1.5rem", Text = "Author" }));
+            new UiNode(UiKind.TableCell) { Key = "category", FontSize = "1.5rem", Text = Tx.category.Text },
+            new UiNode(UiKind.TableCell) { Key = "title", FontSize = "1.5rem", Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "author", FontSize = "1.5rem", Text = Tx.author.Text }));
         int index = 0;
         foreach (UiValue record in c.Data.Arr("pages"))
         {

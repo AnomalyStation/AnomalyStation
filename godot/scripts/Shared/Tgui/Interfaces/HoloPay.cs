@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_HoloPay;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,8 +20,8 @@ public static class HoloPay
         // User clicked the "Setup" or "Done" button.
         void OnClick() => c.SetState("setupMode", !setupMode);
 
-        return c.Window(250, 300, "Holo Pay", string.IsNullOrEmpty(owner)
-            ? new UiNode(UiKind.NoticeBox) { Key = "no-owner", Text = "Error! Swipe an ID first." }
+        return c.Window(250, 300, Tx.holo_pay.Text, string.IsNullOrEmpty(owner)
+            ? new UiNode(UiKind.NoticeBox) { Key = "no-owner", Text = Tx.error_swipe_an_id_first.Text }
             : new UiNode(UiKind.Stack) { Key = "holopay", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "account" }.With(AccountDisplay(c)),
                 new UiNode(UiKind.StackItem) { Key = "screen", Grow = 1 }.With(!setupMode ? TerminalDisplay(c, OnClick) : SetupDisplay(c, OnClick))));
@@ -34,14 +35,14 @@ public static class HoloPay
     {
         UiValue user = c.Data.Get("user") is { Kind: UiValueKind.Object } u ? u : null;
         if (user == null)
-            return new UiNode(UiKind.NoticeBox) { Key = "no-account", Text = "Error! No account detected." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-account", Text = Tx.error_no_account_detected.Text };
 
         return new UiNode(UiKind.Section) { Key = "account-display" }.With(new UiNode(UiKind.Table).With(new UiNode(UiKind.TableRow).With(
             new UiNode(UiKind.TableCell) { Key = "name" }.With(new UiNode(UiKind.Box) { Color = "label" }.With(
                 new UiNode(UiKind.Icon) { Key = "check", Icon = "money-check", Color = "label" },
                 new UiNode(UiKind.Box) { Key = "user-name", Text = " " + user.Str("name") })),
             new UiNode(UiKind.TableCell) { Key = "balance" } /* collapsing: the cell's shrink to its content is not drawn */.With(new UiNode(UiKind.Box) { Color = "good" }.With(
-                new UiNode(UiKind.Box) { Key = "user-balance", Text = TguiFormat.JsNumber(user.Num("balance")) + " cr " },
+                new UiNode(UiKind.Box) { Key = "user-balance", Text = Loc.T(Tx.cr, TguiFormat.JsNumber(user.Num("balance"))) },
                 new UiNode(UiKind.Icon) { Key = "coins", Icon = "coins", Color = "gold" })))));
     }
 
@@ -65,7 +66,7 @@ public static class HoloPay
             ? c.ButtonConfirm("pay", new UiNode(UiKind.Button)
             {
                 Icon = "coins",
-                Text = "Pay " + TguiFormat.JsNumber(force_fee) + " cr",
+                Text = Loc.T(Tx.pay_cr, TguiFormat.JsNumber(force_fee)),
                 Disabled = cannot_pay,
                 Fluid = true,
                 Height = "2rem",
@@ -76,7 +77,7 @@ public static class HoloPay
             {
                 Key = "pay",
                 Icon = "coins",
-                Text = "Pay",
+                Text = Tx.pay.Text,
                 Disabled = cannot_pay,
                 Fluid = true,
                 Height = "2rem",
@@ -87,9 +88,9 @@ public static class HoloPay
         return new UiNode(UiKind.Section)
         {
             Key = "terminal",
-            Title = "Terminal",
+            Title = Tx.terminal.Text,
             Fill = true,
-            Buttons = is_owner ? new UiNode(UiKind.Button) { Key = "setup", Icon = "edit", Text = "Setup", OnClick = onClick } : null,
+            Buttons = is_owner ? new UiNode(UiKind.Button) { Key = "setup", Icon = "edit", Text = Tx.setup.Text, OnClick = onClick } : null,
         }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "logo", Align = "center" }.With(new UiNode(UiKind.Icon) { Key = "shop-logo", Color = "good", Icon = shop_logo, Size = 5 }),
             new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, TextAlign = "center" }.With(new UiNode(UiKind.Box)
@@ -119,14 +120,14 @@ public static class HoloPay
         return new UiNode(UiKind.Section)
         {
             Key = "settings",
-            Title = "Settings",
+            Title = Tx.settings.Text,
             Fill = true,
             Scrollable = true,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "done",
                 Icon = "check",
-                Text = "Done",
+                Text = Tx.done.Text,
                 OnClick = () =>
                 {
                     c.Act("done");
@@ -135,7 +136,7 @@ public static class HoloPay
             },
         }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "logo" }.With(
-                new UiNode(UiKind.Box) { Key = "logo-label", Bold = true, Color = "label", Text = "Shop Logo" },
+                new UiNode(UiKind.Box) { Key = "logo-label", Bold = true, Color = "label", Text = Tx.shop_logo.Text },
                 new UiNode(UiKind.Dropdown)
                 {
                     Key = "logo-dropdown",
@@ -145,7 +146,7 @@ public static class HoloPay
                     OnSelected = value => c.Act("logo", ("logo", value)),
                 }),
             new UiNode(UiKind.StackItem) { Key = "name" }.With(
-                new UiNode(UiKind.Box) { Key = "name-label", Bold = true, Color = "label", Text = "Name (3 - 42 chars)" },
+                new UiNode(UiKind.Box) { Key = "name-label", Bold = true, Color = "label", Text = Tx.name_3_42_chars.Text },
                 new UiNode(UiKind.TextArea)
                 {
                     Key = "name-area",
@@ -160,7 +161,7 @@ public static class HoloPay
                     },
                 }),
             new UiNode(UiKind.StackItem) { Key = "fee" }.With(
-                new UiNode(UiKind.Box) { Key = "fee-label", Bold = true, Color = "label", Text = "Forced Fee", Tooltip = "Set a forced fee rather than pay what you want." },
+                new UiNode(UiKind.Box) { Key = "fee-label", Bold = true, Color = "label", Text = Tx.forced_fee.Text, Tooltip = Tx.set_a_forced_fee_rather_than_pay.Text },
                 new UiNode(UiKind.NumberInput)
                 {
                     Key = "fee-input",

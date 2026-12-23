@@ -1,0 +1,11 @@
+fish-analyzer = Fish Analyzer
+search-fish = Search Fish...
+fish = Fish
+kiloclam = { $a1 } kiloclam
+cm = { $a1 } cm
+none = None
+fish-has-no-traits = Fish has no traits!
+inheritance = Inheritance: { $a1 }%{"\u000A"}{ $a2 }
+health = Health:
+hunger = Hunger:
+no-evolutions = No evolutions!

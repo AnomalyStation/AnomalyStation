@@ -1,0 +1,16 @@
+tablets = Tablets ({ $a1 })
+wireless-connectivity = Wireless Connectivity
+enabled = ENABLED
+disabled = DISABLED
+security-systems = Security Systems
+network-incursion-detected = NETWORK INCURSION DETECTED
+abnormal-activity-has-been-detected-in-t = Abnormal activity has been detected in the network. Check system logs for more information
+system-log = System Log
+clear-logs = Clear Logs
+ids-status = IDS Status
+reset = Reset
+warning-disabling-wireless-transmitters = WARNING: Disabling wireless transmitters when using a wireless device may prevent you from reenabling them!
+no-tablets-detected = No tablets detected.
+restrict-mass-pda = Restrict Mass PDA
+allow-mass-pda = Allow Mass PDA
+active-tablets = Active Tablets

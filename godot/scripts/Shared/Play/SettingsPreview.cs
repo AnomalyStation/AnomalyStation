@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_SettingsPreview;
 
 namespace Anomaly.Client.Shared;
 
@@ -78,8 +79,8 @@ internal sealed class SettingsPreview
     // Reuse the chat picker with a private department filter and no outgoing destination.
     public static readonly (string Prefix, string Name)[] Captain =
     {
-        (":c ", "Command"), (":s ", "Security"), (":e ", "Engineering"), (":n ", "Science"),
-        (":m ", "Medical"), (":u ", "Supply"), (":v ", "Service"),
+        (":c ", Tx.command.Text), (":s ", Tx.security.Text), (":e ", Tx.engineering.Text), (":n ", Tx.science.Text),
+        (":m ", Tx.medical.Text), (":u ", Tx.supply.Text), (":v ", Tx.service.Text),
     };
     private readonly ChatInputModel _chat = new(_ => { });
     public bool Loud { get; set; }

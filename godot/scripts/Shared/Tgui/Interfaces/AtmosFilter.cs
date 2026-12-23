@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosFilter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,27 +23,27 @@ public static class AtmosFilter
             // tg: AtmosFilter.tsx:29  <Section buttons={power button} fill title="Gas Filter">
             new UiNode(UiKind.Section)
             {
-                Title = "Gas Filter",
+                Title = Tx.gas_filter.Text,
                 Fill = true,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "power",
                     Icon = on ? "power-off" : "times",
-                    Text = on ? "On" : "Off",
+                    Text = on ? Tx.on.Text : Tx.off.Text,
                     Selected = on,
                     OnClick = () => c.Act("power"),
                 },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: AtmosFilter.tsx:42
-                    new UiNode(UiKind.LabeledItem) { Label = "Transfer Rate" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.transfer_rate.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "rate",
                             Value = rate,
                             Step = 1,
                             Width = "63px",
-                            Unit = "L/s",
+                            Unit = Tx.l_s.Text,
                             MinValue = 0,
                             MaxValue = max_rate,
                             OnChange = value => c.Act("rate", ("rate", value)),
@@ -51,12 +52,12 @@ public static class AtmosFilter
                         {
                             Key = "rate-max",
                             Icon = "plus",
-                            Text = "Max",
+                            Text = Tx.max.Text,
                             Disabled = rate == max_rate,
                             OnClick = () => c.Act("rate", ("rate", "max")),
                         }),
                     // tg: AtmosFilter.tsx:68  the filter buttons wrap at the window's width, as tgui's inline buttons do
-                    new UiNode(UiKind.LabeledItem) { Label = "Filter Types", Wrap = true }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.filter_types.Text, Wrap = true }.With(
                         filter_types.Select(filter =>
                         {
                             string gas_id = filter.Str("gas_id");

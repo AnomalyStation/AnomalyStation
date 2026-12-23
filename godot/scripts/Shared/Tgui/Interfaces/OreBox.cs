@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OreBox;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,8 +15,8 @@ public static class OreBox
         IReadOnlyList<UiValue> materials = c.Data.Arr("materials");
         var table = new UiNode(UiKind.Table) { Key = "ores" }.With(
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Item" },
-                new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "right", Text = "Amount" }));
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.item.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "right", Text = Tx.amount.Text }));
         for (int id = 0; id < materials.Count; id++)
         {
             UiValue material = materials[id];
@@ -28,16 +29,16 @@ public static class OreBox
             new UiNode(UiKind.Section)
             {
                 Key = "ores",
-                Title = "Ores & Boulders",
+                Title = Tx.ores_boulders.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "empty",
-                    Text = "Empty",
+                    Text = Tx.empty.Text,
                     Disabled = materials.Count == 0,
                     OnClick = () => c.Act("removeall"),
                 },
             }.With(table),
             new UiNode(UiKind.Section) { Key = "help" }.With(
-                new UiNode(UiKind.Box) { Text = "Ores can be loaded here via a mining satchel or by hand. Boulders can also be stored here\nGibtonite is not accepted." }));
+                new UiNode(UiKind.Box) { Text = Tx.ores_can_be_loaded_here_via_a.Text }));
     }
 }

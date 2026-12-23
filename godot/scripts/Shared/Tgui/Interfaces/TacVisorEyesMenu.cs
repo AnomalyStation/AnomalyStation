@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TacVisorEyesMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,12 +25,12 @@ public static class TacVisorEyesMenu
                 OnClick = () => c.Act("set_threat_flags", ("threat_flags", threatFlags ^ bit)),
             };
         }).ToArray();
-        return c.Window(320, 264, "Tactical IFF Visor",
-            new UiNode(UiKind.Section) { Key = "settings", Title = "Settings" }.With(new UiNode(UiKind.LabeledList).With(
-                Dropdown(c, "friendly", "Friendly Faction", data, "validFriendlyFactions", "friendlyFaction", "set_friendly", "faction"),
-                Dropdown(c, "hostile", "Hostile Faction", data, "validHostileFactions", "hostileFaction", "set_hostile", "faction"),
-                Dropdown(c, "display", "Visor Image", data, "visorOptions", "visorDisplay", "set_display", "display"))),
-            new UiNode(UiKind.Section) { Key = "threat", Title = "Threat Parameters" }.With(threatButtons));
+        return c.Window(320, 264, Tx.tactical_iff_visor.Text,
+            new UiNode(UiKind.Section) { Key = "settings", Title = Tx.settings.Text }.With(new UiNode(UiKind.LabeledList).With(
+                Dropdown(c, "friendly", Tx.friendly_faction.Text, data, "validFriendlyFactions", "friendlyFaction", "set_friendly", "faction"),
+                Dropdown(c, "hostile", Tx.hostile_faction.Text, data, "validHostileFactions", "hostileFaction", "set_hostile", "faction"),
+                Dropdown(c, "display", Tx.visor_image.Text, data, "visorOptions", "visorDisplay", "set_display", "display"))),
+            new UiNode(UiKind.Section) { Key = "threat", Title = Tx.threat_parameters.Text }.With(threatButtons));
     }
 
     private static UiNode Dropdown(TguiContext c, string key, string label, UiValue data, string optionsKey, string selectedKey, string action, string param) =>

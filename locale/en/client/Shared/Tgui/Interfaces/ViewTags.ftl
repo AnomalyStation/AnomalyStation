@@ -1,0 +1,9 @@
+refresh = Refresh
+no-datums-tagged = No datums tagged :(
+null-reference-check-runtime-logs = { $a1 }: Null reference - Check runtime logs!
+health = Health: { $a1 }
+vv = VV
+untag = UNTAG
+marked = Marked
+mark = MARK
+tag-menu = Tag Menu

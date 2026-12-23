@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DetectiveBoard;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,8 +25,8 @@ public static class DetectiveBoard
                 new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Grow = 1 },
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "search", Color = "average", Size = 15 }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "red", Bold = true, FontSize = "18px", Text = "You have no cases! Create the first one" }),
-                    new UiNode(UiKind.StackItem) { Grow = 3 }.With(new UiNode(UiKind.Button) { Key = "add_case", Icon = "plus", Text = "Create case", OnClick = () => c.Act("add_case") })));
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "red", Bold = true, FontSize = "18px", Text = Tx.you_have_no_cases_create_the_first.Text }),
+                    new UiNode(UiKind.StackItem) { Grow = 3 }.With(new UiNode(UiKind.Button) { Key = "add_case", Icon = "plus", Text = Tx.create_case.Text, OnClick = () => c.Act("add_case") })));
         }
 
         UiValue item = current_case >= 1 && current_case <= cases.Count ? cases[current_case - 1] : null;
@@ -120,7 +121,7 @@ public static class DetectiveBoard
             {
                 Key = "look-" + evidence_ref,
                 Icon = evidence.Str("type") == "photo" ? "image" : "file-lines",
-                Text = evidence.Str("type") == "photo" ? "Photo" : HtmlText.ToPlain(evidence.Str("text")),
+                Text = evidence.Str("type") == "photo" ? Tx.photo.Text : HtmlText.ToPlain(evidence.Str("text")),
                 Fluid = true,
                 OnClick = () => c.Act("look_evidence", ("case_ref", case_ref), ("evidence_ref", evidence_ref)),
             }),

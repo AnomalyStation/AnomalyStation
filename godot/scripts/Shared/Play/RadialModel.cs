@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_RadialModel;
 
 namespace Anomaly.Client.Shared;
 
@@ -88,7 +89,7 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
         {
             if (Kind != RadialKind.Hint)
                 return string.Empty;
-            string button = Button switch { ClickButton.Right => "RMB", ClickButton.Middle => "MMB", _ => "LMB" };
+            string button = Button switch { ClickButton.Right => Tx.rmb.Text, ClickButton.Middle => Tx.mmb.Text, _ => Tx.lmb.Text };
             string prefix = string.Empty;
             if ((Modifiers & ClickModifiers.Ctrl) != 0)
                 prefix += "Ctrl-";
@@ -165,9 +166,9 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
     // first ("turn over" before "turn"), then the hints' words, then a neutral mark
     internal static readonly (string Word, string Icon)[] ExtraIcons =
     {
-        ("turn over", "undo"), ("flip", "undo"), ("turn around", "sync-alt"), ("rotate", "sync-alt"), ("offer", "gift"), ("give", "gift"),
-        ("adjust", "sliders-h"), ("internals", "lungs"), ("use in hand", "hand-holding"), ("strip", "tshirt"), ("unbuckle", "sign-out-alt"),
-        ("buckle", "chair"), ("eject", "eject"), ("unlock", "unlock"), ("lock", "lock"), ("release pet", "paw"),
+        (Tx.turn_over.Text, "undo"), ("flip", "undo"), (Tx.turn_around.Text, "sync-alt"), ("rotate", "sync-alt"), ("offer", "gift"), ("give", "gift"),
+        ("adjust", "sliders-h"), ("internals", "lungs"), (Tx.use_in_hand.Text, "hand-holding"), ("strip", "tshirt"), ("unbuckle", "sign-out-alt"),
+        ("buckle", "chair"), ("eject", "eject"), ("unlock", "unlock"), ("lock", "lock"), (Tx.release_pet.Text, "paw"),
     };
 
     /// <summary>The Font Awesome icon of an extra (<see cref="RadialKind.Extra"/>) entry labelled <paramref name="label"/>.</summary>
@@ -560,19 +561,19 @@ public sealed class RadialModel
             entries.Add(new RadialEntry(kind, hint.Label, hint.Button, hint.Modifiers));
         }
         if (targetIsEntity)
-            entries.Add(new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift));
-        entries.Add(new RadialEntry(RadialKind.ThrowAt, "Throw at"));
-        entries.Add(new RadialEntry(RadialKind.SwapHand, "Swap hand"));
+            entries.Add(new RadialEntry(RadialKind.Examine, Tx.examine.Text, ClickButton.Left, ClickModifiers.Shift));
+        entries.Add(new RadialEntry(RadialKind.ThrowAt, Tx.throw_at.Text));
+        entries.Add(new RadialEntry(RadialKind.SwapHand, Tx.swap_hand.Text));
         if (!targetIsEntity)
         {
             // D240: the verbs a tg player runs from the verb panel (M9's), offered when the radial opens over no thing; the server's
             // verbs check whether they apply (tg's "You are already sleeping!", "You are unable to succumb to death!")
-            entries.Add(new RadialEntry(RadialKind.Sleep, "Sleep"));
-            entries.Add(new RadialEntry(RadialKind.Succumb, "Succumb"));
+            entries.Add(new RadialEntry(RadialKind.Sleep, Tx.sleep.Text));
+            entries.Add(new RadialEntry(RadialKind.Succumb, Tx.succumb.Text));
         }
         if (pileCount > 1)
-            entries.Add(new RadialEntry(RadialKind.ThingsHere, "Things here"));
-        entries.Add(new RadialEntry(RadialKind.Cancel, "Cancel"));
+            entries.Add(new RadialEntry(RadialKind.ThingsHere, Tx.things_here.Text));
+        entries.Add(new RadialEntry(RadialKind.Cancel, Tx.cancel.Text));
         return entries;
     }
 }

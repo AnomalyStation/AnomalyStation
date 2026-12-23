@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_FishingCalculator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,11 +33,11 @@ public static class FishingCalculator
 
         var table = new UiNode(UiKind.Table) { Key = "results" }.With(
             new UiNode(UiKind.TableRow) { Key = "header" }.With(
-                HeaderCell("outcome", "Outcome"),
-                HeaderCell("weight", "Weight"),
-                HeaderCell("chance", "Probabilty"),
-                HeaderCell("difficulty", "Difficulty"),
-                HeaderCell("count", "Count")));
+                HeaderCell("outcome", Tx.outcome.Text),
+                HeaderCell("weight", Tx.weight.Text),
+                HeaderCell("chance", Tx.probabilty.Text),
+                HeaderCell("difficulty", Tx.difficulty.Text),
+                HeaderCell("count", Tx.count.Text)));
         int index = 0;
         foreach (UiValue result in info)
         {
@@ -60,14 +61,14 @@ public static class FishingCalculator
                     {
                         Key = "bait",
                         TextValue = bait,
-                        Tooltip = "Bait",
+                        Tooltip = Tx.bait.Text,
                         Fluid = true,
                         OnInput = value => c.SetState("bait", value ?? ""),
                     },
                     new UiNode(UiKind.Button)
                     {
                         Key = "calculate",
-                        Text = "Calculate",
+                        Text = Tx.calculate.Text,
                         OnClick = () => c.Act("recalc", ("rod", rod), ("bait", bait), ("hook", hook), ("line", line), ("spot", spot)),
                     }),
                 new UiNode(UiKind.StackItem) { Key = "table" }.With(table)));

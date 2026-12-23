@@ -168,7 +168,7 @@ Estimates are working time with builds and test runs.
 | 4.1 | The branch on main again: rebased, protocol 125, building, its tests green | done 2026-12-23 unless the notes below say otherwise |
 | 4.2 | **Messages by key.** `TextKey`, the source generator, the English table, `assign-keys` run over the core, the wire by key hash, the porting rules (`translation-rules.md` 5.3) and Appendix C updated | done 2026-12-23: 31,281 calls in 2,781 files name 28,909 keys; 69 calls pass text held in data (a type's var, a list built elsewhere) and keep the text form until 4.5 |
 | 4.3 | **Fluent.** Linguini in the client and the tool; `.ftl` reading and writing; the functions; the existing Russian converted (messages, names with forms, descriptions, the interface drafts); the old readers removed; the translators' guide rewritten | 12-16 hours |
-| 4.4 | **Interface by key**: the client's own strings and the window files | 2-4 days |
+| 4.4 | **Interface by key**: the client's own strings and the window files (design in "4.4 in parts") | 2-4 days |
 | 4.5 | **Content and gaps**: examine boxes (sentences arrive as one block and miss their messages), descriptions (about 12,400 to draft), names set at run time, tooltips, runechat, the Russian guidebook (D368) | 3-4 days |
 | 4.6 | **Before merging to main**: the full suites with MetaStation, a played round in Russian with the untranslated text collected, the server's cost measured over a round, the release for protocol 125 | 1 day |
 
@@ -268,6 +268,78 @@ the alternatives named.
    theirs in that step. So the `.po` reader, `ui.po`, `extra.po` (143 emote names) and `ui.pot` are removed in 4.4,
    not here; everything else of the first design (`NamesFile`, `PluralRule`, `LocaleTemplate`, the names and
    descriptions templates) is gone.
+
+### 4.4 in parts
+
+The owner approved the approach after 4.3 (2026-12-23). The design below was fixed before the work, from a count of
+the client's code (`godot/scripts`, the editor and the dev tools left out, as before).
+
+**What is there.** About 7,660 distinct interface strings in about 600 files, 6,000 of them in the 425 ported tg
+windows (`Shared/Tgui/Interfaces`, hand-written C# that builds a tree of nodes with `Text`, `Label`, `Tooltip`,
+`Title`). The English literal is what flows through the program: Godot's translation server looks every control's
+text up by its English when it is shown (`LocaleTranslation` -> `Loc.Find`), which is also what lets the language
+change while the client runs. The same properties carry text that comes from the server. About 500 test
+assertions compare a node's text with English; about 120 values are both shown and compared in code (a tab's
+label is its state, a dropdown answers with its label). About 880 texts are joined from pieces with `+` and about
+120 are interpolated; those reach no translation today. 296 calls already mark a text with `I18n.T("English")`.
+
+**The design.**
+1. **Code names a key; the English still flows.** A literal that is shown becomes `Tx.<key>.Text`, the English
+   read from `locale/en/client/<code file's path under godot/scripts>.ftl`; the namespace of the client's keys is
+   `Anomaly.Client.Texts`. Nothing else changes for such a text: it is found for the client's language by its
+   English, as now, through the index of argument-free keys, the client's keys first. So the tests, the
+   comparisons, the dropdowns, the text from the server and the live language switch keep working, and two keys
+   with one English text share a translation in this channel (as they did in `ui.po`).
+2. **A text with values is one key with arguments**: `"Only " + n + " credit" + PluralS(n)` and
+   `$"Drop pod to {area} in {n}s"` become `Loc.T(Tx.<key>, n, PluralS(n))`, rendered in the client's language by
+   the Fluent message, in English by plain substitution that gives exactly the string the code made before. A
+   number stays a number, so a translation can choose a plural form by it. Such a text follows a language switch
+   when its control is next built, not at once.
+3. **A tool does the rewrite** (`assign-keys --client`, on the C# syntax tree): a literal that reads as words is
+   keyed unless its place says it is not shown (a comparison, a pattern, a `case`, a constant, a default value, a
+   dictionary key, the name of an action or of a data field, a property that is not text, a log or an error);
+   joined and interpolated texts are keyed only where they are the value of a text property or of a known display
+   call. A value compared with `==` in the file where it is also shown names the same key on both sides. The tool
+   checks that every entry it writes reads back as the literal it replaced, and lists what it left.
+4. **Russian**: each key takes the draft its English has in `ui.po`; the texts with arguments are new and have
+   none. Emote names (`extra.po`) become entries of `misc/emotes`.
+5. **Removed after that**: `ui.po`, `extra.po`, `ui.pot`, `PoFile`, the `.po` half of `LocaleData`, the string
+   collector and the tool's commands for `.po` files. The connect screen's texts in its scene file are set from
+   code.
+
+**Known limits, for step 4.5.** A value that is shown and also matched in a pattern (`is "A" or "B"`, a switch
+arm) keeps a literal there, so editing its English in the file breaks the match: the tool lists these. Constants
+that hold display text keep their literal. The server's own texts to players (about 70, most of them refusals
+shown before a round) get keys under `server/`. Drawn text that never passes the lookup (dock tab titles, the
+minimap's names, the stats corner) is routed through it one place at a time.
+
+**Done (2026-12-23).** 508 client files name 8,475 keys in `locale/en/client` (8,135 plain literals, 659 joined or
+interpolated texts, 277 earlier marks and 48 compared values at the rewrite); a second run of the tool changes
+nothing. 7,057 keys have a Russian machine draft from `ui.po` (it never held human text); 779 plain keys and 639
+texts with arguments have none. The 143 emote names are `misc/emotes`. `ui.po`, `extra.po`, the templates folder,
+`PoFile`, the `.po` half of `LocaleData`, the string collector, `extract` and the old import are removed; the
+interface is found by its keys' English only. The old and the new lookup were compared over the 6,758 translated
+strings of the two `.po` files: 6,050 the same, 58 differ and 650 find nothing, nearly all of them pieces of
+texts that are now one message, ids and text of places the rewrite skips.
+
+**Found on the way.**
+- **`misc/labels`** (227 entries, machine drafts): whole labels that reach the screen but have no key in the
+  client, so their Russian would have gone with `ui.po`: values the server sends that the client holds only as
+  a copy ("Incarcerated", "Restore Hull"), constants, the connection refusals. Found by English, ranked after
+  the client's keys. Their English is in two places: when the code's or the server's text changes, the Russian
+  is silently lost. Each gets a real key in step 4.5.
+- **Editing an English label is not safe everywhere.** Some shown labels are also sent to the server or matched
+  against its data (spawn panel locations, crafting categories, the deathmatch lobby's actions) and the settings
+  pages are named by their titles; the tool cannot see all of these. The guide warns of it.
+- The tool left 3,064 literals (`build/locale/client-left.txt` when it runs): 1,397 values of properties that are
+  not text, 432 arguments of id-taking or log calls, 320 dictionary keys, 323 joined texts whose place it could
+  not tell (loading and connect progress lines, orbit tooltips, guidebook status lines among them), 196 single
+  lower-case words, 140 patterns, 87 constants, the rest comparisons and errors.
+- `Loc.T` takes a string that is exactly a number for a number, since windows pass numbers as text and plural
+  choices need them.
+- An argument that is a piece of English (`PluralS`, "en"/"dis" before "abled") needs care in a translation.
+- A new language is started by hand: `language.toml` and the files; the tool's `update` creates nothing for it.
+- The import of BandaStation's text is to be written anew by key; its old code is in the history.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

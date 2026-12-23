@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BluespaceArtillery;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -34,7 +35,7 @@ public static class BluespaceArtillery
             new UiNode(UiKind.Section)
             {
                 Key = "target",
-                Title = "Target",
+                Title = Tx.target.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "recalibrate",
@@ -49,7 +50,7 @@ public static class BluespaceArtillery
                     Key = "target-name",
                     Color = !string.IsNullOrEmpty(target) ? "average" : "bad",
                     FontSize = "25px",
-                    Text = !string.IsNullOrEmpty(target) ? target : "No Target Set",
+                    Text = !string.IsNullOrEmpty(target) ? target : Tx.no_target_set.Text,
                 }),
             // tg: BluespaceArtillery.tsx:45
             new UiNode(UiKind.Section) { Key = "firing" }.With(
@@ -60,7 +61,7 @@ public static class BluespaceArtillery
                         {
                             Key = "fire",
                             Fluid = true,
-                            Text = "FIRE",
+                            Text = Tx.fire.Text,
                             Color = "bad",
                             Disabled = string.IsNullOrEmpty(target),
                             FontSize = "30px",
@@ -69,12 +70,12 @@ public static class BluespaceArtillery
                         })
                     // tg: BluespaceArtillery.tsx:60
                     : new UiNode(UiKind.Fragment).With(
-                        new UiNode(UiKind.Box) { Key = "locked", Color = "bad", FontSize = "18px", Text = "Bluespace artillery is currently locked." },
+                        new UiNode(UiKind.Box) { Key = "locked", Color = "bad", FontSize = "18px", Text = Tx.bluespace_artillery_is_currently_locked.Text },
                         new UiNode(UiKind.Box)
                         {
                             Key = "authorization",
                             Wrap = true,
-                            Text = "Awaiting authorization via keycard reader from at minimum two station heads.",
+                            Text = Tx.awaiting_authorization_via_keycard_reade.Text,
                         })));
     }
 
@@ -84,11 +85,11 @@ public static class BluespaceArtillery
         return new UiNode(UiKind.Section) { Key = "maintenance" }.With(
             new UiNode(UiKind.LabeledList).With(
                 // tg: BluespaceArtillery.tsx:75
-                new UiNode(UiKind.LabeledItem) { Label = "Maintenance" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.maintenance.Text }.With(
                     visualizing
                         ? new UiNode(UiKind.Fragment).With(
-                            new UiNode(UiKind.Button) { Key = "build", Color = "good", Text = "Confirm Position", OnClick = () => c.Act("build") },
-                            new UiNode(UiKind.Button) { Key = "unvisualize", Color = "bad", Text = "Cancel", OnClick = () => c.Act("unvisualize") })
-                        : new UiNode(UiKind.Button) { Key = "visualize", Icon = "wrench", Text = "Begin Deployment", OnClick = () => c.Act("visualize") })));
+                            new UiNode(UiKind.Button) { Key = "build", Color = "good", Text = Tx.confirm_position.Text, OnClick = () => c.Act("build") },
+                            new UiNode(UiKind.Button) { Key = "unvisualize", Color = "bad", Text = Tx.cancel.Text, OnClick = () => c.Act("unvisualize") })
+                        : new UiNode(UiKind.Button) { Key = "visualize", Icon = "wrench", Text = Tx.begin_deployment.Text, OnClick = () => c.Act("visualize") })));
     }
 }

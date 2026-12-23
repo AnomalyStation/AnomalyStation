@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LibraryConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -36,7 +37,7 @@ public static class LibraryConsole
             6 => Forbidden(c),
             _ => null,
         };
-        return c.Window(880, 520, "Library Terminal", new UiNode(UiKind.Stack) { Key = "terminal", Fill = true }.With(
+        return c.Window(880, 520, Tx.library_terminal.Text, new UiNode(UiKind.Stack) { Key = "terminal", Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "menu" }.With(PopoutMenu(c)),
             new UiNode(UiKind.StackItem) { Key = "screen", Grow = 1 }.With(screen)));
     }
@@ -96,17 +97,17 @@ public static class LibraryConsole
                 Fluid = true,
                 FontSize = "13px",
                 Icon = data.Num("show_dropdown") == 1 ? "chevron-left" : "chevron-right",
-                Tooltip = !showDropdown ? "Expand" : null,
-                Text = showDropdown ? "Collapse" : null,
+                Tooltip = !showDropdown ? Tx.expand.Text : null,
+                Text = showDropdown ? Tx.collapse.Text : null,
                 OnClick = () => c.Act("toggle_dropdown"),
             }),
-            PopoutEntry(c, 1, "list", "Inventory"),
-            PopoutEntry(c, 2, "calendar", "Checkout"),
-            PopoutEntry(c, 3, "server", "Archive"),
-            PopoutEntry(c, 4, "upload", "Upload"),
-            PopoutEntry(c, 5, "print", "Print"));
+            PopoutEntry(c, 1, "list", Tx.inventory.Text),
+            PopoutEntry(c, 2, "calendar", Tx.checkout.Text),
+            PopoutEntry(c, 3, "server", Tx.archive.Text),
+            PopoutEntry(c, 4, "upload", Tx.upload.Text),
+            PopoutEntry(c, 5, "print", Tx.print.Text));
         if (displayLore)
-            stack.With(PopoutEntry(c, 6, "question", screenState == 6 ? "Gur Fbeprere" : "Forbidden Lore", "black"));
+            stack.With(PopoutEntry(c, 6, "question", screenState == 6 ? Tx.gur_fbeprere.Text : Tx.forbidden_lore.Text, "black"));
         return new UiNode(UiKind.Section) { Key = "popout", Fill = true, Width = showDropdown ? "150px" : "36px" }.With(stack);
     }
 
@@ -157,7 +158,7 @@ public static class LibraryConsole
             {
                 Key = "search_id",
                 TextValue = bookIdText ?? "",
-                Tooltip = bookIdText ?? "ID",
+                Tooltip = bookIdText ?? Tx.id.Text,
                 Width = "70px",
                 OnCommit = value => c.Act("set_search_id", ("id", value)),
             }),
@@ -173,14 +174,14 @@ public static class LibraryConsole
             {
                 Key = "search_title",
                 TextValue = title,
-                Tooltip = title != "" ? title : "Title",
+                Tooltip = title != "" ? title : Tx.title.Text,
                 OnCommit = value => c.Act("set_search_title", ("title", value)),
             }),
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
             {
                 Key = "search_author",
                 TextValue = author,
-                Tooltip = author != "" ? author : "Author",
+                Tooltip = author != "" ? author : Tx.author.Text,
                 OnCommit = value => c.Act("set_search_author", ("author", value)),
             }));
     }
@@ -197,7 +198,7 @@ public static class LibraryConsole
                 TextAlign = "right",
                 Color = data.Truthy("params_changed") ? "good" : "",
                 Icon = "book",
-                Text = "Search",
+                Text = Tx.search.Text,
                 OnClick = () => c.Act("search"),
             },
             new UiNode(UiKind.Button)
@@ -207,7 +208,7 @@ public static class LibraryConsole
                 TextAlign = "right",
                 Color = "bad",
                 Icon = "fire",
-                Text = "Reset Search",
+                Text = Tx.reset_search.Text,
                 OnClick = () => c.Act("clear_data"),
             });
     }
@@ -222,9 +223,9 @@ public static class LibraryConsole
     {
         var table = new UiNode(UiKind.Table) { Key = "results" }.With(new UiNode(UiKind.TableRow) { Key = "header", Candystripe = true }.With(
             new UiNode(UiKind.TableCell) { Key = "number", FontSize = "1.5rem", Text = "#" },
-            new UiNode(UiKind.TableCell) { Key = "category", FontSize = "1.5rem", Text = "Category" },
-            new UiNode(UiKind.TableCell) { Key = "title", FontSize = "1.5rem", Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "author", FontSize = "1.5rem", Text = "Author" }));
+            new UiNode(UiKind.TableCell) { Key = "category", FontSize = "1.5rem", Text = Tx.category.Text },
+            new UiNode(UiKind.TableCell) { Key = "title", FontSize = "1.5rem", Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "author", FontSize = "1.5rem", Text = Tx.author.Text }));
         int index = 0;
         foreach (UiValue record in c.Data.Arr("pages"))
         {
@@ -246,7 +247,7 @@ public static class LibraryConsole
     {
         UiValue data = c.Data;
         if (!data.Truthy("can_connect"))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-connection", Text = "Unable to retrieve book listings. Please contact your system administrator for assistance." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-connection", Text = Tx.unable_to_retrieve_book_listings_please.Text };
 
         return new UiNode(UiKind.Stack) { Key = "archive_screen", Vertical = true, Justify = "space-between", Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(SearchAndDisplay(c)),
@@ -259,10 +260,10 @@ public static class LibraryConsole
     {
         UiValue data = c.Data;
         if (!data.Truthy("has_inventory"))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-inventory", Text = "No Book Records detected. Update your inventory!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-inventory", Text = Tx.no_book_records_detected_update_your_inv.Text };
 
         return new UiNode(UiKind.Stack) { Key = "inventory", Vertical = true, Justify = "space-between", Height = "100%" }.With(
-            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(ScrollableSection("inventory-section", "Library Inventory", InventoryDetails(c))),
+            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(ScrollableSection("inventory-section", Tx.library_inventory.Text, InventoryDetails(c))),
             new UiNode(UiKind.StackItem) { Key = "pages", Align = "center" }.With(PageSelect(c, "inventory-pages", 1, data.Num("inventory_page_count"), data.Num("inventory_page"),
                 false, value => c.Act("switch_inventory_page", ("page", value)))));
     }
@@ -271,9 +272,9 @@ public static class LibraryConsole
     private static UiNode InventoryDetails(TguiContext c)
     {
         var table = new UiNode(UiKind.Table) { Key = "inventory" }.With(new UiNode(UiKind.TableRow) { Key = "header", Bold = true, Candystripe = true }.With(
-            new UiNode(UiKind.TableCell) { Key = "title", Bold = true, Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "author", Bold = true, Text = "Author" },
-            new UiNode(UiKind.TableCell) { Key = "remove", Bold = true, TextAlign = "center", Text = "Remove" }));
+            new UiNode(UiKind.TableCell) { Key = "title", Bold = true, Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "author", Bold = true, Text = Tx.author.Text },
+            new UiNode(UiKind.TableCell) { Key = "remove", Bold = true, TextAlign = "center", Text = Tx.remove.Text }));
         int index = 0;
         foreach (UiValue book in c.Data.Arr("inventory"))
         {
@@ -283,7 +284,7 @@ public static class LibraryConsole
                 new UiNode(UiKind.TableCell) { Key = "author", Text = book.Str("author") },
                 new UiNode(UiKind.TableCell) { Key = "remove" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "remove:" + bookRef, Color = "bad", Icon = "times", Text = "Clear Record", OnClick = () => c.Act("inventory_remove", ("book_id", bookRef)),
+                    Key = "remove:" + bookRef, Color = "bad", Icon = "times", Text = Tx.clear_record.Text, OnClick = () => c.Act("inventory_remove", ("book_id", bookRef)),
                 })));
         }
         return table;
@@ -296,12 +297,12 @@ public static class LibraryConsole
         bool checkoutBook = c.UseState("checkoutBook", false);
         var stack = new UiNode(UiKind.Stack) { Key = "checkout", Vertical = true, Height = "100%", Justify = "space-between" }.With(
             new UiNode(UiKind.StackItem) { Key = "listing", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true, Height = "100%" }.With(
-                new UiNode(UiKind.StackItem) { Key = "entries", Grow = 1 }.With(ScrollableSection("checkout-section", "Checked Out Books", CheckoutEntries(c))),
+                new UiNode(UiKind.StackItem) { Key = "entries", Grow = 1 }.With(ScrollableSection("checkout-section", Tx.checked_out_books.Text, CheckoutEntries(c))),
                 new UiNode(UiKind.StackItem) { Key = "pages", Align = "center" }.With(PageSelect(c, "checkout-pages", 1, data.Num("checkout_page_count"), data.Num("checkout_page"),
                     false, value => c.Act("switch_checkout_page", ("page", value)))))),
             new UiNode(UiKind.StackItem) { Key = "check-out" }.With(new UiNode(UiKind.Button)
             {
-                Key = "check-out-book", Fluid = true, Icon = "barcode", FontSize = "20px", Text = "Check-Out Book", OnClick = () => c.SetState("checkoutBook", true),
+                Key = "check-out-book", Fluid = true, Icon = "barcode", FontSize = "20px", Text = Tx.check_out_book.Text, OnClick = () => c.SetState("checkoutBook", true),
             }));
         if (checkoutBook)
             stack.With(CheckoutModal(c));
@@ -317,26 +318,26 @@ public static class LibraryConsole
         string checkoutee = c.UseState("checkoutee", "Recipient");
         double checkoutPeriod = c.UseState("checkoutPeriod", 5.0);
         return new UiNode(UiKind.Modal) { Key = "checkout-modal", Width = "500px" }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "question", FontSize = "20px", Text = "Are you sure you want to loan out this book?" },
+            new UiNode(UiKind.StackItem) { Key = "question", FontSize = "20px", Text = Tx.are_you_sure_you_want_to_loan.Text },
             new UiNode(UiKind.StackItem) { Key = "book" }.With(new UiNode(UiKind.Dropdown)
             {
                 Key = "book_name",
                 Width = "100%",
                 TextValue = checkoutTitle,
-                Tooltip = "Insert Book name...",
+                Tooltip = Tx.insert_book_name.Text,
                 Options = inventory,
                 OnSelected = e => c.Act("set_checkout", ("book_name", e)),
             }),
             new UiNode(UiKind.StackItem) { Key = "loan" }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "loan-to", Label = "Loan To" }.With(new UiNode(UiKind.Input)
+                new UiNode(UiKind.LabeledItem) { Key = "loan-to", Label = Tx.loan_to.Text }.With(new UiNode(UiKind.Input)
                 {
                     Key = "loaned_to", Width = "160px", TextValue = checkoutee, OnInput = value => c.Local.SetQuiet("checkoutee", value),
                 }),
-                new UiNode(UiKind.LabeledItem) { Key = "loan-period", Label = "Loan Period" }.With(new UiNode(UiKind.NumberInput)
+                new UiNode(UiKind.LabeledItem) { Key = "loan-period", Label = Tx.loan_period.Text }.With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "checkout_time",
                     Value = checkoutPeriod,
-                    Unit = " Minutes",
+                    Unit = Tx.minutes.Text,
                     MinValue = 1,
                     MaxValue = 120,
                     Step = 1,
@@ -350,7 +351,7 @@ public static class LibraryConsole
                     Icon = "upload",
                     FontSize = "16px",
                     Color = "good",
-                    Text = "Loan Out",
+                    Text = Tx.loan_out.Text,
                     OnClick = () =>
                     {
                         c.SetState("checkoutBook", false);
@@ -359,7 +360,7 @@ public static class LibraryConsole
                 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
-                    Key = "return", Icon = "times", FontSize = "16px", Color = "bad", Text = "Return", OnClick = () => c.SetState("checkoutBook", false),
+                    Key = "return", Icon = "times", FontSize = "16px", Color = "bad", Text = Tx.@return.Text, OnClick = () => c.SetState("checkoutBook", false),
                 })))));
     }
 
@@ -368,15 +369,15 @@ public static class LibraryConsole
     {
         IReadOnlyList<UiValue> checkouts = c.Data.Arr("checkouts");
         var table = new UiNode(UiKind.Table) { Key = "checkouts" }.With(new UiNode(UiKind.TableRow) { Key = "header", Bold = true, Candystripe = true }.With(
-            new UiNode(UiKind.TableCell) { Key = "title", Bold = true, Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "author", Bold = true, Text = "Author" },
-            new UiNode(UiKind.TableCell) { Key = "borrower", Bold = true, Text = "Borrower" },
-            new UiNode(UiKind.TableCell) { Key = "time", Bold = true, Text = "Time Left" },
-            new UiNode(UiKind.TableCell) { Key = "check-in", Bold = true, Text = "Check-In" }));
+            new UiNode(UiKind.TableCell) { Key = "title", Bold = true, Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "author", Bold = true, Text = Tx.author.Text },
+            new UiNode(UiKind.TableCell) { Key = "borrower", Bold = true, Text = Tx.borrower.Text },
+            new UiNode(UiKind.TableCell) { Key = "time", Bold = true, Text = Tx.time_left.Text },
+            new UiNode(UiKind.TableCell) { Key = "check-in", Bold = true, Text = Tx.check_in.Text }));
         if (checkouts.Count == 0)
         {
             table.With(new UiNode(UiKind.TableRow) { Key = "empty" }.With(new UiNode(UiKind.TableCell) { Key = "empty", TextAlign = "center" }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "no-checkouts", Text = "No books checked out." })));
+                new UiNode(UiKind.NoticeBox) { Key = "no-checkouts", Text = Tx.no_books_checked_out.Text })));
             return table;
         }
         foreach (UiValue entry in checkouts)
@@ -390,7 +391,7 @@ public static class LibraryConsole
                 new UiNode(UiKind.TableCell) { Key = "borrower", Text = entry.Str("borrower") },
                 new UiNode(UiKind.TableCell) { Key = "time" }.With(new UiNode(UiKind.Box)
                 {
-                    Key = "due", Background = overdue ? "bad" : "good", Text = overdue ? "Overdue" : TguiFormat.JsNumber(entry.Num("due_in_minutes")) + " Minutes",
+                    Key = "due", Background = overdue ? "bad" : "good", Text = overdue ? Tx.overdue.Text : Loc.T(Tx.minutes_2, TguiFormat.JsNumber(entry.Num("due_in_minutes"))),
                 }),
                 new UiNode(UiKind.TableCell) { Key = "check-in", Width = "70px", TextAlign = "center" }.With(new UiNode(UiKind.Button)
                 {
@@ -408,17 +409,17 @@ public static class LibraryConsole
     private static UiNode Forbidden(TguiContext c) =>
         new UiNode(UiKind.Box) { Key = "forbidden", Color = "#e00", Wrap = true, FontFamily = "copperplate", FontSize = "28px", Text = ForbiddenDescription }.With(
             new UiNode(UiKind.Modal) { Key = "forbidden-modal" }.With(
-                new UiNode(UiKind.Box) { Key = "vault", Color = "#e00", FontSize = "28px", Text = "Accessing Forbidden Lore Vault v 1.3:" },
-                new UiNode(UiKind.Box) { Key = "sure", Color = "#e00", FontSize = "20px", Text = "Are you absolutely sure you want to proceed?" },
-                new UiNode(UiKind.Box) { Key = "responsibility", Color = "#e00", Bold = true, FontSize = "20px", Text = "EldritchRelics Inc. will take no responsibility for this choice" },
+                new UiNode(UiKind.Box) { Key = "vault", Color = "#e00", FontSize = "28px", Text = Tx.accessing_forbidden_lore_vault_v_1_3.Text },
+                new UiNode(UiKind.Box) { Key = "sure", Color = "#e00", FontSize = "20px", Text = Tx.are_you_absolutely_sure_you_want_to.Text },
+                new UiNode(UiKind.Box) { Key = "responsibility", Color = "#e00", Bold = true, FontSize = "20px", Text = Tx.eldritchrelics_inc_will_take_no_responsi.Text },
                 new UiNode(UiKind.Stack) { Key = "choice", Justify = "center", Align = "center" }.With(
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
-                        Key = "lore_spawn", Fluid = true, Icon = "check", Color = "good", FontSize = "20px", Text = "Assent", OnClick = () => c.Act("lore_spawn"),
+                        Key = "lore_spawn", Fluid = true, Icon = "check", Color = "good", FontSize = "20px", Text = Tx.assent.Text, OnClick = () => c.Act("lore_spawn"),
                     }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
-                        Key = "lore_deny", Fluid = true, Icon = "times", Color = "bad", FontSize = "20px", Text = "Decline", OnClick = () => c.Act("lore_deny"),
+                        Key = "lore_deny", Fluid = true, Icon = "times", Color = "bad", FontSize = "20px", Text = Tx.decline.Text, OnClick = () => c.Act("lore_deny"),
                     }))));
 
     // tg: LibraryConsole/screens/Print.tsx:8
@@ -443,8 +444,8 @@ public static class LibraryConsole
                 new UiNode(UiKind.StackItem) { Key = "poster-list", Width = "50%" }.With(new UiNode(UiKind.Section) { Key = "poster-section", Fill = true, Scrollable = true }.With(tabs)),
                 new UiNode(UiKind.StackItem) { Key = "bible" }.With(new UiNode(UiKind.Stack) { Vertical = true, Height = "100%" }.With(
                     new UiNode(UiKind.StackItem) { Key = "bible_name", TextAlign = "center", FontSize = "25px", Bold = true, Color = "#0b94c4", Text = data.Str("bible_name") },
-                    new UiNode(UiKind.StackItem) { Key = "deity", TextAlign = "center", FontSize = "22px", Color = "purple", Text = "In the Name of " + data.Str("deity") },
-                    new UiNode(UiKind.StackItem) { Key = "religion", TextAlign = "center", FontSize = "22px", Color = "purple", Text = "For the Sake of " + data.Str("religion") },
+                    new UiNode(UiKind.StackItem) { Key = "deity", TextAlign = "center", FontSize = "22px", Color = "purple", Text = Loc.T(Tx.in_the_name_of, data.Str("deity")) },
+                    new UiNode(UiKind.StackItem) { Key = "religion", TextAlign = "center", FontSize = "22px", Color = "purple", Text = Loc.T(Tx.for_the_sake_of, data.Str("religion")) },
                     new UiNode(UiKind.StackItem) { Key = "sprite", Align = "center" }.With(new UiNode(UiKind.Box)
                     {
                         Key = "bible_sprite", DmIcon = BibleIcon, DmIconState = bibleState, Width = "224px", Height = "224px",
@@ -452,12 +453,12 @@ public static class LibraryConsole
             new UiNode(UiKind.StackItem) { Key = "buttons" }.With(new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
                 new UiNode(UiKind.StackItem) { Key = "poster", Grow = 1 }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "print_poster", Fluid = true, Icon = "scroll", FontSize = "30px", TextAlign = "center", Text = "Poster",
+                    Key = "print_poster", Fluid = true, Icon = "scroll", FontSize = "30px", TextAlign = "center", Text = Tx.poster.Text,
                     OnClick = () => c.Act("print_poster", ("poster_name", selectedPoster)),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "bible", Grow = 1 }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "print_bible", Fluid = true, Icon = "cross", FontSize = "30px", TextAlign = "center", Text = "Bible", OnClick = () => c.Act("print_bible"),
+                    Key = "print_bible", Fluid = true, Icon = "cross", FontSize = "30px", TextAlign = "center", Text = Tx.bible.Text, OnClick = () => c.Act("print_bible"),
                 }))));
     }
 
@@ -467,30 +468,30 @@ public static class LibraryConsole
         UiValue data = c.Data;
         bool uploadToDB = c.UseState("uploadToDB", false);
         if (!data.Truthy("has_scanner"))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-scanner", Text = "No nearby scanner detected, construct one to continue." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-scanner", Text = Tx.no_nearby_scanner_detected_construct_one.Text };
         if (!data.Truthy("has_cache"))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-cache", Text = "Scan in a book to upload." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-cache", Text = Tx.scan_in_a_book_to_upload.Text };
 
         bool activeNewscasterCooldown = data.Truthy("active_newscaster_cooldown");
         string cacheTitle = data.Str("cache_title");
         string cacheAuthor = data.Str("cache_author");
         var page = new UiNode(UiKind.Fragment) { Key = "upload-page" }.With(new UiNode(UiKind.Stack) { Key = "upload-stack", Vertical = true, Height = "100%" }.With(
-            new UiNode(UiKind.StackItem) { Key = "heading" }.With(new UiNode(UiKind.Box) { Key = "heading", FontSize = "20px", TextAlign = "center", Text = "Current Scan Cache" }),
+            new UiNode(UiKind.StackItem) { Key = "heading" }.With(new UiNode(UiKind.Box) { Key = "heading", FontSize = "20px", TextAlign = "center", Text = Tx.current_scan_cache.Text }),
             new UiNode(UiKind.StackItem) { Key = "cache", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true, Height = "100%" }.With(
                 new UiNode(UiKind.StackItem) { Key = "fields" }.With(new UiNode(UiKind.Stack) { Justify = "center" }.With(
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "title-label", FontSize = "20px", Text = "Title:" }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "title-label", FontSize = "20px", Text = Tx.title_2.Text }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
                     {
-                        Key = "cache_title", FontSize = "20px", TextValue = cacheTitle, Tooltip = cacheTitle != "" ? cacheTitle : "Title", Width = "22rem",
+                        Key = "cache_title", FontSize = "20px", TextValue = cacheTitle, Tooltip = cacheTitle != "" ? cacheTitle : Tx.title.Text, Width = "22rem",
                         OnCommit = value => c.Act("set_cache_title", ("title", value)),
                     }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "author-label", FontSize = "20px", Text = "Author:" }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "author-label", FontSize = "20px", Text = Tx.author_2.Text }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
                     {
-                        Key = "cache_author", FontSize = "20px", TextValue = cacheAuthor, Tooltip = cacheAuthor != "" ? cacheAuthor : "Author",
+                        Key = "cache_author", FontSize = "20px", TextValue = cacheAuthor, Tooltip = cacheAuthor != "" ? cacheAuthor : Tx.author.Text,
                         OnCommit = value => c.Act("set_cache_author", ("author", value)),
                     }))),
-                new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true, FontSize = "15px", Title = "Content:" }.With(
+                new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true, FontSize = "15px", Title = Tx.content.Text }.With(
                     new UiNode(UiKind.Html) { Key = "cache_content", TextValue = data.Str("cache_content") })))),
             new UiNode(UiKind.StackItem) { Key = "actions" }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "newscaster", Grow = 1 }.With(new UiNode(UiKind.Button)
@@ -499,12 +500,12 @@ public static class LibraryConsole
                     Disabled = !activeNewscasterCooldown,
                     Fluid = true,
                     Tooltip = activeNewscasterCooldown
-                        ? "Send your book to the station's newscaster's channel."
-                        : "Please wait " + data.Str("cooldown_string") + " before sending your book to the newscaster!",
+                        ? Tx.send_your_book_to_the_stations_newscaste.Text
+                        : Loc.T(Tx.please_wait_before_sending_your_book_to, data.Str("cooldown_string")),
                     Icon = "newspaper",
                     FontSize = "30px",
                     TextAlign = "center",
-                    Text = "Newscaster",
+                    Text = Tx.newscaster.Text,
                     OnClick = () => c.Act("news_post"),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "archive_item", Grow = 1 }.With(new UiNode(UiKind.Button)
@@ -515,7 +516,7 @@ public static class LibraryConsole
                     Icon = "server",
                     FontSize = "30px",
                     TextAlign = "center",
-                    Text = "Archive",
+                    Text = Tx.archive.Text,
                     OnClick = () => c.SetState("uploadToDB", true),
                 })))));
         if (uploadToDB)
@@ -531,8 +532,8 @@ public static class LibraryConsole
         string uploadCategory = c.UseState("uploadCategory", "");
         string displayCategory = uploadCategory != "" ? uploadCategory : data.Str("default_category");
         return new UiNode(UiKind.Modal) { Key = "upload-modal", Width = "650px" }.With(
-            new UiNode(UiKind.Box) { Key = "question", FontSize = "20px", Text = "Are you sure you want to upload this book to the database?" },
-            new UiNode(UiKind.LabeledList) { Key = "category" }.With(new UiNode(UiKind.LabeledItem) { Key = "category", Label = "Category" }.With(new UiNode(UiKind.Dropdown)
+            new UiNode(UiKind.Box) { Key = "question", FontSize = "20px", Text = Tx.are_you_sure_you_want_to_upload.Text },
+            new UiNode(UiKind.LabeledList) { Key = "category" }.With(new UiNode(UiKind.LabeledItem) { Key = "category", Label = Tx.category.Text }.With(new UiNode(UiKind.Dropdown)
             {
                 Key = "upload_category", Options = categories, TextValue = displayCategory, OnSelected = value => c.SetState("uploadCategory", value),
             })),
@@ -544,7 +545,7 @@ public static class LibraryConsole
                     Icon = "upload",
                     FontSize = "18px",
                     Color = "good",
-                    Text = "Upload To DB",
+                    Text = Tx.upload_to_db.Text,
                     OnClick = () =>
                     {
                         c.SetState("uploadToDB", false);
@@ -553,7 +554,7 @@ public static class LibraryConsole
                 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
-                    Key = "return", Icon = "times", FontSize = "18px", Color = "bad", Text = "Return", OnClick = () => c.SetState("uploadToDB", false),
+                    Key = "return", Icon = "times", FontSize = "18px", Color = "bad", Text = Tx.@return.Text, OnClick = () => c.SetState("uploadToDB", false),
                 })));
     }
 }

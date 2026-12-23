@@ -1,0 +1,16 @@
+not-connected-to-a-server-please-sync = Not connected to a Server. Please sync one using a multitool.
+no-servers-found = No servers found.
+research-servers = Research Servers
+offline = Offline
+online = Online
+no-consoles-found = No consoles found.
+research-consoles = Research Consoles
+location = {" "}{ $a1 } - Location: { $a2 }{" "}
+locked = LOCKED
+unlocked = UNLOCKED
+research-history = Research History
+no-history-found = No history found.
+research-name = Research Name
+cost = Cost
+researcher-name = Researcher Name
+console-location = Console Location

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosCard;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,23 +33,23 @@ public static class NtosCard
             showAccess
                 ? new UiNode(UiKind.StackItem) { Key = "templates" }.With(new UiNode(UiKind.Section)
                 {
-                    Title = "Templates",
+                    Title = Tx.templates.Text,
                     Buttons = new UiNode(UiKind.Button)
                     {
                         Key = "card-templates-help",
                         Icon = "question-circle",
-                        Tooltip = "Will attempt to apply all access for the template to the ID card.\nDoes not use wildcards unless the template specifies them.",
+                        Tooltip = Tx.will_attempt_to_apply_all_access_for.Text,
                     },
                 }.With(modifiedCard.Truthy("has_trim")
                     ? TemplateDropdown(c, data.Get("templates"))
-                    : new UiNode(UiKind.Box) { Text = "Templates require a trim already applied to the card. Please use an ID Painter to apply a trim." }))
+                    : new UiNode(UiKind.Box) { Text = Tx.templates_require_a_trim_already_applied.Text }))
                 : null,
             new UiNode(UiKind.StackItem) { Key = "access", Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(showAccess
                     ? AccessList.Render(c, data.Arr("regions"), modifiedCard.Get("wildcard_slots"), Refs(modifiedCard.Arr("access_on_card")),
                         (reference, wildcard) => c.Act("PRG_access", ("access_target", reference), ("access_wildcard", wildcard)),
                         Refs(modifiedCard.Arr("trim_access")), data.Get("access_flags"), data.Get("access_flag_names"), data.Get("wildcard_flags"),
-                        ConfirmWith(c, "card-terminate", new UiNode(UiKind.Button) { Text = "Terminate Employment", Color = "bad", OnClick = () => c.Act("PRG_terminate") }, "Fire Employee?"),
+                        ConfirmWith(c, "card-terminate", new UiNode(UiKind.Button) { Text = Tx.terminate_employment.Text, Color = "bad", OnClick = () => c.Act("PRG_terminate") }, Tx.fire_employee.Text),
                         data.Truthy("show_basic"))
                     : null))));
     }
@@ -65,7 +66,7 @@ public static class NtosCard
             new UiNode(UiKind.StackItem) { Key = "notice", Grow = 1 }.With(new UiNode(UiKind.NoticeBox)
             {
                 Color = string.IsNullOrEmpty(authedUser) ? null : "info",
-                Text = !string.IsNullOrEmpty(authedUser) ? "Login: " + authedUser : "Please log in to continue.",
+                Text = !string.IsNullOrEmpty(authedUser) ? Loc.T(Tx.login, authedUser) : Tx.please_log_in_to_continue.Text,
             }),
             new UiNode(UiKind.StackItem) { Key = "buttons", Width = "100%" }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Button)
@@ -74,7 +75,7 @@ public static class NtosCard
                     Fluid = true,
                     Icon = "eject",
                     Disabled = authCard == null && !isHoldingId,
-                    Text = authCard != null ? authCard.Str("id_owner") + " (" + authCard.Str("id_rank") + ")" : "Insert ID",
+                    Text = authCard != null ? authCard.Str("id_owner") + " (" + authCard.Str("id_rank") + ")" : Tx.insert_id.Text,
                     OnClick = () => c.Act(authCard != null ? "PRG_remove_main_id" : "PRG_insert_main_id"),
                 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
@@ -82,7 +83,7 @@ public static class NtosCard
                     Key = "card-login",
                     Icon = "sign-in-alt",
                     Color = !string.IsNullOrEmpty(authedUser) ? "bad" : "good",
-                    Text = !string.IsNullOrEmpty(authedUser) ? "Log Out" : "Log In",
+                    Text = !string.IsNullOrEmpty(authedUser) ? Tx.log_out.Text : Tx.log_in.Text,
                     OnClick = () => c.Act(!string.IsNullOrEmpty(authedUser) ? "PRG_logout" : "PRG_authenticate"),
                 })))));
     }
@@ -103,7 +104,7 @@ public static class NtosCard
                     Fluid = true,
                     Icon = "eject",
                     Disabled = modifiedCard == null && !isHoldingId,
-                    Text = modifiedCard != null ? modifiedCard.Str("id_owner") + " (" + modifiedCard.Str("id_rank") + ")" : "Insert ID",
+                    Text = modifiedCard != null ? modifiedCard.Str("id_owner") + " (" + modifiedCard.Str("id_rank") + ")" : Tx.insert_id.Text,
                     OnClick = () => c.Act(modifiedCard != null ? "PRG_remove_alt_id" : "PRG_insert_alt_id"),
                 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
@@ -111,14 +112,14 @@ public static class NtosCard
                     Key = "card-print",
                     Icon = "print",
                     Disabled = modifiedCard == null || string.IsNullOrEmpty(authedUser),
-                    Text = "Print Report",
+                    Text = Tx.print_report.Text,
                     OnClick = () => c.Act("PRG_print"),
                 })))));
         if (modifiedCard != null && !string.IsNullOrEmpty(authedUser))
         {
             section.With(
                 new UiNode(UiKind.Stack) { Key = "details" }.With(
-                    new UiNode(UiKind.StackItem) { Text = "Details:" },
+                    new UiNode(UiKind.StackItem) { Text = Tx.details.Text },
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
                     {
                         Key = "card-name",
@@ -131,13 +132,13 @@ public static class NtosCard
                         Key = "card-age",
                         Step = 1,
                         Value = modifiedCard.Num("id_age"),
-                        Unit = "Years",
+                        Unit = Tx.years.Text,
                         MinValue = 17,
                         MaxValue = 85,
                         OnChange = value => c.Act("PRG_age", ("id_age", value)),
                     })),
                 new UiNode(UiKind.Stack) { Key = "assignment" }.With(
-                    new UiNode(UiKind.StackItem) { Text = "Assignment:" },
+                    new UiNode(UiKind.StackItem) { Text = Tx.assignment.Text },
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
                     {
                         Key = "card-rank",
@@ -160,9 +161,9 @@ public static class NtosCard
         {
             Key = "card-template",
             Width = "100%",
-            Tooltip = "Select a template...",
+            Tooltip = Tx.select_a_template.Text,
             Options = templateKeys.Select(path => path.Value.Text ?? "").ToList(),
-            TextValue = "None",
+            TextValue = Tx.none.Text,
             OnSelected = sel => c.Act("PRG_template", ("name", sel)),
         }));
     }

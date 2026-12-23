@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SmartVend;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -37,7 +38,7 @@ public static class SmartVend
             {
                 Key = "dry",
                 Icon = drying ? "stop" : "tint",
-                Text = drying ? "Stop drying" : "Dry",
+                Text = drying ? Tx.stop_drying.Text : Tx.dry.Text,
                 OnClick = () => c.Act("Dry"),
             }));
         }
@@ -47,7 +48,7 @@ public static class SmartVend
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
                 {
                     Key = "search",
-                    Tooltip = "Search...",
+                    Tooltip = Tx.search.Text,
                     TextValue = searchText,
                     OnInput = value => c.SetState("searchText", value),
                 }),
@@ -57,12 +58,12 @@ public static class SmartVend
         {
             Key = "help",
             Icon = "question",
-            Tooltip = "LMB - Vend selected amount\nRMB - Vend all",
+            Tooltip = Tx.lmb_vend_selected_amount_rmb_vend_all.Text,
         }));
 
-        var section = new UiNode(UiKind.Section) { Key = "storage", Fill = true, Scrollable = true, Title = "Storage", Buttons = buttons };
+        var section = new UiNode(UiKind.Section) { Key = "storage", Fill = true, Scrollable = true, Title = Tx.storage.Text, Buttons = buttons };
         if (contents.Count == 0)
-            section.With(new UiNode(UiKind.NoticeBox) { Key = "nothing", Text = "Nothing found." });
+            section.With(new UiNode(UiKind.NoticeBox) { Key = "nothing", Text = Tx.nothing_found.Text });
         else
         {
             // tgui-core's non-fluid ImageButtons are inline blocks that wrap; the fluid ones stand one per row
@@ -153,7 +154,7 @@ public static class SmartVend
         {
             Key = "layout",
             Icon = state == LayoutGrid ? "list" : "border-all",
-            Tooltip = state == LayoutGrid ? "View as List" : "View as Grid",
+            Tooltip = state == LayoutGrid ? Tx.view_as_list.Text : Tx.view_as_grid.Text,
             OnClick = () =>
             {
                 string newState = state == LayoutGrid ? LayoutList : LayoutGrid;

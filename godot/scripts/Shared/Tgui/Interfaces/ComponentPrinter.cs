@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ComponentPrinter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,7 +39,7 @@ public static class ComponentPrinter
         // template writes "undefined" or "false" before the title when debug is unset; the port writes nothing then
         if (debug)
             c.WindowTheme = "admin";
-        return c.Window(670, 600, (debug ? "Debug " : "") + "Component Printer", content);
+        return c.Window(670, 600, Loc.T(Tx.component_printer, debug ? Tx.debug.Text : ""), content);
     }
 
     // tg: ComponentPrinter.tsx:76  Recipe

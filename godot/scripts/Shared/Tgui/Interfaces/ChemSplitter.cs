@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemSplitter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,9 +18,9 @@ public static class ChemSplitter
         return c.Window(270, 140, null,
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
-                    Output(c, "Straight", "straight", data.Num("straight"), max_transfer),
-                    Output(c, "Left", "left", data.Num("left"), max_transfer),
-                    Output(c, "Right", "right", data.Num("right"), max_transfer))));
+                    Output(c, Tx.straight.Text, "straight", data.Num("straight"), max_transfer),
+                    Output(c, Tx.left.Text, "left", data.Num("left"), max_transfer),
+                    Output(c, Tx.right.Text, "right", data.Num("right"), max_transfer))));
     }
 
     // tg: ChemSplitter.tsx:23, :40, :57  the three identical NumberInputs

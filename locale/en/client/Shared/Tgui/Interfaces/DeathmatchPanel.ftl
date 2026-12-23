@@ -1,0 +1,11 @@
+deathmatch-lobbies = Deathmatch Lobbies
+if-you-play-you-can-still-possibly = If you play, you can still possibly be returned to your body (No Guarantees)!
+create-lobby = Create Lobby
+host = Host
+map = Map
+players = Players
+no-lobbies-found-start-one = No lobbies found. Start one!
+close = Close
+view = View
+spectate = Spectate
+join = Join

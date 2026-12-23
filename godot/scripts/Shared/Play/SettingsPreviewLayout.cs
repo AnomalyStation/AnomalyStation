@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_SettingsPreviewLayout;
 
 namespace Anomaly.Client.Shared;
 
@@ -106,7 +107,7 @@ internal sealed class SettingsPreviewLayout
         float top = Actions();
         float bag = sample.BagShown(hud) ? Math.Min(Pixels("wear", Sizes.Inventory), h / 7) : 0;
         if (bag > 0)
-            _cells.Add(new PreviewCell("wear", sample.WornOpen ? "Close wearables" : "Open wearables",
+            _cells.Add(new PreviewCell("wear", sample.WornOpen ? Tx.close_wearables.Text : Tx.open_wearables.Text,
                 new HudRect(World.Left + 18 * u, h - 20 * u - bag, bag, bag), new[] { sample.WornOpen ? "toggle_active" : "toggle" }));
         StatusAndTools(bag);
         Inventory(bag, top, sample.WornOpen);
@@ -134,11 +135,11 @@ internal sealed class SettingsPreviewLayout
             item == null ? new[] { frame } : new[] { frame, item }, Key(action), text, inspect);
     }
 
-    private static readonly string[] Abilities = { "Scream", "Wave", "Blink", "Repulse", "Jet boots" };
-    private static readonly string[] Gear = { "Suit storage", "ID", "Worn belt", "Backpack", "Left pocket · Gauze", "Right pocket" };
+    private static readonly string[] Abilities = { Tx.scream.Text, Tx.wave.Text, Tx.blink.Text, Tx.repulse.Text, Tx.jet_boots.Text };
+    private static readonly string[] Gear = { Tx.suit_storage.Text, Tx.id.Text, Tx.worn_belt.Text, Tx.backpack.Text, Tx.left_pocket_gauze.Text, Tx.right_pocket.Text };
     private static readonly string[] GearArt = { "suit_storage", "id", "belt", "back", "pocket", "pocket" };
 
-    private PreviewCell Action(int i) => Cell($"a{i}", $"Action {i + 1} · {Abilities.ElementAtOrDefault(i) ?? "Empty"}",
+    private PreviewCell Action(int i) => Cell($"a{i}", Loc.T(Tx.action, i + 1, Abilities.ElementAtOrDefault(i) ?? Tx.empty.Text),
         Sizes.Actions, "template", PlayAction.ActionButton1 + (byte)i, i switch { 2 => "blink", 3 => "repulse", 4 => "jetboot", _ => null },
         i < 2 ? Abilities[i] : null);
 
@@ -174,8 +175,8 @@ internal sealed class SettingsPreviewLayout
         Row(row, x, bottom, gap, fit);
         x += (Span(row, gap) + gap) * fit;
         float side = Sizes.Actions * fit / 3;
-        Place(Cell("prev", "Previous page", side, "scroll_up", PlayAction.PreviousAbilityPage), x, bottom - 3 * side);
-        Place(Cell("next", "Next page", side, "scroll_down", PlayAction.NextAbilityPage), x, bottom - side);
+        Place(Cell("prev", Tx.previous_page.Text, side, "scroll_up", PlayAction.PreviousAbilityPage), x, bottom - 3 * side);
+        Place(Cell("next", Tx.next_page.Text, side, "scroll_down", PlayAction.NextAbilityPage), x, bottom - side);
         return bottom;
     }
 
@@ -185,9 +186,9 @@ internal sealed class SettingsPreviewLayout
         InventoryRow row = hud.RowFor(false);
         float u = Unit, h = World.Height, gap = 3 * u;
         bool split = row.Placement == HandsArrangement.Split;
-        var left = Cell("left", "Left hand · Flashlight", Sizes.Inventory * 1.5f, "hand_l", inspect: true)
+        var left = Cell("left", Tx.left_hand_flashlight.Text, Sizes.Inventory * 1.5f, "hand_l", inspect: true)
             with { Layers = new[] { "hand_l", "lhandactive", "flashlight" } };
-        var right = Cell("right", "Right hand", Sizes.Inventory * (row.Size == HandsArrangement.Together ? 1.32f : 1), "hand_r", inspect: true);
+        var right = Cell("right", Tx.right_hand.Text, Sizes.Inventory * (row.Size == HandsArrangement.Together ? 1.32f : 1), "hand_r", inspect: true);
         var main = new List<PreviewCell>();
         if (split)
             main.Add(left);
@@ -227,7 +228,7 @@ internal sealed class SettingsPreviewLayout
                 string id = names[i];
                 bool radio = id == "ears";
                 var box = new HudRect(World.Left + 18 * u + step * column, y - (4 - line) * step, step - gap, step - gap);
-                _cells.Add(new PreviewCell(id, radio ? "Captain’s headset" : char.ToUpperInvariant(id[0]) + id[1..], box,
+                _cells.Add(new PreviewCell(id, radio ? Tx.captain_s_headset.Text : char.ToUpperInvariant(id[0]) + id[1..], box,
                     radio ? new[] { "template_small", "com_headset" } : new[] { id }, Inspect: true));
             }
             chatLeft += 3 * step + 8 * u;
@@ -288,20 +289,20 @@ internal sealed class SettingsPreviewLayout
         float v = Docked ? Math.Min(54 * u, (Rail.Width - 20 * u) / 6.25f) : 54 * u;
         var vital = new List<PreviewCell>
         {
-            Cell("doll", "Health doll", v * 1.25f, "head0") with { Layers = new[] { "head0", "chest0", "l_arm0", "r_arm0", "l_leg0", "r_leg0" } },
-            Cell("health", "Health", v, "health0"), Cell("mood", "Mood", v, "mood5"), Cell("stamina", "Stamina", v, "stamina_full"),
+            Cell("doll", Tx.health_doll.Text, v * 1.25f, "head0") with { Layers = new[] { "head0", "chest0", "l_arm0", "r_arm0", "l_leg0", "r_leg0" } },
+            Cell("health", Tx.health.Text, v, "health0"), Cell("mood", Tx.mood.Text, v, "mood5"), Cell("stamina", Tx.stamina.Text, v, "stamina_full"),
         };
-        PreviewCell Combat(float size) => Cell("combat", "Combat mode", size, "combat_off", PlayAction.ToggleCombatMode);
+        PreviewCell Combat(float size) => Cell("combat", Tx.combat_mode.Text, size, "combat_off", PlayAction.ToggleCombatMode);
         float quick = Docked ? Math.Min(59 * u, (Rail.Width - 27 * u) / 5) : 60 * u;
         PreviewCell Shortcut(TgKeyButton key) => key switch
         {
-            TgKeyButton.Run => Cell("move", "Run / walk", quick, "running", PlayAction.ToggleMoveIntent),
-            TgKeyButton.Pull => Cell("pull", "Pull", quick, "pull", PlayAction.StopPulling, half: true),
-            TgKeyButton.Throw => Cell("throw", "Throw", quick, "act_throw", PlayAction.ThrowMode, half: true),
-            TgKeyButton.Rest => Cell("rest", "Rest", quick, "act_rest", PlayAction.Rest, half: true),
-            TgKeyButton.Resist => Cell("resist", "Resist", quick, "act_resist", PlayAction.Resist, half: true),
-            TgKeyButton.Drop => Cell("drop", "Drop", quick, "act_drop", PlayAction.DropItem, half: true),
-            _ => Cell("swap", "Swap hands", quick, "act_swap", PlayAction.SwapHand, half: true),
+            TgKeyButton.Run => Cell("move", Tx.run_walk.Text, quick, "running", PlayAction.ToggleMoveIntent),
+            TgKeyButton.Pull => Cell("pull", Tx.pull.Text, quick, "pull", PlayAction.StopPulling, half: true),
+            TgKeyButton.Throw => Cell("throw", Tx.@throw.Text, quick, "act_throw", PlayAction.ThrowMode, half: true),
+            TgKeyButton.Rest => Cell("rest", Tx.rest.Text, quick, "act_rest", PlayAction.Rest, half: true),
+            TgKeyButton.Resist => Cell("resist", Tx.resist.Text, quick, "act_resist", PlayAction.Resist, half: true),
+            TgKeyButton.Drop => Cell("drop", Tx.drop.Text, quick, "act_drop", PlayAction.DropItem, half: true),
+            _ => Cell("swap", Tx.swap_hands.Text, quick, "act_swap", PlayAction.SwapHand, half: true),
         };
         if (Docked)
         {
@@ -375,18 +376,18 @@ internal sealed class SettingsPreviewLayout
                 Stack(Combat(quick));
         }
         float target = xEdge;
-        var aim = Cell("zone", "Target zone", 64 * u, "zone_sel");
+        var aim = Cell("zone", Tx.target_zone.Text, 64 * u, "zone_sel");
         if (Docked && !hud.KeyButtonsHidden.Contains(TgKeyButton.FloorChanger))
-            Stack(aim, Cell("zone", "Floor changer", 64 * u, "floor_change", half: true));
+            Stack(aim, Cell("zone", Tx.floor_changer.Text, 64 * u, "floor_change", half: true));
         else
             Stack(aim);
         float x0 = Docked ? target - zone : xEdge - zone, y0 = floor - (Docked ? _toolHeight : 0) - zone;
         void Utility(string id, string name, int col, int line, PlayAction? action = null) =>
             _cells.Add(new PreviewCell(id, name, new HudRect(x0 + col * (half + gap), y0 + line * (half + gap), half, half), new[] { id }, Key(action)));
-        Utility("talk_wheel", "Language", 0, 0, PlayAction.LanguageMenu);
-        Utility("area_edit", "Create area", 1, 0);
-        Utility("memories", "Memories", 0, 1);
-        Utility("craft", "Crafting", 1, 1, PlayAction.CraftingMenu);
+        Utility("talk_wheel", Tx.language.Text, 0, 0, PlayAction.LanguageMenu);
+        Utility("area_edit", Tx.create_area.Text, 1, 0);
+        Utility("memories", Tx.memories.Text, 0, 1);
+        Utility("craft", Tx.crafting.Text, 1, 1, PlayAction.CraftingMenu);
         _toolEdge = West ? target : x0;
         _toolHeight = Math.Max(_toolHeight, floor - y0);
     }

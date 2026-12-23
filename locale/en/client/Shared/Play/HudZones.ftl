@@ -1,0 +1,9 @@
+head = Head
+chest = Chest
+l-arm = L arm
+r-arm = R arm
+l-leg = L leg
+r-leg = R leg
+missing = { $a1 } missing
+disabled = { $a1 } disabled
+dead = { $a1 } dead

@@ -1,0 +1,10 @@
+sect = Sect{" "}
+rites = Rites{" "}
+wanted-sacrifices = Wanted Sacrifices
+doesnt-want-any-sacrifices = { $a1 } doesn't want any sacrifices.
+wishes-for = { $a1 } wishes for { $a2 }.
+select = Select { $a1 }
+sect-select = Sect Select
+does-not-have-any-invocations = { $a1 } does not have any invocations.
+invoke = Invoke
+costs-favor = {" "}Costs { $a1 } favor.

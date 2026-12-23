@@ -1,0 +1,14 @@
+# machine draft
+mend = Починить
+# machine draft
+cut = Перерезать
+# machine draft
+pulse = Импульс
+# machine draft
+detach = Отсоединить
+# machine draft
+attach = Присоединить
+# machine draft
+wires = Провода
+# machine draft
+status = Статус

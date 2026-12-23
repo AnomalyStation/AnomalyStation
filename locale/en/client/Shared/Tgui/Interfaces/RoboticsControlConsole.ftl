@@ -1,0 +1,17 @@
+cyborgs = Cyborgs ({ $a1 })
+drones = Drones ({ $a1 })
+no-cyborg-units-detected-within-access-p = No cyborg units detected within access parameters
+hack = Hack
+release = Release
+lockdown = Lockdown
+detonate = Detonate
+status = Status
+not-responding = Not Responding
+locked-down = Locked Down
+nominal = Nominal
+charge = Charge
+not-found = Not Found
+model = Model
+master-ai = Master AI
+none = None
+no-drone-units-detected-within-access-pa = No drone units detected within access parameters

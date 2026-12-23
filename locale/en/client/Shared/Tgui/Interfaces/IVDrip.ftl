@@ -1,0 +1,16 @@
+flow-rate = Flow Rate
+direction = Direction
+injecting = Injecting
+draining = Draining
+reagents-from-network = Reagents from network
+reagents-from-container = Reagents from container
+blood-into-container = Blood into container
+container = Container
+no-container-attached = No container attached.
+click-the-drip-with-a-container-in = Click the drip with a container in hand to attach.
+eject = Eject
+of-units = { $a1 } of { $a2 } units
+object = Object
+no-object-attached = No object attached.
+drag-the-cursor-from-the-drip-and = Drag the cursor from the drip and drop it on an object to connect.
+disconnect = Disconnect

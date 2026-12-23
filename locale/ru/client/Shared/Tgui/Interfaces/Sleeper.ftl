@@ -1,0 +1,22 @@
+# machine draft
+brute = Травмы
+# machine draft
+burn = Ожоги
+# machine draft
+toxin = Токсины
+# machine draft
+oxygen = Кислород
+# machine draft
+no-occupant = Нет пациента
+# machine draft
+medicines = Лекарства
+# machine draft
+open = Открыть
+# machine draft
+closed = Закрыто
+# machine draft
+brain = Мозг
+# machine draft
+abnormal = Отклонение
+# machine draft
+healthy = Здоров

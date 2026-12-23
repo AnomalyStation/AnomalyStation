@@ -1,0 +1,16 @@
+message-text = message text
+to-who = To Who?
+pick-a-user = Pick a user...
+include-invisible = Include invisible?
+should-it-be-sent-to-everyone = Should it be sent to everyone?
+from-who = From Who?
+sender-name = Sender name...
+senders-job = Sender's job...
+message = Message
+type-the-message-you-want-to-send = Type the message you want to send...
+force-send-the-message = Force send the message?
+this-will-immediately-broadcast-the-mess = This will immediately broadcast the message, bypassing telecomms altogether.
+send-message = Send Message
+fill-in-the-following-lines = Fill in the following lines: { $a1 }
+send-message-to-user-s = Send message to user(s)
+send-pda-message = Send PDA Message

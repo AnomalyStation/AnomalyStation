@@ -4,9 +4,8 @@ using System.Text;
 namespace Anomaly.Core.Locale;
 
 /// <summary>
-/// What a language is and its translation of the interface, loaded from its folder: <c>language.toml</c> (its name,
-/// genders and keyboard layout) and any number of <c>.po</c> files. There the English text is the key, and a missing
-/// translation is a null answer, which callers show as English. The game's own texts are <see cref="FluentMessages"/>.
+/// What a language is, read from the <c>language.toml</c> of its folder: its name, genders and keyboard layout. Its
+/// texts are <see cref="FluentMessages"/>.
 /// </summary>
 public sealed class LocaleData
 {
@@ -16,12 +15,6 @@ public sealed class LocaleData
     public string Name = "";
     /// <summary>The language's genders: what the <c>.gender</c> of a name may be.</summary>
     public string[] Genders = Array.Empty<string>();
-
-    readonly Dictionary<string, string> _text = new(StringComparer.Ordinal);
-    readonly Dictionary<(string Context, string Id), string> _withContext = new();
-
-    /// <summary>Every translated text without a context, as (English, translation).</summary>
-    public IEnumerable<KeyValuePair<string, string>> Texts => _text;
 
     string _layout = "", _layoutLatin = "";
 
@@ -34,9 +27,6 @@ public sealed class LocaleData
         int at = _layout.IndexOf(char.ToLowerInvariant(letter));
         return at >= 0 && at < _layoutLatin.Length ? _layoutLatin[at] : letter;
     }
-
-    /// <summary>How many translated texts the <c>.po</c> files hold.</summary>
-    public int Count => _text.Count + _withContext.Count;
 
     /// <summary>The languages under <paramref name="root"/>: each folder that has a <c>language.toml</c>, as (code, own name).</summary>
     public static List<(string Code, string Name)> List(string root)
@@ -55,15 +45,12 @@ public sealed class LocaleData
         return list;
     }
 
-    /// <summary>Loads the language in <paramref name="folder"/>: its <c>language.toml</c> and every <c>.po</c> file.</summary>
+    /// <summary>Loads the language in <paramref name="folder"/>: its <c>language.toml</c>.</summary>
     public static LocaleData Load(string folder)
     {
         var data = new LocaleData { Code = Path.GetFileName(folder.TrimEnd('/', '\\')) };
         string meta = Path.Combine(folder, "language.toml");
         if (File.Exists(meta)) data.ReadLanguage(File.ReadAllText(meta));
-        string[] files = Directory.GetFiles(folder, "*.po");
-        Array.Sort(files, StringComparer.Ordinal);
-        foreach (string po in files) data.Add(PoFile.Load(po));
         return data;
     }
 
@@ -80,33 +67,6 @@ public sealed class LocaleData
             }
         if (Name.Length == 0) Name = Code;
         if (_layout.Length != _layoutLatin.Length) throw new FormatException("language.toml: layout and layout_latin differ in length");
-    }
-
-    /// <summary>Adds a PO file's translated entries. An entry already present is kept: the first file wins.</summary>
-    public void Add(PoFile file)
-    {
-        foreach (PoEntry e in file.Entries)
-        {
-            if (e.Str.Length == 0) continue;
-            if (e.Context != null) _withContext.TryAdd((e.Context, e.Id), e.Str);
-            else _text.TryAdd(e.Id, e.Str);
-        }
-    }
-
-    public void Add(string english, string translated) => _text[english] = translated;
-
-    /// <summary>
-    /// The translation of <paramref name="english"/>, or null when there is none. A text that starts with a capital
-    /// and has no entry of its own uses the entry of the same text without it, capitalized.
-    /// </summary>
-    public string Text(string english, string context = null)
-    {
-        if (string.IsNullOrEmpty(english)) return null;
-        if (context != null && _withContext.TryGetValue((context, english), out string found)) return found;
-        if (_text.TryGetValue(english, out found)) return found;
-        if (!char.IsUpper(english[0])) return null;
-        string lower = char.ToLowerInvariant(english[0]) + english.Substring(1);
-        return _text.TryGetValue(lower, out found) ? Capitalize(found) : null;
     }
 
     /// <summary>

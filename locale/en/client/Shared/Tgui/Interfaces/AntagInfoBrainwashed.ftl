@@ -1,0 +1,6 @@
+hey-no-stop-translating-this = Hey, no! Stop translating this!
+your-mind-reels = Your mind reels...
+it-is-focusing-on-a-single-purpose = It is focusing on a single purpose...
+this-directive-must-be-followed = This Directive must be followed.
+follow-the-directives-at-any-cost = Follow the directives at any cost!
+you-ruined-my-cool-font-effect = You ruined my cool font effect.

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LightSpawn;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,14 +25,14 @@ public static class LightSpawn
         UiValue template = picker.Template;
         int dir = c.UseState("dir", 2);
 
-        return c.Window(600, 400, "Light Spawn", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(600, 400, Tx.light_spawn.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "templates", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(picker.Nodes)),
             new UiNode(UiKind.StackItem) { Key = "info" }.With(new UiNode(UiKind.Section).With(
                 Info(template),
                 new UiNode(UiKind.Stack) { Key = "dirs", Align = "center" }.With(
-                    new UiNode[] { new UiNode(UiKind.StackItem) { Key = "dir-label", Text = "Direction" } }
+                    new UiNode[] { new UiNode(UiKind.StackItem) { Key = "dir-label", Text = Tx.direction.Text } }
                         .Concat(Directions.Select(d => new UiNode(UiKind.StackItem) { Key = "dir:" + d.Name }.With(new UiNode(UiKind.Button) { Key = "dir-button:" + d.Name, Icon = d.Icon, Selected = dir == d.Dir, OnClick = () => c.SetState("dir", d.Dir) })))
-                        .Append(new UiNode(UiKind.StackItem) { Key = "spawn" }.With(new UiNode(UiKind.Button) { Key = "spawn-button", Icon = "wrench", Text = "Spawn", Tooltip = "Spawn template", Disabled = template == null, OnClick = () => c.Act("spawn_template", ("id", id), ("dir", dir)) }))
+                        .Append(new UiNode(UiKind.StackItem) { Key = "spawn" }.With(new UiNode(UiKind.Button) { Key = "spawn-button", Icon = "wrench", Text = Tx.spawn.Text, Tooltip = Tx.spawn_template.Text, Disabled = template == null, OnClick = () => c.Act("spawn_template", ("id", id), ("dir", dir)) }))
                         .ToList())))));
     }
 
@@ -67,13 +68,13 @@ public static class LightSpawn
     internal static UiNode Info(UiValue template)
     {
         if (template == null)
-            return new UiNode(UiKind.Box) { Key = "no-template", Color = "label", Text = "No light templates." };
+            return new UiNode(UiKind.Box) { Key = "no-template", Color = "label", Text = Tx.no_light_templates.Text };
         UiValue info = template.Field("light_info");
         string F(string key) => info.Num(key).ToString("0.##", CultureInfo.InvariantCulture);
         return new UiNode(UiKind.Stack) { Key = "template-info", Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "t-name", Text = "Template: " + info.Str("name") },
+            new UiNode(UiKind.StackItem) { Key = "t-name", Text = Loc.T(Tx.template, info.Str("name")) },
             new UiNode(UiKind.StackItem) { Key = "t-desc", Color = "label", Text = template.Str("description") },
-            new UiNode(UiKind.StackItem) { Key = "t-numbers", Text = "Color " + info.Str("color") + ", range " + F("range") + " tiles, intensity " + F("power") + ", angle " + F("angle") });
+            new UiNode(UiKind.StackItem) { Key = "t-numbers", Text = Loc.T(Tx.color_range_tiles_intensity_angle, info.Str("color"), F("range"), F("power"), F("angle")) });
     }
 }
 
@@ -94,23 +95,23 @@ public static class LightController
 
         var control = new UiNode(UiKind.Section) { Key = "control", Title = info.Str("name") }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "buttons" }.With(new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { Key = "color" }.With(new UiNode(UiKind.Button) { Key = "color-button", Icon = "brush", Tooltip = "Change light color", Text = info.Str("color"), OnClick = () => c.Act("change_color") }),
-                new UiNode(UiKind.StackItem) { Key = "power" }.With(new UiNode(UiKind.Button) { Key = "power-button", Color = on ? "good" : "bad", Icon = "power-off", Tooltip = "Enable/Disable the light", OnClick = () => c.Act("set_on", ("value", !on)) }),
-                new UiNode(UiKind.StackItem) { Key = "isolate" }.With(new UiNode(UiKind.Button) { Key = "isolate-button", Color = "purple", Icon = "handcuffs", Tooltip = "Isolate this light for a bit", OnClick = () => c.Act("isolate") }))),
+                new UiNode(UiKind.StackItem) { Key = "color" }.With(new UiNode(UiKind.Button) { Key = "color-button", Icon = "brush", Tooltip = Tx.change_light_color.Text, Text = info.Str("color"), OnClick = () => c.Act("change_color") }),
+                new UiNode(UiKind.StackItem) { Key = "power" }.With(new UiNode(UiKind.Button) { Key = "power-button", Color = on ? "good" : "bad", Icon = "power-off", Tooltip = Tx.enable_disable_the_light.Text, OnClick = () => c.Act("set_on", ("value", !on)) }),
+                new UiNode(UiKind.StackItem) { Key = "isolate" }.With(new UiNode(UiKind.Button) { Key = "isolate-button", Color = "purple", Icon = "handcuffs", Tooltip = Tx.isolate_this_light_for_a_bit.Text, OnClick = () => c.Act("isolate") }))),
             new UiNode(UiKind.StackItem) { Key = "dirs" }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
-                new UiNode[] { new UiNode(UiKind.StackItem) { Key = "dir-label", Text = "Direction" } }
+                new UiNode[] { new UiNode(UiKind.StackItem) { Key = "dir-label", Text = Tx.direction.Text } }
                     .Concat(LightSpawn.Directions.Select(x => new UiNode(UiKind.StackItem) { Key = "dir:" + x.Name }.With(new UiNode(UiKind.Button) { Key = "dir-button:" + x.Name, Icon = x.Icon, Selected = ((int)direction & x.Dir) != 0, OnClick = () => c.Act("set_dir", ("value", x.Dir)) })))
                     .ToList())),
-            new UiNode(UiKind.StackItem) { Key = "angle" }.With(Number("angle", "Angle", info.Num("angle"), 0, 360, 1, "set_angle")),
-            new UiNode(UiKind.StackItem) { Key = "range" }.With(Number("range", "Range (tiles)", info.Num("range"), 0, 20, 0.1, "set_range")),
-            new UiNode(UiKind.StackItem) { Key = "intensity" }.With(Number("intensity", "Intensity", info.Num("power"), -10, 10, 0.1, "set_power"))));
+            new UiNode(UiKind.StackItem) { Key = "angle" }.With(Number("angle", Tx.angle.Text, info.Num("angle"), 0, 360, 1, "set_angle")),
+            new UiNode(UiKind.StackItem) { Key = "range" }.With(Number("range", Tx.range_tiles.Text, info.Num("range"), 0, 20, 0.1, "set_range")),
+            new UiNode(UiKind.StackItem) { Key = "intensity" }.With(Number("intensity", Tx.intensity.Text, info.Num("power"), -10, 10, 0.1, "set_power"))));
 
         var template = new UiNode(UiKind.Section) { Key = "template" }.With(
             LightSpawn.Info(picker.Template),
-            new UiNode(UiKind.Button) { Key = "use-template", Icon = "upload", Text = "Use template", Tooltip = "Use template", Disabled = picker.Template == null, OnClick = () => c.Act("mirror_template", ("id", picker.Id)) });
+            new UiNode(UiKind.Button) { Key = "use-template", Icon = "upload", Text = Tx.use_template.Text, Tooltip = Tx.use_template.Text, Disabled = picker.Template == null, OnClick = () => c.Act("mirror_template", ("id", picker.Id)) });
 
         c.WindowTheme = "admin";
-        return c.Window(600, 400, info.Str("name") + ": Lighting", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(600, 400, Loc.T(Tx.lighting, info.Str("name")), new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "control-item" }.With(control),
             new UiNode(UiKind.StackItem) { Key = "templates", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(picker.Nodes)),
             new UiNode(UiKind.StackItem) { Key = "template-item" }.With(template)));

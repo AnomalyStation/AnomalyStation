@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ModularShieldConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,9 +15,9 @@ public static class ModularShieldConsole
     {
         IReadOnlyList<UiValue> generators = c.Data.Get("generators")?.Items ?? Array.Empty<UiValue>();
         // tg: ModularShieldConsole.tsx:31  <Window title="Modular Shield Console" width={450} height={275}> <Window.Content scrollable>
-        return c.Window(450, 275, "Modular Shield Console",
+        return c.Window(450, 275, Tx.modular_shield_console.Text,
             generators.Count == 0
-                ? new UiNode(UiKind.NoticeBox) { Text = "No Generators Connected" }
+                ? new UiNode(UiKind.NoticeBox) { Text = Tx.no_generators_connected.Text }
                 : new UiNode(UiKind.Section) { Height = "200px" }.With(GeneratorTable(c, generators)));
     }
 
@@ -25,9 +26,9 @@ public static class ModularShieldConsole
     {
         UiNode table = new UiNode(UiKind.Table).With(
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Name" },
-                new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = "Status" },
-                new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = "Toggle" }));
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.name.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = Tx.status.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = Tx.toggle.Text }));
         foreach (UiValue stat in generators)
             table.With(GeneratorTableEntry(c, stat));
         return table;
@@ -79,7 +80,7 @@ public static class ModularShieldConsole
                     Bold = true,
                     Disabled = recovering,
                     Selected = active,
-                    Text = active ? "On" : "Off",
+                    Text = active ? Tx.on.Text : Tx.off.Text,
                     Icon = "power-off",
                     OnClick = () => c.Act("toggle_shields", ("id", id)),
                 }));

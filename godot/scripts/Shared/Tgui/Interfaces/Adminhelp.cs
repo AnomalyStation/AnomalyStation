@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Adminhelp;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,11 +24,11 @@ public static class Adminhelp
         {
             UiNode prompt = currentlyInputting
                 ? new UiNode(UiKind.Box) { Key = "confirm" }.With(
-                    new UiNode(UiKind.Box) { Text = "Input '" + confirmationText + "' to proceed." },
+                    new UiNode(UiKind.Box) { Text = Loc.T(Tx.input_to_proceed, confirmationText) },
                     new UiNode(UiKind.Input)
                     {
                         Key = "confirmation",
-                        Tooltip = "Confirmation Prompt",
+                        Tooltip = Tx.confirmation_prompt.Text,
                         AutoFocus = true,
                         Fluid = true,
                         OnInput = value =>
@@ -45,10 +46,10 @@ public static class Adminhelp
                     Color = requestForAdmin ? "orange" : "blue",
                     Icon = requestForAdmin ? "check-square-o" : "square-o",
                     Disabled = bannedFromUrgentAhelp,
-                    Tooltip = bannedFromUrgentAhelp ? "You are banned from using urgent ahelps." : null,
+                    Tooltip = bannedFromUrgentAhelp ? Tx.you_are_banned_from_using_urgent_ahelps.Text : null,
                     Fluid = true,
                     TextAlign = "center",
-                    Text = "Alert admins?",
+                    Text = Tx.alert_admins.Text,
                     OnClick = () =>
                     {
                         if (requestForAdmin)
@@ -62,7 +63,7 @@ public static class Adminhelp
         }
 
         // tg's theme="admin": the kit's default theme
-        return c.Window(500, 300, "Create Adminhelp",
+        return c.Window(500, 300, Tx.create_adminhelp.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "message", Grow = 1 }.With(
                     new UiNode(UiKind.TextArea)
@@ -72,7 +73,7 @@ public static class Adminhelp
                         Height = "100%",
                         Fluid = true,
                         Wrap = true,
-                        Tooltip = "Admin help",
+                        Tooltip = Tx.admin_help.Text,
                         TextValue = ahelpMessage,
                         OnInput = value => c.SetState("ahelpMessage", value),
                     }),
@@ -83,7 +84,7 @@ public static class Adminhelp
                         Color = "good",
                         Fluid = true,
                         TextAlign = "center",
-                        Text = "Submit",
+                        Text = Tx.submit.Text,
                         OnClick = () => c.Act("ahelp", ("urgent", c.UseState("requestForAdmin", false)), ("message", c.UseState("ahelpMessage", ""))),
                     })));
     }

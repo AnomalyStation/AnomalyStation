@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Safe;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -56,7 +57,7 @@ public static class Safe
             Width = "80px",
             Disabled = open || (right && !locked) || broken,
             Icon = "arrow-" + (right ? "right" : "left"),
-            Text = (right ? "Right " : "Left ") + amount,
+            Text = (right ? Tx.right.Text : Tx.left.Text) + amount,
             OnClick = () => c.Act(!right ? "turnright" : "turnleft", ("num", amount)),
         };
 
@@ -66,7 +67,7 @@ public static class Safe
                 Key = "open",
                 Disabled = locked && !broken,
                 Icon = open ? "lock" : "lock-open",
-                Text = open ? "Close" : "Open",
+                Text = open ? Tx.close.Text : Tx.open.Text,
                 OnClick = () => c.Act("open"),
             },
             new UiNode(UiKind.Stack) { Key = "dialer", Fill = true }.With(
@@ -98,10 +99,7 @@ public static class Safe
 
     // tg: Safe.jsx:101
     private static UiNode Help() =>
-        new UiNode(UiKind.Section) { Key = "help", Title = "Safe opening instructions (because you all keep forgetting)" }.With(
-            new UiNode(UiKind.Box) { Wrap = true, Text = "1. Turn the dial left to the first number.\n"
-                + "2. Turn the dial right to the second number.\n"
-                + "3. Continue repeating this process for each number, switching between left and right each time.\n"
-                + "4. Open the safe." },
-            new UiNode(UiKind.Box) { Bold = true, Wrap = true, Text = "To lock fully, turn the dial to the left after closing the safe." });
+        new UiNode(UiKind.Section) { Key = "help", Title = Tx.safe_opening_instructions_because_you_al.Text }.With(
+            new UiNode(UiKind.Box) { Wrap = true, Text = Tx.n1_turn_the_dial_left_to_the.Text },
+            new UiNode(UiKind.Box) { Bold = true, Wrap = true, Text = Tx.to_lock_fully_turn_the_dial_to.Text });
 }

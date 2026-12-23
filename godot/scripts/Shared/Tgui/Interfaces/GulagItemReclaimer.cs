@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_GulagItemReclaimer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,15 +19,15 @@ public static class GulagItemReclaimer
         // tg: GulagItemReclaimer.tsx:17  <Window width={325} height={400}>
         return c.Window(325, 400, null,
             new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(
-                mobs.Count == 0 ? new UiNode(UiKind.NoticeBox) { Key = "empty", Text = "No stored items" } : null,
+                mobs.Count == 0 ? new UiNode(UiKind.NoticeBox) { Key = "empty", Text = Tx.no_stored_items.Text } : null,
                 mobs.Count > 0
-                    ? new UiNode(UiKind.Section) { Key = "stored", Title = "Stored Items" }.With(
+                    ? new UiNode(UiKind.Section) { Key = "stored", Title = Tx.stored_items.Text }.With(
                         new UiNode(UiKind.Table).With(mobs.Select(m => new UiNode(UiKind.TableRow) { Key = "mob:" + m.Str("mob") }.With(
                             new UiNode(UiKind.TableCell) { Key = "name", Text = m.Str("name") },
                             new UiNode(UiKind.TableCell) { Key = "retrieve", TextAlign = "right" }.With(new UiNode(UiKind.Button)
                             {
                                 Key = "release:" + m.Str("mob"),
-                                Text = "Retrieve Items",
+                                Text = Tx.retrieve_items.Text,
                                 Disabled = !canReclaim,
                                 OnClick = () => c.Act("release_items", ("mobref", m.Str("mob"))),
                             })))))

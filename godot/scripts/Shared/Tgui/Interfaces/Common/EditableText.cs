@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_EditableText;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces.Common;
 
@@ -62,7 +63,7 @@ public static class EditableText
                 Key = "clear",
                 Color = "transparent",
                 Icon = "backspace",
-                Tooltip = "Clear",
+                Tooltip = Tx.clear.Text,
                 OnClick = () => c.Act("edit_field", ("field", field), ("ref", target_ref), ("value", "")),
             }));
     }

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosPhysScanner;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -11,8 +12,8 @@ public static class NtosPhysScanner
     // tg: NtosPhysScanner.jsx:7
     public static UiNode Render(TguiContext c) =>
         NtosWindow.Render(c, 600, 350, null, new UiNode(UiKind.Box) { Scrollable = true, Fill = true }.With(
-            new UiNode(UiKind.Section) { Key = "hint", Text = "Tap something (right-click) with your tablet to use the physical scanner." },
+            new UiNode(UiKind.Section) { Key = "hint", Text = Tx.tap_something_right_click_with_your_tabl.Text },
             new UiNode(UiKind.Section) { Key = "result" }.With(
-                new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = "LAST SAVED RESULT" },
+                new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = Tx.last_saved_result.Text },
                 new UiNode(UiKind.Html) { Key = "record", TextValue = c.Data.Str("last_record") })));
 }

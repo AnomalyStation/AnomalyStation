@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BlackMarketUplink;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -40,9 +41,9 @@ public static class BlackMarketUplink
             items.With(new UiNode(UiKind.Box) { Key = "item:" + item.Str("name"), Candystripe = true }.With(
                 new UiNode(UiKind.Stack) { Key = "row", Align = "baseline" }.With(
                     new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Bold = true, Text = item.Str("name") },
-                    new UiNode(UiKind.StackItem) { Key = "stock", Color = "label", Text = amount != 0 ? TguiFormat.JsNumber(amount) + " in stock" : "Out of stock" },
-                    new UiNode(UiKind.StackItem) { Key = "cost", Text = TguiFormat.FormatMoney(cost) + " cr" },
-                    new UiNode(UiKind.StackItem) { Key = "buyItem" }.With(new UiNode(UiKind.Button) { Key = "buy", Text = "Buy", Disabled = amount == 0 || cost > money, OnClick = () => c.Act("select", ("item", id)) })),
+                    new UiNode(UiKind.StackItem) { Key = "stock", Color = "label", Text = amount != 0 ? Loc.T(Tx.in_stock, TguiFormat.JsNumber(amount)) : Tx.out_of_stock.Text },
+                    new UiNode(UiKind.StackItem) { Key = "cost", Text = Loc.T(Tx.cr, TguiFormat.FormatMoney(cost)) },
+                    new UiNode(UiKind.StackItem) { Key = "buyItem" }.With(new UiNode(UiKind.Button) { Key = "buy", Text = Tx.buy.Text, Disabled = amount == 0 || cost > money, OnClick = () => c.Act("select", ("item", id)) })),
                 new UiNode(UiKind.Box) { Key = "desc", Text = item.Str("desc") }));
         }
 
@@ -50,8 +51,8 @@ public static class BlackMarketUplink
             new UiNode(UiKind.Section)
             {
                 Key = "header",
-                Title = "Black Market Uplink",
-                Buttons = new UiNode(UiKind.Box) { Key = "money", Bold = true, Text = (data.Get("money").Kind == UiValueKind.Number ? TguiFormat.FormatMoney(money) : data.Str("money")) + " cr" },
+                Title = Tx.black_market_uplink.Text,
+                Buttons = new UiNode(UiKind.Box) { Key = "money", Bold = true, Text = Loc.T(Tx.cr, data.Get("money").Kind == UiValueKind.Number ? TguiFormat.FormatMoney(money) : data.Str("money")) },
             },
             marketTabs,
             new UiNode(UiKind.Stack) { Key = "body" }.With(
@@ -80,10 +81,10 @@ public static class BlackMarketUplink
             methods.With(new UiNode(UiKind.StackItem) { Key = "method:" + name, Width = "17.5rem" }.With(
                 new UiNode(UiKind.Box) { Key = "name", FontSize = "30px", Text = name },
                 new UiNode(UiKind.Box) { Key = "description", Text = descriptions.Str(name) },
-                new UiNode(UiKind.Button) { Key = "buy", Text = TguiFormat.FormatMoney(price) + " cr", Disabled = money < price, OnClick = () => c.Act("buy", ("method", name)) }));
+                new UiNode(UiKind.Button) { Key = "buy", Text = Loc.T(Tx.cr, TguiFormat.FormatMoney(price)), Disabled = money < price, OnClick = () => c.Act("buy", ("method", name)) }));
         }
         return new UiNode(UiKind.Modal) { Key = "selector", TextAlign = "center" }.With(
             methods,
-            new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", Color = "bad", OnClick = () => c.Act("cancel") });
+            new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, Color = "bad", OnClick = () => c.Act("cancel") });
     }
 }

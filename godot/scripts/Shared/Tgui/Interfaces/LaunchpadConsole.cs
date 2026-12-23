@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LaunchpadConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,11 +26,11 @@ public static class LaunchpadConsole
         IReadOnlyList<UiValue> launchpads = data.Arr("launchpads");
         double selectedId = data.Num("selected_id");
         UiNode content = launchpads.Count == 0
-            ? new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No Pads Connected" }
+            ? new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_pads_connected.Text }
             : new UiNode(UiKind.Stack) { Key = "body", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(LaunchpadTabs(c)),
                 new UiNode(UiKind.StackItem) { Key = "control", Grow = 3 }.With(
-                    selectedId == 0 ? new UiNode(UiKind.Box) { Key = "select", Text = "Please select a pad" } : LaunchpadControl(c)));
+                    selectedId == 0 ? new UiNode(UiKind.Box) { Key = "select", Text = Tx.please_select_a_pad.Text } : LaunchpadControl(c)));
         return c.Window(475, 275, c.ConfigTitle, content);
     }
 
@@ -75,7 +76,7 @@ public static class LaunchpadConsole
                         OnCommit = value => c.Act("rename", ("name", value)),
                     }),
                 new UiNode(UiKind.StackItem).With(
-                    new UiNode(UiKind.Button) { Key = "remove", Icon = "times", Color = "bad", Text = "Remove", OnClick = () => c.Act("remove") })));
+                    new UiNode(UiKind.Button) { Key = "remove", Icon = "times", Color = "bad", Text = Tx.remove.Text, OnClick = () => c.Act("remove") })));
 
     // tg: LaunchpadConsole.tsx:157
     private static UiNode LaunchpadButtonPad(TguiContext c)
@@ -104,7 +105,7 @@ public static class LaunchpadConsole
             }
             rows.Add(row);
         }
-        return new UiNode(UiKind.Section) { Fill = true, Title = "Controls", TextAlign = "center" }.With(
+        return new UiNode(UiKind.Section) { Fill = true, Title = Tx.controls.Text, TextAlign = "center" }.With(
             new UiNode(UiKind.Stack) { Fill = true, Justify = "center" }.With(rows.ToArray()));
     }
 
@@ -132,7 +133,7 @@ public static class LaunchpadConsole
                         Value = value,
                         Width = "90px",
                     }));
-        return new UiNode(UiKind.Section) { Fill = true, Title = "Target", TextAlign = "center" }.With(
+        return new UiNode(UiKind.Section) { Fill = true, Title = Tx.target.Text, TextAlign = "center" }.With(
             Axis("x", data.Num("x"), "arrows-alt-h"),
             Axis("y", data.Num("y"), "arrows-alt-v"));
     }
@@ -142,7 +143,7 @@ public static class LaunchpadConsole
         new UiNode(UiKind.Section) { Fill = true }.With(
             new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                    new UiNode(UiKind.Button) { Key = "launch", Fluid = true, Icon = "upload", TextAlign = "center", Text = "Launch", OnClick = () => c.Act("launch") }),
+                    new UiNode(UiKind.Button) { Key = "launch", Fluid = true, Icon = "upload", TextAlign = "center", Text = Tx.launch.Text, OnClick = () => c.Act("launch") }),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                    new UiNode(UiKind.Button) { Key = "pull", Fluid = true, Icon = "download", TextAlign = "center", Text = "Pull", OnClick = () => c.Act("pull") })));
+                    new UiNode(UiKind.Button) { Key = "pull", Fluid = true, Icon = "download", TextAlign = "center", Text = Tx.pull.Text, OnClick = () => c.Act("pull") })));
 }

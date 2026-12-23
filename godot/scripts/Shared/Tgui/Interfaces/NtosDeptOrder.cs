@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosDeptOrder;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class NtosDeptOrder
     private const double COST_VERY_LONG_BOUND = 8000;
 
     // tg: NtosDeptOrder.tsx:103
-    public static UiNode Render(TguiContext c) => NtosWindow.Render(c, 620, 580, "Department Orders", Content(c));
+    public static UiNode Render(TguiContext c) => NtosWindow.Render(c, 620, 580, Tx.department_orders.Text, Content(c));
 
     // tg: NtosDeptOrder.tsx:69  DepartmentOrderContent
     public static UiNode Content(TguiContext c)
@@ -33,7 +34,7 @@ public static class NtosDeptOrder
             {
                 Key = "info",
                 Color = "info",
-                Text = "As employees of Nanotrasen, the selection of orders here are completely free of charge, only incurring a cooldown on the service. Cheaper items will make you wait for less time before Nanotrasen allows another purchase, to encourage tasteful spending.",
+                Text = Tx.as_employees_of_nanotrasen_the_selection.Text,
             }),
             new UiNode(UiKind.StackItem) { Key = "catalog", Grow = 1 }.With(DepartmentCatalog(c)));
     }
@@ -42,8 +43,8 @@ public static class NtosDeptOrder
     private static UiNode CooldownEstimate(double cost)
     {
         string color = cost >= COST_VERY_LONG_BOUND ? "red" : cost >= COST_LONG_BOUND ? "orange" : cost >= COST_MODERATE_BOUND ? "yellow" : "green";
-        string text = cost >= COST_VERY_LONG_BOUND ? "very long" : cost >= COST_LONG_BOUND ? "long" : cost >= COST_MODERATE_BOUND ? "moderate" : "short";
-        return new UiNode(UiKind.Box) { Key = "estimate", Color = color, Text = text + " cooldown." };
+        string text = cost >= COST_VERY_LONG_BOUND ? Tx.very_long.Text : cost >= COST_LONG_BOUND ? "long" : cost >= COST_MODERATE_BOUND ? "moderate" : "short";
+        return new UiNode(UiKind.Box) { Key = "estimate", Color = color, Text = Loc.T(Tx.cooldown, text) };
     }
 
     // tg: NtosDeptOrder.tsx:113
@@ -53,15 +54,15 @@ public static class NtosDeptOrder
         bool canOverride = data.Truthy("can_override");
         return new UiNode(UiKind.Modal) { Key = "cooldown" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "icon", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Key = "route", Color = "bug", Icon = "route", Size = 20 }),
-            new UiNode(UiKind.StackItem) { Key = "timeLeft", FontSize = "18px", Color = "orange", Text = "Ready for another order in " + data.Str("time_left") + "..." },
+            new UiNode(UiKind.StackItem) { Key = "timeLeft", FontSize = "18px", Color = "orange", Text = Loc.T(Tx.ready_for_another_order_in, data.Str("time_left")) },
             new UiNode(UiKind.StackItem) { Key = "overrideItem", TextAlign = "center", Color = "orange" }.With(new UiNode(UiKind.Button)
             {
                 Key = "override",
                 Width = "300px",
-                Tooltip = canOverride ? "This action requires Head of Staff access!" : "Crate already shipped! No cancelling now!",
+                Tooltip = canOverride ? Tx.this_action_requires_head_of_staff_acces.Text : Tx.crate_already_shipped_no_cancelling_now.Text,
                 Color = "red",
                 Disabled = !canOverride,
-                Text = "Override",
+                Text = Tx.@override.Text,
                 FontSize = "22px",
                 OnClick = () => c.Act("override_order"),
             })));
@@ -73,12 +74,12 @@ public static class NtosDeptOrder
         UiValue data = c.Data;
         return new UiNode(UiKind.Modal) { Key = "nolink" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "icon", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Key = "exclamation", Color = "red", Icon = "exclamation", Size = 16, Opacity = 0.8 }),
-            new UiNode(UiKind.StackItem) { Key = "unlinked", TextAlign = "center", FontSize = "22px", Color = "red", Text = "Unlinked!" },
+            new UiNode(UiKind.StackItem) { Key = "unlinked", TextAlign = "center", FontSize = "22px", Color = "red", Text = Tx.unlinked.Text },
             new UiNode(UiKind.StackItem) { Key = "linkItem", TextAlign = "center", FontSize = "14px", Color = "red" }.With(new UiNode(UiKind.Button)
             {
                 Key = "link",
                 Disabled = !data.Truthy("id_inside"),
-                Text = "Please insert a silver Head of Staff ID and press to continue.",
+                Text = Tx.please_insert_a_silver_head_of_staff.Text,
                 OnClick = () => c.Act("link"),
             })));
     }
@@ -108,7 +109,7 @@ public static class NtosDeptOrder
                         new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "label", Underline = true, Tooltip = pack.Str("desc"), Text = pack.Str("name") }),
                         new UiNode(UiKind.StackItem) { Key = "order" }.With(
                             CooldownEstimate(pack.Num("cost")),
-                            new UiNode(UiKind.Button) { Key = "orderButton", Text = "Order", OnClick = () => c.Act("order", ("id", id)) }))));
+                            new UiNode(UiKind.Button) { Key = "orderButton", Text = Tx.order.Text, OnClick = () => c.Act("order", ("id", id)) }))));
             }
         }
         return new UiNode(UiKind.Stack) { Key = "catalog", Vertical = true, Fill = true }.With(

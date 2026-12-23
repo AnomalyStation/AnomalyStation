@@ -1,0 +1,1 @@
+combat-mode = Combat mode

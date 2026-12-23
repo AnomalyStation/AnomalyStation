@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_FilingCabinet;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,11 +30,11 @@ public static class FilingCabinet
         if (contents.Count == 0)
         {
             // tg: FilingCabinet.tsx:40
-            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = $"The {cabinet_name} is empty!" }));
+            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = Loc.T(Tx.the_is_empty, cabinet_name) }));
         }
 
         // tg: FilingCabinet.tsx:17  <Window title={cabinet_name || 'Filing Cabinet'} width={350} height={300}>
         //      <Window.Content backgroundColor="#B88F3D" scrollable>
-        return c.Window(350, 300, string.IsNullOrEmpty(cabinet_name) ? "Filing Cabinet" : cabinet_name, PaperworkWindows.Content("#B88F3D", rows.ToArray()));
+        return c.Window(350, 300, string.IsNullOrEmpty(cabinet_name) ? Tx.filing_cabinet.Text : cabinet_name, PaperworkWindows.Content("#B88F3D", rows.ToArray()));
     }
 }

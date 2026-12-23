@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NuclearBomb;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -62,12 +63,12 @@ public static class NuclearBomb
             new UiNode(UiKind.StackItem) { Key = "ejectItem" }.With(eject));
         var arm = new UiNode(UiKind.Button)
         {
-            Key = "arm", Fluid = true, Bold = true, TextAlign = "center", FontSize = "28px", Text = "ARM",
+            Key = "arm", Fluid = true, Bold = true, TextAlign = "center", FontSize = "28px", Text = Tx.arm.Text,
             OnClick = () => c.Act("arm"),
         };
         var anchor = new UiNode(UiKind.Button)
         {
-            Key = "anchor", Fluid = true, Bold = true, TextAlign = "center", FontSize = "28px", Text = "ANCHOR",
+            Key = "anchor", Fluid = true, Bold = true, TextAlign = "center", FontSize = "28px", Text = Tx.anchor.Text,
             OnClick = () => c.Act("anchor"),
         };
         var radiation = new UiNode(UiKind.Box) { Key = "radiationBox", TextAlign = "center", Color = "#9C9987", FontSize = "80px" }

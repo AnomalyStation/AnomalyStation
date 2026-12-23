@@ -65,6 +65,32 @@ public static class Messages
         return 0;
     }
 
+    static readonly Regex Tag = new(@"</?([a-zA-Z][a-zA-Z0-9]*)", RegexOptions.Compiled);
+    static readonly Regex Token = new(@"%[A-Z][A-Z_]+%?", RegexOptions.Compiled);
+    static readonly Regex Word = new(@"\p{L}+", RegexOptions.Compiled);
+
+    // the HTML tags of a text, in one order, to compare two texts by
+    static string Tags(string s) => string.Join(",", Tag.Matches(s).Select(m => m.Value.ToLowerInvariant()).OrderBy(t => t, StringComparer.Ordinal));
+
+    // %PRONOUN_Their, %VICTIM and the like are filled in by the game's code after the text is made: they stay as they are
+    static string Tokens(string s) => string.Join(",", Token.Matches(s).Select(m => m.Value).OrderBy(t => t, StringComparer.Ordinal));
+
+    /// <summary>
+    /// The first word of <paramref name="text"/> that has Latin letters and letters of another script together: a
+    /// slip of the keyboard or a lookalike letter, which reads right and is found by no search. Null when there is none.
+    /// </summary>
+    static string MixedScript(string text)
+    {
+        foreach (Match m in Word.Matches(Tag.Replace(text, " ")))
+        {
+            bool latin = false, other = false;
+            foreach (char c in m.Value)
+                if (c < 0x250) latin = true; else other = true;
+            if (latin && other) return m.Value;
+        }
+        return null;
+    }
+
     static readonly Regex Argument = new(@"\$a([0-9]+)", RegexOptions.Compiled);
 
     // the highest argument the English uses; it may use them out of order, twice, or skip one
@@ -77,9 +103,9 @@ public static class Messages
         int args = Arguments(english);
         foreach (Match m in Argument.Matches(pattern))
             if (int.Parse(m.Groups[1].Value) is var n && n > args) { yield return $"argument $a{n} but the English text has {args}"; break; }
-        if (Catalogs.Tags(english.Template) != Catalogs.Tags(pattern)) yield return "HTML tags differ from the English text";
-        if (Catalogs.Tokens(english.Template) != Catalogs.Tokens(pattern)) yield return "%TOKENS differ from the English text";
-        if (Catalogs.MixedScript(pattern) is { } word) yield return "the word '" + word + "' mixes Latin letters with another script";
+        if (Tags(english.Template) != Tags(pattern)) yield return "HTML tags differ from the English text";
+        if (Tokens(english.Template) != Tokens(pattern)) yield return "%TOKENS differ from the English text";
+        if (MixedScript(pattern) is { } word) yield return "the word '" + word + "' mixes Latin letters with another script";
     }
 
     static readonly string[] Forms = { "gen", "dat", "acc", "ins", "pre" };

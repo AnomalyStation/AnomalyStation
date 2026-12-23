@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SelectEquipment;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -54,22 +55,22 @@ public static class SelectEquipment
             });
         }
         if (tab == "Custom")
-            buttons.Add(new UiNode(UiKind.Button) { Key = "custom", Color = "transparent", Icon = "plus", Fluid = true, Text = "Create a custom outfit...", OnClick = () => c.Act("customoutfit") });
+            buttons.Add(new UiNode(UiKind.Button) { Key = "custom", Color = "transparent", Icon = "plus", Fluid = true, Text = Tx.create_a_custom_outfit.Text, OnClick = () => c.Act("customoutfit") });
 
         // tg: SelectEquipment.jsx:157 CurrentlySelectedDisplay
         var selectedRow = new List<UiNode>();
         if (current != null && current.Path.Length > 0)
             selectedRow.Add(new UiNode(UiKind.StackItem) { Key = "star" }.With(new UiNode(UiKind.Button)
             {
-                Key = "favorite", Icon = "star", Color = current.Favorite ? "yellow" : "transparent", Tooltip = current.Favorite ? "Remove from the favourites" : "Add to the favourites",
+                Key = "favorite", Icon = "star", Color = current.Favorite ? "yellow" : "transparent", Tooltip = current.Favorite ? Tx.remove_from_the_favourites.Text : Tx.add_to_the_favourites.Text,
                 OnClick = () => c.Act("togglefavorite", ("path", current.Path)),
             }));
         selectedRow.Add(new UiNode(UiKind.StackItem) { Key = "selected", Grow = 1 }.With(
-            new UiNode(UiKind.Box) { Color = "label", Text = "Currently selected:" },
+            new UiNode(UiKind.Box) { Color = "label", Text = Tx.currently_selected.Text },
             new UiNode(UiKind.Box) { Text = current?.Name ?? "", Tooltip = current?.Path }));
         selectedRow.Add(new UiNode(UiKind.StackItem) { Key = "confirm" }.With(new UiNode(UiKind.Button)
         {
-            Key = "confirm-button", Color = "green", Text = "Confirm", OnClick = () => c.Act("applyoutfit", ("path", currentOutfit)),
+            Key = "confirm-button", Color = "green", Text = Tx.confirm.Text, OnClick = () => c.Act("applyoutfit", ("path", currentOutfit)),
         }));
 
         // what the selected outfit wears (in place of the dummy's picture)
@@ -83,14 +84,14 @@ public static class SelectEquipment
                     new UiNode(UiKind.Box) { Text = item.Str("name"), Tooltip = item.Str("path") })));
         }
         if (wearing.Count == 0)
-            wearing.Add(new UiNode(UiKind.Box) { Key = "naked", Color = "label", TextAlign = "center", Text = "Wears nothing" });
+            wearing.Add(new UiNode(UiKind.Box) { Key = "naked", Color = "label", TextAlign = "center", Text = Tx.wears_nothing.Text });
 
-        return c.Window(650, 415, "Select Equipment",
+        return c.Window(650, 415, Tx.select_equipment.Text,
             new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "left", Width = "300px" }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
                     {
-                        Key = "search-input", Fluid = true, AutoFocus = true, Tooltip = "Search", TextValue = searchText, OnInput = v => c.SetState("search", v),
+                        Key = "search-input", Fluid = true, AutoFocus = true, Tooltip = Tx.search.Text, TextValue = searchText, OnInput = v => c.SetState("search", v),
                     }),
                     new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Tabs).With(categories.Select(category => new UiNode(UiKind.Tab)
                     {

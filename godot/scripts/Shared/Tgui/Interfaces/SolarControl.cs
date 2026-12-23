@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SolarControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,7 +30,7 @@ public static class SolarControl
         // tg: SolarControl.tsx:56  <Window width={330} height={330}>
         return c.Window(330, 330, null,
             // tg: SolarControl.tsx:58
-            new UiNode(UiKind.Section) { Title = "Status" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.status.Text }.With(
                 // tg: SolarControl.tsx:59  <Box mb={1} position="relative" overflow="visible" height="64px" backgroundColor={'black'}>
                 new UiNode(UiKind.Chart) { Key = "chart", Height = "64px" }.With(
                     Line(capacityHistory, maxValue, "rgba(150, 117, 39, 1)", "rgba(150, 117, 39, 0.5)", "capacity"),
@@ -38,7 +39,7 @@ public static class SolarControl
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem).With(
                         new UiNode(UiKind.LabeledList).With(
-                            new UiNode(UiKind.LabeledItem) { Label = "Power output" }.With(
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.power_output.Text }.With(
                                 new UiNode(UiKind.ProgressBar)
                                 {
                                     Key = "output",
@@ -52,27 +53,27 @@ public static class SolarControl
                                         ("bad", double.NegativeInfinity, 0.33),
                                     },
                                     Text = capacity > 0
-                                        ? $"{TguiFormat.FormatPower(supply)} of {TguiFormat.FormatPower(capacity)} ({TguiFormat.JsNumber(TguiFormat.Round(100 * supply / capacity))}%)"
+                                        ? Loc.T(Tx.of, TguiFormat.FormatPower(supply), TguiFormat.FormatPower(capacity), TguiFormat.JsNumber(TguiFormat.Round(100 * supply / capacity)))
                                         : TguiFormat.FormatPower(0),
                                 }),
-                            new UiNode(UiKind.LabeledItem) { Label = "Solar panels" }.With(
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.solar_panels.Text }.With(
                                 new UiNode(UiKind.Box) { Key = "panels", Color = connectedPanels > 0 ? "good" : "bad", Text = TguiFormat.JsNumber(connectedPanels) }),
-                            new UiNode(UiKind.LabeledItem) { Label = "Solar tracker" }.With(
-                                new UiNode(UiKind.Box) { Key = "tracker", Color = connectedTracker ? "good" : "bad", Text = connectedTracker ? "OK" : "N/A" }))))),
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.solar_tracker.Text }.With(
+                                new UiNode(UiKind.Box) { Key = "tracker", Color = connectedTracker ? "good" : "bad", Text = connectedTracker ? Tx.ok.Text : Tx.n_a.Text }))))),
             // tg: SolarControl.tsx:114
             new UiNode(UiKind.Section)
             {
-                Title = "Controls",
-                Buttons = new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = "Scan for new hardware", OnClick = () => c.Act("refresh") },
+                Title = Tx.controls.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = Tx.scan_for_new_hardware.Text, OnClick = () => c.Act("refresh") },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: SolarControl.tsx:125
-                    new UiNode(UiKind.LabeledItem) { Label = "Tracking" }.With(
-                        new UiNode(UiKind.Button) { Key = "off", Icon = "times", Text = "Off", Selected = trackingState == 0, OnClick = () => c.Act("tracking", ("mode", 0)) },
-                        new UiNode(UiKind.Button) { Key = "timed", Icon = "clock-o", Text = "Timed", Selected = trackingState == 1, OnClick = () => c.Act("tracking", ("mode", 1)) },
-                        new UiNode(UiKind.Button) { Key = "auto", Icon = "sync", Text = "Auto", Selected = trackingState == 2, Disabled = !connectedTracker, OnClick = () => c.Act("tracking", ("mode", 2)) }),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.tracking.Text }.With(
+                        new UiNode(UiKind.Button) { Key = "off", Icon = "times", Text = Tx.off.Text, Selected = trackingState == 0, OnClick = () => c.Act("tracking", ("mode", 0)) },
+                        new UiNode(UiKind.Button) { Key = "timed", Icon = "clock-o", Text = Tx.timed.Text, Selected = trackingState == 1, OnClick = () => c.Act("tracking", ("mode", 1)) },
+                        new UiNode(UiKind.Button) { Key = "auto", Icon = "sync", Text = Tx.auto.Text, Selected = trackingState == 2, Disabled = !connectedTracker, OnClick = () => c.Act("tracking", ("mode", 2)) }),
                     // tg: SolarControl.tsx:147
-                    new UiNode(UiKind.LabeledItem) { Label = "Azimuth" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.azimuth.Text }.With(
                         new UiNode(UiKind.Icon) { Key = "arrow", Icon = "arrow-up", Rotation = azimuthCurrent },
                         trackingState == 0 || trackingState == 1
                             ? new UiNode(UiKind.NumberInput)
@@ -109,7 +110,7 @@ public static class SolarControl
                             }
                             : null,
                         trackingState == 2
-                            ? new UiNode(UiKind.Box) { Key = "auto-azimuth", Color = "label", Text = $"{TguiFormat.JsNumber(azimuthCurrent)} ° (auto)" }
+                            ? new UiNode(UiKind.Box) { Key = "auto-azimuth", Color = "label", Text = Loc.T(Tx.auto_2, TguiFormat.JsNumber(azimuthCurrent)) }
                             : null))));
     }
 

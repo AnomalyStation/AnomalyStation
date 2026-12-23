@@ -1,4 +1,5 @@
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ClientActions;
 
 namespace Anomaly.Client.Shared;
 
@@ -35,7 +36,7 @@ public static class ClientActions
     /// <summary>The emote key of an emote entry, null for combat mode and any other id.</summary>
     public static string EmoteKeyOf(long id) => Is(id) && id != Combat ? Emotes[(int)(Combat - 1 - id)] : null;
 
-    public static string NameOf(long id) => id == Combat ? "Combat mode" : EmoteKeyOf(id) is string key ? char.ToUpperInvariant(key[0]) + key[1..] : null;
+    public static string NameOf(long id) => id == Combat ? Tx.combat_mode.Text : EmoteKeyOf(id) is string key ? char.ToUpperInvariant(key[0]) + key[1..] : null;
 
     /// <summary>What an entry fires, as the bar and the keys send it: tg's combat toggle or the emote keybinding. False for a session that took nothing.</summary>
     public static bool Use(long id, PlaySession session)

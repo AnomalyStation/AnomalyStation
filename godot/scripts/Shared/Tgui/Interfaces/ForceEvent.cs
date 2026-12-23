@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ForceEvent;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -57,7 +58,7 @@ public static class ForceEvent
         IReadOnlyList<UiValue> categories = c.Data.Arr("categories");
         IReadOnlyList<UiValue> events = c.Data.Arr("events");
         if (categories.Count == 0)
-            return c.Window(450, 450, "Force Event", new UiNode(UiKind.Box) { Key = "empty", Text = "There are no events." });
+            return c.Window(450, 450, Tx.force_event.Text, new UiNode(UiKind.Box) { Key = "empty", Text = Tx.there_are_no_events.Text });
 
         bool announce = c.UseState("announce", true);
         string category = c.UseState("category", categories[0].Str("name"));
@@ -83,13 +84,13 @@ public static class ForceEvent
                 return new UiNode(UiKind.StackItem) { Key = "event:" + type, Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "block" }.With(new UiNode(UiKind.Button)
                     {
-                        Key = "block-" + type, Fluid = true, Checkbox = !@event.Truthy("disabled"), Tooltip = "If unchecked, this event cannot randomly trigger.",
+                        Key = "block-" + type, Fluid = true, Checkbox = !@event.Truthy("disabled"), Tooltip = Tx.if_unchecked_this_event_cannot_randomly.Text,
                         OnClick = () => c.Act("toggleevent", ("type", UiValue.Of(type))),
                     }),
                     new UiNode(UiKind.StackItem) { Key = "run", Grow = 1 }.With(new UiNode(UiKind.Button)
                     {
                         Key = "run-" + type, Fluid = true, Text = @event.Str("name"), Icon = customized ? "gear" : null,
-                        Tooltip = @event.Str("description") + (customized ? " Includes admin customization." : ""),
+                        Tooltip = @event.Str("description") + (customized ? Tx.includes_admin_customization.Text : ""),
                         OnClick = () => c.Act("forceevent", ("type", UiValue.Of(type)), ("announce", UiValue.Of(announce))),
                     })));
             }).ToArray())));
@@ -98,19 +99,19 @@ public static class ForceEvent
             new UiNode(UiKind.StackItem) { Key = "search-icon" }.With(new UiNode(UiKind.Icon) { Text = "search" }),
             new UiNode(UiKind.StackItem) { Key = "search", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
-                Key = "search-input", Fluid = true, AutoFocus = true, Tooltip = "Search...", TextValue = search, OnInput = text => c.SetState("search", text),
+                Key = "search-input", Fluid = true, AutoFocus = true, Tooltip = Tx.search.Text, TextValue = search, OnInput = text => c.SetState("search", text),
             }),
             new UiNode(UiKind.StackItem) { Key = "announce" }.With(new UiNode(UiKind.Button)
             {
-                Key = "announce-box", Fluid = true, Text = "Announce", Checkbox = announce, OnClick = () => c.SetState("announce", !announce),
+                Key = "announce-box", Fluid = true, Text = Tx.announce.Text, Checkbox = announce, OnClick = () => c.SetState("announce", !announce),
             }));
 
-        return c.Window(450, 450, "Force Event",
+        return c.Window(450, 450, Tx.force_event.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Section).With(tabRows)),
                 new UiNode(UiKind.StackItem) { Key = "events", Grow = 1 }.With(new UiNode(UiKind.Section)
                 {
-                    Fill = true, Scrollable = true, Title = search.Length > 0 ? "Searching..." : category + " Events", Buttons = options,
+                    Fill = true, Scrollable = true, Title = search.Length > 0 ? Tx.searching.Text : Loc.T(Tx.events, category), Buttons = options,
                 }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(rows)))));
     }
 }

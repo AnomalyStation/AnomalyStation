@@ -1,0 +1,11 @@
+shuttle-locked = {" "}SHUTTLE LOCKED
+request-authorization = Request Authorization
+not-available = Not Available
+select-a-destination = Select a Destination
+blind-drop = Blind Drop
+status = STATUS:
+shuttle-controls = Shuttle Controls
+base-launch-controls = Base Launch Controls
+location = Location
+destination = Destination
+depart = Depart

@@ -1,0 +1,16 @@
+rename = Rename
+apply-color = Apply Color
+configurations = Configurations
+health = Health
+mode = Mode
+combat = Combat
+safe = Safe
+repair-node-drones = Repair Node Drones
+repair = Repair
+ignore = Ignore
+plant-mines = Plant Mines
+on = On
+off = Off
+auto-protect = Auto protect
+distance-to-maintain = Distance To Maintain
+minebot-settings = Minebot Settings

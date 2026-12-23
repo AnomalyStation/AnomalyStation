@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BigManipulator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,14 +17,14 @@ public static class BigManipulator
     // tg: index.tsx:20
     private static readonly (string Key, string Label)[] TaskTypeLabels =
     {
-        ("pickup", "Pick up..."),
-        ("drop", "Drop..."),
-        ("throw", "Throw..."),
-        ("use", "Use held..."),
-        ("interact", "Interact..."),
-        ("move", "Move..."),
-        ("wait", "Wait..."),
-        ("stop", "Stop..."),
+        ("pickup", Tx.pick_up.Text),
+        ("drop", Tx.drop.Text),
+        ("throw", Tx.@throw.Text),
+        ("use", Tx.use_held.Text),
+        ("interact", Tx.interact.Text),
+        ("move", Tx.move.Text),
+        ("wait", Tx.wait.Text),
+        ("stop", Tx.stop.Text),
     };
 
     // tg: index.tsx:31
@@ -61,18 +62,18 @@ public static class BigManipulator
         bool diskReadOnly = data.Truthy("disk_read_only");
 
         // tg: index.tsx:576  <Window title="Manipulator Interface" width={420} height={560}>
-        return c.Window(420, 560, "Manipulator Interface",
+        return c.Window(420, 560, Tx.manipulator_interface.Text,
             new UiNode(UiKind.Section)
             {
                 Key = "action",
-                Title = "Action Panel",
+                Title = Tx.action_panel.Text,
                 // tg: index.tsx:581
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "run_cycle",
                     Icon = !active ? "play" : stopping ? "hourglass-start" : "stop",
                     Color = !active ? "good" : stopping ? "blue" : "bad",
-                    Text = !active ? "Run" : stopping ? "Stopping" : "Stop",
+                    Text = !active ? Tx.run.Text : stopping ? Tx.stopping.Text : Tx.stop_2.Text,
                     OnClick = () => c.Act("run_cycle"),
                 },
             }.With(MasterControls(c, data)),
@@ -86,14 +87,14 @@ public static class BigManipulator
                         Icon = diskInserted ? "eject" : "info",
                         Disabled = !diskInserted || active || stopping,
                         Color = diskInserted ? null : "none",
-                        Text = diskInserted ? $"floppy drive (tasks: {(int)data.Num("disk_task_count")})" : "No drives inserted",
+                        Text = diskInserted ? Loc.T(Tx.floppy_drive_tasks, (int)data.Num("disk_task_count")) : Tx.no_drives_inserted.Text,
                         OnClick = () => c.Act("disk_eject"),
                     }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
                         Key = "disk_read",
                         Icon = "download",
-                        Text = "Read",
+                        Text = Tx.read.Text,
                         Disabled = !diskInserted || active || stopping,
                         OnClick = () => c.Act("disk_read"),
                     }),
@@ -101,17 +102,17 @@ public static class BigManipulator
                     {
                         Key = "disk_write",
                         Icon = "upload",
-                        Text = "Write",
+                        Text = Tx.write.Text,
                         Disabled = !diskInserted || diskReadOnly || active || stopping,
                         OnClick = () => c.Act("disk_write"),
                     }),
                     new UiNode(UiKind.StackItem).With(ConfirmWith(c, "disk_clear", new UiNode(UiKind.Button)
                     {
                         Icon = "trash",
-                        Text = "Clear",
+                        Text = Tx.clear.Text,
                         Disabled = !diskInserted || diskReadOnly || active || stopping,
                         OnClick = () => c.Act("disk_clear"),
-                    }, "Clear?")))),
+                    }, Tx.clear_2.Text)))),
             TaskList(c, data));
     }
 
@@ -150,16 +151,16 @@ public static class BigManipulator
             {
                 Key = "drop",
                 Icon = "eject",
-                Tooltip = "Disengage the claws, dropping the held item",
-                Text = "Drop",
+                Tooltip = Tx.disengage_the_claws_dropping_the_held_it.Text,
+                Text = Tx.drop_2.Text,
                 OnClick = () => c.Act("drop_held_atom"),
             }),
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
             {
                 Key = "unbuckle",
                 Icon = "person-walking-arrow-right",
-                Tooltip = "Unbuckle the worker",
-                Text = "Unbuckle",
+                Tooltip = Tx.unbuckle_the_worker.Text,
+                Text = Tx.unbuckle.Text,
                 OnClick = () => c.Act("unbuckle"),
             }));
     }
@@ -211,7 +212,7 @@ public static class BigManipulator
         var edit = new UiNode(UiKind.Section)
         {
             Key = "edit",
-            Title = $"Edit: {task.Str("name")}",
+            Title = Loc.T(Tx.edit, task.Str("name")),
             Buttons = new UiNode(UiKind.Button) { Key = "close", Icon = "xmark", Color = "bad", OnClick = () => c.SetState("editingTask", (string)null) },
         };
 
@@ -220,7 +221,7 @@ public static class BigManipulator
         {
             edit.With(new UiNode(UiKind.Table) { Key = "wait" }.With(
                 new UiNode(UiKind.TableRow) { Candystripe = true }.With(
-                    new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Box) { Text = "Wait Time" }),
+                    new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Box) { Text = Tx.wait_time.Text }),
                     new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Slider)
                     {
                         Key = "wait_time",
@@ -264,22 +265,22 @@ public static class BigManipulator
 
             var settings = new UiNode(UiKind.Table) { Key = "settings" };
             if (!isMove)
-                settings.With(ConfigRow("toggle_filter_skip", "Use Filters", task.Truthy("filters_status") ? "TRUE" : "FALSE", () => Adjust("toggle_filter_skip"), "Toggle filter usage"));
+                settings.With(ConfigRow("toggle_filter_skip", Tx.use_filters.Text, task.Truthy("filters_status") ? Tx.@true.Text : Tx.@false.Text, () => Adjust("toggle_filter_skip"), Tx.toggle_filter_usage.Text));
             if (isPickup)
-                settings.With(ConfigRow("cycle_pickup_eagerness", "Eagerness", task.Field("pickup_eagerness") is { Kind: UiValueKind.String } e ? e.AsStr() : "—", () => Adjust("cycle_pickup_eagerness"), "Wait for dropoff slot or pick up immediately"));
+                settings.With(ConfigRow("cycle_pickup_eagerness", Tx.eagerness.Text, task.Field("pickup_eagerness") is { Kind: UiValueKind.String } e ? e.AsStr() : "—", () => Adjust("cycle_pickup_eagerness"), Tx.wait_for_dropoff_slot_or_pick_up.Text));
             if (isDropoff)
             {
                 if (taskType == "drop")
-                    settings.With(ConfigRow("cycle_overflow_status", "Overflow", task.Field("overflow_status") is { Kind: UiValueKind.String } o ? o.AsStr() : "—", () => Adjust("cycle_overflow_status"), "Cycle overflow behaviour"));
+                    settings.With(ConfigRow("cycle_overflow_status", Tx.overflow.Text, task.Field("overflow_status") is { Kind: UiValueKind.String } o ? o.AsStr() : "—", () => Adjust("cycle_overflow_status"), Tx.cycle_overflow_behaviour.Text));
                 if (taskType == "throw")
-                    settings.With(ConfigRow("cycle_throw_range", "Throw Range", $"{(int)task.Num("throw_range")} TILES", () => Adjust("cycle_throw_range"), "Cycle throwing range"));
+                    settings.With(ConfigRow("cycle_throw_range", Tx.throw_range.Text, Loc.T(Tx.tiles, (int)task.Num("throw_range")), () => Adjust("cycle_throw_range"), Tx.cycle_throwing_range.Text));
             }
             if (taskType == "use" || isInteract)
             {
                 settings.With(
-                    ConfigRow("toggle_worker_rmb", "Alt Click", task.Truthy("worker_use_rmb") ? "TRUE" : "FALSE", () => Adjust("toggle_worker_rmb"), "Simulate RMB click"),
-                    ConfigRow("toggle_worker_combat", "Combat Mode", task.Truthy("worker_combat_mode") ? "TRUE" : "FALSE", () => Adjust("toggle_worker_combat"), "Use combat mode during interaction"),
-                    ConfigRow("toggle_skip_anchored", "Skip Anchored", task.Truthy("skip_anchored") ? "TRUE" : "FALSE", () => Adjust("toggle_skip_anchored"), "Skip anchored objects when looking for interaction targets"));
+                    ConfigRow("toggle_worker_rmb", Tx.alt_click.Text, task.Truthy("worker_use_rmb") ? Tx.@true.Text : Tx.@false.Text, () => Adjust("toggle_worker_rmb"), Tx.simulate_rmb_click.Text),
+                    ConfigRow("toggle_worker_combat", Tx.combat_mode.Text, task.Truthy("worker_combat_mode") ? Tx.@true.Text : Tx.@false.Text, () => Adjust("toggle_worker_combat"), Tx.use_combat_mode_during_interaction.Text),
+                    ConfigRow("toggle_skip_anchored", Tx.skip_anchored.Text, task.Truthy("skip_anchored") ? Tx.@true.Text : Tx.@false.Text, () => Adjust("toggle_skip_anchored"), Tx.skip_anchored_objects_when_looking_for_i.Text));
             }
 
             edit.With(new UiNode(UiKind.Stack).With(
@@ -310,10 +311,10 @@ public static class BigManipulator
             modal.With(new UiNode(UiKind.Section)
             {
                 Key = "filters",
-                Title = "Item Filters",
+                Title = Tx.item_filters.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "add_atom_filter_from_held", Icon = "plus", Text = "Add held", OnClick = () => Adjust("add_atom_filter_from_held") },
-                    ConfirmWith(c, "reset_atom_filters", new UiNode(UiKind.Button) { Icon = "trash", OnClick = () => Adjust("reset_atom_filters") }, "Reset?")),
+                    new UiNode(UiKind.Button) { Key = "add_atom_filter_from_held", Icon = "plus", Text = Tx.add_held.Text, OnClick = () => Adjust("add_atom_filter_from_held") },
+                    ConfirmWith(c, "reset_atom_filters", new UiNode(UiKind.Button) { Icon = "trash", OnClick = () => Adjust("reset_atom_filters") }, Tx.reset.Text)),
             }.With(filters));
 
             IReadOnlyList<UiValue> settingsList = task.Arr("settings_list");
@@ -346,7 +347,7 @@ public static class BigManipulator
                             },
                         })));
                 }
-                modal.With(new UiNode(UiKind.Section) { Key = "prioritiesSection", Title = "Interaction Priorities" }.With(priorities));
+                modal.With(new UiNode(UiKind.Section) { Key = "prioritiesSection", Title = Tx.interaction_priorities.Text }.With(priorities));
             }
         }
 
@@ -389,7 +390,7 @@ public static class BigManipulator
             if (!string.IsNullOrEmpty(task.Str("turf")))
                 lines.With(new UiNode(UiKind.Box) { Text = $"...{(taskType == "move" ? "to" : "at")} [{task.Str("turf")}]..." });
             if (task.Field("time") is { Kind: UiValueKind.Number } time && time.AsNum() != 0)
-                lines.With(new UiNode(UiKind.Box) { Text = $"...for {(int)time.AsNum()} second{(time.AsNum() > 1 ? "s" : "")}..." });
+                lines.With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.for_second, (int)time.AsNum(), time.AsNum() > 1 ? "s" : "") });
             if (!string.IsNullOrEmpty(task.Str("sub_name")))
                 lines.With(new UiNode(UiKind.Box) { Text = "..." + task.Str("sub_name") });
 
@@ -414,14 +415,14 @@ public static class BigManipulator
             new UiNode(UiKind.Section)
             {
                 Key = "tasks",
-                Title = "Tasks",
+                Title = Tx.tasks.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "cycle_tasking_strategy",
                         Icon = strategyIcon,
                         Color = "transparent",
-                        Tooltip = "Cycle tasking strategy",
+                        Tooltip = Tx.cycle_tasking_strategy.Text,
                         Text = taskingStrategy,
                         OnClick = () => c.Act("cycle_tasking_strategy", ("new_strategy", taskingStrategy == "Sequential" ? "Strict order" : "Sequential")),
                     },
@@ -430,8 +431,8 @@ public static class BigManipulator
                         Key = "reset_tasking_index",
                         Icon = "arrows-spin",
                         Color = "transparent",
-                        Tooltip = "Reset tasking index",
-                        Text = "Reset",
+                        Tooltip = Tx.reset_tasking_index.Text,
+                        Text = Tx.reset_2.Text,
                         OnClick = () => c.Act("reset_tasking_index"),
                     }),
             }.With(list),
@@ -450,7 +451,7 @@ public static class BigManipulator
                     {
                         Key = "create_task",
                         Icon = "plus",
-                        Text = "New",
+                        Text = Tx.@new.Text,
                         OnClick = () => c.Act("create_task", ("task_type", selectedType)),
                     }))));
 

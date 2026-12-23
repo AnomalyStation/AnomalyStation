@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LanguageMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,12 +26,12 @@ public static class LanguageMenu
         StableSort(shown, (a, b) => ((a.Truthy("can_speak") ? 1 : 0) - (b.Truthy("can_speak") ? 1 : 0)) * -2 + (string.CompareOrdinal(a.Str("name"), b.Str("name")) > 0 ? 1 : 0));
 
         var header = new UiNode(UiKind.TableRow) { Key = "header" }.With(
-            new UiNode(UiKind.TableCell) { Key = "name", Bold = true, Text = "Name" },
-            new UiNode(UiKind.TableCell) { Key = "speak", Bold = true, Text = "Speak" },
-            new UiNode(UiKind.TableCell) { Key = "understand", Bold = true, Text = "Understand" },
-            new UiNode(UiKind.TableCell) { Key = "key", Bold = true, Underline = true, Tooltip = "Use this key in your message to speak in this language.", Text = "Key" });
+            new UiNode(UiKind.TableCell) { Key = "name", Bold = true, Text = Tx.name.Text },
+            new UiNode(UiKind.TableCell) { Key = "speak", Bold = true, Text = Tx.speak.Text },
+            new UiNode(UiKind.TableCell) { Key = "understand", Bold = true, Text = Tx.understand.Text },
+            new UiNode(UiKind.TableCell) { Key = "key", Bold = true, Underline = true, Tooltip = Tx.use_this_key_in_your_message_to.Text, Text = Tx.key.Text });
         if (isLiving)
-            header.With(new UiNode(UiKind.TableCell) { Key = "default", Bold = true, Underline = true, Tooltip = "Determines which language you speak naturally, without using the 'key'.", Text = "Default" });
+            header.With(new UiNode(UiKind.TableCell) { Key = "default", Bold = true, Underline = true, Tooltip = Tx.determines_which_language_you_speak_natu.Text, Text = Tx.@default.Text });
         if (adminMode)
             header.With(new UiNode(UiKind.TableCell) { Key = "admin" });
 
@@ -44,19 +45,19 @@ public static class LanguageMenu
             Key = "section",
             Fill = true,
             Scrollable = true,
-            Title = adminMode ? "- Admin Mode -" : null,
+            Title = adminMode ? Tx.admin_mode.Text : null,
             Buttons = adminMode
                 ? new UiNode(UiKind.Button)
                 {
                     Key = "omnitongue",
-                    Tooltip = "If enabled, the mob's tongue will no longer prevent them from speaking languages they are physically incapable of speaking.",
+                    Tooltip = Tx.if_enabled_the_mobs_tongue_will_no.Text,
                     Selected = omnitongue,
-                    Text = "Omnitongue " + (omnitongue ? "Enabled" : "Disabled"),
+                    Text = Loc.T(Tx.omnitongue, omnitongue ? Tx.enabled.Text : Tx.disabled.Text),
                     OnClick = () => c.Act("toggle_omnitongue"),
                 }
                 : null,
         }.With(table);
-        return c.Window(adminMode ? 700 : 500, Math.Min(shown.Count * 25 + (adminMode ? 100 : 70), 500), "Language Menu", section);
+        return c.Window(adminMode ? 700 : 500, Math.Min(shown.Count * 25 + (adminMode ? 100 : 70), 500), Tx.language_menu.Text, section);
     }
 
     // tg: LanguageMenu.tsx:100  LanguageRow
@@ -78,13 +79,13 @@ public static class LanguageMenu
             Tooltip = couldSpeak
                 ? null
                 : canSpeak
-                    ? "Despite knowing how to speak " + name + ", you are unable due to physical limitations (usually, your tongue)."
-                    : "Even if you were to learn how to speak " + name + ", you would be unable due to physical limitations (usually, your tongue).",
+                    ? Loc.T(Tx.despite_knowing_how_to_speak_you_are, name)
+                    : Loc.T(Tx.even_if_you_were_to_learn_how, name),
         };
 
         // tg: LangUnderstandIcon (:61)
         UiNode understand = !canUnderstand && partial > 0
-            ? new UiNode(UiKind.Box) { Key = "partial", Underline = true, Tooltip = "You can only partially understand " + name + ".", Text = TguiFormat.JsNumber(partial) + "%" }
+            ? new UiNode(UiKind.Box) { Key = "partial", Underline = true, Tooltip = Loc.T(Tx.you_can_only_partially_understand, name), Text = TguiFormat.JsNumber(partial) + "%" }
             : new UiNode(UiKind.Icon) { Key = "brain", Icon = "brain", Color = canUnderstand ? "good" : "bad" };
 
         // tg: LanguageNameAndDesc (:83)
@@ -102,7 +103,7 @@ public static class LanguageMenu
             nameCell,
             new UiNode(UiKind.TableCell) { Key = "speak" }.With(speakIcon),
             new UiNode(UiKind.TableCell) { Key = "understand" }.With(understand),
-            new UiNode(UiKind.TableCell) { Key = "key", Text = string.IsNullOrEmpty(key) ? "N/A" : "," + key });
+            new UiNode(UiKind.TableCell) { Key = "key", Text = string.IsNullOrEmpty(key) ? Tx.n_a.Text : "," + key });
         if (isLiving)
         {
             bool isDefault = language.Truthy("is_default");
@@ -117,8 +118,8 @@ public static class LanguageMenu
         if (adminMode)
         {
             row.With(new UiNode(UiKind.TableCell) { Key = "adminCell" }.With(
-                new UiNode(UiKind.Button) { Key = "grant", Disabled = canSpeak && canUnderstand, Text = "Grant", OnClick = () => c.Act("grant_language", ("language_name", name)) },
-                new UiNode(UiKind.Button) { Key = "remove", Disabled = !canSpeak && !canUnderstand, Text = "Remove", OnClick = () => c.Act("remove_language", ("language_name", name)) }));
+                new UiNode(UiKind.Button) { Key = "grant", Disabled = canSpeak && canUnderstand, Text = Tx.grant.Text, OnClick = () => c.Act("grant_language", ("language_name", name)) },
+                new UiNode(UiKind.Button) { Key = "remove", Disabled = !canSpeak && !canUnderstand, Text = Tx.remove.Text, OnClick = () => c.Act("remove_language", ("language_name", name)) }));
         }
         return row;
     }

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Holodeck;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,10 +19,10 @@ public static class Holodeck
         var defaults = new UiNode(UiKind.Section)
         {
             Key = "default",
-            Title = "Default Programs",
+            Title = Tx.default_programs.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "safety", Icon = emagged ? "unlock" : "lock", Text = "Safeties", Color = "bad", Disabled = !canToggleSafety, Selected = !emagged,
+                Key = "safety", Icon = emagged ? "unlock" : "lock", Text = Tx.safeties.Text, Color = "bad", Disabled = !canToggleSafety, Selected = !emagged,
                 OnClick = () => c.Act("safety"),
             },
         };
@@ -30,7 +31,7 @@ public static class Holodeck
         var content = new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(defaults);
         if (emagged)
         {
-            var dangerous = new UiNode(UiKind.Section) { Key = "emag", Title = "Dangerous Programs" };
+            var dangerous = new UiNode(UiKind.Section) { Key = "emag", Title = Tx.dangerous_programs.Text };
             foreach (UiValue emag in data.Arr("emag_programs"))
                 dangerous.Children.Add(ProgramButton(c, emag, program, "bad"));
             content.Children.Add(dangerous);

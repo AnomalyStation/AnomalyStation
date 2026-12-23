@@ -1,0 +1,9 @@
+ai-core-display-options = AI Core Display Options
+current-ai-core-display = Current AI Core Display
+ai-status-display-options = AI Status Display Options
+current-display = Current Display
+no-selection = No Selection
+ai-emotions = AI Emotions
+additional-status-display-options = Additional Status Display Options
+search-display-options = Search display options...
+no-options-found-matching = No options found matching "{ $a1 }"

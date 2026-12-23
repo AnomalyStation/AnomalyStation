@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosSpectreMeter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,24 +23,24 @@ public static class NtosSpectreMeter
         UiValue data = c.Data;
         bool autoMode = data.Truthy("auto_mode");
         double spook = data.Num("spook_value");
-        return NtosWindow.Render(c, 400, 180, null, new UiNode(UiKind.Section) { Title = "Spectre-Meter" }.With(
+        return NtosWindow.Render(c, 400, 180, null, new UiNode(UiKind.Section) { Title = Tx.spectre_meter.Text }.With(
             new UiNode(UiKind.Stack) { Key = "buttons" }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "toggle_mode",
                     Icon = "cog",
-                    Text = autoMode ? "Auto" : "Manual",
+                    Text = autoMode ? Tx.auto.Text : Tx.manual.Text,
                     Selected = autoMode,
-                    Tooltip = "Toggle automatic scanning. Can be noisy",
+                    Tooltip = Tx.toggle_automatic_scanning_can_be_noisy.Text,
                     OnClick = () => c.Act("toggle_mode"),
                 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "scan",
                     Icon = "magnifying-glass",
-                    Text = "Scan",
+                    Text = Tx.scan.Text,
                     Disabled = autoMode || data.Truthy("on_cooldown"),
-                    Tooltip = "Has cooldown of about 2 seconds",
+                    Tooltip = Tx.has_cooldown_of_about_2_seconds.Text,
                     OnClick = () => c.Act("manual_scan"),
                 })),
             new UiNode(UiKind.ProgressBar)
@@ -50,7 +51,7 @@ public static class NtosSpectreMeter
                 Ranges = SpookRanges,
             }.With( // tg: NtosSpectreMeter.jsx:48
                 new UiNode(UiKind.Icon) { Key = "ghost1", Icon = "ghost", Spin = true },
-                new UiNode(UiKind.Box) { Key = "spookiness", FontFamily = "Comic Sans MS", Text = " Spookiness: " + TguiFormat.JsNumber(spook) + "% " },
+                new UiNode(UiKind.Box) { Key = "spookiness", FontFamily = "Comic Sans MS", Text = Loc.T(Tx.spookiness, TguiFormat.JsNumber(spook)) },
                 new UiNode(UiKind.Icon) { Key = "ghost2", Icon = "ghost", Spin = true })));
     }
 }

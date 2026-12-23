@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosRevelation;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,13 +14,13 @@ public static class NtosRevelation
     {
         bool armed = c.Data.Truthy("armed");
         return NtosWindow.Render(c, 400, 250, null, new UiNode(UiKind.Section).With(
-            new UiNode(UiKind.Input) { Key = "obfuscate", Fluid = true, Tooltip = "Obfuscate Name...", TextValue = "", OnCommit = value => c.Act("PRG_obfuscate", ("new_name", value)) },
+            new UiNode(UiKind.Input) { Key = "obfuscate", Fluid = true, Tooltip = Tx.obfuscate_name.Text, TextValue = "", OnCommit = value => c.Act("PRG_obfuscate", ("new_name", value)) },
             new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem)
             {
                 Key = "status",
-                Label = "Payload Status",
-                Buttons = new UiNode(UiKind.Button) { Key = "arm", Text = armed ? "ARMED" : "DISARMED", Color = armed ? "bad" : "average", OnClick = () => c.Act("PRG_arm") },
+                Label = Tx.payload_status.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "arm", Text = armed ? Tx.armed.Text : Tx.disarmed.Text, Color = armed ? "bad" : "average", OnClick = () => c.Act("PRG_arm") },
             }),
-            new UiNode(UiKind.Button) { Key = "activate", Fluid = true, Bold = true, Text = "ACTIVATE", TextAlign = "center", Color = "bad", Disabled = !armed, OnClick = () => c.Act("PRG_activate") }));
+            new UiNode(UiKind.Button) { Key = "activate", Fluid = true, Bold = true, Text = Tx.activate.Text, TextAlign = "center", Color = "bad", Disabled = !armed, OnClick = () => c.Act("PRG_activate") }));
     }
 }

@@ -4,6 +4,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Speech;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_GameScene_SpeechToText;
 
 namespace Anomaly.Client;
 
@@ -60,7 +61,7 @@ public partial class GameScene
         _micToInput = toInput;
         if (!_options.SpeechToText)
         {
-            _balloon.Add("Speech to text is off (Settings, Speech)", App.NowSeconds);
+            _balloon.Add(Tx.speech_to_text_is_off_settings_speech.Text, App.NowSeconds);
             return;
         }
         SpeechModel model = SpeechModel.SttFor(_options.RecognitionLanguages());
@@ -102,7 +103,7 @@ public partial class GameScene
         _micCapture.ClearBuffer();
         _mic.Play();
         _micRecording = true;
-        _balloon.Add("Listening...", App.NowSeconds);
+        _balloon.Add(Tx.listening.Text, App.NowSeconds);
     }
 
     // Per frame while recording: the captured frames, mixed to mono.
@@ -128,14 +129,14 @@ public partial class GameScene
         if (_micSamples.Count < rate / 4)
         {
             if (toSetup)
-                _optionsPanel.ShowHeard("Too short: hold the button while you speak.");
+                _optionsPanel.ShowHeard(Tx.too_short_hold_the_button_while_you.Text);
             return; // a tap, not a phrase
         }
         float[] samples = _micSamples.ToArray();
         if (toSetup)
-            _optionsPanel.ShowHeard("Recognizing...");
+            _optionsPanel.ShowHeard(Tx.recognizing.Text);
         else
-            _balloon.Add("Recognizing...", App.NowSeconds);
+            _balloon.Add(Tx.recognizing.Text, App.NowSeconds);
         // D312: one of the player's languages, never another; D313: the one chosen for speech to text
         List<string> languages = _options.RecognitionLanguages();
         string text;
@@ -148,14 +149,14 @@ public partial class GameScene
         {
             GD.PushWarning($"[anomaly] speech to text: {e.Message}");
             if (toSetup)
-                _optionsPanel.ShowHeard("Speech to text failed: " + e.Message);
+                _optionsPanel.ShowHeard(Loc.T(Tx.speech_to_text_failed, e.Message));
             return;
         }
         if (!IsInsideTree())
             return;
         if (toSetup)
         {
-            _optionsPanel.ShowHeard(string.IsNullOrWhiteSpace(text) ? "Nothing was recognized; try again a little louder." : "Heard: " + text);
+            _optionsPanel.ShowHeard(string.IsNullOrWhiteSpace(text) ? Tx.nothing_was_recognized_try_again_a_littl.Text : Loc.T(Tx.heard, text));
             return;
         }
         if (string.IsNullOrWhiteSpace(text))

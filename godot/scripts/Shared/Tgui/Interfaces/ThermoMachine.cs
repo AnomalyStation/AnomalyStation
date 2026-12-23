@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ThermoMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,28 +24,28 @@ public static class ThermoMachine
         // tg: ThermoMachine.jsx:16  <Window width={300} height={350}> <Window.Content>
         return c.Window(300, 350, null,
             // tg: ThermoMachine.jsx:18
-            new UiNode(UiKind.Section) { Title = "Status" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.status.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Temperature" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.temperature.Text }.With(
                         new UiNode(UiKind.Box) { Key = "temperature", Text = TguiFormat.ToFixed(data.Num("temperature"), 2) + " K" }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Pressure" }.With(
-                        new UiNode(UiKind.Box) { Key = "pressure", Text = TguiFormat.ToFixed(data.Num("pressure"), 2) + " kPa" }))),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.pressure.Text }.With(
+                        new UiNode(UiKind.Box) { Key = "pressure", Text = Loc.T(Tx.kpa, TguiFormat.ToFixed(data.Num("pressure"), 2)) }))),
             // tg: ThermoMachine.jsx:36
             new UiNode(UiKind.Section)
             {
-                Title = "Controls",
+                Title = Tx.controls.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "power",
                     Icon = on ? "power-off" : "times",
-                    Text = on ? "On" : "Off",
+                    Text = on ? Tx.on.Text : Tx.off.Text,
                     Selected = on,
                     OnClick = () => c.Act("power"),
                 },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: ThermoMachine.jsx:49  (animated, tickWhileDragging, stepPixelSize 3: the kit's field commits on Enter, as the air alarm's)
-                    new UiNode(UiKind.LabeledItem) { Label = "Target Temperature" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.target_temperature.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "target",
@@ -59,13 +60,13 @@ public static class ThermoMachine
                             OnChange = value => c.Act("target", ("target", value)),
                         }),
                     // tg: ThermoMachine.jsx:66
-                    new UiNode(UiKind.LabeledItem) { Label = "Presets" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.presets.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "min",
                             Icon = "fast-backward",
                             Disabled = target == min,
-                            Tooltip = "Minimum temperature",
+                            Tooltip = Tx.minimum_temperature.Text,
                             OnClick = () => c.Act("target", ("target", min)),
                         },
                         new UiNode(UiKind.Button)
@@ -73,7 +74,7 @@ public static class ThermoMachine
                             Key = "initial",
                             Icon = "sync",
                             Disabled = target == initial,
-                            Tooltip = "Room Temperature",
+                            Tooltip = Tx.room_temperature.Text,
                             OnClick = () => c.Act("target", ("target", initial)),
                         },
                         new UiNode(UiKind.Button)
@@ -81,7 +82,7 @@ public static class ThermoMachine
                             Key = "max",
                             Icon = "fast-forward",
                             Disabled = target == max,
-                            Tooltip = "Maximum Temperature",
+                            Tooltip = Tx.maximum_temperature.Text,
                             OnClick = () => c.Act("target", ("target", max)),
                         }))));
     }

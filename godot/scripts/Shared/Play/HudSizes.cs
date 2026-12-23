@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_HudSizes;
 
 namespace Anomaly.Client.Shared;
 
@@ -58,31 +59,31 @@ public sealed class HudSizes
     {
         var icons = new List<(string, string, string)>();
         for (int i = 0; i < ActionsMenu.Columns * ActionsMenu.FloatingRows; i++)
-            icons.Add(($"a{i}", "Action bar", $"Action {i + 1}"));
+            icons.Add(($"a{i}", Tx.action_bar.Text, $"Action {i + 1}"));
         icons.AddRange(new[]
         {
-            ("g0", "Equipment", "Suit storage"),
-            ("g1", "Equipment", "ID"),
-            ("g2", "Equipment", "Worn belt"),
-            ("g3", "Equipment", "Backpack"),
-            ("g4", "Equipment", "Left pocket"),
-            ("g5", "Equipment", "Right pocket"),
-            ("left", "Hands", "Left hand"),
-            ("right", "Hands", "Right hand"),
-            ("wear", "Wearables", "Wearables button and slots"),
-            ("move", "Movement and targeting", "Run / walk"),
-            ("zone", "Movement and targeting", "Target zone and utilities"),
-            ("combat", "Movement and targeting", "Combat mode"),
-            ("pull", "Status shortcuts", "Pull"),
-            ("throw", "Status shortcuts", "Throw"),
-            ("rest", "Status shortcuts", "Rest"),
-            ("resist", "Status shortcuts", "Resist"),
-            ("drop", "Status shortcuts", "Drop"),
-            ("swap", "Status shortcuts", "Swap hands"),
-            ("doll", "Status icons", "Health doll"),
-            ("health", "Status icons", "Health"),
-            ("mood", "Status icons", "Mood"),
-            ("stamina", "Status icons", "Stamina"),
+            ("g0", Tx.equipment.Text, Tx.suit_storage.Text),
+            ("g1", Tx.equipment.Text, Tx.id.Text),
+            ("g2", Tx.equipment.Text, Tx.worn_belt.Text),
+            ("g3", Tx.equipment.Text, Tx.backpack.Text),
+            ("g4", Tx.equipment.Text, Tx.left_pocket.Text),
+            ("g5", Tx.equipment.Text, Tx.right_pocket.Text),
+            ("left", Tx.hands.Text, Tx.left_hand.Text),
+            ("right", Tx.hands.Text, Tx.right_hand.Text),
+            ("wear", Tx.wearables.Text, Tx.wearables_button_and_slots.Text),
+            ("move", Tx.movement_and_targeting.Text, Tx.run_walk.Text),
+            ("zone", Tx.movement_and_targeting.Text, Tx.target_zone_and_utilities.Text),
+            ("combat", Tx.movement_and_targeting.Text, Tx.combat_mode.Text),
+            ("pull", Tx.status_shortcuts.Text, Tx.pull.Text),
+            ("throw", Tx.status_shortcuts.Text, Tx.@throw.Text),
+            ("rest", Tx.status_shortcuts.Text, Tx.rest.Text),
+            ("resist", Tx.status_shortcuts.Text, Tx.resist.Text),
+            ("drop", Tx.status_shortcuts.Text, Tx.drop.Text),
+            ("swap", Tx.status_shortcuts.Text, Tx.swap_hands.Text),
+            ("doll", Tx.status_icons.Text, Tx.health_doll.Text),
+            ("health", Tx.status_icons.Text, Tx.health.Text),
+            ("mood", Tx.status_icons.Text, Tx.mood.Text),
+            ("stamina", Tx.status_icons.Text, Tx.stamina.Text),
         });
         return icons.AsReadOnly();
     }

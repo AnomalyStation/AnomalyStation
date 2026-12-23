@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_SayModel;
 
 namespace Anomaly.Client.Shared;
 
@@ -139,8 +140,8 @@ public sealed class SayModel
     /// <summary>tg's <c>RADIO_PREFIXES</c>: the prefix typed first and the name the channel button shows.</summary>
     public static readonly IReadOnlyDictionary<string, string> RadioPrefixes = new Dictionary<string, string>
     {
-        [":a "] = "Hive", [":b "] = "io", [":c "] = "Cmd", [":e "] = "Engi", [":g "] = "Cling", [":m "] = "Med", [":n "] = "Sci",
-        [":o "] = "AI", [":p "] = "Ent", [":s "] = "Sec", [":t "] = "Synd", [":u "] = "Supp", [":v "] = "Svc", [":y "] = "CCom",
+        [":a "] = Tx.hive.Text, [":b "] = "io", [":c "] = Tx.cmd.Text, [":e "] = Tx.engi.Text, [":g "] = Tx.cling.Text, [":m "] = Tx.med.Text, [":n "] = Tx.sci.Text,
+        [":o "] = Tx.ai.Text, [":p "] = Tx.ent.Text, [":s "] = Tx.sec.Text, [":t "] = Tx.synd.Text, [":u "] = Tx.supp.Text, [":v "] = Tx.svc.Text, [":y "] = Tx.ccom.Text,
     };
 
     private static readonly Regex ChannelRegex = new(@"^[:.][A-Za-z0-9_]\s", RegexOptions.CultureInvariant);

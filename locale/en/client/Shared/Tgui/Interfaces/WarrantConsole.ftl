@@ -1,0 +1,10 @@
+no-citations-issued = No citations issued.
+citations = Citations
+refresh = Refresh
+details = Details
+author = Author
+time = Time
+fine = Fine
+paid = Paid
+pay = Pay
+print = Print

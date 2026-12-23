@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NetpodOutfits;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -26,7 +27,7 @@ public static class NetpodOutfits
         var filtered = outfits.Where(TguiFormat.CreateSearch<UiValue>(search, outfit => outfit.Str("name")))
             .OrderBy(outfit => outfit.Str("name"), StringComparer.Ordinal).ToList();
 
-        string selected = outfits.FirstOrDefault(outfit => outfit.Str("path") == netsuit)?.Str("name") ?? "None";
+        string selected = outfits.FirstOrDefault(outfit => outfit.Str("path") == netsuit)?.Str("name") ?? Tx.none.Text;
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "types", Vertical = true };
         for (int index = 0; index < collections.Count; index++)
@@ -52,19 +53,19 @@ public static class NetpodOutfits
                 }));
         }
 
-        return c.Window(400, 300, "Net Pod",
+        return c.Window(400, 300, Tx.net_pod.Text,
             new UiNode(UiKind.Stack) { Key = "view", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "select", Grow = 1 }.With(
                     new UiNode(UiKind.Section)
                     {
                         Key = "select",
                         Fill = true,
-                        Title = "Select an outfit",
+                        Title = Tx.select_an_outfit.Text,
                         Buttons = new UiNode(UiKind.Input)
                         {
                             Key = "search",
                             AutoFocus = true,
-                            Tooltip = "Search",
+                            Tooltip = Tx.search.Text,
                             TextValue = search,
                             OnInput = value => c.SetState(SearchKey, value ?? ""),
                         },

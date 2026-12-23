@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Biogenerator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -66,14 +67,14 @@ public static class Biogenerator
             new UiNode(UiKind.LabeledItem)
             {
                 Key = "biomass",
-                Label = "Biomass",
+                Label = Tx.biomass.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "activate",
                     Icon = "cog",
                     Spin = processing,
                     Disabled = !can_process || processing,
-                    Text = "Generate",
+                    Text = Tx.generate.Text,
                     OnClick = () => c.Act("activate"),
                 },
             }.With(new UiNode(UiKind.ProgressBar)
@@ -84,7 +85,7 @@ public static class Biogenerator
                 MaxValue = max_visual_biomass,
                 Color = "good",
                 // tg: Biogenerator.tsx:137  `${parseFloat(biomass.toFixed(2))} units`
-                Text = TguiFormat.JsNumber(double.Parse(TguiFormat.ToFixed(biomass, 2), System.Globalization.CultureInfo.InvariantCulture)) + " units",
+                Text = Loc.T(Tx.units, TguiFormat.JsNumber(double.Parse(TguiFormat.ToFixed(biomass, 2), System.Globalization.CultureInfo.InvariantCulture))),
             }));
         if (beaker)
         {
@@ -92,12 +93,12 @@ public static class Biogenerator
             list.With(new UiNode(UiKind.LabeledItem)
             {
                 Key = "container",
-                Label = "Container",
+                Label = Tx.container.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "eject",
                     Icon = "eject",
-                    Text = "Eject",
+                    Text = Tx.eject.Text,
                     OnClick = () => c.Act("eject"),
                 },
             }.With(new UiNode(UiKind.ProgressBar)
@@ -108,14 +109,14 @@ public static class Biogenerator
                 MaxValue = beakerMaxVolume,
                 Height = 2,
                 Color = reagent_color,
-                Text = TguiFormat.JsNumber(beakerCurrentVolume) + " of " + TguiFormat.JsNumber(beakerMaxVolume) + " units",
+                Text = Loc.T(Tx.of_units, TguiFormat.JsNumber(beakerCurrentVolume), TguiFormat.JsNumber(beakerMaxVolume)),
             }));
         }
         else
         {
             // tg: Biogenerator.tsx:175
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "container", Label = "Container" }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "noContainer", Height = 2, Text = "No liquid container" }));
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "container", Label = Tx.container.Text }.With(
+                new UiNode(UiKind.NoticeBox) { Key = "noContainer", Height = 2, Text = Tx.no_liquid_container.Text }));
         }
         return new UiNode(UiKind.Section) { Key = "controlsSection", Fill = true }.With(list);
     }

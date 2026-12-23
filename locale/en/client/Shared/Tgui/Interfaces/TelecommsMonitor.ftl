@@ -1,0 +1,14 @@
+t-comms-monitoring-console = T-comms Monitoring Console
+enter-network-id = Enter Network ID...
+probe-network = Probe Network
+detected-network-entities = Detected Network Entities
+flush-buffer = Flush Buffer
+entity-information = Entity Information
+main-menu = Main Menu
+network = Network
+network-id = Network ID
+network-entity = Network Entity
+linked-entities = Linked Entities
+search-by-id = Search by ID
+enter-machine-id = Enter machine ID...
+no-machines-connected = No machines connected!

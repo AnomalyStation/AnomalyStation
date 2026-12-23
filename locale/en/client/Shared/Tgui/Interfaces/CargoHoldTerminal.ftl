@@ -1,0 +1,10 @@
+recalculate-value = Recalculate Value
+stop-sending = Stop Sending
+send-goods = Send Goods
+current-cargo-value = Current Cargo Value
+credits = { $a1 } credits
+cargo-pad = Cargo Pad
+status = Status
+online = Online
+not-found = Not Found
+cargo-report = Cargo Report

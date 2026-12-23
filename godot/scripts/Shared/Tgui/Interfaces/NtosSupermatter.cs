@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosSupermatter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -34,7 +35,7 @@ public static class NtosSupermatter
         if (activeSM != null)
         {
             content = Supermatter.Content(c, activeSM, gasMetadata,
-                new UiNode(UiKind.Button) { Key = "back", Icon = "arrow-left", Text = "Back", OnClick = () => SetActiveUID(0) },
+                new UiNode(UiKind.Button) { Key = "back", Icon = "arrow-left", Text = Tx.back.Text, OnClick = () => SetActiveUID(0) },
                 "sm" + mount + ":");
         }
         else
@@ -47,7 +48,7 @@ public static class NtosSupermatter
                 // tg: NtosSupermatter.tsx:44  the cells' collapsing (shrink to their content) is not drawn
                 table.With(new UiNode(UiKind.TableRow) { Key = "sm:" + TguiFormat.JsNumber(uid) }.With(
                     new UiNode(UiKind.TableCell) { Key = "name", Text = $"{TguiFormat.JsNumber(uid)}. {sm.Str("area_name")}" },
-                    new UiNode(UiKind.TableCell) { Key = "label", Color = "label", Text = "Integrity:" },
+                    new UiNode(UiKind.TableCell) { Key = "label", Color = "label", Text = Tx.integrity.Text },
                     new UiNode(UiKind.TableCell) { Key = "cell:integrity", Width = "120px" }.With(new UiNode(UiKind.ProgressBar)
                     {
                         Key = "integrity",
@@ -64,7 +65,7 @@ public static class NtosSupermatter
                     new UiNode(UiKind.TableCell) { Key = "cell:details" }.With(new UiNode(UiKind.Button)
                     {
                         Key = "details",
-                        Text = "Details",
+                        Text = Tx.details.Text,
                         OnClick = () => SetActiveUID(uid),
                     })));
             }
@@ -72,8 +73,8 @@ public static class NtosSupermatter
             content = new UiNode(UiKind.Section)
             {
                 Key = "detected",
-                Title = "Detected Supermatters",
-                Buttons = new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = "Refresh", OnClick = () => c.Act("PRG_refresh") },
+                Title = Tx.detected_supermatters.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = Tx.refresh.Text, OnClick = () => c.Act("PRG_refresh") },
             }.With(table);
         }
         return NtosWindow.Render(c, 700, 400, null, content);

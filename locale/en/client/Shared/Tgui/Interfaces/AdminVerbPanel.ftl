@@ -1,0 +1,12 @@
+sound-input-not-yet-supported = Sound input not yet supported
+unknown-arg-type = Unknown arg type
+categories = Categories
+search = Search...
+target = Target
+filter = Filter...
+name = Name
+job = Job
+ckey = CKey
+select-a-verb-from-the-list = Select a verb from the list.
+invoke = Invoke
+admin-verb-panel = Admin Verb Panel

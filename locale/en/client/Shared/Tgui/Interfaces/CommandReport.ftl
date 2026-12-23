@@ -1,0 +1,12 @@
+set-central-command-name = Set Central Command name
+create-command-report = Create Command Report
+set-announcement-color = Set announcement color
+set-announcement-sound = Set announcement sound
+set-report-subheader = Set report subheader
+keep-blank-to-not-include-a-subheader = Keep blank to not include a subheader
+set-report-text = Set report text
+enter-report-text-here = Enter report text here...
+announce-contents = Announce Contents
+print-report = Print Report
+printing-the-report-is-required-since-we = Printing the report is required since we aren't announcing its contents.
+submit-report = Submit Report

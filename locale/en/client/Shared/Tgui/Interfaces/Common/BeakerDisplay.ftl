@@ -1,0 +1,13 @@
+units-of = { $a1 } units of { $a2 }
+units = { $a1 }/{ $a2 } units
+no-beaker = No beaker
+n-a = N/A
+nothing = Nothing
+beaker = Beaker
+eject = Eject
+contents = Contents
+ph = pH:{ $a1 }
+units-2 = { $a1 } / { $a2 } units{" "}
+insert = Insert
+you-need-to-hold-a-container-in = You need to hold a container in your hand
+no-beaker-loaded = No beaker loaded

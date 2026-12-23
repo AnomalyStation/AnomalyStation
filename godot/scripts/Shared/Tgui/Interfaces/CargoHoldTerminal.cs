@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CargoHoldTerminal;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,22 +18,22 @@ public static class CargoHoldTerminal
         bool pad = data.Truthy("pad");
         bool sending = data.Truthy("sending");
         var buttons = new UiNode(UiKind.Fragment) { Key = "padButtons" }.With(
-            new UiNode(UiKind.Button) { Key = "recalc", Icon = "sync", Text = "Recalculate Value", Disabled = !pad, OnClick = () => c.Act("recalc") },
+            new UiNode(UiKind.Button) { Key = "recalc", Icon = "sync", Text = Tx.recalculate_value.Text, Disabled = !pad, OnClick = () => c.Act("recalc") },
             new UiNode(UiKind.Button)
             {
                 Key = "send",
                 Icon = sending ? "times" : "arrow-up",
-                Text = sending ? "Stop Sending" : "Send Goods",
+                Text = sending ? Tx.stop_sending.Text : Tx.send_goods.Text,
                 Selected = sending,
                 Disabled = !pad,
                 OnClick = () => c.Act(sending ? "stop" : "send"),
             });
         return c.Window(600, 230, null,
             new UiNode(UiKind.Section) { Key = "valueSection" }.With(new UiNode(UiKind.LabeledList) { Key = "valueList" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "value", Label = "Current Cargo Value" }.With(
-                    new UiNode(UiKind.Box) { Key = "points", Bold = true, Text = TguiFormat.JsNumber(Math.Round(points, MidpointRounding.AwayFromZero)) + " credits" }))),
-            new UiNode(UiKind.Section) { Key = "padSection", Title = "Cargo Pad", Buttons = buttons }.With(new UiNode(UiKind.LabeledList) { Key = "padList" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status", Color = pad ? "good" : "bad", Text = pad ? "Online" : "Not Found" },
-                new UiNode(UiKind.LabeledItem) { Key = "report", Label = "Cargo Report", Text = data.Str("status_report") })));
+                new UiNode(UiKind.LabeledItem) { Key = "value", Label = Tx.current_cargo_value.Text }.With(
+                    new UiNode(UiKind.Box) { Key = "points", Bold = true, Text = Loc.T(Tx.credits, TguiFormat.JsNumber(Math.Round(points, MidpointRounding.AwayFromZero))) }))),
+            new UiNode(UiKind.Section) { Key = "padSection", Title = Tx.cargo_pad.Text, Buttons = buttons }.With(new UiNode(UiKind.LabeledList) { Key = "padList" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text, Color = pad ? "good" : "bad", Text = pad ? Tx.online.Text : Tx.not_found.Text },
+                new UiNode(UiKind.LabeledItem) { Key = "report", Label = Tx.cargo_report.Text, Text = data.Str("status_report") })));
     }
 }

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BorgPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,59 +25,59 @@ public static class BorgPanel
         string active = borg.Str("active_module");
         bool cellMissing = cell.Truthy("missing");
 
-        UiNode chargeRow = new UiNode(UiKind.LabeledItem) { Key = "charge", Label = "Charge" }.With(
+        UiNode chargeRow = new UiNode(UiKind.LabeledItem) { Key = "charge", Label = Tx.charge.Text }.With(
             !cellMissing
                 ? new UiNode(UiKind.ProgressBar)
                 {
                     Key = "cell", Value = cell.Num("charge") / cell.Num("maxcharge", 1),
                     Text = TguiFormat.JsNumber(cell.Num("charge")) + " / " + TguiFormat.JsNumber(cell.Num("maxcharge")),
                 }
-                : new UiNode(UiKind.Box) { Key = "nocell", Color = "bad", Text = "No cell installed" },
+                : new UiNode(UiKind.Box) { Key = "nocell", Color = "bad", Text = Tx.no_cell_installed.Text },
             new UiNode(UiKind.Box) { Key = "break", Rule = true },
-            new UiNode(UiKind.Button) { Key = "set", Icon = "pencil-alt", Text = "Set", OnClick = () => c.Act("set_charge") },
-            new UiNode(UiKind.Button) { Key = "change", Icon = "eject", Text = "Change", OnClick = () => c.Act("change_cell") },
-            new UiNode(UiKind.Button) { Key = "remove", Icon = "trash", Color = "bad", Text = "Remove", OnClick = () => c.Act("remove_cell") });
+            new UiNode(UiKind.Button) { Key = "set", Icon = "pencil-alt", Text = Tx.set.Text, OnClick = () => c.Act("set_charge") },
+            new UiNode(UiKind.Button) { Key = "change", Icon = "eject", Text = Tx.change.Text, OnClick = () => c.Act("change_cell") },
+            new UiNode(UiKind.Button) { Key = "remove", Icon = "trash", Color = "bad", Text = Tx.remove.Text, OnClick = () => c.Act("remove_cell") });
 
-        UiNode status = new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status" }.With(
-            Toggle("emagged", borg.Truthy("emagged"), "Emagged", () => c.Act("toggle_emagged")),
-            Toggle("lockdown", borg.Truthy("lockdown"), "Locked Down", () => c.Act("toggle_lockdown")),
-            Toggle("scrambledcodes", borg.Truthy("scrambledcodes"), "Scrambled Codes", () => c.Act("toggle_scrambledcodes")));
+        UiNode status = new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text }.With(
+            Toggle("emagged", borg.Truthy("emagged"), Tx.emagged.Text, () => c.Act("toggle_emagged")),
+            Toggle("lockdown", borg.Truthy("lockdown"), Tx.locked_down.Text, () => c.Act("toggle_lockdown")),
+            Toggle("scrambledcodes", borg.Truthy("scrambledcodes"), Tx.scrambled_codes.Text, () => c.Act("toggle_scrambledcodes")));
 
-        UiNode channels = new UiNode(UiKind.LabeledItem) { Key = "channels", Label = "Radio Channels" }.With(c.Data.Arr("channels").Select(channel =>
+        UiNode channels = new UiNode(UiKind.LabeledItem) { Key = "channels", Label = Tx.radio_channels.Text }.With(c.Data.Arr("channels").Select(channel =>
         {
             string name = channel.Str("name");
             return Toggle("channel:" + name, channel.Truthy("installed"), name, () => c.Act("toggle_radio", ("channel", name)));
         }));
 
-        UiNode models = new UiNode(UiKind.LabeledItem) { Key = "models", Label = "Model" }.With(c.Data.Arr("modules").Select(module =>
+        UiNode models = new UiNode(UiKind.LabeledItem) { Key = "models", Label = Tx.model.Text }.With(c.Data.Arr("modules").Select(module =>
         {
             string type = module.Str("type");
             return Toggle("module:" + type, active == type, module.Str("name"), () => c.Act("setmodule", ("module", type)));
         }));
 
-        UiNode upgrades = new UiNode(UiKind.LabeledItem) { Key = "upgrades", Label = "Upgrades" }.With(c.Data.Arr("upgrades").Select(upgrade =>
+        UiNode upgrades = new UiNode(UiKind.LabeledItem) { Key = "upgrades", Label = Tx.upgrades.Text }.With(c.Data.Arr("upgrades").Select(upgrade =>
         {
             string type = upgrade.Str("type");
             return Toggle("upgrade:" + type, upgrade.Truthy("installed"), upgrade.Str("name"), () => c.Act("toggle_upgrade", ("upgrade", type)));
         }));
 
-        UiNode ais = new UiNode(UiKind.LabeledItem) { Key = "ais", Label = "Master AI" }.With(c.Data.Arr("ais").Select(ai =>
+        UiNode ais = new UiNode(UiKind.LabeledItem) { Key = "ais", Label = Tx.master_ai.Text }.With(c.Data.Arr("ais").Select(ai =>
         {
             string aiRef = ai.Str("ref");
             return Toggle("ai:" + aiRef, ai.Truthy("connected"), ai.Str("name"), () => c.Act("slavetoai", ("slavetoai", aiRef)));
         }));
 
         // the content scrolls in the window's own area (<Window.Content scrollable>)
-        return c.Window(700, 700, "Borg Panel",
+        return c.Window(700, 700, Tx.borg_panel.Text,
             new UiNode(UiKind.Section)
             {
                 Key = "borg", Title = borg.Str("name"),
-                Buttons = new UiNode(UiKind.Button) { Key = "rename", Icon = "pencil-alt", Text = "Rename", OnClick = () => c.Act("rename") },
+                Buttons = new UiNode(UiKind.Button) { Key = "rename", Icon = "pencil-alt", Text = Tx.rename.Text, OnClick = () => c.Act("rename") },
             }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(status, chargeRow, channels, models, upgrades, ais)),
             new UiNode(UiKind.Section)
             {
-                Key = "laws", Title = "Laws",
-                Buttons = Toggle("lawsync", borg.Truthy("lawupdate"), "Lawsync", () => c.Act("toggle_lawupdate")),
+                Key = "laws", Title = Tx.laws.Text,
+                Buttons = Toggle("lawsync", borg.Truthy("lawupdate"), Tx.lawsync.Text, () => c.Act("toggle_lawupdate")),
             }.With(c.Data.Arr("laws").Select((law, i) => new UiNode(UiKind.Box) { Key = "law:" + i, Text = law.AsStr() })));
     }
 }

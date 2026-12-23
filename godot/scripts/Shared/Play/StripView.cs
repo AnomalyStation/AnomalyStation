@@ -2,6 +2,7 @@ using System.Linq;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Client.Shared.Tgui.Interfaces;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_StripView;
 
 namespace Anomaly.Client.Shared;
 
@@ -45,7 +46,7 @@ public sealed record StripSlot(string Key, StripLook Look, bool Inaccessible, st
     public string Tooltip => Look switch
     {
         StripLook.Item => Name,
-        StripLook.Blocked or StripLook.Hidden => "obscured " + (StripMenu.DisplayName(Key) ?? Key),
+        StripLook.Blocked or StripLook.Hidden => Loc.T(Tx.obscured, StripMenu.DisplayName(Key) ?? Key),
         _ => StripMenu.DisplayName(Key) ?? Key,
     };
 }
@@ -70,7 +71,7 @@ public sealed class StripModel
     public bool Interactive { get; }
 
     /// <summary>The panel's title.</summary>
-    public string Title => "Stripping: " + Name;
+    public string Title => Loc.T(Tx.stripping, Name);
 
     /// <summary>The slot of <see cref="StripView.Keys"/>' index <paramref name="index"/>; null where tg's window shows none.</summary>
     public StripSlot At(int index) => index >= 0 && index < _slots.Length ? _slots[index] : null;

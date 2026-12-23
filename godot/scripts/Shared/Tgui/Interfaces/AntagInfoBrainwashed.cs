@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoBrainwashed;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,14 +23,14 @@ public static class AntagInfoBrainwashed
                 new UiNode(UiKind.Icon) { Key = "flushed", Icon = "flushed", Color = "#3f1945", Size = 16, Backdrop = true, AnchorX = 0.26, AnchorY = 0.42 },
                 new UiNode(UiKind.Section) { Key = "section", Fill = true }.With(
                     new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true, TextAlign = "center" }.With(
-                        new UiNode(UiKind.StackItem) { Key = "wingdings_top", Text = "Hey, no! Stop translating this!" },
-                        new UiNode(UiKind.StackItem) { Key = "reels", FontSize = "20px", Text = "Your mind reels..." },
-                        new UiNode(UiKind.StackItem) { Key = "focusing", FontSize = "20px", Text = "It is focusing on a single purpose..." },
+                        new UiNode(UiKind.StackItem) { Key = "wingdings_top", Text = Tx.hey_no_stop_translating_this.Text },
+                        new UiNode(UiKind.StackItem) { Key = "reels", FontSize = "20px", Text = Tx.your_mind_reels.Text },
+                        new UiNode(UiKind.StackItem) { Key = "focusing", FontSize = "20px", Text = Tx.it_is_focusing_on_a_single_purpose.Text },
                         // tg: AntagInfoBrainwashed.tsx:34  <ObjectivePrintout fill objectives={data.objectives} objectiveFollowup={...} />
                         new UiNode(UiKind.StackItem) { Key = "printout", Grow = 1 }.With(
                             Objectives.ObjectivePrintout(objectives, fill: true,
-                                objectiveFollowup: new UiNode(UiKind.Box) { Key = "followup", Bold = true, Color = "red", Text = "This Directive must be followed." })),
-                        new UiNode(UiKind.StackItem) { Key = "follow", FontSize = "20px", Color = "#61e4b9", Text = "Follow the directives at any cost!" },
-                        new UiNode(UiKind.StackItem) { Key = "wingdings_bottom", Text = "You ruined my cool font effect." }))));
+                                objectiveFollowup: new UiNode(UiKind.Box) { Key = "followup", Bold = true, Color = "red", Text = Tx.this_directive_must_be_followed.Text })),
+                        new UiNode(UiKind.StackItem) { Key = "follow", FontSize = "20px", Color = "#61e4b9", Text = Tx.follow_the_directives_at_any_cost.Text },
+                        new UiNode(UiKind.StackItem) { Key = "wingdings_bottom", Text = Tx.you_ruined_my_cool_font_effect.Text }))));
     }
 }

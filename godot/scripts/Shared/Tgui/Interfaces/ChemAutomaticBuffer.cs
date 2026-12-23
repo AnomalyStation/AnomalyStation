@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemAutomaticBuffer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,7 +17,7 @@ public static class ChemAutomaticBuffer
         // tg: ChemAutomaticBuffer.tsx:14  <Window width={250} height={120}>
         return c.Window(250, 120, null,
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Threshold" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.threshold.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "threshold",
@@ -27,8 +28,8 @@ public static class ChemAutomaticBuffer
                         OnChange = value => c.Act("set_threshold", ("threshold", value)),
                     }),
                 // tg: {connections || 'N/A'}
-                new UiNode(UiKind.LabeledItem) { Label = "Connections", Text = connections != 0 ? TguiFormat.JsNumber(connections) : "N/A" },
-                new UiNode(UiKind.LabeledItem) { Label = "Sync" }.With(
-                    new UiNode(UiKind.Button) { Key = "sync", Text = "Sync Values", OnClick = () => c.Act("sync") })));
+                new UiNode(UiKind.LabeledItem) { Label = Tx.connections.Text, Text = connections != 0 ? TguiFormat.JsNumber(connections) : Tx.n_a.Text },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.sync.Text }.With(
+                    new UiNode(UiKind.Button) { Key = "sync", Text = Tx.sync_values.Text, OnClick = () => c.Act("sync") })));
     }
 }

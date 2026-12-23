@@ -1,0 +1,16 @@
+chamber-selection = Chamber Selection
+chamber-reading = Chamber Reading
+reconnect = Reconnect
+no-sensors-detected = No Sensors Detected!
+chamber-controls = Chamber Controls
+input-injector = Input Injector
+injecting = Injecting
+off = Off
+input-rate = Input Rate
+l-s = L/s
+no-input-device-detected = No Input Device Detected!
+output-regulator = Output Regulator
+open = Open
+closed = Closed
+output-pressure = Output Pressure
+no-output-device-detected = No Output Device Detected !

@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Orbit;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,7 +48,7 @@ public static class Orbit
     private const double HealthGood = 69, HealthAverage = 19, HealthBad = 0, HealthCrit = -30, HealthDead = -100, HealthRuined = -200;
 
     // tg: constants.ts:87 VIEWMODE (Health: 'heart', Orbiters: 'ghost', Department: 'id-badge')
-    public static readonly (string Title, string Icon)[] ViewModes = { ("Health", "heart"), ("Orbiters", "ghost"), ("Department", "id-badge") };
+    public static readonly (string Title, string Icon)[] ViewModes = { (Tx.health.Text, "heart"), (Tx.orbiters.Text, "ghost"), (Tx.department.Text, "id-badge") };
 
     public const string ViewHealth = "heart", ViewOrbiters = "ghost", ViewDepartment = "id-badge";
 
@@ -64,7 +65,7 @@ public static class Orbit
                     new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(Content(c)))));
         if (bladeOpen)
             main.With(new UiNode(UiKind.StackItem) { Key = "blade" }.With(Blade(c)));
-        return c.Window(dynamicWidth, 550, "Orbit", main);
+        return c.Window(dynamicWidth, 550, Tx.orbit.Text, main);
     }
 
     /// <summary>Every observable of the payload (OrbitSearchBar's list, in its order).</summary>
@@ -99,7 +100,7 @@ public static class Orbit
                 Fluid = true,
                 OnEnter = OrbitMostRelevant,
                 OnInput = v => c.SetState("searchQuery", v),
-                Tooltip = "Search...",
+                Tooltip = Tx.search.Text,
                 TextValue = searchQuery,
             }),
             new UiNode(UiKind.Divider) { Key = "divider" },
@@ -108,7 +109,7 @@ public static class Orbit
                 Color = "transparent",
                 Icon = viewMode,
                 OnClick = () => c.SetState("viewMode", NextViewMode(viewMode)),
-                Tooltip = "Color scheme: " + viewModeTitle,
+                Tooltip = Loc.T(Tx.color_scheme, viewModeTitle),
             }));
         if (c.Data.Truthy("can_observe"))
         {
@@ -117,7 +118,7 @@ public static class Orbit
                 Color = autoObserve ? "good" : "transparent",
                 Icon = autoObserve ? "toggle-on" : "toggle-off",
                 OnClick = () => c.SetState("autoObserve", !autoObserve),
-                Tooltip = "Toggle Auto-Observe. When active, you'll see the UI / full inventory of whoever you're orbiting. Neat!",
+                Tooltip = Tx.toggle_auto_observe_when_active_youll_se.Text,
             }));
         }
         row.With(
@@ -126,7 +127,7 @@ public static class Orbit
                 Color = "transparent",
                 Icon = "sync-alt",
                 OnClick = () => c.Act("refresh"),
-                Tooltip = "Refresh",
+                Tooltip = Tx.refresh.Text,
             }),
             new UiNode(UiKind.StackItem) { Key = "realname" }.With(new UiNode(UiKind.Button)
             {
@@ -134,7 +135,7 @@ public static class Orbit
                 Icon = "passport",
                 OnClick = () => c.SetState("realNameDisplay", !realNameDisplay),
                 Selected = realNameDisplay,
-                Tooltip = "Toggle real name display. When active, you'll see real names instead of disguises in orbit menu.",
+                Tooltip = Tx.toggle_real_name_display_when_active_you.Text,
             }),
             new UiNode(UiKind.StackItem) { Key = "blade" }.With(new UiNode(UiKind.Button)
             {
@@ -142,7 +143,7 @@ public static class Orbit
                 Icon = "sliders-h",
                 OnClick = () => c.SetState("bladeOpen", !bladeOpen),
                 Selected = bladeOpen,
-                Tooltip = "Toggle settings blade",
+                Tooltip = Tx.toggle_settings_blade.Text,
             }));
         return new UiNode(UiKind.Section) { Key = "searchbar" }.With(row);
     }
@@ -169,7 +170,7 @@ public static class Orbit
             {
                 Key = "crit:" + @ref,
                 Color = "purple",
-                Tooltip = "Click to orbit",
+                Tooltip = Tx.click_to_orbit.Text,
                 OnClick = () => c.Act("orbit", ("ref", @ref)),
             }.With(new UiNode(UiKind.Table).With(new UiNode(UiKind.TableRow).With(
                 new UiNode(UiKind.TableCell) { Key = "name", Text = TguiFormat.ToTitleCase(crit.Str("full_name")) },
@@ -181,12 +182,12 @@ public static class Orbit
 
         (string Color, string Key, string Title)[] sections =
         {
-            ("purple", "deadchat_controlled", "Deadchat Controlled"),
-            ("blue", "alive", "Alive"),
-            (null, "dead", "Dead"),
-            (null, "ghosts", "Ghosts"),
-            (null, "misc", "Misc"),
-            (null, "npcs", "NPCs"),
+            ("purple", "deadchat_controlled", Tx.deadchat_controlled.Text),
+            ("blue", "alive", Tx.alive.Text),
+            (null, "dead", Tx.dead.Text),
+            (null, "ghosts", Tx.ghosts.Text),
+            (null, "misc", Tx.misc.Text),
+            (null, "npcs", Tx.npcs.Text),
         };
         foreach ((string color, string key, string title) in sections)
             stack.With(Collapsible(c, color, c.Data.Arr(key), title));
@@ -291,11 +292,11 @@ public static class Orbit
         string fullName = item.Str("full_name", null);
         UiValue health = item.Get("health");
         string antag = item.Str("antag", null);
-        string displayHealth = health is { Kind: UiValueKind.Number } && health.Number != 0 && health.Number >= 0 ? TguiFormat.JsNumber(health.Number) + "%" : "Critical";
+        string displayHealth = health is { Kind: UiValueKind.Number } && health.Number != 0 && health.Number >= 0 ? TguiFormat.JsNumber(health.Number) + "%" : Tx.critical.Text;
         bool showAFK = item.Get("client") != null && !item.Truthy("client");
         string displayJob = realNameDisplay ? item.Str("mind_job", null) : item.Str("job", null);
 
-        var rows = new List<string> { "Last Known Data" };
+        var rows = new List<string> { Tx.last_known_data.Text };
         if (!string.IsNullOrEmpty(extra))
         {
             string[] extraInfo = extra.Split(':');
@@ -313,7 +314,7 @@ public static class Orbit
                 rows.Add("Health: " + displayHealth);
         }
         if (showAFK)
-            rows.Add("Status: Away");
+            rows.Add(Tx.status_away.Text);
         return string.Join("\n", rows);
     }
 
@@ -339,17 +340,17 @@ public static class Orbit
         var stack = new UiNode(UiKind.Stack) { Vertical = true, Width = "244px" }.With(
             new UiNode(UiKind.StackItem) { Key = "settings" }.With(new UiNode(UiKind.Section)
             {
-                Title = "Orbit Settings",
+                Title = Tx.orbit_settings.Text,
                 Color = "label",
                 Buttons = new UiNode(UiKind.Button) { Color = "bad", Icon = "times", OnClick = () => c.SetState("bladeOpen", false) },
             }.With(new UiNode(UiKind.Box)
             {
                 Wrap = true,
-                Text = "Keep in mind: Orbit does not update automatically. You will need to click the \"Refresh\" button to see the latest data.",
+                Text = Tx.keep_in_mind_orbit_does_not_update.Text,
             })),
-            new UiNode(UiKind.StackItem) { Key = "viewmode" }.With(new UiNode(UiKind.Section) { Title = "View Mode" }.With(
+            new UiNode(UiKind.StackItem) { Key = "viewmode" }.With(new UiNode(UiKind.Section) { Title = Tx.view_mode.Text }.With(
                 new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-                    new[] { new UiNode(UiKind.StackItem) { Key = "hint", Color = "label" }.With(new UiNode(UiKind.Box) { Wrap = true, Color = "label", Text = "Change the color and sorting scheme of observable items." }) }
+                    new[] { new UiNode(UiKind.StackItem) { Key = "hint", Color = "label" }.With(new UiNode(UiKind.Box) { Wrap = true, Color = "label", Text = Tx.change_the_color_and_sorting_scheme_of.Text }) }
                     .Concat(ViewModes.Select(v => new UiNode(UiKind.Button)
                     {
                         Key = "mode:" + v.Title,
@@ -363,13 +364,13 @@ public static class Orbit
                     }))))),
             new UiNode(UiKind.StackItem) { Key = "realname" }.With(new UiNode(UiKind.Section)
             {
-                Title = "Real Name Display",
+                Title = Tx.real_name_display.Text,
                 Color = "label",
                 Buttons = new UiNode(UiKind.Button) { Color = "transparent", Icon = "passport", Selected = realNameDisplay, OnClick = () => c.SetState("realNameDisplay", !realNameDisplay) },
             }.With(new UiNode(UiKind.Box)
             {
                 Wrap = true,
-                Text = "Real Name mode will display actual character names and their roundstart jobs insteas of being based on their worn ID. If the person lacks a roundstart job, it will still display their ID job icon.",
+                Text = Tx.real_name_mode_will_display_actual_chara.Text,
             })));
         if (orbiting != null && !orbiting.IsNull)
             stack.With(new UiNode(UiKind.StackItem) { Key = "info" }.With(OrbitInfo(orbiting)));
@@ -386,7 +387,7 @@ public static class Orbit
 
         var title = new UiNode(UiKind.Stack).With(new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Box) { Text = TguiFormat.ToTitleCase(GetDisplayName(fullName, name)) }));
         if (showAFK)
-            title.With(new UiNode(UiKind.StackItem) { Key = "afk" }.With(new UiNode(UiKind.Icon) { Color = "grey", Icon = "bed", Tooltip = "Away from keyboard" }));
+            title.With(new UiNode(UiKind.StackItem) { Key = "afk" }.With(new UiNode(UiKind.Icon) { Color = "grey", Icon = "bed", Tooltip = Tx.away_from_keyboard.Text }));
         var stack = new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(new UiNode(UiKind.StackItem) { Key = "title" }.With(title));
         if (!string.IsNullOrEmpty(job))
         {
@@ -399,7 +400,7 @@ public static class Orbit
         }
         if (health != null)
             stack.With(new UiNode(UiKind.StackItem) { Key = "health" }.With(HealthDisplay(health.AsNum())));
-        return new UiNode(UiKind.Section) { Title = "Orbiting" }.With(stack);
+        return new UiNode(UiKind.Section) { Title = Tx.orbiting.Text }.With(stack);
     }
 
     // tg: OrbitBlade.tsx:162
@@ -409,22 +410,22 @@ public static class Orbit
         string howDead = null;
         if (health <= HealthRuined)
         {
-            howDead = "Very Dead: " + TguiFormat.JsNumber(health);
+            howDead = Loc.T(Tx.very_dead, TguiFormat.JsNumber(health));
             icon = "skull";
         }
         else if (health <= HealthDead)
         {
-            howDead = "Dead: " + TguiFormat.JsNumber(health);
+            howDead = Loc.T(Tx.dead_2, TguiFormat.JsNumber(health));
             icon = "heart-broken";
         }
         else if (health <= HealthCrit)
         {
-            howDead = "Health critical: " + TguiFormat.JsNumber(health);
+            howDead = Loc.T(Tx.health_critical, TguiFormat.JsNumber(health));
             icon = "tired";
         }
         else if (health <= HealthBad)
         {
-            howDead = "Bad: " + TguiFormat.JsNumber(health);
+            howDead = Loc.T(Tx.bad, TguiFormat.JsNumber(health));
             icon = "heartbeat";
         }
 

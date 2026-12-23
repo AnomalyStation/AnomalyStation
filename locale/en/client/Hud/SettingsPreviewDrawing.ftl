@@ -1,0 +1,11 @@
+map = Map
+status = Status
+chat = Chat
+say-type-here = Say ▾    Type here
+medical = Medical
+supplies-are-ready = {" "}· Supplies are ready.
+engineering = Engineering
+power-is-stable = {" "}· Power is stable.
+you-wave = You wave.
+chat-2 = {" "} Chat
+map-unavailable = Map unavailable

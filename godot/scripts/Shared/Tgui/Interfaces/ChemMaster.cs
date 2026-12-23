@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemMaster;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,7 +48,7 @@ public static class ChemMaster
         // tg: ChemMaster.tsx:124  Beaker
         UiNode beakerButtons = hasBeaker
             ? new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = TguiFormat.JsNumber(beaker.Num("currentVolume")) + " / " + TguiFormat.JsNumber(beaker.Num("maxVolume")) + " units " },
+                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = Loc.T(Tx.units, TguiFormat.JsNumber(beaker.Num("currentVolume")), TguiFormat.JsNumber(beaker.Num("maxVolume"))) },
                 new UiNode(UiKind.NumberInput)
                 {
                     Key = "custom",
@@ -60,40 +61,40 @@ public static class ChemMaster
                     MaxValue = beaker.Num("maxVolume"),
                     OnChange = value => c.Act("setCustomTransfer", ("target", value)),
                 },
-                new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = "Eject", OnClick = () => c.Act("eject") })
+                new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = Tx.eject.Text, OnClick = () => c.Act("eject") })
             : new UiNode(UiKind.Button)
             {
                 Key = "insert",
                 Icon = "eject",
-                Tooltip = !data.Truthy("hasBeakerInHand") ? "You need to hold a container in your hand" : null,
-                Text = "Insert",
+                Tooltip = !data.Truthy("hasBeakerInHand") ? Tx.you_need_to_hold_a_container_in.Text : null,
+                Text = Tx.insert.Text,
                 OnClick = () => c.Act("insert"),
             };
         UiNode beakerBody = !hasBeaker
-            ? new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = "No beaker loaded." }
+            ? new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = Tx.no_beaker_loaded.Text }
             : beaker.Num("currentVolume") == 0
-                ? new UiNode(UiKind.Box) { Key = "empty", Color = "label", Text = "Beaker is empty." }
+                ? new UiNode(UiKind.Box) { Key = "empty", Color = "label", Text = Tx.beaker_is_empty.Text }
                 : new UiNode(UiKind.Table) { Key = "contents" }.With(beaker.Arr("contents").Select(chemical => ReagentEntry(c, chemical, "buffer")).ToArray());
-        UiNode beakerSection = new UiNode(UiKind.Section) { Key = "beaker", Title = "Beaker", Buttons = beakerButtons }.With(beakerBody);
+        UiNode beakerSection = new UiNode(UiKind.Section) { Key = "beaker", Title = Tx.beaker.Text, Buttons = beakerButtons }.With(beakerBody);
 
         // tg: ChemMaster.tsx:189  Buffer
         bool isTransfering = data.Truthy("isTransfering");
         UiNode bufferSection = new UiNode(UiKind.Section)
         {
             Key = "buffer",
-            Title = "Buffer",
+            Title = Tx.buffer.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = TguiFormat.JsNumber(buffer?.Num("currentVolume") ?? 0) + " / " + TguiFormat.JsNumber(buffer?.Num("maxVolume") ?? 0) + " units" },
+                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = Loc.T(Tx.units_2, TguiFormat.JsNumber(buffer?.Num("currentVolume") ?? 0), TguiFormat.JsNumber(buffer?.Num("maxVolume") ?? 0)) },
                 new UiNode(UiKind.Button)
                 {
                     Key = "mode",
                     Color = isTransfering ? "good" : "bad",
                     Icon = isTransfering ? "exchange-alt" : "trash",
-                    Text = isTransfering ? "Moving reagents" : "Destroying reagents",
+                    Text = isTransfering ? Tx.moving_reagents.Text : Tx.destroying_reagents.Text,
                     OnClick = () => c.Act("toggleTransferMode"),
                 }),
         }.With(bufferContents.Count == 0
-            ? new UiNode(UiKind.Box) { Key = "empty", Color = "label", Text = "Buffer is empty." }
+            ? new UiNode(UiKind.Box) { Key = "empty", Color = "label", Text = Tx.buffer_is_empty.Text }
             : new UiNode(UiKind.Table) { Key = "contents" }.With(bufferContents.Select(chemical => ReagentEntry(c, chemical, "beaker")).ToArray()));
 
         UiNode root = new UiNode(UiKind.Box) { Key = "content" }.With(beakerSection, bufferSection);
@@ -106,7 +107,7 @@ public static class ChemMaster
             {
                 double each = Math.Round(Math.Min(data.Num("selectedContainerVolume"), (buffer?.Num("currentVolume") ?? 0) / itemCount) * 100) / 100;
                 packagingButtons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "suggest", Checkbox = showPreferredContainer, Text = "Suggest", OnClick = () => c.SetState("showPreferredContainer", !showPreferredContainer) },
+                    new UiNode(UiKind.Button) { Key = "suggest", Checkbox = showPreferredContainer, Text = Tx.suggest.Text, OnClick = () => c.SetState("showPreferredContainer", !showPreferredContainer) },
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "count",
@@ -129,10 +130,10 @@ public static class ChemMaster
                             OnChange = value => c.Act("setPillDuration", ("duration", value)),
                         }
                         : null,
-                    new UiNode(UiKind.Box) { Key = "each", Text = " " + TguiFormat.JsNumber(each) + " u. each " },
-                    new UiNode(UiKind.Button) { Key = "print", Icon = "flask", Text = "Print", OnClick = () => c.Act("create", ("itemCount", itemCount)) });
+                    new UiNode(UiKind.Box) { Key = "each", Text = Loc.T(Tx.u_each, TguiFormat.JsNumber(each)) },
+                    new UiNode(UiKind.Button) { Key = "print", Icon = "flask", Text = Tx.print.Text, OnClick = () => c.Act("create", ("itemCount", itemCount)) });
             }
-            UiNode packaging = new UiNode(UiKind.Section) { Key = "packaging", Title = "Packaging", Buttons = packagingButtons };
+            UiNode packaging = new UiNode(UiKind.Section) { Key = "packaging", Title = Tx.packaging.Text, Buttons = packagingButtons };
             foreach (UiValue category in data.Arr("categories"))
             {
                 UiNode group = new UiNode(UiKind.Box) { Key = "cat:" + category.Str("name") }.With(GroupTitle(category.Str("name")));
@@ -150,8 +151,8 @@ public static class ChemMaster
             root.With(new UiNode(UiKind.Section)
             {
                 Key = "printing",
-                Title = "Printing",
-                Buttons = new UiNode(UiKind.Button) { Key = "stop", Color = "bad", Icon = "times", Text = "Stop", OnClick = () => c.Act("stopPrinting") },
+                Title = Tx.printing.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "stop", Color = "bad", Icon = "times", Text = Tx.stop.Text, OnClick = () => c.Act("stopPrinting") },
             }.With(new UiNode(UiKind.ProgressBar)
             {
                 Key = "progress",
@@ -159,7 +160,7 @@ public static class ChemMaster
                 MinValue = 0,
                 MaxValue = total,
                 Color = "good",
-                Text = "Printing " + TguiFormat.JsNumber(progress) + " out of " + TguiFormat.JsNumber(total),
+                Text = Loc.T(Tx.printing_out_of, TguiFormat.JsNumber(progress), TguiFormat.JsNumber(total)),
             }));
         }
         return root;
@@ -185,9 +186,9 @@ public static class ChemMaster
                 Transfer("5", "5", 5),
                 Transfer("10", "10", 10),
                 Transfer("custom", TguiFormat.JsNumber(custom), custom),
-                Transfer("all", "All", 1000),
-                new UiNode(UiKind.Button) { Key = "ask", Icon = "ellipsis-h", Tooltip = "Custom amount", Disabled = isPrinting, OnClick = () => c.Act("transfer", ("reagentRef", reference), ("amount", -1), ("target", transferTo)) },
-                new UiNode(UiKind.Button) { Key = "analyze", Icon = "question", Tooltip = "Analyze", OnClick = () => c.SetState("analyzedReagent", reference) }));
+                Transfer("all", Tx.all.Text, 1000),
+                new UiNode(UiKind.Button) { Key = "ask", Icon = "ellipsis-h", Tooltip = Tx.custom_amount.Text, Disabled = isPrinting, OnClick = () => c.Act("transfer", ("reagentRef", reference), ("amount", -1), ("target", transferTo)) },
+                new UiNode(UiKind.Button) { Key = "analyze", Icon = "question", Tooltip = Tx.analyze.Text, OnClick = () => c.SetState("analyzedReagent", reference) }));
     }
 
     // tg: ChemMaster.tsx:440  ContainerButton
@@ -221,18 +222,18 @@ public static class ChemMaster
         return new UiNode(UiKind.Section)
         {
             Key = "analysis",
-            Title = "Analysis Results",
-            Buttons = new UiNode(UiKind.Button) { Key = "back", Icon = "arrow-left", Text = "Back", OnClick = onExit },
+            Title = Tx.analysis_results.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "back", Icon = "arrow-left", Text = Tx.back.Text, OnClick = onExit },
         }.With(new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Label = "Name", Text = analysisData.Str("name") },
-            new UiNode(UiKind.LabeledItem) { Label = "Purity" }.With(new UiNode(UiKind.Box) { Color = purityLevel, Text = TguiFormat.Capitalize(purityLevel) }),
+            new UiNode(UiKind.LabeledItem) { Label = Tx.name.Text, Text = analysisData.Str("name") },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.purity.Text }.With(new UiNode(UiKind.Box) { Color = purityLevel, Text = TguiFormat.Capitalize(purityLevel) }),
             new UiNode(UiKind.LabeledItem) { Label = "pH", Text = TguiFormat.JsNumber(analysisData.Num("pH")) },
-            new UiNode(UiKind.LabeledItem) { Label = "Color" }.With(new UiNode(UiKind.ColorBox) { Color = color }, new UiNode(UiKind.Box) { Text = " " + color }),
-            new UiNode(UiKind.LabeledItem) { Label = "Description", Text = analysisData.Str("description") },
-            new UiNode(UiKind.LabeledItem) { Label = "Metabolization Rate", Text = TguiFormat.JsNumber(analysisData.Num("metaRate")) + " units/second" },
-            new UiNode(UiKind.LabeledItem) { Label = "Overdose Threshold", Text = overdose > 0 ? TguiFormat.JsNumber(overdose) + " units" : "N/A" },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.color.Text }.With(new UiNode(UiKind.ColorBox) { Color = color }, new UiNode(UiKind.Box) { Text = " " + color }),
+            new UiNode(UiKind.LabeledItem) { Label = Tx.description.Text, Text = analysisData.Str("description") },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.metabolization_rate.Text, Text = Loc.T(Tx.units_second, TguiFormat.JsNumber(analysisData.Num("metaRate"))) },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.overdose_threshold.Text, Text = overdose > 0 ? Loc.T(Tx.units_3, TguiFormat.JsNumber(overdose)) : Tx.n_a.Text },
             // tg: :536  addictionTypes.toString(): JS joins an array with commas
-            new UiNode(UiKind.LabeledItem) { Label = "Addiction Types", Text = addictionTypes.Count > 0 ? string.Join(",", addictionTypes.Select(a => a.AsStr())) : "N/A" }));
+            new UiNode(UiKind.LabeledItem) { Label = Tx.addiction_types.Text, Text = addictionTypes.Count > 0 ? string.Join(",", addictionTypes.Select(a => a.AsStr())) : Tx.n_a.Text }));
     }
 
     // tg: ChemMaster.tsx:543  GroupTitle

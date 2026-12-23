@@ -5,6 +5,7 @@ using Anomaly.Client.Shared.Maptext;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
 using Godot;
+using Tx = Anomaly.Client.Texts.client_Hud_CameraScreen;
 
 namespace Anomaly.Client.Hud;
 
@@ -210,15 +211,15 @@ internal sealed class CameraScreen
             pad.AddChild(button);
         }
         Gap();
-        Arrow("chevron-up", "Tilt up", 0, 1);
+        Arrow("chevron-up", Tx.tilt_up.Text, 0, 1);
         Gap();
-        Arrow("chevron-left", "Turn left", -1, 0);
-        Button centre = Key("crosshairs", "Centre the camera", false);
+        Arrow("chevron-left", Tx.turn_left.Text, -1, 0);
+        Button centre = Key("crosshairs", Tx.centre_the_camera.Text, false);
         centre.Pressed += () => _look?.Centre();
         pad.AddChild(centre);
-        Arrow("chevron-right", "Turn right", 1, 0);
+        Arrow("chevron-right", Tx.turn_right.Text, 1, 0);
         Gap();
-        Arrow("chevron-down", "Tilt down", 0, -1);
+        Arrow("chevron-down", Tx.tilt_down.Text, 0, -1);
         Gap();
         _panel.AddThemeConstantOverride("separation", 6);
         _panel.AddChild(new VBoxContainer { Alignment = BoxContainer.AlignmentMode.End, MouseFilter = Control.MouseFilterEnum.Ignore });
@@ -237,9 +238,9 @@ internal sealed class CameraScreen
         _lock?.QueueFree();
         _night?.QueueFree();
         bool locked = _look?.Locked == true;
-        _night = Key("moon", "Night vision", _look?.Night.On == true);
+        _night = Key("moon", Tx.night_vision.Text, _look?.Night.On == true);
         _night.Pressed += () => { _look?.Night.Toggle(); Mark(); };
-        _lock = Key(locked ? "lock" : "lock-open", locked ? "Let the camera sweep again" : "Lock the camera where it looks", locked);
+        _lock = Key(locked ? "lock" : "lock-open", locked ? Tx.let_the_camera_sweep_again.Text : Tx.lock_the_camera_where_it_looks.Text, locked);
         _lock.Pressed += () => { _look?.ToggleLock(); Mark(); };
         column.AddChild(_night);
         column.AddChild(_lock);

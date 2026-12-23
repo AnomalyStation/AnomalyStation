@@ -7,6 +7,7 @@ using Godot;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Guidebook;
+using Tx = Anomaly.Client.Texts.client_Hud_GuidebookWindow;
 
 namespace Anomaly.Client.Hud;
 
@@ -88,7 +89,7 @@ public partial class GuidebookWindow : PanelContainer
         var column = new VBoxContainer();
         column.AddThemeConstantOverride("separation", 0);
         AddChild(column);
-        column.AddChild(_titleBar = chrome.TitleBar("Guidebook", Close));
+        column.AddChild(_titleBar = chrome.TitleBar(Tx.guidebook.Text, Close));
 
         _bar = new PanelContainer();
         var barRow = new HBoxContainer();
@@ -96,11 +97,11 @@ public partial class GuidebookWindow : PanelContainer
         _bar.AddChild(barRow);
         _crumbs = new Label { SizeFlagsHorizontal = SizeFlags.ExpandFill, ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
         barRow.AddChild(_crumbs);
-        _back = SmallButton("← Back", GoBack);
+        _back = SmallButton(Tx.back.Text, GoBack);
         barRow.AddChild(_back);
-        _forward = SmallButton("Forward →", GoForward);
+        _forward = SmallButton(Tx.forward.Text, GoForward);
         barRow.AddChild(_forward);
-        _searchButton = SmallButton("Search  Ctrl K", () => OpenPalette(""));
+        _searchButton = SmallButton(Tx.search_ctrl_k.Text, () => OpenPalette(""));
         barRow.AddChild(_searchButton);
         column.AddChild(_bar);
 
@@ -111,7 +112,7 @@ public partial class GuidebookWindow : PanelContainer
         _side = new PanelContainer { CustomMinimumSize = new Vector2(SideWidth, 0) };
         var sideColumn = new VBoxContainer();
         _side.AddChild(sideColumn);
-        _searchBox = new Button { Text = "Search the guidebook    Ctrl K", Alignment = HorizontalAlignment.Left,
+        _searchBox = new Button { Text = Tx.search_the_guidebook_ctrl_k.Text, Alignment = HorizontalAlignment.Left,
             AutowrapMode = TextServer.AutowrapMode.WordSmart, FocusMode = FocusModeEnum.None, MouseDefaultCursorShape = CursorShape.Ibeam };
         _searchBox.Pressed += () => OpenPalette("");
         sideColumn.AddChild(_searchBox);
@@ -205,7 +206,7 @@ public partial class GuidebookWindow : PanelContainer
         List<GuidebookSetting> settings = _settings?.Invoke() ?? new();
         string maps = GuidebookGenerated.FindMapsFolder(DataPaths.Find("maps"), ProjectSettings.GlobalizePath("res://"), OS.GetExecutablePath(), System.IO.Directory.GetCurrentDirectory());
         if (_data == null)
-            _body.Text = "Loading the guidebook…";
+            _body.Text = Tx.loading_the_guidebook.Text;
         _wiki.StartLoading(keys, preset, settings, maps);
         UpdateWikiPanel();
     }
@@ -230,7 +231,7 @@ public partial class GuidebookWindow : PanelContainer
         {
             _loadError = e.Message;
             GD.PrintErr($"[anomaly] guidebook: could not load {_wiki.Folder}: {_loadError}");
-            _body.Text = "The guidebook could not be loaded: " + GuidebookData.Escape(_loadError);
+            _body.Text = Loc.T(Tx.the_guidebook_could_not_be_loaded, GuidebookData.Escape(_loadError));
             UpdateWikiPanel();
             return;
         }
@@ -353,7 +354,7 @@ public partial class GuidebookWindow : PanelContainer
         bool own = GuidebookGenerated.IsGenerated(info);
         _pageTitle.Text = info.Title;
         _shownTitle = own ? null : info.Title;
-        _meta.Text = own ? info.Group + "  ·  the game's own page, made from its data" : info.Group + (string.IsNullOrEmpty(info.Modified) ? "" : "  ·  last edited on the wiki " + info.Modified);
+        _meta.Text = own ? Loc.T(Tx.the_games_own_page_made_from_its, info.Group) : info.Group + (string.IsNullOrEmpty(info.Modified) ? "" : "  ·  last edited on the wiki " + info.Modified);
         _crumbs.Text = info.Group + "  ›  " + info.Title;
         _foot.Text = page.Foot ?? "";
         _back.Disabled = !_nav.CanGoBack;
@@ -368,7 +369,7 @@ public partial class GuidebookWindow : PanelContainer
             _toc.RemoveChild(child);
             child.QueueFree();
         }
-        var tocTitle = new Label { Text = "ON THIS PAGE" };
+        var tocTitle = new Label { Text = Tx.on_this_page.Text };
         tocTitle.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         tocTitle.AddThemeFontSizeOverride("font_size", 11);
         tocTitle.AddThemeColorOverride("font_color", _look.Dim);
@@ -460,7 +461,7 @@ public partial class GuidebookWindow : PanelContainer
             _body.AppendText(Block(2 * s + 1));
         }
         if (page.Sections.Count == 0)
-            _body.AddText("This page is empty on the wiki.");
+            _body.AddText(Tx.this_page_is_empty_on_the_wiki.Text);
     }
 
     private void ScrollToSection(int section)
@@ -559,13 +560,13 @@ public partial class GuidebookWindow : PanelContainer
         var column = new VBoxContainer();
         _paletteBox.AddChild(column);
         var input = new HBoxContainer();
-        _query = new LineEdit { PlaceholderText = "Search pages, sections and text…", SizeFlagsHorizontal = SizeFlags.ExpandFill, Flat = true, CaretBlink = true, MaxLength = 200 };
+        _query = new LineEdit { PlaceholderText = Tx.search_pages_sections_and_text.Text, SizeFlagsHorizontal = SizeFlags.ExpandFill, Flat = true, CaretBlink = true, MaxLength = 200 };
         _query.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         _query.AddThemeFontSizeOverride("font_size", 18);
         _query.TextChanged += _ => RequestSearch(false);
         _query.GuiInput += OnQueryKey;
         input.AddChild(_query);
-        input.AddChild(Small("Esc"));
+        input.AddChild(Small(Tx.esc.Text));
         column.AddChild(input);
         _resultsScroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, CustomMinimumSize = new Vector2(0, 360) };
         _results = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -574,9 +575,9 @@ public partial class GuidebookWindow : PanelContainer
         column.AddChild(_resultsScroll);
         var foot = new HFlowContainer();
         foot.AddThemeConstantOverride("h_separation", 16);
-        foot.AddChild(Small("↑ ↓ choose"));
-        foot.AddChild(Small("Enter open"));
-        foot.AddChild(Small("Esc close"));
+        foot.AddChild(Small(Tx.choose.Text));
+        foot.AddChild(Small(Tx.enter_open.Text));
+        foot.AddChild(Small(Tx.esc_close.Text));
         foot.AddChild(_stat = Small(""));
         column.AddChild(foot);
         AddChild(_overlay);
@@ -694,14 +695,14 @@ public partial class GuidebookWindow : PanelContainer
         }
         if (_palette == null)
         {
-            _results.AddChild(Padded(Small(_loadError == null ? "Loading the guidebook…" : "The guidebook could not be loaded.", true)));
+            _results.AddChild(Padded(Small(_loadError == null ? Tx.loading_the_guidebook.Text : Tx.the_guidebook_could_not_be_loaded_2.Text, true)));
             _stat.Text = "";
             return;
         }
         if (_palette.ShowsSuggestions)
         {
             var empty = new VBoxContainer();
-            var text = new Label { Text = "Type what you want to know. Pages, sections and the text inside them are searched; spelling mistakes are fine.", AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            var text = new Label { Text = Tx.type_what_you_want_to_know_pages.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart };
             text.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
             text.AddThemeColorOverride("font_color", _look.Dim);
             empty.AddChild(text);
@@ -710,12 +711,12 @@ public partial class GuidebookWindow : PanelContainer
                 tries.AddChild(SmallButton(suggestion, () => OpenPalette(suggestion)));
             empty.AddChild(tries);
             _results.AddChild(Padded(empty));
-            _stat.Text = $"{_data.Pages.Count} pages, {_search.DocumentCount} sections";
+            _stat.Text = Loc.T(Tx.pages_sections, _data.Pages.Count, _search.DocumentCount);
             return;
         }
         if (_palette.Results.Count == 0)
         {
-            _results.AddChild(Padded(Small("Nothing found for \"" + _palette.Query + "\". Try fewer words.", true)));
+            _results.AddChild(Padded(Small(Loc.T(Tx.nothing_found_for_try_fewer_words, _palette.Query), true)));
             _stat.Text = "";
             return;
         }
@@ -746,7 +747,7 @@ public partial class GuidebookWindow : PanelContainer
             };
             _results.AddChild(row);
         }
-        _stat.Text = $"{_palette.Results.Count} results";
+        _stat.Text = Loc.T(Tx.results, _palette.Results.Count);
         Callable.From(KeepChosenInView).CallDeferred();
     }
 

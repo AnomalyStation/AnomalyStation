@@ -1,5 +1,6 @@
 using System;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RadioactiveMicrolaser;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -45,46 +46,46 @@ public static class RadioactiveMicrolaser
                 Adjust(action, "fast-forward", 5));
 
         // tg: RadioactiveMicrolaser.jsx:24  <Window title="Radioactive Microlaser" width={320} height={335} theme="syndicate">
-        return c.Window(320, 335, "Radioactive Microlaser",
+        return c.Window(320, 335, Tx.radioactive_microlaser.Text,
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Laser Status" }.With(
-                        new UiNode(UiKind.Box) { Color = onCooldown ? "average" : "good", Text = onCooldown ? "Recharging" : "Ready" }))),
-            new UiNode(UiKind.Section) { Title = "Scanner Controls" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.laser_status.Text }.With(
+                        new UiNode(UiKind.Box) { Color = onCooldown ? "average" : "good", Text = onCooldown ? Tx.recharging.Text : Tx.ready.Text }))),
+            new UiNode(UiKind.Section) { Title = Tx.scanner_controls.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Irradiation" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.irradiation.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "irradiate",
                             Icon = irradiate ? "power-off" : "times",
-                            Text = irradiate ? "On" : "Off",
+                            Text = irradiate ? Tx.on.Text : Tx.off.Text,
                             Selected = irradiate,
                             OnClick = () => c.Act("irradiate"),
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Stealth Mode" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.stealth_mode.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "stealth",
                             Icon = stealth ? "eye-slash" : "eye",
-                            Text = stealth ? "On" : "Off",
+                            Text = stealth ? Tx.on.Text : Tx.off.Text,
                             Disabled = !irradiate,
                             Selected = stealth,
                             OnClick = () => c.Act("stealth"),
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Scan Mode" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.scan_mode.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "scanmode",
                             Icon = scanmode ? "mortar-pestle" : "heartbeat",
-                            Text = scanmode ? "Scan Reagents" : "Scan Health",
+                            Text = scanmode ? Tx.scan_reagents.Text : Tx.scan_health.Text,
                             Disabled = irradiate && stealth,
                             OnClick = () => c.Act("scanmode"),
                         }))),
-            new UiNode(UiKind.Section) { Title = "Laser Settings" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.laser_settings.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    Setting("Radiation Intensity", "radintensity", intensity, 1, 20),
-                    Setting("Radiation Wavelength", "radwavelength", wavelength, 0, 120),
-                    new UiNode(UiKind.LabeledItem) { Label = "Laser Cooldown" }.With(
+                    Setting(Tx.radiation_intensity.Text, "radintensity", intensity, 1, 20),
+                    Setting(Tx.radiation_wavelength.Text, "radwavelength", wavelength, 0, 120),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.laser_cooldown.Text }.With(
                         new UiNode(UiKind.Box) { Bold = true, Text = cooldown }))));
     }
 }

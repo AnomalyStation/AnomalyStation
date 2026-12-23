@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BankMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,21 +16,21 @@ public static class BankMachine
         bool siphoning = c.Data.Truthy("siphoning");
         string station_name = c.Data.Str("station_name");
         return c.Window(350, 155, null,
-            new UiNode(UiKind.NoticeBox) { Key = "authorized", Color = "danger", Text = "Authorized personnel only" },
-            new UiNode(UiKind.Section) { Key = "vault", Title = station_name + " Vault" }.With(new UiNode(UiKind.LabeledList).With(
+            new UiNode(UiKind.NoticeBox) { Key = "authorized", Color = "danger", Text = Tx.authorized_personnel_only.Text },
+            new UiNode(UiKind.Section) { Key = "vault", Title = Loc.T(Tx.vault, station_name) }.With(new UiNode(UiKind.LabeledList).With(
                 new UiNode(UiKind.LabeledItem)
                 {
                     Key = "balance",
-                    Label = "Current Balance",
+                    Label = Tx.current_balance.Text,
                     Buttons = new UiNode(UiKind.Button)
                     {
                         Key = "siphon",
                         Icon = siphoning ? "times" : "sync",
-                        Text = siphoning ? "Stop Siphoning" : "Siphon Credits",
+                        Text = siphoning ? Tx.stop_siphoning.Text : Tx.siphon_credits.Text,
                         Selected = siphoning,
                         OnClick = () => c.Act(siphoning ? "halt" : "siphon"),
                     },
-                    Text = TguiFormat.FormatMoney(current_balance) + " cr",
+                    Text = Loc.T(Tx.cr, TguiFormat.FormatMoney(current_balance)),
                 })));
     }
 }

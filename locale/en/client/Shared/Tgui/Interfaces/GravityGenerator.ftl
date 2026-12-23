@@ -1,0 +1,10 @@
+no-data-available = No data available
+power = Power
+on = On
+off = Off
+gravity-charge = Gravity Charge
+charge-mode = Charge Mode
+fully-charged = Fully Charged
+not-charging = Not Charging
+charging = Charging
+discharging = Discharging

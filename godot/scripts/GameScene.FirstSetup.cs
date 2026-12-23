@@ -3,6 +3,7 @@ using Anomaly.Client.Hud;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Speech;
+using Tx = Anomaly.Client.Texts.client_GameScene_FirstSetup;
 
 namespace Anomaly.Client;
 
@@ -41,12 +42,12 @@ public partial class GameScene
             SpeechModel model = SpeechModel.SttFor(_options.RecognitionLanguages());
             if (!_options.SpeechToText || !SpeechStore.IsInstalled(model))
             {
-                _optionsPanel.ShowHeard(_options.SpeechToText ? "Speech to text is still downloading." : "Turn speech to text on first.");
+                _optionsPanel.ShowHeard(_options.SpeechToText ? Tx.speech_to_text_is_still_downloading.Text : Tx.turn_speech_to_text_on_first.Text);
                 return;
             }
             _micToSetup = true;
             StartMic();
-            _optionsPanel.ShowHeard("Listening...");
+            _optionsPanel.ShowHeard(Tx.listening.Text);
         }
         else if (!down && _micRecording && _micToSetup)
             StopMic();

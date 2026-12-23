@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LibraryAdmin;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class LibraryAdmin
     {
         c.WindowTheme = "admin";
         string modifyMethod = c.UseState("modifyMethod", "");
-        return c.Window(800, 600, "Admin Library Console", modifyMethod != "" ? ModifyPage(c) : BookListing(c));
+        return c.Window(800, 600, Tx.admin_library_console.Text, modifyMethod != "" ? ModifyPage(c) : BookListing(c));
     }
 
     // tg: LibraryAdmin/BookListing.tsx:9
@@ -30,7 +31,7 @@ public static class LibraryAdmin
     {
         UiValue data = c.Data;
         if (!data.Truthy("can_connect"))
-            return new UiNode(UiKind.NoticeBox) { Key = "no-connection", Text = "Unable to retrieve book listings. Please contact your system administrator for assistance." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-connection", Text = Tx.unable_to_retrieve_book_listings_please.Text };
         return new UiNode(UiKind.Stack) { Key = "listing", Fill = true, Vertical = true, Justify = "space-between" }.With(
             new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(SearchAndDisplay(c))),
             new UiNode(UiKind.StackItem) { Key = "pages", Align = "center" }.With(LibraryConsole.PageSelect(c, "pages", 1, data.Num("page_count"), data.Num("our_page"),
@@ -55,39 +56,39 @@ public static class LibraryAdmin
         {
             Key = "search_ckey",
             TextValue = authorCkey,
-            Tooltip = authorCkey != "" ? authorCkey : "Ckey",
+            Tooltip = authorCkey != "" ? authorCkey : Tx.ckey.Text,
             OnCommit = value => c.Act("set_search_ckey", ("ckey", value)),
         }));
         var buttons = new UiNode(UiKind.Stack) { Key = "buttons", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "refresh_item" }.With(
                 new UiNode(UiKind.Button)
                 {
-                    Key = "refresh", Disabled = !canDbRequest, TextAlign = "right", Color = data.Truthy("params_changed") ? "good" : "", Icon = "rotate-right", Text = "Refresh",
+                    Key = "refresh", Disabled = !canDbRequest, TextAlign = "right", Color = data.Truthy("params_changed") ? "good" : "", Icon = "rotate-right", Text = Tx.refresh.Text,
                     OnClick = () => c.Act("refresh"),
                 },
                 new UiNode(UiKind.Button)
                 {
-                    Key = "clear_data", Disabled = !canDbRequest, TextAlign = "right", Color = "bad", Icon = "fire", Text = "Reset Search", OnClick = () => c.Act("clear_data"),
+                    Key = "clear_data", Disabled = !canDbRequest, TextAlign = "right", Color = "bad", Icon = "fire", Text = Tx.reset_search.Text, OnClick = () => c.Act("clear_data"),
                 }),
             new UiNode(UiKind.StackItem) { Key = "toggles" }.With(
                 new UiNode(UiKind.Button)
                 {
-                    Key = "toggle_raw", TextAlign = "right", Color = viewRaw ? "purple" : "blue", Icon = viewRaw ? "theater-masks" : "glasses", Text = viewRaw ? "Raw" : "Normal",
+                    Key = "toggle_raw", TextAlign = "right", Color = viewRaw ? "purple" : "blue", Icon = viewRaw ? "theater-masks" : "glasses", Text = viewRaw ? Tx.raw.Text : Tx.normal.Text,
                     OnClick = () => c.Act("toggle_raw"),
                 },
                 new UiNode(UiKind.Button)
                 {
-                    Key = "toggle_deleted", TextAlign = "right", Color = showDeleted ? "purple" : "green", Icon = showDeleted ? "trash" : "mountain-sun", Text = showDeleted ? "All" : "Undeleted",
+                    Key = "toggle_deleted", TextAlign = "right", Color = showDeleted ? "purple" : "green", Icon = showDeleted ? "trash" : "mountain-sun", Text = showDeleted ? Tx.all.Text : Tx.undeleted.Text,
                     OnClick = () => c.Act("toggle_deleted"),
                 }));
 
         var table = new UiNode(UiKind.Table) { Key = "books" }.With(new UiNode(UiKind.TableRow) { Key = "header" }.With(
             new UiNode(UiKind.TableCell) { Key = "number", FontSize = "1.5rem", Text = "#" },
-            new UiNode(UiKind.TableCell) { Key = "category", FontSize = "1.5rem", Text = "Category" },
-            new UiNode(UiKind.TableCell) { Key = "title", FontSize = "1.5rem", Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "author", FontSize = "1.5rem", Text = "Author" },
-            new UiNode(UiKind.TableCell) { Key = "ckey", FontSize = "1.5rem", Text = "C-Key" },
-            new UiNode(UiKind.TableCell) { Key = "modify", FontSize = "1.5rem", Text = "Un/Delete" }));
+            new UiNode(UiKind.TableCell) { Key = "category", FontSize = "1.5rem", Text = Tx.category.Text },
+            new UiNode(UiKind.TableCell) { Key = "title", FontSize = "1.5rem", Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "author", FontSize = "1.5rem", Text = Tx.author.Text },
+            new UiNode(UiKind.TableCell) { Key = "ckey", FontSize = "1.5rem", Text = Tx.c_key.Text },
+            new UiNode(UiKind.TableCell) { Key = "modify", FontSize = "1.5rem", Text = Tx.un_delete.Text }));
         int index = 0;
         foreach (UiValue book in data.Arr("pages"))
         {
@@ -105,7 +106,7 @@ public static class LibraryAdmin
                 new UiNode(UiKind.TableCell) { Key = "modify" }.With(book.Truthy("deleted")
                     ? new UiNode(UiKind.Button)
                     {
-                        Key = "restore:" + book.Str("id"), Icon = "undo", Color = "blue", Text = "Restore",
+                        Key = "restore:" + book.Str("id"), Icon = "undo", Color = "blue", Text = Tx.restore.Text,
                         OnClick = () =>
                         {
                             SetModify(c, Restore, id);
@@ -114,7 +115,7 @@ public static class LibraryAdmin
                     }
                     : new UiNode(UiKind.Button)
                     {
-                        Key = "delete:" + book.Str("id"), Icon = "hammer", Color = "violet", Text = "Delete",
+                        Key = "delete:" + book.Str("id"), Icon = "hammer", Color = "violet", Text = Tx.delete.Text,
                         OnClick = () =>
                         {
                             SetModify(c, Delete, id);
@@ -150,11 +151,11 @@ public static class LibraryAdmin
             : new List<UiValue>();
 
         var table = new UiNode(UiKind.Table) { Key = "history" }.With(new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
-            new UiNode(UiKind.TableCell) { Key = "id", Bold = true, Text = "ID" },
-            new UiNode(UiKind.TableCell) { Key = "action", Bold = true, Text = "Action" },
-            new UiNode(UiKind.TableCell) { Key = "reason", Bold = true, Text = "Reason" },
-            new UiNode(UiKind.TableCell) { Key = "ckey", Bold = true, Text = "Admin Key" },
-            new UiNode(UiKind.TableCell) { Key = "datetime", Bold = true, Text = "Datetime" }));
+            new UiNode(UiKind.TableCell) { Key = "id", Bold = true, Text = Tx.id.Text },
+            new UiNode(UiKind.TableCell) { Key = "action", Bold = true, Text = Tx.action.Text },
+            new UiNode(UiKind.TableCell) { Key = "reason", Bold = true, Text = Tx.reason.Text },
+            new UiNode(UiKind.TableCell) { Key = "ckey", Bold = true, Text = Tx.admin_key.Text },
+            new UiNode(UiKind.TableCell) { Key = "datetime", Bold = true, Text = Tx.datetime.Text }));
         foreach (UiValue entry in entries)
         {
             string color = GetActionColor(entry.Str("action"));
@@ -167,16 +168,16 @@ public static class LibraryAdmin
         }
 
         return new UiNode(UiKind.Section) { Key = "modify-page", Fill = true, Scrollable = true }.With(
-            new UiNode(UiKind.NoticeBox) { Key = "heads-up", Text = "Heads Up! We do not allow you to fully delete books in game\nWhat you're doing here is a \"don't show this to anyone\" button\nIf you for whatever reason need to fully wipe a book, please speak to your database administrator" },
+            new UiNode(UiKind.NoticeBox) { Key = "heads-up", Text = Tx.heads_up_we_do_not_allow_you.Text },
             new UiNode(UiKind.Stack) { Key = "question" }.With(
-                new UiNode(UiKind.StackItem) { Key = "why", FontSize = "25px", Text = "Why do you want to " + modifyMethod + " this book?" },
+                new UiNode(UiKind.StackItem) { Key = "why", FontSize = "25px", Text = Loc.T(Tx.why_do_you_want_to_this_book, modifyMethod) },
                 new UiNode(UiKind.StackItem) { Key = "view", FontSize = "17px" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "view_book", Icon = "book-reader", Text = "View", OnClick = () => c.Act("view_book", ("book_id", modifyTarget)),
+                    Key = "view_book", Icon = "book-reader", Text = Tx.view.Text, OnClick = () => c.Act("view_book", ("book_id", modifyTarget)),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "raw", FontSize = "17px" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "toggle_raw", TextAlign = "right", Color = viewRaw ? "purple" : "blue", Icon = viewRaw ? "theater-masks" : "glasses", Text = viewRaw ? "Raw" : "Normal",
+                    Key = "toggle_raw", TextAlign = "right", Color = viewRaw ? "purple" : "blue", Icon = viewRaw ? "theater-masks" : "glasses", Text = viewRaw ? Tx.raw.Text : Tx.normal.Text,
                     OnClick = () => c.Act("toggle_raw"),
                 })),
             new UiNode(UiKind.TextArea) { Key = "reason", Fluid = true, Height = "20vh", Width = "100%", Background = "black", Color = "white", OnInput = value => c.Local.SetQuiet("reason", value) },
@@ -206,7 +207,7 @@ public static class LibraryAdmin
                 }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
-                    Key = "return", Icon = "times", FontSize = "18px", Color = "bad", Text = "Return", OnClick = () => SetModify(c, "", 0),
+                    Key = "return", Icon = "times", FontSize = "18px", Color = "bad", Text = Tx.@return.Text, OnClick = () => SetModify(c, "", 0),
                 })),
             table);
     }

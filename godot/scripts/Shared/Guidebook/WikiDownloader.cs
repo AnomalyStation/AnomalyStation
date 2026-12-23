@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Tx = Anomaly.Client.Texts.client_Shared_Guidebook_WikiDownloader;
 
 namespace Anomaly.Client.Shared.Guidebook;
 
@@ -40,11 +41,11 @@ public sealed class WikiDownloadProgress
         static string N(int v) => v.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
         return Stage switch
         {
-            WikiDownloadStage.Pages => (total > 1 ? $"Downloading {N(done)} of {N(total)} guides" : "Downloading the guide…", fill),
+            WikiDownloadStage.Pages => (total > 1 ? $"Downloading {N(done)} of {N(total)} guides" : Tx.downloading_the_guide.Text, fill),
             WikiDownloadStage.PictureList => ($"Finding {N(done)} of {N(total)} pictures", fill),
             WikiDownloadStage.Pictures => ($"Downloading {N(done)} of {N(total)} pictures", fill),
-            WikiDownloadStage.Writing => ("Writing…", 1),
-            _ => ("Getting the list of guides from the wiki…", 0),
+            WikiDownloadStage.Writing => (Tx.writing.Text, 1),
+            _ => (Tx.getting_the_list_of_guides_from_the.Text, 0),
         };
     }
 }
@@ -267,7 +268,7 @@ public sealed class WikiDownloader
         && e is System.Net.Http.HttpRequestException or IOException or TimeoutException or TaskCanceledException or JsonException or InvalidDataException or FormatException
             or InvalidOperationException or KeyNotFoundException or IndexOutOfRangeException or ArgumentException;
 
-    private static string Why(Exception e) => e is TaskCanceledException or TimeoutException ? "timed out" : e.Message;
+    private static string Why(Exception e) => e is TaskCanceledException or TimeoutException ? Tx.timed_out.Text : e.Message;
 
     // ---- the API
 

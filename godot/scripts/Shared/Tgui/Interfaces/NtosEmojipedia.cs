@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosEmojipedia;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,10 +23,10 @@ public static class NtosEmojipedia
         // required: follow semantic versioning every time you touch this file
         var section = new UiNode(UiKind.Section)
         {
-            Title = "Emojipedia V3.7.10" + (filter != "" ? " - " + filter : ""),
+            Title = Loc.T(Tx.emojipedia_v3_7_10, filter != "" ? " - " + filter : ""),
             Buttons = new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input) { Key = "filter", Tooltip = "Search by name", TextValue = filter, OnInput = v => c.SetState("filter", v) }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "help", Tooltip = "Click on an emoji to copy its tag!", Icon = "circle-question" })),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input) { Key = "filter", Tooltip = Tx.search_by_name.Text, TextValue = filter, OnInput = v => c.SetState("filter", v) }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "help", Tooltip = Tx.click_on_an_emoji_to_copy_its.Text, Icon = "circle-question" })),
         };
         foreach (UiValue emoji in filteredEmojis)
         {

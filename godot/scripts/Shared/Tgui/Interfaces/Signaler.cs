@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Signaler;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class Signaler
         double maxFrequency = data.Num("maxFrequency");
         return new UiNode(UiKind.Section).With(
             new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { Color = "label", Text = "Frequency:" },
+                new UiNode(UiKind.StackItem) { Color = "label", Text = Tx.frequency.Text },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "freq",
@@ -36,9 +37,9 @@ public static class Signaler
                     Width = "80px",
                     OnChange = v => c.Act("freq", ("freq", v)),
                 }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetfreq", Icon = "sync", Text = "Reset", OnClick = () => c.Act("reset", ("reset", "freq")) })),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetfreq", Icon = "sync", Text = Tx.reset.Text, OnClick = () => c.Act("reset", ("reset", "freq")) })),
             new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { Color = "label", Text = "Code:" },
+                new UiNode(UiKind.StackItem) { Color = "label", Text = Tx.code.Text },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "code",
@@ -50,15 +51,15 @@ public static class Signaler
                     Width = "80px",
                     OnChange = v => c.Act("code", ("code", v)),
                 }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetcode", Icon = "sync", Text = "Reset", OnClick = () => c.Act("reset", ("reset", "code")) })),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetcode", Icon = "sync", Text = Tx.reset.Text, OnClick = () => c.Act("reset", ("reset", "code")) })),
             new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "signal",
                     Fluid = true,
-                    Tooltip = cooldown != 0 ? "Cooldown: " + TguiFormat.JsNumber(cooldown * 0.1) + " seconds" : null,
+                    Tooltip = cooldown != 0 ? Loc.T(Tx.cooldown_seconds, TguiFormat.JsNumber(cooldown * 0.1)) : null,
                     Icon = "arrow-up",
-                    Text = "Send Signal",
+                    Text = Tx.send_signal.Text,
                     TextAlign = "center",
                     OnClick = () => c.Act("signal"),
                 })));

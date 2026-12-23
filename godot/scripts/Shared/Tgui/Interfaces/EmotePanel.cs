@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_EmotePanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -65,13 +66,13 @@ public static class EmotePanel
         return new UiNode(UiKind.Section).With(
             new UiNode(UiKind.Section)
             {
-                Title = "Filters",
+                Title = Tx.filters.Text,
                 Buttons = new UiNode(UiKind.Stack).With(
-                    Filter("filterVisible", "eye", "Visible", filterVisible),
-                    Filter("filterAudible", "comment", "Audible", filterAudible),
-                    Filter("filterSound", "volume-up", "Sound", filterSound),
-                    Filter("filterHands", "hand-paper", "Hands", filterHands),
-                    Filter("filterUseParams", "crosshairs", "Params", filterUseParams)),
+                    Filter("filterVisible", "eye", Tx.visible.Text, filterVisible),
+                    Filter("filterAudible", "comment", Tx.audible.Text, filterAudible),
+                    Filter("filterSound", "volume-up", Tx.sound.Text, filterSound),
+                    Filter("filterHands", "hand-paper", Tx.hands.Text, filterHands),
+                    Filter("filterUseParams", "crosshairs", Tx.@params.Text, filterUseParams)),
             }.With(
                 // <SearchBar query={searchText} onSearch={setSearchText} placeholder="Search all emotes..." />
                 new UiNode(UiKind.Input)
@@ -80,18 +81,18 @@ public static class EmotePanel
                     Icon = "search",
                     Fluid = true,
                     TextValue = searchText,
-                    Tooltip = "Search all emotes...",
+                    Tooltip = Tx.search_all_emotes.Text,
                     OnInput = value => c.SetState("searchText", value),
                 }),
             new UiNode(UiKind.Section)
             {
-                Title = searchText.Length > 0 ? $"Search results of \"{searchText}\"" : "All Emotes",
+                Title = searchText.Length > 0 ? Loc.T(Tx.search_results_of, searchText) : Tx.all_emotes.Text,
                 Buttons = new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem).With(
-                        new UiNode(UiKind.Button) { Key = "showNames", Text = showNames ? "Show Names" : "Show Keys", OnClick = () => c.SetState("showNames", !showNames) },
-                        new UiNode(UiKind.Button) { Key = "showIcons", Text = "Show Icons", Selected = showIcons, OnClick = () => c.SetState("showIcons", !showIcons) }),
+                        new UiNode(UiKind.Button) { Key = "showNames", Text = showNames ? Tx.show_names.Text : Tx.show_keys.Text, OnClick = () => c.SetState("showNames", !showNames) },
+                        new UiNode(UiKind.Button) { Key = "showIcons", Text = Tx.show_icons.Text, Selected = showIcons, OnClick = () => c.SetState("showIcons", !showIcons) }),
                     new UiNode(UiKind.StackItem).With(
-                        new UiNode(UiKind.Button) { Key = "useParams", Icon = "crosshairs", Text = "Use Params", Selected = useParams, OnClick = () => c.SetState("useParams", !useParams) })),
+                        new UiNode(UiKind.Button) { Key = "useParams", Icon = "crosshairs", Text = Tx.use_params.Text, Selected = useParams, OnClick = () => c.SetState("useParams", !useParams) })),
             }.With(list));
     }
 
@@ -117,7 +118,7 @@ public static class EmotePanel
         if (emote.Truthy("sound"))
         {
             row.With(new UiNode(UiKind.StackItem) { Width = 1.75 }.With(
-                new UiNode(UiKind.Button) { Key = "preview:" + emote.Str("key"), Fluid = true, Icon = "volume-up", Tooltip = "Preview Sound", OnClick = onPreview }));
+                new UiNode(UiKind.Button) { Key = "preview:" + emote.Str("key"), Fluid = true, Icon = "volume-up", Tooltip = Tx.preview_sound.Text, OnClick = onPreview }));
         }
         return new UiNode(UiKind.StackItem) { Key = emote.Str("key"), Width = showIcons ? 16 : 8 }.With(row);
     }

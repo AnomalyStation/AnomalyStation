@@ -1,0 +1,11 @@
+options = Options
+enable-everything = Enable Everything
+disable-everything = Disable Everything
+for-people-creating-a-sneaky-event-if = For people creating a sneaky event: If you toggle Station Created Sentience, people may catch on that admins have disabled roles for your event...
+events-and-midround-rulesets = Events and Midround Rulesets
+ghost-role-spawners = Ghost Role Spawners
+station-created-sentience = Station Created Sentience
+silicons = Silicons
+minigames = Minigames
+apply-changes = Apply Changes
+ghost-pool-protection = Ghost Pool Protection

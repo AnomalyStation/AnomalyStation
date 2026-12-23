@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ProduceConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,7 +39,7 @@ public static class ProduceConsole
         var counters = new UiNode(UiKind.Stack) { Key = "counters" }.With(
             new UiNode(UiKind.StackItem) { Key = "points" }.With(Cost(points, creditType)));
         if (hasFreeUses)
-            counters.With(new UiNode(UiKind.StackItem) { Key = "free", Color = "grey", Text = "~ Free Products: " + TguiFormat.JsNumber(freeUsesRemaining) + " / " + TguiFormat.JsNumber(freeUses) });
+            counters.With(new UiNode(UiKind.StackItem) { Key = "free", Color = "grey", Text = Loc.T(Tx.free_products, TguiFormat.JsNumber(freeUsesRemaining), TguiFormat.JsNumber(freeUses)) });
 
         var header = new UiNode(UiKind.Section) { Key = "header", Fill = true }.With(new UiNode(UiKind.Stack) { Key = "headerStack", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "tabsItem" }.With(new UiNode(UiKind.Stack) { Key = "tabs", TextAlign = "center" }.With(
@@ -48,7 +49,7 @@ public static class ProduceConsole
                     Fluid = true,
                     Color = "green",
                     Icon = "cart-plus",
-                    Text = "Shopping",
+                    Text = Tx.shopping.Text,
                     OnClick = () => c.SetState(TabKey, "shopping"),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "checkoutItem", Grow = 1 }.With(new UiNode(UiKind.Button)
@@ -57,7 +58,7 @@ public static class ProduceConsole
                     Fluid = true,
                     Color = "green",
                     Icon = "dollar-sign",
-                    Text = "Checkout",
+                    Text = Tx.checkout.Text,
                     OnClick = () => c.SetState(TabKey, "checkout"),
                 }))),
             new UiNode(UiKind.StackItem) { Key = "toolsItem" }.With(new UiNode(UiKind.Stack) { Key = "tools" }.With(
@@ -65,7 +66,7 @@ public static class ProduceConsole
                 {
                     Key = "condense",
                     Color = condensed ? "green" : "red",
-                    Text = condensed ? "Expand" : "Condense",
+                    Text = condensed ? Tx.expand.Text : Tx.condense.Text,
                     OnClick = () => c.SetState(CondensedKey, !condensed),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "countersItem" }.With(counters)))));
@@ -151,7 +152,7 @@ public static class ProduceConsole
             Key = "search",
             AutoFocus = true,
             Width = "150px",
-            Tooltip = "Search item...",
+            Tooltip = Tx.search_item.Text,
             TextValue = searchItem,
             OnInput = value => c.SetState(SearchKey, value),
         }));
@@ -203,19 +204,19 @@ public static class ProduceConsole
 
         var table = new UiNode(UiKind.Table) { Key = "checkout" }.With(
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Key = "title", Bold = true, Color = "label", TextAlign = "center", Text = "Checkout list:" }));
+                new UiNode(UiKind.TableCell) { Key = "title", Bold = true, Color = "label", TextAlign = "center", Text = Tx.checkout_list.Text }));
         var nothing = new UiNode(UiKind.Fragment) { Key = "nothing" };
         if (checkout.Count == 0)
             nothing.With(
-                new UiNode(UiKind.Box) { Key = "empty", TextAlign = "center", FontSize = "40px", Text = "Nothing!" },
-                new UiNode(UiKind.Box) { Key = "orderSomething", TextAlign = "center", FontSize = "15px", Text = "(Go order something, will ya?)" });
+                new UiNode(UiKind.Box) { Key = "empty", TextAlign = "center", FontSize = "40px", Text = Tx.nothing.Text },
+                new UiNode(UiKind.Box) { Key = "orderSomething", TextAlign = "center", FontSize = "15px", Text = Tx.go_order_something_will_ya.Text });
         int index = 0;
         foreach ((UiValue item, double amt, double otherAmt, bool isFree) in checkout)
         {
             string reference = item.Str("ref");
             var cost = new UiNode(UiKind.TableCell) { Key = "cost", FontSize = "10px", TextAlign = "right" };
             if (isFree)
-                cost.With(new UiNode(UiKind.Box) { Key = "free", Color = "green", FontSize = "10px", Text = "Free" });
+                cost.With(new UiNode(UiKind.Box) { Key = "free", Color = "green", FontSize = "10px", Text = Tx.free.Text });
             else
             {
                 cost.Tooltip = CostTooltip(item, creditType);
@@ -245,8 +246,8 @@ public static class ProduceConsole
                 Fluid = true,
                 Icon = "plane-departure",
                 Disabled = totalCargoCost < cargoValue,
-                Tooltip = totalCargoCost < cargoValue ? "Total must be above or equal to " + TguiFormat.JsNumber(cargoValue) : purchaseTooltip,
-                Text = "Purchase: " + TguiFormat.JsNumber(totalCargoCost) + " " + CreditText(creditType),
+                Tooltip = totalCargoCost < cargoValue ? Loc.T(Tx.total_must_be_above_or_equal_to, TguiFormat.JsNumber(cargoValue)) : purchaseTooltip,
+                Text = Loc.T(Tx.purchase, TguiFormat.JsNumber(totalCargoCost), CreditText(creditType)),
                 OnClick = () => c.Act("purchase"),
             }));
         buttons.With(new UiNode(UiKind.StackItem) { Key = "expressItem", Grow = 1, TextAlign = "center" }.With(new UiNode(UiKind.Button)
@@ -256,8 +257,8 @@ public static class ProduceConsole
             Icon = "parachute-box",
             Color = "yellow",
             Disabled = totalItemCount <= 0,
-            Tooltip = totalItemCount <= 0 ? "Order at least 1 item" : expressTooltip,
-            Text = "Express: " + TguiFormat.JsNumber(totalCost * expressCostMultiplier) + " " + CreditText(creditType),
+            Tooltip = totalItemCount <= 0 ? Tx.order_at_least_1_item.Text : expressTooltip,
+            Text = Loc.T(Tx.express, TguiFormat.JsNumber(totalCost * expressCostMultiplier), CreditText(creditType)),
             OnClick = () => c.Act("express"),
         }));
 
@@ -270,7 +271,7 @@ public static class ProduceConsole
     // tg: ProduceConsole.tsx:331  OrderSent
     private static UiNode OrderSent() => new UiNode(UiKind.Modal) { Key = "sent", TextAlign = "center" }.With(new UiNode(UiKind.Stack) { Key = "sentStack", Vertical = true }.With(
         new UiNode(UiKind.StackItem) { Key = "iconItem" }.With(new UiNode(UiKind.Icon) { Key = "icon", Color = "green", Icon = "plane-arrival", Size = 10 }),
-        new UiNode(UiKind.StackItem) { Key = "text", FontSize = "18px", Color = "green", Text = "Order sent! Machine on cooldown..." }));
+        new UiNode(UiKind.StackItem) { Key = "text", FontSize = "18px", Color = "green", Text = Tx.order_sent_machine_on_cooldown.Text }));
 
     // tg: ProduceConsole.tsx:70  CreditIcon, after the amount: the coins icon for credits, else the currency's name
     private static UiNode Cost(double amount, string creditType)

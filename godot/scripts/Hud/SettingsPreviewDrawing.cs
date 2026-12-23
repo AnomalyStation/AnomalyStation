@@ -3,6 +3,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Godot;
+using Tx = Anomaly.Client.Texts.client_Hud_SettingsPreviewDrawing;
 
 namespace Anomaly.Client.Hud;
 
@@ -126,8 +127,8 @@ internal sealed class SettingsPreviewDrawing
         {
             canvas.DrawRect(Rect(layout.Rail), Ink(palette.PanelBackground));
             if (layout.Map.Width > 0)
-                Header("Map", layout.Rail);
-            Header("Status", layout.Status);
+                Header(Tx.map.Text, layout.Rail);
+            Header(Tx.status.Text, layout.Status);
         }
         if (layout.Map.Width > 0)
             Map(canvas, layout, level, sample.Zoom, palette);
@@ -137,10 +138,10 @@ internal sealed class SettingsPreviewDrawing
             int text = layout.ChatFont;
             if (layout.DockChat)
             {
-                Header("Chat", layout.Chat);
+                Header(Tx.chat.Text, layout.Chat);
                 Rect2 entry = Rect(layout.ChatEntry);
                 canvas.DrawRect(entry, Ink(palette.Control));
-                Word(canvas, "Say ▾    Type here", entry.Grow(-7 * u), SettingsPreview.Round(16 * u), Ink(palette.DimText));
+                Word(canvas, Tx.say_type_here.Text, entry.Grow(-7 * u), SettingsPreview.Round(16 * u), Ink(palette.DimText));
             }
             else if (layout.WindowChat)
                 DrawChatWindow(canvas, layout, chat);
@@ -150,10 +151,10 @@ internal sealed class SettingsPreviewDrawing
                 canvas.DrawLine(chat.Position, new Vector2(chat.Position.X, chat.End.Y), Medical, 2 * u);
             }
             int outline = layout.WindowChat ? SettingsPreview.Round(UiTokens.ChatLogOutline * layout.ChatFrameScale) : 0;
-            ChatLine(canvas, Rect(layout.ChatLine(0)), text, "Medical", " · Supplies are ready.", Medical, outline);
-            ChatLine(canvas, Rect(layout.ChatLine(1)), text, "Engineering", " · Power is stable.", Ink("#edbe75"), outline);
+            ChatLine(canvas, Rect(layout.ChatLine(0)), text, Tx.medical.Text, Tx.supplies_are_ready.Text, Medical, outline);
+            ChatLine(canvas, Rect(layout.ChatLine(1)), text, Tx.engineering.Text, Tx.power_is_stable.Text, Ink("#edbe75"), outline);
             if (layout.ChatLine(2) is { Height: > 0 } wave)
-                Word(canvas, "You wave.", Rect(wave), text, Colors.White, outline: outline);
+                Word(canvas, Tx.you_wave.Text, Rect(wave), text, Colors.White, outline: outline);
         }
         foreach (var c in layout.Cells)
         {
@@ -193,7 +194,7 @@ internal sealed class SettingsPreviewDrawing
             float top = tabs.End.Y + 4 * scale;
             canvas.DrawRect(new Rect2(tabs.Position.X, top, tabs.Size.X, chat.End.Y - top - ChatChrome.Inset * scale),
                 Backing(theme.SectionBg));
-            Word(canvas, "  Chat", header, SettingsPreview.Round(14 * scale), theme.TitleText, outline: 1, opacity: chrome);
+            Word(canvas, Tx.chat_2.Text, header, SettingsPreview.Round(14 * scale), theme.TitleText, outline: 1, opacity: chrome);
         }
         Word(canvas, "✕", new Rect2(header.End.X - 24 * scale, header.Position.Y, 24 * scale, header.Size.Y),
             font, theme.TitleText, true, 1, chrome);
@@ -213,7 +214,7 @@ internal sealed class SettingsPreviewDrawing
     }
 
     public static void ChatSample(Control canvas, Rect2 line, int pixels) =>
-        ChatLine(canvas, line, pixels, "Medical", " · Supplies are ready.", Medical);
+        ChatLine(canvas, line, pixels, Tx.medical.Text, Tx.supplies_are_ready.Text, Medical);
 
     private static void ChatLine(Control canvas, Rect2 box, int size, string name, string words, Color color, int outline = 0)
     {
@@ -250,7 +251,7 @@ internal sealed class SettingsPreviewDrawing
         else
         {
             int size = SettingsPreview.Round(Math.Min(15 * layout.Unit, panel.Size.X / 9));
-            Word(canvas, "Map unavailable", panel, size, Ink(palette.Text), true);
+            Word(canvas, Tx.map_unavailable.Text, panel, size, Ink(palette.Text), true);
         }
         canvas.DrawRect(panel, Ink(palette.PanelBorder) with { A = 0.65f }, false, layout.Docked ? unit : 7 * unit);
     }

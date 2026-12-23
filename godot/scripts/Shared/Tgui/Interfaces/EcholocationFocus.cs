@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_EcholocationFocus;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,10 +25,10 @@ public static class EcholocationFocus
             new UiNode(UiKind.Section)
             {
                 Key = "settings",
-                Title = "Echolocation Settings",
+                Title = Tx.echolocation_settings.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
-                    Key = "info", Icon = "info", Disabled = true, Tooltip = "Determines what objects you see or ignore with your echolocation.",
+                    Key = "info", Icon = "info", Disabled = true, Tooltip = Tx.determines_what_objects_you_see_or_ignor.Text,
                 },
             }.With(new UiNode(UiKind.Stack) { Key = "options", Vertical = true }.With(options)));
     }

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoSeparatist;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -26,34 +27,30 @@ public static class AntagInfoSeparatist
     private static UiNode IntroductionObjectives(string nation, IReadOnlyList<UiValue> objectives) =>
         new UiNode(UiKind.Section) { Key = "intro", Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "intro_stack", Vertical = true }.With(
-                new UiNode(UiKind.StackItem) { Key = "you_are", Color = "red", FontSize = "20px", Wrap = true, Text = "You are the Separatist for a free " + nation + "!" },
+                new UiNode(UiKind.StackItem) { Key = "you_are", Color = "red", FontSize = "20px", Wrap = true, Text = Loc.T(Tx.you_are_the_separatist_for_a_free, nation) },
                 new UiNode(UiKind.StackItem) { Key = "printout", Grow = 1 }.With(
-                    Objectives.ObjectivePrintout(objectives, titleMessage: nation + "'s objectives:"))));
+                    Objectives.ObjectivePrintout(objectives, titleMessage: Loc.T(Tx.s_objectives, nation)))));
 
     // tg: AntagInfoSeparatist.tsx:54
     private static UiNode FrequentlyAskedQuestions(string nation) =>
         new UiNode(UiKind.Section) { Key = "faq", Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "faq_stack", Vertical = true }.With(
                 // tg: <Icon name="info" color="label" /> Frequently Asked Questions: (one inline line, the item's own icon and text)
-                new UiNode(UiKind.StackItem) { Key = "faq_title", FontSize = "18px", Bold = true, Icon = "info", Text = "Frequently Asked Questions:" },
-                new UiNode(UiKind.StackItem) { Key = "q_what", FontSize = "16px", Wrap = true, Text = "\"What even IS a Separatist?\"" },
+                new UiNode(UiKind.StackItem) { Key = "faq_title", FontSize = "18px", Bold = true, Icon = "info", Text = Tx.frequently_asked_questions.Text },
+                new UiNode(UiKind.StackItem) { Key = "q_what", FontSize = "16px", Wrap = true, Text = Tx.what_even_is_a_separatist.Text },
                 new UiNode(UiKind.StackItem)
                 {
                     Key = "a_what",
                     Wrap = true,
-                    Text = "Separatists are semi-antagonists that every department is filled with when the round starts. They do not have the "
-                        + "permission to freely go about and kill, but rather defend the soverignity of their department. You may actually "
-                        + "recognize them by their historical mode they existed from: Nations!",
+                    Text = Tx.separatists_are_semi_antagonists_that_ev.Text,
                 },
-                new UiNode(UiKind.StackItem) { Key = "q_do", FontSize = "16px", Wrap = true, Text = "\"What am I supposed to do?\"" },
+                new UiNode(UiKind.StackItem) { Key = "q_do", FontSize = "16px", Wrap = true, Text = Tx.what_am_i_supposed_to_do.Text },
                 new UiNode(UiKind.StackItem)
                 {
                     Key = "a_do",
                     Wrap = true,
-                    Text = "Each department (nation) has an objective. It's a freeform objective, so try your best to follow it as you would a "
-                        + "freeform abductor objective. From experience, eventually nations conflict and devolve into war. As long as both "
-                        + "departments know what and why conflict is starting, that's a green light to attack opposing nations.",
+                    Text = Tx.each_department_nation_has_an_objective.Text,
                 },
-                new UiNode(UiKind.StackItem) { Key = "q_best", FontSize = "16px", Wrap = true, Text = "\"Is " + nation + " the best nation?\"" },
-                new UiNode(UiKind.StackItem) { Key = "a_best", Wrap = true, Text = "Yes." }));
+                new UiNode(UiKind.StackItem) { Key = "q_best", FontSize = "16px", Wrap = true, Text = Loc.T(Tx.is_the_best_nation, nation) },
+                new UiNode(UiKind.StackItem) { Key = "a_best", Wrap = true, Text = Tx.yes.Text }));
 }

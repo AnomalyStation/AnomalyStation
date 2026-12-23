@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BorgShaker;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,9 +32,9 @@ public static class BorgShaker
             {
                 Key = "lookup",
                 Icon = "book",
-                Text = "Reaction search",
+                Text = Tx.reaction_search.Text,
                 Disabled = container != InternalBeaker && !data.Truthy("apparatusHasItem"),
-                Tooltip = "Look up recipes and reagents! Choose a container source",
+                Tooltip = Tx.look_up_recipes_and_reagents_choose_a.Text,
                 OnClick = () => c.Act("reaction_lookup"),
             },
             new UiNode(UiKind.Button)
@@ -42,7 +43,7 @@ public static class BorgShaker
                 Icon = "flask",
                 Width = "23px",
                 Color = container == InternalBeaker ? "green" : "default",
-                Tooltip = "Search source: Internal Beaker",
+                Tooltip = Tx.search_source_internal_beaker.Text,
                 OnClick = () => c.Act("set_preferred_container", ("value", InternalBeaker)),
             },
             new UiNode(UiKind.Button)
@@ -50,21 +51,21 @@ public static class BorgShaker
                 Key = "apparatus",
                 Icon = "vial",
                 Width = "24px",
-                Tooltip = "Search source: Beverage Apparatus",
+                Tooltip = Tx.search_source_beverage_apparatus.Text,
                 Color = container == BeverageApparatus ? "green" : "default",
                 OnClick = () => c.Act("set_preferred_container", ("value", BeverageApparatus)),
             });
 
         return c.Window(650, dynamicHeight, null,
-            new UiNode(UiKind.Section) { Key = "sodas", Title = "Non-Alcoholic", Buttons = buttons }.With(ReagentDisplay(c, sodas, selected, minVolume)),
-            new UiNode(UiKind.Section) { Key = "alcohols", Title = "Alcoholic" }.With(ReagentDisplay(c, alcohols, selected, minVolume)));
+            new UiNode(UiKind.Section) { Key = "sodas", Title = Tx.non_alcoholic.Text, Buttons = buttons }.With(ReagentDisplay(c, sodas, selected, minVolume)),
+            new UiNode(UiKind.Section) { Key = "alcohols", Title = Tx.alcoholic.Text }.With(ReagentDisplay(c, alcohols, selected, minVolume)));
     }
 
     // tg: BorgShaker.tsx:111
     private static UiNode ReagentDisplay(TguiContext c, IReadOnlyList<UiValue> reagents, string selected, double minimum)
     {
         if (reagents.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No reagents available!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_reagents_available.Text };
         return new UiNode(UiKind.Fragment).With(reagents.Select(reagent =>
         {
             string name = reagent.Str("name");

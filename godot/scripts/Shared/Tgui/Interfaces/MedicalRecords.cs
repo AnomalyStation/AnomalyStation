@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MedicalRecords;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,10 +33,10 @@ public static class MedicalRecords
 
     private static readonly Dictionary<string, string> PhysicalStatus2Desc = new()
     {
-        ["Active"] = "Active. Individual is conscious and healthy.",
-        ["Debilitated"] = "Debilitated. Individual is conscious, but unhealthy.",
-        ["Unconscious"] = "Unconscious. Individual may require medical attention.",
-        ["Deceased"] = "Deceased. Individual has died and begun to decay.",
+        ["Active"] = Tx.active_individual_is_conscious_and_healt.Text,
+        ["Debilitated"] = Tx.debilitated_individual_is_conscious_but.Text,
+        ["Unconscious"] = Tx.unconscious_individual_may_require_medic.Text,
+        ["Deceased"] = Tx.deceased_individual_has_died_and_begun_t.Text,
     };
 
     private static readonly Dictionary<string, string> MentalStatus2Icon = new()
@@ -56,10 +57,10 @@ public static class MedicalRecords
 
     private static readonly Dictionary<string, string> MentalStatus2Desc = new()
     {
-        ["Stable"] = "Stable. Individual is sane and free from psychological disorders.",
-        ["Watch"] = "Watch. Individual has symptoms of mental illness. Monitor them closely.",
-        ["Unstable"] = "Unstable. Individual has one or more mental illnesses.",
-        ["Insane"] = "Insane. Individual exhibits severe, abnormal mental behaviors.",
+        ["Stable"] = Tx.stable_individual_is_sane_and_free_from.Text,
+        ["Watch"] = Tx.watch_individual_has_symptoms_of_mental.Text,
+        ["Unstable"] = Tx.unstable_individual_has_one_or_more_ment.Text,
+        ["Insane"] = Tx.insane_individual_exhibits_severe_abnorm.Text,
     };
 
     private const string SelectedKey = "medicalRecord";
@@ -70,7 +71,7 @@ public static class MedicalRecords
     public static UiNode Render(TguiContext c)
     {
         bool authenticated = c.Data.Truthy("authenticated");
-        return c.Window(750, 550, "Medical Records",
+        return c.Window(750, 550, Tx.medical_records.Text,
             new UiNode(UiKind.Stack) { Key = "root", Fill = true }.With(!authenticated ? new[] { UnauthorizedView(c) } : AuthView(c)));
     }
 
@@ -81,10 +82,10 @@ public static class MedicalRecords
             new UiNode(UiKind.StackItem) { Key = "logo", Align = "center", Grow = 2 }.With(
                 new UiNode(UiKind.Icon) { Color = "teal", Icon = "staff-snake", Size = 15 }),
             new UiNode(UiKind.StackItem) { Key = "brand", Align = "center", Grow = 1 }.With(
-                new UiNode(UiKind.Box) { Color = "good", FontSize = "18px", Bold = true, Text = "Nanotrasen HealthPRO" }),
+                new UiNode(UiKind.Box) { Color = "good", FontSize = "18px", Bold = true, Text = Tx.nanotrasen_healthpro.Text }),
             new UiNode(UiKind.StackItem) { Key = "loginRow" }.With(
-                NoticeRow(null, "You are not logged in.",
-                    new UiNode(UiKind.Button) { Key = "login", Icon = "lock-open", Text = "Login", OnClick = () => c.Act("login") }))));
+                NoticeRow(null, Tx.you_are_not_logged_in.Text,
+                    new UiNode(UiKind.Button) { Key = "login", Icon = "lock-open", Text = Tx.login.Text, OnClick = () => c.Act("login") }))));
 
     /// <summary>tg's right-aligned NoticeBox with its text and a button after it (the kit's notice with content: a row).</summary>
     public static UiNode NoticeRow(string color, string text, UiNode button) => new UiNode(UiKind.NoticeBox) { Color = color }.With(
@@ -100,8 +101,8 @@ public static class MedicalRecords
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "recordView", Grow = 1 }.With(RecordView(c)),
                 new UiNode(UiKind.StackItem) { Key = "logoutRow" }.With(
-                    NoticeRow("info", "Secure Your Workspace.",
-                        new UiNode(UiKind.Button) { Key = "logout", Icon = "lock", Color = "good", Text = "Log Out", OnClick = () => c.Act("logout") })))),
+                    NoticeRow("info", Tx.secure_your_workspace.Text,
+                        new UiNode(UiKind.Button) { Key = "logout", Icon = "lock", Color = "good", Text = Tx.log_out.Text, OnClick = () => c.Act("logout") })))),
     };
 
     /// <summary>tg's getMedicalRecord (helpers.ts:10): the selected record as the data has it now, or null.</summary>
@@ -139,7 +140,7 @@ public static class MedicalRecords
         IReadOnlyList<UiValue> records = data.Arr("records");
         bool station_z = data.Truthy("station_z");
 
-        string errorMessage = records.Count == 0 ? "No records found." : "No match. Refine your search.";
+        string errorMessage = records.Count == 0 ? Tx.no_records_found.Text : Tx.no_match_refine_your_search.Text;
 
         string search = c.UseState("search", "");
 
@@ -159,7 +160,7 @@ public static class MedicalRecords
             {
                 Key = "search",
                 Fluid = true,
-                Tooltip = "Name/Job/DNA",
+                Tooltip = Tx.name_job_dna.Text,
                 TextValue = search,
                 OnInput = value => c.SetState("search", value),
             }),
@@ -172,15 +173,15 @@ public static class MedicalRecords
                         Key = "create",
                         Disabled = true,
                         Icon = "plus",
-                        Tooltip = "Add new records by inserting a 1 by 1 meter photo into the terminal. You do not need this screen open.",
-                        Text = "Create",
+                        Tooltip = Tx.add_new_records_by_inserting_a_1.Text,
+                        Text = Tx.create.Text,
                     }),
                     new UiNode(UiKind.StackItem) { Key = "purgeItem" }.With(c.ButtonConfirm("purge", new UiNode(UiKind.Button)
                     {
-                        Text = "Purge",
+                        Text = Tx.purge.Text,
                         Icon = "trash",
                         Disabled = !station_z,
-                        Tooltip = "Wipe all record data.",
+                        Tooltip = Tx.wipe_all_record_data.Text,
                         OnClick = () => c.Act("purge_records"),
                     })))));
     }
@@ -230,7 +231,7 @@ public static class MedicalRecords
     {
         UiValue foundRecord = SelectedRecord(c);
         if (foundRecord == null)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No record selected." };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_record_selected.Text };
 
         UiValue data = c.Data;
         string assigned_view = data.Str("assigned_view");
@@ -291,9 +292,9 @@ public static class MedicalRecords
         }
 
         var list = new UiNode(UiKind.LabeledList) { Key = "fields" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name" }.With(EditableText.Render(c, "name", crew_ref, name)),
-            new UiNode(UiKind.LabeledItem) { Key = "job", Label = "Job" }.With(EditableText.Render(c, "job", crew_ref, rank)),
-            new UiNode(UiKind.LabeledItem) { Key = "age", Label = "Age" }.With(new UiNode(UiKind.NumberInput)
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text }.With(EditableText.Render(c, "name", crew_ref, name)),
+            new UiNode(UiKind.LabeledItem) { Key = "job", Label = Tx.job.Text }.With(EditableText.Render(c, "job", crew_ref, rank)),
+            new UiNode(UiKind.LabeledItem) { Key = "age", Label = Tx.age.Text }.With(new UiNode(UiKind.NumberInput)
             {
                 Key = ageKey,
                 MinValue = min_age,
@@ -307,10 +308,10 @@ public static class MedicalRecords
                         c.Act("edit_field", ("field", "age"), ("ref", crew_ref), ("value", c.Local.Get(ageKey, foundRecord.Num("age"))));
                 },
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "species", Label = "Species" }.With(EditableText.Render(c, "species", crew_ref, species)),
-            new UiNode(UiKind.LabeledItem) { Key = "gender", Label = "Gender" }.With(EditableText.Render(c, "gender", crew_ref, gender)),
-            new UiNode(UiKind.LabeledItem) { Key = "dna", Label = "DNA" }.With(EditableText.Render(c, "dna", crew_ref, dna, "good")),
-            new UiNode(UiKind.LabeledItem) { Key = "blood", Label = "Blood Type", Color = "bad" }.With(new UiNode(UiKind.Dropdown)
+            new UiNode(UiKind.LabeledItem) { Key = "species", Label = Tx.species.Text }.With(EditableText.Render(c, "species", crew_ref, species)),
+            new UiNode(UiKind.LabeledItem) { Key = "gender", Label = Tx.gender.Text }.With(EditableText.Render(c, "gender", crew_ref, gender)),
+            new UiNode(UiKind.LabeledItem) { Key = "dna", Label = Tx.dna.Text }.With(EditableText.Render(c, "dna", crew_ref, dna, "good")),
+            new UiNode(UiKind.LabeledItem) { Key = "blood", Label = Tx.blood_type.Text, Color = "bad" }.With(new UiNode(UiKind.Dropdown)
             {
                 Key = "blood_type",
                 TextValue = blood_type,
@@ -321,15 +322,15 @@ public static class MedicalRecords
             new UiNode(UiKind.LabeledItem)
             {
                 Key = "physical",
-                Label = "Physical Status",
+                Label = Tx.physical_status.Text,
                 Buttons = StatusButtons("physical_statuses", physical_statuses, physical_status, PhysicalStatus2Color, PhysicalStatus2Icon, PhysicalStatus2Desc, "set_physical_status", "physical_status"),
             }.With(new UiNode(UiKind.Box) { Color = PhysicalStatus2Color.GetValueOrDefault(physical_status), Text = physical_status }),
             physical_status == "Deceased"
-                ? new UiNode(UiKind.LabeledItem) { Key = "death", Label = "Cause of Death" }.With(new UiNode(UiKind.Box).With(new UiNode(UiKind.Input)
+                ? new UiNode(UiKind.LabeledItem) { Key = "death", Label = Tx.cause_of_death.Text }.With(new UiNode(UiKind.Box).With(new UiNode(UiKind.Input)
                 {
                     Key = "cause:" + crew_ref,
                     Fluid = true,
-                    Tooltip = "Input Cause of Death...",
+                    Tooltip = Tx.input_cause_of_death.Text,
                     TextValue = cause_of_death,
                     OnInput = value => c.Act("set_cause_of_death", ("crew_ref", crew_ref), ("cause", value)),
                 }))
@@ -337,12 +338,12 @@ public static class MedicalRecords
             new UiNode(UiKind.LabeledItem)
             {
                 Key = "mental",
-                Label = "Mental Status",
+                Label = Tx.mental_status.Text,
                 Buttons = StatusButtons("mental_statuses", mental_statuses, mental_status, MentalStatus2Color, MentalStatus2Icon, MentalStatus2Desc, "set_mental_status", "mental_status"),
             }.With(new UiNode(UiKind.Box) { Color = MentalStatus2Color.GetValueOrDefault(mental_status), Text = mental_status }),
-            new UiNode(UiKind.LabeledItem) { Key = "minor", Label = "Minor Disabilities" }.With(Entries("minor", minor_disabilities_array)),
-            new UiNode(UiKind.LabeledItem) { Key = "major", Label = "Major Disabilities" }.With(Entries("major", major_disabilities_array)),
-            new UiNode(UiKind.LabeledItem) { Key = "quirks", Label = "Quirks" }.With(Entries("quirks", quirk_notes_array)));
+            new UiNode(UiKind.LabeledItem) { Key = "minor", Label = Tx.minor_disabilities.Text }.With(Entries("minor", minor_disabilities_array)),
+            new UiNode(UiKind.LabeledItem) { Key = "major", Label = Tx.major_disabilities.Text }.With(Entries("major", major_disabilities_array)),
+            new UiNode(UiKind.LabeledItem) { Key = "quirks", Label = Tx.quirks.Text }.With(Entries("quirks", quirk_notes_array)));
 
         return new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "top", Grow = 1 }.With(
@@ -359,8 +360,8 @@ public static class MedicalRecords
                 {
                     Icon = "trash",
                     Disabled = !station_z,
-                    Tooltip = "Expunge record data.",
-                    Text = "Delete",
+                    Tooltip = Tx.expunge_record_data.Text,
+                    Text = Tx.delete.Text,
                     OnClick = () => c.Act("expunge_record", ("crew_ref", crew_ref)),
                 }),
             }.With(list)));
@@ -391,7 +392,7 @@ public static class MedicalRecords
             c.SetState<string>(SelectedNoteKey, null);
         }
 
-        var section = new UiNode(UiKind.Section) { Key = "noteKeeper", Title = "Notes", Fill = true, Scrollable = true, Buttons = NoteTabs(c, notes, selectedRef, writing) };
+        var section = new UiNode(UiKind.Section) { Key = "noteKeeper", Title = Tx.notes.Text, Fill = true, Scrollable = true, Buttons = NoteTabs(c, notes, selectedRef, writing) };
         if (writing)
         {
             section.With(new UiNode(UiKind.TextArea)
@@ -411,11 +412,11 @@ public static class MedicalRecords
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "author",
-                        Label = "Author",
+                        Label = Tx.author.Text,
                         Buttons = new UiNode(UiKind.Button) { Key = "deleteNote", Color = "bad", Icon = "trash", OnClick = DeleteNote },
                     }.With(new UiNode(UiKind.Box) { Text = selectedNote.Str("author") }),
-                    new UiNode(UiKind.LabeledItem) { Key = "time", Label = "Time" }.With(new UiNode(UiKind.Box) { Text = selectedNote.Str("time") })),
-                new UiNode(UiKind.Box) { Key = "contentLabel", Color = "label", Text = "Content:" },
+                    new UiNode(UiKind.LabeledItem) { Key = "time", Label = Tx.time.Text }.With(new UiNode(UiKind.Box) { Text = selectedNote.Str("time") })),
+                new UiNode(UiKind.Box) { Key = "contentLabel", Color = "label", Text = Tx.content.Text },
                 // tg's BlockQuote
                 new UiNode(UiKind.Box) { Key = "content", Color = "label", Wrap = true, Text = selectedNote.Str("content") });
         }
@@ -443,9 +444,9 @@ public static class MedicalRecords
         {
             Key = "new",
             Icon = "plus",
-            Text = "New",
+            Text = Tx.@new.Text,
             Selected = writing,
-            Tooltip = "Add a new note. Press enter or escape to exit view.",
+            Tooltip = Tx.add_a_new_note_press_enter_or.Text,
             // Sets the note to writing mode.
             OnClick = () =>
             {

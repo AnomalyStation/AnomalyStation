@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BasketballPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,21 +20,21 @@ public static class BasketballPanel
             Key = "lobby",
             Fill = true,
             Scrollable = true,
-            Title = "Lobby",
+            Title = Tx.lobby.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
                 new UiNode(UiKind.Button)
                 {
                     Key = "signup",
                     Icon = "clipboard-check",
-                    Tooltip = "Signs you up for the next game. If there is an ongoing one, you will be signed up for the next.",
-                    Text = "Sign Up",
+                    Tooltip = Tx.signs_you_up_for_the_next_game.Text,
+                    Text = Tx.sign_up.Text,
                     OnClick = () => c.Act("basketball_signup"),
                 },
                 new UiNode(UiKind.Button)
                 {
                     Key = "start",
                     Icon = "basketball",
-                    Text = "Start",
+                    Text = Tx.start.Text,
                     Disabled = votes < min,
                     OnClick = () => c.Act("basketball_start"),
                 }),
@@ -41,7 +42,7 @@ public static class BasketballPanel
         {
             Key = "count",
             Color = "info",
-            Text = "The lobby has " + votes + " players signed up. The minigame is for " + min + " to " + data.Num("players_max") + " players.",
+            Text = Loc.T(Tx.the_lobby_has_players_signed_up_the, votes, min, data.Num("players_max")),
         });
         int index = 0;
         foreach (UiValue lobbyist in data.Arr("lobbydata"))
@@ -49,9 +50,9 @@ public static class BasketballPanel
             string status = lobbyist.Str("status");
             section.With(new UiNode(UiKind.Stack) { Key = "lobbyist:" + index++, Candystripe = true, Align = "baseline" }.With(
                 new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Text = lobbyist.Str("ckey") },
-                new UiNode(UiKind.StackItem) { Key = "label", Text = "Status:" },
+                new UiNode(UiKind.StackItem) { Key = "label", Text = Tx.status.Text },
                 new UiNode(UiKind.StackItem) { Key = "status", Color = status == "Ready" ? "green" : "red", Text = status }));
         }
-        return c.Window(650, 580, "Basketball", section);
+        return c.Window(650, 580, Tx.basketball.Text, section);
     }
 }

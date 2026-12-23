@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_StationAlertConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -42,9 +43,9 @@ public static class StationAlertConsole
             string name = category.Str("name");
             IReadOnlyList<UiValue> alerts = category.Arr("alerts");
             // <ul>: each <li> a line with its bullet
-            var section = new UiNode(UiKind.Section) { Key = name, Title = $"{name} Alarms" };
+            var section = new UiNode(UiKind.Section) { Key = name, Title = Loc.T(Tx.alarms, name) };
             if (alerts.Count == 0)
-                section.With(new UiNode(UiKind.Box) { Key = "nominal", Color = "good", Text = "• Systems nominal" });
+                section.With(new UiNode(UiKind.Box) { Key = "nominal", Color = "good", Text = Tx.systems_nominal.Text });
             foreach (UiValue alert in alerts)
             {
                 string alertName = alert.Str("name");
@@ -67,7 +68,7 @@ public static class StationAlertConsole
                         Width = "100px",
                         Icon = cameras != 0 ? "video" : "",
                         Disabled = cameras == 0,
-                        Text = cameras == 1 ? $"{TguiFormat.JsNumber(cameras)} Camera" : cameras > 1 ? $"{TguiFormat.JsNumber(cameras)} Cameras" : "No Camera",
+                        Text = cameras == 1 ? Loc.T(Tx.camera, TguiFormat.JsNumber(cameras)) : cameras > 1 ? Loc.T(Tx.cameras, TguiFormat.JsNumber(cameras)) : Tx.no_camera.Text,
                         OnClick = () => c.Act("select_camera", ("alert", alertRef)),
                     }));
                 }

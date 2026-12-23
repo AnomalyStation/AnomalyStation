@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RequestManager;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,12 +17,12 @@ public static class RequestManager
     // tg: RequestManager.tsx:41  displayTypeMap, with the colors of RequestManager.scss
     private static readonly (string Type, string Label, string Color)[] DisplayTypes =
     {
-        ("request_prayer", "PRAYER", "purple"),
-        ("request_centcom", "CENTCOM", "yellow"),
-        ("request_syndicate", "SYNDICATE", "red"),
-        ("request_nuke", "NUKE CODE", "orange"),
-        ("request_fax", "FAX", "green"),
-        ("request_internet_sound", "INTERNET SOUND", "teal"),
+        ("request_prayer", Tx.prayer.Text, "purple"),
+        ("request_centcom", Tx.centcom.Text, "yellow"),
+        ("request_syndicate", Tx.syndicate.Text, "red"),
+        ("request_nuke", Tx.nuke_code.Text, "orange"),
+        ("request_fax", Tx.fax.Text, "green"),
+        ("request_internet_sound", Tx.internet_sound.Text, "teal"),
     };
 
     private static (string Label, string Color) TypeOf(string type)
@@ -43,7 +44,7 @@ public static class RequestManager
         if (searchText.Length > 0)
             displayed = displayed.Where(r => (r.Str("owner_name") + WebUtility.HtmlDecode(r.Str("message"))).Contains(searchText, StringComparison.OrdinalIgnoreCase));
 
-        UiNode filterPanel = new UiNode(UiKind.Collapsible) { Key = "filter", Title = "Type Filter", Icon = "cog" };
+        UiNode filterPanel = new UiNode(UiKind.Collapsible) { Key = "filter", Title = Tx.type_filter.Text, Icon = "cog" };
         foreach ((string type, string label, string color) in DisplayTypes)
         {
             string key = "filter:" + type;
@@ -55,11 +56,11 @@ public static class RequestManager
             new UiNode(UiKind.StackItem) { Key = "print-item" }.With(
                 new UiNode(UiKind.Button)
                 {
-                    Key = "toggleprint", Checkbox = c.Data.Truthy("fax_autoprinting"), Text = "Auto-print Faxes",
-                    Tooltip = "Enables automatic printing of fax requests to the admin fax machine. By default, this fax is located in the briefing room at the central command station",
+                    Key = "toggleprint", Checkbox = c.Data.Truthy("fax_autoprinting"), Text = Tx.auto_print_faxes.Text,
+                    Tooltip = Tx.enables_automatic_printing_of_fax_reques.Text,
                     OnClick = () => c.Act("toggleprint"),
                 },
-                new UiNode(UiKind.Input) { Key = "search", Tooltip = "Search...", TextValue = searchText, OnInput = v => c.SetState("search", v ?? "") }),
+                new UiNode(UiKind.Input) { Key = "search", Tooltip = Tx.search.Text, TextValue = searchText, OnInput = v => c.SetState("search", v ?? "") }),
             new UiNode(UiKind.StackItem) { Key = "filter-item" }.With(filterPanel));
 
         var rows = new List<UiNode>();
@@ -67,7 +68,7 @@ public static class RequestManager
             rows.Add(Row(c, request));
 
         c.WindowTheme = "admin";
-        return c.Window(575, 600, "Request Manager", new UiNode(UiKind.Section) { Key = "requests", Title = "Requests", Buttons = buttons }.With(rows));
+        return c.Window(575, 600, Tx.request_manager.Text, new UiNode(UiKind.Section) { Key = "requests", Title = Tx.requests.Text, Buttons = buttons }.With(rows));
     }
 
     // tg: RequestManager.tsx:117  the row of one request
@@ -81,29 +82,29 @@ public static class RequestManager
         if (connected)
         {
             void Add(string action, string text) => controls.With(new UiNode(UiKind.Button) { Key = id + ":" + action, Text = text, OnClick = () => c.Act(action, ("id", id)) });
-            Add("pp", "PP");
-            Add("vv", "VV");
-            Add("sm", "SM");
-            Add("flw", "FLW");
-            Add("tp", "TP");
-            Add("logs", "LOGS");
-            Add("smite", "SMITE");
+            Add("pp", Tx.pp.Text);
+            Add("vv", Tx.vv.Text);
+            Add("sm", Tx.sm.Text);
+            Add("flw", Tx.flw.Text);
+            Add("tp", Tx.tp.Text);
+            Add("logs", Tx.logs.Text);
+            Add("smite", Tx.smite.Text);
             string type = request.Str("req_type");
             if (type != "request_prayer")
-                Add("rply", "RPLY");
+                Add("rply", Tx.rply.Text);
             if (type == "request_nuke")
-                Add("setcode", "SETCODE");
+                Add("setcode", Tx.setcode.Text);
             if (type == "request_fax")
             {
-                Add("show", "SHOW");
-                Add("print", "PRINT");
+                Add("show", Tx.show.Text);
+                Add("print", Tx.print.Text);
             }
             if (type == "request_internet_sound")
-                Add("play", "PLAY");
+                Add("play", Tx.play.Text);
         }
 
         return new UiNode(UiKind.Box) { Key = "row:" + id, Candystripe = true }.With(
-            new UiNode(UiKind.Box) { Key = "header:" + id, Bold = true, Color = "label", Text = request.Str("owner_name") + (connected ? "" : " [DC]") + "   " + request.Str("timestamp_str") },
+            new UiNode(UiKind.Box) { Key = "header:" + id, Bold = true, Color = "label", Text = request.Str("owner_name") + (connected ? "" : Tx.dc.Text) + "   " + request.Str("timestamp_str") },
             new UiNode(UiKind.Box) { Key = "message:" + id, Wrap = true }.With(
                 new UiNode(UiKind.Box) { Key = "type:" + id, Bold = true, Color = color, Text = label + ": " },
                 new UiNode(UiKind.Box) { Key = "text:" + id, Text = WebUtility.HtmlDecode(request.Str("message")) }),

@@ -1,0 +1,14 @@
+data-disk = Data Disk
+print = Print
+formats = Formats
+x-offset = X Offset
+y-offset = Y Offset
+cancel = Cancel
+file = File
+type = Type
+size = Size
+unmute-alerts = Unmute Alerts
+mute-alerts = Mute Alerts
+delete = Delete
+download = Download
+upload = Upload

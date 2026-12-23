@@ -1,0 +1,9 @@
+player-ticket-history = Player Ticket History
+the-database-is-not-connected = The database is not connected.
+player-ticket-history-2 = Player Ticket History{ $a1 }
+cache = Cache
+ticket-history = Ticket History
+no-player-selected = No player selected.
+tickets-in-order-of-most-recent-to = Tickets in order of most recent to oldest:
+no-ticket-selected = No ticket selected.
+query-and-cache = Query and cache:{" "}

@@ -1,0 +1,9 @@
+abstract = {" "}  Abstract
+showing-the-first-of-matches-refine-the = Showing the first { $a1 } of { $a2 } matches: refine the search.
+regex-mode = RegEx Mode
+standard-mode = Standard Mode
+spawn-atom = Spawn Atom
+include-abstract-types = Include Abstract Types
+name-search = Name Search
+fancy-type-display = Fancy Type Display
+search = Search...

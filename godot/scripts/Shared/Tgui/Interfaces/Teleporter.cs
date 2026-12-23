@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Teleporter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,24 +20,24 @@ public static class Teleporter
     private static UiNode Body(TguiContext c, UiValue data)
     {
         if (!data.Truthy("power_station"))
-            return new UiNode(UiKind.Box) { Key = "no_station", Color = "bad", TextAlign = "center", Text = "No power station linked." };
+            return new UiNode(UiKind.Box) { Key = "no_station", Color = "bad", TextAlign = "center", Text = Tx.no_power_station_linked.Text };
         if (!data.Truthy("teleporter_hub"))
-            return new UiNode(UiKind.Box) { Key = "no_hub", Color = "bad", TextAlign = "center", Text = "No hub linked." };
+            return new UiNode(UiKind.Box) { Key = "no_hub", Color = "bad", TextAlign = "center", Text = Tx.no_hub_linked.Text };
         UiNode calibration = data.Truthy("calibrating")
-            ? new UiNode(UiKind.Box) { Key = "state", Color = "average", Text = "In Progress" }
+            ? new UiNode(UiKind.Box) { Key = "state", Color = "average", Text = Tx.in_progress.Text }
             : data.Truthy("calibrated")
-                ? new UiNode(UiKind.Box) { Key = "state", Color = "good", Text = "Optimal" }
-                : new UiNode(UiKind.Box) { Key = "state", Color = "bad", Text = "Sub-Optimal" };
+                ? new UiNode(UiKind.Box) { Key = "state", Color = "good", Text = Tx.optimal.Text }
+                : new UiNode(UiKind.Box) { Key = "state", Color = "bad", Text = Tx.sub_optimal.Text };
         return new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "regime", Label = "Regime" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "regime", Label = Tx.regime.Text }.With(
                 new UiNode(UiKind.Button) { Key = "regimeset", Text = data.Str("regime_set"), OnClick = () => c.Act("regimeset") }),
-            new UiNode(UiKind.LabeledItem) { Key = "target", Label = "Target" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "target", Label = Tx.target.Text }.With(
                 new UiNode(UiKind.Button) { Key = "settarget", Icon = "edit", Text = data.Str("target"), OnClick = () => c.Act("settarget") }),
             new UiNode(UiKind.LabeledItem)
             {
                 Key = "calibration",
-                Label = "Calibration",
-                Buttons = new UiNode(UiKind.Button) { Key = "calibrate", Icon = "tools", Text = "Calibrate", OnClick = () => c.Act("calibrate") },
+                Label = Tx.calibration.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "calibrate", Icon = "tools", Text = Tx.calibrate.Text, OnClick = () => c.Act("calibrate") },
             }.With(calibration));
     }
 }

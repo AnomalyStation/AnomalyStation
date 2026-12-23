@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Smes;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -34,7 +35,7 @@ public static class Smes
         // tg: Smes.tsx:57  <Window width={340} height={350}>
         return c.Window(340, 350, null,
             // tg: Smes.tsx:59
-            new UiNode(UiKind.Section) { Title = "Stored Energy" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.stored_energy.Text }.With(
                 new UiNode(UiKind.ProgressBar)
                 {
                     Value = capacityPercent * 0.01,
@@ -48,52 +49,52 @@ public static class Smes
             // tg: Smes.tsx:70
             new UiNode(UiKind.Section)
             {
-                Title = "Input",
+                Title = Tx.input.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "tryinput",
                     Icon = inputAttempt ? "sync-alt" : "times",
                     Selected = inputAttempt,
-                    Text = inputAttempt ? "Auto" : "Off",
+                    Text = inputAttempt ? Tx.auto.Text : Tx.off.Text,
                     OnClick = () => c.Act("tryinput"),
                 },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Charge Mode" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.charge_mode.Text }.With(
                         new UiNode(UiKind.Box)
                         {
                             Key = "chargeMode",
                             Color = inputState,
-                            Text = capacityPercent >= 100 ? "Fully Charged" : inputting ? "Charging" : "Not Charging",
+                            Text = capacityPercent >= 100 ? Tx.fully_charged.Text : inputting ? Tx.charging.Text : Tx.not_charging.Text,
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Target Input" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.target_input.Text }.With(
                         Level(c, "input", inputLevel, inputLevelMax, inputAvailable)),
-                    new UiNode(UiKind.LabeledItem) { Label = "Available" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.available.Text }.With(
                         new UiNode(UiKind.Box) { Key = "available", Text = TguiFormat.FormatPower(inputAvailable) }))),
             // tg: Smes.tsx:134
             new UiNode(UiKind.Section)
             {
-                Title = "Output",
+                Title = Tx.output.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "tryoutput",
                     Icon = outputAttempt ? "power-off" : "times",
                     Selected = outputAttempt,
-                    Text = outputAttempt ? "On" : "Off",
+                    Text = outputAttempt ? Tx.on.Text : Tx.off.Text,
                     OnClick = () => c.Act("tryoutput"),
                 },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Output Mode" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.output_mode.Text }.With(
                         new UiNode(UiKind.Box)
                         {
                             Key = "outputMode",
                             Color = outputState,
-                            Text = outputting ? "Sending" : charge > 0 ? "Not Sending" : "No Charge",
+                            Text = outputting ? Tx.sending.Text : charge > 0 ? Tx.not_sending.Text : Tx.no_charge.Text,
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Target Output" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.target_output.Text }.With(
                         Level(c, "output", outputLevel, outputLevelMax, null)),
-                    new UiNode(UiKind.LabeledItem) { Label = "Outputting" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.outputting.Text }.With(
                         new UiNode(UiKind.Box) { Key = "outputting", Text = TguiFormat.FormatPower(outputUsed) }))));
     }
 

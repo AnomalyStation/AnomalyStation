@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SmokeMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -28,13 +29,13 @@ public static class SmokeMachine
             new UiNode(UiKind.Section)
             {
                 Key = "tank",
-                Title = "Dispersal Tank",
+                Title = Tx.dispersal_tank.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "power",
                     Icon = active ? "power-off" : "times",
                     Selected = active,
-                    Text = active ? "On" : "Off",
+                    Text = active ? Tx.on.Text : Tx.off.Text,
                     OnClick = () => c.Act("power"),
                 },
             }.With(
@@ -49,7 +50,7 @@ public static class SmokeMachine
                 // tg: SmokeMachine.tsx:50  <Box mt={1}><LabeledList><LabeledList.Item label="Range">
                 new UiNode(UiKind.Box) { Key = "range" }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Range" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.range.Text }.With(
                             new[] { 1, 2, 3, 4, 5 }.Select(amount => new UiNode(UiKind.Button)
                             {
                                 Key = "setting:" + amount,
@@ -63,12 +64,12 @@ public static class SmokeMachine
             new UiNode(UiKind.Section)
             {
                 Key = "contents",
-                Title = "Contents",
+                Title = Tx.contents.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "purge",
                     Icon = "trash",
-                    Text = "Purge",
+                    Text = Tx.purge.Text,
                     OnClick = () => c.Act("purge"),
                 },
             }.With(
@@ -77,7 +78,7 @@ public static class SmokeMachine
                 {
                     Key = "chemical:" + chemical.Str("name"),
                     Color = "label",
-                    Text = TguiFormat.JsNumber(chemical.Num("volume")) + " units of " + chemical.Str("name"),
+                    Text = Loc.T(Tx.units_of, TguiFormat.JsNumber(chemical.Num("volume")), chemical.Str("name")),
                 }).ToArray()));
     }
 }

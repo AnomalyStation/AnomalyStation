@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RapidConstructionDevice;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -12,19 +13,19 @@ public static class RapidConstructionDevice
 {
     // tg: RapidConstructionDevice.tsx:41
     public static UiNode MatterItem(TguiContext c) =>
-        new UiNode(UiKind.LabeledItem) { Label = "Units Left", Text = " " + TguiFormat.JsNumber(c.Data.Num("matterLeft")) + " Units" };
+        new UiNode(UiKind.LabeledItem) { Label = Tx.units_left.Text, Text = Loc.T(Tx.units, TguiFormat.JsNumber(c.Data.Num("matterLeft"))) };
 
     // tg: RapidConstructionDevice.tsx:52
     public static UiNode SiloItem(TguiContext c)
     {
         bool silo_enabled = c.Data.Truthy("silo_enabled");
-        return new UiNode(UiKind.LabeledItem) { Label = "Silo Link" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.silo_link.Text }.With(
             new UiNode(UiKind.Button)
             {
                 Key = "toggle_silo",
                 Checkbox = silo_enabled,
                 Color = "transparent",
-                Text = silo_enabled ? "Silo Online" : "Silo Offline",
+                Text = silo_enabled ? Tx.silo_online.Text : Tx.silo_offline.Text,
                 OnClick = () => c.Act("toggle_silo"),
             });
     }
@@ -33,7 +34,7 @@ public static class RapidConstructionDevice
     private static UiNode CategoryItem(TguiContext c)
     {
         string selected_root = c.Data.Str("selected_root");
-        return new UiNode(UiKind.LabeledItem) { Label = "Category" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.category.Text }.With(
             c.Data.Arr("root_categories").Select(r => r.AsStr()).Select(root => new UiNode(UiKind.Button)
             {
                 Key = "root-" + root,

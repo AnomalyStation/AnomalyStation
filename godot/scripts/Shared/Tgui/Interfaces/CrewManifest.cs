@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CrewManifest;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -39,11 +40,11 @@ public static class CrewManifest
                     string trim = member.Str("trim");
                     var icons = new List<UiNode>();
                     if (exceptions.Any(e => e.Text == rank))
-                        icons.Add(new UiNode(UiKind.Icon) { Key = "infinity", Icon = "infinity", Tooltip = "No position limit" });
+                        icons.Add(new UiNode(UiKind.Icon) { Key = "infinity", Icon = "infinity", Tooltip = Tx.no_position_limit.Text });
                     if (trim == "Captain")
-                        icons.Add(new UiNode(UiKind.Icon) { Key = "captain", Icon = "star", Color = "yellow", Tooltip = "Captain" });
+                        icons.Add(new UiNode(UiKind.Icon) { Key = "captain", Icon = "star", Color = "yellow", Tooltip = Tx.captain.Text });
                     if (CommandJobs.Contains(trim))
-                        icons.Add(new UiNode(UiKind.Icon) { Key = "command", Icon = "chevron-up", Color = "yellow", Tooltip = "Member of command" });
+                        icons.Add(new UiNode(UiKind.Icon) { Key = "command", Icon = "chevron-up", Color = "yellow", Tooltip = Tx.member_of_command.Text });
                     return new UiNode(UiKind.TableRow) { Key = "member:" + i }.With(
                         new UiNode(UiKind.TableCell) { Key = "name", Width = "50%", Text = member.Str("name") },
                         new UiNode(UiKind.TableCell) { Key = "icons", Width = "40px" }.With(icons),
@@ -51,7 +52,7 @@ public static class CrewManifest
                 })));
         });
 
-        return c.Window(350, 500, "Crew Manifest", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(350, 500, Tx.crew_manifest.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Grow = 1, Scrollable = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(sections))));
     }
 }

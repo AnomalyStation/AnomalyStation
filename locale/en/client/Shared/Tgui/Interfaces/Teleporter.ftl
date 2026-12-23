@@ -1,0 +1,9 @@
+no-power-station-linked = No power station linked.
+no-hub-linked = No hub linked.
+in-progress = In Progress
+optimal = Optimal
+sub-optimal = Sub-Optimal
+regime = Regime
+target = Target
+calibration = Calibration
+calibrate = Calibrate

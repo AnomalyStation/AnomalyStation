@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BehaviorTreeViewer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,10 +15,10 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class BehaviorTreeViewer
 {
     // tg: types.ts:19  BT_NODE_*
-    private static readonly string[] NodeTypes = { "Selector", "Sequence", "Parallel", "Decorator", "Leaf", "Subtree", "Subplan" };
+    private static readonly string[] NodeTypes = { Tx.selector.Text, Tx.sequence.Text, Tx.parallel.Text, Tx.decorator.Text, Tx.leaf.Text, Tx.subtree.Text, Tx.subplan.Text };
 
     // tg: types.ts:36  BT_ABORT_*
-    private static readonly string[] Aborts = { "", "abort self", "abort lower priority", "abort both" };
+    private static readonly string[] Aborts = { "", Tx.abort_self.Text, Tx.abort_lower_priority.Text, Tx.abort_both.Text };
 
     // how deep the list goes (the server sends at most 2000 nodes of any tree)
     private const int MaxDepth = 40;
@@ -68,12 +69,12 @@ public static class BehaviorTreeViewer
             blackboard.With(new UiNode(UiKind.LabeledItem) { Key = "bb:" + entry.Str("key"), Label = entry.Str("key") }.With(new UiNode(UiKind.Box) { Text = entry.Str("value") }));
 
         c.WindowTheme = "admin";
-        return c.Window(900, 700, "Behavior Tree Viewer", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "top" }.With(new UiNode(UiKind.Section) { Title = hasTarget ? mob : "No target" }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
-                new UiNode(UiKind.StackItem) { Key = "pick" }.With(new UiNode(UiKind.Button) { Key = "pick-button", Icon = "crosshairs", Selected = awaiting, Text = awaiting ? "Click a mob..." : "Pick Target", OnClick = () => c.Act("pick_target") }),
-                new UiNode(UiKind.StackItem) { Key = "clear" }.With(new UiNode(UiKind.Button) { Key = "clear-button", Icon = "times", Disabled = !hasTarget, Text = "Clear", OnClick = () => { recent.Clear(); c.Act("clear"); } }),
+        return c.Window(900, 700, Tx.behavior_tree_viewer.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "top" }.With(new UiNode(UiKind.Section) { Title = hasTarget ? mob : Tx.no_target.Text }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
+                new UiNode(UiKind.StackItem) { Key = "pick" }.With(new UiNode(UiKind.Button) { Key = "pick-button", Icon = "crosshairs", Selected = awaiting, Text = awaiting ? Tx.click_a_mob.Text : Tx.pick_target.Text, OnClick = () => c.Act("pick_target") }),
+                new UiNode(UiKind.StackItem) { Key = "clear" }.With(new UiNode(UiKind.Button) { Key = "clear-button", Icon = "times", Disabled = !hasTarget, Text = Tx.clear.Text, OnClick = () => { recent.Clear(); c.Act("clear"); } }),
                 new UiNode(UiKind.StackItem) { Key = "type", Color = "label", Text = c.Data.Str("controller_type") }))),
-            new UiNode(UiKind.StackItem) { Key = "tree", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = "Tree", Fill = true, Scrollable = true }.With(tree.Count > 0 ? tree : new List<UiNode> { new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = "Pick a mob that has an AI controller." } })),
-            new UiNode(UiKind.StackItem) { Key = "blackboard" }.With(new UiNode(UiKind.Section) { Title = "Blackboard", Height = "180px", Scrollable = true }.With(blackboard))));
+            new UiNode(UiKind.StackItem) { Key = "tree", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = Tx.tree.Text, Fill = true, Scrollable = true }.With(tree.Count > 0 ? tree : new List<UiNode> { new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = Tx.pick_a_mob_that_has_an_ai.Text } })),
+            new UiNode(UiKind.StackItem) { Key = "blackboard" }.With(new UiNode(UiKind.Section) { Title = Tx.blackboard.Text, Height = "180px", Scrollable = true }.With(blackboard))));
     }
 }

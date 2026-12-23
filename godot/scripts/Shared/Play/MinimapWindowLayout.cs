@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_MinimapWindowLayout;
 
 namespace Anomaly.Client.Shared;
 
@@ -30,9 +31,9 @@ public static class MinimapWindowLayout
         new(1, "draw", 0xFFFF00FF, DrawTip),
         new(2, "draw", 0xA020F0FF, DrawTip),
         new(3, "draw", 0x0000FFFF, DrawTip),
-        new(4, "erase", 0xFFFFFFFF, "Left-drag on the map to erase."),
-        new(5, "clear", 0xFFFFFFFF, "Clear all drawings."),
-        new(6, "label", 0xFFFFFFFF, "Toggle label mode. Click the map to place a label. Right-click a nearby label on the map to remove it. Right-click this button to clear all labels."),
+        new(4, "erase", 0xFFFFFFFF, Tx.left_drag_on_the_map_to_erase.Text),
+        new(5, "clear", 0xFFFFFFFF, Tx.clear_all_drawings.Text),
+        new(6, "label", 0xFFFFFFFF, Tx.toggle_label_mode_click_the_map_to.Text),
     };
 
     /// <summary>The label button's slot: its right click clears the labels.</summary>
@@ -159,5 +160,5 @@ public static class MinimapWindowLayout
     }
 
     /// <summary>The floor indicator's text (tg's "Floor" and the number on two lines), empty for none.</summary>
-    public static string FloorText(MinimapDisplayMessage display) => display == null || display.Floor < 1 ? string.Empty : "Floor\n" + display.Floor;
+    public static string FloorText(MinimapDisplayMessage display) => display == null || display.Floor < 1 ? string.Empty : Loc.T(Tx.floor, display.Floor);
 }

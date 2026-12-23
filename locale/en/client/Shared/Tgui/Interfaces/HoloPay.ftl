@@ -1,0 +1,14 @@
+holo-pay = Holo Pay
+error-swipe-an-id-first = Error! Swipe an ID first.
+error-no-account-detected = Error! No account detected.
+cr = { $a1 } cr{" "}
+pay-cr = Pay { $a1 } cr
+pay = Pay
+terminal = Terminal
+setup = Setup
+settings = Settings
+done = Done
+shop-logo = Shop Logo
+name-3-42-chars = Name (3 - 42 chars)
+forced-fee = Forced Fee
+set-a-forced-fee-rather-than-pay = Set a forced fee rather than pay what you want.

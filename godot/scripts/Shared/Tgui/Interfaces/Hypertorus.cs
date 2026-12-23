@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Hypertorus;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,7 +32,7 @@ public static class Hypertorus
     {
         // tg: index.tsx:142  idealWidth = 850, idealHeight = 980 (then min with 50%/80% of the screen: see the header)
         // tg: index.tsx:153  <Window title="Hypertorus Fusion Reactor control panel"> <Window.Content scrollable>
-        return c.Window(850, 980, "Hypertorus Fusion Reactor control panel", Layout(c));
+        return c.Window(850, 980, Tx.hypertorus_fusion_reactor_control_panel.Text, Layout(c));
     }
 
     // tg: index.tsx:112  HypertorusLayout
@@ -60,30 +61,30 @@ public static class Hypertorus
             new UiNode(UiKind.Stack).With(
                 // tg: index.tsx:68
                 new UiNode(UiKind.StackItem) { Key = "start-power" }.With(
-                    new UiNode(UiKind.Box) { Color = "label", Text = "Start power: " },
+                    new UiNode(UiKind.Box) { Color = "label", Text = Tx.start_power.Text },
                     new UiNode(UiKind.Button)
                     {
                         Key = "start_power",
                         Disabled = power_level > 0,
                         Icon = start_power != 0 ? "power-off" : "times",
-                        Text = start_power != 0 ? "On" : "Off",
+                        Text = start_power != 0 ? Tx.on.Text : Tx.off.Text,
                         Selected = start_power != 0,
                         OnClick = () => c.Act("start_power"),
                     }),
                 // tg: index.tsx:78
                 new UiNode(UiKind.StackItem) { Key = "start-cooling" }.With(
-                    new UiNode(UiKind.Box) { Color = "label", Text = "Start cooling: " },
+                    new UiNode(UiKind.Box) { Color = "label", Text = Tx.start_cooling.Text },
                     new UiNode(UiKind.Button)
                     {
                         Key = "start_cooling",
                         Disabled = start_fuel == 1 || start_moderator == 1 || start_power == 0 || (start_cooling != 0 && power_level > 0),
                         Icon = start_cooling != 0 ? "power-off" : "times",
-                        Text = start_cooling != 0 ? "On" : "Off",
+                        Text = start_cooling != 0 ? Tx.on.Text : Tx.off.Text,
                         Selected = start_cooling != 0,
                         OnClick = () => c.Act("start_cooling"),
                     })),
             // tg: index.tsx:94
-            new UiNode(UiKind.Collapsible) { Key = "recipes", Title = "Recipe selection" }.With(
+            new UiNode(UiKind.Collapsible) { Key = "recipes", Title = Tx.recipe_selection.Text }.With(
                 Recipes(c, base_max_temperature, power_level == 0, id => c.Act("fuel", ("mode", id)))));
     }
 
@@ -124,13 +125,13 @@ public static class Hypertorus
     // tg: Gases.tsx:46
     private static readonly Dictionary<string, string> ModeratorGasesHelp = new()
     {
-        ["plasma"] = "Produces basic gases. Has a modest heat bonus to help kick start the early fusion process. When added in large quantities, its high heat capacity can help to slow down temperature changes to manageable speeds.",
-        ["bz"] = "Produces intermediate gases at Fusion Level 3 or higher. Massively increases radiation, and induces hallucinations in bystanders.",
-        ["proto_nitrate"] = "Produces advanced gases. Massively increases radiation, and accelerates the rate of temperature change. Make sure you have enough cooling.",
-        ["o2"] = "When added in high quantities, rapidly purges iron content. Does not purge iron content fast enough to keep up with damage at high Fusion Levels.",
-        ["healium"] = "Directly heals a heavily damaged HFR core at high Fusion Levels, but is rapidly consumed in the process.",
-        ["antinoblium"] = "Provides huge amounts of energy and radiation. Can cause dangerous electrical storms even from a healthy HFR core when present in more than trace amounts. Wear appropriate electrical protection when handling.",
-        ["freon"] = "Saps most forms of energy expression. Slows the rate of temperature change.",
+        ["plasma"] = Tx.produces_basic_gases_has_a_modest_heat.Text,
+        ["bz"] = Tx.produces_intermediate_gases_at_fusion_le.Text,
+        ["proto_nitrate"] = Tx.produces_advanced_gases_massively_increa.Text,
+        ["o2"] = Tx.when_added_in_high_quantities_rapidly_pu.Text,
+        ["healium"] = Tx.directly_heals_a_heavily_damaged_hfr_cor.Text,
+        ["antinoblium"] = Tx.provides_huge_amounts_of_energy_and_radi.Text,
+        ["freon"] = Tx.saps_most_forms_of_energy_expression_slo.Text,
     };
 
     // tg: Gases.tsx:62
@@ -162,14 +163,14 @@ public static class Hypertorus
             new UiNode(UiKind.LabeledItem)
             {
                 Key = "item:" + input_switch,
-                LabelNode = new UiNode(UiKind.Fragment).With(HoverHelp(rateHelp), new UiNode(UiKind.Box) { Text = "Injection control:" }),
+                LabelNode = new UiNode(UiKind.Fragment).With(HoverHelp(rateHelp), new UiNode(UiKind.Box) { Text = Tx.injection_control.Text }),
             }.With(
                 new UiNode(UiKind.Button)
                 {
                     Key = input_switch,
                     Disabled = start_power == 0 || start_cooling == 0,
                     Icon = switched ? "power-off" : "times",
-                    Text = switched ? "On" : "Off",
+                    Text = switched ? Tx.on.Text : Tx.off.Text,
                     Selected = switched,
                     OnClick = () => c.Act(input_switch),
                 },
@@ -195,7 +196,7 @@ public static class Hypertorus
                     Value = gas.Amount,
                     MinValue = 0,
                     MaxValue = minimumScale,
-                    Text = TguiFormat.ToFixed(gas.Amount, 2) + " moles",
+                    Text = Loc.T(Tx.moles, TguiFormat.ToFixed(gas.Amount, 2)),
                 })));
     }
 
@@ -208,19 +209,17 @@ public static class Hypertorus
 
         return new UiNode(UiKind.Fragment).With(
             // tg: Gases.tsx:176
-            new UiNode(UiKind.Section) { Key = "fusion", Title = "Internal Fusion Gases" }.With(
+            new UiNode(UiKind.Section) { Key = "fusion", Title = Tx.internal_fusion_gases.Text }.With(
                 selected_fuel != null
                     ? GasList(c, "fuel_injection_rate", "start_fuel", 150, 0.5, data.Arr("fusion_gases"), 500, _ => HelpDummy(),
-                        "The rate at which new fuel is added from the fuel input port." +
-                        " This rate affects the rate of production," +
-                        " even when input is not active.",
+                        Tx.the_rate_at_which_new_fuel_is.Text,
                         selected_fuel.Arr("requirements").Select(r => r.AsStr()))
-                    : new UiNode(UiKind.Box) { Key = "no-recipe", TextAlign = "center", Color = "red", Text = "No recipe selected" }),
+                    : new UiNode(UiKind.Box) { Key = "no-recipe", TextAlign = "center", Color = "red", Text = Tx.no_recipe_selected.Text }),
             // tg: Gases.tsx:198
-            new UiNode(UiKind.Section) { Key = "moderator", Title = "Moderator Gases" }.With(
+            new UiNode(UiKind.Section) { Key = "moderator", Title = Tx.moderator_gases.Text }.With(
                 GasList(c, "moderator_injection_rate", "start_moderator", 150, 0.5, data.Arr("moderator_gases"), 500,
                     gasId => ModeratorGasesHelp.TryGetValue(gasId, out string help) ? HoverHelp(help) : HelpDummy(),
-                    "The rate at which new moderator gas is added from the moderator port.",
+                    Tx.the_rate_at_which_new_moderator_gas.Text,
                     ModeratorGasesStickyOrder)));
     }
 
@@ -250,12 +249,12 @@ public static class Hypertorus
 
         static UiNode Gauge(string label, UiNode gauge) => new UiNode(UiKind.LabeledControl) { Key = label, Label = label }.With(gauge);
 
-        return new UiNode(UiKind.Section) { Title = "Reactor Status" }.With(
+        return new UiNode(UiKind.Section) { Title = Tx.reactor_status.Text }.With(
             new UiNode(UiKind.Stack) { Justify = "space-between", Wrap = true }.With(
                 new UiNode(UiKind.StackItem) { Grow = 360, MinWidth = "120px" }.With(
                     new UiNode(UiKind.LabeledControls) { Justify = "space-around", Wrap = true }.With(
                         // tg: Parameters.tsx:62
-                        Gauge("Reactor Integrity", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.reactor_integrity.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "integrity",
                             Size = 1.75,
@@ -267,7 +266,7 @@ public static class Hypertorus
                             Ranges = new[] { ("good", 90.0, 100.0), ("average", 50.0, 90.0), ("bad", 0.0, 50.0) },
                         }),
                         // tg: Parameters.tsx:77
-                        Gauge("Iron Content", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.iron_content.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "iron",
                             Size = 1.75,
@@ -279,7 +278,7 @@ public static class Hypertorus
                             Ranges = new[] { ("good", 0.0, 0.1), ("average", 0.1, 0.36), ("bad", 0.36, 1.0) },
                         }),
                         // tg: Parameters.tsx:92
-                        Gauge("Area Power", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.area_power.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "apc",
                             Size = 1.75,
@@ -294,7 +293,7 @@ public static class Hypertorus
                 new UiNode(UiKind.StackItem) { Grow = 140, MinWidth = "140px", Align = "center" }.With(
                     new UiNode(UiKind.LabeledControls) { Justify = "space-around" }.With(
                         // tg: Parameters.tsx:112
-                        Gauge("Fusion Level", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.fusion_level.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "power_level",
                             Size = 3,
@@ -307,7 +306,7 @@ public static class Hypertorus
                 new UiNode(UiKind.StackItem) { Grow = 360, MinWidth = "120px" }.With(
                     new UiNode(UiKind.LabeledControls) { Justify = "space-around", Wrap = true }.With(
                         // tg: Parameters.tsx:132
-                        Gauge("Energy", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.energy.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "energy",
                             Size = 1.75,
@@ -318,7 +317,7 @@ public static class Hypertorus
                             Ranges = new[] { ("black", (double)energy_minimum_exponent, 15.0), ("grey", 15.0, 18.0), ("yellow", 18.0, 24.0), ("orange", 24.0, 30.0) },
                         }),
                         // tg: Parameters.tsx:149
-                        Gauge("Reaction activity", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.reaction_activity.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "activity",
                             Size = 1.75,
@@ -329,7 +328,7 @@ public static class Hypertorus
                             Ranges = new[] { ("grey", 0.0, 70.0), ("blue", 70.0, 100.0), ("orange", 100.0, 130.0) },
                         }),
                         // tg: Parameters.tsx:163
-                        Gauge("Instability", new UiNode(UiKind.RoundGauge)
+                        Gauge(Tx.instability.Text, new UiNode(UiKind.RoundGauge)
                         {
                             Key = "instability",
                             Size = 1.75,
@@ -400,23 +399,23 @@ public static class Hypertorus
         double heating_conductor = data.Num("heating_conductor");
         double magnetic_constrictor = data.Num("magnetic_constrictor");
 
-        return new UiNode(UiKind.Section) { Title = "Reactor Control" }.With(
+        return new UiNode(UiKind.Section) { Title = Tx.reactor_control.Text }.With(
             new UiNode(UiKind.LabeledControls) { Justify = "space-around", Wrap = true }.With(
-                new UiNode(UiKind.LabeledControl) { Key = "control:heating_conductor", Label = "Heating Conductor" }.With(
-                    ComboKnob(c, "heating_conductor", heating_conductor, "J/cm", 50, 100, 500, "fire",
-                        "Adjusts the rate the fusion reaction heats or cools. Higher heating values improve production at the risk of a runaway reaction.",
+                new UiNode(UiKind.LabeledControl) { Key = "control:heating_conductor", Label = Tx.heating_conductor.Text }.With(
+                    ComboKnob(c, "heating_conductor", heating_conductor, Tx.j_cm.Text, 50, 100, 500, "fire",
+                        Tx.adjusts_the_rate_the_fusion_reaction_hea.Text,
                         color: heating_conductor > 50 && heat_output > 0 ? "yellow" : null)),
-                new UiNode(UiKind.LabeledControl) { Key = "control:cooling_volume", Label = "Cooling Volume" }.With(
+                new UiNode(UiKind.LabeledControl) { Key = "control:cooling_volume", Label = Tx.cooling_volume.Text }.With(
                     ComboKnob(c, "cooling_volume", cooling_volume, "L", 50, 100, 2000, "snowflake-o",
-                        "Adjusts the HFR core's internal cooling space. A smaller space will provide less cooling internally, but will move most of the coolant outside of the HFR core, where it can be rapidly cooled when not needed.",
+                        Tx.adjusts_the_hfr_cores_internal_cooling_s.Text,
                         step: 25)),
-                new UiNode(UiKind.LabeledControl) { Key = "control:magnetic_constrictor", Label = "Magnetic Constrictor" }.With(
+                new UiNode(UiKind.LabeledControl) { Key = "control:magnetic_constrictor", Label = Tx.magnetic_constrictor.Text }.With(
                     ComboKnob(c, "magnetic_constrictor", magnetic_constrictor, "m³/T", 50, 100, 1000, "magnet",
-                        "Adjusts the density of the fusion reaction. Denser reactions expose more energy, but may destabilize the reaction if too much mass is involved.",
+                        Tx.adjusts_the_density_of_the_fusion_reacti.Text,
                         flipIcon: true)),
-                new UiNode(UiKind.LabeledControl) { Key = "control:current_damper", Label = "Current Damper" }.With(
+                new UiNode(UiKind.LabeledControl) { Key = "control:current_damper", Label = Tx.current_damper.Text }.With(
                     ComboKnob(c, "current_damper", current_damper, "W", 0, 0, 1000, "sun-o",
-                        "Destabilizes the reaction. A sufficiently destabilized reaction will halt production and become endothermic, cooling the Fusion Mix instead of heating it. Reactions with more iron are harder to destabilize.",
+                        Tx.destabilizes_the_reaction_a_sufficiently.Text,
                         color: current_damper != 0 ? "yellow" : null))));
     }
 
@@ -428,27 +427,27 @@ public static class Hypertorus
         bool waste_remove = data.Truthy("waste_remove");
         double mod_filtering_rate = data.Num("mod_filtering_rate");
 
-        return new UiNode(UiKind.Section) { Title = "Output Control" }.With(
+        return new UiNode(UiKind.Section) { Title = Tx.output_control.Text }.With(
             new UiNode(UiKind.LabeledList).With(
                 new UiNode(UiKind.LabeledItem)
                 {
                     Key = "item:waste_remove",
                     LabelNode = new UiNode(UiKind.Fragment).With(
-                        HoverHelp("Remove waste gases from Fusion," + " and any selected gases from the Moderator."),
-                        new UiNode(UiKind.Box) { Text = "Waste remove:" }),
+                        HoverHelp(Tx.remove_waste_gases_from_fusion_and_any.Text),
+                        new UiNode(UiKind.Box) { Text = Tx.waste_remove.Text }),
                 }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "waste_remove",
                         Icon = waste_remove ? "power-off" : "times",
-                        Text = waste_remove ? "On" : "Off",
+                        Text = waste_remove ? Tx.on.Text : Tx.off.Text,
                         Selected = waste_remove,
                         OnClick = () => c.Act("waste_remove"),
                     }),
                 new UiNode(UiKind.LabeledItem)
                 {
                     Key = "item:mod_filtering_rate",
-                    LabelNode = new UiNode(UiKind.Fragment).With(HelpDummy(), new UiNode(UiKind.Box) { Text = "Moderator filtering rate:" }),
+                    LabelNode = new UiNode(UiKind.Fragment).With(HelpDummy(), new UiNode(UiKind.Box) { Text = Tx.moderator_filtering_rate.Text }),
                 }.With(
                     new UiNode(UiKind.NumberInput)
                     {
@@ -464,7 +463,7 @@ public static class Hypertorus
                 {
                     Key = "item:filters",
                     Wrap = true,
-                    LabelNode = new UiNode(UiKind.Fragment).With(HelpDummy(), new UiNode(UiKind.Box) { Text = "Filter from moderator mix:" }),
+                    LabelNode = new UiNode(UiKind.Fragment).With(HelpDummy(), new UiNode(UiKind.Box) { Text = Tx.filter_from_moderator_mix.Text }),
                 }.With(
                     filter_types.Select(filter =>
                     {
@@ -484,12 +483,12 @@ public static class Hypertorus
     // tg: Recipes.tsx:50  recipe_effect_structure
     private static readonly (string Param, string Label, string[] Icon, double Scale, double? OverrideBase, bool MaxTemperatureTooltip)[] RecipeEffectStructure =
     {
-        ("recipe_cooling_multiplier", "Cooling", new[] { "snowflake-o" }, 3, null, false),
-        ("recipe_heating_multiplier", "Heating", new[] { "fire" }, 3, null, false),
-        ("energy_loss_multiplier", "Energy loss", new[] { "sun-o" }, 3, null, false),
-        ("fuel_consumption_multiplier", "Fuel use", new[] { "window-minimize", "arrow-down" }, 1.5, null, false),
-        ("gas_production_multiplier", "Production", new[] { "window-minimize", "arrow-up" }, 1.5, null, false),
-        ("temperature_multiplier", "Max temperature", new[] { "thermometer-full" }, 1.15, 0.85, true),
+        ("recipe_cooling_multiplier", Tx.cooling.Text, new[] { "snowflake-o" }, 3, null, false),
+        ("recipe_heating_multiplier", Tx.heating.Text, new[] { "fire" }, 3, null, false),
+        ("energy_loss_multiplier", Tx.energy_loss.Text, new[] { "sun-o" }, 3, null, false),
+        ("fuel_consumption_multiplier", Tx.fuel_use.Text, new[] { "window-minimize", "arrow-down" }, 1.5, null, false),
+        ("gas_production_multiplier", Tx.production.Text, new[] { "window-minimize", "arrow-up" }, 1.5, null, false),
+        ("temperature_multiplier", Tx.max_temperature.Text, new[] { "thermometer-full" }, 1.15, 0.85, true),
     };
 
     // tg: Recipes.tsx:91
@@ -530,11 +529,11 @@ public static class Hypertorus
 
         UiNode table = new UiNode(UiKind.Table).With(
             // tg: Recipes.tsx:142
-            new UiNode(UiKind.TableRow) { Key = "header1" }.With(HeaderCell()).With(Spanned("Fuel", 2)).With(Spanned("Fusion Byproducts", 2))
-                .With(Spanned("Produced gases", 6)).With(Spanned("Effects", 6)),
+            new UiNode(UiKind.TableRow) { Key = "header1" }.With(HeaderCell()).With(Spanned(Tx.fuel.Text, 2)).With(Spanned(Tx.fusion_byproducts.Text, 2))
+                .With(Spanned(Tx.produced_gases.Text, 6)).With(Spanned(Tx.effects.Text, 6)),
             // tg: Recipes.tsx:149
-            new UiNode(UiKind.TableRow) { Key = "header2" }.With(HeaderCell(), HeaderCell("Primary"), HeaderCell("Secondary")).With(Spanned(null, 2))
-                .With(Enumerable.Range(1, 6).Select(t => HeaderCell("Tier " + t)))
+            new UiNode(UiKind.TableRow) { Key = "header2" }.With(HeaderCell(), HeaderCell(Tx.primary.Text), HeaderCell(Tx.secondary.Text)).With(Spanned(null, 2))
+                .With(Enumerable.Range(1, 6).Select(t => HeaderCell(Loc.T(Tx.tier, t))))
                 .With(RecipeEffectStructure.Select(e => new UiNode(UiKind.TableCell) { Key = e.Param, Color = "label", TextAlign = "center", Tooltip = e.Label }.With(EffectIcon(e.Icon, "label")))));
 
         // tg: Recipes.tsx:183  the recipes with an id (the "Nothing" entry has none)
@@ -567,7 +566,7 @@ public static class Hypertorus
                 {
                     double value = recipe.Num(e.Param);
                     string tooltip = e.MaxTemperatureTooltip
-                        ? "Maximum: " + ToExponential(baseMaxTemperature * value) + " K"
+                        ? Loc.T(Tx.maximum_k, ToExponential(baseMaxTemperature * value))
                         : "x" + TguiFormat.JsNumber(value);
                     // Note that the minus icon is wider than the arrow icons, so we set the width to work with both without jumping.
                     return new UiNode(UiKind.TableCell) { Key = id + ":" + e.Param, TextAlign = "center", Tooltip = tooltip }.With(
@@ -659,8 +658,8 @@ public static class Hypertorus
 
         if (show_min)
             TemperatureLabel("min_temp", minTemperature, force: true);
-        TemperatureLabel("prev_fusion_temp", prev_power_level_temperature, "chevron-down", "Previous Fusion Level");
-        TemperatureLabel("next_fusion_temp", next_power_level_temperature, "chevron-up", "Next Fusion Level");
+        TemperatureLabel("prev_fusion_temp", prev_power_level_temperature, "chevron-down", Tx.previous_fusion_level.Text);
+        TemperatureLabel("next_fusion_temp", next_power_level_temperature, "chevron-up", Tx.next_fusion_level.Text);
         if (show_max)
             TemperatureLabel("max_temp", maxTemperature);
 
@@ -705,7 +704,7 @@ public static class Hypertorus
                     })
                 : new UiNode(UiKind.Fragment).With(
                     new UiNode(UiKind.Box) { TextAlign = "center", Text = label },
-                    new UiNode(UiKind.Box) { Key = "temp:" + label, TextAlign = "center", Color = "red", Text = "Empty" },
+                    new UiNode(UiKind.Box) { Key = "temp:" + label, TextAlign = "center", Color = "red", Text = Tx.empty.Text },
                     new UiNode(UiKind.Box) { Text = " " });
 
             return new UiNode(UiKind.StackItem) { Key = label }.With(
@@ -714,17 +713,17 @@ public static class Hypertorus
                     new UiNode(UiKind.StackItem) { Color = "label" }.With(barLabel)));
         }
 
-        return new UiNode(UiKind.Section) { Title = "Gas Monitoring" }.With(
+        return new UiNode(UiKind.Section) { Title = Tx.gas_monitoring.Text }.With(
             new UiNode(UiKind.Stack) { Key = "temperatures" }.With(
                 new UiNode(UiKind.StackItem).With(axis),
                 // tg: .hypertorus-temperatures__y-axis: the axis line beside the labels
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.ColorBox) { Color = "label", Width = "1px", Height = Px(ChartHeight) }),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                     new UiNode(UiKind.Stack) { Key = "chart", Justify = "space-around" }.With(
-                        TemperatureBar("Fusion", internal_fusion_temperature, internal_fusion_temperature_delta, "#f2711c"),
-                        TemperatureBar("Moderator", moderator_internal_temperature, moderator_internal_temperature_delta, "#e03997"),
-                        TemperatureBar("Coolant", internal_coolant_temperature, internal_coolant_temperature_delta, "aliceblue"),
-                        TemperatureBar("Output", internal_output_temperature, internal_output_temperature_delta, "#20b142")))));
+                        TemperatureBar(Tx.fusion.Text, internal_fusion_temperature, internal_fusion_temperature_delta, "#f2711c"),
+                        TemperatureBar(Tx.moderator.Text, moderator_internal_temperature, moderator_internal_temperature_delta, "#e03997"),
+                        TemperatureBar(Tx.coolant.Text, internal_coolant_temperature, internal_coolant_temperature_delta, "aliceblue"),
+                        TemperatureBar(Tx.output.Text, internal_output_temperature, internal_output_temperature_delta, "#20b142")))));
     }
 
     // an empty box of a height in pixels (tg's absolute positions within the chart's 200 px)

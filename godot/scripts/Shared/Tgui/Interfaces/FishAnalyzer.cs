@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_FishAnalyzer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class FishAnalyzer
         if (searchText.Length > 0)
             fishes = fishes.Where(search);
         // <Window title="Fish Analyzer" width={fish_scanned ? 530 : 700} height={fish_scanned ? 270 : 460}>
-        return c.Window(scanned ? 530 : 700, scanned ? 270 : 460, "Fish Analyzer",
+        return c.Window(scanned ? 530 : 700, scanned ? 270 : 460, Tx.fish_analyzer.Text,
             new UiNode(UiKind.Stack) { Key = "body", Vertical = true, Fill = true, Background = "#402784" }.With(
                 !scanned
                     ? new UiNode(UiKind.StackItem) { Key = "search-row" }.With(new UiNode(UiKind.Section) { Key = "search-section" }.With(new UiNode(UiKind.Input)
@@ -30,14 +31,14 @@ public static class FishAnalyzer
                         Key = "search",
                         AutoFocus = true,
                         Height = "20px",
-                        Tooltip = "Search Fish...",
+                        Tooltip = Tx.search_fish.Text,
                         TextValue = searchText,
                         Fluid = true,
                         OnInput = value => c.SetState("searchText", value ?? ""),
                     }))
                     : null,
                 new UiNode(UiKind.StackItem) { Key = "list-row", Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Key = "fish", Title = "Fish", Fill = true, Scrollable = true }.With(
+                    new UiNode(UiKind.Section) { Key = "fish", Title = Tx.fish.Text, Fill = true, Scrollable = true }.With(
                         new UiNode(UiKind.Stack) { Key = "fish-list", Wrap = true }.With(
                             fishes.Select((fish, index) => new UiNode(UiKind.StackItem)
                             {
@@ -66,8 +67,8 @@ public static class FishAnalyzer
                                 Height = "40px",
                                 Background = "#1a0940",
                             }),
-                            new UiNode(UiKind.StackItem) { Key = "weight", Text = fish.Str("fish_weight") + " kiloclam", FontSize = "10px" },
-                            new UiNode(UiKind.StackItem) { Key = "size", Text = fish.Str("fish_size") + " cm", FontSize = "10px" })),
+                            new UiNode(UiKind.StackItem) { Key = "weight", Text = Loc.T(Tx.kiloclam, fish.Str("fish_weight")), FontSize = "10px" },
+                            new UiNode(UiKind.StackItem) { Key = "size", Text = Loc.T(Tx.cm, fish.Str("fish_size")), FontSize = "10px" })),
                     new UiNode(UiKind.StackItem) { Key = "name-column", Grow = 1 }.With(
                         new UiNode(UiKind.Stack) { Key = "name-stack", Vertical = true }.With(
                             new UiNode(UiKind.StackItem) { Key = "name", Text = DissectName(fish.Str("fish_name")).ToUpperInvariant(), Bold = true, FontSize = "13px" },
@@ -80,21 +81,21 @@ public static class FishAnalyzer
                                 Color = "white",
                             },
                             new UiNode(UiKind.StackItem) { Key = "traits" }.With(traits.Count == 0
-                                ? new UiNode(UiKind.Button) { Key = "no-traits", Text = "None", Color = "transparent", Tooltip = "Fish has no traits!" }
+                                ? new UiNode(UiKind.Button) { Key = "no-traits", Text = Tx.none.Text, Color = "transparent", Tooltip = Tx.fish_has_no_traits.Text }
                                 : new UiNode(UiKind.Stack) { Key = "trait-list", Vertical = true }.With(traits.Select((trait, index) => new UiNode(UiKind.StackItem) { Key = "trait-" + index }.With(
                                     new UiNode(UiKind.Button)
                                     {
                                         Key = "trait",
                                         Text = trait.Str("trait_name"),
                                         Color = "transparent",
-                                        Tooltip = "Inheritance: " + trait.Str("trait_inherit") + "%\n" + trait.Str("trait_desc"),
+                                        Tooltip = Loc.T(Tx.inheritance, trait.Str("trait_inherit"), trait.Str("trait_desc")),
                                     })).ToArray())))),
                     new UiNode(UiKind.StackItem) { Key = "bars-column", Grow = 1 }.With(
                         new UiNode(UiKind.Stack) { Key = "bars", Vertical = true }.With(
-                            new UiNode(UiKind.StackItem) { Key = "health-row" }.With(new UiNode(UiKind.Box) { Key = "health-label", Text = "Health:" }, Bar("health", fish.Num("fish_health") / 100)),
-                            new UiNode(UiKind.StackItem) { Key = "hunger-row" }.With(new UiNode(UiKind.Box) { Key = "hunger-label", Text = "Hunger:" }, Bar("hunger", fish.Num("fish_hunger"))),
+                            new UiNode(UiKind.StackItem) { Key = "health-row" }.With(new UiNode(UiKind.Box) { Key = "health-label", Text = Tx.health.Text }, Bar("health", fish.Num("fish_health") / 100)),
+                            new UiNode(UiKind.StackItem) { Key = "hunger-row" }.With(new UiNode(UiKind.Box) { Key = "hunger-label", Text = Tx.hunger.Text }, Bar("hunger", fish.Num("fish_hunger"))),
                             new UiNode(UiKind.StackItem) { Key = "evolutions" }.With(evolutions.Count == 0
-                                ? new UiNode(UiKind.Box) { Key = "no-evolutions", Text = "No evolutions!" }
+                                ? new UiNode(UiKind.Box) { Key = "no-evolutions", Text = Tx.no_evolutions.Text }
                                 : new UiNode(UiKind.Stack) { Key = "evolution-list", Vertical = true }.With(evolutions.Select((evolution, index) => new UiNode(UiKind.StackItem) { Key = "evolution-" + index }.With(
                                     EvolutionItem(evolution, fish))).ToArray())))))),
             new UiNode(UiKind.StackItem) { Key = "needs" }.With(

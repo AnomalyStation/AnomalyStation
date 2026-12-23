@@ -1,0 +1,11 @@
+un-evolve-all-abilities-and-refund-genet = Un-evolve all abilities and refund genetic points.
+need-more-dna-to-readapt = Need more DNA to readapt.
+readapt = Readapt ({ $a1 })
+search = Search...
+detailed-view = Detailed view
+compact-view = Compact view
+no-abilities-found = No abilities found.
+no-abilities-in-this-category = No abilities in this category.
+dna = { $a1 } DNA
+cost-dna = Cost: { $a1 } DNA
+owned = { $a1 } (Owned)

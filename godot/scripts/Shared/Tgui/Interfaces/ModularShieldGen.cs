@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ModularShieldGen;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,23 +25,23 @@ public static class ModularShieldGen
         bool initiatingField = data.Truthy("initiating_field");
 
         // tg: ModularShieldGen.tsx:44  <Window title="Modular Shield Generator" width={690} height={225}>
-        return c.Window(690, 225, "Modular Shield Generator",
+        return c.Window(690, 225, Tx.modular_shield_generator.Text,
             new UiNode(UiKind.Stack) { Fill = true }.With(
                 // tg: ModularShieldGen.tsx:47
                 new UiNode(UiKind.StackItem) { Grow = 2 }.With(
-                    new UiNode(UiKind.Section) { Title = "Shield Strength", Color = recovering ? "red" : "white" }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.shield_strength.Text, Color = recovering ? "red" : "white" }.With(
                         Bar("strength", currentStrength, maxStrength, $"{TguiFormat.JsNumber(currentStrength)}/{TguiFormat.JsNumber(maxStrength)}")),
                     // tg: ModularShieldGen.tsx:64
-                    new UiNode(UiKind.Section) { Title = "Regeneration and Radius" }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.regeneration_and_radius.Text }.With(
                         Bar("regeneration", currentRegeneration, maxRegeneration,
-                            $"Regeneration {TguiFormat.JsNumber(currentRegeneration)}/{TguiFormat.JsNumber(maxRegeneration)}"),
+                            Loc.T(Tx.regeneration, TguiFormat.JsNumber(currentRegeneration), TguiFormat.JsNumber(maxRegeneration))),
                         new UiNode(UiKind.Section).With(
-                            Bar("radius", currentRadius, maxRadius, $"Radius {TguiFormat.JsNumber(currentRadius)}/{TguiFormat.JsNumber(maxRadius)}")))),
+                            Bar("radius", currentRadius, maxRadius, Loc.T(Tx.radius, TguiFormat.JsNumber(currentRadius), TguiFormat.JsNumber(maxRadius)))))),
                 // tg: ModularShieldGen.tsx:91
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Title = "Settings" }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.settings.Text }.With(
                         new UiNode(UiKind.LabeledList).With(
-                            new UiNode(UiKind.LabeledItem) { Label = "Set Radius" }.With(
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.set_radius.Text }.With(
                                 new UiNode(UiKind.NumberInput)
                                 {
                                     Key = "set-radius",
@@ -54,25 +55,25 @@ public static class ModularShieldGen
                                     OnChange = value => c.Act("set_radius", ("new_radius", value)),
                                 }),
                             // tg: ModularShieldGen.tsx:107
-                            new UiNode(UiKind.LabeledItem) { Label = "Limitations" }.With(
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.limitations.Text }.With(
                                 new UiNode(UiKind.Button)
                                 {
                                     Key = "exterior",
                                     Disabled = active,
-                                    Text = exteriorOnly ? "External only" : "Internal & External",
+                                    Text = exteriorOnly ? Tx.external_only.Text : Tx.internal_external.Text,
                                     OnClick = () => c.Act("toggle_exterior"),
                                 }))),
                     // tg: ModularShieldGen.tsx:117
                     new UiNode(UiKind.Section).With(
                         new UiNode(UiKind.LabeledList).With(
-                            new UiNode(UiKind.LabeledItem) { Label = "Toggle Power" }.With(
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.toggle_power.Text }.With(
                                 new UiNode(UiKind.Button)
                                 {
                                     Key = "power",
                                     Bold = true,
                                     Disabled = recovering || initiatingField,
                                     Selected = active,
-                                    Text = active ? "On" : "Off",
+                                    Text = active ? Tx.on.Text : Tx.off.Text,
                                     Icon = "power-off",
                                     OnClick = () => c.Act("toggle_shields"),
                                 }))))));

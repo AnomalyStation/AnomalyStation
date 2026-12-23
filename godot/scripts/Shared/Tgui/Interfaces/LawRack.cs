@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LawRack;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -51,9 +52,9 @@ public static class LawRack
         int slotNumber = index + 1;
 
         string screwTooltip = security == SCREWED && !holdingScrewdriver
-            ? "You need a screwdriver to unscrew this module."
+            ? Tx.you_need_a_screwdriver_to_unscrew_this.Text
             : holdingScrewdriver && security == WELDED
-                ? "You can't remove the screws before unwelding it."
+                ? Tx.you_cant_remove_the_screws_before_unweld.Text
                 : null;
         bool screwDisabled = !holdingScrewdriver || empty || security == WELDED;
         bool noscrew = empty || security == NONE;
@@ -67,14 +68,14 @@ public static class LawRack
                 TextAlign = "center",
                 Fluid = true,
                 Tooltip = security == WELDED && !holdingWelder
-                    ? "You can't remove this module before unwelding it."
+                    ? Tx.you_cant_remove_this_module_before_unwel.Text
                     : holdingWelder && security == NONE && !empty
-                        ? "Screw this module in place before welding."
+                        ? Tx.screw_this_module_in_place_before_weldin.Text
                         : null,
                 Background = security == WELDED ? "#646464" : null, // .LawRack__Welded
                 Disabled = !holdingWelder || empty || security == NONE,
                 OnClick = () => c.Act("weld_module", ("slot", slotNumber)),
-                Text = security == WELDED ? "Welded" : empty ? (string.IsNullOrEmpty(name) ? "Empty" : name) : "Weld Module",
+                Text = security == WELDED ? Tx.welded.Text : empty ? (string.IsNullOrEmpty(name) ? Tx.empty.Text : name) : Tx.weld_module.Text,
             });
         }
         if (security != WELDED && holdingMultitool)
@@ -86,7 +87,7 @@ public static class LawRack
                 Fluid = true,
                 Disabled = !slot.Truthy("ioned"),
                 OnClick = () => c.Act("multitool_module", ("slot", slotNumber)),
-                Text = "Repair Ion Damage",
+                Text = Tx.repair_ion_damage.Text,
             });
         }
         if (security != WELDED && !holdingMultitool && !holdingWelder)
@@ -96,10 +97,10 @@ public static class LawRack
                 Key = "module" + index,
                 TextAlign = "center",
                 Fluid = true,
-                Tooltip = security == SCREWED ? "You can't remove this module before unscrewing it." : null,
+                Tooltip = security == SCREWED ? Tx.you_cant_remove_this_module_before_unscr.Text : null,
                 Disabled = (!holdingModule && empty) || security != NONE,
                 OnClick = () => c.Act(holdingModule && empty ? "insert_module" : "remove_module", ("slot", slotNumber)),
-                Text = TguiFormat.CapitalizeAll(string.IsNullOrEmpty(name) ? "Empty" : name), // textTransform: capitalize
+                Text = TguiFormat.CapitalizeAll(string.IsNullOrEmpty(name) ? Tx.empty.Text : name), // textTransform: capitalize
             });
         }
 
@@ -182,18 +183,18 @@ public static class LawRack
 
         return new UiNode(UiKind.Stack).With(
             new UiNode(UiKind.StackItem) { Width = "50%" }.With(Console(
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Bold = true, Text = "> Linked Rack:" }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = hasParent ? TguiFormat.Capitalize(parentRack.Str("name")) : "N/A" }))),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Bold = true, Text = Tx.linked_rack.Text }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = hasParent ? TguiFormat.Capitalize(parentRack.Str("name")) : Tx.n_a.Text }))),
             new UiNode(UiKind.StackItem) { Width = "50%", Align = "center" }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "unlink_rack",
                     Fluid = true,
                     Disabled = depowered || !hasParent,
-                    Tooltip = depowered ? "No power!" : hasParent ? null : "No linked rack!",
+                    Tooltip = depowered ? Tx.no_power.Text : hasParent ? null : Tx.no_linked_rack.Text,
                     Color = depowered || !hasParent ? "grey" : "black",
                     OnClick = () => c.Act("unlink_rack"),
-                    Text = "> Unlink Rack",
+                    Text = Tx.unlink_rack.Text,
                 }),
                 new UiNode(UiKind.StackItem).With(LinkableFloating(c, rackLink, linkableRacks,
                     (rackRef, name) => c.Act("link_rack", ("rack_ref", rackRef), ("rack_name", name)),
@@ -203,10 +204,10 @@ public static class LawRack
                         Key = "new_link",
                         Fluid = true,
                         Disabled = linkableRacks.Count == 0 || depowered || hasParent,
-                        Tooltip = depowered ? "No power!" : linkableRacks.Count > 0 ? (hasParent ? "Already linked!" : null) : "No linkable racks!",
+                        Tooltip = depowered ? Tx.no_power.Text : linkableRacks.Count > 0 ? (hasParent ? Tx.already_linked.Text : null) : Tx.no_linkable_racks.Text,
                         Color = depowered || hasParent ? "grey" : "black",
                         OnClick = () => c.SetState("rackLink", !rackLink),
-                        Text = "> New Link",
+                        Text = Tx.new_link.Text,
                     }, "float_racks")))));
     }
 
@@ -223,8 +224,8 @@ public static class LawRack
 
         return new UiNode(UiKind.Stack).With(
             new UiNode(UiKind.StackItem).With(Console(
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Bold = true, Text = "> Linked Silicons:" }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Wrap = true, Text = linkedMobs.Count > 0 ? string.Join(", ", linkedMobs) : "N/A" }))),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Bold = true, Text = Tx.linked_silicons.Text }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Wrap = true, Text = linkedMobs.Count > 0 ? string.Join(", ", linkedMobs) : Tx.n_a.Text }))),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
                 UnlinkableFloating(c, siliconUnlink, linkedMobs,
                     (index, name) => c.Act("unlink_silicon", ("silicon_index", index), ("silicon_name", name)),
@@ -234,11 +235,11 @@ public static class LawRack
                         Key = "manage",
                         Fluid = true,
                         Disabled = linkedMobs.Count == 0 || depowered,
-                        Tooltip = depowered ? "No power!" : linkedMobs.Count > 0 ? null : "No linked silicons!",
+                        Tooltip = depowered ? Tx.no_power.Text : linkedMobs.Count > 0 ? null : Tx.no_linked_silicons.Text,
                         Color = depowered || linkedMobs.Count == 0 ? "grey" : "black",
                         OnClick = () => c.SetState("siliconUnlink", !siliconUnlink),
-                        Text = "> Manage Connections",
-                    }, !depowered, depowered ? "No power!" : null, "float_unlink"),
+                        Text = Tx.manage_connections.Text,
+                    }, !depowered, depowered ? Tx.no_power.Text : null, "float_unlink"),
                 new UiNode(UiKind.StackItem).With(LinkableFloating(c, siliconLink, linkableSilicons,
                     (siliconRef, name) => c.Act("link_silicon", ("silicon_ref", siliconRef), ("silicon_name", name)),
                     () => c.SetState("siliconLink", false),
@@ -247,10 +248,10 @@ public static class LawRack
                         Key = "new_connection",
                         Fluid = true,
                         Disabled = linkableSilicons.Count == 0 || depowered || hasParent,
-                        Tooltip = depowered ? "No power!" : linkableSilicons.Count > 0 ? (hasParent ? "Linked to another rack!" : null) : "No linkable silicons!",
+                        Tooltip = depowered ? Tx.no_power.Text : linkableSilicons.Count > 0 ? (hasParent ? Tx.linked_to_another_rack.Text : null) : Tx.no_linkable_silicons.Text,
                         Color = depowered || linkableSilicons.Count == 0 ? "gray" : "black",
                         OnClick = () => c.SetState("siliconLink", !siliconLink),
-                        Text = "> New Connection",
+                        Text = Tx.new_connection.Text,
                     }, "float_link")))));
     }
 
@@ -281,7 +282,7 @@ public static class LawRack
             slots.Select((slot, index) => new UiNode(UiKind.StackItem) { Key = "row" + index }.With(LawSlot(c, data, slot, index))));
         if (linkedRackModuleCount != null && linkedRackModuleCount.Kind != UiValueKind.Null)
             slotList.With(new UiNode(UiKind.StackItem) { Key = "remote", Background = "#000000", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Text = $"{(long)linkedRackModuleCount.AsNum()} other module(s) are being loaded remotely." }));
+                new UiNode(UiKind.Box) { Text = Loc.T(Tx.other_module_s_are_being_loaded_remotely, (long)linkedRackModuleCount.AsNum()) }));
 
         var controls = new UiNode(UiKind.Stack);
         if (hasCoreSlot)
@@ -291,17 +292,17 @@ public static class LawRack
         if (linkedMobsValue != null && linkedMobsValue.Kind != UiValueKind.Null)
             controls.With(new UiNode(UiKind.StackItem) { Key = "base", Grow = 1 }.With(BaseDisplay(c, data)));
 
-        return c.Window(400, slots.Count * 40 + 200, "Module Rack",
+        return c.Window(400, slots.Count * 40 + 200, Tx.module_rack.Text,
             new UiNode(UiKind.Section).With(slotList),
             new UiNode(UiKind.Section)
             {
-                Title = "Controls",
+                Title = Tx.controls.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "refresh",
                     Icon = "refresh",
                     Disabled = depowered || refreshCooldown > 0,
-                    Tooltip = depowered ? "No power!" : refreshCooldown > 0 ? $"Cooldown: {System.Math.Round(refreshCooldown / 10)}s" : "Refreshes module and link data.",
+                    Tooltip = depowered ? Tx.no_power.Text : refreshCooldown > 0 ? Loc.T(Tx.cooldown_s, System.Math.Round(refreshCooldown / 10)) : Tx.refreshes_module_and_link_data.Text,
                     OnClick = () => c.Act("refresh"),
                 },
             }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(new UiNode(UiKind.StackItem).With(controls))));

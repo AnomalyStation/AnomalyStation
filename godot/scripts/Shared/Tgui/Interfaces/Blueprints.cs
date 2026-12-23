@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Blueprints;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,7 +28,7 @@ public static class Blueprints
 
     // tg: Blueprints.tsx:52
     private static UiNode WireList(TguiContext c) => new UiNode(UiKind.Section).With(
-        new UiNode(UiKind.Button) { Key = "back", Fluid = true, Icon = "chevron-left", Text = "Back", OnClick = () => c.Act("exit_legend") },
+        new UiNode(UiKind.Button) { Key = "back", Fluid = true, Icon = "chevron-left", Text = Tx.back.Text, OnClick = () => c.Act("exit_legend") },
         new UiNode(UiKind.Stack) { Key = "devices", Fill = true, Wrap = true }.With(
             c.Data.Arr("wire_devices").Select(wire =>
             {
@@ -44,8 +45,8 @@ public static class Blueprints
 
     // tg: Blueprints.tsx:80
     private static UiNode WireArea(TguiContext c) => new UiNode(UiKind.Section).With(
-        new UiNode(UiKind.Button) { Key = "back", Fluid = true, Icon = "chevron-left", Text = "Back", OnClick = () => c.Act("view_legend") },
-        new UiNode(UiKind.Box) { Key = "wires_name", Bold = true, Text = c.Data.Str("wires_name") + " wires:" },
+        new UiNode(UiKind.Button) { Key = "back", Fluid = true, Icon = "chevron-left", Text = Tx.back.Text, OnClick = () => c.Act("view_legend") },
+        new UiNode(UiKind.Box) { Key = "wires_name", Bold = true, Text = Loc.T(Tx.wires, c.Data.Str("wires_name")) },
         new UiNode(UiKind.Fragment).With(c.Data.Arr("wire_data").Select(wire =>
         {
             // <Box ml={1} m={1}><span style={{ color: wire.color }}>{wire.color}</span>: {wire.message}</Box>
@@ -60,17 +61,17 @@ public static class Blueprints
     {
         UiValue data = c.Data;
         bool viewing = data.Truthy("viewing");
-        return new UiNode(UiKind.Section) { Title = data.Str("station_name") + " blueprints" }.With(
+        return new UiNode(UiKind.Section) { Title = Loc.T(Tx.blueprints, data.Str("station_name")) }.With(
             new UiNode(UiKind.Box) { Key = "fluff", FontSize = 0.9, Text = data.Str("fluff_notice"), Wrap = true },
             new UiNode(UiKind.Divider),
             new UiNode(UiKind.Box) { Key = "notice", Bold = true, TextAlign = "center", Text = data.Str("area_notice") },
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-                new UiNode(UiKind.StackItem).With(MenuButton("create", "pencil", "Create or modify an existing area", () => c.Act("create_area"))),
-                new UiNode(UiKind.StackItem).With(MenuButton("rename", "font", "Change area name", () => c.Act("edit_area"))),
+                new UiNode(UiKind.StackItem).With(MenuButton("create", "pencil", Tx.create_or_modify_an_existing_area.Text, () => c.Act("create_area"))),
+                new UiNode(UiKind.StackItem).With(MenuButton("rename", "font", Tx.change_area_name.Text, () => c.Act("edit_area"))),
                 // tg: Blueprints.tsx:139  iconPosition="right" (the kit draws the icon first)
                 new UiNode(UiKind.StackItem).With(MenuButton("docking", data.Truthy("area_allows_shuttle_docking") ? "toggle-on" : "toggle-off",
-                    "Allow shuttle docking", () => c.Act("toggle_allow_shuttle_docking"))),
-                new UiNode(UiKind.StackItem).With(MenuButton("legend", "chevron-right", "View wire color legend", () => c.Act("view_legend"))),
+                    Tx.allow_shuttle_docking.Text, () => c.Act("toggle_allow_shuttle_docking"))),
+                new UiNode(UiKind.StackItem).With(MenuButton("legend", "chevron-right", Tx.view_wire_color_legend.Text, () => c.Act("view_legend"))),
                 new UiNode(UiKind.StackItem).With(
                     new UiNode(UiKind.Stack) { Fill = true }.With(
                         new UiNode(UiKind.StackItem) { Grow = 1 }.With(
@@ -80,12 +81,12 @@ public static class Blueprints
                                 Fluid = true,
                                 Icon = "wrench",
                                 Color = viewing ? "red" : null,
-                                Text = (viewing ? "Hide" : "View") + " structural data",
+                                Text = Loc.T(Tx.structural_data, viewing ? Tx.hide.Text : Tx.view.Text),
                                 OnClick = () => c.Act(viewing ? "hide_blueprints" : "view_blueprints"),
                             }),
                         viewing
                             ? new UiNode(UiKind.StackItem).With(
-                                new UiNode(UiKind.Button) { Key = "refresh", Icon = "refresh", Tooltip = "Refresh structural data", OnClick = () => c.Act("refresh") })
+                                new UiNode(UiKind.Button) { Key = "refresh", Icon = "refresh", Tooltip = Tx.refresh_structural_data.Text, OnClick = () => c.Act("refresh") })
                             : null))));
     }
 

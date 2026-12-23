@@ -1,0 +1,17 @@
+connection-lost = Connection lost
+couldnt-connect = Couldn't connect
+the-server-is-full-try-again-in = The server is full. Try again in a few minutes.
+this-server-runs-another-version-of-the = This server runs another version of the game. Join it from the launcher, which gets the right version.
+the-server-is-still-starting-try-again = The server is still starting. Try again in a minute.
+someone-is-already-playing-under-your-na = Someone is already playing under your name on this server.
+the-server-didnt-recognise-your-characte = The server didn't recognise your character. Try again.
+the-server-didnt-accept-this-name = The server didn't accept this name.
+the-server-didnt-accept-this-games-reque = The server didn't accept this game's request to join.
+you-were-kicked-from-the-server = You were kicked from the server.
+the-server-closed-the-connection-the-gam = The server closed the connection: the game sent too much at once.
+the-server-is-shutting-down-try-again = The server is shutting down. Try again when it is back.
+you-joined-this-server-from-another-wind = You joined this server from another window or computer.
+you-are-banned-from-this-server = You are banned from this server.
+this-server-needs-a-login-from-the = This server needs a login from the launcher. Start the game from the launcher and pick this server there.
+the-connection-to-the-server-was-lost = The connection to the server was lost.
+the-server-didnt-answer-it-may-be = The server didn't answer. It may be offline or restarting.

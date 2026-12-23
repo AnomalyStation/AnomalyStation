@@ -1,0 +1,17 @@
+information = Information
+the-enhanced-interrogation-chamber-is-de = The Enhanced Interrogation Chamber is designed to induce a deep-rooted trance trigger into the subject. Once the procedure is complete, by using the implanted trigger phrase, the authorities are able to ensure immediate and complete obedience and truthfulness.
+occupant-information = Occupant Information
+name = Name
+no-occupant = No Occupant
+status = Status
+conscious = Conscious
+unconscious = Unconscious
+dead = Dead
+operations = Operations
+door = Door
+open = Open
+closed = Closed
+trigger-phrase = Trigger Phrase
+interrogate-occupant = Interrogate Occupant
+interrupt-interrogation = Interrupt Interrogation
+begin-enhanced-interrogation = Begin Enhanced Interrogation

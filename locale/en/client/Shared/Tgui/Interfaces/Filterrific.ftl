@@ -1,0 +1,9 @@
+unknown-object = Unknown Object
+no-filters = No filters
+add-filter = Add Filter
+do-not-mess-with-existing-filters-if = DO NOT MESS WITH EXISTING FILTERS IF YOU DO NOT KNOW THE CONSEQUENCES. YOU HAVE BEEN WARNED.
+mass-edit = MASS EDIT:
+apply = Apply
+filterrific = Filterrific
+rename = Rename
+not-found-this-is-an-error = Not Found (This is an error)

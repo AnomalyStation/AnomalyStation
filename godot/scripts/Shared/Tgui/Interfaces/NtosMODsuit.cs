@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosMODsuit;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,7 +24,7 @@ public static class NtosMODsuit
                 Key = "no_suit",
                 Color = "danger",
                 FontSize = "12px",
-                Text = "No Modular suit connected, please tap a suit on the application host to sync on",
+                Text = Tx.no_modular_suit_connected_please_tap_a.Text,
             };
         return MODsuit.Content(c);
     }

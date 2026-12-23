@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Crayon;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,14 +23,14 @@ public static class Crayon
         return c.Window(600, 600, null,
             // tg: Crayon.tsx:37  {!!capOrChanges && <Section title="Basic">}
             capOrChanges
-                ? new UiNode(UiKind.Section) { Title = "Basic" }.With(
+                ? new UiNode(UiKind.Section) { Title = Tx.basic.Text }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Cap" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.cap.Text }.With(
                             new UiNode(UiKind.Button)
                             {
                                 Key = "cap",
                                 Icon = is_capped ? "power-off" : "times",
-                                Text = is_capped ? "On" : "Off",
+                                Text = is_capped ? Tx.on.Text : Tx.off.Text,
                                 Selected = is_capped,
                                 OnClick = () => c.Act("toggle_cap"),
                             }),
@@ -38,12 +39,12 @@ public static class Crayon
                             new UiNode(UiKind.Button)
                             {
                                 Key = "custom",
-                                Text = "Custom color",
+                                Text = Tx.custom_color.Text,
                                 OnClick = () => c.Act("custom_color"),
                             })))
                 : null,
             // tg: Crayon.tsx:58  <Section title="Stencil">
-            new UiNode(UiKind.Section) { Title = "Stencil" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.stencil.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
                     drawables.Select(drawable =>
                         new UiNode(UiKind.LabeledItem) { Key = drawable.Str("name"), Label = drawable.Str("name") }.With(
@@ -60,13 +61,13 @@ public static class Crayon
                             }))))),
             // tg: Crayon.tsx:81  {!!is_literate_user && <Section title="Text">}
             data.Truthy("is_literate_user")
-                ? new UiNode(UiKind.Section) { Title = "Text" }.With(
+                ? new UiNode(UiKind.Section) { Title = Tx.text.Text }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Current Buffer", Text = data.Str("text_buffer") }),
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.current_buffer.Text, Text = data.Str("text_buffer") }),
                     new UiNode(UiKind.Button)
                     {
                         Key = "new-text",
-                        Text = "New Text",
+                        Text = Tx.new_text.Text,
                         OnClick = () => c.Act("enter_text"),
                     })
                 : null);

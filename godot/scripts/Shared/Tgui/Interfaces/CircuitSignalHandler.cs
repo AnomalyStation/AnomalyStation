@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CircuitSignalHandler;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,7 +24,7 @@ public static class CircuitSignalHandler
     {
         for (int i = 0; i < 24; i++)
             if (1 << i == bitflag)
-                return $"Flag {i + 1}";
+                return Loc.T(Tx.flag, i + 1);
         return null;
     }
 
@@ -53,13 +54,13 @@ public static class CircuitSignalHandler
                 OnClick = onClick,
             });
 
-        UiNode responses = new UiNode(UiKind.Section) { Key = "responses", Title = "Responses", Fill = true, Scrollable = true }.With(
+        UiNode responses = new UiNode(UiKind.Section) { Key = "responses", Title = Tx.responses.Text, Fill = true, Scrollable = true }.With(
             new UiNode(UiKind.Stack) { Key = "list", Vertical = true }.With(
                 responseList.Select((val, index) => EntryNode(c, "response" + index, val.Name, FlagName(val.Bitflag), null,
                         onRemove: () => { responseList.RemoveAt(index); Changed(); },
                         onChange: value => { val.Name = value; Changed(); },
                         onSetOption: null))
-                    .Append(AddButton("add_response", "Add Response", () =>
+                    .Append(AddButton("add_response", Tx.add_response.Text, () =>
                     {
                         // tg's Object.keys of the bitflag map: the flags in order, the next unused one by the list's length
                         int count = responseList.Count;
@@ -67,13 +68,13 @@ public static class CircuitSignalHandler
                         Changed();
                     }))));
 
-        UiNode parameters = new UiNode(UiKind.Section) { Key = "parameters", Title = "Parameters", Fill = true, Scrollable = true }.With(
+        UiNode parameters = new UiNode(UiKind.Section) { Key = "parameters", Title = Tx.parameters.Text, Fill = true, Scrollable = true }.With(
             new UiNode(UiKind.Stack) { Key = "list", Vertical = true }.With(
                 parameterList.Select((val, index) => EntryNode(c, "parameter" + index, val.Name, val.Option, global_port_types,
                         onRemove: () => { parameterList.RemoveAt(index); Changed(); },
                         onChange: value => { val.Name = value; Changed(); },
                         onSetOption: type => { val.Option = type; Changed(); }))
-                    .Append(AddButton("add_parameter", "Add Parameter", () =>
+                    .Append(AddButton("add_parameter", Tx.add_parameter.Text, () =>
                     {
                         parameterList.Add(new Entry { Name = "Parameter", Option = global_port_types.FirstOrDefault() });
                         Changed();
@@ -85,7 +86,7 @@ public static class CircuitSignalHandler
                 new UiNode(UiKind.StackItem) { Key = "signal_id", Grow = 1 }.With(new UiNode(UiKind.Input)
                 {
                     Key = "signal_id",
-                    Tooltip = "Signal ID",
+                    Tooltip = Tx.signal_id.Text,
                     TextValue = signal_id,
                     Fluid = true,
                     OnInput = value => c.SetState("signal_id", value),
@@ -94,7 +95,7 @@ public static class CircuitSignalHandler
                 {
                     Key = "global",
                     Checkbox = global,
-                    Text = "Global",
+                    Text = Tx.global.Text,
                     OnClick = () => c.SetState("global", !global),
                 }))),
             new UiNode(UiKind.StackItem) { Key = "lists", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "lists", Fill = true }.With(
@@ -103,7 +104,7 @@ public static class CircuitSignalHandler
             new UiNode(UiKind.StackItem) { Key = "submit" }.With(new UiNode(UiKind.Button)
             {
                 Key = "submit",
-                Text = "Submit",
+                Text = Tx.submit.Text,
                 TextAlign = "center",
                 Fluid = true,
                 OnClick = () => c.Act("add_new_id",
@@ -128,7 +129,7 @@ public static class CircuitSignalHandler
             new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
                 Key = "name",
-                Tooltip = "Name",
+                Tooltip = Tx.name.Text,
                 TextValue = name,
                 Fluid = true,
                 OnInput = onChange,

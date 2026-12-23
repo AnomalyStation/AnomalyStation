@@ -1,0 +1,16 @@
+min = Min ({ $a1 })
+min-2 = Min
+max = Max ({ $a1 })
+max-2 = Max
+reset = Reset ({ $a1 })
+reset-2 = Reset
+type-something = Type something...
+search-mode-type-to-search-or-use = Search Mode. Type to search or use arrow keys to select manually.
+hotkey-mode-type-a-letter-to-jump = Hotkey Mode. Type a letter to jump to the first match. Enter to select.
+search = Search...
+search-2 = Search
+colour-editor = Colour Editor
+submit = SUBMIT
+submit-2 = Submit
+cancel = CANCEL
+cancel-2 = Cancel

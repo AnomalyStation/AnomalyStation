@@ -1,0 +1,14 @@
+none = None
+this-can-be-slow = This can be slow!
+all = All
+categories = Categories
+search = Search
+regex-search = RegEx Search
+case-sensitive = Case Sensitive
+clear-search = Clear Search
+invalid-regex = Invalid RegEx: { $a1 }
+semver = Semver
+data = Data
+showing-the-first-of-entries-refine-the = Showing the first { $a1 } of { $a2 } entries: refine the search.
+category-viewer = Category Viewer{ $a1 }
+select-a-category = {" "}- Select a category

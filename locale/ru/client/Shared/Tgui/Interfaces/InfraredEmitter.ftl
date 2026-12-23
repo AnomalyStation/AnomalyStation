@@ -1,0 +1,12 @@
+# machine draft
+status = Статус
+# machine draft
+on = Вкл.
+# machine draft
+off = Выкл.
+# machine draft
+visibility = Видимость
+# machine draft
+visible = Видимый
+# machine draft
+invisible = Невидимый

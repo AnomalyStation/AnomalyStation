@@ -1,0 +1,14 @@
+there-is-no-connection = There is no connection.
+back-to-the-editor = Back to the editor
+cursor-mode-returns-to-the-view = Cursor mode: { $a1 } returns to the view
+ping-ms-fps = Ping { $a1 } ms | { $a2 } FPS
+ne = NE
+se = SE
+sw = SW
+nw = NW
+cannot-move = {" "} (cannot move)
+waiting-for-the-servers-state = waiting for the server's state
+you-no-body-yet = you: no body yet
+free-camera = Free camera
+third-person = Third person
+first-person = First person

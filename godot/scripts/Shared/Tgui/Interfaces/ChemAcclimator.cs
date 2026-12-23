@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemAcclimator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -9,7 +10,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class ChemAcclimator
 {
     // tg: ChemAcclimator.tsx:13
-    private static readonly string[] States = { "Filling", "Heating", "Cooling", "Emptying" };
+    private static readonly string[] States = { Tx.filling.Text, Tx.heating.Text, Tx.cooling.Text, Tx.emptying.Text };
 
     // tg: ChemAcclimator.tsx:15
     public static UiNode Render(TguiContext c)
@@ -19,8 +20,8 @@ public static class ChemAcclimator
         // tg: ChemAcclimator.tsx:20  <Window width={320} height={130}>
         return c.Window(320, 130, null,
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Current Temperature", Text = TguiFormat.JsNumber(data.Num("chem_temp")) + " K" },
-                new UiNode(UiKind.LabeledItem) { Label = "Target Temperature" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.current_temperature.Text, Text = TguiFormat.JsNumber(data.Num("chem_temp")) + " K" },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.target_temperature.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "target",
@@ -33,7 +34,7 @@ public static class ChemAcclimator
                         StepPixelSize = 2,
                         OnChange = value => c.Act("set_target_temperature", ("temperature", value)),
                     }),
-                new UiNode(UiKind.LabeledItem) { Label = "Buffer" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.buffer.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "buffer",
@@ -47,6 +48,6 @@ public static class ChemAcclimator
                         OnChange = value => c.Act("change_volume", ("volume", value)),
                     }),
                 // tg: States[acclimate_state]: undefined (nothing drawn) outside the four
-                new UiNode(UiKind.LabeledItem) { Label = "Current State", Text = state >= 0 && state < States.Length ? States[state] : "" }));
+                new UiNode(UiKind.LabeledItem) { Label = Tx.current_state.Text, Text = state >= 0 && state < States.Length ? States[state] : "" }));
     }
 }

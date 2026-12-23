@@ -1,0 +1,15 @@
+primary-objectives = Primary Objectives
+market = Market
+lock = Lock
+tc = { $a1 } TC
+shop-locked = SHOP LOCKED
+detailed-view = Detailed view
+compact-view = Compact view
+search = Search...
+no-items-in-this-category = No items in this category.
+no-results-found = No results found.
+welcome-agent = WELCOME, AGENT.
+your-primary-objectives-are-as-follows-c = Your Primary Objectives are as follows. Complete these at all costs.
+renegotiate-contract = Renegotiate Contract
+replace-your-existing-primary-objectives = Replace your existing primary objectives with a custom one. This action can only be performed once.
+connection-secure = Connection Secure

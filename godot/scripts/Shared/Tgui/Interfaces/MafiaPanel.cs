@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MafiaPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class MafiaPanel
     {
         UiValue roleinfo = c.Data.Get("roleinfo");
         c.WindowTheme = roleinfo is { IsNull: false } ? roleinfo.Str("role_theme", null) : null;
-        return c.Window(900, 600, "Mafia", Data(c));
+        return c.Window(900, 600, Tx.mafia.Text, Data(c));
     }
 
     // tg: MafiaPanel.tsx:82  MafiaPanelData
@@ -27,7 +28,7 @@ public static class MafiaPanel
         string phase = data.Str("phase");
         bool hasRole = data.Get("roleinfo") is { IsNull: false };
         bool admin = data.Truthy("admin_controls");
-        string tab = c.UseState("mafia_tab", "Role list");
+        string tab = c.UseState("mafia_tab", Tx.role_list.Text);
 
         if (phase == "No Game")
         {
@@ -58,9 +59,9 @@ public static class MafiaPanel
             new UiNode(UiKind.StackItem) { Key = "players", Grow = 1 }.With(Players(c)),
             new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(
                 new UiNode(UiKind.Tabs) { Key = "mafia-tabs", Fluid = true }.With(
-                    Tab("Role list", "address-book", "This is the list of roles in the game. You can press the question mark to get a quick blurb about the role itself."),
-                    Tab("Notes", "pencil", "This is your notes, anything you want to write can be saved for future reference. You can also send it to chat with a button.")),
-                tab == "Role list" ? ListOfRoles(c) : tab == "Notes" ? Notes(c) : null))));
+                    Tab(Tx.role_list.Text, "address-book", Tx.this_is_the_list_of_roles_in.Text),
+                    Tab(Tx.notes.Text, "pencil", Tx.this_is_your_notes_anything_you_want.Text)),
+                tab == Tx.role_list.Text ? ListOfRoles(c) : tab == Tx.notes.Text ? Notes(c) : null))));
 
         var stack = new UiNode(UiKind.Stack) { Key = "game", Fill = true };
         if (hasRole)
@@ -76,7 +77,7 @@ public static class MafiaPanel
         var stack = new UiNode(UiKind.Stack) { Key = "chat-stack", Vertical = true, Fill = true };
         if (messages is { IsNull: false })
         {
-            var log = new UiNode(UiKind.Section) { Key = "logs", Fill = true, Scrollable = true, Title = "Chat Logs" };
+            var log = new UiNode(UiKind.Section) { Key = "logs", Fill = true, Scrollable = true, Title = Tx.chat_logs.Text };
             int index = 0;
             foreach (UiValue entry in c.Data.Arr("messages"))
                 log.With(new UiNode(UiKind.Box) { Key = "msg:" + index++, Wrap = true, Text = TguiFormat.DecodeHtmlEntities(entry.Str("msg")) });
@@ -89,7 +90,7 @@ public static class MafiaPanel
                     Height = "10%",
                     MaxLength = 300,
                     Candystripe = true,
-                    Tooltip = "Type to chat",
+                    Tooltip = Tx.type_to_chat.Text,
                     TextValue = message,
                     OnInput = v => c.SetState("message_to_send", v),
                 },
@@ -99,8 +100,8 @@ public static class MafiaPanel
                     Color = "bad",
                     Fluid = true,
                     TextAlign = "center",
-                    Tooltip = "Sends your message to chat.",
-                    Text = "Send to Chat",
+                    Tooltip = Tx.sends_your_message_to_chat.Text,
+                    Text = Tx.send_to_chat.Text,
                     OnClick = () =>
                     {
                         c.SetState("message_to_send", "");
@@ -123,40 +124,40 @@ public static class MafiaPanel
             Key = "lobby",
             Fill = true,
             Scrollable = true,
-            Title = "Lobby",
+            Title = Tx.lobby.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
                 new UiNode(UiKind.Button)
                 {
                     Key = "signup",
                     Icon = "clipboard-check",
-                    Tooltip = "Signs you up for the next game. If there is an ongoing one, you will be signed up for the next.",
-                    Text = "Sign Up",
+                    Tooltip = Tx.signs_you_up_for_the_next_game.Text,
+                    Text = Tx.sign_up.Text,
                     OnClick = () => c.Act("mf_signup"),
                 },
                 new UiNode(UiKind.Button)
                 {
                     Key = "vote-start",
                     Icon = "arrow-right",
-                    Tooltip = "Submit a vote to start the game early. Starts when half of the current signup list have voted to start. Requires a bare minimum of six players.",
-                    Text = "Start Now!",
+                    Tooltip = Tx.submit_a_vote_to_start_the_game.Text,
+                    Text = Tx.start_now.Text,
                     OnClick = () => c.Act("vote_to_start"),
                 }),
-        }.With(new UiNode(UiKind.NoticeBox) { Key = "count", Color = "info", TextAlign = "center", Text = "The lobby currently has " + ready + "/12 valid players signed up." });
+        }.With(new UiNode(UiKind.NoticeBox) { Key = "count", Color = "info", TextAlign = "center", Text = Loc.T(Tx.the_lobby_currently_has_12_valid_players, ready) });
         if (observer)
             section.With(new UiNode(UiKind.NoticeBox)
             {
                 Key = "observer",
                 Color = "green",
                 TextAlign = "center",
-                Text = "Players who sign up for Mafia while dead will be returned to their bodies after the game finishes, allowing you to temporarily exit to play a match.",
+                Text = Tx.players_who_sign_up_for_mafia_while.Text,
             });
         int index = 0;
         foreach (UiValue lobbyist in lobbydata)
         {
             string status = lobbyist.Str("status");
             section.With(new UiNode(UiKind.Stack) { Key = "lobbyist:" + index++, Candystripe = true, Align = "baseline" }.With(
-                new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Text = !observer ? "Unknown Player" : lobbyist.Str("name") },
-                new UiNode(UiKind.StackItem) { Key = "label", Text = "Status:" },
+                new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Text = !observer ? Tx.unknown_player.Text : lobbyist.Str("name") },
+                new UiNode(UiKind.StackItem) { Key = "label", Text = Tx.status.Text },
                 new UiNode(UiKind.StackItem) { Key = "status", Color = status == "Ready" ? "green" : "red", Text = status }));
         }
         return section;
@@ -168,9 +169,9 @@ public static class MafiaPanel
         UiValue data = c.Data;
         UiValue roleinfo = data.Get("roleinfo");
         string title = data.Str("phase") + data.Str("turn");
-        var info = new UiNode(UiKind.StackItem) { Key = "info", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "you-are", FontSize = "16px", Text = "You are the " + roleinfo.Str("role") });
+        var info = new UiNode(UiKind.StackItem) { Key = "info", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "you-are", FontSize = "16px", Text = Loc.T(Tx.you_are_the, roleinfo.Str("role")) });
         if (roleinfo.Truthy("role_dead"))
-            info.With(new UiNode(UiKind.Box) { Key = "dead", Bold = true, Wrap = true, Text = "You are currently dead. You may speak with the Chaplain at night, if there is one." });
+            info.With(new UiNode(UiKind.Box) { Key = "dead", Bold = true, Wrap = true, Text = Tx.you_are_currently_dead_you_may_speak.Text });
         else
             info.With(new UiNode(UiKind.Box) { Key = "desc", Wrap = true, Text = roleinfo.Str("desc") });
         return new UiNode(UiKind.Section)
@@ -218,7 +219,7 @@ public static class MafiaPanel
                 Height = "80%",
                 MaxLength = 600,
                 Candystripe = true,
-                Tooltip = "Insert Notes...",
+                Tooltip = Tx.insert_notes.Text,
                 TextValue = note,
                 OnInput = v => c.SetState("note_message", v),
             },
@@ -228,8 +229,8 @@ public static class MafiaPanel
                 Color = "good",
                 Fluid = true,
                 TextAlign = "center",
-                Tooltip = "Saves whatever is written as your notepad. This can't be done while dead.",
-                Text = "Save",
+                Tooltip = Tx.saves_whatever_is_written_as_your_notepa.Text,
+                Text = Tx.save.Text,
                 OnClick = () => c.Act("change_notes", ("new_notes", note)),
             },
             c.ButtonConfirm("send-notes", new UiNode(UiKind.Button)
@@ -237,7 +238,7 @@ public static class MafiaPanel
                 Color = "bad",
                 Fluid = true,
                 TextAlign = "center",
-                Text = "Send to Chat",
+                Text = Tx.send_to_chat.Text,
                 OnClick = () => c.Act("send_notes_to_chat"),
             }));
     }
@@ -245,13 +246,13 @@ public static class MafiaPanel
     // tg: MafiaPanel.tsx:399
     private static UiNode Judgement(TguiContext c)
     {
-        return new UiNode(UiKind.Section) { Key = "judgement", Title = "Judgement" }.With(
+        return new UiNode(UiKind.Section) { Key = "judgement", Title = Tx.judgement.Text }.With(
             new UiNode(UiKind.Stack) { Key = "votes" }.With(
-                new UiNode(UiKind.Button) { Key = "innocent", Icon = "smile-beam", Color = "good", Text = "Innocent", OnClick = () => c.Act("vote_innocent") },
-                new UiNode(UiKind.Box) { Key = "prompt", Text = "It is now time to vote, vote the accused innocent or guilty!" },
-                new UiNode(UiKind.Button) { Key = "guilty", Icon = "angry", Color = "bad", Text = "Guilty", OnClick = () => c.Act("vote_guilty") }),
+                new UiNode(UiKind.Button) { Key = "innocent", Icon = "smile-beam", Color = "good", Text = Tx.innocent.Text, OnClick = () => c.Act("vote_innocent") },
+                new UiNode(UiKind.Box) { Key = "prompt", Text = Tx.it_is_now_time_to_vote_vote.Text },
+                new UiNode(UiKind.Button) { Key = "guilty", Icon = "angry", Color = "bad", Text = Tx.guilty.Text, OnClick = () => c.Act("vote_guilty") }),
             new UiNode(UiKind.Stack) { Key = "abstain-row", Justify = "center" }.With(
-                new UiNode(UiKind.Button) { Key = "abstain", Icon = "meh", Color = "white", Text = "Abstain", OnClick = () => c.Act("vote_abstain") }));
+                new UiNode(UiKind.Button) { Key = "abstain", Icon = "meh", Color = "white", Text = Tx.abstain.Text, OnClick = () => c.Act("vote_abstain") }));
     }
 
     // tg: MafiaPanel.tsx:425
@@ -263,7 +264,7 @@ public static class MafiaPanel
         {
             string reference = player.Str("ref");
             bool alive = player.Truthy("alive");
-            string suffix = player.Truthy("is_you") ? " (YOU)" : player.Truthy("role_revealed") ? " - " + player.Str("role_revealed") : "";
+            string suffix = player.Truthy("is_you") ? Tx.you.Text : player.Truthy("role_revealed") ? " - " + player.Str("role_revealed") : "";
             var actions = new UiNode(UiKind.StackItem) { Key = "actions", MinWidth = "42px", TextAlign = "center" };
             foreach (UiValue action in player.Arr("possible_actions"))
             {
@@ -287,27 +288,27 @@ public static class MafiaPanel
                 new UiNode(UiKind.StackItem) { Key = "votes" }, // tg shows player.votes, which the server never sends
                 actions)));
         }
-        return new UiNode(UiKind.Section) { Key = "players", Fill = true, Scrollable = true, Title = "Players" }.With(column);
+        return new UiNode(UiKind.Section) { Key = "players", Fill = true, Scrollable = true, Title = Tx.players.Text }.With(column);
     }
 
     // tg: MafiaPanel.tsx:468
     private static UiNode Admin(TguiContext c)
     {
         UiNode Button(string key, string icon, string text, string action) => new UiNode(UiKind.Button) { Key = key, Icon = icon, Text = text, OnClick = () => c.Act(action) };
-        return new UiNode(UiKind.Collapsible) { Key = "admin-controls", Title = "ADMIN CONTROLS", Color = "red" }.With(new UiNode(UiKind.Section) { Key = "admin" }.With(
-            new UiNode(UiKind.Collapsible) { Key = "warning", Title = "A kind, coder warning", Color = "transparent" }.With(new UiNode(UiKind.Box)
+        return new UiNode(UiKind.Collapsible) { Key = "admin-controls", Title = Tx.admin_controls.Text, Color = "red" }.With(new UiNode(UiKind.Section) { Key = "admin" }.With(
+            new UiNode(UiKind.Collapsible) { Key = "warning", Title = Tx.a_kind_coder_warning.Text, Color = "transparent" }.With(new UiNode(UiKind.Box)
             {
                 Wrap = true,
-                Text = "Almost all of these are all built to help me debug the game (ow, debugging a 12 player game!) So they are rudamentary and prone to breaking at the drop of a hat. Make sure you know what you're doing when you press one. Also because an admin did it: do not gib/delete/dust anyone! It will runtime the game to death",
+                Text = Tx.almost_all_of_these_are_all_built.Text,
             }),
             new UiNode(UiKind.Stack) { Key = "row1" }.With(
-                Button("next_phase", "arrow-right", "Next Phase", "next_phase"),
-                Button("players_home", "home", "Send All Players Home", "players_home"),
-                Button("new_game", "sync-alt", "New Game", "new_game"),
-                Button("nuke", "skull", "Nuke", "nuke")),
+                Button("next_phase", "arrow-right", Tx.next_phase.Text, "next_phase"),
+                Button("players_home", "home", Tx.send_all_players_home.Text, "players_home"),
+                Button("new_game", "sync-alt", Tx.new_game.Text, "new_game"),
+                Button("nuke", "skull", Tx.nuke.Text, "nuke")),
             new UiNode(UiKind.Stack) { Key = "row2" }.With(
-                Button("debug_setup", "paint-brush", "Create Custom Setup", "debug_setup"),
-                Button("cancel_setup", "paint-roller", "Reset Custom Setup", "cancel_setup"),
-                Button("start_now", "magic", "Start now!", "start_now"))));
+                Button("debug_setup", "paint-brush", Tx.create_custom_setup.Text, "debug_setup"),
+                Button("cancel_setup", "paint-roller", Tx.reset_custom_setup.Text, "cancel_setup"),
+                Button("start_now", "magic", Tx.start_now_2.Text, "start_now"))));
     }
 }

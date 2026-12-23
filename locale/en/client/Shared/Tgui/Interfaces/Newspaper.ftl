@@ -1,0 +1,14 @@
+previous-page = Previous Page
+next-page = Next Page
+the-griffon = The Griffon
+for-use-on-space-facilities-only = For use on Space Facilities only!
+table-of-contents = Table of Contents:
+page = Page { $a1 }: { $a2 }
+last-page-important-security-announcemen = Last Page: Important Security Announcement
+channel-made-by = Channel made by: { $a1 }
+written-by = Written by: { $a1 }
+no-feed-stories-stem-from-this-channel = No feed stories stem from this channel...
+apart-from-some-uninteresting-classified = Apart from some uninteresting classified ads, theres nothing in this page...
+wanted-issue = Wanted Issue
+criminal-name = Criminal Name: { $a1 }
+description = Description: { $a1 }

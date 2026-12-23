@@ -1,5 +1,6 @@
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoMorph;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,15 +23,15 @@ public static class AntagInfoMorph
     public static UiNode Render(TguiContext c)
     {
         // tg: AntagInfoMorph.tsx:24  <BlockQuote>...</BlockQuote>
-        string quote = Plain("...a shapeshifting abomination that can eat almost anything. You may take the form of anything you can see by ")
-            + Span(NoticeColor, "using your \"Assume Form\" ability on it. Shift-clicking the object in question will also work.") + " "
-            + Span(BadColor, " This process will alert any nearby observers.") + " "
-            + Plain("While morphed, you move faster, but are unable to attack creatures or eat anything. In addition,")
-            + Span(BadColor, " anyone within three tiles will note an uncanny wrongness if examining you.") + " "
-            + Plain("You can attack any item or dead creature to consume it -")
-            + Span(GoodColor, " corpses will restore your health.") + " "
-            + Plain("Finally, you can restore yourself to your original form while morphed by ")
-            + Span(NoticeColor, "using the \"Assume Form\" ability on yourself. You can also shift-click yourself.");
+        string quote = Plain(Tx.a_shapeshifting_abomination_that_can_eat.Text)
+            + Span(NoticeColor, Tx.using_your_assume_form_ability_on_it.Text) + " "
+            + Span(BadColor, Tx.this_process_will_alert_any_nearby_obser.Text) + " "
+            + Plain(Tx.while_morphed_you_move_faster_but_are.Text)
+            + Span(BadColor, Tx.anyone_within_three_tiles_will_note_an.Text) + " "
+            + Plain(Tx.you_can_attack_any_item_or_dead.Text)
+            + Span(GoodColor, Tx.corpses_will_restore_your_health.Text) + " "
+            + Plain(Tx.finally_you_can_restore_yourself_to_your.Text)
+            + Span(NoticeColor, Tx.using_the_assume_form_ability_on_yoursel.Text);
         // The chat's HTML text does not size itself to its lines: about 85 characters a line of 13 px text in the 620 px window.
         int characters = WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(quote, "<[^>]*>", "")).Length;
         int lines = Math.Max(1, (characters + 84) / 85);
@@ -40,7 +41,7 @@ public static class AntagInfoMorph
             new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(
                 new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "title" }.With(
-                        new UiNode(UiKind.Box) { Key = "title", FontSize = "25px", Text = "You are a morph..." }),
+                        new UiNode(UiKind.Box) { Key = "title", FontSize = "25px", Text = Tx.you_are_a_morph.Text }),
                     new UiNode(UiKind.StackItem) { Key = "quote" }.With(
                         new UiNode(UiKind.Html) { Key = "quote", TextValue = quote, Height = (lines * 21 + 4) + "px" }))));
     }

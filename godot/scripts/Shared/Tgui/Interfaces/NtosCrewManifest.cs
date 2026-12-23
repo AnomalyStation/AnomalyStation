@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosCrewManifest;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,8 +21,8 @@ public static class NtosCrewManifest
         return NtosWindow.Render(c, 400, 480, null, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Grow = 1, Scrollable = true }.With(new UiNode(UiKind.Section)
             {
-                Title = "Crew Manifest",
-                Buttons = new UiNode(UiKind.Button) { Key = "print", Icon = "print", Text = "Print", OnClick = () => c.Act("PRG_print") },
+                Title = Tx.crew_manifest.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "print", Icon = "print", Text = Tx.print.Text, OnClick = () => c.Act("PRG_print") },
             }.With(departments))));
     }
 }

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LTSRBT;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class LTSRBT
                     Key = "name",
                     Width = "80%",
                     TextValue = data.Str("name"),
-                    Tooltip = "Insert a name",
+                    Tooltip = Tx.insert_a_name.Text,
                     OnCommit = value => c.Act("change_name", ("value", value)),
                 },
                 new UiNode(UiKind.NumberInput)
@@ -46,11 +47,11 @@ public static class LTSRBT
                 Height = "100%",
                 Fluid = true,
                 TextValue = data.Str("desc"),
-                Tooltip = "Insert a description (or don't)",
+                Tooltip = Tx.insert_a_description_or_dont.Text,
                 OnCommit = value => c.Act("change_desc", ("value", value)),
             }),
             new UiNode(UiKind.Divider) { Key = "divider3" },
-            new UiNode(UiKind.StackItem) { Key = "placeItem" }.With(c.ButtonConfirm("place", new UiNode(UiKind.Button) { Key = "place", Fluid = true, Icon = "truck-arrow-right", Text = "Place on Market", OnClick = () => c.Act("place_on_market") })));
+            new UiNode(UiKind.StackItem) { Key = "placeItem" }.With(c.ButtonConfirm("place", new UiNode(UiKind.Button) { Key = "place", Fluid = true, Icon = "truck-arrow-right", Text = Tx.place_on_market.Text, OnClick = () => c.Act("place_on_market") })));
         return c.Window(300, 380, null, stack);
     }
 }

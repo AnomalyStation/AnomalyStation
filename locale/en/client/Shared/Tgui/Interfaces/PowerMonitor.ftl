@@ -1,0 +1,17 @@
+loading = Loading...
+supply = Supply
+kw = { $a1 } kW
+draw = Draw
+please-wait = Please wait...
+area = Area
+charge = Charge
+eqp = Eqp
+equipment-power = Equipment power
+lgt = Lgt
+lighting-power = Lighting power
+env = Env
+environment-power = Environment power
+sort-by = Sort by:
+name = Name
+on = On
+off = Off

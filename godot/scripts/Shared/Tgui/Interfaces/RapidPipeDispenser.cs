@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RapidPipeDispenser;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -12,7 +13,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class RapidPipeDispenser
 {
     // tg: RapidPipeDispenser.tsx:21
-    private static readonly string[] ROOT_CATEGORIES = { "Atmospherics", "Disposals", "Transit Tubes" };
+    private static readonly string[] ROOT_CATEGORIES = { Tx.atmospherics.Text, Tx.disposals.Text, Tx.transit_tubes.Text };
 
     // tg: RapidPipeDispenser.tsx:23
     public static readonly IReadOnlyDictionary<string, string> ICON_BY_CATEGORY_NAME = new Dictionary<string, string>(StringComparer.Ordinal)
@@ -31,10 +32,10 @@ public static class RapidPipeDispenser
     // tg: RapidPipeDispenser.tsx:35
     private static readonly (string name, int bitmask)[] TOOLS =
     {
-        ("Dispense", 1),
-        ("Connect", 2),
-        ("Destroy", 4),
-        ("Reprogram", 8),
+        (Tx.dispense.Text, 1),
+        (Tx.connect.Text, 2),
+        (Tx.destroy.Text, 4),
+        (Tx.reprogram.Text, 8),
     };
 
     private static string IconOf(string name) => name != null && ICON_BY_CATEGORY_NAME.TryGetValue(name, out string icon) ? icon : null;
@@ -47,7 +48,7 @@ public static class RapidPipeDispenser
         IReadOnlyList<KeyValuePair<string, UiValue>> paint_colors = data.Obj("paint_colors");
         string selectedCss = paint_colors.FirstOrDefault(kv => kv.Key == selected_color).Value.AsStr(null);
 
-        return new UiNode(UiKind.LabeledItem) { Label = "Color" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.color.Text }.With(
             paint_colors.Select(kv =>
             {
                 string colorName = kv.Key;
@@ -70,7 +71,7 @@ public static class RapidPipeDispenser
     private static UiNode ModeItem(TguiContext c)
     {
         double mode = c.Data.Num("mode");
-        return new UiNode(UiKind.LabeledItem) { Label = "Modes" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.modes.Text }.With(
             TOOLS.Select(tool => new UiNode(UiKind.Button)
             {
                 Key = "mode-" + tool.bitmask,
@@ -84,7 +85,7 @@ public static class RapidPipeDispenser
     private static UiNode CategoryItem(TguiContext c)
     {
         double rootCategoryIndex = c.Data.Num("category");
-        return new UiNode(UiKind.LabeledItem) { Label = "Category" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.category.Text }.With(
             ROOT_CATEGORIES.Select((categoryName, i) => new UiNode(UiKind.Button)
             {
                 Key = "category-" + i,
@@ -119,7 +120,7 @@ public static class RapidPipeDispenser
         bool multi_layer = data.Truthy("multi_layer");
         int max_pipe_layers = (int)data.Num("max_pipe_layers", 1);
 
-        return new UiNode(UiKind.LabeledItem) { Label = "Layer" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.layer.Text }.With(
             Enumerable.Range(0, Math.Max(0, max_pipe_layers)).Select(layer => new UiNode(UiKind.Button)
             {
                 Key = "layer-" + (layer + 1),
@@ -130,8 +131,8 @@ public static class RapidPipeDispenser
             {
                 Key = "multilayer",
                 Checkbox = multi_layer,
-                Tooltip = "Build on multiple pipe layers simultaneously",
-                Text = "Multi",
+                Tooltip = Tx.build_on_multiple_pipe_layers_simultaneo.Text,
+                Text = Tx.multi.Text,
                 OnClick = () => c.Act("toggle_multi_layer"),
             }));
     }
@@ -171,7 +172,7 @@ public static class RapidPipeDispenser
             return null;
         string dir = preview.Str("dir");
         UiValue flipped = preview.Field("flipped") ?? UiValue.Null;
-        string turns = previews.Count > 1 ? "\nShift + mouse wheel: turn it" : "";
+        string turns = previews.Count > 1 ? Tx.shift_mouse_wheel_turn_it.Text : "";
         return new UiNode(UiKind.Stack) { Fill = true, Wrap = true }.With(
             new UiNode(UiKind.StackItem) { Key = "variant" }.With(
                 new UiNode(UiKind.ImageButton)
@@ -248,7 +249,7 @@ public static class RapidPipeDispenser
                                 Key = "dir-info",
                                 Color = "transparent",
                                 Icon = "info",
-                                Tooltip = "This is a panel for blocking certain connection directions for the smart pipes. The button in the center resets to default (all directions can connect)",
+                                Tooltip = Tx.this_is_a_panel_for_blocking_certain.Text,
                             }),
                         new UiNode(UiKind.StackItem).With(Arrow("arrow-up", "north")))),
                 new UiNode(UiKind.StackItem).With(

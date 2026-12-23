@@ -1,0 +1,14 @@
+# machine draft
+activate = Активировать
+# machine draft
+locked = Заблокировано
+# machine draft
+unlocked = Открыто
+# machine draft
+mode = Режим
+# machine draft
+stealth = Скрытность
+# machine draft
+combat = Бой
+# machine draft
+select = Выбрать

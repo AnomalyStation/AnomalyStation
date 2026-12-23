@@ -1,4 +1,5 @@
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_TgKeybindings;
 
 namespace Anomaly.Client.Shared;
 
@@ -36,48 +37,48 @@ public static class TgKeybindings
     private static readonly TgKeybinding[] Named =
     {
         // living.dm
-        new("look up", "Look Up", "HUMAN", "L"),
-        new("look down", "Look Down", "HUMAN", "Semicolon"),
-        new("enable_combat_mode", "Enable Combat Mode", "HUMAN"), // tg's 4 and 1: the number row stays the belt bar's (DV1321)
-        new("disable_combat_mode", "Disable Combat Mode", "HUMAN"),
-        new("Give_Item", "Give item", "HUMAN"), // G in every layout (KeyBindings.Defaults)
-        new("stop_interactions", "Cancel Interactions", "HUMAN"),
+        new(Tx.look_up.Text, Tx.look_up_2.Text, "HUMAN", "L"),
+        new(Tx.look_down.Text, Tx.look_down_2.Text, "HUMAN", "Semicolon"),
+        new("enable_combat_mode", Tx.enable_combat_mode.Text, "HUMAN"), // tg's 4 and 1: the number row stays the belt bar's (DV1321)
+        new("disable_combat_mode", Tx.disable_combat_mode.Text, "HUMAN"),
+        new("Give_Item", Tx.give_item.Text, "HUMAN"), // G in every layout (KeyBindings.Defaults)
+        new("stop_interactions", Tx.cancel_interactions.Text, "HUMAN"),
         // mob.dm
-        new("select_right_hand", "Swap to Right Hand", "HUMAN"),
-        new("select_left_hand", "Swap to Left Hand", "HUMAN"),
-        new("drop_item_specific", "Drop Item (Specific)", "HUMAN", "Ctrl_X"),
-        new("target_head_cycle", "Target: Cycle head", "HUMAN", "Kp8"),
-        new("target_head", "Target: Head", "HUMAN"),
-        new("target_eyes", "Target: Eyes", "HUMAN", "Kp7"),
-        new("target_mouths", "Target: Mouth", "HUMAN", "Kp9"),
-        new("target_r_arm", "Target: Right arm", "HUMAN", "Kp4"),
-        new("target_body_chest", "Target: Body", "HUMAN", "Kp5"),
-        new("target_left_arm", "Target: Left arm", "HUMAN", "Kp6"),
-        new("target_right_leg", "Target: Right leg", "HUMAN", "Kp1"),
-        new("target_body_groin", "Target: Groin", "HUMAN", "Kp2"),
-        new("target_left_leg", "Target: Left leg", "HUMAN", "Kp3"),
-        new("block_movement", "Block movement", "HUMAN", "Alt"),
+        new("select_right_hand", Tx.swap_to_right_hand.Text, "HUMAN"),
+        new("select_left_hand", Tx.swap_to_left_hand.Text, "HUMAN"),
+        new("drop_item_specific", Tx.drop_item_specific.Text, "HUMAN", "Ctrl_X"),
+        new("target_head_cycle", Tx.target_cycle_head.Text, "HUMAN", "Kp8"),
+        new("target_head", Tx.target_head.Text, "HUMAN"),
+        new("target_eyes", Tx.target_eyes.Text, "HUMAN", "Kp7"),
+        new("target_mouths", Tx.target_mouth.Text, "HUMAN", "Kp9"),
+        new("target_r_arm", Tx.target_right_arm.Text, "HUMAN", "Kp4"),
+        new("target_body_chest", Tx.target_body.Text, "HUMAN", "Kp5"),
+        new("target_left_arm", Tx.target_left_arm.Text, "HUMAN", "Kp6"),
+        new("target_right_leg", Tx.target_right_leg.Text, "HUMAN", "Kp1"),
+        new("target_body_groin", Tx.target_groin.Text, "HUMAN", "Kp2"),
+        new("target_left_leg", Tx.target_left_leg.Text, "HUMAN", "Kp3"),
+        new("block_movement", Tx.block_movement.Text, "HUMAN", "Alt"),
         // robot.dm: tg's 1, 2, 3 and Q are the belt bar's and the drop key's here (DV1321)
-        new("module_one", "Toggle module 1", "ROBOT"),
-        new("module_two", "Toggle module 2", "ROBOT"),
-        new("module_three", "Toggle module 3", "ROBOT"),
-        new("unequip_module", "Unequip module", "ROBOT"),
-        new("undeploy", "Disconnect from shell", "AI", "Equal"),
+        new("module_one", Tx.toggle_module_1.Text, "ROBOT"),
+        new("module_two", Tx.toggle_module_2.Text, "ROBOT"),
+        new("module_three", Tx.toggle_module_3.Text, "ROBOT"),
+        new("unequip_module", Tx.unequip_module.Text, "ROBOT"),
+        new("undeploy", Tx.disconnect_from_shell.Text, "AI", "Equal"),
         // artificial_intelligence.dm
-        new("reconnect", "Reconnect to shell", "AI", "Minus"),
+        new("reconnect", Tx.reconnect_to_shell.Text, "AI", "Minus"),
         // admin.dm: tg's ` stays the console's, and tg's F keys take Shift so the plain F keys stay the port's own (DV1321)
-        new("Admin", "Admin say", "ADMIN", "Shift_F3"),
-        new("admin_ghost", "Aghost", "ADMIN", "Shift_F5"),
-        new("jump_to_ghost", "Jump to Aghost", "ADMIN", "Shift_F4"),
-        new("player_panel_new", "Player Panel New", "ADMIN", "Shift_F6"),
-        new("toggle_buildmode_self", "Toggle Buildmode Self", "ADMIN", "Shift_F7"),
-        new("stealth_mode", "Stealth mode", "ADMIN", "Ctrl_Shift_F8"),
-        new("invisimin", "Admin invisibility", "ADMIN", "Shift_F8"),
+        new(Tx.admin.Text, Tx.admin_say.Text, "ADMIN", "Shift_F3"),
+        new("admin_ghost", Tx.aghost.Text, "ADMIN", "Shift_F5"),
+        new("jump_to_ghost", Tx.jump_to_aghost.Text, "ADMIN", "Shift_F4"),
+        new("player_panel_new", Tx.player_panel_new.Text, "ADMIN", "Shift_F6"),
+        new("toggle_buildmode_self", Tx.toggle_buildmode_self.Text, "ADMIN", "Shift_F7"),
+        new("stealth_mode", Tx.stealth_mode.Text, "ADMIN", "Ctrl_Shift_F8"),
+        new("invisimin", Tx.admin_invisibility.Text, "ADMIN", "Shift_F8"),
         new("dsay", "deadsay", "ADMIN", "Shift_F10"),
-        new("deadmin", "Deadmin", "ADMIN"),
-        new("readmin", "Readmin", "ADMIN"),
-        new("view_tags", "View Tags", "ADMIN", "Shift_F9"),
-        new("admin_verb_panel", "Admin Verb Panel", "ADMIN"),
+        new("deadmin", Tx.deadmin.Text, "ADMIN"),
+        new("readmin", Tx.readmin.Text, "ADMIN"),
+        new("view_tags", Tx.view_tags.Text, "ADMIN", "Shift_F9"),
+        new("admin_verb_panel", Tx.admin_verb_panel.Text, "ADMIN"),
     };
 
     // tg: code/_globalvars/lists/keybindings.dm:24 init_emote_keybinds, one per emote type's key (full_name: the key capitalized)
@@ -125,11 +126,11 @@ public static class TgKeybindings
     /// <summary>The Controls page's heading of a category (tg's preferences page names them so too).</summary>
     public static string CategoryTitle(string category) => category switch
     {
-        "HUMAN" => "tg: Human",
-        "ROBOT" => "tg: Robot",
-        "AI" => "tg: AI",
-        "ADMIN" => "tg: Admin",
-        EmoteCategory => "tg: Emotes",
+        "HUMAN" => Tx.tg_human.Text,
+        "ROBOT" => Tx.tg_robot.Text,
+        "AI" => Tx.tg_ai.Text,
+        "ADMIN" => Tx.tg_admin.Text,
+        EmoteCategory => Tx.tg_emotes.Text,
         _ => "tg: " + category,
     };
 }

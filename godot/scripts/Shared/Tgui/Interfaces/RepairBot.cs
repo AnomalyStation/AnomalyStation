@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RepairBot;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,9 +26,9 @@ public static class RepairBot
     private static UiNode RepairBotMats(TguiContext c)
     {
         IReadOnlyList<UiValue> materials = c.Data.Field("repairbot_materials")?.Items ?? Array.Empty<UiValue>();
-        var section = new UiNode(UiKind.Section) { Title = "Materials" };
+        var section = new UiNode(UiKind.Section) { Title = Tx.materials.Text };
         if (materials.Count == 0)
-            section.With(new UiNode(UiKind.NoticeBox) { Text = "No Materials!" });
+            section.With(new UiNode(UiKind.NoticeBox) { Text = Tx.no_materials.Text });
         var row = new UiNode(UiKind.Stack);
         foreach (UiValue mat in materials)
         {

@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Shared;
+using Tx = Anomaly.Client.Texts.client_Hud_ResizeGrip;
 
 namespace Anomaly.Client.Hud;
 
@@ -43,7 +44,7 @@ public partial class ResizeGrip : Control
         MouseDefaultCursorShape = CursorShape.Fdiagsize;
         SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
         SizeFlagsVertical = SizeFlags.ShrinkEnd;
-        TooltipText = "Drag to resize";
+        TooltipText = Tx.drag_to_resize.Text;
         _drag.Moved += delta => Dragged?.Invoke(new Vector2(delta.X, delta.Y));
         _drag.Released += () => Released?.Invoke();
     }

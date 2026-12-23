@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MCDependencyDebug;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -37,9 +38,9 @@ public static class MCDependencyDebug
         var rows = new List<UiNode>
         {
             new UiNode(UiKind.TableRow) { Key = "header" }.With(
-                new UiNode(UiKind.TableCell) { Key = "h-name", Bold = true, Text = "Subsystem" },
-                new UiNode(UiKind.TableCell) { Key = "h-layer", Bold = true, Text = "Column" },
-                new UiNode(UiKind.TableCell) { Key = "h-dependents", Bold = true, Text = "Dependents" }),
+                new UiNode(UiKind.TableCell) { Key = "h-name", Bold = true, Text = Tx.subsystem.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-layer", Bold = true, Text = Tx.column.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-dependents", Bold = true, Text = Tx.dependents.Text }),
         };
         foreach (UiValue subsystem in subsystems)
         {
@@ -49,6 +50,6 @@ public static class MCDependencyDebug
                 new UiNode(UiKind.TableCell) { Key = "layer:" + name, Text = layer.GetValueOrDefault(name).ToString() },
                 new UiNode(UiKind.TableCell) { Key = "dependents:" + name, Text = string.Join(", ", subsystem.Arr("dependents").Select(d => d.AsStr())) }));
         }
-        return c.Window(1200, 800, "Subsystem Dependency Graph", new UiNode(UiKind.Section) { Key = "graph", Fill = true, Scrollable = true }.With(new UiNode(UiKind.Table).With(rows)));
+        return c.Window(1200, 800, Tx.subsystem_dependency_graph.Text, new UiNode(UiKind.Section) { Key = "graph", Fill = true, Scrollable = true }.With(new UiNode(UiKind.Table).With(rows)));
     }
 }

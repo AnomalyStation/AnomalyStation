@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Tx = Anomaly.Client.Texts.client_Shared_Guidebook_GuidebookWiki;
 
 namespace Anomaly.Client.Shared.Guidebook;
 
@@ -38,7 +39,7 @@ public sealed class GuidebookWiki
 
     /// <summary>What a page whose pictures are not downloaded yet says above its text.</summary>
     public static string PicturesText(int missing) =>
-        $"{missing} {(missing == 1 ? "picture" : "pictures")} of this guide {(missing == 1 ? "is" : "are")} not downloaded yet. Once downloaded, they stay on your computer.";
+        Loc.T(Tx.of_this_guide_not_downloaded_yet_once, missing, missing == 1 ? "picture" : "pictures", missing == 1 ? "is" : "are");
 
     private readonly Func<byte[], WikiPicture> _picture;
     private readonly Func<WikiClient> _client;
@@ -217,9 +218,9 @@ public sealed class GuidebookWiki
         _cancel.Dispose();
         _cancel = null;
         (string text, bool error, WikiDownloadStep step) = done.IsCanceled || done.Exception?.GetBaseException() is OperationCanceledException
-            ? (page == null ? "The download was cancelled; the guides it downloaded so far are kept." : "The download was cancelled; nothing was changed.", false, WikiDownloadStep.Cancelled)
+            ? (page == null ? Tx.the_download_was_cancelled_the_guides_it.Text : Tx.the_download_was_cancelled_nothing_was_c.Text, false, WikiDownloadStep.Cancelled)
             : done.IsFaulted
-                ? ("The download failed: " + (done.Exception?.GetBaseException().Message ?? "unknown error"), true, WikiDownloadStep.Failed)
+                ? ("The download failed: " + (done.Exception?.GetBaseException().Message ?? Tx.unknown_error.Text), true, WikiDownloadStep.Failed)
                 : (null, false, WikiDownloadStep.Finished);
         if (step == WikiDownloadStep.Finished)
         {
@@ -248,10 +249,10 @@ public sealed class GuidebookWiki
         string line = wiki.Count > 0 ? $"{wiki.Count} guides from wiki.tgstation13.org, downloaded on {data.Index.Scraped}." : "";
         string note = ConfirmingDelete ? DeleteText : Note;
         if (note == null && WikiError != null)
-            note = "The downloaded wiki could not be read (" + WikiError + "). Get the guides again.";
+            note = Loc.T(Tx.the_downloaded_wiki_could_not_be_read, WikiError);
         List<string> skipped = data?.Index.Skipped;
         if (note == null && wiki.Count > 0 && skipped?.Count > 0)
-            note = $"{skipped.Count} {(skipped.Count == 1 ? "guide was" : "guides were")} left out: " + string.Join("; ", skipped.Take(5)) + (skipped.Count > 5 ? "…" : "");
+            note = Loc.T(Tx.left_out, skipped.Count, skipped.Count == 1 ? Tx.guide_was.Text : Tx.guides_were.Text, string.Join("; ", skipped.Take(5)), skipped.Count > 5 ? "…" : "");
         bool idle = Loading == null && !Downloading;
         string delete = idle && (wiki.Count > 0 || WikiError != null) ? ConfirmingDelete ? DeleteAgainButton : DeleteButton : null;
         return new WikiPanelView(line, wiki.Count > 0 ? AgainButton : DownloadButton, idle, false, 0, note,

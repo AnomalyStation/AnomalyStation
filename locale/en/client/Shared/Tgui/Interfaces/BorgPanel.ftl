@@ -1,0 +1,17 @@
+charge = Charge
+no-cell-installed = No cell installed
+set = Set
+change = Change
+remove = Remove
+status = Status
+emagged = Emagged
+locked-down = Locked Down
+scrambled-codes = Scrambled Codes
+radio-channels = Radio Channels
+model = Model
+upgrades = Upgrades
+master-ai = Master AI
+borg-panel = Borg Panel
+rename = Rename
+laws = Laws
+lawsync = Lawsync

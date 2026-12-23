@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ColorMatrixEditor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -53,14 +54,14 @@ public static class ColorMatrixEditor
         }
 
         // tg: ColorMatrixEditor.tsx:27  <Window title="Color Matrix Editor" width={600} height={220}>
-        return c.Window(600, 220, "Color Matrix Editor", new UiNode(UiKind.Stack) { Key = "content", Fill = true }.With(
+        return c.Window(600, 220, Tx.color_matrix_editor.Text, new UiNode(UiKind.Stack) { Key = "content", Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "editor", Align = "center" }.With(
                 new UiNode(UiKind.Stack) { Key = "editor_column", Fill = true, Vertical = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "top", Grow = 1 },
                     new UiNode(UiKind.StackItem) { Key = "matrix" }.With(new UiNode(UiKind.Section) { Key = "matrix_section" }.With(columns)),
                     new UiNode(UiKind.StackItem) { Key = "bottom", Grow = 1 },
                     new UiNode(UiKind.StackItem) { Key = "confirm_item", Align = "left" }.With(
-                        c.ButtonConfirm("confirm", new UiNode(UiKind.Button) { Text = "Confirm", OnClick = () => c.Act("confirm") })))),
+                        c.ButtonConfirm("confirm", new UiNode(UiKind.Button) { Text = Tx.confirm.Text, OnClick = () => c.Act("confirm") })))),
             new UiNode(UiKind.StackItem) { Key = "preview", Grow = 1 }.With(new UiNode(UiKind.ByondUi)
             {
                 Key = "map:" + mapRef,

@@ -1,0 +1,13 @@
+shuttle-launch = Shuttle Launch
+base-launch = Base Launch
+turrets = Turrets ({ $a1 })
+turret-control = Turret Control
+toggle-power = Toggle Power
+no-connected-turrets = No connected turrets
+unit = Unit
+condition = Condition
+status = Status
+direction = Direction
+distance = Distance
+power = Power
+toggle = Toggle

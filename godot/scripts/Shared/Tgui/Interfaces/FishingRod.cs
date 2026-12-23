@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_FishingRod;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,9 +18,9 @@ public static class FishingRod
         // tg: FishingRod.tsx:72  <Window height={450} width={400}>
         return c.Window(400, 450, null,
             new UiNode(UiKind.Section) { Key = "slots" }.With(
-                Slot(c, "Bait", "bait", data.Get("bait_name"), data.Get("bait_icon")),
-                Slot(c, "Line", "line", data.Get("line_name"), data.Get("line_icon")),
-                Slot(c, "Hook", "hook", data.Get("hook_name"), data.Get("hook_icon"))),
+                Slot(c, Tx.bait.Text, "bait", data.Get("bait_name"), data.Get("bait_icon")),
+                Slot(c, Tx.line.Text, "line", data.Get("line_name"), data.Get("line_icon")),
+                Slot(c, Tx.hook.Text, "hook", data.Get("hook_name"), data.Get("hook_icon"))),
             new UiNode(UiKind.Section) { Key = "description", Text = data.Str("description") });
     }
 
@@ -55,7 +56,7 @@ public static class FishingRod
                                 {
                                     Key = "label",
                                     TextAlign = "center",
-                                    Text = currentItemName == null || currentItemName.IsNull ? "None" : currentItemName.AsStr(),
+                                    Text = currentItemName == null || currentItemName.IsNull ? Tx.none.Text : currentItemName.AsStr(),
                                 }))))));
     }
 }

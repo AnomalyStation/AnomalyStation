@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosVirtualPet;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class NtosVirtualPet
         UiNode Tab(int id, string text) => new UiNode(UiKind.Tab) { Key = "tab:" + id, Text = text, Selected = tab == id, OnClick = () => c.SetState("tab", id) };
         var content = new UiNode(UiKind.Box) { Scrollable = true, Fill = true }.With(
             new UiNode(UiKind.Tabs) { Key = "tabs" }.With(
-                Tab(TabStats, "Stats"), Tab(TabCustomization, "Customization"), Tab(TabUpdates, "Pet Updates"), Tab(TabTricks, "Tricks")),
+                Tab(TabStats, Tx.stats.Text), Tab(TabCustomization, Tx.customization.Text), Tab(TabUpdates, Tx.pet_updates.Text), Tab(TabTricks, Tx.tricks.Text)),
             tab == TabStats ? Stats(c) : tab == TabCustomization ? Customization(c) : tab == TabUpdates ? AllPetUpdates(c) : PetTricks(c));
         return NtosWindow.Render(c, 390, 570, null, content);
     }
@@ -48,35 +49,35 @@ public static class NtosVirtualPet
             new UiNode(UiKind.Box) { Text = label },
             new UiNode(UiKind.ProgressBar) { Value = value, MaxValue = max, Color = "white" });
         return new UiNode(UiKind.Box).With(
-            new UiNode(UiKind.Section) { Key = "stats", Title = "Pet Stats" }.With(new UiNode(UiKind.Stack).With(
+            new UiNode(UiKind.Section) { Key = "stats", Title = Tx.pet_stats.Text }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(PetIcon(c, data.Str("pet_state"))),
                 new UiNode(UiKind.StackItem) { Key = "bars", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
-                    new UiNode(UiKind.StackItem) { Key = "level", Text = "Current Level: " + TguiFormat.JsNumber(data.Num("level")) },
-                    Bar("happiness", "Happiness:", data.Num("happiness"), data.Num("maximum_happiness")),
-                    Bar("exp", "Exp Progress:", data.Num("current_exp"), data.Num("required_exp")),
-                    Bar("hunger", "Hunger:", data.Num("hunger"), data.Num("maximum_hunger")))))),
-            new UiNode(UiKind.Section) { Key = "location", Title = "Pet Location" }.With(new UiNode(UiKind.Stack).With(
+                    new UiNode(UiKind.StackItem) { Key = "level", Text = Loc.T(Tx.current_level, TguiFormat.JsNumber(data.Num("level"))) },
+                    Bar("happiness", Tx.happiness.Text, data.Num("happiness"), data.Num("maximum_happiness")),
+                    Bar("exp", Tx.exp_progress.Text, data.Num("current_exp"), data.Num("required_exp")),
+                    Bar("hunger", Tx.hunger.Text, data.Num("hunger"), data.Num("maximum_hunger")))))),
+            new UiNode(UiKind.Section) { Key = "location", Title = Tx.pet_location.Text }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Grow = 1, Text = data.Str("pet_area") },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "summon",
                     Disabled = !data.Truthy("can_summon"),
-                    Text = summoned ? "Recall" : "Release",
+                    Text = summoned ? Tx.recall.Text : Tx.release.Text,
                     OnClick = () => c.Act("summon_pet"),
                 }))),
             new UiNode(UiKind.Stack) { Key = "feed", Fill = true }.With(
-                new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section) { Title = "Pet Feed Dropzone" }.With(new UiNode(UiKind.Stack).With(
+                new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section) { Title = Tx.pet_feed_dropzone.Text }.With(new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem) { Grow = 1, Text = selectedArea },
                     new UiNode(UiKind.StackItem).With(data.Truthy("in_dropzone")
-                        ? new UiNode(UiKind.Button) { Key = "dropfeed", Text = "Get Food", OnClick = () => c.Act("drop_feed") }
+                        ? new UiNode(UiKind.Button) { Key = "dropfeed", Text = Tx.get_food.Text, OnClick = () => c.Act("drop_feed") }
                         : new UiNode(UiKind.Button)
                         {
                             Key = "reroll",
                             Disabled = !data.Truthy("can_reroll"),
-                            Text = selectedArea == "No location set" ? "Generate" : "Reroll",
+                            Text = selectedArea == "No location set" ? Tx.generate.Text : Tx.reroll.Text,
                             OnClick = () => c.Act("get_feed_location"),
                         })))),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section) { Key = "steps", Bold = true, FontSize = "15px", Text = " Steps: " + TguiFormat.JsNumber(data.Num("steps_counter")) })));
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section) { Key = "steps", Bold = true, FontSize = "15px", Text = Loc.T(Tx.steps, TguiFormat.JsNumber(data.Num("steps_counter"))) })));
     }
 
     // tg: NtosVirtualPet.tsx:244
@@ -89,7 +90,7 @@ public static class NtosVirtualPet
         for (int index = 0; index < sequences.Count; index++)
         {
             int i = index;
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "sequence:" + i, Label = "Sequence " + (i + 1) }.With(new UiNode(UiKind.Dropdown)
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "sequence:" + i, Label = Loc.T(Tx.sequence, i + 1) }.With(new UiNode(UiKind.Dropdown)
             {
                 Key = "trick:" + i,
                 Width = "50%",
@@ -102,7 +103,7 @@ public static class NtosVirtualPet
         {
             Key = "tricks",
             Title = TguiFormat.Capitalize(trickName),
-            Buttons = new UiNode(UiKind.Input) { Key = "rename", Tooltip = "Rename Trick", TextValue = "", OnCommit = v => c.SetState("trick_name", v) },
+            Buttons = new UiNode(UiKind.Input) { Key = "rename", Tooltip = Tx.rename_trick.Text, TextValue = "", OnCommit = v => c.SetState("trick_name", v) },
         }.With(
             list,
             new UiNode(UiKind.Button)
@@ -110,7 +111,7 @@ public static class NtosVirtualPet
                 Key = "teach",
                 Fluid = true,
                 TextAlign = "center",
-                Text = "Teach",
+                Text = Tx.teach.Text,
                 OnClick = () => c.Act("teach_tricks", ("trick_name", trickName), ("tricks", UiValue.ListOf(sequences.Select(UiValue.Of)))),
             });
     }
@@ -137,9 +138,9 @@ public static class NtosVirtualPet
         });
 
         return new UiNode(UiKind.Box).With(
-            new UiNode(UiKind.Section) { Key = "preview", Title = "Pet Preview", TextAlign = "center" }.With(Picture("preview_icon", data.Get("preview_icon"), "160px")),
+            new UiNode(UiKind.Section) { Key = "preview", Title = Tx.pet_preview.Text, TextAlign = "center" }.With(Picture("preview_icon", data.Get("preview_icon"), "160px")),
             new UiNode(UiKind.Stack) { Key = "row1" }.With(
-                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = "Pet Name" }.With(new UiNode(UiKind.Input)
+                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = Tx.pet_name.Text }.With(new UiNode(UiKind.Input)
                 {
                     Key = "name",
                     Fluid = true,
@@ -147,7 +148,7 @@ public static class NtosVirtualPet
                     TextValue = selectedName,
                     OnInput = v => c.SetState("name", v),
                 })),
-                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = "Pet Hat" }.With(new UiNode(UiKind.Dropdown)
+                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = Tx.pet_hat.Text }.With(new UiNode(UiKind.Dropdown)
                 {
                     Key = "pick-hat",
                     TextValue = HatByName(selectedHat)?.Str("hat_name"),
@@ -155,20 +156,20 @@ public static class NtosVirtualPet
                     OnSelected = v => c.SetState("hat", v),
                 }))),
             new UiNode(UiKind.Stack) { Key = "row2" }.With(
-                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = "Pet Color" }.With(new UiNode(UiKind.Dropdown)
+                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = Tx.pet_color.Text }.With(new UiNode(UiKind.Dropdown)
                 {
                     Key = "pick-color",
                     TextValue = ColorByName(selectedColor)?.Str("color_name"),
                     Options = colors.Select(col => col.Str("color_name")).ToList(),
                     OnSelected = v => c.SetState("color", v),
                 })),
-                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = "Pet Gender" }.With(new UiNode(UiKind.Stack).With(
+                new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Section) { Title = Tx.pet_gender.Text }.With(new UiNode(UiKind.Stack).With(
                     Gender("male", "mars"), Gender("female", "venus"), Gender("neuter", "neuter"))))),
             new UiNode(UiKind.Section) { Key = "apply", TextAlign = "center" }.With(new UiNode(UiKind.Button)
             {
                 Key = "apply",
                 Disabled = !data.Truthy("can_alter_appearance"),
-                Text = "Apply",
+                Text = Tx.apply.Text,
                 OnClick = () => c.Act("apply_customization",
                     ("chosen_hat", HatByName(selectedHat)?.Get("hat_id") ?? UiValue.Null),
                     ("chosen_name", selectedName),
@@ -203,7 +204,7 @@ public static class NtosVirtualPet
                             OnClick = () => c.Act("like_update", ("update_reference", id)),
                         })))));
         }
-        return new UiNode(UiKind.Section) { Key = "updates", Title = "Pet Updates", Fill = true }.With(list);
+        return new UiNode(UiKind.Section) { Key = "updates", Title = Tx.pet_updates.Text, Fill = true }.With(list);
     }
 
     // tg: NtosVirtualPet.tsx:497

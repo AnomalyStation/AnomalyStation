@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LuaEditor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -98,9 +99,9 @@ public static class LuaEditor
             {
                 int position = i;
                 item.Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = at + ":up", Icon = "arrow-up", Disabled = position == 0, Tooltip = "Move Up", OnClick = () => c.Act("moveArgUp", ("path", PathValue(entryPath))) },
-                    new UiNode(UiKind.Button) { Key = at + ":down", Icon = "arrow-down", Disabled = position == list.Count - 1, Tooltip = "Move Down", OnClick = () => c.Act("moveArgDown", ("path", PathValue(entryPath))) },
-                    new UiNode(UiKind.Button) { Key = at + ":remove", Icon = "window-close", Color = "red", Tooltip = "Remove", OnClick = () => c.Act("removeArg", ("path", PathValue(entryPath))) });
+                    new UiNode(UiKind.Button) { Key = at + ":up", Icon = "arrow-up", Disabled = position == 0, Tooltip = Tx.move_up.Text, OnClick = () => c.Act("moveArgUp", ("path", PathValue(entryPath))) },
+                    new UiNode(UiKind.Button) { Key = at + ":down", Icon = "arrow-down", Disabled = position == list.Count - 1, Tooltip = Tx.move_down.Text, OnClick = () => c.Act("moveArgDown", ("path", PathValue(entryPath))) },
+                    new UiNode(UiKind.Button) { Key = at + ":remove", Icon = "window-close", Color = "red", Tooltip = Tx.remove.Text, OnClick = () => c.Act("removeArg", ("path", PathValue(entryPath))) });
             }
             item.With(valueNode);
             rows.Add(item);
@@ -108,10 +109,10 @@ public static class LuaEditor
 
         var inner = new List<UiNode> { new UiNode(UiKind.LabeledList) { Key = key + ":list" }.With(rows) };
         if (editable)
-            inner.Add(new UiNode(UiKind.Button) { Key = key + ":add", Icon = "plus", Tooltip = "Add", OnClick = () => c.Act("addArg", ("path", PathValue(path))) });
+            inner.Add(new UiNode(UiKind.Button) { Key = key + ":add", Icon = "plus", Tooltip = Tx.add.Text, OnClick = () => c.Act("addArg", ("path", PathValue(path))) });
 
         UiNode buttons = vvAct != null && list.Count > 0
-            ? new UiNode(UiKind.Button) { Key = key + ":vv", Icon = "search", Tooltip = "VV List", OnClick = () => vvAct(path) }
+            ? new UiNode(UiKind.Button) { Key = key + ":vv", Icon = "search", Tooltip = Tx.vv_list.Text, OnClick = () => vvAct(path) }
             : null;
         return collapsible
             ? new UiNode(UiKind.Collapsible) { Key = key, Title = name, Buttons = buttons }.With(inner)
@@ -127,18 +128,18 @@ public static class LuaEditor
             case "list":
                 return NestedList(c, key, thing.Value, thing.Param, path, vvAct, skipNulls, editable, listsCanCall);
             case "cycle":
-                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "green", Text = "Circular Reference" };
+                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "green", Text = Tx.circular_reference.Text };
             case "ref":
-                return new UiNode(UiKind.Button) { Key = key, Tooltip = "Click to VV", Text = Text(thing.Value) + " " + Text(thing.Param), OnClick = vvAct == null ? null : () => vvAct(path) };
+                return new UiNode(UiKind.Button) { Key = key, Tooltip = Tx.click_to_vv.Text, Text = Text(thing.Value) + " " + Text(thing.Param), OnClick = vvAct == null ? null : () => vvAct(path) };
             case "error":
-                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "red", Tooltip = Text(thing.Value), Text = "Conversion Error" };
+                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "red", Tooltip = Text(thing.Value), Text = Tx.conversion_error.Text };
             case "function":
                 if (canCall)
                 {
                     var indices = path.Select(step => step.Index).ToArray();
                     return new UiNode(UiKind.Button)
                     {
-                        Key = key, Tooltip = "Click to call", Text = Text(thing.Value), Color = "green",
+                        Key = key, Tooltip = Tx.click_to_call.Text, Text = Text(thing.Value), Color = "green",
                         OnClick = () =>
                         {
                             c.SetState("toCallAction", "callFunction");
@@ -149,9 +150,9 @@ public static class LuaEditor
                 }
                 return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "green", Text = Text(thing.Value) };
             case "thread":
-                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "yellow", Text = "Thread: " + Text(thing.Value) };
+                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "yellow", Text = Loc.T(Tx.thread, Text(thing.Value)) };
             case "userdata":
-                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "grey", Text = "Userdata: " + Text(thing.Value) };
+                return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "grey", Text = Loc.T(Tx.userdata, Text(thing.Value)) };
             case "error_as_value":
                 return new UiNode(UiKind.Box) { Key = key, Bold = true, Color = "red", Text = Text(thing.Value) };
             default:
@@ -185,19 +186,19 @@ public static class LuaEditor
                     if (chunk.Length > 0)
                     {
                         messageColor = "blue";
-                        output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Text = element.Str("name") + " slept." });
+                        output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Text = Loc.T(Tx.slept, element.Str("name")) });
                     }
                     break;
                 case "yield":
                 case "finished":
                 {
                     IReadOnlyList<UiValue> returnValues = element.Arr("return_values");
-                    string verb = status == "yield" ? " yielded" : " returned";
-                    string count = returnValues.Count > 0 ? " " + returnValues.Count + " value" + (returnValues.Count > 1 ? "s" : "") : "";
+                    string verb = status == "yield" ? Tx.yielded.Text : Tx.returned.Text;
+                    string count = returnValues.Count > 0 ? Loc.T(Tx.value, returnValues.Count, returnValues.Count > 1 ? "s" : "") : "";
                     output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Text = element.Str("name") + verb + count + "." });
                     if (returnValues.Count > 0)
                     {
-                        output.Add(ListMapper(c, at + ":values", returnValues, element.Get("variants"), "Return Values", true, false, true, null,
+                        output.Add(ListMapper(c, at + ":values", returnValues, element.Get("variants"), Tx.return_values.Text, true, false, true, null,
                             path => c.Act("vvReturnValue", ("entryIndex", entry), ("indices", UiValue.ListOf(path.Select(step => UiValue.ObjectOf(("index", UiValue.Of(step.Index)), ("type", UiValue.Of(step.Type))))))), false));
                     }
                     messageColor = status == "yield" ? "yellow" : "green";
@@ -208,11 +209,11 @@ public static class LuaEditor
                     messageColor = "red";
                     break;
                 case "panic":
-                    output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Color = "red", Text = element.Str("name") + " panicked: " + element.Str("message") });
+                    output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Color = "red", Text = Loc.T(Tx.panicked, element.Str("name"), element.Str("message")) });
                     break;
                 case "runtime":
-                    output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Text = "Runtime at " + element.Str("file") + ":" + element.Str("line") + ": " + element.Str("message") });
-                    output.Add(new UiNode(UiKind.Collapsible) { Key = at + ":stack", Title = "Stack Trace" }.With(
+                    output.Add(new UiNode(UiKind.Box) { Key = at + ":text", Text = Loc.T(Tx.runtime_at, element.Str("file"), element.Str("line"), element.Str("message")) });
+                    output.Add(new UiNode(UiKind.Collapsible) { Key = at + ":stack", Title = Tx.stack_trace.Text }.With(
                         element.Arr("stack").Select((frame, k) => (UiNode)new UiNode(UiKind.Box) { Key = at + ":frame:" + k, Text = Text(frame) })));
                     messageColor = "red";
                     break;
@@ -226,7 +227,7 @@ public static class LuaEditor
             {
                 output.Add(new UiNode(UiKind.Button)
                 {
-                    Key = at + ":source", Text = "View Source",
+                    Key = at + ":source", Text = Tx.view_source.Text,
                     OnClick = () =>
                     {
                         c.SetState("viewedChunk", chunk);
@@ -251,11 +252,11 @@ public static class LuaEditor
         IReadOnlyList<UiValue> sleeps = tasks.Arr("sleeps");
         IReadOnlyList<UiValue> yields = tasks.Arr("yields");
         var sleepRows = sleeps.Select((task, i) => (UiNode)new UiNode(UiKind.LabeledItem) { Key = "sleep:" + i, Label = task.Str("name") }.With(
-            new UiNode(UiKind.Button) { Key = "kill-sleep:" + i, Color = "red", Icon = "window-close", Text = "Kill", OnClick = () => c.Act("killTask", ("is_sleep", true), ("index", task.Num("index"))) })).ToList();
+            new UiNode(UiKind.Button) { Key = "kill-sleep:" + i, Color = "red", Icon = "window-close", Text = Tx.kill.Text, OnClick = () => c.Act("killTask", ("is_sleep", true), ("index", task.Num("index"))) })).ToList();
         var yieldRows = yields.Select((task, i) => (UiNode)new UiNode(UiKind.LabeledItem) { Key = "yield:" + i, Label = task.Str("name") }.With(
             new UiNode(UiKind.Button)
             {
-                Key = "call-yield:" + i, Text = "Call",
+                Key = "call-yield:" + i, Text = Tx.call.Text,
                 OnClick = () =>
                 {
                     c.SetState("toCallAction", "resumeTask");
@@ -263,10 +264,10 @@ public static class LuaEditor
                     c.SetState("modal", "call");
                 },
             },
-            new UiNode(UiKind.Button) { Key = "kill-yield:" + i, Color = "red", Icon = "window-close", Text = "Kill", OnClick = () => c.Act("killTask", ("is_sleep", false), ("index", task.Num("index"))) })).ToList();
+            new UiNode(UiKind.Button) { Key = "kill-yield:" + i, Color = "red", Icon = "window-close", Text = Tx.kill.Text, OnClick = () => c.Act("killTask", ("is_sleep", false), ("index", task.Num("index"))) })).ToList();
         return new UiNode(UiKind.Stack) { Key = "tasks", Fill = true, Justify = "space-around" }.With(
-            new UiNode(UiKind.StackItem) { Key = "sleeps", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = "Sleeps", Fill = true }.With(new UiNode(UiKind.LabeledList) { Key = "sleep-list" }.With(sleepRows))),
-            new UiNode(UiKind.StackItem) { Key = "yields", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = "Yields", Fill = true }.With(new UiNode(UiKind.LabeledList) { Key = "yield-list" }.With(yieldRows))));
+            new UiNode(UiKind.StackItem) { Key = "sleeps", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = Tx.sleeps.Text, Fill = true }.With(new UiNode(UiKind.LabeledList) { Key = "sleep-list" }.With(sleepRows))),
+            new UiNode(UiKind.StackItem) { Key = "yields", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = Tx.yields.Text, Fill = true }.With(new UiNode(UiKind.LabeledList) { Key = "yield-list" }.With(yieldRows))));
     }
 
     // tg: StateSelectModal.tsx:12
@@ -290,10 +291,10 @@ public static class LuaEditor
         }
         return new UiNode(UiKind.Modal) { Key = "states-modal", Width = "30%" }.With(new UiNode(UiKind.Section)
         {
-            Title = "States",
-            Buttons = new UiNode(UiKind.Button) { Key = "states-cancel", Color = "red", Icon = "window-close", Text = "Cancel", OnClick = () => c.SetState<string>("modal", null) },
+            Title = Tx.states.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "states-cancel", Color = "red", Icon = "window-close", Text = Tx.cancel.Text, OnClick = () => c.SetState<string>("modal", null) },
         }.With(states.Append(new UiNode(UiKind.Stack) { Key = "new-state" }.With(
-            new UiNode(UiKind.StackItem) { Key = "new-state-name", Grow = 1 }.With(new UiNode(UiKind.Input) { Key = "new-state-input", Fluid = true, Tooltip = "New State", TextValue = input, OnInput = v => c.SetState("newStateName", v) }),
+            new UiNode(UiKind.StackItem) { Key = "new-state-name", Grow = 1 }.With(new UiNode(UiKind.Input) { Key = "new-state-input", Fluid = true, Tooltip = Tx.new_state.Text, TextValue = input, OnInput = v => c.SetState("newStateName", v) }),
             new UiNode(UiKind.StackItem) { Key = "new-state-add" }.With(new UiNode(UiKind.Button)
             {
                 Key = "new-state-button", Icon = "plus",
@@ -309,10 +310,10 @@ public static class LuaEditor
     private static UiNode ChunkViewModal(TguiContext c)
         => new UiNode(UiKind.Modal) { Key = "chunk-modal", Width = "50%" }.With(new UiNode(UiKind.Section)
         {
-            Title = "Chunk", Scrollable = true,
+            Title = Tx.chunk.Text, Scrollable = true,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "chunk-close", Color = "red", Icon = "window-close", Text = "Close",
+                Key = "chunk-close", Color = "red", Icon = "window-close", Text = Tx.close.Text,
                 OnClick = () =>
                 {
                     c.SetState<string>("modal", null);
@@ -334,10 +335,10 @@ public static class LuaEditor
         }
         return new UiNode(UiKind.Modal) { Key = "call-modal", Width = "50%" }.With(new UiNode(UiKind.Section)
         {
-            Title = "Call Function/Task", Scrollable = true,
+            Title = Tx.call_function_task.Text, Scrollable = true,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "call-cancel", Color = "red", Icon = "window-close", Text = "Cancel",
+                Key = "call-cancel", Color = "red", Icon = "window-close", Text = Tx.cancel.Text,
                 OnClick = () =>
                 {
                     Close();
@@ -345,10 +346,10 @@ public static class LuaEditor
                 },
             },
         }.With(
-            ListMapper(c, "arguments", d.Arr("callArguments"), null, "Arguments", false, true, false, null, null, false),
+            ListMapper(c, "arguments", d.Arr("callArguments"), null, Tx.arguments.Text, false, true, false, null, null, false),
             new UiNode(UiKind.Button)
             {
-                Key = "call-button", Text = "Call",
+                Key = "call-button", Text = Tx.call.Text,
                 OnClick = () =>
                 {
                     Close();
@@ -392,12 +393,12 @@ public static class LuaEditor
             case "globals":
                 UiValue globals = d.Get("globals");
                 tabContent = globals == null
-                    ? new UiNode(UiKind.Box) { Key = "no-globals", Text = "Could not retrieve the global table. Was it corrupted or shadowed?" }
+                    ? new UiNode(UiKind.Box) { Key = "no-globals", Text = Tx.could_not_retrieve_the_global_table_was.Text }
                     : ListMapper(c, "globals", globals.Arr("values"), globals.Get("variants"), null, false, false, true, null,
                         path => c.Act("vvGlobal", ("indices", PathValue(path))), true);
                 break;
             case "tasks":
-                tabContent = d.Get("tasks") == null ? new UiNode(UiKind.Box) { Key = "no-tasks", Text = "Could not retrieve task info." } : Tasks(c, d);
+                tabContent = d.Get("tasks") == null ? new UiNode(UiKind.Box) { Key = "no-tasks", Text = Tx.could_not_retrieve_task_info.Text } : Tasks(c, d);
                 break;
             default:
                 tabContent = new UiNode(UiKind.Fragment) { Key = "log" }.With(Log(c, d));
@@ -406,28 +407,28 @@ public static class LuaEditor
 
         UiNode menu = new UiNode(UiKind.Stack) { Key = "menu" }.With(
             new UiNode(UiKind.StackItem) { Key = "states-item" }.With(
-                new UiNode(UiKind.Button) { Key = "states-button", Text = "States", OnClick = () => c.SetState("modal", "states") }),
+                new UiNode(UiKind.Button) { Key = "states-button", Text = Tx.states.Text, OnClick = () => c.SetState("modal", "states") }),
             new UiNode(UiKind.StackItem) { Key = "upload-item" }.With(
-                new UiNode(UiKind.Button) { Key = "upload-button", Text = "Upload and Run", OnClick = () => c.Act("runCodeFile") }));
+                new UiNode(UiKind.Button) { Key = "upload-button", Text = Tx.upload_and_run.Text, OnClick = () => c.Act("runCodeFile") }));
 
         UiNode body;
         if (noStateYet)
         {
-            body = new UiNode(UiKind.Box) { Key = "no-state", TextAlign = "center", FontSize = "24px", Text = "Please select or create a lua state to get started." };
+            body = new UiNode(UiKind.Box) { Key = "no-state", TextAlign = "center", FontSize = "24px", Text = Tx.please_select_or_create_a_lua_state.Text };
         }
         else
         {
             var tabs = new UiNode(UiKind.Tabs) { Key = "tabs" };
             if (showGlobalTable)
-                tabs.With(new UiNode(UiKind.Tab) { Key = "tab-globals", Selected = activeTab == "globals", Text = "Globals", OnClick = () => c.SetState("activeTab", "globals") });
+                tabs.With(new UiNode(UiKind.Tab) { Key = "tab-globals", Selected = activeTab == "globals", Text = Tx.globals.Text, OnClick = () => c.SetState("activeTab", "globals") });
             tabs.With(
-                new UiNode(UiKind.Tab) { Key = "tab-tasks", Selected = activeTab == "tasks", Text = "Tasks", OnClick = () => c.SetState("activeTab", "tasks") },
-                new UiNode(UiKind.Tab) { Key = "tab-log", Selected = activeTab == "log", Text = "Log", OnClick = () => c.SetState("activeTab", "log") });
+                new UiNode(UiKind.Tab) { Key = "tab-tasks", Selected = activeTab == "tasks", Text = Tx.tasks.Text, OnClick = () => c.SetState("activeTab", "tasks") },
+                new UiNode(UiKind.Tab) { Key = "tab-log", Selected = activeTab == "log", Text = Tx.log.Text, OnClick = () => c.SetState("activeTab", "log") });
 
             UiNode logButtons = activeTab == "log"
                 ? new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "supress-runtimes", Checkbox = d.Truthy("supressRuntimes"), Text = "Supress Runtime Logging", OnClick = () => c.Act("toggleSupressRuntimes") },
-                    c.ButtonConfirm("nuke-log", new UiNode(UiKind.Button) { Key = "nuke-log", Color = "red", Tooltip = "Delete All Logs", Icon = "trash-alt", OnClick = () => c.Act("nukeLog") }))
+                    new UiNode(UiKind.Button) { Key = "supress-runtimes", Checkbox = d.Truthy("supressRuntimes"), Text = Tx.supress_runtime_logging.Text, OnClick = () => c.Act("toggleSupressRuntimes") },
+                    c.ButtonConfirm("nuke-log", new UiNode(UiKind.Button) { Key = "nuke-log", Color = "red", Tooltip = Tx.delete_all_logs.Text, Icon = "trash-alt", OnClick = () => c.Act("nukeLog") }))
                 : null;
 
             var rightColumn = new List<UiNode>
@@ -436,8 +437,8 @@ public static class LuaEditor
                     new UiNode(UiKind.StackItem) { Key = "tabs-item" }.With(tabs),
                     new UiNode(UiKind.StackItem) { Key = "global-toggle" }.With(new UiNode(UiKind.Button)
                     {
-                        Key = "show-global-table", Checkbox = showGlobalTable, Text = "Show Global Table",
-                        Tooltip = "WARNING: Displaying the global table can cause significant lag for the entire server, especially when there is a large number of global variables.",
+                        Key = "show-global-table", Checkbox = showGlobalTable, Text = Tx.show_global_table.Text,
+                        Tooltip = Tx.warning_displaying_the_global_table_can.Text,
                         OnClick = () =>
                         {
                             if (showGlobalTable && activeTab == "globals")
@@ -451,15 +452,15 @@ public static class LuaEditor
             {
                 rightColumn.Add(new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
                     new UiNode(UiKind.StackItem) { Key = "previous", Width = "25%" }.With(new UiNode(UiKind.Button) { Key = "previous-page", Fluid = true, Icon = "arrow-left", Disabled = page <= 0, OnClick = () => c.Act("previousPage") }),
-                    new UiNode(UiKind.StackItem) { Key = "page", Width = "50%" }.With(new UiNode(UiKind.ProgressBar) { Key = "page-bar", Value = page / (pageCount - 1), Text = "Page " + (page + 1).ToString("0", CultureInfo.InvariantCulture) + "/" + pageCount.ToString("0", CultureInfo.InvariantCulture) }),
+                    new UiNode(UiKind.StackItem) { Key = "page", Width = "50%" }.With(new UiNode(UiKind.ProgressBar) { Key = "page-bar", Value = page / (pageCount - 1), Text = Loc.T(Tx.page, (page + 1).ToString("0", CultureInfo.InvariantCulture), pageCount.ToString("0", CultureInfo.InvariantCulture)) }),
                     new UiNode(UiKind.StackItem) { Key = "next", Width = "25%" }.With(new UiNode(UiKind.Button) { Key = "next-page", Fluid = true, Icon = "arrow-right", Disabled = page >= pageCount - 1, OnClick = () => c.Act("nextPage") }))));
             }
 
             body = new UiNode(UiKind.Stack) { Key = "editor", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "left", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "left-stack", Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "script", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "script-section", Fill = true }.With(new UiNode(UiKind.Stack) { Key = "script-stack", Vertical = true, Fill = true }.With(
-                        new UiNode(UiKind.StackItem) { Key = "script-area", Grow = 1 }.With(new UiNode(UiKind.TextArea) { Key = "script-input", Fluid = true, Fill = true, Tooltip = "Lua code...", TextValue = scriptInput, OnInput = v => c.SetState("scriptInput", v) }),
-                        new UiNode(UiKind.StackItem) { Key = "run" }.With(new UiNode(UiKind.Button) { Key = "run-button", Text = "Run", OnClick = () => c.Act("runCode", ("code", scriptInput)) })))),
+                        new UiNode(UiKind.StackItem) { Key = "script-area", Grow = 1 }.With(new UiNode(UiKind.TextArea) { Key = "script-input", Fluid = true, Fill = true, Tooltip = Tx.lua_code.Text, TextValue = scriptInput, OnInput = v => c.SetState("scriptInput", v) }),
+                        new UiNode(UiKind.StackItem) { Key = "run" }.With(new UiNode(UiKind.Button) { Key = "run-button", Text = Tx.run.Text, OnClick = () => c.Act("runCode", ("code", scriptInput)) })))),
                     new UiNode(UiKind.StackItem) { Key = "error" }.With(new UiNode(UiKind.Box) { Key = "last-error", Bold = true, Color = "red", Text = lastError }))),
                 new UiNode(UiKind.StackItem) { Key = "right", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "right-stack", Vertical = true, Fill = true }.With(rightColumn)));
         }
@@ -476,7 +477,7 @@ public static class LuaEditor
         var content = new List<UiNode> { menu, body };
         if (modalNode != null)
             content.Add(modalNode);
-        return c.Window(1280, 720, "Lua", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(1280, 720, Tx.lua.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             content.Select((node, i) => (UiNode)new UiNode(UiKind.StackItem) { Key = "item:" + i, Grow = i == 1 ? 1 : 0 }.With(node))));
     }
 }

@@ -1,5 +1,6 @@
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoNightmare;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -33,13 +34,12 @@ public static class AntagInfoNightmare
     public static UiNode Render(TguiContext c)
     {
         // tg: AntagInfoNightmare.tsx:21  <BlockQuote>
-        string quote = Plain("You are a creature from beyond the stars that has incredibly strong powers in the darkness, becoming nigh unbeatable. "
-                + "Unfortunately, you wither and burn away in the light. You must use your")
-            + Span(NoticeColor, " light eater") + Plain(" to dim the station, making hunting easier.");
+        string quote = Plain(Tx.you_are_a_creature_from_beyond_the.Text)
+            + Span(NoticeColor, Tx.light_eater.Text) + Plain(Tx.to_dim_the_station_making_hunting_easier.Text);
         // tg: AntagInfoNightmare.tsx:33  <Stack.Item textColor="label">: the tips in tgui's label colour (#7e90a7), each "Tip #n:" in white
-        string tips = Span(TipColor, "Tip #1: ") + Plain("Move often. The station will be hunting you after you are discovered, so don't stay in one area for long.")
-            + "<br>" + Span(TipColor, "Tip #2: ") + Plain("Pick unfair fights. You are incredibly strong in one versus one situations, use it. The more you fight, the harder it will be to keep it dark.")
-            + "<br>" + Span(TipColor, "Tip #3: ") + Plain("Fully destroy APCs when possible. Instead of hunting lights that can be fixed, hunt the APCs which are harder to repair.");
+        string tips = Span(TipColor, Tx.tip_1.Text) + Plain(Tx.move_often_the_station_will_be_hunting.Text)
+            + "<br>" + Span(TipColor, Tx.tip_2.Text) + Plain(Tx.pick_unfair_fights_you_are_incredibly_st.Text)
+            + "<br>" + Span(TipColor, Tx.tip_3.Text) + Plain(Tx.fully_destroy_apcs_when_possible_instead.Text);
         // tg: AntagInfoNightmare.tsx:15  <Window width={620} height={380}><Window.Content backgroundColor="#0d0d0d"><Stack fill>
         return c.Window(620, 380, null,
             new UiNode(UiKind.Box) { Key = "content", Fill = true, Background = "#0d0d0d" }.With(
@@ -48,17 +48,17 @@ public static class AntagInfoNightmare
                     new UiNode(UiKind.Section) { Key = "intro", Fill = true }.With(
                         new UiNode(UiKind.Stack) { Key = "intro", Vertical = true, Fill = true }.With(
                             new UiNode(UiKind.StackItem) { Key = "title" }.With(
-                                new UiNode(UiKind.Box) { Key = "title", FontSize = "25px", Text = "You are a Nightmare." }),
+                                new UiNode(UiKind.Box) { Key = "title", FontSize = "25px", Text = Tx.you_are_a_nightmare.Text }),
                             new UiNode(UiKind.StackItem) { Key = "quote" }.With(Html("quote", quote, 38)),
                             new UiNode(UiKind.Divider) { Key = "divider" },
                             new UiNode(UiKind.StackItem) { Key = "tips" }.With(
                                 Html("tips", "<span style='color:#7e90a7'>" + tips + "</span>", 38))))),
                 new UiNode(UiKind.StackItem) { Key = "right", Width = "53%" }.With(
-                    new UiNode(UiKind.Section) { Key = "powers", Title = "Powers", Fill = true }.With(
+                    new UiNode(UiKind.Section) { Key = "powers", Title = Tx.powers.Text, Fill = true }.With(
                         new UiNode(UiKind.LabeledList) { Key = "powers" }.With(
-                            Power("dance", "Shadow Dance", "Whilst in the shadows, you are immune to all ranged attacks, whilst also rapidly regenerating health."),
-                            Power("walk", "Shadow Walk", "You are allowed unlimited, unrestricted movement in the dark. Light will pull you out of this."),
-                            Power("heart", "Heart of Darkness", "Your heart invites the shadows. If you die in the darkness, you will eventually revive if left alone."),
-                            Power("eater", "Light Eater", "Your twisted appendage. It will consume the light of what it touches, be it victim or object. After 7 seconds of being in jaunt, stabbing a foe will stun them or do extra damage.")))))));
+                            Power("dance", Tx.shadow_dance.Text, Tx.whilst_in_the_shadows_you_are_immune.Text),
+                            Power("walk", Tx.shadow_walk.Text, Tx.you_are_allowed_unlimited_unrestricted_m.Text),
+                            Power("heart", Tx.heart_of_darkness.Text, Tx.your_heart_invites_the_shadows_if_you.Text),
+                            Power("eater", Tx.light_eater_2.Text, Tx.your_twisted_appendage_it_will_consume_t.Text)))))));
     }
 }

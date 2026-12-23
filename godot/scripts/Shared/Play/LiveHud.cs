@@ -1,6 +1,7 @@
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.DmShim;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_LiveHud;
 
 namespace Anomaly.Client.Shared;
 
@@ -902,12 +903,12 @@ public static class LiveHud
                 lines.Add(new PromptLine(key, text));
         }
         if (turns) // the wheel is not a rebindable action, so its chip is fixed
-            lines.Add(new PromptLine(I18n.T("Shift+Wheel"), I18n.T("Turn")));
+            lines.Add(new PromptLine(Tx.shift_wheel.Text, Tx.turn.Text));
         Add(PlayAction.ActivateInHand, held?.HeldUse);
         Add(PlayAction.AltUseInHand, held?.HeldAlt);
-        Add(PlayAction.DropItem, I18n.T("Drop"));
+        Add(PlayAction.DropItem, Tx.drop.Text);
         if (held?.HeldEquips == true)
-            Add(PlayAction.QuickEquip, I18n.T("Equip"));
+            Add(PlayAction.QuickEquip, Tx.equip.Text);
         return lines;
     }
 

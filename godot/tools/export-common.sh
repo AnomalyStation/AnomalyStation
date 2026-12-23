@@ -93,11 +93,10 @@ copy_client_data() {
         cp -R "$repo/godot/assets/models" "$1/assets/models"
         find "$1/assets/models" \( -name "*.blend" -o -name "*.blend1" -o -name "*.md" \) -delete
     fi
-    # the interface languages and their fallback fonts, read as plain files (the English templates are for translators, not the game)
+    # what the languages are and their fallback fonts, read as plain files
     cp -R "$repo/godot/assets/locale" "$1/assets/locale"
     # the game's messages by key, a folder of Fluent files per language (English is built into the program too)
     rm -rf "$1/locale" && cp -R "$repo/locale" "$1/locale"
-    rm -rf "$1/assets/locale/templates"
     cp -R "$repo/maps" "$1/maps"
     # tg's name lists and config files: the editor's Play runs the server in the program, and its boot reads them (TgStrings.Locate finds this folder)
     tg=${ANOMALY_TGSTATION:-$repo/../tgstation}

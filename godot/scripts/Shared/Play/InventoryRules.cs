@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_InventoryRules;
 
 namespace Anomaly.Client.Shared;
 
@@ -463,10 +464,10 @@ public static class InventoryRules
             if (hint.Action == ContextHintAction.Click)
                 entries.Add(new RadialEntry(RadialKind.Hint, hint.Label, hint.Button, hint.Modifiers));
         if (inActiveHand)
-            entries.Add(new RadialEntry(RadialKind.UseInHand, "Use in hand"));
+            entries.Add(new RadialEntry(RadialKind.UseInHand, Tx.use_in_hand.Text));
         if (CanChooseDepartments(item, screen, radioPrefixes))
-            entries.Add(new RadialEntry(RadialKind.ChatDepartments, "Chat cycle departments"));
-        entries.Add(new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift));
+            entries.Add(new RadialEntry(RadialKind.ChatDepartments, Tx.chat_cycle_departments.Text));
+        entries.Add(new RadialEntry(RadialKind.Examine, Tx.examine.Text, ClickButton.Left, ClickModifiers.Shift));
         return entries;
     }
 

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoGeneric;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,7 +20,7 @@ public static class AntagInfoGeneric
                 new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
                     // tg: AntagInfoGeneric.tsx:20  <Stack.Item textColor="red" fontSize="20px">You are the {antag_name}!</Stack.Item>
                     new UiNode(UiKind.StackItem) { Key = "you_are" }.With(
-                        new UiNode(UiKind.Box) { Color = "red", FontSize = "20px", Text = "You are the " + antag_name + "!" }),
+                        new UiNode(UiKind.Box) { Color = "red", FontSize = "20px", Text = Loc.T(Tx.you_are_the, antag_name) }),
                     new UiNode(UiKind.StackItem) { Key = "printout" }.With(Objectives.ObjectivePrintout(objectives)))));
     }
 }

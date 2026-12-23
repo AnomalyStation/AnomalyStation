@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TurbineComputer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,13 +24,13 @@ public static class TurbineComputer
         double rpm = data.Num("rpm");
         return new UiNode(UiKind.Section)
         {
-            Title = "Status",
+            Title = Tx.status.Text,
             // tg: TurbineComputer.tsx:35
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "toggle_power",
                 Icon = active ? "power-off" : "times",
-                Text = active ? "Online" : "Offline",
+                Text = active ? Tx.online.Text : Tx.offline.Text,
                 Selected = active,
                 Disabled = rpm >= 1000,
                 OnClick = () => c.Act("toggle_power"),
@@ -37,7 +38,7 @@ public static class TurbineComputer
         }.With(
             new UiNode(UiKind.LabeledList).With(
                 // tg: TurbineComputer.tsx:46
-                new UiNode(UiKind.LabeledItem) { Label = "Intake Regulator" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.intake_regulator.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "regulator",
@@ -49,7 +50,7 @@ public static class TurbineComputer
                         OnChange = value => c.Act("regulate", ("regulate", value * 0.01)),
                     }),
                 // tg: TurbineComputer.tsx:61
-                new UiNode(UiKind.LabeledItem) { Label = "Turbine Integrity" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.turbine_integrity.Text }.With(
                     new UiNode(UiKind.ProgressBar)
                     {
                         Key = "integrity",
@@ -59,11 +60,11 @@ public static class TurbineComputer
                         Ranges = new[] { ("good", 60.0, 100.0), ("average", 40.0, 59.0), ("bad", 0.0, 39.0) },
                     }),
                 // tg: TurbineComputer.tsx:74
-                new UiNode(UiKind.LabeledItem) { Key = "rpm", Label = "Turbine Speed", Text = TguiFormat.JsNumber(rpm) + " RPM" },
-                new UiNode(UiKind.LabeledItem) { Key = "max_rpm", Label = "Max Turbine Speed", Text = TguiFormat.JsNumber(data.Num("max_rpm")) + " RPM" },
-                new UiNode(UiKind.LabeledItem) { Key = "temp", Label = "Input Temperature", Text = TguiFormat.JsNumber(data.Num("temp")) + " K" },
-                new UiNode(UiKind.LabeledItem) { Key = "max_temperature", Label = "Max Temperature", Text = TguiFormat.JsNumber(data.Num("max_temperature")) + " K" },
-                new UiNode(UiKind.LabeledItem) { Key = "power", Label = "Generated Power", Text = TguiFormat.FormatPower(data.Num("power")) }));
+                new UiNode(UiKind.LabeledItem) { Key = "rpm", Label = Tx.turbine_speed.Text, Text = Loc.T(Tx.rpm, TguiFormat.JsNumber(rpm)) },
+                new UiNode(UiKind.LabeledItem) { Key = "max_rpm", Label = Tx.max_turbine_speed.Text, Text = Loc.T(Tx.rpm, TguiFormat.JsNumber(data.Num("max_rpm"))) },
+                new UiNode(UiKind.LabeledItem) { Key = "temp", Label = Tx.input_temperature.Text, Text = TguiFormat.JsNumber(data.Num("temp")) + " K" },
+                new UiNode(UiKind.LabeledItem) { Key = "max_temperature", Label = Tx.max_temperature.Text, Text = TguiFormat.JsNumber(data.Num("max_temperature")) + " K" },
+                new UiNode(UiKind.LabeledItem) { Key = "power", Label = Tx.generated_power.Text, Text = TguiFormat.FormatPower(data.Num("power")) }));
     }
 
     // tg: TurbineComputer.tsx:100
@@ -75,6 +76,6 @@ public static class TurbineComputer
                     TextAlign = "center",
                     Width = "300px",
                     Wrap = true,
-                    Text = "Parts not connected, close all mantainence panels/use a multitool on the rotor before trying again",
+                    Text = Tx.parts_not_connected_close_all_mantainenc.Text,
                 })));
 }

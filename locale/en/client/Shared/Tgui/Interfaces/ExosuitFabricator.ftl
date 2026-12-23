@@ -1,0 +1,9 @@
+queue-all = Queue All
+exosuit-fabricator = Exosuit Fabricator
+add-to-queue = Add to Queue
+build-now = Build Now
+clear-queue = Clear Queue
+stop = Stop
+build-queue = Build Queue
+queue = Queue
+remove-from-queue = Remove from Queue

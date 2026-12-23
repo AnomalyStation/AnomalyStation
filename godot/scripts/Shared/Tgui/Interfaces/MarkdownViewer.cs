@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MarkdownViewer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,7 +25,7 @@ public static class MarkdownViewer
     public static UiNode Page(string content) => new UiNode(UiKind.PaperPage)
     {
         Key = "page",
-        TextValue = "<span style='color:#000000'>" + PaperSheet.MarkdownToHtml(content ?? "") + "</span>",
+        TextValue = Loc.T(Tx.text, PaperSheet.MarkdownToHtml(content ?? "")),
         Background = "#FFFFFF",
     };
 }

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_FeedbackModels;
 
 namespace Anomaly.Client.Shared;
 
@@ -88,7 +89,7 @@ public static class ProgressBars
     {
         string name = bar.HolderName?.Trim();
         if (string.IsNullOrEmpty(name) || (ownEntity != 0 && bar.Holder == ownEntity))
-            return "Action";
+            return Tx.action.Text;
         return char.ToUpperInvariant(name[0]) + name.Substring(1);
     }
 
