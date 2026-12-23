@@ -1,5 +1,8 @@
 # machine draft
-you-turn-the-jetpack-stabilization = Вы переключаете стабилизацию джетпака: { $a1 }.
+you-turn-the-jetpack-stabilization = Вы { $a1 ->
+        [on] включаете
+       *[off] выключаете
+    } стабилизацию джетпака.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm

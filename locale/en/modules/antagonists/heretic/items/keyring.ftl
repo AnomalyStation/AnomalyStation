@@ -13,3 +13,5 @@ consumed-card = consumed card
 you-use-to-link-and-together = You use { $a1 }, to link { $a2 } and { $a3 } together.
 link-2-2 = link 2/2
 link-1-2 = link 1/2
+crack-in-reality = crack in reality
+a-crack-in-space-impossibly-deep-and = A crack in space, impossibly deep and painful to the eyes. Definitely not safe.

@@ -27,14 +27,28 @@ treat-with-rest = Лечение покоем.
 # BandaStation: code/modules/surgery/organs/_organ.dm
 use-specialty-medication = Принятие специальных препаратов.
 # machine draft
-feels-a-bit-off = { CAPITALIZE(CASE($a1, "nom")) } чувствует себя странно.
+feels-a-bit-off = { $a1 ->
+        [It] Внутри что-то ощущается не так.
+       *[other] { WORD($a1) }: что-то не так.
+    }
 # BandaStation: code/modules/clothing/clothing.dm
 it = Защищает
 # machine draft
-feels-terrible = { CAPITALIZE(CASE($a1, "nom")) } ужасно себя чувствует!
+feels-terrible = { $a1 ->
+        [It] Внутри что-то ужасно болит!
+       *[other] { WORD($a1) }: ужасная боль!
+    }
 # machine draft
 you-feel-it-unwise-to-eat-while = Вы считаете неразумным есть { CASE($a1, "acc") } во время операции.
 # machine draft
 the-only-thing-you-could-think-of = Единственное, что вам приходит в голову сделать с { CASE($a1, "ins") } сейчас, - скормить это { CASE($a2, "dat") }, но это кажется неправильным.
 # machine draft
 lived-in-and-homely-proven-to-work = Обжитое и уютное. Проверено в работе. Должно принести хорошую цену на рынке.
+# machine draft
+organ = орган
+    .gen = органа
+    .dat = органу
+    .acc = орган
+    .ins = органом
+    .pre = органе
+    .gender = male

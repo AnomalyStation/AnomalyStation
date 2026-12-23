@@ -30,8 +30,8 @@ public partial class obj_item_grenade_iedcasing : obj_item_grenade
     // tg: code/game/objects/items/grenades/ghettobomb.dm:2  (the generated constructor, kept here: hand mode, see the header)
     public obj_item_grenade_iedcasing()
     {
-        name = "improvised explosive";
-        desc = "An improvised explosive device.";
+        name = I18n.T(Tx.improvised_explosive);
+        desc = I18n.T(Tx.an_improvised_explosive_device);
         w_class = 2;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         base_icon_state = "pipebomb";

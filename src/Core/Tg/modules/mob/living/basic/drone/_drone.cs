@@ -37,8 +37,8 @@ public partial class mob_living_basic_drone : mob_living_basic
     // tg: code/modules/mob/living/basic/drone/_drone.dm:17 (the defaults by hand: a hand-declared var drops the generated constructor)
     public mob_living_basic_drone()
     {
-        name = "Drone";
-        desc = "A maintenance drone, an expendable robot built to perform station repairs.";
+        name = I18n.T(Tx.drone);
+        desc = I18n.T(Tx.a_maintenance_drone_an_expendable_robot);
         icon = Dm.resource("icons/mob/silicon/drone.dmi");
         icon_state = "drone_maint_grey";
         icon_living = "drone_maint_grey";

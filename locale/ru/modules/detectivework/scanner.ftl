@@ -18,3 +18,11 @@ log-deleted = лог удалён
 no-logs = нет логов!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 printing-report = печать отчёта...
+# machine draft
+fr-forensic-record = FR-{ $a1 } «Криминалистический отчёт»
+    .gen = FR-{ $a1 } «Криминалистический отчёт»
+    .dat = FR-{ $a1 } «Криминалистический отчёт»
+    .acc = FR-{ $a1 } «Криминалистический отчёт»
+    .ins = FR-{ $a1 } «Криминалистический отчёт»
+    .pre = FR-{ $a1 } «Криминалистический отчёт»
+    .gender = male

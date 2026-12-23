@@ -3,9 +3,15 @@ it-has-inside = Внутри { $a1 }.
 # machine draft
 it-has-nothing-inside = Внутри ничего нет.
 # machine draft
-activate-it-in-your-hand-to-its = Активируйте его в руке, чтобы { $a1 } его дверь. Перетащите на пол, чтобы выпустить его обитателей.
+activate-it-in-your-hand-to-its = Активируйте его в руке, чтобы { $a1 ->
+        [close] закрыть
+       *[open] открыть
+    } его дверцу. Перетащите на пол, чтобы выпустить его обитателей.
 # machine draft
-alt-click-to-its-door = Alt-клик, чтобы { $a1 } его дверцу.
+alt-click-to-its-door = Alt-клик, чтобы { $a1 ->
+        [unlock] отпереть
+       *[lock] запереть
+    } его дверцу.
 # machine draft
 you-close-s-door = Вы закрываете дверь { CASE($a1, "gen") }.
 # machine draft
@@ -18,7 +24,10 @@ is-locked = { CAPITALIZE(CASE($a1, "nom")) } заперт{ GENDER($a1) ->
 # machine draft
 you-open-s-door = Вы открываете дверь { CASE($a1, "gen") }.
 # machine draft
-you-flip-the-lock-switch = Вы переключаете тумблер замка { $a1 }.
+you-flip-the-lock-switch = Вы переключаете тумблер замка { $a1 ->
+        [down] вниз
+       *[up] вверх
+    }.
 # machine draft
 you-need-to-open-s-door = Вам нужно открыть дверь { CASE($a1, "gen") }!
 # machine draft
@@ -70,12 +79,12 @@ starts-loading-into = { CAPITALIZE(CASE($a1, "nom")) } начинает загр
 # machine draft
 you-start-loading-into = Вы начинаете загружать { CASE($a1, "acc") } в { CASE($a2, "acc") }...
 # machine draft
-starts-loading-you-into = { CAPITALIZE(CASE($a1, "nom")) } начинает загружать вас в { CASE($a2, "acc") } { CASE($a3, "acc") }.
+starts-loading-you-into = { CAPITALIZE(CASE($a1, "nom")) } начинает загружать вас в { CASE($a3, "acc") }.
 # machine draft
 loads-into = { CAPITALIZE(CASE($a1, "nom")) } загружает { CASE($a2, "acc") } в { CASE($a3, "acc") }!
 # machine draft
 you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # machine draft
-loads-you-into = { CAPITALIZE(CASE($a1, "nom")) } загружает вас в { CASE($a2, "acc") } { CASE($a3, "acc") }.
+loads-you-into = { CAPITALIZE(CASE($a1, "nom")) } загружает вас в { CASE($a3, "acc") }.
 # machine draft
 youd-need-a-lot-of-catnip-and = Чтобы это сработало, понадобится куча кошачьей мяты и лакомств, а ещё, пожалуй, лазерная указка.

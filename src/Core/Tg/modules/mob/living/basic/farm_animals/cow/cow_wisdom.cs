@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_cow_cow_wisdom;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class mob_living_basic_cow_wisdom : mob_living_basic_cow
             this.granted_wisdom = pick(GLOB.skill_types);
         this.granted_experience = granted_experience;
         if (Dm.num(granted_experience) < 0)
-            name = "unwise cow";
+            name = I18n.T(Tx.unwise_cow);
         return dot;
     }
 

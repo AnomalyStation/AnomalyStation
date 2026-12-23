@@ -22,7 +22,7 @@ public partial class datum_action_item_action_adjust : datum_action_item_action
     {
         await base.New(__extra);
         obj_item item_target = target as obj_item;
-        name = I18n.T(Tx.adjust, item_target.name);
+        name = I18n.Kept(Tx.adjust, item_target.name);
     }
 
     // tg: code/datums/actions/items/adjust.dm:9
@@ -45,7 +45,7 @@ public partial class datum_action_item_action_adjust_style : datum_action_item_a
     {
         await base.New(__extra);
         obj_item item_target = target as obj_item;
-        name = I18n.T(Tx.adjust_s_style, item_target.name);
+        name = I18n.Kept(Tx.adjust_s_style, item_target.name);
     }
 }
 
@@ -58,6 +58,6 @@ public partial class datum_action_item_action_adjust_visor : datum_action_item_a
     {
         await base.New(__extra);
         obj_item item_target = target as obj_item;
-        name = I18n.T(Tx.adjust_visor, item_target.name);
+        name = I18n.Kept(Tx.adjust_visor, item_target.name);
     }
 }

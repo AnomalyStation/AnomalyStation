@@ -1,5 +1,5 @@
 # machine draft
-splatters-with-disgusting-tendrils-pull = { CAPITALIZE(CASE($a1, "nom")) } забрызгивает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }... Отвратительные щупальца стягивают раны { CASE($a4, "gen") }!
+splatters-with-disgusting-tendrils-pull = { CAPITALIZE(CASE($a1, "nom")) } забрызгивает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }... Отвратительные щупальца стягивают { WORD($a4) } раны!
 # machine draft
 splatters-with-and-it-springs-into-horri = { CAPITALIZE(CASE($a1, "nom")) } забрызгивает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }... и оно оживает ужасающим образом!
 # machine draft

@@ -1,11 +1,11 @@
 # machine draft
 general-disfigurement = общее обезображивание
 # machine draft
-on = { $a1 } { $a2 } { $a3 } на { $a4 } { $a5 }.
+on = { CAPITALIZE(WORD($a4)) } шрам ({ $a5 }): { $a3 }.
 # machine draft
 text = <b>{ $a1 }</b>
 # machine draft
-text-2 = { $a1 } { $a2 } { $a3 }.
+text-2 = { WORD($a1) } { WORD($a2) }: { $a3 }.
 # machine draft
 text-3 = <i><b>{ $a1 }</b></i>
 # machine draft

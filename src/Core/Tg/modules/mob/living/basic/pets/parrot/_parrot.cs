@@ -68,8 +68,8 @@ public partial class mob_living_basic_parrot : mob_living_basic
     // tg: code/modules/mob/living/basic/pets/parrot/_parrot.dm:11
     public mob_living_basic_parrot()
     {
-        name = "parrot";
-        desc = "The parrot squawks, \"They're a Parrot! BAWWK!\"";
+        name = I18n.T(Tx.parrot);
+        desc = I18n.T(Tx.the_parrot_squawks_theyre_a_parrot_bawwk);
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "parrot_fly";
         icon_living = "parrot_fly";

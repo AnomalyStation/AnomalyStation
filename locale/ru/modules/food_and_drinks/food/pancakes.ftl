@@ -9,7 +9,7 @@ a-grand-tower-of-fluffy-delicious-pancak = Великолепная башня �
 # machine draft
 a-massive-towering-spire-of-fluffy-delic = Огромная высокая башня из пушистых вкусных блинов. Кажется, она вот-вот рухнет!
 # machine draft
-it-contains-on-top-of-a = Содержит { $a1 }поверх { CASE($a2, "gen") }.
+it-contains-on-top-of-a = Состав: { $a1 }а основа — { $a2 }.
 # machine draft
 no-ingredient = нет ингредиента,{" "}
 # machine draft

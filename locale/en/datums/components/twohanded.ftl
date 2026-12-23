@@ -8,3 +8,6 @@ you-grab-with-both-hands = You grab { $a1 } with both hands.
 you-free-up-your-module = You free up your module.
 you-drop = You drop { $a1 }.
 you-are-now-carrying-with-one-hand = You are now carrying { $a1 } with one hand.
+wielded = { $a1 } (Wielded)
+offhand = { $a1 } - offhand
+your-second-grip-on = Your second grip on { $a1 }.

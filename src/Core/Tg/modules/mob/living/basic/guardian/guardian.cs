@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,9 +33,9 @@ public partial class mob_living_basic_guardian : mob_living_basic
     // tg: code/modules/mob/living/basic/guardian/guardian.dm:6
     public mob_living_basic_guardian()
     {
-        name = "Guardian Spirit";
+        name = I18n.T(Tx.guardian_spirit);
         real_name = "Guardian Spirit";
-        desc = "A mysterious being that stands by its charge, ever vigilant.";
+        desc = I18n.T(Tx.a_mysterious_being_that_stands_by_its);
         icon = Dm.resource("icons/mob/nonhuman-player/guardian.dmi");
         icon_state = "magicbase";
         icon_living = "magicbase";

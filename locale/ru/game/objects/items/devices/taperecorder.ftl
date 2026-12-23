@@ -55,7 +55,7 @@ cant-print-that-fast = нельзя печатать так быстро!
 # machine draft
 transcript = <b>Расшифровка:</b><br><br>
 # machine draft
-paper-transcript = бумага - 'Стенограмма { CASE($a1, "gen") }'
+paper-transcript = бумага - 'Стенограмма «{ $a1 }»'
 # machine draft
 tape = Лента
 # machine draft

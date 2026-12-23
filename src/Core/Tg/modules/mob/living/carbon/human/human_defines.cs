@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_defines;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // (:8) creates a list: dm_init_vars
     public mob_living_carbon_human()
     {
-        name = "Unknown";
+        name = I18n.T(Tx.unknown);
         real_name = "Unknown";
         icon = Dm.resource("icons/mob/human/human.dmi");
         icon_state = "human_basic";

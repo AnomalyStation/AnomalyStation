@@ -70,7 +70,7 @@ public partial class datum_global_funny_embedding : datum
     {
         if (Dm.truthy(created_item.get_embed()))
             return;
-        created_item.name = I18n.T(Tx.text, prefix, created_item.name);
+        created_item.name = I18n.Kept(Tx.text, prefix, created_item.name);
         created_item.set_embed(embed_type);
     }
 
@@ -83,7 +83,7 @@ public partial class datum_global_funny_embedding : datum
             if (!Dm.truthy(Dm.bitand(embed_item.flags_1, INITIALIZED_1)) || Dm.truthy(embed_item.get_embed()))
                 continue;
             embed_item.set_embed(embed_type);
-            embed_item.name = I18n.T(Tx.text, prefix, embed_item.name);
+            embed_item.name = I18n.Kept(Tx.text, prefix, embed_item.name);
         }
     }
 }

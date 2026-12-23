@@ -1,22 +1,32 @@
 # machine draft
-covered-in-something-flammable = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } покрыт{ GENDER($a1) ->
-       *[male] {""}
+covered-in-something-flammable = { CAPITALIZE(WORD($a1)) } покрыт{ GENDER($a1) ->
         [female] а
         [neuter] о
         [plural] ы
+       *[male] {""}
     } чем-то горючим.
 # BandaStation: code/datums/status_effects/debuffs/fire_stacks.dm
 catches-fire = { $a1 } загорается!
 # BandaStation: code/datums/status_effects/debuffs/fire_stacks.dm
 youre-set-on-fire = Вы загорелись!
 # machine draft
-seem-damp = { CAPITALIZE(CASE($a1, "nom")) } кажется влажным{ GENDER($a1) ->
-       *[male] {""}
-        [female] и
-        [neuter] и
-        [plural] и
+seem-damp = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [female] ит влажной
+        [neuter] ит влажным
+        [plural] ят влажными
+       *[male] ит влажным
     }.
 # machine draft
-look-completely-soaked = { CAPITALIZE(CASE($a1, "nom")) } выглядит насквозь промокшим{ $a2 }.
+look-completely-soaked = { CAPITALIZE(WORD($a1)) } насквозь промок{ GENDER($a1) ->
+        [female] ла
+        [neuter] ло
+        [plural] ли
+       *[male] {""}
+    }.
 # machine draft
-appear-to-be-dripping-wet = { CAPITALIZE(CASE($a1, "nom")) } выглядит насквозь мокрым.
+appear-to-be-dripping-wet = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [female] ит насквозь мокрой
+        [neuter] ит насквозь мокрым
+        [plural] ят насквозь мокрыми
+       *[male] ит насквозь мокрым
+    }.

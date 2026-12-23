@@ -9,26 +9,14 @@ a-badly-warped-up-hat-quite-unlikely = Сильно покорёженная ш�
 # machine draft
 your-zealous-conspirationism-rapidly-dis = Ваш рьяный конспирологический пыл быстро рассеивается, пока надетая шляпа превращается в безнадёжный комок. Все эти теории начинают звучать как нелепая шумиха.
 # machine draft
-gets-a-crazed-look-in-eyes-witnessed = { CAPITALIZE(CASE($a1, "nom")) } обретает безумный взгляд { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } глаз! { GENDER($a3) ->
-       *[male] Он
-        [female] Она
-        [neuter] Оно
-        [plural] Они
-    } узрел{ GENDER($a3) ->
-       *[male] {""}
+gets-a-crazed-look-in-eyes-witnessed = В глазах { CASE($a1, "gen") } появляется безумный блеск! { WORD($a3) } узрел{ GENDER($a3) ->
         [female] а
         [neuter] о
         [plural] и
-    } истину и { GENDER($a4) ->
-       *[male] пытается
-        [female] пытается
-        [neuter] пытается
+       *[male] {""}
+    } истину и { GENDER($a3) ->
         [plural] пытаются
+       *[other] пытается
     } покончить с собой!
 # BandaStation: code/modules/clothing/head/tinfoilhat.dm
 theyre-hiding-cameras-in-the-ceilings-th = ;ОНИ СКРЫВАЮТ КАМЕРЫ В ПОТОЛКАХ! ОНИ ВИДЯТ ВСЁ, ЧТО МЫ ДЕЛАЕМ!!

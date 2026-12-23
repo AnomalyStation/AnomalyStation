@@ -7,7 +7,12 @@ is-being-melted-by-the-acid = { CAPITALIZE(CASE($a1, "nom")) } плавится 
 # machine draft
 is-holding-up-against-the-acid = { CAPITALIZE(CASE($a1, "nom")) } держится против кислоты!
 # machine draft
-covered-in-a-corrosive-liquid = { CAPITALIZE(CASE($a1, "nom")) } покрыт едкой жидкостью!
+covered-in-a-corrosive-liquid = { CAPITALIZE(WORD($a1)) } покрыт{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[other] {""}
+    } едкой жидкостью!
 # machine draft
 the-acid-on-burns-your-hand = Кислота на { CASE($a1, "pre") } обжигает вашу руку!
 # machine draft

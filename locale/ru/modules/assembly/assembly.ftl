@@ -26,3 +26,13 @@ text = { $a1 } { $a2 }
 is-secured-and-ready-to-be-used = закреплён и готов к использованию!
 # machine draft
 can-be-attached-to-other-things = можно прикрепить к другим вещам.
+# machine draft
+assembly = Сборка
+    .gen = Сборки
+    .dat = Сборке
+    .acc = Сборку
+    .ins = Сборкой
+    .pre = Сборке
+    .gender = female
+# machine draft
+a-small-electronic-device-that-should-ne = Маленькое электронное устройство, которого не должно существовать.

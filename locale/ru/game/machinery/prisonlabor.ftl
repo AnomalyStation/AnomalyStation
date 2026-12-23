@@ -11,7 +11,7 @@ points-added = Добавлено очков: { $a1 }!
 # machine draft
 has-room-for-more-produce-to-be = В { CASE($a1, "acc") } можно поместить ещё продукцию.
 # machine draft
-produce-pads = подушки для продуктов
+produce-pads = площадки для урожая
 # machine draft
 the-lever-can-be-pulled-with-to = Рычаг можно потянуть с помощью { CASE($a1, "gen") }, чтобы отправить урожай обратно на станцию.
 # machine draft

@@ -688,11 +688,11 @@ public partial class obj_item_stack_medical_wrap_gauze : obj_item_stack_medical_
 
         string initial_name = (string)Dm.initial(this, (obj_item_stack_medical_wrap_gauze g) => g.name);
         if (Dm.num(absorption_capacity) <= 0)
-            name = I18n.T(Tx.used, initial_name);
+            name = I18n.Kept(Tx.used, initial_name);
         else if (Dm.num(absorption_capacity) <= base_cap * 0.2f)
-            name = I18n.T(Tx.dirty, initial_name);
+            name = I18n.Kept(Tx.dirty, initial_name);
         else if (Dm.num(absorption_capacity) <= base_cap * 0.8f)
-            name = I18n.T(Tx.worn, initial_name);
+            name = I18n.Kept(Tx.worn, initial_name);
         else
             name = initial_name;
         return dot;

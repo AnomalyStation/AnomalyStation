@@ -26,3 +26,13 @@ successfully-broke-out-of = { CAPITALIZE(CASE($a1, "nom")) } успешно вы
 you-successfully-break-out-of = Вы успешно вырываетесь из { CASE($a1, "gen") }!
 # machine draft
 s-door-wont-budge = Дверь { CASE($a1, "gen") } не поддаётся!
+# machine draft
+enhanced-interrogation-chamber = камера усиленного допроса
+    .gen = камеры усиленного допроса
+    .dat = камере усиленного допроса
+    .acc = камеру усиленного допроса
+    .ins = камерой усиленного допроса
+    .pre = камере усиленного допроса
+    .gender = female
+# machine draft
+a-device-used-to-perform-enhanced-interr = Устройство для «усиленного допроса» путём инвазивной обработки сознания.

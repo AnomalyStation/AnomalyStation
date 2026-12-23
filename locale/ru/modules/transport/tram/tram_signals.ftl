@@ -1,21 +1,24 @@
 # machine draft
-the-maintenance-panel-is = Панель техобслуживания { $a1 }.
+the-maintenance-panel-is = Панель техобслуживания { $a1 ->
+        [open] открыта
+       *[closed] закрыта
+    }.
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/game/machinery/_machinery.dm
 closed = закрыта
 # machine draft
-it-can-be-flipped-or-rotated-with = Это можно перевернуть или повернуть с помощью { CASE($a1, "gen") }
+it-can-be-flipped-or-rotated-with = Можно перевернуть или повернуть <b>гаечным ключом</b>.
 # machine draft
-the-orange-light-is-on = Оранжевый индикатор { $a1 } горит.
+the-orange-light-is-on = Горит оранжевый индикатор <b>удалённого предупреждения</b>.
 # machine draft
 the-status-display-reads-check-track-sen = На табло написано: проверьте датчик пути.
 # machine draft
-the-blue-light-is-on = Синий индикатор { $a1 } горит.
+the-blue-light-is-on = Горит синий индикатор <b>неисправности связи</b>.
 # machine draft
 the-status-display-reads-check-telecommu = Дисплей состояния показывает: проверьте телекоммуникационную сеть.
 # machine draft
-the-red-light-is-on = Красный индикатор { $a1 } горит.
+the-red-light-is-on = Горит красный индикатор <b>локальной неисправности</b>.
 # machine draft
 the-status-display-reads-repair-required = На дисплее состояния: требуется ремонт.
 # machine draft
@@ -29,7 +32,7 @@ rotated = повёрнуто
 # machine draft
 you-flip-directions-on = Вы меняете направление { CASE($a1, "gen") }.
 # machine draft
-it-can-be-rotated-with-a = Это можно повернуть с помощью { CASE($a1, "gen") }
+it-can-be-rotated-with-a = Можно повернуть <b>гаечным ключом</b>.
 # machine draft
 the-status-display-reads-check-paired-se = На табло написано: проверьте парный датчик.
 # machine draft

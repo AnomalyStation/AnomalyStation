@@ -19,3 +19,13 @@ violently-discharges-energy = { CAPITALIZE(CASE($a1, "nom")) } яростно р
 you-violently-discharge-energy = Вы яростно разряжаете энергию!
 # machine draft
 youre-pretty-sure-you-just-felt-your = Вы почти уверены, что только что ваше сердце остановилось на секунду..
+# machine draft
+biological-battery = биологическая батарея
+    .gen = биологической батареи
+    .dat = биологической батарее
+    .acc = биологическую батарею
+    .ins = биологической батареей
+    .pre = биологической батарее
+    .gender = female
+# machine draft
+a-crystal-like-organ-that-stores-the = Похожий на кристалл орган, накапливающий электрический заряд этериалов.

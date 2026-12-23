@@ -17,7 +17,10 @@ for-blasphemous-heretical-out-of-control = за богохульное, ерет
 # machine draft
 for-no-particular-reason = без особой причины!
 # machine draft
-is-now-considered-guilty-by = { CAPITALIZE(CASE($a1, "nom")) } теперь считается виновным по версии { CASE($a2, "gen") } { CASE($a3, "gen") }
+is-now-considered-guilty-by = { CAPITALIZE(CASE($a1, "nom")) } теперь в глазах { CASE($a2, "gen") } считается { GENDER($a1) ->
+        [female] виновной
+       *[other] виновным
+    } { $a3 }
 # machine draft
 no-longer-considers-you-innocent = { CAPITALIZE(CASE($a1, "nom")) } больше не считает вас невиновным!
 # machine draft
@@ -33,12 +36,20 @@ is-enraged-by-your-use-of-forbidden = { CAPITALIZE(CASE($a1, "nom")) } в яро
 # machine draft
 you-have-been-excommunicated-you-are-no = Вы отлучены от церкви! Вы больше не священны!
 # machine draft
-is-angered-by-your-use-of-magic = { CAPITALIZE(CASE($a1, "nom")) } разгневан{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    } вашим использованием магии { CASE($a2, "gen") }!
+is-angered-by-your-use-of-magic = { CAPITALIZE(CASE($a1, "nom")) } гневается: вы применили { $a2 ->
+        [holy] святую магию
+        [psychic] псионическую магию
+        [mime] магию пантомимы
+        [restoration] магию восстановления
+        [evocation] магию разрушения
+        [transmutation] магию превращения
+        [translocation] магию перемещения
+        [conjuration] магию призыва
+        [necromancy] некромантию
+        [forbidden] запретную магию
+        [sanguine] магию крови
+       *[strange] странную магию
+    }!
 # machine draft
 strange = странный
 # machine draft

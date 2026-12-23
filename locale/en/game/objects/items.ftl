@@ -35,3 +35,6 @@ it-is-made-from-a-poor-insulator = It is made from a poor insulator that will da
 form-fitting = form-fitting
 it-does-not-block-modsuits-from-deployin = It does not block MODsuits from deploying when worn.
 item = item
+looks-like-this-was-some-time-ago = Looks like this was \an { $a1 } some time ago.
+broken = broken { $a1 }
+this-used-to-be-but-it-sure = This used to be \a { $a1 }, but it sure isn't anymore.

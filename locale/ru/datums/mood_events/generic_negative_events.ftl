@@ -1,13 +1,18 @@
 # machine draft
 this-might-be-a-bit-too-much = Это может быть слишком много огня.
-# BandaStation: code/datums/mood_events/generic_negative_events.dm
-ahh-my-i-was-using-that = АХ! МОЯ { $a1 }! Я ЕЙ ПОЛЬЗОВАЛСЯ!
+# machine draft
+ahh-my-i-was-using-that = АХ! МОЯ КОНЕЧНОСТЬ! Я ЕЮ ПОЛЬЗОВАЛСЯ!
 # machine draft
 ouch-my-feels-like-i-fell-asleep = Ай! Ощущение, будто я отлежал { CASE($a1, "acc") }.
 # BandaStation: code/datums/mood_events/generic_negative_events.dm
 they-want-to-play-on-the-table = Они хотят поиграть на столе!
-# BandaStation: code/datums/mood_events/generic_negative_events.dm
-my-fucking-man-that-hurts = Моя чёртова { $a1 } болит, как же чертовски болит...
+# machine draft
+my-fucking-man-that-hurts = { GENDER($a1) ->
+        [male] Мой чёртов
+        [neuter] Моё чёртово
+        [plural] Мои чёртовы
+       *[female] Моя чёртова
+    } { WORD($a1) }, блин, как же больно...
 # BandaStation: code/datums/mood_events/generic_negative_events.dm
 hurr-durr = Ээмээ бээ... { $a1 }
 # BandaStation: code/datums/mood_events/generic_negative_events.dm

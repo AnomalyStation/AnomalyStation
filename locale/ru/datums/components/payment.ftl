@@ -25,7 +25,11 @@ id-card-lacks-funds-aborting = На ID-карте не хватает средс
 # machine draft
 you-do-not-possess-the-funds-to = У вас нет средств на покупку этого.
 # machine draft
-needs = нужно { $a1 } { $a2 }!
+needs = нужно { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }!
 # machine draft
 nanotrasen-usage-of-corporate-machinery = Нанотрейзен: использование корпоративного оборудования
 # machine draft

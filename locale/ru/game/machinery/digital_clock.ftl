@@ -1,9 +1,15 @@
 # machine draft
-securing = { $a1 }закрепление...
+securing = { $a1 ->
+         [un] Открепление
+        *[other] Закрепление
+    }...
 # BandaStation: code/game/objects/objs.dm
 un = от
 # machine draft
-secured = { $a1 }закреплено
+secured = { $a1 ->
+         [un] Откреплено
+        *[other] Закреплено
+    }
 # machine draft
 it-doesnt-need-repairs = не нуждается в ремонте!
 # machine draft

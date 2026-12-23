@@ -119,7 +119,7 @@ public partial class obj_item_paper_triage : obj_item_paper
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:197
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        name = I18n.T(Tx.text, severity, name);
+        name = I18n.Kept(Tx.text, severity, name);
         default_raw_text = Dm.text("\n\t\t<center>\n\t\t\t<h2>TAG - TRIAGE</h2>\n\t\t</center>\n\t\t<b>Name:</b><br>\n\t\t[______________________________]<br>\n\t\t<center>\n\t\t\t<h3>- [] -<h3>\n\t\t\t<h4>[]</h4>\n\t\t</center>\n\t\t<b>Injuries:</b><br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t", uppertext(severity), severity_to_subtitle());
         return base.Initialize(mapload, __extra);
     }

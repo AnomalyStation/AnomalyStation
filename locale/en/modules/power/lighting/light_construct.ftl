@@ -28,3 +28,5 @@ removes-the-wiring-from = { $a1 } removes the wiring from { $a2 }.
 you-remove-the-wiring-from = You remove the wiring from { $a1 }.
 you-hear-clicking = You hear clicking.
 you-telekinetically-remove = You telekinetically remove { $a1 }.
+light-fixture-frame = light fixture frame
+a-light-fixture-under-construction = A light fixture under construction.

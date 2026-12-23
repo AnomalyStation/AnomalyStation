@@ -173,7 +173,7 @@ public partial class obj_machinery_roulette : obj_machinery
             if (!Dm.truthy(msg))
                 return ITEM_INTERACT_BLOCKING;
             name = (string)msg;
-            desc = I18n.T(Tx.owned_by_draws_directly_from_account, player_card.registered_account.account_holder, user.p_their());
+            desc = I18n.Kept(Tx.owned_by_draws_directly_from_account, player_card.registered_account.account_holder, user.p_their());
             my_card = player_card;
             RegisterSignal(my_card, COMSIG_QDELETING, nameof(on_my_card_deleted));
             to_chat(user, span_notice(I18n.T(Tx.you_link_the_wheel_to_your_account)));

@@ -46,7 +46,7 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
     // tg: code/modules/modular_computers/computers/item/pda.dm:2  (the type's own vars, kept with the Hand mode)
     public obj_item_modular_computer_pda()
     {
-        name = "pda";
+        name = I18n.T(Tx.pda);
         icon = Dm.resource("icons/map_icons/items/pda.dmi");
         icon_state = "/obj/item/modular_computer/pda";
         post_init_icon_state = "pda";

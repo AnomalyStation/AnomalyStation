@@ -30,7 +30,7 @@ public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book
             "barnyard",
             "charge");
         icon_state = Dm.text("book[]", action_name);
-        name = I18n.T(Tx.spellbook_of, action_name);
+        name = I18n.Kept(Tx.spellbook_of, action_name);
     }
 
     // tg: code/game/objects/items/granters/magic/mindswap.dm:33

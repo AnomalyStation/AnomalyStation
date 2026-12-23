@@ -5,7 +5,7 @@ its-sealed-with-a-bright-orange-rubber = Он запечатан ярко-ора
 # machine draft
 with-an-assembly-attached-ontop-of-it = с прикреплённой сверху сборкой
 # machine draft
-it-can-be-sealed-with-a-lid = Его можно закрыть крышкой с помощью { CASE($a1, "gen") }.
+it-can-be-sealed-with-a-lid = Его можно закрыть крышкой: <b>Альт-клик</b>.
 # BandaStation: code/datums/components/food/edible.dm
 what-the-hell-was-that-thing = Что это, черт побери, было?!
 # BandaStation: code/datums/components/food/edible.dm
@@ -72,7 +72,10 @@ cell-detached = батарея отсоединена
 # machine draft
 assembly-detached = узел отсоединён
 # machine draft
-lid = крышка { CASE($a1, "gen") }
+lid = крышка { $a1 ->
+        [sealed] закрыта
+       *[unsealed] открыта
+    }
 # machine draft
 sealed = запечатано
 # machine draft

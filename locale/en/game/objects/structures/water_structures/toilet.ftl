@@ -45,3 +45,4 @@ you-hear-grinding-porcelain = You hear grinding porcelain.
 you-need-to-open-s-cistern-first = You need to open { $a1 }'s cistern first!
 doesnt-have-a-water-reclaimer-installed = \the { $a1 } doesn't have a water reclaimer installed.
 you-remove-the-water-reclaimer-from = You remove the water reclaimer from \the { $a1 }.
+its-a-secret = { $a1 } It's a secret!

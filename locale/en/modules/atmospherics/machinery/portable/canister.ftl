@@ -15,3 +15,4 @@ cell-removed = cell removed
 the-pressure-gauge-on-indicates-a-high = The pressure gauge on { $a1 } indicates a high pressure inside... maybe you want to reconsider?
 you-begin-cutting-apart = You begin cutting { $a1 } apart...
 you-cut-apart = You cut { $a1 } apart.
+text = { $a1 }. { $a2 }

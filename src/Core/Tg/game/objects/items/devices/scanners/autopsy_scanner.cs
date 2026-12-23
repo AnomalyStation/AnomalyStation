@@ -62,7 +62,7 @@ public partial class obj_item_autopsy_scanner : obj_item
 
         obj_item_paper autopsy_report = Dm.@new<obj_item_paper>(get_turf(this));
         autopsy_report.color = "#99ccff";
-        autopsy_report.name = I18n.T(Tx.autopsy_report_of, scanned, server_timestamp(format: "hh:mm", ic_time: TRUE));
+        autopsy_report.name = I18n.Kept(Tx.autopsy_report_of, scanned, server_timestamp(format: "hh:mm", ic_time: TRUE));
         string final_report_text = I18n.T(Tx.autopsy_report_time_of_autopsy,
             UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(format: "hh:mm", ic_time: TRUE)), I18n.T(Tx.shift_time, round_timestamp(format: "hh:mm"))));
 

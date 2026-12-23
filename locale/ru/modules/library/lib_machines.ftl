@@ -91,3 +91,11 @@ upload-complete-uploaded-title-will-be-a = Загрузка завершена. 
 s-printer-hums-as-it-produces-a = Принтер { CASE($a1, "gen") } гудит и выдаёт полностью переплетённую книгу. Как он это сделал?
 # machine draft
 the-book-binder-is-busy-please-wait = Переплётная машина занята. Дождитесь окончания предыдущей операции.
+# machine draft
+book = книга: { $a1 }
+    .gen = книги: { $a1 }
+    .dat = книге: { $a1 }
+    .acc = книгу: { $a1 }
+    .ins = книгой: { $a1 }
+    .pre = книге: { $a1 }
+    .gender = female

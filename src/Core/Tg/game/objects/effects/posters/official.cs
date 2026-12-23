@@ -37,8 +37,8 @@ public partial class obj_structure_sign_poster_official_no_erp : obj_structure_s
         }
         else
         {
-            name = "Yes ERP";
-            desc = "This poster reminds the crew that Enterprise Resource Planning is both effective and critical for the station's operations.";
+            name = I18n.T(Tx.yes_erp);
+            desc = I18n.T(Tx.this_poster_reminds_the_crew_that_enterp);
             icon_state = "yes_erp";
             corrupted = TRUE;
         }

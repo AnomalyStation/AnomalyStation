@@ -3,7 +3,7 @@ a-water-recycler-is-installed-it-looks = Установлен водный ре�
 # machine draft
 liquids-remaining = Осталось жидкостей: { $a1 }/{ $a2 }.
 # machine draft
-you-could-it-with-a-container-to = Вы можете { CASE($a1, "acc") } это контейнером, чтобы вылить содержимое в слив.
+you-could-it-with-a-container-to = <b>ПКМ</b> по раковине с ёмкостью в руке, чтобы вылить содержимое в слив.
 # machine draft
 the-sink-is-dry = Раковина пуста!
 # machine draft
@@ -13,15 +13,21 @@ face = лицо
 # machine draft
 hands = руки
 # machine draft
-starts-washing = { CAPITALIZE(CASE($a1, "nom")) } начинает мыть { CASE($a2, "acc") } { CASE($a3, "acc") }...
+starts-washing = { CAPITALIZE(CASE($a1, "nom")) } начинает мыть { $a3 }...
 # machine draft
-you-start-washing-your = Вы начинаете мыть свой { CASE($a1, "acc") }...
+you-start-washing-your = Вы начинаете мыть { $a1 ->
+        [face] лицо
+       *[hands] руки
+    }...
 # machine draft
 your-hands-are-covered-by-something = Ваши руки чем-то покрыты!
 # machine draft
-washes-using = { CAPITALIZE(CASE($a1, "nom")) } моет { CASE($a2, "acc") } { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }.
+washes-using = { CAPITALIZE(CASE($a1, "nom")) } моет { $a3 } с помощью { CASE($a4, "gen") }.
 # machine draft
-you-wash-your-using = Вы моете { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
+you-wash-your-using = Вы моете { $a1 ->
+        [face] лицо
+       *[hands] руки
+    } с помощью { CASE($a2, "gen") }.
 # machine draft
 is-dry = { CAPITALIZE(CASE($a1, "nom")) } пуст{ GENDER($a1) ->
        *[male] {""}
@@ -49,7 +55,12 @@ you-washed-the-jar-ridding-it-of = Вы промыли банку, избави�
 # machine draft
 you-start-washing = Вы начинаете мыть { CASE($a1, "acc") }...
 # machine draft
-shocks-self-while-attempting-to-wash-the = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя током, пытаясь вымыть включённый { CASE($a2, "acc") }!
+shocks-self-while-attempting-to-wash-the = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя током, пытаясь вымыть { GENDER($a3) ->
+         [female] включённую
+         [neuter] включённое
+         [plural] включённые
+        *[male] включённый
+    } { CASE($a3, "acc") }!
 # machine draft
 you-unwisely-attempt-to-wash-while-its = Вы неразумно пытаетесь постирать { CASE($a1, "acc") }, пока { GENDER($a1) ->
        *[male] он
@@ -70,6 +81,6 @@ there-isnt-a-water-recycler-to-remove = Нет водоочистителя, к�
 # machine draft
 you-remove-the-water-reclaimer-from = Вы снимаете рекуператор воды с { CASE($a1, "gen") }.
 # machine draft
-it-has-a-installed = Установлено: { $a1 }.
+it-has-a-installed = Установлен <b>рециркулятор воды</b>.
 # machine draft
-it-can-be-fitted-with-a = Сюда можно установить { CASE($a1, "acc") }.
+it-can-be-fitted-with-a = Сюда можно установить <b>рециркулятор воды</b>.

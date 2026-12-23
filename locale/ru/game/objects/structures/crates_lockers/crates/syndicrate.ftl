@@ -5,8 +5,14 @@ the-syndicrates-anti-tamper-system-activ = Срабатывает противо
 # machine draft
 you-twist-the-key-into-both-locks = Вы поворачиваете ключ сразу в обоих замках, открывая ящик.
 # machine draft
-text = { $a1 } { $a2 } { $a3 }.
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [unlocks] отпирает
+        *[locks] запирает
+    } { CASE($a3, "acc") }.
 # machine draft
-you = Вы { $a1 } { $a2 }.
+you = Вы { $a1 ->
+         [unlocked] отпираете
+        *[locked] запираете
+    } { CASE($a2, "acc") }.
 # machine draft
 unlock-syndicrate = Разблокировать Синдикейс

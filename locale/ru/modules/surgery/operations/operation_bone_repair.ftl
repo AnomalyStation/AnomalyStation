@@ -7,13 +7,13 @@ begins-to-reset-the-dislocation-in-with = { CAPITALIZE(CASE($a1, "nom")) } на�
 # machine draft
 begins-to-reset-the-dislocation-in = { CAPITALIZE(CASE($a1, "nom")) } начинает вправлять вывих у { CASE($a2, "gen") }.
 # machine draft
-your-aches-with-pain = Ваш { CASE($a1, "nom") } ноет от боли!
+your-aches-with-pain = Ваша { CASE($a1, "nom") } ноет от боли!
 # machine draft
 you-successfully-reset-the-dislocation-i = Вы успешно вправляете вывих в { CASE($a1, "pre") }.
 # machine draft
 successfully-resets-the-dislocation-in = { CAPITALIZE(CASE($a1, "nom")) } успешно вправляет вывих в { CASE($a2, "pre") }!
 # machine draft
-your-feels-much-better-now = Ваш { $a1 } теперь чувствует себя гораздо лучше!
+your-feels-much-better-now = Ваша { CASE($a1, "nom") } теперь чувствует себя гораздо лучше!
 # machine draft
 you-fail-to-reset-the-dislocation-in = Вам не удаётся вправить вывих в { CASE($a1, "pre") }, что наносит дополнительный урон!
 # machine draft
@@ -21,7 +21,7 @@ fails-to-reset-the-dislocation-in-causin = { CAPITALIZE(CASE($a1, "nom")) } не
 # machine draft
 fails-to-reset-the-dislocation-in = { CAPITALIZE(CASE($a1, "nom")) } не удаётся вправить вывих у { CASE($a2, "gen") }!
 # machine draft
-the-pain-in-your-intensifies = Боль в вашем { CASE($a1, "pre") } усиливается!
+the-pain-in-your-intensifies = Боль в вашей { CASE($a1, "pre") } усиливается!
 # machine draft
 the-limb-must-have-a-hairline-fracture = у конечности должна быть трещина в кости
 # machine draft

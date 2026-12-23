@@ -5,7 +5,7 @@ standard-models-of-this-projectile-weapo = У стандартных модел�
 # machine draft
 a-theoretically-infinite-number-of-shots = теоретически бесконечное число выстрелов в режиме { CASE($a1, "gen") } из-за эзотерического или несуществующего наступательного потенциала.
 # machine draft
-on-mode-before-collapsing-from = { CAPITALIZE(CASE($a1, "nom")) } переходит в режим { $a2 }, прежде чем рухнуть от { CASE($a3, "gen") }.
+on-mode-before-collapsing-from = { $a1 } в режиме «{ $a2 }», прежде чем рухнуть.
 # machine draft
 on-mode-before-collapsing-from-immense-p = { $a1 } на режиме { $a2 }, прежде чем рухнуть от нестерпимой боли.
 # BandaStation: code/modules/projectiles/guns/energy.dm

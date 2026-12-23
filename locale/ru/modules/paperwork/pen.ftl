@@ -34,9 +34,19 @@ you-stab-with-the-pen = Вы тыкаете { CASE($a1, "acc") } ручкой.
 # BandaStation: code/modules/antagonists/heretic/items/eldritch_flask.dm
 you-feel-a-tiny-prick = Вы чувствуете крошечный укол!
 # machine draft
-will-now-write-in = { CAPITALIZE(CASE($a1, "nom")) } теперь будет писать на { CASE($a2, "pre") }.
+will-now-write-in = { CAPITALIZE(CASE($a1, "nom")) } теперь будет писать { $a2 ->
+        [red] красным
+        [green] зелёным
+        [blue] синим
+       *[black] чёрным
+    }.
 # machine draft
-its-a-fancy-four-color-ink-pen = Это изящная четырёхцветная ручка, настроена на { $a1 }.
+its-a-fancy-four-color-ink-pen = Это изящная четырёхцветная ручка, выбран цвет: { $a1 ->
+        [red] красный
+        [green] зелёный
+        [blue] синий
+       *[black] чёрный
+    }.
 # machine draft
 the-blade-of-the-retracts-as-is = Лезвие { CASE($a1, "gen") } втягивается, когда { CAPITALIZE(CASE($a2, "nom")) } извлекается из { CASE($a3, "gen") }!
 # machine draft
@@ -46,7 +56,10 @@ you-hear-an-energy-blade-retract = Вы слышите, как втягивае�
 # machine draft
 forcefully-rams-the-pen-into-their-mouth = { CAPITALIZE(CASE($a1, "nom")) } с силой засовывает ручку себе в рот!
 # machine draft
-text = { $a1 } { $a2 }
+text = { $a1 }: { $a2 ->
+        [active] активный режим
+       *[concealed] скрытый режим
+    }
 # machine draft
 active = активен
 # machine draft

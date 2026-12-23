@@ -17,3 +17,6 @@ sustained-damage = Sustained { $a1 } damage.
 you-can-remove-the-with-a-prying = You can remove the { $a1 } with a <b>prying tool</b>.
 theres-already-fuel-loaded-inside = There's already fuel loaded inside { $a1 }!
 you-remove-from = You remove { $a1 } from { $a2 }.
+exploration-drone = exploration drone
+a-long-range-semi-autonomous-exploration = A long range, semi-autonomous exploration drone.
+text = { $a1 } \Roman{ $a2 }

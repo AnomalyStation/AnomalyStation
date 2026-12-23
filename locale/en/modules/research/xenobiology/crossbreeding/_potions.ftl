@@ -28,3 +28,5 @@ is-filled-with-renewed-vigor-and-blinks = { $a1 } is filled with renewed vigor a
 the-slime-is-dead = The slime is dead!
 the-slime-already-has-no-chance-of = The slime already has no chance of mutating!
 you-feed-the-slime-the-omnistabilizer-it = You feed the slime the omnistabilizer. It will not mutate this cycle!
+pressure-resistant = pressure-resistant { $a1 }
+lavaproof = lavaproof { $a1 }

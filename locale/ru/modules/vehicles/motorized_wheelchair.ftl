@@ -13,13 +13,19 @@ replaces-with-in = { CAPITALIZE(CASE($a1, "nom")) } заменяет { CASE($a2,
 # machine draft
 you-replace-with = Вы заменяете { CASE($a1, "acc") } на { CASE($a2, "acc") }.
 # machine draft
-the-maintenance-panel-on = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } техническую панель на { CASE($a3, "pre") }.
+the-maintenance-panel-on = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [opens] открывает
+       *[closes] закрывает
+    } техническую панель на { CASE($a3, "pre") }.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 opens = открывает
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 closes = перекрывает
 # machine draft
-you-the-maintenance-panel = Вы { $a1 } панель техобслуживания.
+you-the-maintenance-panel = Вы { $a1 ->
+        [open] открываете
+       *[close] закрываете
+    } панель техобслуживания.
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm

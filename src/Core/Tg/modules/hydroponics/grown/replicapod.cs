@@ -24,8 +24,8 @@ public partial class obj_item_seeds_replicapod : obj_item_seeds
     // tg: code/modules/hydroponics/grown/replicapod.dm:34  (the generated constructor, kept with the hand-declared var: types-converter.md 3.2)
     public obj_item_seeds_replicapod()
     {
-        name = "replica pod seed pack";
-        desc = "These seeds grow into replica pods. They say these are used to harvest humans.";
+        name = I18n.T(Tx.replica_pod_seed_pack);
+        desc = I18n.T(Tx.these_seeds_grow_into_replica_pods_they);
         icon_state = "seed-replicapod";
         plant_icon_offset = 2;
         species = "replicapod";

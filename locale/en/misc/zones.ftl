@@ -1,0 +1,19 @@
+chest = chest
+head = head
+right-hand = right hand
+left-hand = left hand
+left-arm = left arm
+right-arm = right arm
+left-leg = left leg
+right-leg = right leg
+left-foot = left foot
+right-foot = right foot
+groin = groin
+# zones whose name is the zone itself
+eyes = eyes
+mouth = mouth
+left-arm-stump = left arm stump
+left-leg-stump = left leg stump
+neck-stump = neck stump
+right-arm-stump = right arm stump
+right-leg-stump = right leg stump

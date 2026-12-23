@@ -251,8 +251,8 @@ public partial class obj_item_mod_module_chameleon : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_antag.dm:291
     public obj_item_mod_module_chameleon()
     {
-        name = Dm.text("\\improper MOD chameleon module");
-        desc = "A module using chameleon technology to disguise the suit as another object.";
+        name = I18n.T(Tx.mod_chameleon_module);
+        desc = I18n.T(Tx.a_module_using_chameleon_technology_to_d);
         icon_state = "chameleon";
         module_type = 1;
         complexity = 2;
@@ -341,8 +341,8 @@ public partial class obj_item_mod_module_chameleon : obj_item_mod_module
     public virtual async DmTask return_look()
     {
         datum_mod_theme theme = mod.theme as datum_mod_theme;
-        mod.name = Dm.text("[] []", theme.name, Dm.initial(mod, (obj_item_mod_control p) => p.name));
-        mod.desc = Dm.text("[] []", Dm.initial(mod, (obj_item_mod_control p) => p.desc), theme.desc);
+        mod.name = I18n.Kept(Tx.text, theme.name, Dm.initial(mod, (obj_item_mod_control p) => p.name));
+        mod.desc = I18n.Kept(Tx.text, Dm.initial(mod, (obj_item_mod_control p) => p.desc), theme.desc);
         mod.icon_state = Dm.text("[]-[]", mod.skin, Dm.initial(mod, (obj_item_mod_control p) => p.icon_state));
         DmList mod_skin = theme.variants[mod.skin] as DmList;
         mod.icon = mod_skin[MOD_ICON_OVERRIDE] is var or__1 && Dm.truthy(or__1) ? or__1 : Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");

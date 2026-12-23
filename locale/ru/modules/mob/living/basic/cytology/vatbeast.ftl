@@ -3,11 +3,11 @@ command-tentacle-slap = Команда: шлепок щупальцем
 # machine draft
 command-your-steed-to-slap-a-creature = Прикажите вашему скакуну шлёпнуть существо щупальцами.
 # machine draft
-you-prepare-your-pimp-tentacle-left-clic = Вы готовите { $a1 }щупальце-сутенёра. <b>Щёлкните левой кнопкой, чтобы шлёпнуть цель!</b>
+you-prepare-your-pimp-tentacle-left-clic = Вы готовите щупальце-сутенёра. <b>Щёлкните левой кнопкой, чтобы шлёпнуть цель!</b>
 # machine draft
 steeds = скакуна{" "}
 # machine draft
-you-stop-preparing-your-pimp-tentacle = Вы прекращаете готовить своё { $a1 }пимп-щупальце.
+you-stop-preparing-your-pimp-tentacle = Вы прекращаете готовить щупальце-сутенёра.
 # BandaStation: code/modules/clothing/under/_under.dm
 too-far = слишком далеко!
 # machine draft

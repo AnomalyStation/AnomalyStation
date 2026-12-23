@@ -24,8 +24,13 @@ you-try-to-align-with-the-bluespace = Вы пытаетесь приспособ
 text = { $a1 } { $a2 }.
 # BandaStation: code/datums/brain_damage/special.dm
 and-find-your-way-to-the-other = ...и найти дорогу на другую сторону.
-# BandaStation: code/datums/brain_damage/special.dm
-ending-up-exactly-where-they-left = { $a1 } { $a2 }, оказавшись точно там же, откуда ушли.
+# machine draft
+ending-up-exactly-where-they-left = { $a1 } { $a2 }, оказываясь ровно там, откуда { GENDER($a1) ->
+         [female] исчезла
+         [neuter] исчезло
+         [plural] исчезли
+        *[other] исчез
+    }.
 # BandaStation: code/datums/brain_damage/special.dm
 and-find-yourself-where-you-started = ...и окажетесь там, где начали?
 # machine draft

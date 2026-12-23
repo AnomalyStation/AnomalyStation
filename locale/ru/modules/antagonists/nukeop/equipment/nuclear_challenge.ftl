@@ -3,7 +3,10 @@ on-second-thought-the-element-of-surpris = Поразмыслив, элемен�
 # machine draft
 youve-attracted-the-attention-of-powerfu = Вы привлекли внимание могущественных сил внутри Синдиката. Вашей команде выдан бонусный набор телекристаллов. Великие дела ждут вас, если вы выполните задание.
 # machine draft
-your-uplink-could-not-be-found-so = Ваш аплинк не найден, поэтому ваша доля бонусных телекристаллов команды отправлена блюспейсом в { CASE($a1, "acc") }.
+your-uplink-could-not-be-found-so = Ваш аплинк не найден, поэтому ваша доля бонусных телекристаллов команды отправлена блюспейсом { $a1 ->
+         [hands] вам в руки
+        *[feet] вам под ноги
+    }.
 # machine draft
 coughs-up-a-half-digested-telecrystal = { CAPITALIZE(CASE($a1, "nom")) } выкашливает наполовину переваренный телекристалл
 # machine draft

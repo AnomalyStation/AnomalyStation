@@ -11,7 +11,7 @@ stomps-on = { CAPITALIZE(CASE($a1, "nom")) } топчет { CASE($a2, "acc") }!
 # machine draft
 responding-to-its-masters-touch-disengag = Реагируя на прикосновение хозяина, { CAPITALIZE(CASE($a1, "nom")) } отключает излучатель голошасси, быстро теряя когерентность.
 # machine draft
-promptly-scoops-up-pais-card = { CAPITALIZE(CASE($a1, "nom")) } тут же подбирает карту пИИ { CASE($a2, "gen") }.
+promptly-scoops-up-pais-card = { CAPITALIZE(CASE($a1, "nom")) } тут же подбирает карту своего пИИ.
 # machine draft
 the-impact-degrades-your-holochassis = Удар повреждает ваше голошасси!
 # machine draft

@@ -7,12 +7,30 @@ select-a-new-style = Выберите новый стиль
 # BandaStation: code/modules/mob/living/carbon/human/species_types/felinid.dm
 grooming = Уход за собой
 # machine draft
-tries-to-change = { CAPITALIZE(CASE($a1, "nom")) } пытается изменить { $a2 } { $a3 }.
+tries-to-change = { CAPITALIZE(CASE($a1, "nom")) } пытается изменить { CASE($a3, "acc") }{ $a2 ->
+        [his] {""}
+        [her] {""}
+        [their] {""}
+        [its] {""}
+       *[other] {" "}у { $a2 }
+    }.
 # machine draft
-you-try-to-change = Вы пытаетесь изменить { $a1 } { $a2 }.
+you-try-to-change = Вы пытаетесь изменить { CASE($a2, "acc") } у { $a1 ->
+        [your] вас
+       *[other] { $a1 }
+    }.
 # BandaStation: code/datums/wounds/burns.dm
 your = вас
 # machine draft
-successfully-changes = { CAPITALIZE(CASE($a1, "nom")) } успешно меняет { $a2 } { $a3 }.
+successfully-changes = { CAPITALIZE(CASE($a1, "nom")) } успешно меняет { CASE($a3, "acc") }{ $a2 ->
+        [his] {""}
+        [her] {""}
+        [their] {""}
+        [its] {""}
+       *[other] {" "}у { $a2 }
+    }.
 # machine draft
-you-successfully-change = Вы успешно меняете { $a1 } { $a2 }.
+you-successfully-change = Вы успешно меняете { CASE($a2, "acc") } у { $a1 ->
+        [your] вас
+       *[other] { $a1 }
+    }.

@@ -1,5 +1,5 @@
 # machine draft
-holds-up-to-eyes = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к глазам { CASE($a3, "gen") }.
+holds-up-to-eyes = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к глазам.
 # machine draft
 you-hold-up-to-your-eyes = Вы подносите { CASE($a1, "acc") } к глазам.
 # machine draft

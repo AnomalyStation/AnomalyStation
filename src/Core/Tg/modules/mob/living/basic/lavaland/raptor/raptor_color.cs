@@ -100,7 +100,7 @@ public partial class datum_raptor_color : datum
     // tg: code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:75
     public virtual void setup_appearance(mob_living_basic_raptor raptor = null)
     {
-        raptor.name = Dm.text("[] []", color, raptor.name);
+        raptor.name = I18n.Kept(Tx.text, color, raptor.name);
         raptor.icon_state = Dm.text("[]_[]", raptor.base_icon_state, color);
         raptor.held_state = Dm.text("[]_[]", raptor.base_icon_state, color);
         raptor.icon_living = Dm.text("[]_[]", raptor.base_icon_state, color);

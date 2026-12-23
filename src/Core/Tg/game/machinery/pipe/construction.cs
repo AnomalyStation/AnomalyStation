@@ -121,7 +121,7 @@ public partial class obj_item_pipe : obj_item
         // BYOND reads initial() of a typed var that holds null from its declared type (a fitting made without a pipe_type,
         // tg's create_and_destroy): /obj/machinery/atmospherics
         Type fakeA = pipe_type ?? typeof(obj_machinery_atmospherics);
-        name = Dm.text("[] fitting", Dm.initial(fakeA, (obj_machinery_atmospherics p) => p.name));
+        name = I18n.Kept(Tx.fitting, Dm.initial(fakeA, (obj_machinery_atmospherics p) => p.name));
         desc = Dm.initial(fakeA, (obj_machinery_atmospherics p) => p.desc);
         icon_state = Dm.initial(fakeA, (obj_machinery_atmospherics p) => p.pipe_state) as string;
         if (ispath(pipe_type, typeof(obj_machinery_atmospherics_pipe_heat_exchanging)))

@@ -94,3 +94,11 @@ you-finish-the-airlock = Вы заканчиваете сборку шлюза.
 the-maintenance-panel-is-wired-but-the = Техническая панель <b>с проводкой</b>, но слот для платы <i>пуст</i>.
 # machine draft
 there-is-a-small-paper-placard-on = На сборке есть небольшая <i>бумажная</i> табличка, на ней написано '{ $a1 }'.
+# machine draft
+airlock-assembly = каркас шлюза
+    .gen = каркаса шлюза
+    .dat = каркасу шлюза
+    .acc = каркас шлюза
+    .ins = каркасом шлюза
+    .pre = каркасе шлюза
+    .gender = male

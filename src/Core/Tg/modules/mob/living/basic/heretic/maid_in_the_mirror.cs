@@ -42,7 +42,7 @@ public partial class mob_living_basic_heretic_summon_maid_in_the_mirror : mob_li
             antiquated_names = GLOB.mirror_maid_names.Copy();
 
         antiquated_name = pick_n_take(antiquated_names);
-        name = Dm.text("Mirror Maid []", antiquated_name);
+        name = I18n.Kept(Tx.mirror_maid, antiquated_name);
         real_name = name;
         return dot;
     }

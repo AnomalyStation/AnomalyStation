@@ -1,5 +1,5 @@
 # machine draft
-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
+you = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } вас!
 # machine draft
 do-you-want-to-play-as-an = Хотите играть за звездочёта вознёсшегося еретика?
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tw = Anomaly.Core.Tg.Texts.misc_pronouns;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:6
     public virtual object p_they(object temp_gender = null)
     {
-        return "it";
+        return Tw.it.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:9
@@ -48,13 +49,13 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:33
     public virtual object p_are(object temp_gender = null)
     {
-        return "is";
+        return Tw.@is.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:36
     public virtual object p_were(object temp_gender = null)
     {
-        return "was";
+        return Tw.was.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:48  (M5 slice 1: the burning component's examine line)
@@ -72,7 +73,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:12
     public virtual object p_their(object temp_gender = null)
     {
-        return "its";
+        return Tw.its.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:15
@@ -84,7 +85,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:18
     public virtual object p_theirs(object temp_gender = null)
     {
-        return "its";
+        return Tw.its.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:21
@@ -96,7 +97,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:24
     public virtual object p_them(object temp_gender = null, params object[] __extra)
     {
-        return "it";
+        return Tw.it.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:27
@@ -108,13 +109,13 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:54
     public virtual object p_s(object temp_gender = null) //is this a descriptive proc name, or what?
     {
-        return "s";
+        return Tw.s.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:57
     public virtual object p_es(object temp_gender = null)
     {
-        return "es";
+        return Tw.es.Text;
     }
 }
 
@@ -127,12 +128,12 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, FEMALE))
-            return "herself";
+            return Tw.herself.Text;
         if (Dm.eq(temp_gender, MALE))
-            return "himself";
+            return Tw.himself.Text;
         if (Dm.eq(temp_gender, PLURAL))
-            return "themselves";
-        return "itself";
+            return Tw.themselves.Text;
+        return Tw.itself.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:211
@@ -142,13 +143,13 @@ public partial class mob : atom_movable
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "her";
+            return Tw.her.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "his";
+            return Tw.his.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "their";
+            return Tw.their.Text;
         else
-            return "its";
+            return Tw.its.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:198
@@ -158,13 +159,13 @@ public partial class mob : atom_movable
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "she";
+            return Tw.she.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "he";
+            return Tw.he.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "they";
+            return Tw.they.Text;
         else
-            return "it";
+            return Tw.it.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:257
@@ -173,8 +174,8 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "are";
-        return "is";
+            return Tw.are.Text;
+        return Tw.@is.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:264
@@ -183,8 +184,8 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "were";
-        return "was";
+            return Tw.were.Text;
+        return Tw.was.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:224
@@ -194,13 +195,13 @@ public partial class mob : atom_movable
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "hers";
+            return Tw.hers.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "his";
+            return Tw.his.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "theirs";
+            return Tw.theirs.Text;
         else
-            return "its";
+            return Tw.its.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:237
@@ -212,13 +213,13 @@ public partial class mob : atom_movable
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "her";
+            return Tw.her.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "him";
+            return Tw.him.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "them";
+            return Tw.them.Text;
         else
-            return "it";
+            return Tw.it.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:278
@@ -227,7 +228,7 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (!Dm.eq(temp_gender, PLURAL))
-            return "s";
+            return Tw.s.Text;
         return null;
     }
 
@@ -237,7 +238,7 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (!Dm.eq(temp_gender, PLURAL))
-            return "es";
+            return Tw.es.Text;
         return null;
     }
 }
@@ -253,13 +254,13 @@ public partial class atom : datum
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "her";
+            return Tw.her.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "his";
+            return Tw.his.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "their";
+            return Tw.their.Text;
         else
-            return "its";
+            return Tw.its.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:304
@@ -269,13 +270,13 @@ public partial class atom : datum
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "she";
+            return Tw.she.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "he";
+            return Tw.he.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "they";
+            return Tw.they.Text;
         else
-            return "it";
+            return Tw.it.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:363
@@ -284,8 +285,8 @@ public partial class atom : datum
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "are";
-        return "is";
+            return Tw.are.Text;
+        return Tw.@is.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:370
@@ -294,8 +295,8 @@ public partial class atom : datum
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "were";
-        return "was";
+            return Tw.were.Text;
+        return Tw.was.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:343
@@ -307,13 +308,13 @@ public partial class atom : datum
             temp_gender = gender;
         object sw__1 = temp_gender;
         if (Dm.eq(sw__1, FEMALE))
-            return "her";
+            return Tw.her.Text;
         else if (Dm.eq(sw__1, MALE))
-            return "him";
+            return Tw.him.Text;
         else if (Dm.eq(sw__1, PLURAL))
-            return "them";
+            return Tw.them.Text;
         else
-            return "it";
+            return Tw.it.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:384
@@ -322,7 +323,7 @@ public partial class atom : datum
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (!Dm.eq(temp_gender, PLURAL))
-            return "s";
+            return Tw.s.Text;
         return null;
     }
 
@@ -332,7 +333,7 @@ public partial class atom : datum
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (!Dm.eq(temp_gender, PLURAL))
-            return "es";
+            return Tw.es.Text;
         return null;
     }
 }
@@ -344,7 +345,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:30
     public virtual object p_have(object temp_gender = null)
     {
-        return "has";
+        return Tw.has.Text;
     }
 
     // tg: code/__HELPERS/pronouns.dm:42
@@ -369,8 +370,8 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "have";
-        return "has";
+            return Tw.have.Text;
+        return Tw.has.Text;
     }
 }
 
@@ -383,8 +384,8 @@ public partial class atom : datum
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "have";
-        return "has";
+            return Tw.have.Text;
+        return Tw.has.Text;
     }
 }
 
@@ -397,11 +398,11 @@ public static partial class GlobalProcs
     {
         string sw__1 = copytext_char(pluralize, -2);
         if (sw__1 == "ss" || sw__1 == "sh" || sw__1 == "ch")
-            return "es";
+            return Tw.es.Text;
         string sw__2 = copytext_char(pluralize, -1);
         if (sw__2 == "s" || sw__2 == "x" || sw__2 == "z")
-            return "es";
-        return "s";
+            return Tw.es.Text;
+        return Tw.s.Text;
     }
 }
 
@@ -411,7 +412,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:39
     public virtual object p_do(object temp_gender = null)
     {
-        return "does";
+        return Tw.does.Text;
     }
 }
 
@@ -424,8 +425,8 @@ public partial class mob : atom_movable
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "do";
-        return "does";
+            return Tw.@do.Text;
+        return Tw.does.Text;
     }
 }
 
@@ -438,8 +439,8 @@ public partial class atom : datum
         if (!Dm.truthy(temp_gender))
             temp_gender = gender;
         if (Dm.eq(temp_gender, PLURAL))
-            return "do";
-        return "does";
+            return Tw.@do.Text;
+        return Tw.does.Text;
     }
 }
 
@@ -448,7 +449,7 @@ public partial class datum
     // tg: code/__HELPERS/pronouns.dm:60
     public virtual object p_themselves(object temp_gender = null)
     {
-        return "itself";
+        return Tw.itself.Text;
     }
 }
 
@@ -461,13 +462,13 @@ public partial class atom : datum
         switch (temp_gender)
         {
             case FEMALE:
-                return "herself";
+                return Tw.herself.Text;
             case MALE:
-                return "himself";
+                return Tw.himself.Text;
             case PLURAL:
-                return "themselves";
+                return Tw.themselves.Text;
             default:
-                return "itself";
+                return Tw.itself.Text;
         }
     }
 }

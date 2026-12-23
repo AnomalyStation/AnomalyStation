@@ -299,7 +299,7 @@ public partial class datum_plant_gene_trait_squash : datum_plant_gene_trait
             if (ispath(grown.splat_type, typeof(obj_effect_decal_cleanable_food_plant_smudge)))
             {
                 obj plant_smudge = Dm.@new(grown.splat_type, our_turf) as obj;
-                plant_smudge.name = Dm.text("[] smudge", grown.name);
+                plant_smudge.name = I18n.Kept(Tx.smudge, grown.name);
                 if (Dm.truthy(grown.filling_color))
                     plant_smudge.color = grown.filling_color;
             }
@@ -311,7 +311,7 @@ public partial class datum_plant_gene_trait_squash : datum_plant_gene_trait
         else
         {
             obj_effect_decal_cleanable_food_plant_smudge misc_smudge = Dm.@new<obj_effect_decal_cleanable_food_plant_smudge>(our_turf);
-            misc_smudge.name = Dm.text("[] smudge", plant.name);
+            misc_smudge.name = I18n.Kept(Tx.smudge, plant.name);
             misc_smudge.color = "#82b900";
         }
 
@@ -636,8 +636,8 @@ public partial class datum_plant_gene_trait_battery : datum_plant_gene_trait
             pocell.maxcharge = Dm.num(pocell.maxcharge) * (electrical_gene.rate * 100);
 
         pocell.charge = pocell.maxcharge;
-        pocell.name = Dm.text("[] battery", our_plant.name);
-        pocell.desc = Dm.text("A rechargeable plant-based power cell. This one has a rating of [], and you should not swallow it.", display_energy(pocell.maxcharge));
+        pocell.name = I18n.Kept(Tx.battery, our_plant.name);
+        pocell.desc = I18n.Kept(Tx.a_rechargeable_plant_based_power_cell_th, display_energy(pocell.maxcharge));
         qdel(our_plant);
     }
 }
@@ -820,7 +820,7 @@ public partial class datum_plant_gene_trait_invasive : datum_plant_gene_trait
         target_tray.set_pestlevel(0); // Reset
         target_tray.visible_message(span_warning(I18n.T(Tx.the_spreads, origin_tray.myseed.plantname)));
         if (target_tray.myseed != null)
-            target_tray.name = Dm.text("[] ([])", Dm.initial(target_tray, (atom a) => a.name), target_tray.myseed.plantname);
+            target_tray.name = I18n.Kept(Tx.text, Dm.initial(target_tray, (atom a) => a.name), target_tray.myseed.plantname);
         else
             target_tray.name = Dm.initial(target_tray, (atom a) => a.name);
 

@@ -150,3 +150,9 @@ your-hands-glow-with-power = <b>Ваши руки светятся силой!</
 you-need-a-free-hand-for-this = Для этого обряда нужна свободная рука!
 # machine draft
 your-hands-glow-with-power-overwhelming = <b>Ваши руки светятся ВСЕСОКРУШАЮЩЕЙ МОЩЬЮ!!!</b>
+# machine draft
+is-by-blood-magic = { CAPITALIZE(CASE($a1, "nom")) } исцеляется магией крови!
+# machine draft
+reveal-runes = Проявить руны
+# machine draft
+conceal-runes = Скрыть руны

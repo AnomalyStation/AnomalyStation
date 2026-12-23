@@ -25,3 +25,6 @@ genetic-data-corrupted-unable-to-apply-g = Genetic data corrupted, unable to app
 activates = { $a1 } activates!
 successfully-discovered = Successfully discovered { $a1 }.
 you-eject-from = You eject { $a1 } from { $a2 }.
+activator = { $a1 } activator
+mutator = { $a1 } mutator
+advanced-injector = Advanced { $a1 } injector

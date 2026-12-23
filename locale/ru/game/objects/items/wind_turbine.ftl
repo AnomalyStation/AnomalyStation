@@ -1,22 +1,7 @@
 # machine draft
-moves-head-in-the-way-of-s = { CAPITALIZE(CASE($a1, "nom")) } подставляет { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } голову под лезвия { CASE($a3, "gen") }! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+moves-head-in-the-way-of-s = { CAPITALIZE(CASE($a1, "nom")) } подставляет голову под лезвия { CASE($a3, "gen") }! Похоже на попытку самоубийства!
 # machine draft
-but-fails-to-separate-head-from-body = ...но не удаётся отделить голову { CASE($a1, "gen") } от тела { CASE($a2, "gen") }! Ой!
+but-fails-to-separate-head-from-body = ...но отделить голову от тела не выходит! Ой!
 # machine draft
 gets-whacked-in-the-head-by-the = { CAPITALIZE(CASE($a1, "nom")) } получает удар по голове вращающимися лопастями { CASE($a2, "gen") }!
 # machine draft

@@ -3,19 +3,4 @@ you-imagine-yourself-eating-you-feel-a = Вы представляете, как
 # machine draft
 ate-it-wrong = съел неправильно!
 # machine draft
-starts-to-shove-down-throat-the-wrong = { CAPITALIZE(CASE($a1, "nom")) } начинает запихивать { CASE($a2, "acc") } в { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } горло не той стороной! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+starts-to-shove-down-throat-the-wrong = { CAPITALIZE(CASE($a1, "nom")) } начинает запихивать { CASE($a2, "acc") } себе в горло не той стороной! Похоже на попытку самоубийства!

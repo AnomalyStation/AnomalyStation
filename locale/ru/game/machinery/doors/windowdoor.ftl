@@ -9,7 +9,10 @@ levered = поддето
 # machine draft
 you-need-to-open-the-door-to = Нужно открыть дверь, чтобы получить доступ к панели обслуживания!
 # machine draft
-you-the-maintenance-panel = Вы { $a1 } панель техобслуживания.
+you-the-maintenance-panel = Вы { $a1 ->
+        [open] открываете
+       *[close] закрываете
+    } панель техобслуживания.
 # machine draft
 removes-the-electronics-from = { CAPITALIZE(CASE($a1, "nom")) } извлекает электронику из { CASE($a2, "gen") }.
 # machine draft

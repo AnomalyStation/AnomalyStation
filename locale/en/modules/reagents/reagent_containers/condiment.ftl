@@ -19,3 +19,5 @@ flour-sugar-and-either-egg-yolk-egg = { $a1 } flour, { $a2 } sugar, and either {
 you-retreat-inward-and-recall-the-teachi = <b><i>You retreat inward and recall the teachings of... Making Dough...</i></b>
 flour-water-makes-normal-dough-you-can = { $a1 } flour, { $a2 } water makes normal dough. You can make flat dough from it.
 flour-egg-yolk-or-soy-milk-sugar = { $a1 } flour, { $a2 } egg yolk (or soy milk), { $a3 } sugar makes cake dough. You can make pie dough from it.
+a-small-condiment-pack-it-is-empty = A small condiment pack. It is empty.
+a-small-condiment-pack-the-label-says = A small condiment pack. The label says it contains { $a1 }.

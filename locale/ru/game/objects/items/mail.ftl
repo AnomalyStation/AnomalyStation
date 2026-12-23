@@ -11,7 +11,10 @@ this-mail-has-no-postmarking-of-any = На этом письме нет ника
 # machine draft
 you-notice-the-postmarking-on-the-front = <i>Вы замечаете почтовый штемпель на лицевой стороне письма...</i>
 # machine draft
-mail-for = { $a1 } почта для { CASE($a2, "gen") }.
+mail-for = { $a1 ->
+        [Uncertfieid] Незаверенная
+       *[other] Заверенная NT
+    } почта для { CASE($a2, "gen") }.
 # machine draft
 certified-mail-for = Заказное письмо для { CASE($a1, "gen") }.
 # machine draft
@@ -42,3 +45,11 @@ enter-mail-title-or-leave-it-blank = Введите заголовок пись�
 distribute-by-hand-or-via-destination-ta = Доставляйте вручную или через маркировщик назначения, используя сертифицированную NT систему мусоропровода.
 # machine draft
 you-notice-the-manufacturer-information = <i>Вы замечаете на боку устройства информацию о производителе...</i>
+# machine draft
+for = { $a1 }: { $a2 } ({ WORD($a3) })
+    .gen = { CASE($a1, "gen") }: { $a2 } ({ WORD($a3) })
+    .dat = { CASE($a1, "dat") }: { $a2 } ({ WORD($a3) })
+    .acc = { CASE($a1, "acc") }: { $a2 } ({ WORD($a3) })
+    .ins = { CASE($a1, "ins") }: { $a2 } ({ WORD($a3) })
+    .pre = { CASE($a1, "pre") }: { $a2 } ({ WORD($a3) })
+    .gender = { GENDER($a1) }

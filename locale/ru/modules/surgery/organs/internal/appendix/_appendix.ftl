@@ -7,17 +7,26 @@ whoa-sick = Вот это да!
 # machine draft
 you-feel-a-stabbing-pain-in-your = Вы чувствуете колющую боль в животе!
 # machine draft
-your-feels-a-little-off = Ваш { $a1 } ощущается как-то не так.
+your-feels-a-little-off = { $a1 ->
+        [appendix] Ваш аппендикс ощущается как-то не так.
+       *[other] Внизу живота что-то не так.
+    }
 # machine draft
 appendix = аппендикс
 # machine draft
 lower-abdomen = нижняя часть живота
 # machine draft
-your-feels-sore = { CAPITALIZE(CASE($a1, "nom")) } ноет.
+your-feels-sore = { $a1 ->
+        [appendix] Ваш аппендикс ноет.
+       *[other] Справа внизу живота ноет.
+    }
 # machine draft
 lower-right-abdomen = правая нижняя часть живота
 # machine draft
-your-feels-like-its-on-fire = Ваш { $a1 } как будто горит!
+your-feels-like-its-on-fire = { $a1 ->
+        [appendix] Ваш аппендикс как будто горит!
+       *[other] Справа внизу живота как будто горит!
+    }
 # machine draft
 inflamed-2 = <font color='#ff9933'>Воспалено</font>
 # BandaStation: code/modules/surgery/organs/_organ.dm

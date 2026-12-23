@@ -329,7 +329,7 @@ public partial class obj_item_reagent_containers_cup_glass_colocup : obj_item_re
             return dot;
         icon_state = Dm.text("colocup[]", rand(0, 6));
         if (icon_state == "colocup6")
-            desc = "A cheap, mass produced style of cup, typically used at parties. Woah, this one is in red! What the hell?";
+            desc = I18n.T(Tx.a_cheap_mass_produced_style_of_cup);
         return dot;
     }
 }
@@ -344,7 +344,7 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
         object dot = base.Initialize(mapload, __extra);
         if (prob(10))
         {
-            name = "Nanotrasen 20th Anniversary Shaker";
+            name = I18n.T(Tx.nanotrasen_20th_anniversary_shaker);
             desc += " It has an emblazoned Nanotrasen logo on it.";
             icon_state = "shaker_n";
         }

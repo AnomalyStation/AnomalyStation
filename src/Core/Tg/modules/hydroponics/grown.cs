@@ -22,7 +22,7 @@ public partial class obj_item_food_grown : obj_item_food
     // tg: code/modules/hydroponics/grown.dm:14 (the hand-declared seed makes the class's var block hand-written: its overrides move here)
     public obj_item_food_grown()
     {
-        name = "fresh produce";
+        name = I18n.T(Tx.fresh_produce);
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "berrypile";
         worn_icon = Dm.resource("icons/mob/clothing/head/hydroponics.dmi");
@@ -207,8 +207,8 @@ public partial class obj_item_food_grown : obj_item_food
         if (tool is obj_item_paper && our_seed?.get_gene(typeof(datum_plant_gene_trait_plant_type_fungal_metabolism)) != null)
         {
             qdel(tool);
-            our_seed.name = Dm.text("[] spore print", LOWER_TEXT(our_seed.plantname));
-            our_seed.desc = Dm.text("A dusting of [] spores have been deposited in a beautiful pattern on the surface of the paper. ", LOWER_TEXT(our_seed.plantname));
+            our_seed.name = I18n.Kept(Tx.spore_print, LOWER_TEXT(our_seed.plantname));
+            our_seed.desc = I18n.Kept(Tx.a_dusting_of_spores_have_been_deposited, LOWER_TEXT(our_seed.plantname));
             our_seed.icon_state = Dm.text("spore_print[]", pick(1, 2, 3));
             await our_seed.forceMove(drop_location() as atom);
             playsound(user, Dm.resource("sound/items/paper_flip.ogg"), 20);

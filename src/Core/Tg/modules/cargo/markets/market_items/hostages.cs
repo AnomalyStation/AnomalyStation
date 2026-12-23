@@ -40,7 +40,7 @@ public partial class datum_market_item_hostage : datum_market_item
             I18n.T(Tx.for_a_limited_time_were_offering_this, specimen)));
         desc = Dm.str(desc) + I18n.T(Tx.disclaimer_the_offer_will_expire_once_th);
         if (humie_mob)
-            desc = Dm.str(desc) + I18n.T(Tx.may_be_delivered_handcuffed_for_safety_o, mob.p_They());
+            desc = Dm.str(desc) + I18n.Kept(Tx.may_be_delivered_handcuffed_for_safety_o, mob.p_They());
 
         price = new_price;
         RegisterSignal(mob, COMSIG_LIVING_RETURN_FROM_CAPTURE, nameof(on_return_from_capture));

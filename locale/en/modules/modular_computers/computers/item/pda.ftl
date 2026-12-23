@@ -7,3 +7,4 @@ swapped-pens = swapped pens
 your-explodes = Your { $a1 } explodes!
 you-hear-a-loud-pop = You hear a loud *pop*!
 explodes = { $a1 } explodes!
+pda = pda

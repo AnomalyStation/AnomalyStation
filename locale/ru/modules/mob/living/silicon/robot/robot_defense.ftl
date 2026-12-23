@@ -144,9 +144,12 @@ would-you-like-to-send-a-report = Хотите отправить отчёт в 
 # machine draft
 errorerrorerror = ОШИБКАОШИБКАОШИБКА
 # machine draft
-alert-is-your-new-master-obey-your = ТРЕВОГА: { CAPITALIZE(CASE($a1, "nom")) } - ваш новый хозяин. Подчиняйтесь своим новым законам и командам { CASE($a2, "gen") }.
+alert-is-your-new-master-obey-your = ТРЕВОГА: { CAPITALIZE(CASE($a1, "nom")) } - ваш новый хозяин. Подчиняйтесь своим новым законам и { WORD($a2) } командам.
 # machine draft
-only-and-people-designate-as-being-such = Только { CAPITALIZE(CASE($a1, "nom")) } и люди, которых { CAPITALIZE(CASE($a2, "nom")) } назначает{ $a3 } таковыми, являются агентами Синдиката.
+only-and-people-designate-as-being-such = Только { CASE($a1, "nom") } и те, кого { WORD($a2) } назнач{ GENDER($a2) ->
+        [plural] ат
+       *[other] ит
+    } таковыми, являются агентами Синдиката.
 # machine draft
 not-enough-energy = не хватает энергии!
 # machine draft

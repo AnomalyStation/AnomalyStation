@@ -827,7 +827,7 @@ public partial class datum_heretic_knowledge_knowledge_ritual : datum_heretic_kn
         to_chat(user, span_mansus(I18n.T(Tx.completing_it_will_reward_you_knowledge, KNOWLEDGE_RITUAL_POINTS)));
 
         transmute_text = I18n.T(Tx.transmute, english_list(requirements_string));
-        desc = I18n.T(Tx.rewards_you_with_bonus_knowledge_points, KNOWLEDGE_RITUAL_POINTS);
+        desc = I18n.Kept(Tx.rewards_you_with_bonus_knowledge_points, KNOWLEDGE_RITUAL_POINTS);
     }
 
     // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:736

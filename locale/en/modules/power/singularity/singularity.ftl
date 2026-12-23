@@ -8,3 +8,7 @@ you-feel-an-inner-fire-as-your = You feel an inner fire as your skin bursts into
 you-look-directly-into-good-thing-your = You look directly into \the { $a1 }, good thing your vision is protected!
 stares-blankly-at = { $a1 } stares blankly at \the { $a2 }!
 you-look-directly-into-and-feel-weak = You look directly into \the { $a1 } and feel weak.
+unstable = unstable { $a1 }
+it-seems-to-be-collapsing-in-on = { $a1 } It seems to be collapsing in on itself.
+supermatter-charged = supermatter-charged { $a1 }
+it-glows-fiercely-with-inner-fire = { $a1 } It glows fiercely with inner fire.

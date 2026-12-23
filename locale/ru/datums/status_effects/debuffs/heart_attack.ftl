@@ -15,7 +15,7 @@ you-feel-a-terrible-pain-in-your = Вы чувствуете ужасную бо
 # machine draft
 in-pain = {" "}от боли!
 # machine draft
-clutching-chest-in-pain = , хватаясь за { CASE($a1, "acc") } грудь от боли!
+clutching-chest-in-pain = , хватаясь за грудь от боли!
 # machine draft
 something-about-being-shocked-makes-the = Что-то в ударе током заставляет боль в груди утихнуть!
 # machine draft

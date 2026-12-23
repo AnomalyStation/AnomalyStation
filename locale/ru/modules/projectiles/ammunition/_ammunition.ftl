@@ -3,7 +3,7 @@ our-legal-team-has-determined-the-offens = Наша юридическая ко�
 # machine draft
 most-monkeys-our-legal-team-subjected-to = Большинство обезьян, подвергнутых нашей юридической командой этим { $a1 } патронам, умерли от ран после { $a2 } в упор, получая { $a3 } за патрон.
 # machine draft
-collapsed-from-exhaustion-after-of-these = { CAPITALIZE(CASE($a1, "nom")) } падает от изнеможения после { $a2 } из этих { $a3 } раундов.
+collapsed-from-exhaustion-after-of-these = Подопытные обезьяны падали от изнеможения (патроны калибра { $a3 }), получив попаданий: { $a2 }.
 # BandaStation: code/modules/projectiles/ammunition/_ammunition.dm
 you-fail-to-collect-anything = Вам не удаётся ничего собрать!
 # machine draft

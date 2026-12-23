@@ -39,3 +39,5 @@ was-damaged-in-the-process = { CAPITALIZE(CASE($a1, "nom")) } повреждён
 its-muscles-are-twitching-slightly-it-se = Мышцы слегка подёргиваются... Похоже, в ней ещё теплится жизнь.
 # machine draft
 the-head-of = Голова { CASE($a1, "gen") }
+# machine draft
+didnt-make-sense-not-to-live-for = Не было смысла не жить в своё удовольствие: мозг умнеет, а голова тупеет.

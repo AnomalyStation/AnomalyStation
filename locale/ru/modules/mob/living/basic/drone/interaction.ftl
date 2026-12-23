@@ -15,12 +15,7 @@ you-repair-yourself-using-s-remains = Вы восстанавливаете се
 # machine draft
 you-need-to-remain-still-to-cannibalize = Чтобы разобрать { CASE($a1, "acc") } на части, нужно стоять неподвижно!
 # machine draft
-you-cant-seem-to-find-the-without = Вы не можете найти { CASE($a1, "acc") }! Без { GENDER($a1) ->
-       *[male] него
-        [female] неё
-        [neuter] него
-        [plural] них
-    } { CAPITALIZE(CASE($a2, "nom")) } { $a3 }.
+you-cant-seem-to-find-the-without = Вы не можете найти { $a1 }! Без этого { CASE($a2, "nom") } не заработает.
 # machine draft
 begins-to-reactivate = { CAPITALIZE(CASE($a1, "nom")) } начинает реактивировать { CASE($a2, "acc") }.
 # machine draft
@@ -42,9 +37,15 @@ you-start-to-tighten-loose-screws-on = Вы начинаете затягива�
 # machine draft
 you-need-to-remain-still-to-tighten = Вам нужно стоять неподвижно, чтобы затянуть винты { CASE($a1, "gen") }!
 # machine draft
-tightens-loose-screws = { CAPITALIZE(CASE($a1, "nom")) } затягивает ослабшие винты { CASE($a2, "gen") }!
+tightens-loose-screws = { CAPITALIZE(CASE($a1, "nom")) } затягивает { $a2 ->
+        [his] свои
+        [her] свои
+        [its] свои
+        [their] свои
+       *[other] другому дрону
+    } разболтавшиеся винты!
 # machine draft
-your-loose-screws = { $a1 } ваши разболтавшиеся винты.
+your-loose-screws = Ваши разболтавшиеся винты затянуты.
 # machine draft
 starts-resetting = { CAPITALIZE(CASE($a1, "nom")) } начинает сбрасывать { CASE($a2, "acc") }...
 # machine draft

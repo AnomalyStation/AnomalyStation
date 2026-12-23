@@ -79,7 +79,7 @@ type = тип: { $a1 }
 # machine draft
 level = <b>Уровень { CASE($a1, "gen") }:</b> { $a2 }, { $a3 }</br>
 # machine draft
-alcohol-content = &rdsh; крепость { $a1 }: { $a2 }%</br>
+alcohol-content = &rdsh; { $a1 }, содержание алкоголя: { $a2 }%</br>
 # machine draft
 blood = Кровь
 # machine draft

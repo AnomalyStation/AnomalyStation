@@ -176,7 +176,7 @@ public partial class obj_item_pillow : obj_item
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return CLICK_ACTION_BLOCKING;
         if (Dm.truthy(last_fighter))
-            pillow_trophy.desc = I18n.T(Tx.a_pillow_tag_taken_from_after_a, last_fighter);
+            pillow_trophy.desc = I18n.Kept(Tx.a_pillow_tag_taken_from_after_a, last_fighter);
         await user.put_in_hands(pillow_trophy);
         pillow_trophy = null;
         balloon_alert(user, I18n.T(Tx.tag_removed));
@@ -191,7 +191,7 @@ public partial class obj_item_pillow : obj_item
         object dot = base.update_appearance(updates);
         if (pillow_trophy == null)
         {
-            desc = I18n.T(Tx.a_soft_and_fluffy_pillow_you_can, tag_desc);
+            desc = I18n.Kept(Tx.a_soft_and_fluffy_pillow_you_can, tag_desc);
             icon_state = Dm.text("pillow_[]", variation);
             inhand_icon_state = "pillow_no_t";
         }

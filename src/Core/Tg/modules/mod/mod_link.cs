@@ -25,7 +25,7 @@ public static partial class GlobalProcs
     {
         mob_living user = await mod_link.get_user_callback.Invoke() as mob_living;
         obj_effect_overlay link_visual = Dm.@new<obj_effect_overlay>();
-        link_visual.name = I18n.T(Tx.holocall, mod_link.id);
+        link_visual.name = I18n.Kept(Tx.holocall, mod_link.id);
         link_visual.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
         LAZYADD(ref mod_link.holder.dm_atom_cold.update_on_z, link_visual);
         link_visual.appearance_flags = Dm.num(Dm.bitor(link_visual.appearance_flags, KEEP_TOGETHER));
@@ -383,7 +383,7 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[][]", Dm.initial(this, nameof(name)), Dm.truthy(label) ? Dm.text(" - []", label) : "");
+        name = I18n.Kept(Tx.text, Dm.initial(this, nameof(name)), Dm.truthy(label) ? Dm.text(" - []", label) : "");
         return dot;
     }
 
@@ -664,7 +664,7 @@ public partial class datum_mod_link : datum
         }
         link_target.playsound_local(get_turf(called.holder) as turf, Dm.resource("sound/items/weapons/ring.ogg"), 15, vary: TRUE);
         atom_movable_screen_alert_modlink_call alert = link_target.throw_alert(Dm.text("[]_modlink", REF(this)), typeof(atom_movable_screen_alert_modlink_call)) as atom_movable_screen_alert_modlink_call;
-        alert.desc = I18n.T(Tx.is_calling_you_left_click_this_to, holder, id);
+        alert.desc = I18n.Kept(Tx.is_calling_you_left_click_this_to, holder, id);
         alert.link_caller_ref = WEAKREF(this) as datum_weakref;
         alert.link_receiver_ref = WEAKREF(called) as datum_weakref;
         alert.user_ref = WEAKREF(user) as datum_weakref;

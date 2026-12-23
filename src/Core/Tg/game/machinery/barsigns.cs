@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_barsigns;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class obj_machinery_barsign : obj_machinery
         var sign = chosen_sign as datum_barsign;
         string initial_name = Dm.initial(GetType(), (obj_machinery_barsign b) => b.name);
         if (sign != null && Dm.truthy(sign.rename_area))
-            name = Dm.text("[] ([])", initial_name, sign.name);
+            name = I18n.Kept(Tx.text, initial_name, sign.name);
         else
             name = Dm.text("[]", initial_name);
         return dot;

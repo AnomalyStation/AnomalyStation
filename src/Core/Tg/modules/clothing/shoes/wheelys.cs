@@ -29,8 +29,8 @@ public partial class obj_item_clothing_shoes_wheelys : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/wheelys.dm:1  (the generated constructor, kept here: hand mode, see the header)
     public obj_item_clothing_shoes_wheelys()
     {
-        name = "Wheely-Heels";
-        desc = "Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.";
+        name = I18n.T(Tx.wheely_heels);
+        desc = I18n.T(Tx.uses_patented_retractable_wheel_technolo);
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         worn_icon = Dm.resource("icons/mob/large-worn-icons/64x64/feet.dmi");
         icon_state = "/obj/item/clothing/shoes/wheelys";

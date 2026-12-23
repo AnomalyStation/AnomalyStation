@@ -9,13 +9,19 @@ you-retrieve-sheets-of-bananium-from-the = Вы достаёте { $a1 } { $a1 -
 # machine draft
 you-cannot-retrieve-any-bananium-from-th = Вы не можете достать бананий из прототипа ботинок!
 # machine draft
-the-shoes-are = Обувь { $a1 }.
+the-shoes-are = Обувь { $a1 ->
+        [enabled] включена
+       *[disabled] выключена
+    }.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 enabled = включено
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 disabled = выключено
 # machine draft
-you-the-prototype-shoes = Вы { $a1 } прототип обуви.
+you-the-prototype-shoes = Вы { $a1 ->
+        [activate] включаете
+       *[deactivate] выключаете
+    } прототип обуви.
 # machine draft
 activate = активировать
 # machine draft

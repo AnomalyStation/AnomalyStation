@@ -52,24 +52,27 @@ you-cant-quite-make-out-your-target = Вы не можете как следуе
 # machine draft
 you-point-at-but-its-still-charging = Вы наводите { CASE($a1, "acc") } на { CASE($a2, "acc") }, но он всё ещё заряжается.
 # machine draft
-you-point-at-but-appear-to-be = Вы наводите { CASE($a1, "acc") } на { CASE($a2, "acc") }, но { $a3 } { $a4 } мертвы!
+you-point-at-but-appear-to-be = Вы наводите { CASE($a1, "acc") } на { CASE($a2, "acc") }, но, похоже, { WORD($a3) } мертв{ GENDER($a3) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[male] {""}
+    }!
 # machine draft
-you-blind-by-shining-in-eyes = Вы ослепляете { CASE($a1, "acc") }, светя { CASE($a2, "ins") } в глаза { CASE($a3, "gen") }.
+you-blind-by-shining-in-eyes = Вы ослепляете { CASE($a1, "acc") }, светя { CASE($a2, "ins") } в { WORD($a3) } глаза.
 # machine draft
-you-fail-to-blind-by-shining-at = Вам не удаётся ослепить { CASE($a1, "acc") }, светя { CASE($a2, "ins") } в глаза { CASE($a3, "gen") }!
+you-fail-to-blind-by-shining-at = Вам не удаётся ослепить { CASE($a1, "acc") }, светя { CASE($a2, "ins") } в { WORD($a3) } глаза!
 # machine draft
-you-point-at-but-appear-to-be-2 = Вы направляете { CASE($a1, "acc") } на { CASE($a2, "acc") }, но { CAPITALIZE(CASE($a3, "nom")) } не работа{ GENDER($a3) ->
-       *[male] ет
-        [female] ет
-        [neuter] ет
+you-point-at-but-appear-to-be-2 = Вы направляете { CASE($a1, "acc") } на { CASE($a2, "acc") }, но, похоже, { WORD($a3) } не работа{ GENDER($a3) ->
         [plural] ют
+       *[other] ет
     }.
 # machine draft
 your-sensors-were-overloaded-by-a-laser = Ваши датчики перегружены лазером!
 # machine draft
-you-overload-by-shining-at-sensors = Вы перегружаете { CASE($a1, "acc") }, светя { CASE($a2, "ins") } на датчики { CASE($a3, "gen") }.
+you-overload-by-shining-at-sensors = Вы перегружаете { CASE($a1, "acc") }, светя { CASE($a2, "ins") } на { WORD($a3) } датчики.
 # machine draft
-you-fail-to-overload-by-shining-at = Вам не удаётся перегрузить { CASE($a1, "acc") }, посветив { CASE($a2, "ins") } на датчики { CASE($a3, "gen") }!
+you-fail-to-overload-by-shining-at = Вам не удаётся перегрузить { CASE($a1, "acc") }, посветив { CASE($a2, "ins") } на { WORD($a3) } датчики!
 # machine draft
 you-point-at-but-it-seems-to = Вы направляете { CASE($a1, "acc") } на { CASE($a2, "acc") }, но { GENDER($a1) ->
        *[male] он

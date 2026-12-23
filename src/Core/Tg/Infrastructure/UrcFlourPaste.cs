@@ -20,7 +20,7 @@ public partial class datum_reagent_flour_paste : datum_reagent
 {
     public datum_reagent_flour_paste()
     {
-        name = "Flour Paste";
+        name = I18n.T(Tx.flour_paste);
         description = "A sticky mush of flour and water. Smear it on something and it will cling for a while.";
         color = "#E9E2CF";
         taste_description = "wet flour";
@@ -90,7 +90,7 @@ public partial class datum_component_urc_paste_coat : datum_component
         old_name = item.name;
         item.set_embed(typeof(datum_embedding_sticky_tape));
         coat_embed = item.embed_data;
-        item.name = I18n.T(Tx.sticky, item.name);
+        item.name = I18n.Kept(Tx.sticky, item.name);
         if (item is obj_item_grenade grenade)
         {
             old_sticky = grenade.sticky;

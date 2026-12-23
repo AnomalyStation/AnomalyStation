@@ -11,7 +11,12 @@ begins-to-perform-surgery-on-s-brain = { $a1 } приступает к выпо�
 # BandaStation: code/modules/surgery/operations/operation_lobotomy.dm
 your-head-pounds-with-unimaginable-pain = Ваша голова пульсирует от невообразимой боли!
 # machine draft
-doesnt-respond-to-the-brainwashing-as-if = { CAPITALIZE(CASE($a1, "nom")) } не реагирует на промывку мозгов, словно у { CASE($a2, "gen") } нет разума...
+doesnt-respond-to-the-brainwashing-as-if = { CAPITALIZE(CASE($a1, "nom")) } не реагирует на промывку мозгов, словно у { GENDER($a1) ->
+        [female] неё
+        [neuter] него
+        [plural] них
+       *[male] него
+    } нет разума...
 # BandaStation: code/modules/surgery/operations/operation_brainwash.dm
 seems-resistant-to-the-brainwashing = { CASE($a1, "gen") }, похоже, не поддается промыванию мозгов...
 # BandaStation: code/modules/surgery/operations/operation_brainwash.dm

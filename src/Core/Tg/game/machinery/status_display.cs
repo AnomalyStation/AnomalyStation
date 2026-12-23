@@ -849,7 +849,7 @@ public partial class obj_machinery_status_display_evac : obj_machinery_status_di
                 {
                     speakers = Dm.@new<obj_item_radio_entertainment_speakers>(this);
                     // not seen, primarily for VV
-                    speakers.name = Dm.text("[] speakers", name);
+                    speakers.name = I18n.Kept(Tx.speakers, name);
                     // to allow centcom cameras to reach the station
                     speakers.special_channels = Dm.bitor(speakers.special_channels, RADIO_SPECIAL_CENTCOM);
                     speakers.set_frequency(FREQ_STATUS_DISPLAYS);

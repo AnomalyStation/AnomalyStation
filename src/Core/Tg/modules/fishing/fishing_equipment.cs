@@ -946,10 +946,10 @@ public partial class obj_item_fish_gene : obj_item
     // tg: code/modules/fishing/fishing_equipment.dm:848
     public obj_item_fish_gene()
     {
-        name = "fish trait injector";
+        name = I18n.T(Tx.fish_trait_injector_2);
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "fish_trait_injector";
-        desc = "A single-use injector containing a specific trait that can be used on any (living) fish compatible with it.";
+        desc = I18n.T(Tx.a_single_use_injector_containing_a_speci);
         w_class = 1;
         inhand_icon_state = "dnainjector";
         worn_icon_state = "pen";
@@ -976,7 +976,7 @@ public partial class obj_item_fish_gene : obj_item
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T(Tx.fish_trait_injector, Dm.initial(trait_type, (datum_fish_trait p) => p.name));
+        name = I18n.Kept(Tx.fish_trait_injector, Dm.initial(trait_type, (datum_fish_trait p) => p.name));
         return dot;
     }
 

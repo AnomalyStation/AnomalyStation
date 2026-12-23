@@ -1,7 +1,7 @@
 # BandaStation: code/modules/mob/living/carbon/human/emote.dm
 stops-wagging = перестаёт вилять{" "}
-# BandaStation: code/modules/mob/living/carbon/human/emote.dm
-tail = начинает вилять{" "}
+# machine draft
+tail = {" "}хвостом.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 closes = перекрывает
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm

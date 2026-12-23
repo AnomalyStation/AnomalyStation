@@ -18,11 +18,7 @@ is-empty-and-cant-be-poured = { CAPITALIZE(CASE($a1, "nom")) } пуст и из 
 # BandaStation: code/modules/antagonists/heretic/items/eldritch_flask.dm
 is-full = { CAPITALIZE(CASE($a1, "nom")) } полон.
 # machine draft
-you-fill-with-unit-of-the-contents = Вы наполняете { CASE($a1, "acc") } { $a2 } { $a2 ->
-        [one] единицей
-       *[few] единицами
-        [many] единицами
-    } содержимого { CASE($a3, "gen") }.
+you-fill-with-unit-of-the-contents = Вы наполняете { CASE($a1, "acc") } содержимым { CASE($a4, "gen") } (ед.: { $a2 }).
 # machine draft
 heats-up = { CAPITALIZE(CASE($a1, "nom")) } нагревает { CASE($a2, "acc") }.
 # machine draft
@@ -41,3 +37,45 @@ you-remove-the-from = Вы убираете { CASE($a1, "acc") } из { CASE($a2
 you-switch-the-chemical-analyzer-to-prov = Вы переключаете химический анализатор на подробное описание каждого реагента.
 # machine draft
 you-switch-the-chemical-analyzer-to-not = Вы переключаете химический анализатор так, чтобы в отчёте не было описаний реагентов.
+# machine draft
+the-paper-looks-to-be-around-a = { $a1 } Судя по виду бумажки, pH около { $a2 }.
+# machine draft
+used = { GENDER($a1) ->
+        [female] использованная
+        [neuter] использованное
+        [plural] использованные
+       *[male] использованный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] использованной
+        [neuter] использованного
+        [plural] использованных
+       *[male] использованного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] использованной
+        [neuter] использованному
+        [plural] использованным
+       *[male] использованному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] использованную
+        [neuter] использованное
+        [plural] использованные
+       *[male] использованный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] использованной
+        [neuter] использованным
+        [plural] использованными
+       *[male] использованным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] использованной
+        [neuter] использованном
+        [plural] использованных
+       *[male] использованном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+an-electrode-attached-to-a-small-circuit = Электрод, подключённый к небольшой коробке со схемой, которая показывает сведения о растворе. Можно включить вывод описания каждого реагента. На экране сейчас: объём: { $a1 }, pH: { $a2 }.

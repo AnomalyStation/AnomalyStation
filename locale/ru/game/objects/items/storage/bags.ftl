@@ -1,11 +1,11 @@
 # machine draft
 scoops-ore-into-box = ссыпает руду в ящик
 # machine draft
-offloads-the-ores-beneath-into = { CAPITALIZE(CASE($a1, "nom")) } сбрасывает руду из-под { CASE($a2, "gen") } в { CASE($a3, "acc") }.
+offloads-the-ores-beneath-into = { CAPITALIZE(CASE($a1, "nom")) } сбрасывает руду из-под себя в { CASE($a3, "acc") }.
 # machine draft
 scoops-ore-into-bag = ссыпает руду в сумку
 # machine draft
-scoops-up-the-ores-beneath = { CAPITALIZE(CASE($a1, "nom")) } подбирает руду из-под { CASE($a2, "gen") }.
+scoops-up-the-ores-beneath = { CAPITALIZE(CASE($a1, "nom")) } подбирает руду из-под себя.
 # machine draft
 bag-full = сумка полна!
 # machine draft

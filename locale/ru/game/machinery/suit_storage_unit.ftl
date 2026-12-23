@@ -1,7 +1,10 @@
 # machine draft
 install-reader = Установить считыватель
 # machine draft
-access-panel = Панель доступа { CASE($a1, "gen") }
+access-panel = { $a1 ->
+         [Unlock] Разблокировать
+        *[Lock] Заблокировать
+    } панель доступа
 # BandaStation: code/modules/power/apc/apc_contextual_tips.dm
 unlock = Разблокировать
 # BandaStation: code/modules/power/apc/apc_contextual_tips.dm
@@ -11,7 +14,10 @@ change-access = Изменить доступ
 # machine draft
 swipe-your-id-to-change-access-levels = Проведите ID-картой, чтобы изменить уровни доступа.
 # machine draft
-use-a-multitool-to-access-panel-after = Используйте мультитул, чтобы { CASE($a1, "acc") } панель доступа после её открытия.
+use-a-multitool-to-access-panel-after = Используйте мультитул, чтобы { $a1 ->
+         [unlock] разблокировать
+        *[lock] заблокировать
+    } панель доступа после её открытия.
 # machine draft
 unlock-2 = отпереть
 # machine draft
@@ -43,7 +49,7 @@ starts-shoving-into = { CAPITALIZE(CASE($a1, "nom")) } начинает зата
 # machine draft
 starts-shoving-you-into = { CAPITALIZE(CASE($a1, "nom")) } начинает заталкивать вас в { CASE($a2, "acc") }!
 # machine draft
-slips-into-and-closes-the-door-behind = { CAPITALIZE(CASE($a1, "nom")) } проскальзывает в { CASE($a2, "acc") } и закрывает за { CASE($a3, "ins") } дверь!
+slips-into-and-closes-the-door-behind = { CAPITALIZE(CASE($a1, "nom")) } проскальзывает в { CASE($a2, "acc") } и закрывает за собой дверь!
 # machine draft
 you-slip-into-s-cramped-space-and = Вы проскальзываете в тесное пространство { CASE($a1, "gen") } и закрываете дверь.
 # machine draft
@@ -73,7 +79,10 @@ you-escape-the-cramped-confines-of = Вы выбираетесь из тесно
 # machine draft
 unlock-first = сначала отоприте!
 # machine draft
-access-panel-2 = панель доступа { CASE($a1, "gen") }
+access-panel-2 = панель доступа { $a1 ->
+         [locked] заблокирована
+        *[unlocked] разблокирована
+    }
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 locked = заблокирован
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
@@ -97,7 +106,10 @@ now-owned-by = теперь принадлежит { CASE($a1, "dat") }
 # machine draft
 set-to = установлено на { CASE($a1, "acc") }
 # machine draft
-you-cant-open-the-panel-while-its = Вы не можете открыть панель, пока она { $a1 }
+you-cant-open-the-panel-while-its = Вы не можете открыть панель, пока { $a1 ->
+         [locked] камера заблокирована
+        *[decontaminating] идёт обеззараживание
+    }
 # machine draft
 decontaminating = обеззараживание
 # machine draft
@@ -119,8 +131,23 @@ you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "a
 # machine draft
 a-card-reader-can-be-installed-for = После открытия панели можно установить считыватель карт для дополнительного контроля доступа.
 # machine draft
-s-confines-grow-warm-then-hot-then = Внутри { CASE($a1, "gen") } становится тепло, потом горячо, потом нестерпимо жарко. Вы горите — { $a2 }!
+s-confines-grow-warm-then-hot-then = Внутри { CASE($a1, "gen") } становится тепло, потом горячо, потом нестерпимо жарко. Вы горите { $a2 ->
+         [away] дотла
+        *[alive] заживо
+    }!
 # machine draft
 s-door-slides-open-the-glowing-yellow = Дверь { CASE($a1, "gen") } открывается. Жёлтые огни тускнеют до мягкого зелёного.
 # machine draft
 s-door-slides-open-barraging-you-with = Дверь { CASE($a1, "gen") } открывается, и вас обдаёт тошнотворным запахом горелой плоти.
+# machine draft
+suit-storage-unit = блок хранения скафандров ({ WORD($a1) })
+    .gen = блока хранения скафандров ({ WORD($a1) })
+    .dat = блоку хранения скафандров ({ WORD($a1) })
+    .acc = блок хранения скафандров ({ WORD($a1) })
+    .ins = блоком хранения скафандров ({ WORD($a1) })
+    .pre = блоке хранения скафандров ({ WORD($a1) })
+    .gender = male
+# machine draft
+owned-by = Владелец: { $a1 }. { $a2 }
+# machine draft
+its-a-suit-storage-unit = Блок хранения скафандров для должности: { WORD($a1) }. { $a2 }

@@ -1,11 +1,26 @@
 # BandaStation: code/game/machinery/_machinery.dm
 this-machine-requires-sight-to-use = Чтобы воспользоваться этой машиной, нужно иметь зрение.
 # machine draft
-smashes-with = { CAPITALIZE(CASE($a1, "nom")) } разбивает { CASE($a2, "acc") } с помощью { $a3 } { $a4 }{ $a5 }
+smashes-with = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a2, "acc") } { $a4 ->
+        [hand] своей рукой
+        [hands] своими руками
+        [paw] своей лапой
+        [paws] своими лапами
+       *[other] своей косовидной конечностью
+    }.
 # machine draft
-you-smash-with-your = Вы разбиваете { CASE($a1, "acc") } своим { CASE($a2, "ins") }{ $a3 }
+you-smash-with-your = Вы бьёте { CASE($a1, "acc") } { $a2 ->
+        [hand] своей рукой
+        [hands] своими руками
+        [paw] своей лапой
+        [paws] своими лапами
+       *[other] своей косовидной конечностью
+    }.
 # machine draft
-you-hear-a = Вы слышите { CASE($a1, "acc") }.
+you-hear-a = Вы слышите { $a1 ->
+        [smash] грохот удара
+       *[thud] глухой удар
+    }.
 # BandaStation: code/game/machinery/_machinery.dm
 you-can-no-longer-connect-to-this = Вы больше не можете взаимодействовать с этим устройством!
 # BandaStation: code/game/machinery/_machinery.dm
@@ -13,7 +28,10 @@ pries-open = { CAPITALIZE(CASE($a1, "nom")) } вскрывает { CASE($a2, "ac
 # BandaStation: code/game/machinery/_machinery.dm
 you-pry-open = Вы вскрываете { CASE($a1, "acc") }.
 # machine draft
-maintenance-hatch = техлюк: { $a1 }
+maintenance-hatch = техлюк { $a1 ->
+        [opened] открыт
+       *[closed] закрыт
+    }
 # BandaStation: code/game/machinery/_machinery.dm
 you-rotate = Вы поворачиваете { CASE($a1, "acc") }.
 # machine draft

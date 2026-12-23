@@ -22,8 +22,8 @@ public partial class obj_machinery_mod_installer : obj_machinery
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:1  (the type's overrides, hand-written with the var above)
     public obj_machinery_mod_installer()
     {
-        name = "modular outerwear device installator";
-        desc = "An ancient machine that mounts a MOD unit onto the occupant.";
+        name = I18n.T(Tx.modular_outerwear_device_installator);
+        desc = I18n.T(Tx.an_ancient_machine_that_mounts_a_mod);
         icon = Dm.resource("icons/obj/machines/mod_installer.dmi");
         icon_state = "mod_installer";
         base_icon_state = "mod_installer";

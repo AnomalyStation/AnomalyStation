@@ -13,6 +13,6 @@ you-try-to-cut-apart-the-railing = Вы пытаетесь разрезать о
 # machine draft
 you-cut-apart-the-railing = Вы разрезаете ограждение.
 # machine draft
-you-begin-to-the-floor = Вы начинаете { $a1 } пол...
+you-begin-to-the-floor = Вы начинаете возиться с креплением перил к полу...
 # machine draft
-you-the-floor = Вы { $a1 } пол.
+you-the-floor = Вы меняете крепление перил к полу.

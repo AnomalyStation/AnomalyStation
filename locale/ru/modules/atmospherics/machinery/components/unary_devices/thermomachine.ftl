@@ -37,7 +37,10 @@ you-set-s-pipe-color-to = Вы задаёте цвет трубы { CASE($a1, "g
 # machine draft
 set-new-target-k = Задайте новую цель ({ $a1 }-{ $a2 } K):
 # machine draft
-turned = повёрнуто { $a1 }
+turned = { $a1 ->
+        [on] включено
+       *[off] выключено
+    }
 # machine draft
 use-a-wrench-with-left-click-to = {" "}-Гаечным ключом: левый клик — повернуть { CASE($a1, "acc") }, правый — открепить.
 # machine draft

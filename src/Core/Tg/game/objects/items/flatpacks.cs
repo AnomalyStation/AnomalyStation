@@ -35,7 +35,7 @@ public partial class obj_item_flatpack : obj_item
         if (((obj_item_circuitboard_machine)board).loc != this)
             Waiting.NoSleep(((obj_item_circuitboard_machine)board).forceMove(this));
         Type build = Dm.initial(board, (obj_item_circuitboard p) => p.build_path);
-        name = I18n.T(Tx.flatpack, Dm.initial(build, (atom p) => p.name));
+        name = I18n.Kept(Tx.flatpack, Dm.initial(build, (atom p) => p.name));
         return dot;
     }
 

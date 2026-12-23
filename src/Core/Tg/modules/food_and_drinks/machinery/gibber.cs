@@ -401,7 +401,7 @@ public partial class obj_machinery_gibber : obj_machinery
     {
         meat_type ??= typeof(obj_item_food_meat_slab);
         obj_item_food_meat meat = Dm.@new(meat_type, this, blood_dna_info) as obj_item_food_meat;
-        meat.name = I18n.T(Tx.s, victim.real_name, meat.name);
+        meat.name = I18n.Kept(Tx.s, victim.real_name, meat.name);
         await meat.set_custom_materials(Dm.list(Dm.kv(await SSmaterials.get_material(typeof(datum_material_meat_mob_meat), victim), 4 * SHEET_MATERIAL_AMOUNT)));
         if (meat is not obj_item_food_meat)
             return null;

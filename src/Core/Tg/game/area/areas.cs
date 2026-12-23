@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_area_areas;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class area : atom
     // (rules 10.2, "Builtin types"), in .dme order
     private partial void dm_tg_vars()
     {
-        name = "Space";
+        name = I18n.T(Tx.space);
         icon = Dm.resource("icons/area/areas_misc.dmi");
         icon_state = "unknown";
         layer = AREA_LAYER;
@@ -901,6 +902,6 @@ public partial class area_golem : area
     // tg: code/game/area/areas.dm:684
     public area_golem()
     {
-        name = "Golem Territory";
+        name = I18n.T(Tx.golem_territory);
     }
 }

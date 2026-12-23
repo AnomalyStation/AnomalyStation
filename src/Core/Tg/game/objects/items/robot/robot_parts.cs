@@ -27,8 +27,8 @@ public partial class obj_item_robot_suit : obj_item
     // tg: code/game/objects/items/robot/robot_parts.dm:4
     public obj_item_robot_suit()
     {
-        name = "cyborg endoskeleton";
-        desc = "A complex metal backbone with standard limb sockets and pseudomuscle anchors.";
+        name = I18n.T(Tx.cyborg_endoskeleton);
+        desc = I18n.T(Tx.a_complex_metal_backbone_with_standard_l);
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
         icon_state = "robo_suit";
     }

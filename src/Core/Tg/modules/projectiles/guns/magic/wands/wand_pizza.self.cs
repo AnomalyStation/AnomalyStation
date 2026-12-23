@@ -33,7 +33,7 @@ public partial class obj_item_gun_magic_wand_pizza : obj_item_gun_magic_wand
         var special_slice = (Type)pick(slice_types);
         var pizza = Dm.@new(special_slice, user_loc) as obj_item;
 
-        pizza.name = I18n.T(Tx.slice, user.real_name);
+        pizza.name = I18n.Kept(Tx.slice, user.real_name);
         user.ghostize();
         qdel(user);
 

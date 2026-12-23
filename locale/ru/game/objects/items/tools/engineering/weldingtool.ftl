@@ -32,3 +32,16 @@ you-need-one-rod-to-start-building = Для начала постройки ог
 casually-lights-with-what-a-badass = { CAPITALIZE(CASE($a1, "nom")) } небрежно поджигает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }, вот это крутой.
 # machine draft
 welds-every-orifice-closed-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } заваривает себе все отверстия! Похоже на попытку самоубийства!
+# machine draft
+starts-to-fix-some-of-the-dents = { CAPITALIZE(CASE($a1, "nom")) } начинает выправлять вмятины { $a2 ->
+        [his] у себя
+        [her] у себя
+        [its] у себя
+        [their] у себя
+       *[other] у другого
+    } ({ CASE($a3, "nom") }).
+# machine draft
+you-start-fixing-some-of-the-dents = Вы начинаете выправлять вмятины { $a1 ->
+        [your] у себя
+       *[other] у другого
+    } ({ CASE($a2, "nom") }).

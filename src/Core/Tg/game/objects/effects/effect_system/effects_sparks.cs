@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_effect_system_effects_sparks;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_effect_particle_effect_sparks : obj_effect_particle_eff
     // tg: code/game/objects/effects/effect_system/effects_sparks.dm:15
     public obj_effect_particle_effect_sparks()
     {
-        name = "sparks";
+        name = I18n.T(Tx.sparks);
         icon_state = "sparks";
         anchored = TRUE;
         light_system = OVERLAY_LIGHT;

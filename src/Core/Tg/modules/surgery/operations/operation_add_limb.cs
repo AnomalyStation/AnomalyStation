@@ -52,7 +52,7 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement : datum
         if (option == null)
         {
             option = Dm.@new<datum_radial_menu_choice>();
-            option.name = I18n.T(Tx.attach, Dm.initial(tool, (obj_item o) => o.name));
+            option.name = I18n.Kept(Tx.attach, Dm.initial(tool, (obj_item o) => o.name));
             option.info = I18n.T(Tx.replace_the_patients_missing_limb_with, Dm.initial(tool, (obj_item o) => o.name));
             option.image = image(tool.type);
             LAZYSET(ref cached_prosthetic_options, tool.type, option);

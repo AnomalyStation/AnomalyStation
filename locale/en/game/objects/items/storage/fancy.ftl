@@ -5,3 +5,5 @@ ooh-free-coupon = ooh, free coupon
 remove-lighter = Remove lighter
 remove = Remove { $a1 }
 theres-a-coupon-on-the-back-of = There's a coupon on the back of the pack! You can tear it off once it's empty.
+discarded-cigarette-packet = discarded cigarette packet
+an-old-cigarette-packet-with-the-back = An old cigarette packet with the back torn off, worth less than nothing now.

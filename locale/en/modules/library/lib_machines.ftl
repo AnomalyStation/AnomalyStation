@@ -32,3 +32,4 @@ you-load-some-paper-into = You load some paper into { $a1 }.
 begins-to-hum-as-it-warms-up = { $a1 } begins to hum as it warms up its printing drums.
 whirs-as-it-prints-and-binds-a = { $a1 } whirs as it prints and binds a new book.
 print-job = Print Job #{ $a1 }
+book = Book: { $a1 }

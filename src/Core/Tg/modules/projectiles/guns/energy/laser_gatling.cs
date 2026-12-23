@@ -27,8 +27,8 @@ public partial class obj_item_minigunpack : obj_item
     // tg: code/modules/projectiles/guns/energy/laser_gatling.dm:5  (the generated constructor, kept here: hand mode, see the header)
     public obj_item_minigunpack()
     {
-        name = "backpack power source";
-        desc = "The massive external power source for the laser gatling gun.";
+        name = I18n.T(Tx.backpack_power_source);
+        desc = I18n.T(Tx.the_massive_external_power_source_for_th);
         icon = Dm.resource("icons/obj/weapons/guns/minigun.dmi");
         icon_state = "holstered";
         inhand_icon_state = "backpack";

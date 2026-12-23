@@ -22,28 +22,25 @@ error-arm-actuators-overloaded = ОШИБКА: ПРИВОДЫ РУК ПЕРЕГ�
 playfully-boops-on-the-head = { CAPITALIZE(CASE($a1, "nom")) } игриво тыкает { CASE($a2, "acc") } в голову!
 # machine draft
 you-playfully-boop-on-the-head = Вы игриво тыкаете { CASE($a1, "acc") } в голову!
-# BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
-shakes-trying-to-get-up = { CAPITALIZE(CASE($a1, "nom")) } трясет { CASE($a2, "acc") }, пытаясь { GENDER($a2) ->
-       *[male] его
+# machine draft
+shakes-trying-to-get-up = { CAPITALIZE(CASE($a1, "nom")) } трясёт { CASE($a2, "acc") }, пытаясь { GENDER($a2) ->
         [female] её
-        [neuter] их
         [plural] их
+       *[male] его
     } поднять!
 # machine draft
 you-shake-trying-to-get-up = Вы трясёте { CASE($a1, "acc") }, пытаясь поднять { CASE($a2, "acc") }!
-# BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
+# machine draft
 hugs-to-make-feel-better = { CAPITALIZE(CASE($a1, "nom")) } обнимает { CASE($a2, "acc") }, чтобы поднять { GENDER($a2) ->
-       *[male] его
         [female] её
-        [neuter] их
         [plural] их
+       *[male] его
     } настроение!
-# BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
+# machine draft
 you-hug-to-make-feel-better = Вы обнимаете { CASE($a1, "acc") }, чтобы поднять { GENDER($a1) ->
-       *[male] его
         [female] её
-        [neuter] их
         [plural] их
+       *[male] его
     } настроение!
 # machine draft
 pets = { CAPITALIZE(CASE($a1, "nom")) } гладит { CASE($a2, "acc") }!
@@ -78,7 +75,10 @@ crushes = { CAPITALIZE(CASE($a1, "nom")) } давит { CASE($a2, "acc") }!
 # machine draft
 you-crush = Вы давите { CASE($a1, "acc") }!
 # machine draft
-you-toggle-to-mode = Вы переключаете { CASE($a1, "acc") } в режим «{ $a2 }».
+you-toggle-to-mode = Вы переключаете { CASE($a1, "acc") } в режим { $a2 ->
+        [draw] забора энергии
+       *[charge] зарядки
+    }.
 # machine draft
 is-unpowered = { CAPITALIZE(CASE($a1, "nom")) } обесточен{ GENDER($a1) ->
        *[male] {""}

@@ -22,17 +22,41 @@ text = { $a1 }{ $a2 }
 blood-starts-to-tear-your-skin-apart = Кровь начинает разрывать вашу кожу. Вы сейчас лопнете!
 # BandaStation: code/modules/mob/living/blood.dm
 you-feel-terribly-bloated = Вы чувствуете, как ужасно вздулись.
-# BandaStation: code/modules/mob/living/blood.dm
-you-feel-its-getting-a-bit-hard = Вы чувствуете { $a1 }. Становится немного сложнее дышать.
-# BandaStation: code/modules/mob/living/blood.dm
-you-feel-its-getting-a-bit-hard-2 = Вы чувствуете { $a1 }. Становится немного сложнее сфокусироваться.
-# BandaStation: code/modules/mob/living/blood.dm
-you-feel-very-its-getting-hard-to = Вы сильно чувствуете { $a1 }. Становится сложнее дышать!
-# BandaStation: code/modules/mob/living/blood.dm
-you-feel-very-its-getting-hard-to-2 = Вы сильно чувствуете { $a1 }. Становится сложнее оставаться в сознании!
-# BandaStation: code/modules/mob/living/blood.dm
-you-feel-extremely-its-getting-very-hard = Вы очень сильно чувствуете { $a1 }! Становится гораздо сложнее дышать!
-# BandaStation: code/modules/mob/living/blood.dm
-you-feel-extremely-its-getting-very-hard-2 = Вы очень сильно чувствуете { $a1 }! Становится гораздо сложнее оставаться в сознании!
+# machine draft
+you-feel-its-getting-a-bit-hard = У вас { $a1 ->
+        [dizzy] кружится голова
+        [woozy] мутится в голове
+       *[other] слабость
+    }. Становится немного труднее дышать.
+# machine draft
+you-feel-its-getting-a-bit-hard-2 = У вас { $a1 ->
+        [dizzy] кружится голова
+        [woozy] мутится в голове
+       *[other] слабость
+    }. Становится немного труднее сосредоточиться.
+# machine draft
+you-feel-very-its-getting-hard-to = У вас { $a1 ->
+        [dizzy] сильно кружится голова
+        [woozy] сильно мутится в голове
+       *[other] сильная слабость
+    }. Становится трудно дышать!
+# machine draft
+you-feel-very-its-getting-hard-to-2 = У вас { $a1 ->
+        [dizzy] сильно кружится голова
+        [woozy] сильно мутится в голове
+       *[other] сильная слабость
+    }. Становится трудно не заснуть!
+# machine draft
+you-feel-extremely-its-getting-very-hard = У вас { $a1 ->
+        [dizzy] ужасно кружится голова
+        [woozy] ужасно мутится в голове
+       *[other] ужасная слабость
+    }! Дышать становится очень трудно!
+# machine draft
+you-feel-extremely-its-getting-very-hard-2 = У вас { $a1 ->
+        [dizzy] ужасно кружится голова
+        [woozy] ужасно мутится в голове
+       *[other] ужасная слабость
+    }! Не заснуть становится очень трудно!
 # BandaStation: code/modules/mob/living/blood.dm
 you-black-out-for-a-moment = Вы на мгновение вырубаетесь!

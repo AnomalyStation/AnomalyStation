@@ -5,7 +5,7 @@ you-can-put-any-type-of-blank = Вы можете положить внутрь 
 # machine draft
 you-feel-kind-of-silly-copying-your = Вы чувствуете себя глуповато, копируя свою задницу в одежде.
 # machine draft
-you-feel-kind-of-silly-copying-s = Вы чувствуете себя глупо, копируя задницу { CASE($a1, "gen") } в одежде { CASE($a2, "gen") }.
+you-feel-kind-of-silly-copying-s = Вы чувствуете себя глупо, копируя задницу { CASE($a1, "gen") } прямо в одежде.
 # machine draft
 you-feel-a-slight-pressure-on-your = Вы чувствуете лёгкое давление на заднице.
 # machine draft
@@ -15,9 +15,9 @@ payment-system-shorted = платёжную систему замкнуло
 # machine draft
 an-error-message-flashes-across-s-screen = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Картридж с тонером не найден. Прерывание."
 # machine draft
-an-error-message-flashes-across-s-screen-2 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно тонера для выполнения { $a2 }операции."
+an-error-message-flashes-across-s-screen-2 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно тонера для выполнения операции."
 # machine draft
-an-error-message-flashes-across-s-screen-3 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно бумаги для выполнения { $a2 }операции."
+an-error-message-flashes-across-s-screen-3 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно бумаги для выполнения операции."
 # machine draft
 an-error-message-flashes-across-s-screen-4 = На экране { CASE($a1, "gen") } мигает сообщение об ошибке.
 # machine draft

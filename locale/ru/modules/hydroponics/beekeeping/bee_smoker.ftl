@@ -8,3 +8,8 @@ not-enough-fuel = не хватает топлива!
 already-at-maximum-fuel = топлива уже максимум!
 # machine draft
 fuel-added = топливо добавлено
+# machine draft
+text = { $a1 ->
+        [activated] включено
+       *[deactivated] выключено
+    }

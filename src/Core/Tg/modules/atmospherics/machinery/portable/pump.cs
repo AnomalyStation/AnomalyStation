@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_portable_pump;
 
 namespace Anomaly.Core.Tg;
 
@@ -135,8 +136,8 @@ public partial class obj_machinery_portable_atmospherics_pump_lil_pump : obj_mac
         //25% chance to occur
         if (prob(25))
         {
-            name = "Liler' Pump";
-            desc = "When a Lil' Pump and a portable air pump love each other very much.";
+            name = I18n.T(Tx.liler_pump);
+            desc = I18n.T(Tx.when_a_lil_pump_and_a_portable);
             matrix lil_pump = Dm.matrix();
             lil_pump.Scale(0.8f);
             this.transform = lil_pump;

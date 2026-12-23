@@ -7,11 +7,11 @@ items-inside = внутри предметы!
 # machine draft
 wheels-added-honk = колёса добавлены, хонк!
 # machine draft
-its-it-looks-like-committed-suicide = Это { $a1 }! Похоже, { $a2 } покончил{ GENDER($a2) ->
-       *[male] {""}
+its-it-looks-like-committed-suicide = Это { $a1 }! Похоже, { WORD($a2) } покончил{ GENDER($a2) ->
         [female] а
         [neuter] о
         [plural] и
+       *[male] {""}
     } с собой!
 # machine draft
 clamps-the-box-of-hugs-on-jugular = { CAPITALIZE(CASE($a1, "nom")) } прижимает коробку объятий к своей яремной вене! Видимо, коробка оказалась не такой уж и ласковой..

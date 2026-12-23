@@ -6,12 +6,22 @@ you-avoid-s-punch = Вы уворачиваетесь от удара { CASE($a1
 you-hear-a-swoosh = Вы слышите свист!
 # BandaStation: code/modules/mob/living/carbon/alien/adult/adult_defense.dm
 your-punch-misses = Вы промахиваетесь по { CASE($a1, "dat") }!
-# BandaStation: code/datums/martial/boxing.dm
-youre-by = Вы получаете { $a1 } от { CASE($a2, "gen") }!
+# machine draft
+youre-by = { $a1 ->
+        [uppercutted] { CAPITALIZE(CASE($a2, "nom")) } бьёт вас апперкотом!
+        [discombobulated] { CAPITALIZE(CASE($a2, "nom")) } сбивает вас с толку!
+       *[other] { CAPITALIZE(CASE($a2, "nom")) } бьёт вас!
+    }
 # BandaStation: code/datums/elements/high_fiver.dm
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
-# BandaStation: code/datums/martial/cqc.dm
-you = Вы { $a1 } { $a2 }!
+# machine draft
+you = { $a1 ->
+        [block] Вы блокируете атаку: { $a2 }!
+        [evade] Вы уклоняетесь от атаки: { $a2 }!
+        [uppercutted] Вы бьёте { CASE($a2, "acc") } апперкотом!
+        [discombobulated] Вы сбиваете { CASE($a2, "acc") } с толку!
+       *[other] Вы бьёте { CASE($a2, "acc") }!
+    }
 # BandaStation: code/datums/martial/boxing.dm
 knocks-out-with-a-haymaker = { CAPITALIZE(CASE($a1, "nom")) } вырубает { $a2 } хеймейкером!
 # BandaStation: code/datums/martial/boxing.dm
@@ -25,7 +35,10 @@ youre-nearly-knocked-off-your-feet-by = Вас почти сбивает с но
 # BandaStation: code/datums/martial/boxing.dm
 you-stagger-with-a-haymaker = Вы ошеломляете { CASE($a1, "acc") } хеймейкером!
 # machine draft
-s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }!
+s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [evade] уклоняется от атаки
+       *[block] блокирует атаку
+    }: { $a3 }!
 # machine draft
 what-moves-you-perform-depend-on-what = <b><i>Какие приёмы вы выполняете, зависит от нажатых кнопок мыши и от того, совпадает ли последняя нажатая кнопка с выбранной рукой при последнем ударе.</i></b>
 # machine draft
@@ -62,3 +75,5 @@ you-focus-on-your-form-visualizing-how = <b><i>Вы сосредотачивае
 your-boxing-abilities-are-only-able-to = <b><i>Ваши боксёрские навыки можно применять только против других боксёров.</i></b>
 # machine draft
 you-focus-on-your-fists-you-focus = <b><i>Вы сосредотачиваетесь на кулаках. Вы сосредотачиваетесь на приключении. Вы сосредотачиваетесь на охоте.</i></b>
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!

@@ -1,7 +1,7 @@
 # machine draft
-use-a-to-set-its-id-to = Используйте { CASE($a1, "acc") }, чтобы установить его ID в соответствие с ID вашего контроллера зажигания.
+use-a-to-set-its-id-to = Задайте ему ID, совпадающий с ID вашего контроллера зажигания, с помощью <b>мультитула</b>.
 # machine draft
-it-could-be-apart = Это можно { $a1 } на части.
+it-could-be-apart = Его можно разобрать <b>сваркой</b>.
 # machine draft
 not-enough-fuel = не хватает топлива!
 # machine draft

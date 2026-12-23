@@ -15,13 +15,19 @@ left-click-to-activate-all-firelocks-in = <b>Левый клик</b>, чтобы
 # machine draft
 right-click-to-reset-firelocks-in-this = <b>Правый клик</b>, чтобы сбросить пожарные шлюзы в этой зоне.
 # machine draft
-the-local-area-thermal-detection-light-i = Индикатор теплового обнаружения в окрестностях: { $a1 }.
+the-local-area-thermal-detection-light-i = Индикатор теплового обнаружения в окрестностях { $a1 ->
+         [lit] горит
+        *[unlit] не горит
+    }.
 # BandaStation: code/modules/language/moffic.dm
 lit = лит
 # machine draft
 unlit = не горит
 # machine draft
-wires = провода { CASE($a1, "gen") }
+wires = провода { $a1 ->
+        [exposed] открыты
+       *[unexposed] закрыты
+    }
 # BandaStation: code/modules/antagonists/heretic/magic/flesh_surgery.dm
 already-in-good-condition = уже в хорошем состоянии!
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
@@ -39,7 +45,10 @@ broken-circuit-removed = сломанная схема извлечена
 # machine draft
 circuit-removed = схема извлечена
 # machine draft
-remove-first = сначала снимите { CASE($a1, "acc") }!
+remove-first = сначала уберите { $a1 ->
+        [wires] провода
+       *[circuit] плату
+    }!
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
 removed = снятие { CASE($a1, "gen") }
 # machine draft
@@ -56,3 +65,11 @@ circuit-installed = схема установлена
 cannot-place-in-this-area = нельзя размещать в этой зоне!
 # machine draft
 control-circuitry-malfunctioning = схемы управления неисправны!
+# machine draft
+text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
+    .gen = { CASE($a2, "gen") } { $a3 } ({ $a1 })
+    .dat = { CASE($a2, "dat") } { $a3 } ({ $a1 })
+    .acc = { CASE($a2, "acc") } { $a3 } ({ $a1 })
+    .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
+    .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
+    .gender = { GENDER($a2) }

@@ -7,9 +7,9 @@ you-could-attach-a-gas-tank-onto = Вы могли бы присоединить
 # machine draft
 a-is-attached-to-the-fuse-input = { CAPITALIZE(CASE($a1, "nom")) } прикреплён ко входу запала.
 # machine draft
-it-looks-like-some-nutjob-added-makeshif = Похоже, какой-то псих добавил самодельные лямки рюкзака с помощью { CASE($a1, "gen") }...
+it-looks-like-some-nutjob-added-makeshif = Похоже, какой-то псих приделал самодельные лямки рюкзака из <b>проводов</b>...
 # machine draft
-you-could-cut-off-the-straps-with = Вы можете перерезать ремни с помощью { CASE($a1, "gen") }.
+you-could-cut-off-the-straps-with = Лямки можно перерезать <b>кусачками</b>.
 # BandaStation: code/datums/elements/surgery_aid.dm
 remove = Убрать { $a1 }
 # machine draft

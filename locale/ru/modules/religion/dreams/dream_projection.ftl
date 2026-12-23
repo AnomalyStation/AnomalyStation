@@ -11,27 +11,12 @@ dream-projection = Проекция сна
 # machine draft
 you-fail-to-fall-asleep = Вам не удаётся заснуть.
 # machine draft
-in-a-deep-slumber-yet-eyes-show = { CAPITALIZE(CASE($a1, "nom")) } { GENDER($a2) ->
-       *[male] погружён
-        [female] погружена
-        [neuter] погружено
-        [plural] погружены
-    } в глубокий сон, но в { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } глазах отстранённый взгляд, будто { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } { GENDER($a5) ->
-       *[male] находится
-        [female] находится
-        [neuter] находится
-        [plural] находятся
-    } где-то далеко...
+in-a-deep-slumber-yet-eyes-show = { WORD($a1) } погружён{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[male] {""}
+    } в глубокий сон, но в глазах отстранённый взгляд, будто { WORD($a4) } где-то далеко...
 # machine draft
 your-dream-projection-ends-as-your-targe = Ваша проекция сна заканчивается, так как цель больше недействительна.
 # machine draft

@@ -5,7 +5,11 @@ this-vine-has-the-following-mutations = У этой лозы следующие 
 # machine draft
 transparent = <font color='#346751'>Прозрачный</font>{" "}
 # machine draft
-the-vines-around-you = Лозы { $a1 } вокруг вас!
+the-vines-around-you = { $a1 ->
+        [wind] Лозы обвиваются вокруг вас!
+        [tangle] Лозы опутывают вас!
+       *[tighten] Лозы стягиваются вокруг вас!
+    }
 # BandaStation: modular_bandastation/translations/public/ru_verbs.toml
 wind = выветриваете
 # machine draft

@@ -34,13 +34,13 @@ public partial class obj_item_radio : obj_item
     public obj_item_radio()
     {
         icon = Dm.resource("icons/obj/devices/voice.dmi");
-        name = "station bounced radio";
+        name = I18n.T(Tx.station_bounced_radio);
         icon_state = "walkietalkie";
         inhand_icon_state = "walkietalkie";
         lefthand_file = Dm.resource("icons/mob/inhands/items/devices_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/devices_righthand.dmi");
         worn_icon_state = "radio";
-        desc = "A basic handheld radio that communicates with local telecommunication networks.";
+        desc = I18n.T(Tx.a_basic_handheld_radio_that_communicates);
         dog_fashion = typeof(datum_dog_fashion_back);
         interaction_flags_atom = 1540;
         sound_vary = 1;
@@ -848,9 +848,9 @@ public partial class obj_item_radio : obj_item
     // tg: code/game/objects/items/devices/radio/radio.dm:670
     public virtual void make_silly()
     {
-        name = Dm.text("\\improper Little-Crew: Assistant's First Radio");
+        name = I18n.T(Tx.little_crew_assistants_first_radio);
         icon_state = "walkieian";
-        desc = "A Little-Crew branded toy radio in the shape of a lovable pet. After Little-Crew HQ was hit with a Donksoft Nuke, these have become collector's items!";
+        desc = I18n.T(Tx.a_little_crew_branded_toy_radio_in);
         overlay_speaker_idle = null;
         overlay_mic_idle = null;
         overlay_mic_active = null;

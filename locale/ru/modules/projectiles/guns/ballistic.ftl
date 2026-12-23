@@ -15,12 +15,12 @@ you-reach-out-and-catch-as-it-2 = Вы протягиваете руку и ло
 # machine draft
 you-hear-someone-reaching-for-something-2 = Вы слышите, как кто-то тянется к чему-то, а вскоре за этим следует неловко громкий комичный грохот.
 # machine draft
-reaches-out-for-as-it-ejects-from-3 = { CAPITALIZE(CASE($a1, "nom")) } тянется к { CASE($a2, "dat") }, вылетающему из { CASE($a3, "gen") }, и роняет его из-за { GENDER($a4) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } занятых рук. Некруто!
+reaches-out-for-as-it-ejects-from-3 = { CAPITALIZE(CASE($a1, "nom")) } тянется за { CASE($a2, "ins") }, вылетающ{ GENDER($a2) ->
+        [female] ей
+        [neuter] им
+        [plural] ими
+       *[male] им
+    } из { CASE($a3, "gen") }, но не может удержать из-за занятых рук. Некруто!
 # machine draft
 you-try-and-reach-out-for-as = Вы пытаетесь поймать { CASE($a1, "acc") }, вылетающий из { CASE($a2, "gen") }, но роняете его, потому что ваши руки заняты. Некруто!
 # machine draft
@@ -33,7 +33,15 @@ you-reach-out-and-catch-as-it-3 = Вы протягиваете руку и ло
         [plural] они
     } выбрасывается из { CASE($a2, "gen") }. Круто.
 # machine draft
-you-reach-out-and-catch-as-it-4 = Вы протягиваете руку и ловите { CASE($a1, "acc") }, вылетающий из { CASE($a2, "gen") }. Круто. Правда, { $a3 } болит.
+you-reach-out-and-catch-as-it-4 = Вы протягиваете руку и ловите { CASE($a1, "acc") }, вылетающ{ GENDER($a1) ->
+        [female] ую
+        [neuter] ее
+        [plural] ие
+       *[male] ий
+    } из { CASE($a2, "gen") }. Круто. Правда, { CASE($a3, "nom") } бол{ GENDER($a3) ->
+        [plural] ят
+       *[other] ит
+    }.
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
 already-cocked = повторный взвод { $a1 } невозможен!
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
@@ -127,7 +135,7 @@ you-modify-now-it-will-fire-rounds = Вы изменяете { CASE($a1, "acc") 
 # machine draft
 you-reset-now-it-will-fire-rounds = Вы сбрасываете настройки { CASE($a1, "gen") }. Теперь за раз будет выпущено выстрелов: { $a2 }.
 # machine draft
-as-if-to-add-insult-to-injury = Словно в довершение всех бед, { CASE($a1, "nom") } падает самым удачным образом... чтобы обжечь вам { $a2 }.
+as-if-to-add-insult-to-injury = Словно в довершение всех бед, { CASE($a1, "nom") } падает самым удачным образом... чтобы обжечь вам { CASE($a2, "acc") }.
 # machine draft
 it-has-round-remaining = Осталось патронов: <b>{ $a1 }</b>.
 # machine draft
@@ -135,7 +143,7 @@ it-does-not-seem-to-have-a = Похоже, патрона в патронник�
 # machine draft
 the-is-locked-back-and-needs-to = { CAPITALIZE($a1) } на задержке: перед стрельбой или чисткой нагара нужно снять с задержки.
 # machine draft
-it-has-a-suppressor = Имеется глушитель { $a1 }
+it-has-a-suppressor = Имеется глушитель.
 # machine draft
 you-get-the-feeling-this-might-explode = У вас такое чувство, что при выстреле эта штука может взорваться...
 # machine draft
@@ -144,3 +152,41 @@ given-the-state-of-the-gun-there = Учитывая состояние оруж�
 you-get-a-feeling-this-might-explode = У вас такое чувство, что эта штука может взорваться, если стрелять неподходящими боеприпасами...
 # machine draft
 given-the-state-of-the-gun-there-2 = Учитывая состояние оружия, вероятность осечки составляет { $a1 }.
+# machine draft
+sawn-off = { GENDER($a1) ->
+        [female] обрезанная
+        [neuter] обрезанное
+        [plural] обрезанные
+       *[male] обрезанный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] обрезанной
+        [neuter] обрезанного
+        [plural] обрезанных
+       *[male] обрезанного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] обрезанной
+        [neuter] обрезанному
+        [plural] обрезанным
+       *[male] обрезанному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] обрезанную
+        [neuter] обрезанное
+        [plural] обрезанные
+       *[male] обрезанный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] обрезанной
+        [neuter] обрезанным
+        [plural] обрезанными
+       *[male] обрезанным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] обрезанной
+        [neuter] обрезанном
+        [plural] обрезанных
+       *[male] обрезанном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

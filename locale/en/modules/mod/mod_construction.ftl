@@ -33,3 +33,4 @@ gauntlets-removed = gauntlets removed
 boots-removed = boots removed
 assembly-secured = assembly secured
 assembly-unsecured = assembly unsecured
+text = { $a1 } { $a2 }

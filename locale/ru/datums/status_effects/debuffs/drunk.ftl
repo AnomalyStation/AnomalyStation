@@ -6,23 +6,28 @@ slightly-flushed = { CAPITALIZE(CASE($a1, "nom")) } слегка покрасн�
         [plural] и
     }.
 # machine draft
-flushed = { $a1 } { $a2 } смыт{ GENDER($a2) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    }.
-# machine draft
-quite-flushed-and-breath-smells-of-alcoh = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } совсем раскраснел{ GENDER($a1) ->
-       *[male] ся
+flushed = { CAPITALIZE(WORD($a1)) } раскраснел{ GENDER($a1) ->
         [female] ась
         [neuter] ось
         [plural] ись
-    }, и { $a3 } дыхание пахнет алкоголем.
+       *[male] ся
+    }.
 # machine draft
-look-like-a-drunken-mess = { CAPITALIZE(CASE($a1, "nom")) } выглядит как пьяное месиво{ $a2 }.
+quite-flushed-and-breath-smells-of-alcoh = { CAPITALIZE(WORD($a1)) } заметно раскраснел{ GENDER($a1) ->
+        [female] ась
+        [neuter] ось
+        [plural] ись
+       *[male] ся
+    }, изо рта пахнет алкоголем.
 # machine draft
-a-shitfaced-slobbering-wreck = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } пьяную, пускающую слюни развалину.
+look-like-a-drunken-mess = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [female] ит
+        [neuter] ит
+        [plural] ят
+       *[male] ит
+    } как пьянь подзаборная.
+# machine draft
+a-shitfaced-slobbering-wreck = { CAPITALIZE(WORD($a1)) } — в стельку пьяная, пускающая слюни развалина.
 # machine draft
 maybe-you-should-lie-down-for-a = Может, вам стоит немного полежать...
 # machine draft

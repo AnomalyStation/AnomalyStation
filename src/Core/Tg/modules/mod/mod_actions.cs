@@ -205,8 +205,8 @@ public partial class datum_action_item_action_mod_pinnable_module : datum_action
             // clears check hands and check conscious
             check_flags = NONE;
         }
-        name = I18n.T(Tx.activate, capitalize(linked_module.name));
-        desc = I18n.T(Tx.quickly_activate, linked_module);
+        name = I18n.Kept(Tx.activate, capitalize(linked_module.name));
+        desc = I18n.Kept(Tx.quickly_activate, linked_module);
         RegisterSignals(linked_module, Dm.list(
             COMSIG_MODULE_ACTIVATED,
             COMSIG_MODULE_DEACTIVATED,

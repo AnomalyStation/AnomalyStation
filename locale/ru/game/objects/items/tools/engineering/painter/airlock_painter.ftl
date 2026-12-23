@@ -3,7 +3,7 @@ no-cartridge = нет картриджа!
 # machine draft
 out-of-ink = закончились чернила!
 # machine draft
-vomits-out = { CAPITALIZE(CASE($a1, "nom")) } извергает { CASE($a2, "acc") } { CASE($a3, "acc") }!
+vomits-out = { CAPITALIZE(CASE($a1, "nom")) } извергает { CASE($a3, "acc") }!
 # machine draft
 is-trying-to-inhale-toner-from-it = { CAPITALIZE(CASE($a1, "nom")) } пытается вдохнуть тонер из { CASE($a2, "gen") }! Это могло бы быть попыткой самоубийства, если бы у { CASE($a3, "gen") } был тонер.
 # machine draft
@@ -17,7 +17,12 @@ low = низких
 # machine draft
 dangerously-high = опасно высокий
 # machine draft
-its-ink-levels-look = Уровень чернил выглядит { $a1 }.
+its-ink-levels-look = Уровень чернил: { $a1 ->
+        [high] высокий
+        [empty] нулевой
+        [low] низкий
+       *[other] опасно высокий
+    }.
 # machine draft
 already-contains = { CAPITALIZE(CASE($a1, "nom")) } уже содержит { CASE($a2, "acc") }!
 # machine draft

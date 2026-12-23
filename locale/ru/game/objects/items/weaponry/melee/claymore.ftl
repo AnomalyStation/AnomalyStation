@@ -1,5 +1,5 @@
 # machine draft
-is-falling-on-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } падает на { CASE($a2, "acc") }! Похоже, { $a3 } пытается покончить с собой!
+is-falling-on-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } падает на { CASE($a2, "acc") }! Похоже, это попытка покончить с собой!
 # machine draft
 the-nuke-disk-is-vulnerable = Диск ядерной аутентификации уязвим!
 # machine draft

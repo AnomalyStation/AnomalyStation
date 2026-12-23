@@ -484,8 +484,8 @@ public partial class obj_machinery_vending_custom_greed : obj_machinery_vending_
         Waiting.NoSleep(set_anchored(FALSE));
         set_panel_open(TRUE);
         //and references the deity
-        name = I18n.T(Tx.s_consecrated_vendor, GLOB.deity);
-        desc = I18n.T(Tx.a_vending_machine_created_by, GLOB.deity);
+        name = I18n.Kept(Tx.s_consecrated_vendor, GLOB.deity);
+        desc = I18n.Kept(Tx.a_vending_machine_created_by, GLOB.deity);
         slogan_list = Dm.list(I18n.T(Tx.says_its_your_divine_right_to_buy, GLOB.deity));
         add_filter("vending_outline", 9, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_VERY_SOFT_YELLOW)));
         add_filter("vending_rays", 10, Dm.list(Dm.kv("type", "rays"), Dm.kv("size", 35), Dm.kv("color", COLOR_VIVID_YELLOW)));

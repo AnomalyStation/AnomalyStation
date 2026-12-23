@@ -5,21 +5,21 @@ the-flesh-on-this-limb-appears-badly = Плоть на конечности уж
 # machine draft
 the-burns-on-your-have-cleared-up = Ожоги на { CASE($a1, "pre") } прошли!
 # machine draft
-the-blisters-on-your-ooze-a-strange = Волдыри на вашем { CASE($a1, "pre") } сочатся странным гноем...
+the-blisters-on-your-ooze-a-strange = Волдыри на { CASE($a1, "pre") } сочатся странным гноем...
 # machine draft
 you-regain-sensation-in-your-but-its = Вы вновь обретаете чувствительность в { CASE($a1, "pre") }, но она всё ещё в ужасном состоянии!
 # machine draft
 you-contemplate-life-without-your = Вы размышляете о жизни без { CASE($a1, "gen") }...
 # machine draft
-infection-has-just-about-completely-clai = <b>Инфекция почти полностью захватила ваш { CASE($a1, "acc") }!</b>
+infection-has-just-about-completely-clai = <b>Инфекция почти полностью захватила { CASE($a1, "acc") }!</b>
 # machine draft
 the-last-of-the-nerve-endings-in = <b>Последние нервные окончания в { CASE($a1, "pre") } отмирают, пока инфекция полностью парализует ваш соединитель сустава.</b>
 # BandaStation: code/datums/wounds/burns.dm
 amputate-or-augment-limb-immediately-or = Ампутируйте или аугментируйте конечность немедленно, или поместите пациента в криогенику.
 # machine draft
-has-locked-up-completely-and-is-non = <B>{ $a1 } { $a2 } полностью завис и не функционирует.</B>
+has-locked-up-completely-and-is-non = <B>{ CAPITALIZE(WORD($a1)) } { WORD($a2) } полностью не действует.</B>
 # machine draft
-text = { $a1 } { $a2 } { $a3 }
+text = { CAPITALIZE(WORD($a1)) } { WORD($a2) } { $a3 }
 # BandaStation: code/datums/wounds/burns.dm
 nearly-ruined = почти спала
 # BandaStation: code/datums/wounds/burns.dm
@@ -39,7 +39,7 @@ with-growing-clouds-of-infection = и видны растущие облака �
 # BandaStation: code/datums/wounds/burns.dm
 with-streaks-of-rotten-infection = и видны полосы гнилой инфекции!
 # machine draft
-is-a-mess-of-charred-skin-and = <B>{ $a1 } { $a2 } — это месиво из обугленной кожи и инфицированной гнили!</B>
+is-a-mess-of-charred-skin-and = <B>{ CAPITALIZE(WORD($a1)) } { WORD($a2) } — это месиво из обугленной кожи и инфицированной гнили!</B>
 # machine draft
 text-3 = <B>{ $a1 }</B>
 # BandaStation: code/datums/wounds/burns.dm
@@ -72,8 +72,8 @@ infection-level-severe = Уровень инфекции: Серьезный{"\u
 infection-level-2 = Уровень заражения: { $a1 }{"\u000A"}
 # BandaStation: code/datums/wounds/burns.dm
 critical-2 = КРИТИЧЕСКИЙ
-# BandaStation: code/datums/wounds/burns.dm
-loss-imminent = ПОТЕРЯ НЕМИУЕМА
+# machine draft
+loss-imminent = ПОТЕРЯ НЕМИНУЕМА
 # machine draft
 surgical-debridement-antibiotics-sterili = {"\u0009"}Хирургическая обработка раны, антибиотики/стерилизаторы или регенеративная сетка избавят от инфекции. УФ-фонарики парамедиков тоже эффективны.{"\u000A"}
 # BandaStation: code/datums/wounds/burns.dm
@@ -85,7 +85,7 @@ theres-no-infection-to-treat-on-s = У { CASE($a1, "gen") } нет инфекц�
 # machine draft
 flashes-the-burns-on-s-with = { CAPITALIZE(CASE($a1, "nom")) } освещает ожоги на { CASE($a3, "pre") } { CASE($a2, "gen") } с помощью { CASE($a4, "gen") }.
 # machine draft
-you-flash-the-burns-on-with = Вы подсвечиваете ожоги на { CASE($a2, "pre") } { CASE($a1, "gen") } с помощью { CASE($a3, "gen") }.
+you-flash-the-burns-on-with = Вы подсвечиваете ожоги у { $a1 } ({ WORD($a2) }) с помощью { CASE($a3, "gen") }.
 # BandaStation: code/datums/wounds/burns.dm
 your = вас
 # machine draft
@@ -93,14 +93,14 @@ s = { CASE($a1, "gen") }
 # BandaStation: code/datums/wounds/burns.dm
 the-flesh-on-this-limb-has-several = На коже этой конечности выжжены причудливые символы, с углублениями по всей поверхности.
 # machine draft
-the-infection-on-the-remnants-of-s = Инфекция на остатках части тела { CASE($a1, "gen") } ({ $a2 }) тошнотворно шевелится и пузырится!
+the-infection-on-the-remnants-of-s = Инфекция на остатках { CASE($a2, "gen") } { CASE($a1, "gen") } тошнотворно шевелится и пузырится!
 # machine draft
-you-can-feel-the-infection-on-the = Вы чувствуете, как инфекция с остатков части тела ({ $a1 }) растекается по венам!
+you-can-feel-the-infection-on-the = Вы чувствуете, как инфекция с остатков { CASE($a1, "gen") } растекается по венам!
 # machine draft
-your-completely-locks-up-as-you-struggle = <b>Часть тела ({ $a1 }) полностью сковывает, пока вы боретесь с инфекцией за контроль над ней!</b>
+your-completely-locks-up-as-you-struggle = <b>{ CAPITALIZE(CASE($a1, "nom")) } совсем не слушается, пока вы боретесь с инфекцией за контроль!</b>
 # machine draft
-you-suddenly-lose-all-sensation-of-the = <b>Вы внезапно перестаёте чувствовать гноящуюся инфекцию в части тела ({ $a1 })!</b>
+you-suddenly-lose-all-sensation-of-the = <b>Вы внезапно перестаёте чувствовать гноящуюся инфекцию в { CASE($a1, "pre") }!</b>
 # machine draft
-you-can-barely-feel-your-again-and = Вы снова едва чувствуете часть тела ({ $a1 }), и вам приходится напрягаться, чтобы управлять ею!
+you-can-barely-feel-your-again-and = Вы снова едва чувствуете { CASE($a1, "acc") }, и вам приходится напрягаться, чтобы сохранить управление!
 # machine draft
-the-infection-in-your-is-literally-dripp = <b>Инфекция в части тела ({ $a1 }) буквально капает с неё, вам ужасно плохо!</b>
+the-infection-in-your-is-literally-dripp = <b>Инфекция в { CASE($a1, "pre") } буквально сочится наружу, вам ужасно плохо!</b>

@@ -27,8 +27,8 @@ public partial class obj_item_organ_brain : obj_item_organ
     // tg: code/modules/mob/living/brain/brain_item.dm:2-20
     public obj_item_organ_brain()
     {
-        name = "brain";
-        desc = "A piece of juicy meat found in a person's head.";
+        name = I18n.T(Tx.brain);
+        desc = I18n.T(Tx.a_piece_of_juicy_meat_found_in);
         icon_state = "brain";
         visual = TRUE;
         throw_speed = 3;
@@ -234,7 +234,7 @@ public partial class obj_item_organ_brain : obj_item_organ
     // tg: code/modules/mob/living/brain/brain_item.dm:140
     public virtual async DmTask transfer_identity(mob_living L = null)
     {
-        name = I18n.T(Tx.s, L.name, Dm.initial(this, (obj_item_organ_brain p) => p.name));
+        name = I18n.Kept(Tx.s, L.name, Dm.initial(this, (obj_item_organ_brain p) => p.name));
         if (brainmob != null)
         {
             if (!Dm.truthy(decoy_override))

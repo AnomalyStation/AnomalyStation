@@ -5,3 +5,7 @@ according-to-the-note-this-jar-mustve = According to the note, this jar must've 
 it-reads = It reads...
 greetings-xxx-i-stumbled-upon-a-hermit = Greetings, XXX. I stumbled upon a hermit in my travels, whose quirks immediately piqued my interest. I'm sure his brain will be as useful to your research as it has been to mine. Signed, YYY.
 hey-xxx-management-wanted-me-to-discard = Hey, XXX. Management wanted me to discard this poor schmuck's brain, claiming it's 'too damaged to viably recover', so I figured I might as well throw you a bone. I know you like these sorts of things. Signed, ZZZ.
+in-a-jar = { $a1 } in a jar
+a-jar-with-inside-it = A jar with \the { $a1 } inside it.
+brain-in-a-jar = brain in a jar
+a-brain-in-a-jar-you-can = A brain in a jar. You can see it twitching...

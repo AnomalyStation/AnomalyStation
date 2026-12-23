@@ -85,7 +85,7 @@ public partial class obj_structure_closet_crate_large_hats : obj_structure_close
             {
                 var lucky_hat = pick(our_contents) as obj_item_clothing_head;
                 await lucky_hat.AddComponent(typeof(datum_component_unusual_effect), Dm.named("color", "#FFEA0030"), Dm.named("include_particles", TRUE));
-                lucky_hat.name = Dm.text("unusual []", name);
+                lucky_hat.name = I18n.Kept(Tx.unusual, name);
             }
         }
     }

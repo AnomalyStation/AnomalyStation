@@ -58,3 +58,19 @@ no-currenty-occupied-rooms = Сейчас нет занятых номеров.
 vacated-rooms = Освобождённые номера:
 # machine draft
 no-vacated-rooms = Освобождённых номеров нет.
+# machine draft
+hilberts-hotel-room = номер { $a1 } отеля Гильберта
+    .gen = номера { $a1 } отеля Гильберта
+    .dat = номеру { $a1 } отеля Гильберта
+    .acc = номер { $a1 } отеля Гильберта
+    .ins = номером { $a1 } отеля Гильберта
+    .pre = номере { $a1 } отеля Гильберта
+    .gender = male
+# machine draft
+room-storage = хранилище номера { $a1 }
+    .gen = хранилища номера { $a1 }
+    .dat = хранилищу номера { $a1 }
+    .acc = хранилище номера { $a1 }
+    .ins = хранилищем номера { $a1 }
+    .pre = хранилище номера { $a1 }
+    .gender = neuter

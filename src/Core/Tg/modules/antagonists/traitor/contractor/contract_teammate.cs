@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_traitor_contractor_contract_teammate;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_antagonist_traitor_contractor_support : datum_antagon
     public override DmTask forge_traitor_objectives()
     {
         var generic_objective = Dm.@new<datum_objective>();
-        generic_objective.name = "Follow Contractor's Orders";
+        generic_objective.name = I18n.T(Tx.follow_contractors_orders);
         generic_objective.explanation_text = "Follow your orders. Assist agents in this mission area.";
         generic_objective.completed = TRUE;
         Dm.append(ref objectives, generic_objective);

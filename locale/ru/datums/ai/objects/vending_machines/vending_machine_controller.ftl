@@ -1,11 +1,11 @@
 # machine draft
 once-in-a-life-time-offer-and = Предложение раз в жизни, а вы { $a1 }!
 # machine draft
-blew-it = облажался
+blew-it = облажались
 # machine draft
-missed-it = промах
+missed-it = всё упустили
 # machine draft
-screwed-it-up = напортачил
+screwed-it-up = напортачили
 # machine draft
 the-deals-are-off = Сделки отменены!
 # machine draft

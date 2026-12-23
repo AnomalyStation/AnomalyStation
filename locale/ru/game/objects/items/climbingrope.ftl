@@ -5,8 +5,14 @@ cant-get-there = туда не добраться!
 # BandaStation: code/modules/clothing/under/_under.dm
 too-far = слишком далеко!
 # machine draft
-begins-climbing-with = { CAPITALIZE(CASE($a1, "nom")) } начинает залезать на { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
+begins-climbing-with = { CAPITALIZE(CASE($a1, "nom")) } начинает { $a2 ->
+        [up] подниматься
+       *[down] спускаться
+    } с помощью { CASE($a3, "gen") }.
 # machine draft
-you-get-to-work-on-properly-hooking = Вы берётесь за правильное подключение { CASE($a1, "gen") } и переходите { $a2 }.
+you-get-to-work-on-properly-hooking = Вы берётесь как следует зацепить { CASE($a1, "acc") }, чтобы { $a2 ->
+        [up] подняться
+       *[down] спуститься
+    }.
 # machine draft
 then-click-solid-ground-or-lattice-catwa = Затем щёлкните по твёрдому полу (или решётке/мостику) рядом с отверстием над вами.

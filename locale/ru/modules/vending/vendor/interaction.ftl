@@ -5,7 +5,7 @@ you-must-first-secure = Сначала нужно закрепить { CASE($a1,
 # machine draft
 does-not-accept = { CAPITALIZE(CASE($a1, "nom")) } не принимает { CASE($a2, "acc") }!
 # machine draft
-cant-accept-any-more = { CAPITALIZE(CASE($a1, "nom")) } не может принять больше { CASE($a2, "gen") }{ $a3 }!
+cant-accept-any-more = { CAPITALIZE(CASE($a1, "nom")) } не может принять больше: { CASE($a2, "nom") }!
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 is-stuck-in-your-hand = { $a1 } застревает на руке!
 # machine draft
@@ -29,7 +29,7 @@ and-are-rewarded = , и получаете { $a1 } { $a2 }.
 # machine draft
 vending-restock = Торговля: пополнение
 # machine draft
-yields = { CAPITALIZE(CASE($a1, "nom")) } даёт { $a2 }{ $a3 }!
+yields = { CAPITALIZE(CASE($a1, "nom")) } выдаёт бесплатные гостинцы{ $a3 }!
 # machine draft
 and-some = {" "}и немного { CASE($a1, "gen") }
 # machine draft

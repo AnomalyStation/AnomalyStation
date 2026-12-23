@@ -4,8 +4,11 @@ you-wrestle-with-but-it-wont-fold = Вы боретесь с { CASE($a1, "ins") 
 there-are-too-many-things-inside-of = Внутри { CASE($a1, "gen") } слишком много вещей, чтобы сложить { CASE($a1, "acc") }!
 # BandaStation: code/game/objects/structures/crates_lockers/closets/bodybag.dm
 folds-up = { $a1 } сворачивает { CASE($a2, "acc") }.
-# BandaStation: code/datums/elements/surgery_aid.dm
-remove = Убрать { $a1 }
+# machine draft
+remove = { $a1 ->
+         [Paper] Снять бумагу
+        *[Tag] Снять бирку
+    }
 # machine draft
 the-tag-reads = На бирке написано: { $a1 }
 # BandaStation: code/game/objects/structures/crates_lockers/closets/bodybag.dm
@@ -50,9 +53,15 @@ you-cant-reach-the-buckles-from-here = Вы не можете дотянутьс
 # machine draft
 begins-cinching-down-the-buckles-on = { CAPITALIZE(CASE($a1, "nom")) } начинает затягивать пряжки на { CASE($a2, "pre") }.
 # machine draft
-cinches = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }затягивает { CASE($a3, "acc") }.
+cinches = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [un] расстёгивает
+        *[other] затягивает
+    } { CASE($a3, "acc") }.
 # machine draft
-you-cinch = Вы { $a1 }затягиваете { CASE($a2, "acc") }.
+you-cinch = Вы { $a1 ->
+         [un] расстёгиваете
+        *[other] затягиваете
+    } { CASE($a2, "acc") }.
 # machine draft
 you-hear-stretching-followed-by-metal-cl = Вы слышите растяжение, за которым следует металлический щелчок из { CASE($a1, "gen") }.
 # BandaStation: code/game/objects/structures/crates_lockers/closets/bodybag.dm

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under_color;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class obj_item_clothing_under_color : obj_item_clothing_under
     // tg: code/modules/clothing/under/color.dm:2-16
     public obj_item_clothing_under_color()
     {
-        name = "jumpsuit";
-        desc = "A standard issue colored jumpsuit. Variety is the spice of life!";
+        name = I18n.T(Tx.jumpsuit);
+        desc = I18n.T(Tx.a_standard_issue_colored_jumpsuit_variet);
         icon = Dm.resource("icons/map_icons/clothing/under/color.dmi");
         icon_state = "/obj/item/clothing/under/color";
         post_init_icon_state = "jumpsuit";
@@ -148,7 +149,7 @@ public partial class obj_item_clothing_under_color_black : obj_item_clothing_und
     // tg: code/modules/clothing/under/color.dm:77-79
     public obj_item_clothing_under_color_black()
     {
-        name = "black jumpsuit";
+        name = I18n.T(Tx.black_jumpsuit);
         resistance_flags = NONE;
         flags_1 = Dm.bitor(Dm.num(Dm.initial(typeof(obj_item_clothing_under_color), (obj_item_clothing_under_color p) => p.flags_1)), NO_NEW_GAGS_PREVIEW_1);
     }
@@ -161,7 +162,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_black : obj_item_cl
     // tg: code/modules/clothing/under/color.dm:82-83
     public obj_item_clothing_under_color_jumpskirt_black()
     {
-        name = "black jumpskirt";
+        name = I18n.T(Tx.black_jumpskirt);
         flags_1 = Dm.bitor(Dm.num(Dm.initial(typeof(obj_item_clothing_under_color_jumpskirt), (obj_item_clothing_under_color_jumpskirt p) => p.flags_1)), NO_NEW_GAGS_PREVIEW_1);
     }
 }
@@ -193,8 +194,8 @@ public partial class obj_item_clothing_under_color_grey : obj_item_clothing_unde
     // tg: code/modules/clothing/under/color.dm:93-96
     public obj_item_clothing_under_color_grey()
     {
-        name = "grey jumpsuit";
-        desc = "A tasteful grey jumpsuit that reminds you of the good old days.";
+        name = I18n.T(Tx.grey_jumpsuit);
+        desc = I18n.T(Tx.a_tasteful_grey_jumpsuit_that_reminds_yo);
         icon_state = "/obj/item/clothing/under/color/grey";
         greyscale_colors = "#b3b3b3";
     }
@@ -207,8 +208,8 @@ public partial class obj_item_clothing_under_color_jumpskirt_grey : obj_item_clo
     // tg: code/modules/clothing/under/color.dm:99-102
     public obj_item_clothing_under_color_jumpskirt_grey()
     {
-        name = "grey jumpskirt";
-        desc = "A tasteful grey jumpskirt that reminds you of the good old days.";
+        name = I18n.T(Tx.grey_jumpskirt);
+        desc = I18n.T(Tx.a_tasteful_grey_jumpskirt_that_reminds_y);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/grey";
         greyscale_colors = "#b3b3b3";
     }
@@ -221,8 +222,8 @@ public partial class obj_item_clothing_under_color_grey_ancient : obj_item_cloth
     // tg: code/modules/clothing/under/color.dm:105-115
     public obj_item_clothing_under_color_grey_ancient()
     {
-        name = "ancient jumpsuit";
-        desc = "A terribly ragged and frayed grey jumpsuit. It looks like it hasn't been washed in over a decade.";
+        name = I18n.T(Tx.ancient_jumpsuit);
+        desc = I18n.T(Tx.a_terribly_ragged_and_frayed_grey_jumpsu);
         icon = Dm.resource("icons/obj/clothing/under/color.dmi");
         icon_state = "grey_ancient";
         post_init_icon_state = null;
@@ -242,7 +243,7 @@ public partial class obj_item_clothing_under_color_blue : obj_item_clothing_unde
     // tg: code/modules/clothing/under/color.dm:118-120
     public obj_item_clothing_under_color_blue()
     {
-        name = "blue jumpsuit";
+        name = I18n.T(Tx.blue_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/blue";
         greyscale_colors = "#52aecc";
     }
@@ -255,7 +256,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_blue : obj_item_clo
     // tg: code/modules/clothing/under/color.dm:123-125
     public obj_item_clothing_under_color_jumpskirt_blue()
     {
-        name = "blue jumpskirt";
+        name = I18n.T(Tx.blue_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/blue";
         greyscale_colors = "#52aecc";
     }
@@ -268,7 +269,7 @@ public partial class obj_item_clothing_under_color_green : obj_item_clothing_und
     // tg: code/modules/clothing/under/color.dm:128-130
     public obj_item_clothing_under_color_green()
     {
-        name = "green jumpsuit";
+        name = I18n.T(Tx.green_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/green";
         greyscale_colors = "#9ed63a";
     }
@@ -281,7 +282,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_green : obj_item_cl
     // tg: code/modules/clothing/under/color.dm:133-135
     public obj_item_clothing_under_color_jumpskirt_green()
     {
-        name = "green jumpskirt";
+        name = I18n.T(Tx.green_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/green";
         greyscale_colors = "#9ed63a";
     }
@@ -294,8 +295,8 @@ public partial class obj_item_clothing_under_color_orange : obj_item_clothing_un
     // tg: code/modules/clothing/under/color.dm:138-141
     public obj_item_clothing_under_color_orange()
     {
-        name = "orange jumpsuit";
-        desc = "Don't wear this near paranoid security officers.";
+        name = I18n.T(Tx.orange_jumpsuit);
+        desc = I18n.T(Tx.dont_wear_this_near_paranoid_security_of);
         icon_state = "/obj/item/clothing/under/color/orange";
         greyscale_colors = "#ff8c19";
     }
@@ -308,7 +309,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_orange : obj_item_c
     // tg: code/modules/clothing/under/color.dm:144-146
     public obj_item_clothing_under_color_jumpskirt_orange()
     {
-        name = "orange jumpskirt";
+        name = I18n.T(Tx.orange_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/orange";
         greyscale_colors = "#ff8c19";
     }
@@ -321,8 +322,8 @@ public partial class obj_item_clothing_under_color_pink : obj_item_clothing_unde
     // tg: code/modules/clothing/under/color.dm:149-152
     public obj_item_clothing_under_color_pink()
     {
-        name = "pink jumpsuit";
-        desc = "Just looking at this makes you feel <i>fabulous</i>.";
+        name = I18n.T(Tx.pink_jumpsuit);
+        desc = I18n.T(Tx.just_looking_at_this_makes_you_feel);
         icon_state = "/obj/item/clothing/under/color/pink";
         greyscale_colors = "#ffa69b";
     }
@@ -335,7 +336,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_pink : obj_item_clo
     // tg: code/modules/clothing/under/color.dm:155-157
     public obj_item_clothing_under_color_jumpskirt_pink()
     {
-        name = "pink jumpskirt";
+        name = I18n.T(Tx.pink_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/pink";
         greyscale_colors = "#ffa69b";
     }
@@ -348,7 +349,7 @@ public partial class obj_item_clothing_under_color_red : obj_item_clothing_under
     // tg: code/modules/clothing/under/color.dm:160-162
     public obj_item_clothing_under_color_red()
     {
-        name = "red jumpsuit";
+        name = I18n.T(Tx.red_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/red";
         greyscale_colors = "#eb0c07";
     }
@@ -361,7 +362,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_red : obj_item_clot
     // tg: code/modules/clothing/under/color.dm:165-167
     public obj_item_clothing_under_color_jumpskirt_red()
     {
-        name = "red jumpskirt";
+        name = I18n.T(Tx.red_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/red";
         greyscale_colors = "#eb0c07";
     }
@@ -374,7 +375,7 @@ public partial class obj_item_clothing_under_color_white : obj_item_clothing_und
     // tg: code/modules/clothing/under/color.dm:170-172
     public obj_item_clothing_under_color_white()
     {
-        name = "white jumpsuit";
+        name = I18n.T(Tx.white_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/white";
         greyscale_colors = "#ffffff";
     }
@@ -387,7 +388,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_white : obj_item_cl
     // tg: code/modules/clothing/under/color.dm:175-177
     public obj_item_clothing_under_color_jumpskirt_white()
     {
-        name = "white jumpskirt";
+        name = I18n.T(Tx.white_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/white";
         greyscale_colors = "#ffffff";
     }
@@ -400,7 +401,7 @@ public partial class obj_item_clothing_under_color_yellow : obj_item_clothing_un
     // tg: code/modules/clothing/under/color.dm:180-182
     public obj_item_clothing_under_color_yellow()
     {
-        name = "yellow jumpsuit";
+        name = I18n.T(Tx.yellow_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/yellow";
         greyscale_colors = "#ffe14d";
     }
@@ -413,7 +414,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_yellow : obj_item_c
     // tg: code/modules/clothing/under/color.dm:185-187
     public obj_item_clothing_under_color_jumpskirt_yellow()
     {
-        name = "yellow jumpskirt";
+        name = I18n.T(Tx.yellow_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/yellow";
         greyscale_colors = "#ffe14d";
     }
@@ -426,7 +427,7 @@ public partial class obj_item_clothing_under_color_darkblue : obj_item_clothing_
     // tg: code/modules/clothing/under/color.dm:190-192
     public obj_item_clothing_under_color_darkblue()
     {
-        name = "dark blue jumpsuit";
+        name = I18n.T(Tx.dark_blue_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/darkblue";
         greyscale_colors = "#3285ba";
     }
@@ -439,7 +440,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_darkblue : obj_item
     // tg: code/modules/clothing/under/color.dm:195-197
     public obj_item_clothing_under_color_jumpskirt_darkblue()
     {
-        name = "dark blue jumpskirt";
+        name = I18n.T(Tx.dark_blue_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/darkblue";
         greyscale_colors = "#3285ba";
     }
@@ -452,7 +453,7 @@ public partial class obj_item_clothing_under_color_teal : obj_item_clothing_unde
     // tg: code/modules/clothing/under/color.dm:200-202
     public obj_item_clothing_under_color_teal()
     {
-        name = "teal jumpsuit";
+        name = I18n.T(Tx.teal_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/teal";
         greyscale_colors = "#77f3b7";
     }
@@ -465,7 +466,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_teal : obj_item_clo
     // tg: code/modules/clothing/under/color.dm:205-207
     public obj_item_clothing_under_color_jumpskirt_teal()
     {
-        name = "teal jumpskirt";
+        name = I18n.T(Tx.teal_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/teal";
         greyscale_colors = "#77f3b7";
     }
@@ -478,7 +479,7 @@ public partial class obj_item_clothing_under_color_lightpurple : obj_item_clothi
     // tg: code/modules/clothing/under/color.dm:210-212
     public obj_item_clothing_under_color_lightpurple()
     {
-        name = "light purple jumpsuit";
+        name = I18n.T(Tx.light_purple_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/lightpurple";
         greyscale_colors = "#9f70cc";
     }
@@ -491,7 +492,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_lightpurple : obj_i
     // tg: code/modules/clothing/under/color.dm:215-217
     public obj_item_clothing_under_color_jumpskirt_lightpurple()
     {
-        name = "light purple jumpskirt";
+        name = I18n.T(Tx.light_purple_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/lightpurple";
         greyscale_colors = "#9f70cc";
     }
@@ -504,7 +505,7 @@ public partial class obj_item_clothing_under_color_darkgreen : obj_item_clothing
     // tg: code/modules/clothing/under/color.dm:220-222
     public obj_item_clothing_under_color_darkgreen()
     {
-        name = "dark green jumpsuit";
+        name = I18n.T(Tx.dark_green_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/darkgreen";
         greyscale_colors = "#6fbc22";
     }
@@ -517,7 +518,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_darkgreen : obj_ite
     // tg: code/modules/clothing/under/color.dm:225-227
     public obj_item_clothing_under_color_jumpskirt_darkgreen()
     {
-        name = "dark green jumpskirt";
+        name = I18n.T(Tx.dark_green_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/darkgreen";
         greyscale_colors = "#6fbc22";
     }
@@ -530,7 +531,7 @@ public partial class obj_item_clothing_under_color_lightbrown : obj_item_clothin
     // tg: code/modules/clothing/under/color.dm:230-232
     public obj_item_clothing_under_color_lightbrown()
     {
-        name = "light brown jumpsuit";
+        name = I18n.T(Tx.light_brown_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/lightbrown";
         greyscale_colors = "#c59431";
     }
@@ -543,7 +544,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_lightbrown : obj_it
     // tg: code/modules/clothing/under/color.dm:235-237
     public obj_item_clothing_under_color_jumpskirt_lightbrown()
     {
-        name = "light brown jumpskirt";
+        name = I18n.T(Tx.light_brown_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/lightbrown";
         greyscale_colors = "#c59431";
     }
@@ -556,7 +557,7 @@ public partial class obj_item_clothing_under_color_brown : obj_item_clothing_und
     // tg: code/modules/clothing/under/color.dm:240-242
     public obj_item_clothing_under_color_brown()
     {
-        name = "brown jumpsuit";
+        name = I18n.T(Tx.brown_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/brown";
         greyscale_colors = "#a17229";
     }
@@ -569,7 +570,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_brown : obj_item_cl
     // tg: code/modules/clothing/under/color.dm:245-247
     public obj_item_clothing_under_color_jumpskirt_brown()
     {
-        name = "brown jumpskirt";
+        name = I18n.T(Tx.brown_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/brown";
         greyscale_colors = "#a17229";
     }
@@ -582,7 +583,7 @@ public partial class obj_item_clothing_under_color_maroon : obj_item_clothing_un
     // tg: code/modules/clothing/under/color.dm:250-252
     public obj_item_clothing_under_color_maroon()
     {
-        name = "maroon jumpsuit";
+        name = I18n.T(Tx.maroon_jumpsuit);
         icon_state = "/obj/item/clothing/under/color/maroon";
         greyscale_colors = "#cc295f";
     }
@@ -595,7 +596,7 @@ public partial class obj_item_clothing_under_color_jumpskirt_maroon : obj_item_c
     // tg: code/modules/clothing/under/color.dm:255-257
     public obj_item_clothing_under_color_jumpskirt_maroon()
     {
-        name = "maroon jumpskirt";
+        name = I18n.T(Tx.maroon_jumpskirt);
         icon_state = "/obj/item/clothing/under/color/jumpskirt/maroon";
         greyscale_colors = "#cc295f";
     }
@@ -608,8 +609,8 @@ public partial class obj_item_clothing_under_color_rainbow : obj_item_clothing_u
     // tg: code/modules/clothing/under/color.dm:260-271
     public obj_item_clothing_under_color_rainbow()
     {
-        name = "rainbow jumpsuit";
-        desc = "A multi-colored jumpsuit!";
+        name = I18n.T(Tx.rainbow_jumpsuit);
+        desc = I18n.T(Tx.a_multi_colored_jumpsuit);
         icon = Dm.resource("icons/obj/clothing/under/color.dmi");
         icon_state = "rainbow";
         post_init_icon_state = null;
@@ -636,8 +637,8 @@ public partial class obj_item_clothing_under_color_jumpskirt_rainbow : obj_item_
     // tg: code/modules/clothing/under/color.dm:277-288
     public obj_item_clothing_under_color_jumpskirt_rainbow()
     {
-        name = "rainbow jumpskirt";
-        desc = "A multi-colored jumpskirt!";
+        name = I18n.T(Tx.rainbow_jumpskirt);
+        desc = I18n.T(Tx.a_multi_colored_jumpskirt);
         icon = Dm.resource("icons/obj/clothing/under/color.dmi");
         icon_state = "rainbow_skirt";
         post_init_icon_state = null;

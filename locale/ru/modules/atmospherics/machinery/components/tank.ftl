@@ -1,7 +1,7 @@
 # machine draft
-a-pipe-port-can-be-opened-with = Порт трубы можно открыть с помощью { CASE($a1, "gen") }.
+a-pipe-port-can-be-opened-with = Порт трубы можно открыть <b>гаечным ключом</b>.
 # machine draft
-the-pipe-port-can-be-moved-or = Порт трубы можно переместить или закрыть с помощью { CASE($a1, "gen") }.
+the-pipe-port-can-be-moved-or = Порт трубы можно переместить или закрыть <b>гаечным ключом</b>.
 # machine draft
 you-begin-to-repair-the-cracks-in = Вы начинаете заделывать трещины в газовом баллоне...
 # machine draft
@@ -13,13 +13,13 @@ the-tank-seems-to-be-pressurized-are = Баллон, кажется, наход�
 # machine draft
 you-finish-cutting-open-the-sealed-gas = Вы заканчиваете вскрытие запечатанного газового баллона, обнажая внутренности.
 # machine draft
-has-not-been-to-the-floor-yet = { CAPITALIZE(CASE($a1, "nom")) } ещё не { $a2 } к полу.
+has-not-been-to-the-floor-yet = { CAPITALIZE(CASE($a1, "acc")) } ещё не <b>прикрутили</b> к полу.
 # machine draft
-is-to-the-floor = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } к полу.
+is-to-the-floor = { CAPITALIZE(CASE($a1, "acc")) } <b>прикрутили</b> к полу.
 # machine draft
-is-together-and-now-just-needs-some = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вместе и теперь ему нужно только немного { CASE($a3, "gen") }.
+is-together-and-now-just-needs-some = { CAPITALIZE(CASE($a1, "acc")) } <b>свинтили</b>, теперь не хватает только <b>металлической обшивки</b>.
 # machine draft
-the-plating-has-been-firmly-attached-and = Обшивка прочно закреплена, и для её отсоединения потребуется { $a1 }, но её всё ещё нужно запечатать с помощью { CASE($a2, "gen") }.
+the-plating-has-been-firmly-attached-and = Обшивка прочно закреплена, снять её можно <b>ломом</b>, но её всё ещё нужно запечатать <b>сварочным аппаратом</b>.
 # machine draft
 you-begin-taking-apart = Вы начинаете разбирать { CASE($a1, "acc") }.
 # machine draft
@@ -36,7 +36,7 @@ this-material-doesnt-seem-rigid-enough-t = Этот материал, кажет
 # machine draft
 you-begin-adding-to = Вы начинаете добавлять { CASE($a1, "acc") } в { CASE($a2, "acc") }...
 # machine draft
-you-dont-have-enough-to-add-all = У вас недостаточно { $a1 }, чтобы добавить всю обшивку. Возможно, { $a2 }.
+you-dont-have-enough-to-add-all = У вас недостаточно { CASE($a1, "gen") }, чтобы добавить всю обшивку. Нужно больше.
 # machine draft
 you-finish-attaching-to = Вы заканчиваете прикреплять { CASE($a1, "acc") } к { CASE($a2, "dat") }.
 # machine draft

@@ -9,7 +9,7 @@ can-collect-up-to-boulders-at-a = Может собирать до <b>{ $a1 } { 
         [many] валунов
     }</b> за раз.
 # machine draft
-automatic-boulder-retrieval-can-be-toggl = Автоматический забор валунов можно переключить { $a1 } с помощью { CASE($a2, "gen") }.
+automatic-boulder-retrieval-can-be-toggl = Автоматический забор валунов можно <b>включить или выключить</b>: { $a2 }.
 # BandaStation: code/_globalvars/lists/clothing.dm
 off = Отключено
 # machine draft
@@ -17,13 +17,13 @@ on = Вкл
 # machine draft
 right-click = Правый клик
 # machine draft
-its-in-place = { $a1 } на месте.
+its-in-place = Он <b>прикручен</b> на месте.
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 anchored = прикручена
 # machine draft
-it-needs-to-be-to-start-operations = Для начала работы это нужно { $a1 }.
+it-needs-to-be-to-start-operations = Чтобы начать работу, машину нужно <b>прикрутить</b>.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно открыть или закрыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -31,7 +31,7 @@ closed = закрыта
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
-the-whole-machine-can-be-apart = Всю машину можно { $a1 } на части.
+the-whole-machine-can-be-apart = Всю машину можно разобрать <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm

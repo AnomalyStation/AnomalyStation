@@ -131,7 +131,7 @@ public partial class obj_item_disk_bitrunning_item : obj_item_disk_bitrunning
     // tg: code/modules/bitrunning/objects/disks.dm:117 (the generated constructor, kept: the hand-declared var above)
     public obj_item_disk_bitrunning_item()
     {
-        desc = "A disk containing source code. It can be used to preload items into the virtual domain.";
+        desc = I18n.T(Tx.a_disk_containing_source_code_it_can);
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:121 (the generated list default, kept)

@@ -23,7 +23,13 @@ you-feel-drenched = Вы насквозь мокрый!
 # BandaStation: code/modules/food_and_drinks/machinery/processor.dm
 is-empty = Внутри { CASE($a1, "gen") } пусто!
 # machine draft
-you-have-to-remove-first = Сначала нужно снять { CASE($a1, "acc") } { CASE($a2, "acc") }!
+you-have-to-remove-first = Сначала нужно снять { $a1 ->
+        [your] {""}
+       *[other] { WORD($a1) }{" "}
+    }{ $a2 ->
+        [headgear] головной убор
+       *[mask] маску
+    }!
 # machine draft
 is-splashed-with-something = { CAPITALIZE(CASE($a1, "nom")) } обрызган{ GENDER($a1) ->
        *[male] {""}

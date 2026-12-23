@@ -21,20 +21,30 @@ your-other-hand-is-too-busy-holding = Ваша другая рука слишк�
 # BandaStation: code/modules/mob/mob.dm
 someone-is-trying-to-revive-you-re = Кто-то пытается оживить вас. Вернитесь в свой труп, если хотите оживления!
 # machine draft
-pulses-red-as-absorbs-magic-energy = { CAPITALIZE(CASE($a1, "nom")) } краснеет и пульсирует, пока { CAPITALIZE(CASE($a2, "nom")) } поглощает магическую энергию!
+pulses-red-as-absorbs-magic-energy = { CAPITALIZE(CASE($a1, "nom")) } пульсиру{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } красным, пока { CASE($a2, "nom") } поглоща{ GENDER($a2) ->
+        [plural] ют
+       *[other] ет
+    } магическую энергию!
 # BandaStation: code/modules/mob/mob.dm
 you = вас
 # machine draft
-starts-to-glow-as-emits-a-halo = { CAPITALIZE(CASE($a1, "nom")) } начинает светиться, когда { CAPITALIZE(CASE($a2, "nom")) } излучает ореол света!
+starts-to-glow-as-emits-a-halo = { CAPITALIZE(CASE($a1, "nom")) } начина{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } светиться, когда { CASE($a2, "nom") } излуча{ GENDER($a2) ->
+        [plural] ют
+       *[other] ет
+    } ореол света!
 # machine draft
 a-feeling-of-warmth-washes-over-as = Волна тепла накрывает { CASE($a1, "acc") }, пока лучи света окружают ваше тело и защищают вас!
 # machine draft
-forehead-shines-as-repulses-magic-from-t = Лоб { CASE($a1, "gen") } сияет, пока { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } отталкивает магию от своего разума!
+forehead-shines-as-repulses-magic-from-t = Лоб { CASE($a1, "gen") } сияет, пока { CASE($a2, "nom") } отража{ GENDER($a2) ->
+        [plural] ют
+       *[other] ет
+    } магию, направленную в разум!
 # machine draft
 a-thing = какая-то... штука?
 # BandaStation: code/modules/mob/mob.dm
@@ -60,6 +70,12 @@ you-have-been-dead-for = Вы мертвы уже { $a1 }.
 # machine draft
 you-must-wait-to-respawn = Чтобы возродиться, нужно подождать { $a1 }!
 # machine draft
-an-intense-magical-aura-pulses-around-as = { CAPITALIZE($a1) }: вокруг пульсирует мощная магическая аура и рассеивается в воздухе!
+an-intense-magical-aura-pulses-around-as = Вокруг { $a1 ->
+        [you] вас
+       *[other] { CASE($a1, "gen") }
+    } пульсирует мощная магическая аура и рассеивается в воздухе!
 # machine draft
-a-feeling-of-cold-splashes-on-as = { CAPITALIZE($a1) }: по коже разливается холод - ваш лоб отражает магию, проникающую в разум!
+a-feeling-of-cold-splashes-on-as = { $a1 ->
+        [you] Вас
+       *[other] { CAPITALIZE(CASE($a1, "acc")) }
+    } обдаёт холодом — ваш лоб отражает магию, проникающую в разум!

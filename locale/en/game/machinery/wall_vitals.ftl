@@ -12,3 +12,5 @@ lets-out-a-droning-beep = lets out a droning beep.
 lets-out-an-alternating-beep = lets out an alternating beep.
 lets-out-a-high-pitch-beep = lets out a high pitch beep.
 lets-out-a-beep = lets out a beep.
+vitals-display = vitals display
+a-screen-that-displays-the-vitals-of = A screen that displays the vitals of a patient.

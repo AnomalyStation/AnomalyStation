@@ -49,7 +49,7 @@ public partial class obj_machinery_power_emitter_energycannon_magical : obj_mach
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(50))
-            desc = "Oh no, not again.";
+            desc = I18n.T(Tx.oh_no_not_again);
         update_appearance();
         return dot;
     }
@@ -130,7 +130,7 @@ public partial class obj_structure_table_abductor_wabbajack : obj_structure_tabl
 
         if (our_statue == null)
         {
-            name = Dm.text("inert []", Dm.initial(this, (obj_structure_table_abductor_wabbajack p) => p.name));
+            name = I18n.Kept(Tx.inert, Dm.initial(this, (obj_structure_table_abductor_wabbajack p) => p.name));
             return null;
         }
 

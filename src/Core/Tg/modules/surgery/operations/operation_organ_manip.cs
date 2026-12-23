@@ -178,7 +178,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
                 option = Dm.@new<datum_radial_menu_choice>();
                 option.image = image(Dm.resource("icons/hud/surgery_radial.dmi"), "base");
                 Dm.append(((image)option.image).overlays, add_radial_overlays(actually_removing));
-                option.name = I18n.T(Tx.remove, Dm.initial(actually_removing, (obj_item o) => o.name));
+                option.name = I18n.Kept(Tx.remove, Dm.initial(actually_removing, (obj_item o) => o.name));
                 option.info = I18n.T(Tx.remove_from_the, Dm.initial(actually_removing, (obj_item o) => o.name), Dm.truthy(limb.owner) ? I18n.T(Tx.patient) : I18n.T(Tx.limb));
                 LAZYSET(ref cached_organ_manipulation_options, remove_key, option);
             }
@@ -198,7 +198,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
             option = Dm.@new<datum_radial_menu_choice>();
             option.image = image(Dm.resource("icons/hud/surgery_radial.dmi"), "base");
             Dm.append(((image)option.image).overlays, add_radial_overlays(Dm.list(image(Dm.resource("icons/hud/screen_gen.dmi"), "arrow_large_still"), organ.type)));
-            option.name = I18n.T(Tx.insert, Dm.initial(organ, (obj_item o) => o.name));
+            option.name = I18n.Kept(Tx.insert, Dm.initial(organ, (obj_item o) => o.name));
             option.info = I18n.T(Tx.insert_into_the, Dm.initial(organ, (obj_item o) => o.name), Dm.truthy(limb.owner) ? I18n.T(Tx.patient) : I18n.T(Tx.limb));
             LAZYSET(ref cached_organ_manipulation_options, Dm.text("[]_insert", organ.type), option);
         }

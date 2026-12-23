@@ -46,7 +46,7 @@ public partial class obj_item_detective_scanner : obj_item
         //This could be a global count like sec and med record printouts. See GLOB.manifest.generalPrintCount AKA datacore.dm
         float frNum = ++forensicPrintCount;
 
-        report_paper.name = Dm.text("FR-[] 'Forensic Record'", frNum);
+        report_paper.name = I18n.Kept(Tx.fr_forensic_record, frNum);
         DmList report_text = Dm.list(Dm.text("<h1>Forensic Record - (FR-[])</h1><hr>", frNum));
 
         foreach (datum_detective_scanner_log log_entry in Dm.each<datum_detective_scanner_log>(log_data))

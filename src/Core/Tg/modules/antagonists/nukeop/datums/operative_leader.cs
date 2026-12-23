@@ -27,7 +27,7 @@ public partial class datum_antagonist_nukeop_leader : datum_antagonist_nukeop
         base.memorize_code();
         var nuke_code_paper = Dm.@new<obj_item_paper>(get_turf(owner.current));
         nuke_code_paper.add_raw_text(Dm.text("The nuclear authorization code is: <b>[]</b>", nuke_team.memorized_code));
-        nuke_code_paper.name = "nuclear bomb code";
+        nuke_code_paper.name = I18n.T(Tx.nuclear_bomb_code);
         nuke_code_paper.update_appearance();
         Waiting.NoSleep(owner.current.put_in_hands(nuke_code_paper));
     }

@@ -1631,7 +1631,7 @@ public partial class datum_reagent_consumable_ethanol_fruit_wine : datum_reagent
         if (Dm.truthy(named))
             name += "Wine";
         else
-            name = Dm.text("Mixed [] Wine", names_in_order[1]);
+            name = I18n.Kept(Tx.mixed_wine, names_in_order[1]);
 
         string alcohol_description;
         float sw__2 = boozepwr;

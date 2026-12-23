@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_action_avatar_domain_info : datum_action
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        name = "Open Domain Information";
+        name = I18n.T(Tx.open_domain_information);
     }
 
     // tg: code/modules/bitrunning/abilities.dm:34

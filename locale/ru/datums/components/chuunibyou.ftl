@@ -26,3 +26,11 @@ i-cover-my-eye-with-an-eyepatch = Я закрываю глаз повязкой,
 your-chuuni-powers-are-on-cooldown-you = Ваши чуни-силы на перезарядке! Вам не удаётся исцелить!
 # machine draft
 you-feel-slightly-healed-by-your-chuuni = Вы чувствуете лёгкое исцеление от ваших силы тюнни.
+# machine draft
+chuuni = чуни-{ CASE($a1, "nom") }
+    .gen = чуни-{ CASE($a1, "gen") }
+    .dat = чуни-{ CASE($a1, "dat") }
+    .acc = чуни-{ CASE($a1, "acc") }
+    .ins = чуни-{ CASE($a1, "ins") }
+    .pre = чуни-{ CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

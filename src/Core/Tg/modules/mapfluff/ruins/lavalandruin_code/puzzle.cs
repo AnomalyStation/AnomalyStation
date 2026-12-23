@@ -259,8 +259,8 @@ public partial class obj_structure_puzzle_element : obj_structure
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:198 (the var block, hand-written with the source's var)
     public obj_structure_puzzle_element()
     {
-        name = "mysterious pillar";
-        desc = "Puzzling...";
+        name = I18n.T(Tx.mysterious_pillar);
+        desc = I18n.T(Tx.puzzling);
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         icon_state = "puzzle_pillar";
         anchored = FALSE;

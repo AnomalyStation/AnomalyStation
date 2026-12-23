@@ -7,25 +7,34 @@ a-candy-corn-was-just-taken-you = Кэнди-корн только что взя
 # machine draft
 you-slip-a-candy-corn-from = Вы достаёте конфету-кукурузу из { CASE($a1, "gen") }.
 # machine draft
-strings = { CAPITALIZE(CASE($a1, "nom")) } струны...
+strings = { $a1 ->
+        [loosening] Ослабляем завязки...
+       *[tightening] Затягиваем завязки...
+    }
 # machine draft
 loosening = ослабление
 # machine draft
 tightening = затягивание
 # machine draft
-strings-2 = { CAPITALIZE(CASE($a1, "nom")) } струны
+strings-2 = { $a1 ->
+        [tightened] Завязки затянуты
+       *[loosened] Завязки ослаблены
+    }
 # machine draft
 tightened = затянуто
 # machine draft
 loosened = ослаблено{" "}
 # machine draft
-use-in-hand-to-the-strings = Используйте в руке, чтобы { $a1 } струны.
+use-in-hand-to-the-strings = Используйте в руке, чтобы { $a1 ->
+        [loosen] ослабить
+       *[tighten] затянуть
+    } завязки.
 # machine draft
 loosen = ослабить
 # machine draft
 tighten = затянуть
 # machine draft
-is-donning-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } надевает { CASE($a2, "acc") }! Похоже, { CAPITALIZE(CASE($a3, "nom")) } пытается стать шеф-поваром.
+is-donning-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } надевает { CASE($a2, "acc") }! Похоже на попытку стать шеф-поваром.
 # machine draft
 climbs-into-an-imaginary-oven = { CAPITALIZE(CASE($a1, "nom")) } залезает в воображаемую печь!
 # machine draft
@@ -67,46 +76,44 @@ in-a-properly-lit-room-you-can = В хорошо освещённой комна
 # machine draft
 you-attempt-to-use-your-to-examine = Вы пытаетесь использовать { CASE($a1, "acc") }, чтобы лучше осмотреть голову { CASE($a2, "gen") }... но слишком темно. Надо было вложиться в налобный фонарь.
 # machine draft
-you-attempt-to-use-your-to-examine-2 = Вы пытаетесь использовать { CASE($a1, "acc") }, чтобы лучше осмотреть голову { CASE($a2, "gen") }... но { $a3 } повёрнут{ GENDER($a3) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
+you-attempt-to-use-your-to-examine-2 = Вы пытаетесь использовать { CASE($a1, "acc") }, чтобы лучше осмотреть голову { CASE($a2, "gen") }... но { WORD($a3) } { GENDER($a3) ->
+        [plural] смотрят
+       *[other] смотрит
     } не в ту сторону.
 # machine draft
-you-examine-s-head-closer-with-your = Вы внимательнее осматриваете голову { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }, вы замечаете { $a3 } { $a4 }...
+you-examine-s-head-closer-with-your = Вы внимательнее осматриваете голову { CASE($a1, "gen") } с помощью { CASE($a2, "gen") } и замечаете...
 # machine draft
-you-cant-see-mouth = {"\u0009"}Вы не видите рот { CASE($a1, "gen") }.
+you-cant-see-mouth = {"\u0009"}Вы не видите { WORD($a1) } рот.
 # machine draft
 pill-in-mouth-and = {"\u0009"}{ $a1 } { $a1 ->
         [one] таблетка
-       *[few] таблетки
-        [many] таблеток
-    } во рту у { CASE($a2, "gen") }, а также { $a3 }.
+        [few] таблетки
+       *[many] таблеток
+    } в { WORD($a2) } рту, а также { $a3 }.
 # machine draft
 pill-in-mouth-but-oddly-no-tongue = {"\u0009"}{ $a1 } { $a1 ->
         [one] таблетка
-       *[few] таблетки
-        [many] таблеток
-    } во рту у { CASE($a2, "gen") }, но почему-то нет языка.
+        [few] таблетки
+       *[many] таблеток
+    } в { WORD($a2) } рту, но почему-то нет языка.
 # machine draft
-in-mouth-go-figure = {"\u0009"}{ CAPITALIZE(CASE($a1, "nom")) } во рту { CASE($a2, "gen") } - надо же.
+in-mouth-go-figure = {"\u0009"}{ CAPITALIZE(CASE($a1, "nom")) } в { WORD($a2) } рту — надо же.
 # machine draft
-no-tongue-in-mouth-oddly-enough = {"\u0009"}Во рту { CASE($a1, "gen") } нет языка, как ни странно.
+no-tongue-in-mouth-oddly-enough = {"\u0009"}В { WORD($a1) } рту нет языка, как ни странно.
 # machine draft
-you-cant-see-ears = {"\u0009"}Вы не видите { CASE($a1, "gen") } уши.
+you-cant-see-ears = {"\u0009"}Вы не видите { WORD($a1) } уши.
 # machine draft
-damaged-eardrums-in-ear-canals = {"\u0009"}Повреждены барабанные перепонки в { $a1 } ушных каналах.
+damaged-eardrums-in-ear-canals = {"\u0009"}Повреждённые барабанные перепонки в { WORD($a1) } ушных каналах.
 # machine draft
-a-set-of = {"\u0009"}Набор { $a1 }{ $a2 }.
+a-set-of = {"\u0009"}Комплект: { $a1 }{ $a2 }.
 # machine draft
-healthy = здоровый{" "}
+healthy = здоровые{" "}
 # machine draft
 no-eardrums-and-empty-ear-canals-how = {"\u0009"}Нет барабанных перепонок и ушные каналы пусты... как странно.
 # machine draft
-you-cant-see-eyes = {"\u0009"}Вы не видите { CASE($a1, "gen") } глаза.
+you-cant-see-eyes = {"\u0009"}Вы не видите { WORD($a1) } глаза.
 # machine draft
-a-pair-of = {"\u0009"}Пара { $a1 }{ $a2 }.
+a-pair-of = {"\u0009"}Комплект: { $a1 }{ $a2 }.
 # machine draft
 empty-eye-sockets = {"\u0009"}Пустые глазницы.
 # machine draft

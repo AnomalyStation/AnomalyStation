@@ -28,3 +28,11 @@ error = ОШИБКА:
 a-holographic-image-of-flickers-to-life = Голографическое изображение { CASE($a1, "gen") } оживает перед вашими глазами!
 # machine draft
 unable-to-project-hologram = Не удаётся спроецировать голограмму.
+# machine draft
+hologram = голограмма { $a1 }
+    .gen = голограммы { $a1 }
+    .dat = голограмме { $a1 }
+    .acc = голограмму { $a1 }
+    .ins = голограммой { $a1 }
+    .pre = голограмме { $a1 }
+    .gender = female

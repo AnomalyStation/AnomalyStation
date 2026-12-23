@@ -5,12 +5,12 @@ dances-in-the-shadows-evading = { CAPITALIZE(CASE($a1, "nom")) } танцует 
 # machine draft
 you-evade-with-the-cover-of-darkness = Вы ускользаете от { CASE($a1, "gen") } под покровом тьмы!
 # machine draft
-raises-to-mouth-and-tears-into-it = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } ко рту и вгрызается в { GENDER($a2) ->
-       *[male] него
-        [female] неё
-        [neuter] него
-        [plural] них
-    } { $a3 } зубами!
+raises-to-mouth-and-tears-into-it = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } ко рту и вгрызается зубами в { GENDER($a2) ->
+         [female] неё
+         [neuter] него
+         [plural] них
+        *[male] него
+    }!
 # machine draft
 blood-erupts-from-s-arm-as-it = Из руки { CASE($a1, "gen") } хлещет кровь, пока она преобразуется в оружие!
 # machine draft

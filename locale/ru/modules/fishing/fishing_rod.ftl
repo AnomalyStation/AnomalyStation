@@ -61,7 +61,10 @@ you-wont-catch-duds-with-this-rod = С этой удочкой вы не пой�
 # machine draft
 this-fishing-rod-can-be-used-to = Этой удочкой можно ловить рыбу в лаве.
 # machine draft
-wont-budge = { CAPITALIZE(CASE($a1, "nom")) } не поддаётся!
+wont-budge = { CAPITALIZE(WORD($a1)) } не { GENDER($a1) ->
+        [plural] поддаются
+       *[other] поддаётся
+    }!
 # machine draft
 install-a-hook-first = сначала установите крюк!
 # BandaStation: code/modules/projectiles/guns/ballistic.dm

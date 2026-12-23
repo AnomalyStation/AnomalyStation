@@ -13,13 +13,19 @@ successfully-broke-out-of = { CAPITALIZE(CASE($a1, "nom")) } успешно вы
 # machine draft
 you-successfully-break-out-of = Вы успешно вырываетесь из { CASE($a1, "gen") }!
 # machine draft
-the-speaker-is-alt-click-to-toggle = Динамик: { $a1 }. Alt-клик, чтобы переключить.
+the-speaker-is-alt-click-to-toggle = Динамик { $a1 ->
+        [enabled] включён
+       *[disabled] выключен
+    }. Alt-клик, чтобы переключить.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 enabled = включено
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 disabled = выключено
 # machine draft
-you-turn-the-speaker-function = Вы переключаете функцию динамика { $a1 }.
+you-turn-the-speaker-function = Вы { $a1 ->
+        [on] включаете
+       *[off] выключаете
+    } функцию динамика.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm

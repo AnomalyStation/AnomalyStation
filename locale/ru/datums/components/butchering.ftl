@@ -2,14 +2,14 @@
 s-skin-is-still-intact = Кожа { CASE($a1, "gen") } всё ещё цела!
 # machine draft
 s-bones-are-still-intact = Кости { CASE($a1, "gen") } всё ещё целы!
-# BandaStation: code/modules/mob/living/living_defense.dm
-s = атаку { CAPITALIZE(CASE($a1, "acc")) }
+# machine draft
+s = { CASE($a2, "acc") } { CASE($a1, "gen") }
 # machine draft
 begins-to-gut = { CAPITALIZE(CASE($a1, "nom")) } начинает потрошить { CASE($a2, "acc") }!
 # machine draft
 you-begin-to-gut = Вы начинаете потрошить { CASE($a1, "acc") }...
 # machine draft
-begins-to-gut-your = { CAPITALIZE(CASE($a1, "nom")) } начинает потрошить ваш { CASE($a2, "acc") }!
+begins-to-gut-your = { CAPITALIZE(CASE($a1, "nom")) } начинает потрошить вам { CASE($a2, "acc") }!
 # machine draft
 there-is-nothing-left-inside = В { CASE($a1, "pre") } ничего не осталось!
 # machine draft
@@ -19,13 +19,13 @@ begins-to-cut-apart = { CAPITALIZE(CASE($a1, "nom")) } начинает разр
 # machine draft
 you-begin-to-cut-apart = Вы начинаете разрезать { CASE($a1, "acc") }...
 # machine draft
-begins-to-cut-your-apart = { CAPITALIZE(CASE($a1, "nom")) } начинает разрезать ваш { CASE($a2, "acc") } на части!
+begins-to-cut-your-apart = { CAPITALIZE(CASE($a1, "nom")) } начинает разрезать вам { CASE($a2, "acc") } на части!
 # machine draft
 butchers = { CAPITALIZE(CASE($a1, "nom")) } разделывает { CASE($a2, "acc") }!
 # machine draft
 you-butcher = Вы разделываете { CASE($a1, "acc") }.
 # machine draft
-hacks-the-meat-off-your = { CAPITALIZE(CASE($a1, "nom")) } срубает мясо с вашего { CASE($a2, "gen") }!
+hacks-the-meat-off-your = { CAPITALIZE(CASE($a1, "nom")) } срубает у вас мясо с { CASE($a2, "gen") }!
 # BandaStation: code/datums/wounds/_wounds.dm
 youre-already-interacting-with = Вы уже взаимодействуете с { CASE($a1, "ins") }!
 # machine draft

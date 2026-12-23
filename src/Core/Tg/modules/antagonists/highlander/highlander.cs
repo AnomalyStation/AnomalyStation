@@ -96,8 +96,8 @@ public partial class datum_antagonist_highlander
         await H.put_in_hands(sword);
 
         var antiwelder = Dm.@new<obj_item_bloodcrawl>(H);
-        antiwelder.name = "compulsion of honor";
-        antiwelder.desc = "You are unable to hold anything in this hand until you're the last one left!";
+        antiwelder.name = I18n.T(Tx.compulsion_of_honor);
+        antiwelder.desc = I18n.T(Tx.you_are_unable_to_hold_anything_in);
         antiwelder.icon_state = "bloodhand_right";
         await H.put_in_hands(antiwelder);
     }

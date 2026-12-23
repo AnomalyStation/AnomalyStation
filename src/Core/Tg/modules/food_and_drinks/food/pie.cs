@@ -84,8 +84,8 @@ public partial class obj_item_food_pie_plump_pie : obj_item_food_pie
         bool fey = prob(10);
         if (fey)
         {
-            name = "exceptional plump pie";
-            desc = "Microwave is taken by a fey mood! It has cooked an exceptional plump pie!";
+            name = I18n.T(Tx.exceptional_plump_pie);
+            desc = I18n.T(Tx.microwave_is_taken_by_a_fey_mood);
             food_reagents = Dm.list(
                 Dm.kv(typeof(datum_reagent_consumable_nutriment), 11),
                 Dm.kv(typeof(datum_reagent_medicine_omnizine), 5),

@@ -22,3 +22,7 @@ you-add-to-the-assembly = You add { $a1 } to the { $a2 } assembly.
 you-prime-activating-its-proximity-senso = You prime { $a1 }, activating its proximity sensor.
 you-prime = You prime { $a1 }! { $a2 }!
 you-set-the-time-release-to-units = You set the time release to { $a1 } units per detonation.
+casing = { $a1 } casing
+unsecured = unsecured { $a1 }
+a-do-it-yourself = A do it yourself { $a1 }! { $a2 }
+an-unsecured-assembly = An unsecured { $a1 } assembly.

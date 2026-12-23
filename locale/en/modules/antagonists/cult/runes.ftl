@@ -66,3 +66,5 @@ the-fades-away-as-is-destroyed = The { $a1 } fades away as { $a2 } is destroyed!
 name-effects-required-acolytes = <b>Name:</b> { $a1 }{"\u000A"}<b>Effects:</b> { $a2 }{"\u000A"}<b>Required Acolytes:</b> { $a3 }
 keyword = <b>Keyword:</b> { $a1 }
 sacrifices-unrewarded = <b>Sacrifices unrewarded:</b> { $a1 }
+converted = converted { $a1 }
+dark-spirit-of = Dark Spirit of { $a1 }

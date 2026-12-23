@@ -35,7 +35,7 @@ is-currently-liquid-its-value-is-based = { CAPITALIZE(CASE($a1, "nom")) } сей
         [plural] ие
     }! Его стоимость зависит от рыночной цены.
 # machine draft
-s-value-is-still-before-its-value = Стоимость { CASE($a1, "gen") } всё ещё { $a2 }. { $a3 } до того, как стоимость станет жидкой!
+s-value-is-still-before-its-value = Стоимость { CASE($a1, "gen") } пока <b>зафиксирована</b>. <b>Продайте это</b>, чтобы превратить стоимость в деньги!
 # machine draft
 locked-in = заперт внутри
 # machine draft

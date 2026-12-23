@@ -83,8 +83,8 @@ public partial class obj_item_card_id : obj_item_card
     // hand-written too (types-converter.md 3, "Hand"; the conformance test compares them with tg's).
     public obj_item_card_id()
     {
-        name = "retro identification card";
-        desc = "A card used to provide ID and determine access across the station.";
+        name = I18n.T(Tx.retro_identification_card);
+        desc = I18n.T(Tx.a_card_used_to_provide_id_and);
         icon_state = "card_grey";
         worn_icon_state = "nothing";
         slot_flags = ITEM_SLOT_ID;
@@ -1210,9 +1210,9 @@ public partial class obj_item_card_id : obj_item_card
         if (Dm.truthy(registered_name))
         {
             if (Dm.truthy(trim) && Dm.truthy(Dm.bitand(honorific_position, Dm.bitnot(HONORIFIC_POSITION_NONE))))
-                name_string = I18n.T(Tx.s_id_card, update_honorific());
+                name_string = I18n.Kept(Tx.s_id_card, update_honorific());
             else
-                name_string = I18n.T(Tx.s_id_card, registered_name);
+                name_string = I18n.Kept(Tx.s_id_card, registered_name);
         }
         else
             name_string = Dm.initial(this, (atom p) => p.name);
@@ -1224,15 +1224,15 @@ public partial class obj_item_card_id : obj_item_card
             if (Dm.truthy(assignment))
             {
                 object intern_alt_name = (trim as datum_id_trim)?.intern_alt_name;
-                assignment_string = Dm.truthy(intern_alt_name) ? intern_alt_name : I18n.T(Tx.intern, assignment);
+                assignment_string = Dm.truthy(intern_alt_name) ? intern_alt_name : I18n.Kept(Tx.intern, assignment);
             }
             else
-                assignment_string = I18n.T(Tx.intern_2);
+                assignment_string = I18n.Kept(Tx.intern_2);
         }
         else
             assignment_string = assignment;
 
-        name = I18n.T(Tx.text, name_string, assignment_string);
+        name = I18n.Kept(Tx.text, name_string, assignment_string);
 
         if (ishuman(loc))
         {
@@ -1301,8 +1301,8 @@ public partial class obj_item_card_id_departmental_budget : obj_item_card_id
         if (department_account != null)
         {
             set_account(department_account);
-            name = I18n.T(Tx.departmental_card, department_name);
-            desc = I18n.T(Tx.provides_access_to_the, department_name);
+            name = I18n.Kept(Tx.departmental_card, department_name);
+            desc = I18n.Kept(Tx.provides_access_to_the, department_name);
         }
         if (SSeconomy != null)
             Dm.append(ref SSeconomy.dep_cards, this);
@@ -1488,7 +1488,7 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
     {
         if (Dm.truthy(inherent_assigned_name) && Dm.eq(registered_name, inherent_assigned_name))
         {
-            name = I18n.T(Tx.text_3, Dm.initial(this, (atom p) => p.name), (!Dm.truthy(assignment) || Dm.eq(assignment, inherent_assigned_name)) ? "" : I18n.T(Tx.text_4, assignment));
+            name = I18n.Kept(Tx.text_3, Dm.initial(this, (atom p) => p.name), (!Dm.truthy(assignment) || Dm.eq(assignment, inherent_assigned_name)) ? "" : I18n.Kept(Tx.text_4, assignment));
             return;
         }
 
@@ -1779,9 +1779,9 @@ public partial class obj_item_card_id_advanced_plainclothes : obj_item_card_id_a
             base.update_label();
             return;
         }
-        object name_string = Dm.truthy(registered_name) ? I18n.T(Tx.s_id_card, registered_name) : Dm.initial(this, (obj_item_card_id_advanced_plainclothes p) => p.name);
+        object name_string = Dm.truthy(registered_name) ? I18n.Kept(Tx.s_id_card, registered_name) : Dm.initial(this, (obj_item_card_id_advanced_plainclothes p) => p.name);
         datum_id_trim fake = SSid_access.trim_singletons_by_path[alt_trim] as datum_id_trim;
-        name = Dm.text("[] ([])", name_string, fake.assignment);
+        name = I18n.Kept(Tx.text, name_string, fake.assignment);
     }
 }
 
@@ -2289,7 +2289,7 @@ public partial class obj_item_card_cardboard : obj_item_card
             name = Dm.initial(typeof(obj_item_card_cardboard), (obj_item_card_cardboard c) => c.name);
             return dot;
         }
-        name = I18n.T(Tx.s_id_card_2, scribbled_name, scribbled_assignment);
+        name = I18n.Kept(Tx.s_id_card_2, scribbled_name, scribbled_assignment);
         return dot;
     }
 

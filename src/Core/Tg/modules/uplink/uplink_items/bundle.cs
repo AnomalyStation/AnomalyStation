@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_items_bundle;
 
 namespace Anomaly.Core.Tg;
 
@@ -147,8 +148,8 @@ public partial class datum_uplink_item_bundles_tc_surplus : datum_uplink_item_bu
             custom_entry.base_cost = 0;
             custom_entry.spent_cost = 0;
             custom_entry.amount_purchased = 1;
-            custom_entry.name = Dm.text("Surplus Item: []", format_text(loot.name));
-            custom_entry.desc = "Obtained via surplus crate.";
+            custom_entry.name = I18n.Kept(Tx.surplus_item, format_text(loot.name));
+            custom_entry.desc = I18n.T(Tx.obtained_via_surplus_crate);
             entries[loot.type] = custom_entry;
         }
 

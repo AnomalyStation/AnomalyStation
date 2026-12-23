@@ -1,27 +1,12 @@
 # machine draft
-raises-up-to-eyes-and-activates-it-2 = { CAPITALIZE(CASE($a1, "nom")) } поднимает { CASE($a2, "acc") } к глазам { CASE($a3, "gen") } и включает... но { $a4 } слеп{ GENDER($a4) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
+raises-up-to-eyes-and-activates-it-2 = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к глазам и включает... но { WORD($a4) } слеп{ GENDER($a4) ->
+         [female] {"а"}
+         [neuter] {"о"}
+         [plural] {"ы"}
+        *[male] {""}
     }!
 # machine draft
-raises-up-to-eyes-and-activates-it-3 = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } глазам и активирует его! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+raises-up-to-eyes-and-activates-it-3 = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к своим глазам и активирует! Похоже на попытку самоубийства!
 # machine draft
 burns-out = { CAPITALIZE(CASE($a1, "nom")) } перегорает!
 # machine draft

@@ -78,8 +78,8 @@ public partial class obj_item_book_granter_martial_carp : obj_item_book_granter_
         object dot = base.update_appearance(updates);
         if (uses <= 0)
         {
-            name = "empty scroll";
-            desc = "It's completely blank.";
+            name = I18n.T(Tx.empty_scroll);
+            desc = I18n.T(Tx.its_completely_blank);
             icon_state = "blankscroll";
         }
         else

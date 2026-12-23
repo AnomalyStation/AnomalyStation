@@ -3,7 +3,10 @@ wrench-the-beacon-first = сначала открутите маяк гаечн�
 # machine draft
 the-access-control-is-fried = контроль доступа сгорел!
 # machine draft
-beacon = маяк { CASE($a1, "gen") }
+beacon = маяк { $a1 ->
+        [locked] заблокирован
+       *[unlocked] разблокирован
+    }
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 locked = заблокирован
 # BandaStation: code/modules/power/apc/apc_tool_act.dm

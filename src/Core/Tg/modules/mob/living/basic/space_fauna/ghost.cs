@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_ghost;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,9 +66,9 @@ public partial class mob_living_basic_ghost : mob_living_basic
         if (Dm.truthy(random_identity))
         {
             if (rand(0, 1) == 0)
-                name = Dm.text("ghost of [] []", pick(GLOB.first_names_male), pick(GLOB.last_names));
+                name = I18n.Kept(Tx.ghost_of, pick(GLOB.first_names_male), pick(GLOB.last_names));
             else
-                name = Dm.text("ghost of [] []", pick(GLOB.first_names_female), pick(GLOB.last_names));
+                name = I18n.Kept(Tx.ghost_of, pick(GLOB.first_names_female), pick(GLOB.last_names));
         }
     }
 }

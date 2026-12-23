@@ -5,7 +5,7 @@ hunts-down-and-eats = { CAPITALIZE(CASE($a1, "nom")) } выслеживает и
 # machine draft
 twitches-its-alive = { CAPITALIZE(CASE($a1, "nom")) } дёргается. Оно живое!
 # machine draft
-violently = { CAPITALIZE(CASE($a1, "nom")) } яростно { $a2 } { $a3 }
+violently = { CAPITALIZE(CASE($a1, "nom")) } яростно { WORD($a2) } { CASE($a3, "acc") }
 # machine draft
 seems-to-freak-out-for-a-moment = { CAPITALIZE(CASE($a1, "nom")) }, кажется, на мгновение сходит с ума, а затем перестаёт двигаться...
 # machine draft

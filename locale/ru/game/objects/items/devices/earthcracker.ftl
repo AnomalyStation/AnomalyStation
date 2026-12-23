@@ -15,11 +15,11 @@ activate-device = Активировать устройство
 # machine draft
 disassemble-device = Разобрать устройство
 # machine draft
-this-device-is-toast-you-could-disassemb = Это устройство поджарено. Вы можете разобрать остатки с помощью { CASE($a1, "gen") }.
+this-device-is-toast-you-could-disassemb = Это устройство сгорело. Остатки можно разобрать, нужен инструмент: { $a1 }.
 # machine draft
 wrench = Гаечный ключ
 # machine draft
-this-device-can-be-unanchored-using-a = Это устройство можно открепить с помощью { CASE($a1, "gen") }.
+this-device-can-be-unanchored-using-a = Это устройство можно открепить, нужен инструмент: { $a1 }.
 # machine draft
 cant-deploy-here = здесь не развернуть
 # machine draft

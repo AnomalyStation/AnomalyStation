@@ -15,9 +15,9 @@ hot = горячий
 # machine draft
 furiously-hot = бешено горячий
 # machine draft
-it-feels = На ощупь { $a1 }.
+it-feels = На ощупь: { $a1 }.
 # machine draft
-there-is-some-kind-of-device-to = К баллону { $a1 } присоединено какое-то устройство!
+there-is-some-kind-of-device-to = К баллону <b>присоединено</b> какое-то устройство!
 # machine draft
 rigged = подстроено
 # machine draft

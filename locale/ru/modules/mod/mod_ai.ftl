@@ -37,7 +37,7 @@ transferred-to-a-mod-unit = перенесено в МОД-юнит
 # machine draft
 transferred-to-a-card = перенесено на карту
 # machine draft
-you-see-stored-inside = Вы видите, что внутри хранится { CASE($a1, "nom") }.
+you-see-stored-inside = Внутри вы видите: { $a1 }.
 # machine draft
 no-ai = нет ИИ
 # machine draft

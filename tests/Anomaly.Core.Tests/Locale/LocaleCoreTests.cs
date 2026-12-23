@@ -31,6 +31,39 @@ public class LocaleCoreTests
         finally { System.IO.Directory.Delete(folder, true); }
     }
 
+    /// <summary>
+    /// A raw text is looked up as a word by CASE, GENDER and WORD only: shown bare it stays the English (or the player's own
+    /// text), and a selector goes by the English also when the text is already in the language.
+    /// </summary>
+    [Fact]
+    public void ARawText_IsAWordOnlyForTheFunctions()
+    {
+        string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "anomaly-words-" + Guid.NewGuid().ToString("N"));
+        System.IO.Directory.CreateDirectory(folder);
+        try
+        {
+            System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "words.ftl"), "she = она\n    .acc = её\n    .gender = female\n");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "said.ftl"),
+                "takes = { $a1 }, { WORD($a1) }, { CASE($a1, \"acc\") }, { GENDER($a1) }, { $a1 ->\n    [open] открыто\n    [She] вот она\n   *[other] иначе\n }\n"
+                + "open = раскрыт\n    .acc = раскрытый\n");
+            var fluent = new FluentMessages(folder, "ru", null, english => english == "she" ? ("words", "she") : null);
+            string Takes(LocaleArg arg) => fluent.Render("said", "takes", new[] { arg });
+
+            Assert.Equal("she, она, её, female, иначе", Takes(new LocaleArg("she") { Raw = true }));
+            Assert.Equal("She, Она, Её, female, вот она", Takes(new LocaleArg("She") { Raw = true }));
+            Assert.Equal("SHE, SHE, SHE, other, иначе", Takes(new LocaleArg("SHE") { Raw = true }));
+            Assert.Equal("open, open, open, plural, открыто", Takes(new LocaleArg("open", gender: "plural") { Raw = true }));
+            Assert.Equal(", , , other, иначе", Takes(new LocaleArg("") { Raw = true }));
+            // a name is not a word
+            Assert.Equal("she, she, she, male, иначе", Takes(new LocaleArg("she", gender: "male")));
+            // a text already in the language: by its English, or by the forms of its own entry
+            Assert.Equal("зк, она, её, female, иначе", Takes(new LocaleArg("зк") { Raw = true, English = "she" }));
+            Assert.Equal("раскрыт, раскрыт, раскрытый, other, открыто", Takes(new LocaleArg("раскрыт") { Raw = true, English = "open", Entry = ("said", "open") }));
+            Assert.Empty(fluent.Problems);
+        }
+        finally { System.IO.Directory.Delete(folder, true); }
+    }
+
     [Fact]
     public void Language_LoadsFromAFolder()
     {
@@ -155,6 +188,65 @@ public class I18nRecordTests
             Anomaly.Core.DmShim.I18n.SetRecording(other, true);
             Assert.Null(Anomaly.Core.DmShim.I18n.Find("Zw has 3 zw-things and is zw-fine."));
         }
+    }
+}
+
+/// <summary>A name that code gave a thing keeps its record for as long as the thing has it, whoever listens meanwhile.</summary>
+public class KeptNameTests
+{
+    [Fact]
+    public void ANameMadeByCodeKeepsItsRecordAndAPlayersTextHasNone()
+    {
+        var world = new Anomaly.Core.Kernel.World(116);
+        using (world.Enter())
+        {
+            var told = new Anomaly.Core.DmShim.TextKey("test/told", "zw-told: []", null);
+            var frozen = new Anomaly.Core.DmShim.TextKey("test/frozen", "\\improper zw-frozen []", null);
+            Anomaly.Core.DmShim.I18n.Arg Told(object thing)
+                => Assert.Single(Anomaly.Core.DmShim.I18n.Find(Anomaly.Core.DmShim.I18n.T(told, thing)).Args);
+
+            // made while nobody asks for records, from the name another thing's type gives
+            var screwdriver = new Anomaly.Core.Tg.obj_item_screwdriver();
+            screwdriver.name = Anomaly.Core.DmShim.I18n.Kept(frozen, screwdriver.name);
+            Anomaly.Core.DmShim.I18n.SetRecording(world, true);
+            for (int i = 0; i < 10000; i++) Anomaly.Core.DmShim.I18n.T(told, i); // more than the texts made lately are kept
+            GC.Collect();
+
+            foreach (object given in new object[] { screwdriver, screwdriver.name })
+            {
+                Anomaly.Core.DmShim.I18n.Arg name = Told(given);
+                Assert.Equal((Anomaly.Core.DmShim.I18n.ArgKind.Nested, "zw-frozen screwdriver"), (name.Kind, name.Text)); // without \improper's mark
+                Assert.Same(frozen, name.Nested.Key);
+                Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver, Assert.Single(name.Nested.Args).Nested.Key);
+            }
+            // a line shows the name inside tags of its own: found by its value once it was put into a text
+            Assert.Same(frozen, Anomaly.Core.DmShim.I18n.Find("zw-" + "frozen " + new string("screwdriver")).Key);
+
+            // the same words written by a player: another string, so no record
+            screwdriver.name = new string("zw-frozen screwdriver");
+            Assert.Equal(Anomaly.Core.DmShim.I18n.ArgKind.Name, Told(screwdriver).Kind);
+            screwdriver.name = new string("wrench");
+            Assert.Equal((Anomaly.Core.DmShim.I18n.ArgKind.Name, null), (Told(screwdriver).Kind, Told(screwdriver).Key));
+        }
+    }
+
+    [Fact]
+    public void AnEntrysFormsTakeItsValues()
+    {
+        string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "anomaly-kept-" + Guid.NewGuid().ToString("N"));
+        System.IO.Directory.CreateDirectory(folder);
+        try
+        {
+            System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "names.ftl"), "saw = пила\n    .acc = пилу\n    .gender = female\n"
+                + "frozen = { GENDER($a1) ->\n    [female] мёрзлая\n   *[other] мёрзлый\n } { $a1 }\n    .acc = мёрзлую { CASE($a1, \"acc\") }\n    .gender = { GENDER($a1) }\n");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "said.ftl"), "takes = { CASE($a1, \"acc\") }, { CASE($a1, \"gen\") }, { $a1 }: { GENDER($a1) }\n");
+            var fluent = new FluentMessages(folder, "ru", english => english == "saw" ? ("names", "saw") : null);
+            var inner = new[] { new LocaleArg("saw") };
+            var name = new LocaleArg(fluent.Render("names", "frozen", inner)) { Raw = true, English = "frozen saw", Entry = ("names", "frozen"), EntryArgs = inner };
+            Assert.Equal("мёрзлую пилу, мёрзлая пила, мёрзлая пила: female", fluent.Render("said", "takes", new[] { name }));
+            Assert.Empty(fluent.Problems);
+        }
+        finally { System.IO.Directory.Delete(folder, true); }
     }
 }
 

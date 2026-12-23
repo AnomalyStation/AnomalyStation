@@ -9,15 +9,17 @@ target-applicable = Цель применима.
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm
 not-applicable = Цель неприменима.
 # machine draft
-bounty-target-found-x = Цель заказа{ $a1 }: найдено x{ $a2 }.{" "}
+bounty-target-found-x = { $a1 ->
+        [s] Цели заказов
+       *[other] Цель заказа
+    }: найдено x{ $a2 }.{" "}
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm
 no-applicable-target-found-aborting = Цель заказа не обнаружена. Отмена.{" "}
 # machine draft
-x-bount-completed-please-give-your-bount = x{ $a1 } { $a1 ->
-        [one] заказ
-       *[few] заказа
-        [many] заказов
-    } выполнено! Пожалуйста, передайте кубы наград в карго для скорой автоматической выплаты.{" "}
+x-bount-completed-please-give-your-bount = Выполнено заказов: { $a1 }! Пожалуйста, передайте { $a3 ->
+        [s] кубы наград
+       *[other] куб награды
+    } в карго для скорой автоматической выплаты.{" "}
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm
 activates = { CAPITALIZE(CASE($a1, "nom")) } активируется!
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm

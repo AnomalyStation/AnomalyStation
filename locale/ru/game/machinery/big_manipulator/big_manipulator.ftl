@@ -1,7 +1,13 @@
 # machine draft
-nchor = { $a1 }якорь
+nchor = { $a1 ->
+        [Una] Открепить
+       *[A] Закрепить
+    }
 # machine draft
-panel = панель { CASE($a1, "gen") }
+panel = { $a1 ->
+        [Close] Закрыть
+       *[Open] Открыть
+    } панель
 # machine draft
 is-activated = { CAPITALIZE(CASE($a1, "nom")) } активирован{ GENDER($a1) ->
        *[male] {""}

@@ -540,7 +540,7 @@ public partial class obj_item : obj
         inhand_x_dimension = Dm.initial(target_type, (obj_item p) => p.inhand_x_dimension);
         inhand_y_dimension = Dm.initial(target_type, (obj_item p) => p.inhand_y_dimension);
         name = Dm.initial(target_type, (obj_item p) => p.name);
-        desc = Dm.text("[] The colors look a little dodgy.", Dm.initial(target_type, (obj_item p) => p.desc));
+        desc = I18n.Kept(Tx.the_colors_look_a_little_dodgy, Dm.initial(target_type, (obj_item p) => p.desc));
         return target_type; //successfully "appearance copy" dyed something; returns the target type as a hacky way of extending
     }
 

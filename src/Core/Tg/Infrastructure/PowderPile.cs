@@ -133,8 +133,8 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
 {
     public obj_effect_decal_cleanable_powder_pile()
     {
-        name = "pile of powder";
-        desc = "A little heap of spilled powder.";
+        name = I18n.T(Tx.pile_of_powder);
+        desc = I18n.T(Tx.a_little_heap_of_spilled_powder);
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "concrete_dust";
         mouse_opacity = MOUSE_OPACITY_ICON;

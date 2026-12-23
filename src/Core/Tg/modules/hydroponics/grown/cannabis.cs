@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_cannabis;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_food_grown_cannabis_anti : obj_item_food_grown_can
         Waiting.NoSleep(add_atom_colour(COLOR_MATRIX_INVERT(), FIXED_COLOUR_PRIORITY));
         transform = ((matrix)Dm.@new<matrix>(transform)).Turn(180);
         if (prob(0.05f))
-            name = "evil cannabis leaf";
+            name = I18n.T(Tx.evil_cannabis_leaf);
         return dot;
     }
 }

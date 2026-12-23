@@ -383,7 +383,7 @@ public partial class datum_component_edible : datum_component
 
         if (!HAS_TRAIT(this_food, TRAIT_FOOD_DONT_INHERIT_NAME_FROM_PROCESSED) && !Dm.eq(original_atom.name, Dm.initial(original_atom, (atom p) => p.name)))
         {
-            this_food.name = Dm.text("slice of []", original_atom.name);
+            this_food.name = I18n.Kept(Tx.slice_of, original_atom.name);
             //It inherits the name of the original, which may already have a prefix
             //So we need to make sure we don't double up on prefixes
             //This is called before set_custom_materials() anyway

@@ -12,3 +12,13 @@ error-ore-silo-connection-offline = Ошибка: связь с рудным б�
 error-ore-silo-access-denied = Ошибка: доступ к рудному бункеру запрещён.
 # machine draft
 restocking-from-ore-silo-enabled = Пополнение из рудного бункера: включено.
+# machine draft
+recharging-station = станция подзарядки
+    .gen = станции подзарядки
+    .dat = станции подзарядки
+    .acc = станцию подзарядки
+    .ins = станцией подзарядки
+    .pre = станции подзарядки
+    .gender = female
+# machine draft
+this-device-recharges-energy-dependent-l = Это устройство подзаряжает зависящие от энергии формы жизни: киборгов, этереалов и носителей МОД-костюмов.

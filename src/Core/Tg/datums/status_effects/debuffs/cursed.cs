@@ -236,11 +236,11 @@ public partial class atom_movable_screen_alert_status_effect_cursed : atom_movab
         var linked_effect = attached_effect as datum_status_effect_slot_machine_curse;
         float? curses = linked_effect?.curse_count;
         if (curses == 2)
-            desc = "Your greed is catching up to you...";
+            desc = I18n.T(Tx.your_greed_is_catching_up_to_you);
         else if (curses == 3)
-            desc = "You really don't feel good right now... But why stop now?";
+            desc = I18n.T(Tx.you_really_dont_feel_good_right_now);
         else if (curses >= 4)
-            desc = "Real winners quit before they reach the ultimate prize.";
+            desc = I18n.T(Tx.real_winners_quit_before_they_reach_the);
         return dot;
     }
 }

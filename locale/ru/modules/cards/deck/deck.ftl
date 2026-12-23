@@ -34,7 +34,10 @@ is-stacked-too-high = { CAPITALIZE(CASE($a1, "nom")) } сложен{ GENDER($a1)
         [plural] ы
     } слишком высоко!
 # machine draft
-puts-in-deck = кладёт { CASE($a1, "acc") } в колоду
+puts-in-deck = кладёт { $a1 ->
+        [card] карту
+       *[cards] карты
+    } в колоду
 # machine draft
 is-forced-to-play-52-card-pickup = { CAPITALIZE(CASE($a1, "nom")) } вынужден{ GENDER($a1) ->
        *[male] {""}

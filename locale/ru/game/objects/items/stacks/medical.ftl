@@ -1,5 +1,10 @@
 # machine draft
-text = { $a1 } { $a2 }...
+text = { $a1 ->
+        [wrapping] Перевязываем { CASE($a2, "acc") }
+        [taping] Заклеиваем { CASE($a2, "acc") }
+        [suturing] Зашиваем { CASE($a2, "acc") }
+       *[applying] Накладываем на { CASE($a2, "acc") }
+    }...
 # BandaStation: code/game/objects/items/stacks/medical.dm
 starts-to-apply-on-self = { $a1 } начинает применять { CASE($a2, "acc") } на себя...
 # BandaStation: code/game/objects/items/stacks/medical.dm
@@ -15,23 +20,33 @@ you-apply-on = Вы применяете { CASE($a1, "acc") } на { CASE($a2, "
 # BandaStation: code/game/objects/items/stacks/medical.dm
 all-used-up = всё истрачено!
 # machine draft
-treated = обработано { $a1 }
+treated = обработано: { CASE($a1, "nom") }
 # BandaStation: code/game/objects/items/stacks/medical.dm
 fully-treated = полностью обработано
 # BandaStation: code/game/objects/items/stacks/medical.dm
 assessing-injury = оценка травмы...
-# BandaStation: code/game/objects/items/stacks/medical.dm
-dead = мёртв!
+# machine draft
+dead = { GENDER($a1) ->
+        [female] мертва
+        [neuter] мертво
+        [plural] мертвы
+       *[male] мёртв
+    }!
 # machine draft
 no = нет { CASE($a1, "gen") }!
-# BandaStation: code/game/objects/items/stacks/medical.dm
-is-not-organic = { $a1 } не органическая!
-# BandaStation: code/game/objects/items/stacks/medical.dm
-is-not-bleeding-or-bruised = { $a1 } не кровоточит или не повреждена!
-# BandaStation: code/game/objects/items/stacks/medical.dm
-is-fully-treated-give-it-time = { $a1 } полностью обработана - дайте время!
-# BandaStation: code/game/objects/items/stacks/medical.dm
-is-not-hurt = { $a1 } не повреждена!
+# machine draft
+is-not-organic = { CAPITALIZE(CASE($a1, "nom")) } не органическ{ GENDER($a1) ->
+        [female] ая
+        [neuter] ое
+        [plural] ие
+       *[male] ий
+    }!
+# machine draft
+is-not-bleeding-or-bruised = { CAPITALIZE(CASE($a1, "nom")) }: нет ни кровотечения, ни ушибов!
+# machine draft
+is-fully-treated-give-it-time = { CAPITALIZE(CASE($a1, "nom")) }: всё обработано, дайте время!
+# machine draft
+is-not-hurt = { CAPITALIZE(CASE($a1, "nom")) }: повреждений нет!
 # machine draft
 cant-heal-with = нельзя лечить { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }!
 # machine draft
@@ -40,10 +55,10 @@ cant-heal-with-2 = нельзя лечить с помощью { CASE($a1, "gen"
 no-organic-tissue = нет органических тканей!
 # BandaStation: code/game/objects/items/stacks/medical.dm
 not-hurt = нет повреждений!
-# BandaStation: code/game/objects/items/stacks/medical.dm
-applies-on-s = { $a1 } применяет { CASE($a2, "acc") } на { $a4 } у { CASE($a3, "gen") }.
-# BandaStation: code/game/objects/items/stacks/medical.dm
-you-apply-on-s = Вы применяете { CASE($a1, "acc") } на { $a3 } у { CASE($a2, "gen") }.
+# machine draft
+applies-on-s = { CAPITALIZE(CASE($a1, "nom")) } применяет { CASE($a2, "acc") } на { CASE($a4, "acc") } у { CASE($a3, "gen") }.
+# machine draft
+you-apply-on-s = Вы применяете { CASE($a1, "acc") } на { CASE($a3, "acc") } у { CASE($a2, "gen") }.
 # machine draft
 cant-gauze = нельзя наложить марлю!
 # machine draft
@@ -53,15 +68,21 @@ already-bandaged = уже перевязано!
 # machine draft
 bandage-is-clean = повязка чистая!
 # machine draft
-begins-expertly-wrapping-the-wounds-on-s = { CAPITALIZE(CASE($a1, "nom")) } умело начинает перевязывать раны на { CASE($a3, "pre") } { CASE($a2, "gen") } с помощью { CASE($a4, "gen") }...
+begins-expertly-wrapping-the-wounds-on-s = { CAPITALIZE(CASE($a1, "nom")) } умело начинает перевязывать раны { $a2 ->
+        [his] у себя на { CASE($a3, "pre") }
+        [her] у себя на { CASE($a3, "pre") }
+        [its] у себя на { CASE($a3, "pre") }
+        [their] у себя на { CASE($a3, "pre") }
+       *[other] на { CASE($a3, "pre") } у { CASE($a2, "gen") }
+    } с помощью { CASE($a4, "gen") }...
 # machine draft
 you-begin-quickly-wrapping-the-wounds-on = Вы начинаете быстро перевязывать раны на { CASE($a1, "pre") } с помощью { CASE($a2, "gen") }, следуя голографическим подсказкам...
 # machine draft
 you-begin-quickly-wrapping-the-wounds-on-2 = Вы начинаете быстро перевязывать раны на { CASE($a2, "pre") } { CASE($a1, "gen") } с помощью { CASE($a3, "gen") }, следуя голографическим подсказкам...
 # machine draft
-begins-wrapping-the-wounds-on-with = { CAPITALIZE(CASE($a1, "nom")) } начинает перевязывать раны на { CASE($a3, "pre") } { CASE($a2, "gen") } с помощью { CASE($a4, "gen") }...
+begins-wrapping-the-wounds-on-with = { CAPITALIZE(CASE($a1, "nom")) } начинает перевязывать себе раны на { CASE($a3, "pre") } с помощью { CASE($a4, "gen") }...
 # machine draft
-you-begin-wrapping-the-wounds-on-your = Вы начинаете перевязывать раны на вашем { CASE($a1, "pre") } с помощью { CASE($a2, "gen") }...
+you-begin-wrapping-the-wounds-on-your = Вы начинаете перевязывать себе раны на { CASE($a1, "pre") } с помощью { CASE($a2, "gen") }...
 # machine draft
 begins-wrapping-the-wounds-on-s-with = { CAPITALIZE(CASE($a1, "nom")) } начинает перевязывать раны на { CASE($a3, "pre") } { CASE($a2, "gen") } с помощью { CASE($a4, "gen") }...
 # machine draft
@@ -73,15 +94,21 @@ you-begin-to-wrap-your-with = Вы начинаете обматывать { CAS
 # machine draft
 you-begin-to-wrap-s-with = Вы начинаете обматывать { CASE($a2, "acc") } { CASE($a1, "gen") } с помощью { CASE($a3, "gen") }...
 # machine draft
-wrapped = завёрнуто { $a1 }
+wrapped = перевязано: { CASE($a1, "nom") }
 # machine draft
-applies-to-s = { CAPITALIZE(CASE($a1, "nom")) } применяет { CASE($a2, "acc") } на { CASE($a3, "pre") } { CASE($a4, "pre") }.
+applies-to-s = { CAPITALIZE(CASE($a1, "nom")) } накладывает { CASE($a2, "acc") } { $a3 ->
+        [his] себе на { CASE($a4, "acc") }
+        [her] себе на { CASE($a4, "acc") }
+        [its] себе на { CASE($a4, "acc") }
+        [their] себе на { CASE($a4, "acc") }
+       *[other] на { CASE($a4, "acc") } у { CASE($a3, "gen") }
+    }.
 # machine draft
-you-bandage-the-wounds-on-your = Вы бинтуете раны на своём { CASE($a1, "pre") }.
+you-bandage-the-wounds-on-your = Вы бинтуете себе раны на { CASE($a1, "pre") }.
 # machine draft
 you-bandage-the-wounds-on-s = Вы бинтуете раны на { CASE($a2, "pre") } { CASE($a1, "gen") }.
 # machine draft
-you-wrap-your-with = Вы обматываете свой { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
+you-wrap-your-with = Вы обматываете { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
 # machine draft
 you-wrap-s-with = Вы обматываете { CASE($a2, "acc") } { CASE($a1, "gen") } с помощью { CASE($a3, "gen") }.
 # machine draft
@@ -101,21 +128,11 @@ you-hear-cutting = Вы слышите, как кто-то режет.
 # BandaStation: code/game/objects/items/stacks/medical.dm
 cuts-into-pieces-of-cloth = { CAPITALIZE(CASE($a1, "nom")) } разрезает { CASE($a2, "acc") } в куски ткани.
 # machine draft
-begins-tightening-around-neck-it-looks-l = { CAPITALIZE(CASE($a1, "nom")) } начинает затягивать { CASE($a2, "acc") } вокруг { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } шеи! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } забыл{ GENDER($a4) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] и
+begins-tightening-around-neck-it-looks-l = { CAPITALIZE(CASE($a1, "nom")) } начинает затягивать { CASE($a2, "acc") } у себя на шее! Похоже, { GENDER($a1) ->
+        [female] она забыла
+        [neuter] оно забыло
+        [plural] они забыли
+       *[male] он забыл
     }, как пользоваться медикаментами!
 # BandaStation: code/game/objects/items/stacks/medical.dm
 is-bludgeoning-self-with-it-looks-like = { $a1 } дубасит себя { CASE($a3, "ins") }! Кажется, { GENDER($a1) ->
@@ -125,7 +142,10 @@ is-bludgeoning-self-with-it-looks-like = { $a1 } дубасит себя { CASE(
         [plural] они
     } пытается совершить самоубийство!
 # machine draft
-is-squeezing-into-mouth-nt-know-that = { CAPITALIZE(CASE($a1, "nom")) } выдавливает { CASE($a2, "acc") } себе в рот { CASE($a3, "gen") }! Разве { CAPITALIZE(CASE($a4, "nom")) } не знает{ $a5 }, что это токсично?
+is-squeezing-into-mouth-nt-know-that = { CAPITALIZE(CASE($a1, "nom")) } выдавливает { CASE($a2, "acc") } себе в рот! Неужели { WORD($a5) } не зна{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    }, что эта штука токсична?
 # BandaStation: code/game/objects/items/stacks/medical.dm
 open-it-first = сначала откройте!
 # BandaStation: code/game/machinery/_machinery.dm

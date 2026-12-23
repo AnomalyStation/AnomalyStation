@@ -134,8 +134,8 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
         clothing_flags = NONE; //force animal sounds to always on.
         if (Dm.eq(flags_inv, Dm.initial(this, (obj_item_clothing_mask_animal p) => p.flags_inv)))
             flags_inv = HIDEFACIALHAIR;
-        name = I18n.T(Tx.face, animal_type);
-        desc = I18n.T(Tx.it_looks_like_a_mask_but_closer, animal_type);
+        name = I18n.Kept(Tx.face, animal_type);
+        desc = I18n.Kept(Tx.it_looks_like_a_mask_but_closer, animal_type);
         if (Dm.truthy(curse_spawn_sound))
             playsound(this, curse_spawn_sound, 50, TRUE);
         bool update_speech_mod = !Dm.truthy(modifies_speech) && Dm.truthy(LAZYLEN(animal_sounds));

@@ -617,7 +617,7 @@ public partial class obj_effect_rune_convert : obj_effect_rune
 
         var new_movable = Dm.@new(new_movable_typepath, loc) as atom_movable;
         var matrix_on_spawn = Dm.matrix(new_movable.transform);
-        new_movable.name = Dm.text("converted []", new_movable.name);
+        new_movable.name = I18n.Kept(Tx.converted, new_movable.name);
         new_movable.anchored = TRUE;
         new_movable.alpha = 0;
         new_movable.transform = (Dm.matrix(new_movable.transform)).Scale(0.01f, 0.01f);
@@ -1325,7 +1325,7 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
             ADD_TRAIT(G, TRAIT_NO_OBSERVE, CULT_TRAIT);
             var CM = Dm.@new<datum_action_innate_cult_comm_spirit>();
             var GM = Dm.@new<datum_action_innate_cult_ghostmark>();
-            G.name = Dm.text("Dark Spirit of []", G.name);
+            G.name = I18n.Kept(Tx.dark_spirit_of, G.name);
             G.color = "red";
             await CM.Grant(G);
             await GM.Grant(G);

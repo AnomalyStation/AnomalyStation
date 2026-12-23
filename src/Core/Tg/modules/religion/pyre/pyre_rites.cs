@@ -20,7 +20,7 @@ public partial class datum_religion_rites_fireproof : datum_religion_rites
     // tg: code/modules/religion/pyre/pyre_rites.dm:3
     public virtual void apply_fireproof(obj_item_clothing fireproofed = null)
     {
-        fireproofed.name = I18n.T(Tx.unmelting, fireproofed.name);
+        fireproofed.name = I18n.Kept(Tx.unmelting, fireproofed.name);
         fireproofed.max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT;
         fireproofed.heat_protection = chosen_clothing.body_parts_covered;
         Dm.combine(ref fireproofed.resistance_flags, FIRE_PROOF);

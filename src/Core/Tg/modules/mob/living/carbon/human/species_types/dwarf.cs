@@ -214,7 +214,7 @@ public partial class obj_item_organ_tongue_dwarf : obj_item_organ_tongue
 {
     public obj_item_organ_tongue_dwarf()
     {
-        name = "dwarven tongue";
+        name = I18n.T(Tx.dwarven_tongue);
         disliked_foodtypes = Dm.bitor(Dm.bitor(CLOTH, BUGS), GORE); // the human's (GROSS | RAW | CLOTH | BUGS | GORE) but raw and gross
     }
 }
@@ -263,8 +263,8 @@ public partial class obj_item_reagent_containers_cup_glass_flask_dwarf : obj_ite
 {
     public obj_item_reagent_containers_cup_glass_flask_dwarf()
     {
-        name = "pewter flask";
-        desc = "A dented pewter flask, its cap worn smooth by thumbs. Every dwarf carries one, and few let it run dry.";
+        name = I18n.T(Tx.pewter_flask);
+        desc = I18n.T(Tx.a_dented_pewter_flask_its_cap_worn);
     }
 
     protected internal override void dm_init_vars()

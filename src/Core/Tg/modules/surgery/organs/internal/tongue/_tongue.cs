@@ -21,8 +21,8 @@ public partial class obj_item_organ_tongue : obj_item_organ
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:2-11
     public obj_item_organ_tongue()
     {
-        name = "tongue";
-        desc = "A fleshy muscle mostly used for lying.";
+        name = I18n.T(Tx.tongue);
+        desc = I18n.T(Tx.a_fleshy_muscle_mostly_used_for_lying);
         icon_state = "tongue";
 
         zone = BODY_ZONE_PRECISE_MOUTH;
@@ -457,8 +457,8 @@ public partial class datum_action_cooldown_turn_to_statue : datum_action_cooldow
 
         StartCooldown();
 
-        statue.name = I18n.T(Tx.statue_of, owner.real_name);
-        statue.desc = I18n.T(Tx.statue_depicting, owner.real_name);
+        statue.name = I18n.Kept(Tx.statue_of, owner.real_name);
+        statue.desc = I18n.Kept(Tx.statue_depicting, owner.real_name);
 
         if (is_statue)
         {

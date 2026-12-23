@@ -51,6 +51,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The switch hands and drop tutorials are off for now, until they work better in first person.
 - Choose the game's language in Settings → Gameplay. Russian is the first translation: incomplete, and partly machine-drafted.
 - Game messages, object names and the interface are shown in the chosen language where it has them; names take their case forms in Russian.
+- In Russian, body parts and pronouns inside many game messages are Russian words in the right form.
 - A language is a folder of plain files (`assets/locale`), so another language can be added without changing the game.
 - Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
 - Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).

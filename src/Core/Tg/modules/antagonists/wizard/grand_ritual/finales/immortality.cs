@@ -137,7 +137,7 @@ public partial class obj_effect_spectre_of_resurrection : obj_effect
         stored_corpse = body;
         dead_mind = mind;
         await stored_corpse.forceMove(this);
-        name = I18n.T(Tx.spectre_of, stored_corpse);
+        name = I18n.Kept(Tx.spectre_of, stored_corpse);
         setup_icon(body);
         RegisterSignal(stored_corpse, COMSIG_LIVING_REVIVE, nameof(on_corpse_revived));
         RegisterSignal(stored_corpse, COMSIG_QDELETING, nameof(on_corpse_deleted));

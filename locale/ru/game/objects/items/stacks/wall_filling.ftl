@@ -11,7 +11,13 @@ fairly-decent = вполне неплохо
 # machine draft
 mediocre = посредственный
 # machine draft
-those-could-work-as-a-throwing-weapon = Это может сгодиться как метательное оружие ({ $a1 }).
+those-could-work-as-a-throwing-weapon = Это может сгодиться как { $a1 ->
+        [superb] великолепное
+        [great] отличное
+        [good] хорошее
+        [mediocre] посредственное
+       *[other] вполне неплохое
+    } метательное оружие.
 # machine draft
 you-can-not-reform-this = Это нельзя переделать!
 # machine draft

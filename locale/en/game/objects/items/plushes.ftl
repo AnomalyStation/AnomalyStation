@@ -44,3 +44,6 @@ person = person
 people = people
 a-plushie-depicting-a-creepy-mothperson = A plushie depicting a creepy mothperson. It's killed { $a1 } people! I don't think I want to hug it any more!
 you-hand-over-the-to-and-watch = You hand over the { $a1 } to { $a2 } and watch as it eats...
+jr = { $a1 } Jr
+peluche-de-singe = peluche de singe
+l-tiquette-indique-oop-eek-je-suis = L'étiquette indique: 'Oop eek! Je suis un chimpanzé!', avec 'Maintenant en TAILLE JUMBO!' sur l'autre face.

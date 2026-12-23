@@ -38,13 +38,9 @@ matter-consumption-at = {" "}- Потребление материи: <b>{ $a1 }
 # machine draft
 internal-biomass-converter-capacity-at-p = {" "}- Ёмкость встроенного преобразователя биомассы: <b>{ $a1 }</b> { $a1 ->
         [one] порция
-       *[few] порции
-        [many] порций
-    } еды, сейчас занято <b>{ $a2 }</b> { $a2 ->
-        [one] порция
-       *[few] порции
-        [many] порций
-    }.
+        [few] порции
+       *[many] порций
+    } еды, сейчас внутри: <b>{ $a2 }</b>.
 # machine draft
 biomass-spills-from-s-biomass-tank = Биомасса вытекает из бака с биомассой { CASE($a1, "gen") }!
 # machine draft

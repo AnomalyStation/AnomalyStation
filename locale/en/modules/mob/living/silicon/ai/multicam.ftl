@@ -4,3 +4,4 @@ added-new-multicamera-window = Added new multicamera window.
 this-function-is-not-available-at-this = This function is not available at this time.
 multiple-camera-viewing-mode-activated = Multiple-camera viewing mode activated.
 multiple-camera-viewing-mode-deactivated = Multiple-camera viewing mode deactivated.
+secondary-ai-eye = { $a1 } (Secondary AI Eye)

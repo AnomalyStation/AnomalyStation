@@ -15,3 +15,6 @@ short-legs = Short Legs
 dwarves-move-10-slower-and-push-off = Dwarves move 10% slower, and push off 40% slower when floating in zero gravity.
 short-of-breath = Short of Breath
 dwarves-take-35-more-suffocation-damage = Dwarves take 35% more suffocation damage, 12% more stamina damage while sober, and get hungry 20% faster.
+dwarven-tongue = dwarven tongue
+pewter-flask = pewter flask
+a-dented-pewter-flask-its-cap-worn = A dented pewter flask, its cap worn smooth by thumbs. Every dwarf carries one, and few let it run dry.

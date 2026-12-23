@@ -246,9 +246,9 @@ public partial class obj_item_reagent_containers_applicator_pill_maintenance : o
     {
         list_reagents = Dm.list(Dm.kv(get_random_reagent_id(random_reagent_flag), rand(10, 50))); //list_reagents is called before init, because init generates the reagents using list_reagents
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.text, pick(names));
+        name = I18n.Kept(Tx.text, pick(names));
         if (prob(30))
-            desc = I18n.T(Tx.text, pick(descs));
+            desc = I18n.Kept(Tx.text, pick(descs));
         return dot;
     }
 }

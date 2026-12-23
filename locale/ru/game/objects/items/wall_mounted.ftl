@@ -1,5 +1,5 @@
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>гаечным ключом</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft

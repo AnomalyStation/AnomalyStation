@@ -1,7 +1,7 @@
 # machine draft
-to-remove-loaded-item-inside = { $a1 }, чтобы вынуть загруженный внутри предмет.
+to-remove-loaded-item-inside = <b>ЛКМ</b>, чтобы вынуть загруженный предмет.
 # machine draft
-an-item-can-be-loaded-inside-via = Предмет можно загрузить внутрь с помощью { CASE($a1, "gen") }.
+an-item-can-be-loaded-inside-via = Загрузить предмет внутрь: <b>ЛКМ</b>.
 # machine draft
 is-stuck-to-your-hand-you-cannot = { CAPITALIZE(CASE($a1, "nom")) } прилип{ GENDER($a1) ->
        *[male] {""}

@@ -16,7 +16,7 @@ public partial class datum_antagonist_wizard : datum_antagonist
     public virtual void create_wiz_team()
     {
         wiz_team = Dm.@new<datum_team_wizard>(owner);
-        wiz_team.name = Dm.text("[] team", owner.current.real_name);
+        wiz_team.name = I18n.Kept(Tx.team, owner.current.real_name);
         wiz_team.master_wizard = this;
     }
 }

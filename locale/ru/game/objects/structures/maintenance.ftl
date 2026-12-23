@@ -5,7 +5,7 @@ you-reach-down-into-the-cold-water = Вы опускаете руку в хол�
 # machine draft
 as-you-poke-around-inside-you-feel = Когда вы шарите внутри { CASE($a1, "gen") }, вы нащупываете очертания чего-то, скрытого под мутной водой.</span>{"\u000A"}<span class='nicegreen'>Вы достаёте { CASE($a2, "acc") } из { CASE($a3, "gen") }.
 # machine draft
-you-feel-a-sharp-pain-as-an = Вы чувствуете резкую боль, когда невидимое существо вонзает свои { CASE($a1, "acc") } в вашу { CASE($a2, "acc") }!
+you-feel-a-sharp-pain-as-an = Вы чувствуете резкую боль, когда невидимое существо вонзает { $a1 } вам в { CASE($a2, "acc") }!
 # machine draft
 fangs = клыки
 # machine draft

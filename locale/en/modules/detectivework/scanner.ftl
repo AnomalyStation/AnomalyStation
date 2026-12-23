@@ -8,3 +8,4 @@ forensic-scanner = Forensic Scanner
 log-deleted = log deleted
 no-logs = no logs!
 printing-report = printing report...
+fr-forensic-record = FR-{ $a1 } 'Forensic Record'

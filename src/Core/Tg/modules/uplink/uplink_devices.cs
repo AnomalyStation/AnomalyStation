@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_devices;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class obj_item_uplink_old : obj_item_uplink
         object uplink_handler_override = Dm.arg(__extra, 2);
         object dot = base.Initialize(mapload, Dm.forward(__extra, owner, tc_amount, uplink_handler_override));
         datum_component_uplink hidden_uplink = GetComponent(typeof(datum_component_uplink)) as datum_component_uplink;
-        hidden_uplink.name = "dusty radio";
+        hidden_uplink.name = I18n.T(Tx.dusty_radio);
         return dot;
     }
 }

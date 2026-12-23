@@ -86,9 +86,9 @@ public partial class mob_eye_blob : mob_eye
     // tg: code/modules/antagonists/blob/overmind.dm:17  (the generated constructor, kept here: hand mode)
     public mob_eye_blob()
     {
-        name = "Blob Overmind";
+        name = I18n.T(Tx.blob_overmind);
         real_name = "Blob Overmind";
-        desc = "The overmind. It controls the blob.";
+        desc = I18n.T(Tx.the_overmind_it_controls_the_blob);
         icon = Dm.resource("icons/mob/eyemob.dmi");
         icon_state = "marker";
         mouse_opacity = 1;

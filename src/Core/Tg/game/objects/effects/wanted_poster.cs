@@ -47,8 +47,8 @@ public partial class obj_item_poster_wanted : obj_item_poster
             wanted_poster = Dm.@new<obj_structure_sign_poster_wanted>(this, person_icon, wanted_name, description, headerText, postHeaderColor, background, postName, postDesc);
 
         object dot = base.Initialize(mapload, wanted_poster);
-        name = I18n.T(Tx.text, postName, wanted_name);
-        desc = I18n.T(Tx.text_2, postDesc, wanted_name);
+        name = I18n.Kept(Tx.text, postName, wanted_name);
+        desc = I18n.Kept(Tx.text_2, postDesc, wanted_name);
         postHeaderText = (string)headerText;
         return dot;
     }
@@ -79,7 +79,7 @@ public partial class obj_structure_sign_poster_wanted : obj_structure_sign_poste
         posterHeaderColor = postHeaderColor;
         wanted_name = person_name;
 
-        name = I18n.T(Tx.text, postName, wanted_name);
+        name = I18n.Kept(Tx.text, postName, wanted_name);
         desc = (string)description;
 
         person_icon = Dm.icon(person_icon, dir: SOUTH);//copy the image so we don't mess with the one in the record.

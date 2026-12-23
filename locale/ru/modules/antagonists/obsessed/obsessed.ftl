@@ -18,7 +18,7 @@ the-was-successful = <span class='greentext big'>{ $a1 } был успешен!<
 # BandaStation: code/modules/antagonists/_common/antag_datum.dm
 the-has-failed = <span class='redtext big'>{ $a1 } провалился!</span>
 # machine draft
-murder-the = Убейте { CASE($a1, "acc") }, { CASE($a2, "acc") }.
+murder-the = Убейте { CASE($a1, "acc") } ({ WORD($a2) }).
 # machine draft
 free-objective = Свободная цель
 # BandaStation: code/modules/antagonists/obsessed/obsessed.dm

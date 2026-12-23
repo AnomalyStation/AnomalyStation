@@ -94,7 +94,7 @@ public partial class datum_communciations_controller : datum
                 if (Dm.truthy(print)) // tg: :67-72 (gaps S3: the printed copy)
                 {
                     obj_item_paper printed_paper = Dm.@new<obj_item_paper>(C.loc);
-                    printed_paper.name = I18n.T(Tx.paper, sending.title);
+                    printed_paper.name = I18n.Kept(Tx.paper, sending.title);
                     printed_paper.add_raw_text(Dm.text("</center>[]", sending.content), advanced_html: contains_advanced_html);
                     printed_paper.color = "#deebff";
                     printed_paper.update_appearance();

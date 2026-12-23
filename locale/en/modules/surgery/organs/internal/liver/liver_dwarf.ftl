@@ -1,1 +1,3 @@
 the-ale-takes-you-down-to-sleep = The ale takes you down to sleep with your ancestors...
+dwarven-liver = dwarven liver
+a-heavy-dark-liver-tough-as-old = A heavy, dark liver, tough as old leather. It has seen a great deal of ale.

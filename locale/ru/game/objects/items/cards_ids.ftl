@@ -150,14 +150,26 @@ if-you-lose-this-id-card-you = Если вы потеряете ID-карту, �
 there-is-no-registered-account-linked-to = Нет привязанного аккаунта к этой ID-карте. Alt-ЛКМ, чтобы добавить аккаунт.
 # BandaStation: code/game/objects/items/cards_ids.dm
 is-something-wrong-youre-sweating = Что-то не так? { $a1 }... ты потеешь.
-# BandaStation: code/game/objects/items/cards_ids.dm
+# machine draft
 s-id-card = ID-карта «{ $a1 }»
-# BandaStation: code/game/objects/items/cards_ids.dm
-intern = Стажёр { $a1 }
+    .gen = ID-карты «{ $a1 }»
+    .dat = ID-карте «{ $a1 }»
+    .acc = ID-карту «{ $a1 }»
+    .ins = ID-картой «{ $a1 }»
+    .pre = ID-карте «{ $a1 }»
+    .gender = female
+# machine draft
+intern = Стажёр { WORD($a1) }
 # BandaStation: code/game/objects/items/cards_ids.dm
 intern-2 = Стажёр
 # machine draft
-text = { $a1 } ({ $a2 })
+text = { $a1 } ({ WORD($a2) })
+    .gen = { CASE($a1, "gen") } ({ WORD($a2) })
+    .dat = { CASE($a1, "dat") } ({ WORD($a2) })
+    .acc = { CASE($a1, "acc") } ({ WORD($a2) })
+    .ins = { CASE($a1, "ins") } ({ WORD($a2) })
+    .pre = { CASE($a1, "pre") } ({ WORD($a2) })
+    .gender = { GENDER($a1) }
 # machine draft
 text-2 = { $a1 } { $a2 }
 # machine draft
@@ -173,7 +185,7 @@ recolor-id = Перекрасить ID
 # BandaStation: code/game/objects/items/cards_ids.dm
 take-the-cap-off-first = сначала снимите колпачок!
 # machine draft
-text-4 = {" "}({ $a1 })
+text-4 = {" "}({ WORD($a1) })
 # BandaStation: code/game/objects/items/cards_ids.dm
 only-authorized-representatives-of-nanot = Только уполномоченные представители Нанотрейзен могут пользоваться этой картой.
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -197,11 +209,14 @@ the-digital-timer-on-the-card-has = На цифровом таймере кар�
 # BandaStation: code/game/objects/items/cards_ids.dm
 the-digital-timer-on-the-card-has-2 = На цифровом таймере карты осталось { $a1 }. Не совершай преступление, если не можешь отбыть срок.
 # machine draft
-a-security-id-on-the-card-to = { $a1 } ID службы безопасности на карте, чтобы { $a2 } время срока для общей камеры.
+a-security-id-on-the-card-to = { $a1 } ID-картой службы безопасности по этой карте, чтобы { $a2 ->
+        [re] заново задать
+       *[other] задать
+    } срок заключения.
 # machine draft
 swipe = Провести
 # machine draft
-remember-to-the-card-on-a-genpop = Не забудьте { CASE($a1, "acc") } карту на шкафчике общего заключения, чтобы связать её.
+remember-to-the-card-on-a-genpop = Не забудьте { $a1 } картой по шкафчику общего блока, чтобы привязать её.
 # BandaStation: code/game/objects/items/cards_ids.dm
 swipe-2 = провести
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -255,7 +270,7 @@ shows-you-2 = { $a1 } показывает: { $a2 } { $a3 }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 you-show-2 = Вы показываете { $a1 }.
 # machine draft
-s-id-card-2 = ID-карта { CASE($a1, "gen") } ({ $a2 })
+s-id-card-2 = ID-карта { $a1 } ({ WORD($a2) })
 # BandaStation: code/game/objects/items/cards_ids.dm
 you-could-use-a-pen-or-crayon = Вы можете использовать ручку или карандаш, чтобы подделать имя, должность и оформление.
 # BandaStation: code/game/objects/items/cards_ids.dm

@@ -14,3 +14,13 @@ need-more-kidnaps = нужно больше похищений!
 must-wait = подождите { $a1 }!
 # machine draft
 opening-window = открытие окна...
+# machine draft
+voidwalker = бродящий в пустоте
+    .gen = бродящего в пустоте
+    .dat = бродящему в пустоте
+    .acc = бродящего в пустоте
+    .ins = бродящим в пустоте
+    .pre = бродящем в пустоте
+    .gender = male
+# machine draft
+a-glass-like-entity-from-the-void = Стеклоподобное существо из пустоты меж звёзд. Вам, пожалуй, не стоит на него пялиться.

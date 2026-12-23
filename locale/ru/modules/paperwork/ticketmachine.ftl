@@ -11,15 +11,10 @@ now-serving = Обслуживается { $a1 }!
 # machine draft
 vibrates = { CAPITALIZE(CASE($a1, "nom")) } вибрирует!
 # machine draft
-refuses-there-still-ticket-left = { CAPITALIZE(CASE($a1, "nom")) } отказывает { CASE($a2, "dat") }! Остал{ GENDER($a3) ->
-       *[male] ся
-        [female] ась
-        [neuter] ось
-        [plural] ись
-    } ещё { $a4 } { $a4 ->
-        [one] талон
-       *[few] талона
-        [many] талонов
+refuses-there-still-ticket-left = { CAPITALIZE(CASE($a1, "nom")) } не принимает { CASE($a2, "acc") }! Ещё { $a4 ->
+        [one] остался { $a4 } талон
+        [few] остались { $a4 } талона
+       *[many] осталось { $a4 } талонов
     }!
 # BandaStation: code/modules/language/calcic.dm
 is = ис

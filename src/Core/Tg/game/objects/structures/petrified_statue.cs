@@ -134,8 +134,8 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
                     obj_item_organ_brain carbon_brain = petrified_carbon.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
                     await carbon_brain.Remove(petrified_carbon);
                     await carbon_brain.forceMove(get_turf(this));
-                    carbon_brain.name = I18n.T(Tx.petrified, carbon_brain.name);
-                    carbon_brain.desc = I18n.T(Tx.this_one_seems_a_bit_more_smooth, carbon_brain.desc);
+                    carbon_brain.name = I18n.Kept(Tx.petrified, carbon_brain.name);
+                    carbon_brain.desc = I18n.Kept(Tx.this_one_seems_a_bit_more_smooth, carbon_brain.desc);
                     await carbon_brain.add_atom_colour(Dm.list(rgb(77, 77, 77), rgb(150, 150, 150), rgb(28, 28, 28), rgb(0, 0, 0)), FIXED_COLOUR_PRIORITY);
                     destruction_message = I18n.T(Tx.shatters_a_solid_brain_tumbling_out, this);
                 }
@@ -151,7 +151,7 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
         if (petrified_mob == null)
             return await base.animate_atom_living(owner);
         mob_living_basic_statue new_statue = Dm.@new<mob_living_basic_statue>(drop_location());
-        new_statue.name = I18n.T(Tx.statue_of, petrified_mob.name);
+        new_statue.name = I18n.Kept(Tx.statue_of, petrified_mob.name);
         if (owner != null)
             await new_statue.befriend(owner);
         new_statue.icon = Dm.resource("icons/blanks/32x32.dmi");
@@ -191,7 +191,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (!isturf(loc))
             return FALSE;
         obj_structure_statue_petrified new_statue = Dm.@new<obj_structure_statue_petrified>(loc, this, statue_timer, save_brain);
-        new_statue.name = I18n.T(Tx.statue_of, name);
+        new_statue.name = I18n.Kept(Tx.statue_of, name);
         new_statue.icon = Dm.resource("icons/blanks/32x32.dmi");
         new_statue.icon_state = "nothing";
         new_statue.appearance_flags = Dm.num(Dm.bitor(new_statue.appearance_flags, KEEP_TOGETHER));

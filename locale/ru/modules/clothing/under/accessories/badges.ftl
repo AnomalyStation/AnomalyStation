@@ -3,7 +3,7 @@ cant-pick-both-sides = нельзя выбрать обе стороны!
 # machine draft
 not-compatible = несовместимо!
 # machine draft
-a-dogtag-is-hanging-around-neck = На шее { CASE($a1, "gen") } висит жетон: { $a2 }
+a-dogtag-is-hanging-around-neck = На { WORD($a1) } шее висит жетон: { $a2 }
 # machine draft
 a-dogtag-is-attached-to = К { CASE($a1, "dat") } прикреплён жетон: { $a2 }
 # machine draft

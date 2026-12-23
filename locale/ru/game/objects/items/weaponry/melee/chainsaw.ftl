@@ -5,31 +5,11 @@ it-begins-to-whirr = оно начинает жужжать
 # machine draft
 the-chain-stops-moving = цепь перестаёт двигаться
 # machine draft
-smashes-into-neck-destroying-esophagus-i = { CAPITALIZE(CASE($a1, "nom")) } вдавливает { CASE($a2, "acc") } в { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } шею, разрушая { GENDER($a4) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } пищевод! Похоже, { GENDER($a5) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a5) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+smashes-into-neck-destroying-esophagus-i = { CAPITALIZE(CASE($a1, "nom")) } вдавливает { CASE($a2, "acc") } себе в шею, разрушая пищевод! Похоже, это попытка покончить с собой!
 # machine draft
-realises-that-cannot-cut-off-head-becaus = { CAPITALIZE(CASE($a1, "nom")) } понимает, что { CAPITALIZE(CASE($a2, "nom")) } не может отрезать голову { CASE($a3, "dat") }, потому что у { CASE($a4, "gen") } её нет{ $a5 }!
+realises-that-cannot-cut-off-head-becaus = { CAPITALIZE(CASE($a1, "nom")) } понимает, что не может отрезать себе голову, потому что её нет!
 # machine draft
-tries-in-vain-to-cut-off-head = { CAPITALIZE(CASE($a1, "nom")) } тщетно пытается отрезать голову { CASE($a2, "dat") }, но погибает при попытке!
+tries-in-vain-to-cut-off-head = { CAPITALIZE(CASE($a1, "nom")) } тщетно пытается отрезать себе голову, но погибает при попытке!
 # machine draft
 cutting-off-head = отрезание головы...
 # machine draft

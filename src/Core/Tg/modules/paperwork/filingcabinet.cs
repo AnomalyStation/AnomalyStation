@@ -240,7 +240,7 @@ public partial class obj_structure_filingcabinet_medical : obj_structure_filingc
                 record.blood_type, record.dna_string, record.physical_status, record.mental_status, record.minor_disabilities, record.minor_disabilities_desc, record.major_disabilities, record.major_disabilities_desc, jointext(note_texts, "<BR>\n\t"));
             med_record_text += "</TT>";
             med_record_paper.add_raw_text(med_record_text);
-            med_record_paper.name = I18n.T(Tx.paper, record.name);
+            med_record_paper.name = I18n.Kept(Tx.paper, record.name);
             med_record_paper.update_appearance();
             virgin = FALSE; //tabbing here is correct- it's possible for people to try and use it
                             //before the records have been generated, so we do this inside the loop.

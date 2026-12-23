@@ -84,8 +84,8 @@ public partial class obj_item_gun_ballistic_automatic_m90 : obj_item_gun_ballist
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:143  (the type's overrides, hand-written with the var above)
     public obj_item_gun_ballistic_automatic_m90()
     {
-        name = Dm.text("\\improper M-90gl Carbine");
-        desc = "A three-round burst .223 toploading carbine, designated 'M-90gl'. Has an attached underbarrel grenade launcher.";
+        name = I18n.T(Tx.m_90gl_carbine);
+        desc = I18n.T(Tx.a_three_round_burst_223_toploading_carbi);
         desc_controls = "Right-click to use grenade launcher.";
         icon_state = "m90";
         w_class = 4;

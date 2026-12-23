@@ -10,3 +10,5 @@ nanotrasen-always-looking-after-your-hea = Nanotrasen: Always looking after your
 from-our-roots-in-trois-rivi-res = From our roots in Trois-Rivières, we've worked to bring you the best coffee money can buy since 1965.
 so-stop-by-jims-today-have-a = So stop by Jim's today- have a hot cup of coffee and a donut, and live like the Québécois do.
 jim-nortons-qu-b-cois-coffee-toujours = Jim Norton's Québécois Coffee: Toujours Le Bienvenu.
+yes-erp = Yes ERP
+this-poster-reminds-the-crew-that-enterp = This poster reminds the crew that Enterprise Resource Planning is both effective and critical for the station's operations.

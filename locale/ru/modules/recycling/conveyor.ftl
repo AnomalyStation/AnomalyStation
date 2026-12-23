@@ -29,13 +29,19 @@ backwards = назад
 # machine draft
 back-to-default = обратно по умолчанию
 # machine draft
-you-set-s-wire-mode = Вы устанавливаете режим проводов { CASE($a1, "gen") }: { $a2 }.
+you-set-s-wire-mode = Вы устанавливаете режим проводов { CASE($a1, "gen") }: { $a2 ->
+        [on] включён
+       *[off] выключен
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
 off = выключается
 # machine draft
-you-flip-s-belt = Вы переворачиваете ремень { CASE($a1, "gen") } { $a2 }.
+you-flip-s-belt = { $a2 ->
+        [around] Вы переворачиваете ленту { CASE($a1, "gen") }.
+       *[other] Вы возвращаете ленту { CASE($a1, "gen") } в обычное положение.
+    }
 # machine draft
 around = вокруг
 # machine draft
@@ -53,19 +59,28 @@ you-change-the-time-between-moves-to = Вы меняете время между
 # machine draft
 you-detach = Вы отсоединяете { CASE($a1, "acc") }.
 # machine draft
-you-set-to-configuration = Вы переводите { CASE($a1, "acc") } в конфигурацию { CASE($a2, "gen") }.
+you-set-to-configuration = Вы переводите { CASE($a1, "acc") } в { $a2 ->
+        [default] конфигурацию по умолчанию
+       *[other] одностороннюю конфигурацию
+    }.
 # machine draft
 one-way = в одну сторону
 # machine draft
 default = по умолчанию
 # machine draft
-you-set-to-position = Вы устанавливаете { CASE($a1, "acc") } в положение { CASE($a2, "acc") }.
+you-set-to-position = Вы устанавливаете { CASE($a1, "acc") } в { $a2 ->
+        [inverted] перевёрнутое
+       *[normal] обычное
+    } положение.
 # machine draft
 inverted = перевёрнутый
 # machine draft
 normal = обычный
 # machine draft
-is-set-to-position-it-can-be = { CAPITALIZE(CASE($a1, "nom")) } установлен в положение { CASE($a2, "gen") }. Его можно повернуть <b>гаечным ключом</b>.
+is-set-to-position-it-can-be = { CAPITALIZE(CASE($a1, "nom")) }: { $a2 ->
+        [inverted] перевёрнутое
+       *[normal] обычное
+    } положение. Повернуть можно <b>гаечным ключом</b>.
 # machine draft
 you-have-linked-all-nearby-conveyor-belt = Вы связали все ближайшие конвейерные сборки с этим переключателем.
 # machine draft

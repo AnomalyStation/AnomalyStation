@@ -3,15 +3,15 @@ vent-tapped = вент задействован!
 # machine draft
 youve-successfully-produced-a-boulder-bo = Вы успешно создали валун! Ох, как же устали ваши руки.
 # machine draft
-this-vent-produces-boulders-containing = Этот жерло производит { CASE($a1, "acc") } валунов, содержащих { CASE($a2, "acc") }
-# BandaStation: code/__HELPERS/text.dm
-small = маленького размера
+this-vent-produces-boulders-containing = Это жерло выдаёт валуны. Размер: { $a1 }. Содержимое: { $a2 }
+# machine draft
+small = маленький
 # machine draft
 medium = средний
 # machine draft
 large = большой
 # machine draft
-this-vent-can-be-scanned-with-a = Эту вентиляцию можно просканировать с помощью { CASE($a1, "gen") }.
+this-vent-can-be-scanned-with-a = Это жерло можно просканировать. Нужен { $a1 }.
 # machine draft
 mining-scanner = Шахтёрский сканер
 # machine draft

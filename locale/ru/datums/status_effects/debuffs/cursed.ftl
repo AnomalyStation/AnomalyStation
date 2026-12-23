@@ -48,3 +48,9 @@ your-skin-finally-settles-down-and-your = Ваша кожа наконец ус�
 as-your-body-crumbles-you-feel-the = Пока ваше тело рассыпается, вы чувствуете, как проклятие игрового автомата пронзает вас!
 # machine draft
 some-smoke-appears-to-be-coming-out = Кажется, из вашей руки теперь идёт дымок, но всё не так уж плохо...
+# machine draft
+your-greed-is-catching-up-to-you = Ваша жадность настигает вас...
+# machine draft
+you-really-dont-feel-good-right-now = Вам правда нехорошо... Но зачем останавливаться сейчас?
+# machine draft
+real-winners-quit-before-they-reach-the = Настоящие победители бросают раньше, чем доберутся до главного приза.

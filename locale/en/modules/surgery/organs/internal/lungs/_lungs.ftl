@@ -21,3 +21,6 @@ lung-dilation = Lung Dilation:{" "}
 subjects-lungs-are-dilated-and-breathing = Subject's lungs are dilated and breathing more air than usual. Increases the effectiveness of healium and other gases.
 subjects-lungs-are-completely-shut-subje = Subject's lungs are completely shut. Subject is unable to breathe and requires emergency surgery. If asthmatic, perform asthmatic bypass surgery and adminster albuterol inhalant. Otherwise, replace lungs.
 subjects-lungs-are-partially-shut-if-una = Subject's lungs are partially shut. If unable to breathe, administer a high-pressure internals tank or replace lungs. If asthmatic, inhaled albuterol or bypass surgery will likely help.
+lungs = lungs
+smoker-lungs = smoker lungs
+a-pair-of-lungs-that-look-sickly = A pair of lungs that look sickly, a result from smoking a lot.

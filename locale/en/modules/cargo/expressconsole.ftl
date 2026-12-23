@@ -16,3 +16,5 @@ error-r0uting-pro7o-ol-malf-ct-on = (&!#@ERROR: R0UTING_#PRO7O&OL MALF(*CT#ON. $
 supply-pod-beacon = Supply Pod Beacon #{ $a1 }
 railgun-recalibrating-stand-by = Railgun recalibrating. Stand by.
 error-small-crates-may-only-be-purchased = ERROR: Small crates may only be purchased by private accounts.
+express-supply-console = express supply console
+this-console-allows-the-user-to-purchase = This console allows the user to purchase a package with 1/40th of the delivery time: made possible by Nanotrasen's new "1500mm Orbital Railgun".All sales are near instantaneous - please choose carefully

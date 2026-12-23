@@ -40,8 +40,8 @@ public partial class obj_machinery_electrolyzer : obj_machinery
         interaction_flags_machine = Dm.bitor(INTERACT_MACHINE_ALLOW_SILICON, INTERACT_MACHINE_OPEN);
         icon = Dm.resource("icons/obj/pipes_n_cables/atmos.dmi");
         icon_state = "electrolyzer-off";
-        name = "electrolyzer";
-        desc = "A portable electrolyzer, allowing for on-site production of Hydrogen. Warranty void if used by clowns.";
+        name = I18n.T(Tx.electrolyzer);
+        desc = I18n.T(Tx.a_portable_electrolyzer_allowing_for_on);
         max_integrity = 250;
         armor_type = typeof(datum_armor_machinery_electrolyzer);
         circuit = typeof(obj_item_circuitboard_machine_electrolyzer);

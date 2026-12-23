@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_super_secret_room;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,8 +91,8 @@ public partial class obj_structure_speaking_tile : obj_structure
         {
             await SpeakPeace(Dm.list("Anyway, here.", "I can't give you anything that would impact the progression of the round.", "But you've earned this at least."));
             var the_ride = Dm.@new<obj_item_reagent_containers_cup_glass_trophy_silver_cup>(get_turf(user));
-            the_ride.name = "Overextending The Joke: Second Place";
-            the_ride.desc = "There's a point where this needed to stop, and we've clearly passed it.";
+            the_ride.name = I18n.T(Tx.overextending_the_joke_second_place);
+            the_ride.desc = I18n.T(Tx.theres_a_point_where_this_needed_to);
         }
         else if (spoken == 252)
             await SpeakPeace(Dm.list("You know what this means right?", "Of course it's not over!", "The question becomes now is it more impressive to solider on to an unknown finish, or to have to common sense to stop here?"));
@@ -103,8 +104,8 @@ public partial class obj_structure_speaking_tile : obj_structure
         {
             user.client.give_award(typeof(datum_award_achievement_misc_time_waste), user);
             var never_ends = Dm.@new<obj_item_reagent_containers_cup_glass_trophy_gold_cup>(get_turf(user));
-            never_ends.name = "Overextending The Joke: First Place";
-            never_ends.desc = "And so we are left alone with our regrets.";
+            never_ends.name = I18n.T(Tx.overextending_the_joke_first_place);
+            never_ends.desc = I18n.T(Tx.and_so_we_are_left_alone_with);
         }
         else
             y += 2;

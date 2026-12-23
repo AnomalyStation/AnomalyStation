@@ -13,7 +13,10 @@ requires-a-higher-capacity-cell = { CAPITALIZE(CASE($a1, "nom")) } нуждае�
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 you-install-a-cell-in = Вы вставляете батарею в { CAPITALIZE(CASE($a1, "acc")) }.
 # machine draft
-safety-protocols = протоколы безопасности: { $a1 }
+safety-protocols = протоколы безопасности { $a1 ->
+        [enabled] включены
+       *[disabled] отключены
+    }
 # machine draft
 you-need-a-free-hand-to-hold = Нужна свободная рука, чтобы держать электроды!
 # machine draft
@@ -27,22 +30,7 @@ snap-back-into = { CAPITALIZE(CASE($a1, "nom")) } втягивается обр�
 # machine draft
 beeps-unit-is-recharged = { CAPITALIZE(CASE($a1, "nom")) } пищит: устройство перезаряжено.
 # machine draft
-is-putting-the-live-paddles-on-chest = { CAPITALIZE(CASE($a1, "nom")) } прикладывает активные электроды дефибриллятора к { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } груди! Похоже, { GENDER($a3) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a3) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+is-putting-the-live-paddles-on-chest = { CAPITALIZE(CASE($a1, "nom")) } прикладывает активные электроды дефибриллятора себе к груди! Похоже, это попытка покончить с собой!
 # machine draft
 the-paddles-snap-back-into-the-main = Электроды отщёлкиваются обратно в основной блок.
 # machine draft
@@ -62,7 +50,7 @@ you-need-to-target-your-patients-chest = Вам нужно целиться { CA
 # machine draft
 your-heart-is-being-defibrillated = Ваше сердце дефибриллируют!
 # machine draft
-is-electrocuted-by-contact-with = { CAPITALIZE(CASE($a1, "nom")) } получает удар током из-за контакта { CASE($a2, "gen") } с { CASE($a3, "ins") }!
+is-electrocuted-by-contact-with = { CAPITALIZE(CASE($a1, "nom")) } получает удар током из-за контакта с { CASE($a3, "ins") }!
 # machine draft
 touches-with = { CAPITALIZE(CASE($a1, "nom")) } касается { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }!
 # machine draft

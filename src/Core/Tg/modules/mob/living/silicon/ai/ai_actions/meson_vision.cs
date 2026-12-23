@@ -4,6 +4,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_ai_actions_meson_vision;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class mob_living_silicon_ai
     public virtual void grant_meson_vision_action()
     {
         dm_meson_action = Dm.@new<datum_action_innate>();
-        dm_meson_action.name = "Toggle Meson Vision";
-        dm_meson_action.desc = "Sees the station's structure through walls, or not.";
+        dm_meson_action.name = I18n.T(Tx.toggle_meson_vision);
+        dm_meson_action.desc = I18n.T(Tx.sees_the_stations_structure_through_wall);
         dm_meson_action.background_icon_state = "bg_tech_blue";
         dm_meson_action.overlay_icon_state = "bg_tech_blue_border";
         dm_meson_action.button_icon = Dm.resource("icons/obj/clothing/glasses.dmi");

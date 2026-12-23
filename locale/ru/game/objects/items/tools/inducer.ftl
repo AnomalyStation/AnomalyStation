@@ -7,7 +7,7 @@ plasma-sheets-can-be-used-to-recharge = Листы плазмы можно ис�
 # machine draft
 its-missing-a-power-cell = Не хватает батареи.
 # machine draft
-its-battery-compartment-can-be = Отсек батареи можно { $a1 } { $a2 }.
+its-battery-compartment-can-be = Отсек батареи можно открыть или закрыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # BandaStation: code/modules/events/radiation_leak.dm
@@ -15,7 +15,10 @@ shut = заварить
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
-you-the-battery-compartment = Вы { $a1 } батарейный отсек.
+you-the-battery-compartment = Вы { $a1 ->
+        [open] открываете
+       *[close] закрываете
+    } батарейный отсек.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 close = перекрыть
 # machine draft

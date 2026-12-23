@@ -23,3 +23,5 @@ you-attune-to-your-own-channel = You attune { $a1 } to your own channel.
 it-can-be-attuned-to-a-different = It can be attuned to a different channel by using it inhand.
 it-is-not-attuned-to-a-specific = It is not attuned to a specific mothership.
 it-is-attuned-to = It is attuned to { $a1 }.
+tongue = tongue
+a-fleshy-muscle-mostly-used-for-lying = A fleshy muscle mostly used for lying.

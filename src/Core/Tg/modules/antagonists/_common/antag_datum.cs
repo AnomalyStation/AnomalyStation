@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists__common_antag_datum;
 
 namespace Anomaly.Core.Tg;
 
@@ -810,7 +811,7 @@ public partial class datum_action_antag_info : datum_action
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        name = Dm.text("Open [] Information", target);
+        name = I18n.Kept(Tx.open_information, target);
     }
 
     // tg: code/modules/antagonists/_common/antag_datum.dm:160

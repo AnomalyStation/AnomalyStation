@@ -431,8 +431,8 @@ public partial class obj_item_slimecross_consuming_rainbow : obj_item_slimecross
         await DmTask.CompletedTask;
         object cookie_type = pick(subtypesof(typeof(obj_item_slime_cookie)));
         obj_item_slime_cookie S = Dm.@new((Type)cookie_type, get_turf(this)) as obj_item_slime_cookie;
-        S.name = "rainbow cookie";
-        S.desc = "A beautiful rainbow cookie, constantly shifting colors in the light.";
+        S.name = I18n.T(Tx.rainbow_cookie);
+        S.desc = I18n.T(Tx.a_beautiful_rainbow_cookie_constantly_sh);
         S.icon_state = "rainbow";
         return S;
     }

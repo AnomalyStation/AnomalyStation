@@ -1,12 +1,12 @@
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 alt-click-to-toggle-the-limb-damage = Alt+ЛКМ по { CASE($a1, "dat") }, чтобы переключить отображение повреждений конечностей. Ctrl+shift+ЛКМ чтобы распечатать отчёт.
-# BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-begins-to-analyze-self-with-the-display = { $a1 } начинает анализировать себя при помощи { CASE($a3, "gen") }! Дисплей показывает, что { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } мёртв!
+# machine draft
+begins-to-analyze-self-with-the-display = { CAPITALIZE(CASE($a1, "nom")) } начинает анализировать себя при помощи { CASE($a3, "gen") }! Дисплей показывает, что { GENDER($a1) ->
+        [female] она мертва
+        [neuter] оно мертво
+        [plural] они мертвы
+       *[male] он мёртв
+    }!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 you-switch-the-health-analyzer-to-check = Вы переключаете анализатор здоровья на проверку физического состояния.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -54,11 +54,11 @@ overall-status = { $a1 }<br><span class='info ml-1'>Общее состояни�
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 analyzing-results-for-2 = Анализ результатов для <b>{ CASE($a1, "gen") }</b> ({ $a2 }):
 # machine draft
-subject-has-been-husked-by = <span class='alert ml-1'>Субъект был иссушен { CASE($a1, "ins") }.</span><br>
+subject-has-been-husked-by = <span class='alert ml-1'>Субъект превратился в хаска. Причина: { $a1 }.</span><br>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 irreparable-under-normal-circumstances-r = Необратимо. При обычных обстоятельствах оживление возможно только путём пересадки мозга.
-# BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-desiccation = поглощением
+# machine draft
+desiccation = высушивание
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 subject-has-been-husked-due-to-severe = <span class='alert ml-1'>Субъект был превращён в хаска вследствие значительной потери мягких тканей.</span><br>
 # machine draft
@@ -69,8 +69,8 @@ zombification = зомбификация
 subject-has-been-husked-by-mysterious-ca = <span class='alert ml-1'>Субъект был превращён в хаска по мистическим причинам.</span><br>
 # machine draft
 tend-burns-and-apply-a-de-husking = Обработайте ожоги и примените средство от иссушения, например { CASE($a1, "acc") }.
-# BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-severe-burns = сильных ожогов
+# machine draft
+severe-burns = сильные ожоги
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 subject-has-been-husked = <span class='alert ml-1'>Субъект был превращён в хаска.</span><br>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -84,7 +84,7 @@ subject-minor-disabilities = <span class='info ml-1'>Незначительны�
 # machine draft
 body-status-damage-brute-burn-toxin-suff = <span class='info ml-1'>Состояние тела:</span><font face='Verdana'><table class='ml-2'><tr><td style='width:7em;'><font color='#ff0000'><b>Урон:</b></font></td><td style='width:5em;'><font color='#ff3333'><b>Механ.</b></font></td><td style='width:4em;'><font color='#ff9933'><b>Ожог</b></font></td><td style='width:4em;'><font color='#00cc66'><b>Токсины</b></font></td><td style='width:8em;'><font color='#00cccc'><b>Удушье</b></font></td></tr><tr><td><font color='#ff3333'><b>Итого:</b></font></td><td><font color='#ff3333'><b>{ $a1 }</b></font></td><td><font color='#ff9933'><b>{ $a2 }</b></font></td><td><font color='#00cc66'><b>{ $a3 }</b></font></td><td><font color='#33ccff'><b>{ $a4 }</b></font></td></tr>
 # machine draft
-text = <td><font color='#cc3333'>{ $a1 }:</font></td>
+text = <td><font color='#cc3333'>{ WORD($a1) }:</font></td>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 physical-trauma = <tr><td colspan=6><span class='alert ml-2'>&rdsh; Физическая травма: { $a1 }</span></td></tr>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -162,7 +162,7 @@ discharge-into-nearest-undercapacity-apc = разрядка в ближайши�
 # machine draft
 preparation-for-violent-electrocardiac-d = подготовка к бурному электрокардиальному разряду
 # machine draft
-followed-with-toxins-treatment = { CAPITALIZE(CASE($a1, "nom")) } продолжил лечением токсинов.
+followed-with-toxins-treatment = { $a1 }, затем лечение токсинов.
 # machine draft
 electrical-charge = <span class='{ $a1 } ml-1'>Электрический заряд: { $a2 }</span><br>
 # machine draft
@@ -182,7 +182,7 @@ overdosing = ПЕРЕДОЗИРОВКА
 # BandaStation: code/datums/brain_damage/phobia.dm
 blood = крови
 # machine draft
-subject-contains-the-following-reagents = <span class='notice ml-1'>Субъект содержит следующие реагенты в потоке ({ $a1 }):</span><br>
+subject-contains-the-following-reagents = <span class='notice ml-1'>В кровотоке пациента содержатся следующие реагенты:</span><br>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 subject-contains-no-reagents-in-their-st-2 = <span class='notice ml-1'>Субъект не содержит реагенты в желудке.</span><br>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -196,7 +196,10 @@ subject-is-temporally-unstable-stabilisi = <span class='notice ml-1'>Субъе�
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 subject-is-extremely-allergic-to-the-fol = <span class='alert ml-1'>У субъекта сильная аллергия на следующие химические вещества:</span><br>
 # machine draft
-you-notice-how-bright-holo-images-appear = Вы замечаете, как над { CASE($a1, "ins") } появляются яркие голоизображения. Они, похоже, полны полезной информации, это упростит лечение!
+you-notice-how-bright-holo-images-appear = Вы замечаете, как над { $a1 ->
+        [wound] раной
+       *[other] ранами
+    } появляются яркие голоизображения. Они, похоже, полны полезной информации, это упростит лечение!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 various-wounds = различных ран
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm

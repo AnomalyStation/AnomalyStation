@@ -20,7 +20,10 @@ access-denied = в доступе отказано!
 # machine draft
 unable-to-set-id-lock = не удаётся установить блокировку по ID!
 # machine draft
-id-lock = { CAPITALIZE(CASE($a1, "nom")) } блокировка по id!
+id-lock = Блокировка по ID { $a1 ->
+        [enabled] включена
+       *[disabled] отключена
+    }!
 # BandaStation: code/game/machinery/barsigns.dm
 open-the-panel-first = нужно открыть панель!
 # machine draft
@@ -38,11 +41,11 @@ hit = ударяет
 # BandaStation: code/_onclick/item_attack.dm
 without-leaving-a-mark = , не оставляя следов!
 # machine draft
-with = { $a1 } { $a2 }{ $a3 } { $a4 } с помощью { $a5 }{ $a6 }
+with = { CAPITALIZE(CASE($a1, "nom")) } атакует { CASE($a4, "acc") } с помощью { CASE($a5, "gen") }{ $a6 }
 # machine draft
-you-with = Вы { $a1 } { $a2 } с { $a3 }{ $a4 }
+you-with = Вы атакуете { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }{ $a4 }
 # machine draft
-you-hear-a = Вы слышите { CASE($a1, "acc") }.
+you-hear-a = Вы слышите звук удара.
 # machine draft
 panel-blocked = панель заблокирована
 # machine draft
@@ -68,7 +71,10 @@ started-repairing = начат ремонт { CASE($a1, "gen") }
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 you-hear-welding = Вы слышите звук сварки.
 # machine draft
-repaired = { $a1 } починено { $a2 }
+repaired = Ремонт { CASE($a2, "gen") }: { $a1 ->
+        [fully] полный
+       *[partially] частичный
+    }.
 # machine draft
 stopped-welding = сварка { CASE($a1, "gen") } прекращена
 # machine draft
@@ -76,7 +82,7 @@ interrupted-the-repair = ремонт прерван!
 # machine draft
 the-box-is-empty = коробка пуста!
 # machine draft
-you-add-to = Вы добавляете { $a1 } { $a2 }{ $a3 } в { CASE($a4, "acc") }
+you-add-to = Вы добавляете в { CASE($a4, "acc") } боеприпасы: { CASE($a2, "nom") } — { $a1 } шт.
 # machine draft
 ammo-storage-is-full = хранилище боеприпасов заполнено!
 # machine draft

@@ -34,3 +34,29 @@ lets-out-burst-of-laughter = { CAPITALIZE(CASE($a1, "nom")) } разражает
 releases-freezing-air-consuming-its-nutr = { CAPITALIZE(CASE($a1, "nom")) } выпускает морозный воздух, расходуя питательные вещества, чтобы нагреть содержимое.
 # machine draft
 releases-a-blast-of-hot-air-consuming = { CAPITALIZE(CASE($a1, "nom")) } выпускает струю горячего воздуха, расходуя питательные вещества, чтобы охладить содержимое.
+# machine draft
+smudge = пятно ({ $a1 })
+    .gen = пятна ({ $a1 })
+    .dat = пятну ({ $a1 })
+    .acc = пятно ({ $a1 })
+    .ins = пятном ({ $a1 })
+    .pre = пятне ({ $a1 })
+    .gender = neuter
+# machine draft
+battery = батарея ({ $a1 })
+    .gen = батареи ({ $a1 })
+    .dat = батарее ({ $a1 })
+    .acc = батарею ({ $a1 })
+    .ins = батареей ({ $a1 })
+    .pre = батарее ({ $a1 })
+    .gender = female
+# machine draft
+a-rechargeable-plant-based-power-cell-th = Перезаряжаемый растительный элемент питания. Ёмкость этого - { $a1 }, и глотать его не стоит.
+# machine draft
+text = { CASE($a1, "nom") } ({ $a2 })
+    .gen = { CASE($a1, "gen") } ({ $a2 })
+    .dat = { CASE($a1, "dat") } ({ $a2 })
+    .acc = { CASE($a1, "acc") } ({ $a2 })
+    .ins = { CASE($a1, "ins") } ({ $a2 })
+    .pre = { CASE($a1, "pre") } ({ $a2 })
+    .gender = { GENDER($a1) }

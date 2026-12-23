@@ -7,9 +7,9 @@ interrupted = прервано!
 # machine draft
 no-heart = нет сердца!?
 # machine draft
-you-rip-s-out-of-chest = Вы вырываете { CASE($a2, "acc") } { CASE($a1, "gen") } из груди { CASE($a3, "gen") }!
+you-rip-s-out-of-chest = Вы вырываете { CASE($a2, "acc") } из груди { CASE($a1, "gen") }!
 # machine draft
-rips-s-out-of-chest = { CAPITALIZE(CASE($a1, "nom")) } вырывает { CASE($a3, "acc") } { CASE($a2, "gen") } из груди { CASE($a4, "gen") }!
+rips-s-out-of-chest = { CAPITALIZE(CASE($a1, "nom")) } вырывает { CASE($a3, "acc") } из груди { CASE($a2, "gen") }!
 # machine draft
 rips-your-out-of-your-chest = { CAPITALIZE(CASE($a1, "nom")) } вырывает ваш { CASE($a2, "acc") } из вашей груди!
 # machine draft

@@ -12,3 +12,4 @@ i-renounce-the-laws-of-this-world = I renounce the laws of this world and embrac
 i-cover-my-eye-with-an-eyepatch = I cover my eye with an eyepatch to seal my true power, but now I will unleash it upon you. I feast on the life force of my prey and grow stronger with every drop!
 your-chuuni-powers-are-on-cooldown-you = Your chuuni powers are on cooldown! You fail to heal!
 you-feel-slightly-healed-by-your-chuuni = You feel slightly healed by your chuuni powers.
+chuuni = chuuni-{ $a1 }

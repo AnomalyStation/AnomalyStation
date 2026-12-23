@@ -99,7 +99,7 @@ public partial class obj_item_cardboard_cutout : obj_item
     public virtual async DmTask push_over()
     {
         appearance = Dm.initial(this, (obj_item_cardboard_cutout c) => c.appearance);
-        desc = Dm.text("[] It's been pushed over.", Dm.initial(this, (obj_item_cardboard_cutout c) => c.desc));
+        desc = I18n.Kept(Tx.its_been_pushed_over, Dm.initial(this, (obj_item_cardboard_cutout c) => c.desc));
         icon_state = "cutout_pushed_over";
         await remove_atom_colour(FIXED_COLOUR_PRIORITY);
         pushed_over = TRUE;

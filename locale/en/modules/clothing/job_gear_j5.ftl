@@ -16,3 +16,4 @@ ties-up-like-a-neckerchief = { $a1 } ties { $a2 } up like a neckerchief.
 you-tie-up-like-a-neckerchief = You tie { $a1 } up like a neckerchief.
 unties-the-neckerchief = { $a1 } unties the neckerchief.
 you-untie-the-neckerchief = You untie the neckerchief.
+text = { $a1 } { $a2 }

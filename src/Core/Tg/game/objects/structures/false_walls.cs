@@ -324,7 +324,7 @@ public partial class obj_structure_falsewall_material : obj_structure_falsewall
     public override async DmTask finalize_material_effects(DmList materials = null)
     {
         await base.finalize_material_effects(materials);
-        desc = I18n.T(Tx.a_huge_chunk_of_used_to_separate, get_material_english_list(materials));
+        desc = I18n.Kept(Tx.a_huge_chunk_of_used_to_separate, get_material_english_list(materials));
     }
 
     // tg: code/game/objects/structures/false_walls.dm:452

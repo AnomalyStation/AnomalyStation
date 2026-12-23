@@ -1,6 +1,15 @@
 # machine draft
-environment-power = питание среды: { $a1 }
+environment-power = питание среды { $a1 ->
+        [enabled] включено
+       *[disabled] выключено
+    }
 # machine draft
-lighting-power-toggled = питание освещения: { $a1 }
+lighting-power-toggled = питание освещения { $a1 ->
+        [enabled] включено
+       *[disabled] выключено
+    }
 # machine draft
-equipment-power-toggled = питание оборудования: { $a1 }
+equipment-power-toggled = питание оборудования { $a1 ->
+        [enabled] включено
+       *[disabled] выключено
+    }

@@ -1,7 +1,21 @@
 # machine draft
 there-is-one-left = Остался один { $a1 }.
 # machine draft
-there-are-s-left = Осталось { $a1 } { $a2 }.
+there-are-s-left = Осталось { $a2 ->
+        [donut] пончиков
+        [egg] яиц
+        [candle] свечей
+        [cigarette] сигарет
+        [chocolate] конфет
+        [nugget] наггетсов
+        [wings] крылышек
+        [fries] картофеля фри
+        [pickle] огурчиков
+       *[other] предметов
+    }: { $a1 ->
+        [no] 0
+       *[other] { $a1 }
+    }.
 # machine draft
 folded = сложено
 # machine draft

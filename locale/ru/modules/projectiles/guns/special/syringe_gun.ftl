@@ -13,7 +13,10 @@ its-pressure-regulator-is-set-to-low = Регулятор давление вы�
 # BandaStation: code/modules/projectiles/guns/special/syringe_gun.dm
 its-pressure-regulator-is-cranked-to-the = Регулятор давление выкручен на максимум, что гарантирует моментальный ввод реагентов, уничтожая при этом шприц.
 # machine draft
-right-click-in-hand-to-switch-it = Щёлкните правой кнопкой по { CASE($a1, "dat") } в руке, чтобы переключить его на { CASE($a2, "acc") } мощность.
+right-click-in-hand-to-switch-it = Щёлкните правой кнопкой, держа { CASE($a1, "acc") } в руке, чтобы переключить на { $a2 ->
+        [full] полную
+       *[low] низкую
+    } мощность.
 # BandaStation: code/datums/components/earprotection.dm
 full = полную
 # BandaStation: code/modules/clothing/clothing.dm

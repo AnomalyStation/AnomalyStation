@@ -23,7 +23,10 @@ hydroponics-tray-alt = Гидропонная грядка (Alt) { $a1 }
 # machine draft
 moved-indicators-location = расположение индикаторов изменено
 # machine draft
-you-able-the-security-on = Вы { $a1 } защиту на { CASE($a2, "pre") }
+you-able-the-security-on = Вы { $a1 ->
+        [en] включаете
+       *[dis] отключаете
+    } защиту на { CASE($a2, "pre") }
 # machine draft
 there-is-a-connection-port-on-this = На этой плате есть порт подключения, который можно <b>пульсировать</b>
 # machine draft
@@ -78,10 +81,38 @@ disable = выключить
 # machine draft
 no-room-3x3 = нет места! (3x3)
 # machine draft
-its-suction-function-is-use-it-in = Функция всасывания: { $a1 }. Используйте в руке, чтобы переключить.
+its-suction-function-is-use-it-in = Функция всасывания { $a1 ->
+         [enabled] включена
+        *[disabled] выключена
+    }. Используйте в руке, чтобы переключить.
 # machine draft
-its-disposal-auto-transmit-function-is-a = Функция автопередачи в мусоропровод: { $a1 }. Alt-ЛКМ, чтобы переключить.
+its-disposal-auto-transmit-function-is-a = Функция автопередачи в мусоропровод { $a1 ->
+         [enabled] включена
+        *[disabled] выключена
+    }. Alt-клик, чтобы переключить.
 # machine draft
-you-the-boards-suction-function = Вы выбираете «{ $a1 }» для функции всасывания платы.
+you-the-boards-suction-function = Вы { $a1 ->
+         [enable] включаете
+        *[disable] выключаете
+    } функцию всасывания платы.
 # machine draft
-you-the-boards-automatic-disposal-transm = Вы выбираете «{ $a1 }» для автоматической передачи платы в мусоропровод.
+you-the-boards-automatic-disposal-transm = Вы { $a1 ->
+         [enable] включаете
+        *[disable] выключаете
+    } автоматическую передачу платы в мусоропровод.
+# BandaStation: modular_bandastation/translations/public/ru_names/food_processor.toml
+food-processor = пищевой комбайн
+    .gen = пищевого комбайна
+    .dat = пищевому комбайну
+    .acc = пищевой комбайн
+    .ins = пищевым комбайном
+    .pre = пищевом комбайне
+    .gender = male
+# BandaStation: modular_bandastation/translations/public/ru_names/slime_processor.toml
+slime-processor = переработчик слаймов
+    .gen = переработчика слаймов
+    .dat = переработчику слаймов
+    .acc = переработчик слаймов
+    .ins = переработчиком слаймов
+    .pre = переработчике слаймов
+    .gender = male

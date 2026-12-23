@@ -101,11 +101,11 @@ public partial class obj_item_light : obj_item
         object dot = base.update_desc(updates);
         object sw__1 = status;
         if (Dm.eq(sw__1, LIGHT_OK))
-            desc = Dm.text("A replacement [].", name);
+            desc = I18n.Kept(Tx.a_replacement, name);
         else if (Dm.eq(sw__1, LIGHT_BURNED))
-            desc = Dm.text("A burnt-out [].", name);
+            desc = I18n.Kept(Tx.a_burnt_out, name);
         else if (Dm.eq(sw__1, LIGHT_BROKEN))
-            desc = Dm.text("A broken [].", name);
+            desc = I18n.Kept(Tx.a_broken, name);
         return dot;
     }
 

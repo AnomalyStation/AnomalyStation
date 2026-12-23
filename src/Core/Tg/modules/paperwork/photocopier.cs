@@ -728,7 +728,7 @@ public partial class obj_machinery_photocopier : obj_machinery
         foreach (object infoline in Dm.each(blank["info"]))
             Dm.append(ref printinfo, infoline);
 
-        printblank.name = I18n.T(Tx.paper, printname);
+        printblank.name = I18n.Kept(Tx.paper, printname);
         printblank.add_raw_text(printinfo, color: copy_colour);
         printblank.update_appearance();
         use_toner(PAPER_TONER_USE);

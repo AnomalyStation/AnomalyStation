@@ -35,7 +35,10 @@ interrupted = прервано!
 # machine draft
 built-items = построенные предметы
 # machine draft
-placed = помещено { $a1 }
+placed = { $a1 ->
+        [floor] пол уложен
+       *[wall] стена возведена
+    }
 # BandaStation: code/game/turfs/open/_open.dm
 floor = пол
 # machine draft

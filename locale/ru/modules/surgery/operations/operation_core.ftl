@@ -5,8 +5,16 @@ you-begin-to-extract-s-core = Вы начинаете извлекать ядр�
 # BandaStation: code/modules/surgery/operations/operation_core.dm
 begins-to-extract-s-core = { $a1 } начинает извлекать ядро из { CASE($a2, "gen") }.
 # machine draft
-you-successfully-extract-core-from = Вы успешно извлекаете ядро { $a1 }{ $a2 } из { CASE($a3, "gen") }.
+you-successfully-extract-core-from = Вы успешно извлекаете из { CASE($a3, "gen") } { $a1 } { $a1 ->
+        [one] ядро
+        [few] ядра
+       *[many] ядер
+    }.
 # machine draft
-successfully-extracts-core-from = { CAPITALIZE(CASE($a1, "nom")) } успешно извлекает ядро { $a2 }{ $a3 } из { CASE($a4, "gen") }!
+successfully-extracts-core-from = { CAPITALIZE(CASE($a1, "nom")) } успешно извлекает из { CASE($a4, "gen") } { $a2 } { $a2 ->
+        [one] ядро
+        [few] ядра
+       *[many] ядер
+    }!
 # BandaStation: code/modules/surgery/operations/operation_core.dm
 there-arent-any-cores-left-in = Не осталось ни одного ядра в { CASE($a1, "gen") }!

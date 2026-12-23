@@ -90,7 +90,7 @@ public partial class datum_bitrunning_gimmick : datum
 
         obj_item container_item = await Dm.new_async(container_item_type) as obj_item;
         if (Dm.truthy(prefix_container_name))
-            container_item.name = Dm.text("[]'s []", LOWER_TEXT(name), Dm.initial(container_item, nameof(container_item.name)));
+            container_item.name = I18n.Kept(Tx.s, LOWER_TEXT(name), Dm.initial(container_item, nameof(container_item.name)));
 
         foreach (Type granted_item in Dm.each<Type>(granted_items))
             await Dm.new_async(granted_item, container_item);

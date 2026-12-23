@@ -84,7 +84,7 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
 
         playsound(new_wall, Dm.resource("sound/effects/constructform.ogg"), 50, TRUE);
         await new_wall.rust_heretic_act();
-        new_wall.name = I18n.T(Tx.enchanted, new_wall.name);
+        new_wall.name = I18n.Kept(Tx.enchanted, new_wall.name);
         await new_wall.AddComponent(typeof(datum_component_torn_wall));
         new_wall.hardness = 60;
         new_wall.sheet_amount = 0;

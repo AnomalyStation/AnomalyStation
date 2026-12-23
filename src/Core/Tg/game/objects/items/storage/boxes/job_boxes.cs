@@ -35,7 +35,7 @@ public partial class obj_item_storage_box_survival : obj_item_storage_box
             return dot;
         atom_storage.max_slots += 2;
         atom_storage.max_total_storage += 4;
-        name = Dm.text("large []", name);
+        name = I18n.Kept(Tx.large, name);
         icon_state = Dm.text("[]_large", icon_state);
         return dot;
     }
@@ -357,7 +357,7 @@ public partial class obj_item_storage_box_clown : obj_item_storage_box
         playsound(user, Dm.resource("sound/misc/scary_horn.ogg"), 70, vary: TRUE);
         await forceMove(user.drop_location() as atom);
         obj_item_mob_holder consumed = Dm.@new<obj_item_mob_holder>(this, user);
-        consumed.desc = I18n.T(Tx.its_it_looks_like_committed_suicide, user.real_name, user.p_they());
+        consumed.desc = I18n.Kept(Tx.its_it_looks_like_committed_suicide, user.real_name, user.p_they());
         return OXYLOSS;
     }
 }

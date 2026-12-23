@@ -147,7 +147,7 @@ public partial class atom_movable_screen_alert_aura_healing : atom_movable_scree
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.T(Tx.you_are_being_healed_by, master_ref?.resolve());
+        desc = I18n.Kept(Tx.you_are_being_healed_by, master_ref?.resolve());
         return dot;
     }
 }

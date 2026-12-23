@@ -52,8 +52,8 @@ public partial class obj_machinery_computer_bank_machine : obj_machinery_compute
     // tg: code/game/machinery/bank_machine.dm:1
     public obj_machinery_computer_bank_machine()
     {
-        name = "bank machine";
-        desc = "A machine used to deposit and withdraw station funds.";
+        name = I18n.T(Tx.bank_machine);
+        desc = I18n.T(Tx.a_machine_used_to_deposit_and_withdraw);
         circuit = typeof(obj_item_circuitboard_computer_bankmachine);
         icon_state = "computer"; // MAP_SWITCH("computer", ...): the game's state
         icon_screen = "vault";

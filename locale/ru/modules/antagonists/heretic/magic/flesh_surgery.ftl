@@ -63,23 +63,23 @@ which-organ-do-you-want-to-extract = Какой орган вы хотите и�
 # machine draft
 are-you-sure-you-want-to-remove = Вы уверены, что хотите извлечь собственный орган ({ $a1 })?
 # machine draft
-s-hand-glows-a-brilliant-red-as-3 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и проникает прямо в собственное тело ({ $a5 })!
+s-hand-glows-a-brilliant-red-as-3 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и погружается прямо в { CASE($a5, "acc") } { CASE($a1, "gen") }!
 # machine draft
-your-hand-glows-a-brilliant-red-as-3 = Ваша рука вспыхивает ярко-красным, и вы проникаете прямо в собственное тело ({ $a1 })!
+your-hand-glows-a-brilliant-red-as-3 = Ваша рука вспыхивает ярко-красным, и вы запускаете её прямо себе в { CASE($a1, "acc") }!
 # machine draft
-s-hand-glows-a-brilliant-red-as-4 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и проникает прямо в тело { CASE($a4, "gen") } ({ $a5 })!
+s-hand-glows-a-brilliant-red-as-4 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и погружается прямо в { CASE($a5, "acc") } { CASE($a4, "gen") }!
 # machine draft
-s-hand-glows-a-brilliant-red-as-5 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и проникает прямо в ваше тело ({ $a4 })!
+s-hand-glows-a-brilliant-red-as-5 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и погружается прямо вам в { CASE($a4, "acc") }!
 # machine draft
 extracting = извлечение: { $a1 }...
 # machine draft
-pulls-own-out-of = { CAPITALIZE(CASE($a1, "nom")) } вырывает собственный орган ({ $a3 }) из своего тела ({ $a5 })!!
+pulls-own-out-of = { CAPITALIZE(CASE($a1, "nom")) } вырывает у себя из { CASE($a5, "gen") } { CASE($a3, "acc") }!!
 # machine draft
-you-pull-your-own-out-of-your = Вы вырываете собственный орган ({ $a1 }) из своего тела ({ $a2 })!!
+you-pull-your-own-out-of-your = Вы вырываете у себя из { CASE($a2, "gen") } { CASE($a1, "acc") }!!
 # machine draft
-pulls-s-out-of = { CAPITALIZE(CASE($a1, "nom")) } вырывает орган ({ $a3 }) из тела { CASE($a2, "gen") } ({ $a5 })!!
+pulls-s-out-of = { CAPITALIZE(CASE($a1, "nom")) } вырывает { CASE($a3, "acc") } из { CASE($a5, "gen") } { CASE($a2, "gen") }!!
 # machine draft
-pulls-your-out-of-your = { CAPITALIZE(CASE($a1, "nom")) } вырывает ваш орган ({ $a2 }) из вашего тела ({ $a3 })!!
+pulls-your-out-of-your = { CAPITALIZE(CASE($a1, "nom")) } вырывает у вас из { CASE($a3, "gen") } { CASE($a2, "acc") }!!
 # machine draft
 nowhere-for-organ-to-go = органу некуда встать!
 # machine draft
@@ -87,19 +87,37 @@ cant-replace-organ = нельзя заменить орган!
 # machine draft
 are-you-sure-you-want-to-replace = Вы уверены, что хотите заменить свой орган ({ $a1 }) на нефункциональный ({ $a2 })?
 # machine draft
-s-hand-glows-a-brilliant-red-as-6 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и начинает с силой вставлять { CASE($a4, "acc") } в собственное тело ({ $a6 })!!
+s-hand-glows-a-brilliant-red-as-6 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и начинает с силой вставлять { CASE($a4, "acc") } себе в { $a6 ->
+         [l_arm] левую руку
+         [r_arm] правую руку
+         [l_leg] левую ногу
+         [r_leg] правую ногу
+        *[other] { CASE($a6, "acc") }
+    }!!
 # machine draft
 you-begin-forcing-into-your = Вы начинаете с силой вставлять { CASE($a1, "acc") } в своё тело ({ $a2 })!
 # machine draft
-s-hand-glows-a-brilliant-red-as-7 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и начинает с силой вставлять { CASE($a4, "acc") } в тело { CASE($a5, "gen") } ({ $a6 })!!
+s-hand-glows-a-brilliant-red-as-7 = Рука { CASE($a1, "gen") } вспыхивает ярко-красным и начинает с силой вставлять { CASE($a4, "acc") } в { $a6 ->
+         [l_arm] левую руку
+         [r_arm] правую руку
+         [l_leg] левую ногу
+         [r_leg] правую ногу
+        *[other] { CASE($a6, "acc") }
+    } { CASE($a5, "gen") }!!
 # machine draft
 you-begin-forcing-into-s = Вы начинаете с силой вставлять { CASE($a1, "acc") } в тело { CASE($a2, "gen") } ({ $a3 }).
 # machine draft
 inserting = вставка { CASE($a1, "gen") }...
 # machine draft
-crams-into-own = { CAPITALIZE(CASE($a1, "nom")) } запихивает { CASE($a2, "acc") } в собственное тело ({ $a4 })!
+crams-into-own = { CAPITALIZE(CASE($a1, "nom")) } запихивает { CASE($a2, "acc") } себе в { $a4 ->
+         [l_arm] левую руку
+         [r_arm] правую руку
+         [l_leg] левую ногу
+         [r_leg] правую ногу
+        *[other] { CASE($a4, "acc") }
+    }!
 # machine draft
-forcing-out = , вытесняя орган ({ $a2 })
+forcing-out = , вытесняя { CASE($a2, "acc") }
 # machine draft
 you-finish-inserting-into-your = Вы заканчиваете вставлять { CASE($a1, "acc") } в своё тело ({ $a2 })
 # machine draft

@@ -13,3 +13,13 @@ fine-paid-thank-you-for-your-compliance = Штраф оплачен: спаси�
         [many] кредитов
        *[other] кредита
     }.
+# machine draft
+securitron = Секьюритрон
+    .gen = Секьюритрона
+    .dat = Секьюритрону
+    .acc = Секьюритрона
+    .ins = Секьюритроном
+    .pre = Секьюритроне
+    .gender = male
+# machine draft
+a-little-security-robot-he-looks-less = Маленький робот-охранник. Выглядит не особо воодушевлённым.

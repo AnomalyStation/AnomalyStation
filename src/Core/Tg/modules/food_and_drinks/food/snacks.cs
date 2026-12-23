@@ -43,8 +43,8 @@ public partial class obj_item_food_candy_bronx : obj_item_food_candy
         {
             Dm.append(ref dot, span_notice(I18n.T(Tx.geeze_you_need_to_get_to_get)));
 
-            name = Dm.text("\\improper South Bronx Parasite bar");
-            desc = "Lose weight, guaranteed! Caramel Mocha Flavor! WARNING: PRODUCT NOT FIT FOR HUMAN CONSUMPTION. CONTAINS LIVE DIAMPHIDIA SPECIMENS.";
+            name = I18n.T(Tx.south_bronx_parasite_bar);
+            desc = I18n.T(Tx.lose_weight_guaranteed_caramel_mocha_fla);
             revelation = TRUE;
         }
         return dot;

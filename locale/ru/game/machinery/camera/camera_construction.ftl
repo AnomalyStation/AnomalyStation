@@ -7,7 +7,10 @@ you-unweld-leaving-it-as-just-a = Вы отвариваете { CASE($a1, "acc")
 # machine draft
 no-network-found-please-hang-up-and = Сеть не найдена, пожалуйста, положите трубку и повторите звонок!
 # machine draft
-you-screw-the-cameras-panel = Вы { $a1 } панель камеры винтами.
+you-screw-the-cameras-panel = Вы { $a1 ->
+        [open] открываете
+       *[closed] закрываете
+    } панель камеры отвёрткой.
 # machine draft
 you-cut-the-wires-from-the-circuits = Вы отрезаете провода от схемы.
 # machine draft
@@ -15,7 +18,10 @@ you-detach-from-its-place = Вы отсоединяете { CASE($a1, "acc") } �
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
 # machine draft
-you-the-cameras-focus = Вы { $a1 } фокус камеры.
+you-the-cameras-focus = Вы { $a1 ->
+        [restore] восстанавливаете
+       *[other] сбиваете
+    } фокус камеры.
 # machine draft
 already-has-that-upgrade = У { CASE($a1, "gen") } уже есть это улучшение!
 # machine draft

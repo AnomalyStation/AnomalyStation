@@ -1,31 +1,37 @@
 # machine draft
-beaker = мензурка { CASE($a1, "gen") }
+beaker = { $a1 ->
+        [Insert] Вставить мензурку
+       *[Replace] Заменить мензурку
+    }
 # machine draft
-fuel = топливо { CASE($a1, "gen") }
+fuel = { $a1 ->
+        [Insert] Вставить топливо
+       *[Replace] Заменить топливо
+    }
 # machine draft
 the-distilation-flask-reads-u = Колба для дистилляции показывает <b>{ $a1 }/{ $a2 } ед.</b>.
 # machine draft
 the-distilation-beaker-reads-u = Мензурка для дистилляции показывает <b>{ $a1 }/{ $a2 } ед.</b>.
 # machine draft
-remove-beaker-with = Извлеките мензурку с помощью { CASE($a1, "gen") }.
+remove-beaker-with = Извлечь мензурку: <b>ЛКМ</b>.
 # machine draft
-its-missing-a-distilation-container-inse = Не хватает дистилляционного контейнера, вставьте его с помощью { CASE($a1, "gen") }
+its-missing-a-distilation-container-inse = Не хватает дистилляционной ёмкости, вставьте: <b>ЛКМ</b>
 # machine draft
 the-burner-fuel-container-reads-u = Бак горелки показывает <b>{ $a1 }/{ $a2 } ед.</b>
 # machine draft
-remove-fuel-with = Извлеките топливо с помощью { CASE($a1, "gen") }.
+remove-fuel-with = Извлечь топливо: <b>ПКМ</b>.
 # machine draft
-its-missing-a-beaker-containing-fuel-for = Не хватает мензурки с топливом для горелки, вставьте её с помощью { CASE($a1, "gen") }
+its-missing-a-beaker-containing-fuel-for = Не хватает мензурки с топливом для горелки, вставьте: <b>ПКМ</b>
 # machine draft
-off-burner-with = С конфорки с помощью { CASE($a1, "gen") }.
+off-burner-with = Выключить горелку: <b>Alt + ЛКМ</b>.
 # machine draft
 you-can-start-a-flame-with-a = Вы можете разжечь пламя горючим устройством.
 # machine draft
-you-could-install-a-for-faster-cooling = Для более быстрого охлаждения можно установить { CASE($a1, "acc") }.
+you-could-install-a-for-faster-cooling = Для более быстрого охлаждения можно установить <b>конденсор</b>.
 # machine draft
-you-can-to-see-reagent-boiling-points = Вы можете { CASE($a1, "acc") }, чтобы увидеть температуры кипения реагентов и свойства топлива.
+you-can-to-see-reagent-boiling-points = <b>Осмотрите подробнее</b>, чтобы увидеть температуры кипения реагентов и свойства топлива.
 # machine draft
-the-whole-aparatus-can-be-apart = Весь аппарат можно { $a1 } на части.
+the-whole-aparatus-can-be-apart = Весь аппарат можно разобрать <b>ломом</b>.
 # machine draft
 upon-cross-examining-the-flasks-reagents = Сверив содержимое колбы с таблицей, вы видите температуры кипения каждого присутствующего реагента.
 # machine draft

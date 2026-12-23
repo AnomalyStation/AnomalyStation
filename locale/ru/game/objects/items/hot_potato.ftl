@@ -1,5 +1,8 @@
 # machine draft
-text = { $a1 } { $a2 }!
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [explodes] взрывается
+       *[activates] срабатывает
+    }!
 # machine draft
 activates-youve-ran-out-of-time = { CAPITALIZE(CASE($a1, "nom")) } активируется! Время вышло!
 # machine draft

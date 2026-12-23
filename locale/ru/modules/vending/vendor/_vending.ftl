@@ -1,13 +1,19 @@
 # machine draft
-panel = Панель { CASE($a1, "gen") }
+panel = { $a1 ->
+        [Close] Закрыть
+       *[Open] Открыть
+    } панель
 # machine draft
 restock-vending-machine = Пополнить торговый автомат{ $a1 }
 # machine draft
 and-collect = {" "}и собрать { CASE($a1, "acc") }
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Его техническую панель можно { $a2 ->
+        [closed] <b>закрутить</b>
+       *[open] <b>открутить</b>
+    } отвёрткой.
 # machine draft
-the-machine-may-be-apart = Машину можно { $a1 } на части.
+the-machine-may-be-apart = Машину можно разобрать <b>ломом</b>.
 # machine draft
 can-be-restocked-with-with-the-panel = { CAPITALIZE(CASE($a1, "nom")) } можно пополнить { CASE($a2, "ins") } при открытой панели.
 # machine draft
@@ -23,3 +29,5 @@ is-fully-stocked = { CAPITALIZE(CASE($a1, "nom")) } полностью запо�
 it-should-have-a-handfull-of-stored = Судя по недостающим предметам, там должна храниться горсть { CASE($a1, "gen") }.
 # machine draft
 it-should-have-at-least-a-full = Внутри должно быть как минимум целая зарплата в { $a1 }!
+# machine draft
+this-boards-card-reader-component-has-be = Модуль считывателя карт на этой плате вырезан вместе с диском выбора бренда.

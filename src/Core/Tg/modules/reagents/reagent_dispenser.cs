@@ -152,7 +152,7 @@ public partial class obj_structure_reagent_dispensers : obj_structure
             obj_structure_reagent_dispensers_plumbed_storage new_tank = Dm.@new<obj_structure_reagent_dispensers_plumbed_storage>(drop_location());
             ((datum_reagents)new_tank.reagents).maximum_volume = ((datum_reagents)reagents).maximum_volume;
             await ((datum_reagents)reagents).trans_to(new_tank, ((datum_reagents)reagents).total_volume);
-            new_tank.name = Dm.text("stationary []", name);
+            new_tank.name = I18n.Kept(Tx.stationary, name);
             new_tank.update_appearance(UPDATE_OVERLAYS);
             await new_tank.set_anchored(anchored);
             qdel(this);

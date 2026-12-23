@@ -1,5 +1,8 @@
 # machine draft
-plant = растение { CASE($a1, "gen") }
+plant = { $a1 ->
+        [Water] Полить
+       *[Feed] Подкормить
+    } растение
 # machine draft
 s-auto-grow-functionality-shuts-off = Функция автороста { CASE($a1, "gen") } отключается!
 # machine draft
@@ -23,7 +26,7 @@ its-filled-with-weeds = Оно заполнено сорняками!
 # machine draft
 its-filled-with-tiny-worms = Оно набито крошечными червями!
 # machine draft
-the-is-overtaken-by-some = { CAPITALIZE(CASE($a1, "nom")) } охвачен чем-то вроде { CASE($a2, "gen") }!
+the-is-overtaken-by-some = На месте { CASE($a1, "gen") } теперь растёт: { $a2 }!
 # machine draft
 suddenly-mutates-into = { CAPITALIZE(CASE($a1, "nom")) } вдруг мутирует в { CASE($a2, "acc") }!
 # machine draft
@@ -111,7 +114,13 @@ you-cant-get-any-extract-out-of = Вы не можете получить экс
 # machine draft
 has-no-power = У { CASE($a1, "gen") } нет питания.
 # machine draft
-you-s-autogrow-function = Вы { $a1 } функцию автороста { CASE($a2, "gen") }{ $a3 }.
+you-s-autogrow-function = Вы { $a1 ->
+        [activate] включаете
+       *[deactivated] выключаете
+    } функцию автороста { CASE($a2, "gen") }{ $a1 ->
+        [activate] , поддерживая здоровье лотка ценой высокого расхода энергии
+       *[deactivated] {""}
+    }.
 # machine draft
 you-empty-s-nutrient-tank = Вы опустошаете бак с питательными веществами { CASE($a1, "gen") }.
 # machine draft
@@ -134,3 +143,13 @@ you-carefully-shear-the-genes-off-of = Вы аккуратно срезаете 
 you-carefully-integrate-the-grafted-plan = Вы аккуратно приживляете привитую ветвь к растению { $a1 }, наделяя его чертой { $a2 }.
 # machine draft
 use-ctrl-click-to-activate-autogrow-rmb = <b>Ctrl+клик</b> включает автовыращивание. <b>ПКМ</b> опустошает запас удобрений в лотке.
+# machine draft
+hydroponics-tray = гидропонный лоток
+    .gen = гидропонного лотка
+    .dat = гидропонному лотку
+    .acc = гидропонный лоток
+    .ins = гидропонным лотком
+    .pre = гидропонном лотке
+    .gender = male
+# machine draft
+a-basin-used-to-grow-plants-in = Ёмкость для выращивания растений.

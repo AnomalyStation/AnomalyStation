@@ -58,3 +58,17 @@ you-examine-closer-and-note-the-followin = <i>Вы рассматриваете 
 you-get-a-menacing-aura-of-fizziness = От него исходит угрожающая аура шипучести...
 # machine draft
 takes-a-big-sip-from-it-looks = { CAPITALIZE(CASE($a1, "nom")) } делает большой глоток из { CASE($a2, "gen") }! Похоже на попытку самоубийства!
+# machine draft
+lemon-lime-soda = лимонно-лаймовая газировка
+    .gen = лимонно-лаймовой газировки
+    .dat = лимонно-лаймовой газировке
+    .acc = лимонно-лаймовую газировку
+    .ins = лимонно-лаймовой газировкой
+    .pre = лимонно-лаймовой газировке
+    .gender = female
+# machine draft
+mars-favourite-rice-beer-brand-200-years = Любимая марка рисового пива на Марсе вот уже 200 лет.
+# machine draft
+mars-most-middling-rice-beer-brand-not = Самая средненькая марка рисового пива на Марсе. Не так популярна, как «Эбису», но вполне довольна вторым местом.
+# machine draft
+mars-underdog-rice-beer-brand-popular-am = Марка-аутсайдер среди марсианского рисового пива. Популярна у якудза по неизвестным причинам.

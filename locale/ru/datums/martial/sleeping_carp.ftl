@@ -65,12 +65,30 @@ you-dodge = Вы уворачиваетесь от { $a1 }
 you-club-yourself-over-the-head-with = Вы огреваете себя по голове { CASE($a1, "ins") }.
 # BandaStation: code/datums/martial/sleeping_carp.dm
 it-would-be-dishonorable-to-attack-a = Было бы бесчестно нападать на врага, пока он не может отбиться.
-# BandaStation: code/datums/martial/sleeping_carp.dm
-s-with = { $a1 } { $a2 } { CASE($a3, "acc") } с помощью { CASE($a4, "ins") }!
-# BandaStation: code/datums/martial/sleeping_carp.dm
-s-you-with = { $a1 } { $a2 } вас с помощью { CASE($a3, "ins") }!
-# BandaStation: code/datums/martial/sleeping_carp.dm
-you-with = Вы { $a1 }е { CASE($a2, "acc") } с помощью { CASE($a3, "ins") }!
+# machine draft
+s-with = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [club] дубасит
+        [smack] шлёпает
+        [broadside] бьёт плашмя
+        [beat] колотит
+       *[slam] лупит
+    } { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }!
+# machine draft
+s-you-with = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [club] дубасит
+        [smack] шлёпает
+        [broadside] бьёт плашмя
+        [beat] колотит
+       *[slam] лупит
+    } вас с помощью { CASE($a3, "gen") }!
+# machine draft
+you-with = Вы { $a1 ->
+        [club] дубасите
+        [smack] шлёпаете
+        [broadside] бьёте плашмя
+        [beat] колотите
+       *[slam] лупите
+    } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }!
 # BandaStation: code/datums/martial/sleeping_carp.dm
 collapses = { $a1 } падает!
 # BandaStation: code/datums/martial/sleeping_carp.dm
@@ -92,4 +110,9 @@ you-deliver-a-heavy-hit-to-s = Вы наносите сокрушительны�
         [plural] их
     }!
 # machine draft
-effortlessly-swats-aside-can-block-bulle = { CAPITALIZE(CASE($a1, "nom")) } без труда отмахивается от { CASE($a2, "gen") }! Пули отбиваются голыми руками!
+effortlessly-swats-aside-can-block-bulle = { CAPITALIZE(CASE($a1, "nom")) } без труда отбивает { CASE($a2, "acc") }! { CAPITALIZE(WORD($a3)) } { GENDER($a3) ->
+        [female] умеет
+        [neuter] умеет
+        [plural] умеют
+       *[male] умеет
+    } отбивать пули голыми руками!

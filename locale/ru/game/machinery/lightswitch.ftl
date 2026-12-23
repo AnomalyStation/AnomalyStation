@@ -1,7 +1,11 @@
 # machine draft
 light-switch = выключатель света ({ $a1 })
-# BandaStation: code/datums/components/food/edible.dm
-it-is = Состав пищи: { $a1 }.
+# machine draft
+it-is = Выключатель { $a1 ->
+         [on] включён
+         [off] выключен
+        *[unpowered] обесточен
+    }.
 # machine draft
 unpowered = обесточено
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm

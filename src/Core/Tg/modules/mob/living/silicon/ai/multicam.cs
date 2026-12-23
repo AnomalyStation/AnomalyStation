@@ -325,7 +325,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         C.set_view_size(3, 3, FALSE);
         C.set_view_center(get_turf(eyeobj));
         C.set_ai(this);
-        C.aiEye.name = Dm.text("[] (Secondary AI Eye)", name);
+        C.aiEye.name = I18n.Kept(Tx.secondary_ai_eye, name);
         if (!Dm.truthy(silent))
             to_chat(this, span_notice(I18n.T(Tx.added_new_multicamera_window)));
         return C;

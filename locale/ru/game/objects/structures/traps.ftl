@@ -16,3 +16,11 @@ with-a-crack-the-hostile-constructs-come = С треском враждебны�
 fugitive-has-triggered-this-trap-in-the = Беглец задел эту ловушку в { $a1 }!
 # machine draft
 you-set-up-examine-while-close-to = Вы устанавливаете { CASE($a1, "acc") }. Осмотрите вблизи, чтобы обезвредить.
+# machine draft
+bounty-trap = ловушка за награду
+    .gen = ловушки за награду
+    .dat = ловушке за награду
+    .acc = ловушку за награду
+    .ins = ловушкой за награду
+    .pre = ловушке за награду
+    .gender = female

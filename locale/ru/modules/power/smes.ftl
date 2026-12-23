@@ -1,5 +1,5 @@
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно открыть или закрыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -7,19 +7,19 @@ closed = закрыта
 # BandaStation: code/game/machinery/_machinery.dm
 opened = открыта
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
-it-can-to-rotate = Это можно { $a1 } для поворота.
+it-can-to-rotate = Его можно повернуть <b>гаечным ключом</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft
-a-terminal-that-requires-needs-to-be = Нужно установить терминал, требующий { CASE($a1, "acc") }!
+a-terminal-that-requires-needs-to-be = Нужно установить терминал, для него требуется: { $a1 }!
 # machine draft
 n10-cable-pieces = 10 кусков кабеля
 # machine draft
-the-terminal-can-be-apart = Терминал можно { $a1 } на части.
+the-terminal-can-be-apart = Терминал можно разобрать <b>кусачками</b>.
 # BandaStation: modular_bandastation/translations/public/ru_verbs.toml
 cut = разрезаете
 # machine draft

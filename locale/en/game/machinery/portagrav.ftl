@@ -8,3 +8,5 @@ it-is-anchored = It is{ $a1 } anchored.
 not = {" "}not
 right-click-to-toggle = <b>Right-click</b> to toggle { $a1 }.
 sparks-fly-out-of = Sparks fly out of { $a1 }!
+portable-gravity-unit = Portable Gravity Unit
+generates-gravity-around-itself-powered = Generates gravity around itself. Powered by wire or cell. Must be anchored before use.

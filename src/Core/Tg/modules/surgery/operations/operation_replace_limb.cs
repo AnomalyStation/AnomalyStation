@@ -35,7 +35,7 @@ public partial class datum_surgery_operation_limb_replace_limb : datum_surgery_o
         if (option == null)
         {
             option = Dm.@new<datum_radial_menu_choice>();
-            option.name = I18n.T(Tx.augment_with, Dm.initial(tool, (obj_item o) => o.name));
+            option.name = I18n.Kept(Tx.augment_with, Dm.initial(tool, (obj_item o) => o.name));
             option.info = I18n.T(Tx.replace_the_patients_with, Dm.initial(limb, (obj_item o) => o.name), Dm.initial(tool, (obj_item o) => o.name));
             option.image = image(tool.type);
             LAZYSET(ref cached_augment_options, tool.type, option);

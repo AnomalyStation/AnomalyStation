@@ -5,7 +5,11 @@ last = последний
 # machine draft
 first = первый
 # machine draft
-you-set-the-restrictor-to-the-position = Вы устанавливаете ограничитель в положение { $a1 }.
+you-set-the-restrictor-to-the-position = Вы устанавливаете ограничитель в { $a1 ->
+        [middle] среднее
+        [last] последнее
+       *[first] первое
+    } положение.
 # machine draft
 you-broke-the-restrictor = Вы сломали ограничитель!
 # machine draft

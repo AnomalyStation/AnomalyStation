@@ -2,17 +2,21 @@
 there-is-a-usb-port-on-the = Спереди есть USB-порт.
 # machine draft
 is-connected-to-by-a-usb-port = { CAPITALIZE(CASE($a1, "nom")) } подключен{ GENDER($a1) ->
-       *[male] {""}
         [female] а
         [neuter] о
         [plural] ы
-    } к { CASE($a2, "dat") } через USB-порт.
+       *[other] {""}
+    } к { GENDER($a2) ->
+        [female] ней
+        [plural] ним
+       *[other] нему
+    } через USB-порт.
 # machine draft
-attached-to-with-a-usb-cable = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } подключен{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
+attached-to-with-a-usb-cable = { WORD($a1) } подключ{ GENDER($a1) ->
+        [female] ена
+        [neuter] ено
+        [plural] ены
+       *[other] ён
     } к { CASE($a3, "dat") } USB-кабелем.
 # machine draft
 usb-already-connected = USB уже подключён

@@ -85,7 +85,7 @@ public partial class datum_action_innate_seek_prey : datum_action_innate
 
         if (Dm.truthy(the_construct.seeking))
         {
-            desc = "None can hide from Nar'Sie, activate to track a survivor attempting to flee the red harvest!";
+            desc = I18n.T(Tx.none_can_hide_from_narsie_activate_to);
             button_icon_state = "cult_mark";
             the_construct.seeking = FALSE;
             to_chat(the_construct, span_cult_italic(I18n.T(Tx.you_are_now_tracking_narsie_return_to)));
@@ -101,7 +101,7 @@ public partial class datum_action_innate_seek_prey : datum_action_innate
         the_construct.construct_master = pick(GLOB.cult_narsie.souls_needed) as mob;
         var real_target = (mob_living)the_construct.construct_master; //We can typecast this way because Narsie only allows /mob/living into the souls list
         to_chat(the_construct, span_cult_italic(I18n.T(Tx.you_are_now_tracking_your_prey_harvest, real_target.real_name, real_target.p_them())));
-        desc = "Activate to track Nar'Sie!";
+        desc = I18n.T(Tx.activate_to_track_narsie);
         button_icon_state = "sintouch";
         the_construct.seeking = TRUE;
         return null;

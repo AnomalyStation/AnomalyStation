@@ -34,3 +34,11 @@ failed-to-make-the-component = не удалось сделать компоне
 circuit-needs-to-be-in-a-compatible = схема должна находиться в совместимой оболочке
 # machine draft
 you-cant-insert-multiple-instances-of-th = Нельзя вставить несколько экземпляров этого компонента в одну схему!
+# machine draft
+text = { $a1 } ({ $a2 })
+    .gen = { CASE($a1, "gen") } ({ $a2 })
+    .dat = { CASE($a1, "dat") } ({ $a2 })
+    .acc = { CASE($a1, "acc") } ({ $a2 })
+    .ins = { CASE($a1, "ins") } ({ $a2 })
+    .pre = { CASE($a1, "pre") } ({ $a2 })
+    .gender = { GENDER($a1) }

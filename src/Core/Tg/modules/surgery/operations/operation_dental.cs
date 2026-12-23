@@ -75,7 +75,7 @@ public partial class datum_surgery_operation_limb_add_dental_implant : datum_sur
         await surgeon.transferItemToLoc(pill, limb, TRUE);
 
         datum_action_item_action_activate_pill pill_action = Dm.@new<datum_action_item_action_activate_pill>(pill);
-        pill_action.name = I18n.T(Tx.activate, pill.name);
+        pill_action.name = I18n.Kept(Tx.activate, pill.name);
         await pill_action.build_all_button_icons();
         await pill_action.Grant(limb.owner); //The pill never actually goes in an inventory slot, so the owner doesn't inherit actions from it
 

@@ -39,7 +39,10 @@ arcane-and-forbidden-knowledge-floods-yo = Тайные и запретные з
 # machine draft
 the-mansus-has-modified-your-targets-go = Мансус изменил ваши цели. Найдите их!
 # machine draft
-the = { $a1 }, { $a2 }.
+the = { $a1 }, { $a2 ->
+         [human] человек
+        *[other] { $a2 }
+    }.
 # machine draft
 the-mansus-has-modified-your-targets = Мансус изменил ваши цели.
 # machine draft

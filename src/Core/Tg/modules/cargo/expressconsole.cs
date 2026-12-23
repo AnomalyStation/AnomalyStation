@@ -51,8 +51,8 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
     // tg: code/modules/cargo/expressconsole.dm:5
     public obj_machinery_computer_cargo_express()
     {
-        name = "express supply console";
-        desc = "This console allows the user to purchase a package with 1/40th of the delivery time: made possible by Nanotrasen's new \"1500mm Orbital Railgun\".All sales are near instantaneous - please choose carefully";
+        name = I18n.T(Tx.express_supply_console);
+        desc = I18n.T(Tx.this_console_allows_the_user_to_purchase);
         icon_state = "computer";
         icon_screen = "supply_express";
         circuit = typeof(obj_item_circuitboard_computer_cargo_express);
@@ -218,7 +218,7 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
                 var new_beacon = Dm.@new<obj_item_supplypod_beacon>(drop_location());
                 new_beacon.link_console(this, user as mob_living); //rather than in beacon's Initialize(), we can assign the computer to the beacon by reusing this proc)
                 printed_beacons++; //printed_beacons starts at 0, so the first one out will be called beacon # 1
-                beacon.name = I18n.T(Tx.supply_pod_beacon, printed_beacons);
+                beacon.name = I18n.Kept(Tx.supply_pod_beacon, printed_beacons);
                 break;
             }
             case "add": //Generate Supply Order first

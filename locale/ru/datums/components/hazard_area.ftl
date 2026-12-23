@@ -5,9 +5,9 @@ you-slip-and-fall-off = вы поскальзываетесь и падаете!
 # machine draft
 you-fall-off = вы падаете!
 # machine draft
-appear-to-be-largely-immobilized-through = { CAPITALIZE(CASE($a1, "nom")) } кажется в основном обездвиженн{ GENDER($a1) ->
-       *[male] ым
-        [female] ой
-        [neuter] ым
-        [plural] ыми
+appear-to-be-largely-immobilized-through = { WORD($a1) }, похоже, почти обездвижен{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[other] {""}
     } неизвестными средствами.

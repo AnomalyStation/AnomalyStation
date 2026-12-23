@@ -1,9 +1,18 @@
 # machine draft
-pda = КПК { CASE($a1, "gen") }
+pda = { $a1 ->
+        [Swap] Заменить
+       *[Insert] Вставить
+    } КПК
 # machine draft
-id = ID { $a1 }
+id = { $a1 ->
+        [Swap] Заменить
+       *[Insert] Вставить
+    } ID-карту
 # machine draft
-nchor = { $a1 }якорь
+nchor = { $a1 ->
+        [Una] Открепить
+       *[A] Закрепить
+    }
 # machine draft
 isnt-broken = не сломано!
 # machine draft

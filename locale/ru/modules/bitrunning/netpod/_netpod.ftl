@@ -17,7 +17,7 @@ disable-scan = Отключить скан
 # machine draft
 enable-scan = Включить скан
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно открыть или закрыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
@@ -25,11 +25,11 @@ close = перекрыть
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
-its-hatch-can-be = Его люк можно { $a1 } { $a2 }.
+its-hatch-can-be = Люк можно открыть или закрыть <b>ломом</b>.
 # BandaStation: code/game/machinery/_machinery.dm
 closed = закрыта
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
@@ -45,7 +45,10 @@ it-has-a-security-system-that-will = Имеется система безопа�
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 occupant-scanning-is-currently-enabled-w = В настоящее время включено сканирование пользователя, благодаря чему аватары будут выглядят как пользователь при первом его создании.
 # machine draft
-alt-click-to-occupant-scanning = Alt-клик, чтобы { $a1 } сканирование пациента.
+alt-click-to-occupant-scanning = Alt-клик, чтобы { $a1 ->
+        [disable] выключить
+       *[enable] включить
+    } сканирование пациента.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 disable = выключить
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
@@ -59,7 +62,10 @@ as-an-observer-you-can-click-this = Как наблюдатель, вы може
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 it-can-be-pried-open-with-a = Оно может быть насильно открыто монтировкой, но системы безопасности оповестят пользователя.
 # machine draft
-scanning = сканирование { CASE($a1, "gen") }
+scanning = { $a1 ->
+        [enabled] сканирование включено
+       *[disabled] сканирование выключено
+    }
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 enabled = включено
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm

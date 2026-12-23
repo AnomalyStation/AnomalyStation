@@ -231,7 +231,7 @@ public partial class datum_component_blob_minion : datum_component
             return null;
         var strains = Dm.sub(subtypesof(typeof(datum_blobstrain)), Dm.list(typeof(datum_blobstrain_reagent), typeof(datum_blobstrain_multiplex))) as DmList;
         strain_properties_changed(null, (datum_blobstrain)Dm.@new((Type)pick(strains)));
-        minion.name = Dm.text("[] []", lowertext(our_strain.name), minion.name);
+        minion.name = I18n.Kept(Tx.text, lowertext(our_strain.name), minion.name);
         minion.maxHealth *= our_strain.max_mob_health_multiplier;
         minion.health *= our_strain.max_mob_health_multiplier;
         return MUTATED_NO_FURTHER_MUTATIONS;

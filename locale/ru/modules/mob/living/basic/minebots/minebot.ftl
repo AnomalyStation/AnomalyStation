@@ -1,19 +1,29 @@
 # machine draft
-now = теперь { $a1 }
+now = { $a1 ->
+        [attacking] теперь атакует
+        [collecting] теперь собирает
+       *[other] режим переключён
+    }
 # machine draft
-look-slightly-dented = { CAPITALIZE(CASE($a1, "nom")) } выгляд{ GENDER($a1) ->
-       *[male] {""}
-        [female] и
-        [neuter] и
-        [plural] я
-    }т слегка помятым.
+look-slightly-dented = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } слегка помят{ GENDER($a1) ->
+        [female] ой
+        [neuter] ым
+        [plural] ыми
+       *[other] ым
+    }.
 # machine draft
-look-severely-dented = { CAPITALIZE(CASE($a1, "nom")) } выгляд{ GENDER($a1) ->
-       *[male] {""}
-        [female] и
-        [neuter] и
-        [plural] я
-    }т сильно помятым!
+look-severely-dented = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } сильно помят{ GENDER($a1) ->
+        [female] ой
+        [neuter] ым
+        [plural] ыми
+       *[other] ым
+    }!
 # machine draft
 mod-capacity-remaining = Осталось <b>{ $a1 }%</b> ёмкости модулей.
 # BandaStation: code/modules/projectiles/guns/energy/kinetic_accelerator.dm

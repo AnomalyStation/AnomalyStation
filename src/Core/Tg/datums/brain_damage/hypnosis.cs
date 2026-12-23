@@ -65,7 +65,7 @@ public partial class datum_brain_trauma_hypnosis : datum_brain_trauma
         antagonist.objectives = Dm.list(fixation);
 
         if (hypno_alert != null) // throw_alert gives null for a mob that refuses the alert (tg would runtime here)
-            hypno_alert.desc = I18n.T(Tx.your_mind_seems_to_be_fixated_on, hypnotic_phrase);
+            hypno_alert.desc = I18n.Kept(Tx.your_mind_seems_to_be_fixated_on, hypnotic_phrase);
         return await base.on_gain();
     }
 

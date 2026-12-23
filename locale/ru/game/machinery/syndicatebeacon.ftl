@@ -21,7 +21,10 @@ is-now-standard-lengths-away-to-the = { CAPITALIZE(CASE($a1, "nom")) } тепе�
 # machine draft
 insufficient-charge-detected-powering-do = Обнаружен недостаточный заряд - отключение
 # machine draft
-is = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }.
+is = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [on] включён
+        *[off] выключен
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
@@ -38,3 +41,13 @@ you-bolt-to-the-floor = Вы прикручиваете { CASE($a1, "acc") } к 
 locked-in = Заперт.
 # machine draft
 you-cant-fit-the-screwdriver-into-s = Отвёртка не подходит к болтам { CASE($a1, "gen") }! Попробуйте гаечный ключ.
+# machine draft
+ominous-beacon = зловещий маяк
+    .gen = зловещего маяка
+    .dat = зловещему маяку
+    .acc = зловещий маяк
+    .ins = зловещим маяком
+    .pre = зловещем маяке
+    .gender = male
+# machine draft
+this-looks-very-suspicious = Выглядит это очень подозрительно...

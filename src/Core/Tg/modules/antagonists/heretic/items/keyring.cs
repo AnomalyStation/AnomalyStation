@@ -21,8 +21,8 @@ public partial class obj_effect_lock_portal : obj_effect
     // tg: code/modules/antagonists/heretic/items/keyring.dm:2
     public obj_effect_lock_portal()
     {
-        name = "crack in reality";
-        desc = "A crack in space, impossibly deep and painful to the eyes. Definitely not safe.";
+        name = I18n.T(Tx.crack_in_reality);
+        desc = I18n.T(Tx.a_crack_in_space_impossibly_deep_and);
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "realitycrack";
         light_system = 1;

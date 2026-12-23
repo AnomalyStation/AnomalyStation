@@ -1,5 +1,5 @@
 # machine draft
-you-can-start-constructing-a-critter-siz = Вы можете начать строить мех размером с зверька с помощью { CASE($a1, "gen") }.
+you-can-start-constructing-a-critter-siz = Вы можете начать строить мех размером с зверька с помощью <b>ноги киборга</b>.
 # machine draft
 cyborg-leg = киборг-нога
 # machine draft

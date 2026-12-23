@@ -82,7 +82,7 @@ public partial class obj_item_autosurgeon : obj_item
         stored_organ = loaded_organ;
         await loaded_organ.forceMove(this);
 
-        name = Dm.text("[] ([])", Dm.initial(this, nameof(name)), stored_organ.name); //to tell you the organ type, like "suspicious autosurgeon (Reviver implant)"
+        name = I18n.Kept(Tx.text, Dm.initial(this, nameof(name)), stored_organ.name); //to tell you the organ type, like "suspicious autosurgeon (Reviver implant)"
         update_appearance();
     }
 
@@ -153,7 +153,7 @@ public partial class obj_item_autosurgeon : obj_item
 
         uses = Dm.num(uses) - 1;
         if (Dm.num(uses) <= 0)
-            desc = Dm.text("[] Looks like it's been used up.", Dm.initial(this, nameof(desc)));
+            desc = I18n.Kept(Tx.looks_like_its_been_used_up, Dm.initial(this, nameof(desc)));
     }
 
     // tg: code/modules/surgery/organs/autosurgeon.dm:119
@@ -202,7 +202,7 @@ public partial class obj_item_autosurgeon : obj_item
             screwtool.play_tool_sound(this);
             uses = Dm.num(uses) - 1;
             if (Dm.num(uses) <= 0)
-                desc = Dm.text("[] Looks like it's been used up.", Dm.initial(this, nameof(desc)));
+                desc = I18n.Kept(Tx.looks_like_its_been_used_up, Dm.initial(this, nameof(desc)));
             update_appearance(UPDATE_ICON);
         }
         return TRUE;

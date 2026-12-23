@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_cleanable_blood;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,11 +107,11 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
         object dot = base.update_name(updates);
         name = Dm.initial(this, (obj_effect_decal_cleanable_blood p) => p.name);
         if (Dm.truthy(base_name))
-            name = Dm.text("[] []", base_name, get_blood_string());
+            name = I18n.Kept(Tx.text, base_name, get_blood_string());
         if (Dm.truthy(base_suffix))
-            name = Dm.text("[] []", Dm.truthy(base_name) ? name : get_blood_string(), base_suffix);
+            name = I18n.Kept(Tx.text, Dm.truthy(base_name) ? name : get_blood_string(), base_suffix);
         if (Dm.truthy(dried) && Dm.truthy(dry_prefix))
-            name = Dm.text("[] []", dry_prefix, name);
+            name = I18n.Kept(Tx.text, dry_prefix, name);
         return dot;
     }
 
@@ -577,7 +578,7 @@ public partial class obj_effect_decal_cleanable_blood_trail : obj_effect_decal_c
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = Dm.text("A []trail of [].", Dm.truthy(dried) ? "dried " : "", get_blood_string());
+        desc = I18n.Kept(Tx.a_trail_of, Dm.truthy(dried) ? "dried " : "", get_blood_string());
         return dot;
     }
 

@@ -6,3 +6,5 @@ need-more-kidnaps = need more kidnaps!
 must-wait = must wait { $a1 }!
 opening-window = opening window...
 too-strong = too strong!
+voidwalker = voidwalker
+a-glass-like-entity-from-the-void = A glass-like entity from the void between stars. You probably shouldn't stare.

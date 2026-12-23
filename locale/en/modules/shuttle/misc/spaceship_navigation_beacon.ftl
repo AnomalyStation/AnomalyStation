@@ -7,3 +7,6 @@ khz-is-printed-on-the-side = '{ $a1 } kHz' is printed on the side.
 the-blinking-red-light-on-the-front = The blinking red light on the front indicates that this beacon is LOCKED.
 the-blinking-green-light-on-the-front = The blinking green light on the front indicates that this beacon is operating normally.
 the-backside-has-instructions-in-various = The backside has instructions in various galactic languages detailing how this can be deployed <b>in hand</b> without any special tools.
+radio-navigation-gigabeacon = radio navigation gigabeacon
+a-device-that-constantly-transmits-its-p = A device that constantly transmits its position over several different commonly used maritime navigation frequencies. Used to create shuttle navigation waypoints in unexplored or undeveloped areas.
+text = { $a1 } { $a2 }-{ $a3 }

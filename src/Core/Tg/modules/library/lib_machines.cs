@@ -833,7 +833,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
             if (!QDELETED(this))
             {
                 obj_item_book printed_book = Dm.@new<obj_item_book>(get_turf(this));
-                printed_book.name = Dm.text("Book: []", title);
+                printed_book.name = I18n.Kept(Tx.book, title);
                 printed_book.book_data = Dm.@new<datum_book_info>();
                 datum_book_info fill = printed_book.book_data;
                 fill.set_title(title, trusted: TRUE);
@@ -1057,7 +1057,7 @@ public partial class obj_machinery_bookbinder : obj_machinery
         obj_item_book bound_book = Dm.@new<obj_item_book>(loc);
         bound_book.book_data.set_content_using_paper(draw_from);
         bound_book.book_data.set_author(scanned_name, trusted: FALSE);
-        bound_book.name = I18n.T(Tx.print_job, rand(100, 999));
+        bound_book.name = I18n.Kept(Tx.print_job, rand(100, 999));
         bound_book.gen_random_icon_state();
         scanned_name = null;
 

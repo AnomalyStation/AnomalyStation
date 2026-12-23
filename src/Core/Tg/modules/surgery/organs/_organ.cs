@@ -21,7 +21,7 @@ public partial class obj_item_organ : obj_item
     // tg: code/modules/surgery/organs/_organ.dm:2-6
     public obj_item_organ()
     {
-        name = "organ";
+        name = I18n.T(Tx.organ);
         icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         abstract_type = typeof(obj_item_organ);
         w_class = WEIGHT_CLASS_SMALL;

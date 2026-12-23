@@ -30,8 +30,8 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
     // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6  (the generated constructor, kept here: hand mode)
     public mob_living_basic_voidwalker()
     {
-        name = "voidwalker";
-        desc = "A glass-like entity from the void between stars. You probably shouldn't stare.";
+        name = I18n.T(Tx.voidwalker);
+        desc = I18n.T(Tx.a_glass_like_entity_from_the_void);
         icon = Dm.resource("icons/mob/simple/voidwalker.dmi");
         icon_state = "voidwalker";
         mob_biotypes = 128;

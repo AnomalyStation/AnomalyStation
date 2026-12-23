@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_battle_royale;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_implant_explosive_battle_royale : obj_item_implant
         RegisterSignal(target, COMSIG_LIVING_LIFE, nameof(on_life));
         if (!Dm.truthy(battle_started))
             return dot;
-        name = Dm.text("[] - []", name, imp_in.real_name);
+        name = I18n.Kept(Tx.text, name, imp_in.real_name);
         camera = await target.AddComponent(typeof(datum_component_simple_bodycam), "rumble royale tracker", Dm.text("Competitor []", target.real_name), BATTLE_ROYALE_CAMERA_NET, TRUE);
         await announce();
         if (Dm.truthy(area_limited))
@@ -96,7 +97,7 @@ public partial class obj_item_implant_explosive_battle_royale : obj_item_implant
         this.target_area_name = Dm.str(target_area_name);
         this.limited_areas = limited_areas;
         battle_started = TRUE;
-        name = Dm.text("[] - []", name, imp_in.real_name);
+        name = I18n.Kept(Tx.text, name, imp_in.real_name);
         await imp_in.AddComponent(typeof(datum_component_simple_bodycam), "rumble royale tracker", Dm.text("Competitor []", imp_in.real_name), BATTLE_ROYALE_CAMERA_NET, TRUE);
         await AddComponent(typeof(datum_component_gps), Dm.text("Rumble Royale - []", imp_in.real_name));
         playsound(loc, Dm.resource("sound/items/timer.ogg"), 50, vary: FALSE);

@@ -36,8 +36,8 @@ public partial class obj_item_assembly : obj_item
     // tg: code/modules/assembly/assembly.dm:3  (the generated constructor, kept with the hand-declared var: types-converter.md 3.2)
     public obj_item_assembly()
     {
-        name = "assembly";
-        desc = "A small electronic device that should never exist.";
+        name = I18n.T(Tx.assembly);
+        desc = I18n.T(Tx.a_small_electronic_device_that_should_ne);
         icon = Dm.resource("icons/obj/devices/new_assemblies.dmi");
         icon_state = "";
         obj_flags = 4096;

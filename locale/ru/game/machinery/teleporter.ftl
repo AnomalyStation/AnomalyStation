@@ -11,7 +11,10 @@ data-uploaded-from-buffer = данные загружены из буфера
 # machine draft
 the-teleporter-hub-isnt-responding = Хаб телепортера не отвечает.
 # machine draft
-teleporter-engaged = Телепортер { $a1 }включён!
+teleporter-engaged = Телепортер { $a1 ->
+         [dis] выключен
+        *[other] включён
+    }!
 # machine draft
 dis = дис
 # machine draft

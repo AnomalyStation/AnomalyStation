@@ -68,3 +68,5 @@ boots-removed = ботинки сняты
 assembly-secured = узел закреплён
 # machine draft
 assembly-unsecured = узел откреплён
+# machine draft
+text = { $a1 } { $a2 }

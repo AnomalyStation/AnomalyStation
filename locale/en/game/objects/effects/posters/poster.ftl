@@ -13,3 +13,6 @@ a-falls-from-behind-the-poster = A { $a1 } falls from behind the poster.
 you-place-the-poster = You place the poster!
 rips-in-a-single-decisive-motion = { $a1 } rips { $a2 } in a single, decisive motion!
 booby-trap-poster = Booby trap poster
+text = { $a1 } - { $a2 }
+poster = poster - { $a1 }
+a-large-piece-of-space-resistant-printed = A large piece of space-resistant printed paper. { $a1 }

@@ -12,3 +12,13 @@ cannot-find = { CAPITALIZE(CASE($a1, "nom")) } не может найти <b>{ $
 malfunctions-spraying-chemicals-everywhe = { CAPITALIZE(CASE($a1, "nom")) } даёт сбой и разбрызгивает химикаты повсюду!
 # machine draft
 the-status-display-reads-recharge-rate-e = На дисплее состояния:{"\u000A"}Скорость зарядки: <b>{ $a1 }</b>.{"\u000A"}Расход энергии: <b>{ $a2 }</b>.
+# machine draft
+chem-dispenser = химический раздатчик
+    .gen = химического раздатчика
+    .dat = химическому раздатчику
+    .acc = химический раздатчик
+    .ins = химическим раздатчиком
+    .pre = химическом раздатчике
+    .gender = male
+# machine draft
+creates-and-dispenses-chemicals = Создаёт и раздаёт химические вещества.

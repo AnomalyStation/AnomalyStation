@@ -389,7 +389,7 @@ public partial class atom : datum
         if (Dm.truthy(Dm.bitand(material_flags, MATERIAL_ADD_PREFIX)))
         {
             object prefixes = await get_material_prefixes(materials);
-            name = I18n.T(Tx.text, prefixes, name);
+            name = I18n.Kept(Tx.text, prefixes, name);
         }
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_FINALIZE_MATERIAL_EFFECTS]))

@@ -171,22 +171,22 @@ public partial class obj_item_research_notes : obj_item
     {
         if (Dm.num(value) >= TECHWEB_TIER_5_POINTS)
         {
-            name = I18n.T(Tx.revolutionary_discovery_in_the_field_of, origin_type);
+            name = I18n.Kept(Tx.revolutionary_discovery_in_the_field_of, origin_type);
             icon_state = "docs_verified";
         }
         else if (Dm.num(value) >= TECHWEB_TIER_3_POINTS)
         {
-            name = I18n.T(Tx.essay_about, origin_type);
+            name = I18n.Kept(Tx.essay_about, origin_type);
             icon_state = "paper_words";
         }
         else if (Dm.num(value) >= TECHWEB_TIER_1_POINTS)
         {
-            name = I18n.T(Tx.notes_of, origin_type);
+            name = I18n.Kept(Tx.notes_of, origin_type);
             icon_state = "paperslip_words";
         }
         else
         {
-            name = I18n.T(Tx.fragmentary_data_of, origin_type);
+            name = I18n.Kept(Tx.fragmentary_data_of, origin_type);
             icon_state = "scrap";
         }
     }

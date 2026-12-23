@@ -25,7 +25,10 @@ your-shatters-in-a-discharge-of-dark = Ваш { $a1 } разбивается в 
 # machine draft
 your-hand-slips-setting-off-the-trigger = Ваша рука соскальзывает, нажимая на спуск!
 # machine draft
-is-now = { CAPITALIZE(CASE($a1, "nom")) } теперь { $a2 }
+is-now = { CAPITALIZE(CASE($a1, "nom")) }: ловушка теперь { $a2 ->
+        [armed] взведена
+       *[disarmed] разряжена
+    }
 # machine draft
 triggers = { CAPITALIZE(CASE($a1, "nom")) } приводит { CASE($a2, "acc") } в действие.
 # machine draft
@@ -40,3 +43,5 @@ craft-bola = Сделать болу
 is-strangling-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя { CASE($a3, "ins") }! Похоже, это попытка покончить с собой!
 # machine draft
 is-sticking-head-in-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } суёт голову в { CASE($a3, "acc") }! Похоже, это попытка покончить с собой!
+# machine draft
+a-pair-of-broken-zipties = Пара сломанных стяжек.

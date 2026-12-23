@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_pill_press;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class obj_machinery_plumbing_pill_press : obj_machinery_plumbing
     // tg: code/modules/plumbing/plumbers/pill_press.dm:5
     public obj_machinery_plumbing_pill_press()
     {
-        name = "chemical press";
-        desc = "A press that makes pills, patches and bottles.";
+        name = I18n.T(Tx.chemical_press);
+        desc = I18n.T(Tx.a_press_that_makes_pills_patches_and);
         icon_state = "pill_press";
     }
 
@@ -104,7 +105,7 @@ public partial class obj_machinery_plumbing_pill_press : obj_machinery_plumbing
                 suffix = "bottle";
                 break;
         }
-        container.name = Dm.text("[] []", product_name, suffix);
+        container.name = I18n.Kept(Tx.text, product_name, suffix);
         Waiting.NoSleep(((datum_reagents)reagents).trans_to(container, current_volume));
         if (istype(container, typeof(obj_item_reagent_containers_applicator_pill)))
         {

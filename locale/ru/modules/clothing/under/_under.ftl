@@ -21,7 +21,10 @@ functional-locked = Работают, Заблокированы
 # BandaStation: code/modules/clothing/under/_under.dm
 functional = Работают
 # machine draft
-alt-click-on-to-wear-it = Alt-клик по { CASE($a1, "dat") }, чтобы надеть его { $a2 }.
+alt-click-on-to-wear-it = Alt-клик по { CASE($a1, "dat") }, чтобы носить { $a2 ->
+        [normally] как обычно
+       *[casually] небрежно
+    }.
 # BandaStation: code/modules/clothing/under/_under.dm
 normally = стандартный
 # BandaStation: code/modules/clothing/under/_under.dm
@@ -53,7 +56,10 @@ s-medical-sensors-short-out = Медицинские датчики на { CASE(
 # BandaStation: code/modules/clothing/under/_under.dm
 the-makes-an-electronic-sizzling-sound = { CAPITALIZE(CASE($a1, "nom")) } издает электронный шипящий звук!
 # machine draft
-sensors = датчики { CASE($a1, "gen") }!
+sensors = датчики { $a1 ->
+        [missing] отсутствуют
+       *[other] не сломаны
+    }!
 # BandaStation: code/modules/clothing/under/_under.dm
 the-s-medical-sensors-flash-and-change = Медицинские датчики на { CASE($a1, "pre") } быстро мигают и меняются!
 # BandaStation: code/modules/clothing/under/_under.dm
@@ -93,10 +99,21 @@ install-suit-sensors = Установить датчики костюма
 # machine draft
 cut-suit-sensors = Перерезать датчики костюма
 # machine draft
-wear = Надеть { CASE($a1, "acc") }
+wear = { $a1 ->
+        [normally] Носить как обычно
+       *[casually] Носить небрежно
+    }
 # BandaStation: code/modules/clothing/under/_under.dm
 cant-be-adjusted = нельзя сменить стиль!
 # BandaStation: code/modules/clothing/under/_under.dm
 you-adjust-the-suit-to-wear-it = Вы изменяете стиль на свободный.
 # BandaStation: code/modules/clothing/under/_under.dm
 you-adjust-the-suit-back-to-normal = Вы изменяете стиль на стандартный.
+# machine draft
+under = нательная одежда
+    .gen = нательной одежды
+    .dat = нательной одежде
+    .acc = нательную одежду
+    .ins = нательной одеждой
+    .pre = нательной одежде
+    .gender = female

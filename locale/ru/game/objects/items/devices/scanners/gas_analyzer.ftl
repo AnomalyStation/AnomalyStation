@@ -2,13 +2,13 @@
 right-click-to-open-the-gas-reference = Щёлкните правой кнопкой по { CASE($a1, "dat") }, чтобы открыть справочник по газам.
 # machine draft
 alt-click-to-activate-the-barometer-func = Alt-клик по { CASE($a1, "dat") }, чтобы включить функцию барометра.
-# BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-begins-to-analyze-self-with-the-display = { $a1 } начинает анализировать себя при помощи { CASE($a3, "gen") }! Дисплей показывает, что { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } мёртв!
+# machine draft
+begins-to-analyze-self-with-the-display = { CAPITALIZE(CASE($a1, "nom")) } начинает анализировать себя при помощи { CASE($a3, "gen") }! Дисплей показывает, что { GENDER($a1) ->
+        [female] она мертва
+        [neuter] оно мертво
+        [plural] они мертвы
+       *[male] он мёртв
+    }!
 # machine draft
 s-barometer-function-is-preparing-itself = Барометр { CASE($a1, "gen") } подготавливается.
 # machine draft

@@ -1,7 +1,7 @@
 # machine draft
-you-are-the = Вы — { $a1 }.
+you-are-the = Вы — { WORD($a1) }.
 # machine draft
-as-the-you-answer-directly-to-special = Ваша должность — { $a1 }, вы подчиняетесь напрямую: { $a2 }. Особые обстоятельства могут это изменить.
+as-the-you-answer-directly-to-special = Ваша должность — { WORD($a1) }, вы подчиняетесь напрямую { CASE($a2, "dat") }. Особые обстоятельства могут это изменить.
 # machine draft
 you-are-playing-a-job-that-is = <b>Вы играете на должности, важной для прогресса игры. Если вам нужно отключиться, сообщите администраторам через adminhelp.</b>
 # machine draft

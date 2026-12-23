@@ -1,9 +1,9 @@
 # machine draft
-it = Это{ $a1 }.
+it = Приманка:{ $a1 }.
 # machine draft
 has-got-left = {" "}осталось { $a1 } { $a2 }
 # machine draft
-s-empty = пуст
+s-empty = {" "}пуста
 # machine draft
 empty = пусто
 # machine draft

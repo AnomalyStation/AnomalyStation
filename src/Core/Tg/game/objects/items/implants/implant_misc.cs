@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_item_implant_radio : obj_item_implant
     // tg: code/game/objects/items/implants/implant_misc.dm:68
     public obj_item_implant_radio()
     {
-        name = "internal radio implant";
+        name = I18n.T(Tx.internal_radio_implant);
         icon = Dm.resource("icons/obj/devices/voice.dmi");
         icon_state = "walkietalkie";
         implant_info = "Automatically activates upon implantation. Provides radio transmission and reception capabilities.";
@@ -79,7 +80,7 @@ public partial class obj_item_implant_radio : obj_item_implant
         radio = Dm.@new<obj_item_radio>(this);
         // almost like an internal headset, but without the
         // "must be in ears to hear" restriction.
-        radio.name = "internal radio";
+        radio.name = I18n.T(Tx.internal_radio);
         radio.subspace_transmission = subspace_transmission;
         radio.canhear_range = 0;
         if (radio_key != null)

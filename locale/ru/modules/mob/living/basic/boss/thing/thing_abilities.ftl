@@ -5,7 +5,7 @@ lunges-into = { CAPITALIZE(CASE($a1, "nom")) } бросается в { CASE($a2,
 # machine draft
 knocks-you-into-the-ground-slashing-you = { CAPITALIZE(CASE($a1, "nom")) } сбивает вас на землю, полоснув при этом!
 # machine draft
-flesh-starts-becoming-filled-with-holes = { $a1 }{ $a2 } плоть начинает покрываться дырами!
+flesh-starts-becoming-filled-with-holes = Плоть { CASE($a1, "gen") } начинает покрываться дырами!
 # machine draft
 shrieks-the-sheer-frequency-of-the-sound = { CAPITALIZE(CASE($a1, "nom")) } визжит! Сама частота звука причиняет боль коже, и вам кажется, что ваш мозг горит!
 # machine draft

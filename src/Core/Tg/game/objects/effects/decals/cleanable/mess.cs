@@ -129,7 +129,7 @@ public partial class obj_effect_decal_cleanable_shreds : obj_effect_decal_cleana
         pixel_x = rand(-10, 10);
         pixel_y = rand(-10, 10);
         if (oldname != null)
-            desc = I18n.T(Tx.the_sad_remains_of_what_used_to, oldname);
+            desc = I18n.Kept(Tx.the_sad_remains_of_what_used_to, oldname);
         dot = base.Initialize(mapload, Dm.forward(__extra, oldname));
         return dot;
     }

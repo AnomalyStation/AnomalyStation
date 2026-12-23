@@ -68,7 +68,7 @@ public static class Loc
                     && number.ToString(System.Globalization.CultureInfo.InvariantCulture) == text ? new LocaleArg(text, number)
                 // a name keeps its entry, for its grammatical forms
                 : EntryOf(text) != null ? new LocaleArg(text)
-                : new LocaleArg(T(text)) { Raw = true };
+                : new LocaleArg(T(text)) { Raw = true, English = text };
         }
         return messages.Render(group, name, values) ?? I18n.T(key, shown);
     }
@@ -153,6 +153,10 @@ public static class Loc
     // the emotes, the names of types, their descriptions, the other names, and the messages.
     private static ILookup<string, TextKey> _byText;
 
+    // The words code passes into sentences (FluentMessages.IsWords), by their exact English. They are not in _byText: a whole
+    // text that happens to be "he" is no pronoun.
+    private static ILookup<string, TextKey> _words;
+
     private static void ReadKeys()
     {
         if (_keys != null) return;
@@ -161,7 +165,9 @@ public static class Loc
         // (here and not in the core, which starts no threads)
         System.Threading.Tasks.Parallel.ForEach(classes, type => System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle));
         Dictionary<ulong, TextKey> keys = TextKey.All(classes);
-        _byText = keys.Values.Where(key => key.Shown != null).OrderBy(Rank).ToLookup(key => key.Shown, StringComparer.OrdinalIgnoreCase);
+        ILookup<bool, TextKey> plain = keys.Values.Where(key => key.Shown != null).ToLookup(key => FluentMessages.IsWords(Entry(key).Group));
+        _words = plain[true].OrderBy(key => key.Id, StringComparer.Ordinal).ToLookup(key => key.Shown, StringComparer.Ordinal);
+        _byText = plain[false].OrderBy(Rank).ToLookup(key => key.Shown, StringComparer.OrdinalIgnoreCase);
         _keys = keys;
     }
 
@@ -213,6 +219,15 @@ public static class Loc
     public static (string Group, string Name)? EntryOf(string english)
         => KeyOf(Messages, english, IsName) is { } key ? Entry(key) : null;
 
+    /// <summary>The entry, in the language in use, of a word that code passes into sentences; null when there is none.</summary>
+    public static (string Group, string Name)? WordOf(string english)
+    {
+        if (Messages is not { } messages || _words == null) return null;
+        foreach (TextKey key in _words[english])
+            if (Entry(key) is var entry && messages.Has(entry.Group, entry.Name)) return entry;
+        return null;
+    }
+
     // A text found with no key, by its English. tg capitalizes names and the starts of sentences in code, so a text
     // with a capital that the entry's own English lacks is shown with a capital.
     private static string Whole(string english, Func<TextKey, bool> of = null)
@@ -250,12 +265,26 @@ public static class Loc
         return LocaleHtml.Translate(html, part => Part(part, 1), missed);
     }
 
+    /// <summary>
+    /// The name of a thing that the server sent with its record: rendered from it, else found by its English text as any other.
+    /// Drawing code looks a name up again; the answer is itself.
+    /// </summary>
+    public static string Name(string english, Anomaly.Protocol.TextRecord record)
+    {
+        if (record == null || Render(record, raw => raw) is not { } name) return T(english);
+        lock (Cache) Cache[name] = name;
+        return name;
+    }
+
     // A record in the language: null when the language has no message for its key. <tagged> translates an argument that holds tags.
     private static string Render(Anomaly.Protocol.TextRecord record, Func<string, string> tagged)
     {
         FluentMessages messages = Messages;
-        if (messages == null) return null;
-        if (!_keys.TryGetValue(record.Key, out TextKey key)) return null;
+        return messages != null && _keys.TryGetValue(record.Key, out TextKey key) ? Render(messages, key, ArgsOf(messages, record, tagged)) : null;
+    }
+
+    private static LocaleArg[] ArgsOf(FluentMessages messages, Anomaly.Protocol.TextRecord record, Func<string, string> tagged)
+    {
         var args = new LocaleArg[record.Args.Length];
         for (int i = 0; i < args.Length; i++)
         {
@@ -267,13 +296,22 @@ public static class Loc
                 case Anomaly.Protocol.TextArgKind.Name: args[i] = Name(messages, a); break;
                 case Anomaly.Protocol.TextArgKind.Nested:
                     // a text with its own record: rendered and then shown as it is; untranslated, it is still a name
-                    string nested = Render(a.Nested, tagged);
+                    LocaleArg[] inner = _keys.TryGetValue(a.Nested.Key, out TextKey own) ? ArgsOf(messages, a.Nested, tagged) : null;
+                    string nested = inner == null ? null : Render(messages, own, inner);
                     if (nested == null && a.Text.Contains('<')) nested = tagged(a.Text);
                     args[i] = nested != null ? new LocaleArg(nested, gender: a.Gender) { Raw = true } : Name(messages, a);
+                    args[i].English = a.Text;
+                    // a text may have forms in its entry: a name made by code ("frozen beaker") has them with its values in them
+                    if (nested != null && Entry(own) is var entry && messages.Has(entry.Group, entry.Name)) (args[i].Entry, args[i].EntryArgs) = (entry, inner);
                     break;
                 default: args[i] = new LocaleArg(a.Text); break;
             }
         }
+        return args;
+    }
+
+    private static string Render(FluentMessages messages, TextKey key, LocaleArg[] args)
+    {
         var (group, name) = Entry(key);
         if (messages.Has(group, name) || !IsFrame(key)) return messages.Render(group, name, args);
         return I18n.T(key, [.. args.Select(arg => !arg.Raw && arg.Number == null && (arg.Entry ?? EntryOf(arg.Text)) is { } entry ? messages.Render(entry.Group, entry.Name, null) ?? arg.Text : arg.Text)]);

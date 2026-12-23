@@ -16,3 +16,5 @@ drink-name = Drink name
 set-drink-name = Set drink name
 drink-description = Drink description
 set-drink-description = Set drink description
+a-cheap-mass-produced-style-of-cup = A cheap, mass produced style of cup, typically used at parties. Woah, this one is in red! What the hell?
+nanotrasen-20th-anniversary-shaker = Nanotrasen 20th Anniversary Shaker

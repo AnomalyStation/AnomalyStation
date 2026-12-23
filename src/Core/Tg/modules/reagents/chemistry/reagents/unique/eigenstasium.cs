@@ -66,7 +66,7 @@ public partial class datum_reagent_eigenstate : datum_reagent
         spirit.mouse_opacity = MOUSE_OPACITY_TRANSPARENT; //So you can't click on it
         spirit.layer = FLY_LAYER; //Above all the other objects/mobs. Or the vast majority of them.
         Waiting.NoSleep(spirit.set_anchored(TRUE)); //So space wind cannot drag it.
-        spirit.name = Dm.text("[]'s Eigenstate", living_mob.name); //If someone decides to right click.
+        spirit.name = I18n.Kept(Tx.s_eigenstate, living_mob.name); //If someone decides to right click.
         Waiting.NoSleep(spirit.set_light(2)); //hologram lighting
         return spirit;
     }

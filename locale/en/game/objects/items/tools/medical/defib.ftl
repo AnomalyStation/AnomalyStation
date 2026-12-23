@@ -57,3 +57,5 @@ pings-patients-heart-is-now-beating-agai = { $a1 } pings: Patient's heart is now
 buzzes-resuscitation-failed-heart-damage = { $a1 } buzzes: Resuscitation failed, heart damage detected.
 pings-patients-heart-has-stabilized-furt = { $a1 } pings: Patient's heart has stabilized, further applications may be necessary.
 buzzes-patient-is-not-in-a-valid = { $a1 } buzzes: Patient is not in a valid state. Operation aborted.
+defibrillator = defibrillator
+a-device-that-delivers-powerful-shocks-t = A device that delivers powerful shocks to detachable paddles that resuscitate incapacitated patients. Has a rear bracket for attachments to wall mounts and medical cyborgs.

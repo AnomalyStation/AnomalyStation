@@ -25,27 +25,15 @@ are = ар
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 there-are-no-cups-left = Чашек больше нет.
 # machine draft
-there-packet-of-sugar-left = Осталось { $a2 } { $a2 ->
-        [one] пакетик
-       *[few] пакетика
-        [many] пакетиков
-    } сахара.
+there-packet-of-sugar-left = Пакетиков сахара осталось: { $a2 }.
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 there-is-no-sugar-left = Сахара больше нет.
 # machine draft
-there-packet-of-sweetener-left = Осталось { $a2 } { $a2 ->
-        [one] пакетик
-       *[few] пакетика
-        [many] пакетиков
-    } подсластителя.
+there-packet-of-sweetener-left = Пакетиков подсластителя осталось: { $a2 }.
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 there-is-no-sweetener-left = Подсластителя больше нет.
 # machine draft
-there-packet-of-creamer-left = Осталось { $a2 } { $a2 ->
-        [one] пакетик
-       *[few] пакетика
-        [many] пакетиков
-    } сливок.
+there-packet-of-creamer-left = Пакетиков сливок осталось: { $a2 }.
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 there-is-no-creamer-left = Сливок больше нет.
 # machine draft

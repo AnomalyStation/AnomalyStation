@@ -13,13 +13,13 @@ this-machine-can-process-up-to-at = Эта машина может обраба�
 # machine draft
 boulders = { $a1 } валунов
 # machine draft
-its-in-place = { $a1 } на месте.
+its-in-place = Он <b>прикручен</b> на месте.
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 anchored = прикручена
 # machine draft
-it-needs-to-be-to-start-operations = Для начала работы это нужно { $a1 }.
+it-needs-to-be-to-start-operations = Чтобы начать работу, машину нужно <b>прикрутить</b>.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно открыть или закрыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -27,7 +27,7 @@ closed = закрыта
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
-the-whole-machine-can-be-apart = Всю машину можно { $a1 } на части.
+the-whole-machine-can-be-apart = Всю машину можно разобрать <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
@@ -35,7 +35,7 @@ this-machines-output-is-boosted-by-chemi = Выход этой машины ус
 # machine draft
 provides-boost = &bull; { $a1 }: даёт { $a2 }% усиления
 # machine draft
-upon-being-boosted-successfully-will-pro = <br>При успешном усилении { CAPITALIZE(CASE($a1, "nom")) } будет производить { CASE($a2, "acc") }.
+upon-being-boosted-successfully-will-pro = <br>При успешном усилении { CASE($a1, "nom") } будет производить: { $a2 }.
 # machine draft
 not-enough-energy = Не хватает энергии!
 # machine draft

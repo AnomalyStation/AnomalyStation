@@ -15,10 +15,16 @@ expands-into-a-full-stand = { CAPITALIZE(CASE($a1, "nom")) } расширяет�
 # BandaStation: code/modules/food_and_drinks/machinery/food_cart.dm
 is-completely-busted = { CAPITALIZE(CASE($a1, "nom")) } полностью разрушена.
 # machine draft
-you-attempt-to = Вы пытаетесь { $a1 } { CASE($a2, "acc") }...
+you-attempt-to = Вы пытаетесь { $a1 ->
+        [unpack] разложить
+       *[other] сложить
+    } { CASE($a2, "acc") }...
 # BandaStation: code/modules/food_and_drinks/machinery/food_cart.dm
 pack-up = распаковать
 # BandaStation: code/modules/food_and_drinks/machinery/food_cart.dm
 unpack = разобрать
 # machine draft
-your-packing-of-was-interrupted = Ваша { $a1 }упаковка { CASE($a2, "gen") } прервана!
+your-packing-of-was-interrupted = { $a1 ->
+        [un] Распаковка
+       *[other] Упаковка
+    } { CASE($a2, "gen") } прервана!

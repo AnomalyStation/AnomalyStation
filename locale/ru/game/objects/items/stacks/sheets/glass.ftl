@@ -3,22 +3,10 @@ you-attach-wire-to-he = Вы присоединяете провод к { CASE($
 # machine draft
 you-need-one-rod-and-one-sheet = Для изготовления армированного стекла нужен один стержень и один лист стекла!
 # machine draft
-is-slitting-with-the-shard-of-glass = { CAPITALIZE(CASE($a1, "nom")) } режет { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } { CASE($a3, "acc") } осколком стекла! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой.
+is-slitting-with-the-shard-of-glass = { CAPITALIZE(CASE($a1, "nom")) } { $a3 ->
+        [wrists] вскрывает себе вены
+       *[throat] перерезает себе горло
+    } осколком стекла! Похоже, это попытка покончить с собой.
 # machine draft
 cuts-into-your-hand = { CAPITALIZE(CASE($a1, "nom")) } режет вам руку!
 # machine draft

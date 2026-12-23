@@ -282,7 +282,7 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
     public override void set_name(object new_name = null)
     {
         base.set_name(new_name);
-        brain.name = Dm.text("[]'s brain", new_name);
+        brain.name = I18n.Kept(Tx.s_brain, new_name);
     }
 
     // tg: code/modules/mob/living/brain/processor/organic.dm:208

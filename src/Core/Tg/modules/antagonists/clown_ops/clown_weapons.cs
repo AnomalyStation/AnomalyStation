@@ -207,7 +207,7 @@ public partial class obj_item_grown_bananapeel_bombanana : obj_item_grown_banana
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_slippery), det_time));
         bomb = Dm.@new<obj_item_grenade_syndieminibomb>(this);
-        bomb.name = "bombanana peel";
+        bomb.name = I18n.T(Tx.bombanana_peel);
         bomb.det_time = det_time;
 
         mob potential_user = null;

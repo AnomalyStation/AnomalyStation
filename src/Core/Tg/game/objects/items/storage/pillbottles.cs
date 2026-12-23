@@ -47,7 +47,7 @@ public partial class obj_item_storage_pill_bottle_maintenance_pill : obj_item_st
             spawn_count = rand(1, 7);
         object dot = base.Initialize(mapload, __extra);
         obj_item_reagent_containers_applicator_pill P = Dm.locate<obj_item_reagent_containers_applicator_pill>(this);
-        name = I18n.T(Tx.bottle_of_s, P.name);
+        name = I18n.Kept(Tx.bottle_of_s, P.name);
         return dot;
     }
 }

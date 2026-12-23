@@ -134,7 +134,7 @@ public partial class datum_supply_order : datum
     {
         var requisition_paper = Dm.@new<obj_item_paper_requisition>(T);
 
-        requisition_paper.name = I18n.T(Tx.requisition_form, id, pack.name);
+        requisition_paper.name = I18n.Kept(Tx.requisition_form, id, pack.name);
         string requisition_text = I18n.T(Tx.supply_requisition, station_name());
         requisition_text += "<hr/>";
         requisition_text += I18n.T(Tx.order, id);
@@ -160,7 +160,7 @@ public partial class datum_supply_order : datum
 
         object station_name = Dm.truthy(Dm.bitand(manifest_paper.errors, obj_item_paper_fluff_jobs_cargo_manifest.MANIFEST_ERROR_NAME)) ? new_station_name() : GlobalProcs.station_name();
 
-        manifest_paper.name = I18n.T(Tx.shipping_manifest, Dm.truthy(packname) ? Dm.text("#[] ([])", id, pack.name) : I18n.T(Tx.grouped_item_crate));
+        manifest_paper.name = I18n.Kept(Tx.shipping_manifest, Dm.truthy(packname) ? Dm.text("#[] ([])", id, pack.name) : I18n.T(Tx.grouped_item_crate));
 
         string manifest_text = I18n.T(Tx.shipping_manifest_2, command_name());
         manifest_text += "<hr/>";

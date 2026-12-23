@@ -43,8 +43,8 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     // tg: code/modules/vehicles/mecha/_mecha.dm:22
     public obj_vehicle_sealed_mecha()
     {
-        name = "exosuit";
-        desc = "Exosuit";
+        name = I18n.T(Tx.exosuit);
+        desc = I18n.T(Tx.exosuit_2);
         icon = Dm.resource("icons/mob/rideables/mecha.dmi");
         resistance_flags = 34;
         max_integrity = 300;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_reflection;
 
 namespace Anomaly.Core.Tg;
 
@@ -235,7 +236,7 @@ public partial class datum_component_reflection : datum_component
         }
 
         // purely for vv
-        reflection.name = Dm.text("[]'s reflection", target.name);
+        reflection.name = I18n.Kept(Tx.s_reflection, target.name);
 
         target.SEND_SIGNAL(COMSIG_REFLECTION_UPDATED, Dm.list(target, parent, reflection));
         parent.SEND_SIGNAL(COMSIG_REFLECTED_IMAGE_UPDATED, Dm.list(parent, reflection));

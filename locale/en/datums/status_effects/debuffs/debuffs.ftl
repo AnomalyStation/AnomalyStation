@@ -55,3 +55,5 @@ you-suddenly-feel-at-peace-and-feel = You suddenly feel at peace and feel no nee
 you-start-to-shake-the-ants-off = You start to shake the ants off!
 you-manage-to-get-some-of-the = You manage to get some of the ants off!
 neck-is-cut-and-is-bleeding-profusely = { $a1 } neck is cut and is bleeding profusely!
+wrath = { $a1 } Wrath
+you-fled-from-grace-instead-of-feeding = You fled from { $a1 } Grace instead of feeding { $a2 }, and now you suffer.

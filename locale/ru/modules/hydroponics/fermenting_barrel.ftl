@@ -1,21 +1,13 @@
 # machine draft
-it-contains-fruit-ready-to-be-fermented = В нём { $a1 } { $a1 ->
-        [one] плод
-       *[few] плода
-        [many] плодов
-    }{ $a2 }, готовых к брожению.
+it-contains-fruit-ready-to-be-fermented = Плодов, готовых к брожению, внутри: { $a1 }.
 # machine draft
-to-take-them-out-of = { $a1 }, чтобы достать их из { CASE($a2, "gen") }.
+to-take-them-out-of = <b>ПКМ</b>, чтобы достать их из { CASE($a2, "gen") }.
 # machine draft
 it-is-currently-open-letting-you-fill = Сейчас он открыт, позволяя наполнить его фруктами или реагентами.
 # machine draft
 added-fruit = фрукт добавлен
 # machine draft
-added-fruit-2 = добавлено { $a1 } { $a1 ->
-        [one] плод
-       *[few] плода
-        [many] плодов
-    }{ $a2 }
+added-fruit-2 = добавлено плодов: { $a1 }
 # machine draft
 empty = пусто!
 # machine draft

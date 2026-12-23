@@ -93,7 +93,7 @@ konnichiwa = Коничива
 # machine draft
 gday-cunt = Здорово, чувак
 # machine draft
-happy = С праздником, { $a1 }!
+happy = Счастливой Хануки!
 # machine draft
 hanukkah = Ханука
 # machine draft

@@ -1,7 +1,10 @@
 # machine draft
-you-feel-searing-pain-shoot-though-your = Вы чувствуете, как обжигающая боль пронзает ваш { $a1 } глаз!
+you-feel-searing-pain-shoot-though-your = Вы чувствуете, как обжигающая боль пронзает ваш { $a1 ->
+        [right] правый
+       *[left] левый
+    } глаз!
 # machine draft
-eyes = глаза { CASE($a1, "gen") } { $a2 }.
+eyes = { CAPITALIZE(WORD($a1)) } глаза { $a2 }.
 # BandaStation: code/modules/surgery/organs/internal/eyes/_eyes.dm
 subject-is-permanently-blind = Субъект полностью слеп.
 # BandaStation: code/modules/surgery/organs/internal/eyes/_eyes.dm
@@ -40,3 +43,5 @@ subject-is-nearsighted-from-eye-damage = Субъект страдает бли�
 repair-surgically-or-use-medication-such = Восстановите хирургически или используйте медикаменты, такие как { $a1 }. Очки с диоптриями смягчат эффект.
 # BandaStation: code/modules/surgery/organs/internal/eyes/_eyes.dm
 subject-is-nearsighted = Субъект страдает близорукостью.
+# machine draft
+i-see-you = Я тебя вижу!

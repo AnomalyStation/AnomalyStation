@@ -954,13 +954,13 @@ public partial class obj_structure_closet : obj_structure
             if (Dm.eq(choice, "Personal")) //only the player who swiped their id has access.
             {
                 id_card = WEAKREF(card) as datum_weakref;
-                name = Dm.text("[]'s locker", card.registered_name);
-                desc = Dm.text("[] It has been ID locked to [].", Dm.initial<obj_structure_closet, string>(this, c => c.desc), card.registered_name);
+                name = I18n.Kept(Tx.s_locker, card.registered_name);
+                desc = I18n.Kept(Tx.it_has_been_id_locked_to, Dm.initial<obj_structure_closet, string>(this, c => c.desc), card.registered_name);
             }
             else if (Dm.eq(choice, "Job")) //anyone who has the same access permissions as this id has access. Does NOT apply to the whole department.
             {
-                name = Dm.text("[]'s locker", card.assignment);
-                desc = Dm.text("[] It has been access locked to []s.", Dm.initial<obj_structure_closet, string>(this, c => c.desc), card.assignment);
+                name = I18n.Kept(Tx.s_locker, card.assignment);
+                desc = I18n.Kept(Tx.it_has_been_access_locked_to_s, Dm.initial<obj_structure_closet, string>(this, c => c.desc), card.assignment);
                 set_access(card.GetAccess() as DmList);
             }
             else if (Dm.eq(choice, "None")) //free for all

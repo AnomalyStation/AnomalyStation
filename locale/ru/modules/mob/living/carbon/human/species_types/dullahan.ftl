@@ -12,3 +12,11 @@ dullahans-must-lug-their-head-around-in = Дуллаханам приходит�
 minor-undead = Малая нежить
 # machine draft
 are-minor-undead-minor-undead-enjoy-some = { CAPITALIZE(CASE($a1, "nom")) } - малая нежить. Малая нежить пользуется некоторыми преимуществами мёртвых, например, не нуждается в дыхании и еде, но не получает многих иммунитетов к среде, которые есть у полной нежити.
+# machine draft
+s-brain = мозг { $a1 }
+    .gen = мозга { $a1 }
+    .dat = мозгу { $a1 }
+    .acc = мозг { $a1 }
+    .ins = мозгом { $a1 }
+    .pre = мозге { $a1 }
+    .gender = male

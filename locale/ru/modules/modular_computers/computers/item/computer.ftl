@@ -114,3 +114,20 @@ breaks-apart = { $a1 } распадается на части!
 removed-pai = пИИ извлечён
 # machine draft
 is-displaying = На { CASE($a1, "pre") } отображается { CASE($a2, "nom") }:
+# machine draft
+text = { $a1 } ({ WORD($a2) })
+    .gen = { CASE($a1, "gen") } ({ WORD($a2) })
+    .dat = { CASE($a1, "dat") } ({ WORD($a2) })
+    .acc = { CASE($a1, "acc") } ({ WORD($a2) })
+    .ins = { CASE($a1, "ins") } ({ WORD($a2) })
+    .pre = { CASE($a1, "pre") } ({ WORD($a2) })
+# machine draft
+modular-microcomputer = модульный микрокомпьютер
+    .gen = модульного микрокомпьютера
+    .dat = модульному микрокомпьютеру
+    .acc = модульный микрокомпьютер
+    .ins = модульным микрокомпьютером
+    .pre = модульном микрокомпьютере
+    .gender = male
+# machine draft
+a-small-portable-microcomputer = Небольшой портативный микрокомпьютер.

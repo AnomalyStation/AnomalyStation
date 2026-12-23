@@ -115,8 +115,8 @@ public partial class obj_item_ph_paper : obj_item
         }
         float rounded_ph = round(Dm.num(holder.ph), 1);
         color = ph_color(rounded_ph);
-        desc = Dm.text("[] The paper looks to be around a pH of []", desc, rounded_ph);
-        name = Dm.text("used []", name);
+        desc = I18n.Kept(Tx.the_paper_looks_to_be_around_a, desc, rounded_ph);
+        name = I18n.Kept(Tx.used, name);
         used = TRUE;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -194,7 +194,7 @@ public partial class obj_item_ph_meter : obj_item
                 Dm.append(out_message, Dm.text("<b>Analysis:</b> []\n", reagent.description));
         }
         to_chat(user, boxed_message(span_notice(Dm.text("[]", Dm.jointext(out_message, "")))));
-        desc = Dm.text("An electrode attached to a small circuit box that will display details of a solution. Can be toggled to provide a description of each of the reagents. The screen currently displays detected vol: [] detected pH:[].", round(Dm.num(cont.volume), 0.01f), round(holder.ph, 0.1f));
+        desc = I18n.Kept(Tx.an_electrode_attached_to_a_small_circuit, round(Dm.num(cont.volume), 0.01f), round(holder.ph, 0.1f));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
     }

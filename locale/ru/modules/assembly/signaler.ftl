@@ -1,9 +1,7 @@
 # machine draft
-eats-if-it-is-signaled-will-die = { CAPITALIZE(CASE($a1, "nom")) } съедает { CASE($a2, "acc") }! Если подать сигнал, { CAPITALIZE(CASE($a3, "nom")) } умр{ GENDER($a3) ->
-       *[male] ёт
-        [female] ёт
-        [neuter] ёт
-        [plural] ут
+eats-if-it-is-signaled-will-die = { CAPITALIZE(CASE($a1, "nom")) } съедает { CASE($a2, "acc") }! Если подать сигнал, { WORD($a3) } { GENDER($a3) ->
+         [plural] умрут
+        *[other] умрёт
     }!
 # machine draft
 s-receives-a-signal-killing-instantly = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } получает сигнал и мгновенно убивает { CASE($a3, "acc") }!

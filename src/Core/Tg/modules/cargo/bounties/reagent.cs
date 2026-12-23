@@ -300,7 +300,7 @@ public partial class datum_bounty_pill_simple_pill : datum_bounty_pill
 
         var reagent_type = (Type)pick(possible_reagents);
         wanted_reagent = Dm.@new(reagent_type) as datum_reagent;
-        name = I18n.T(Tx.pills, wanted_reagent.name);
+        name = I18n.Kept(Tx.pills, wanted_reagent.name);
         required_ammount += rand(1, 60);
         wanted_vol += rand(1, 20);
         description = I18n.T(Tx.centcom_requires_of_containing_at_least, required_ammount, name, wanted_vol);

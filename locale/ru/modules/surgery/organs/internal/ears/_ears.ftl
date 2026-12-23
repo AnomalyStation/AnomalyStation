@@ -22,3 +22,13 @@ your-sense-of-balance-comes-back-to = Чувство равновесия воз
 the-ringing-in-your-ears-grows-louder = Звон в ушах становится громче и на мгновение заглушает все внешние звуки.
 # machine draft
 repair-surgically-use-medication-such-as = Восстановите хирургически, примените лекарство (например, { $a1 }) или защищайте уши наушниками.
+# BandaStation: modular_bandastation/translations/public/ru_names/ears.toml
+ears = уши
+    .gen = ушей
+    .dat = ушам
+    .acc = уши
+    .ins = ушами
+    .pre = ушах
+    .gender = plural
+# machine draft
+there-are-three-parts-to-the-ear = Ухо состоит из трёх частей: внутреннего, среднего и наружного. В норме видна должна быть только одна из них.

@@ -19,3 +19,4 @@ ensnares = \The { $a1 } ensnares { $a2 }!
 ensnares-you = \The { $a1 } ensnares you!
 you-trigger = You trigger \the { $a1 }!
 craft-bola = Craft bola
+a-pair-of-broken-zipties = A pair of broken zipties.

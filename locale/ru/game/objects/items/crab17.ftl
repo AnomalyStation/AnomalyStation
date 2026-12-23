@@ -9,7 +9,7 @@ protocol-crab-17 = Протокол CRAB-17
 # BandaStation: code/game/objects/items/crab17.dm
 you-have-activated-protocol-crab-17 = Вы активировали протокол CRAB-17.
 # machine draft
-it-has-a-flashing-for-convenient-cashing = На нём мигает { CAPITALIZE(CASE($a1, "nom")) } для удобного обналичивания.
+it-has-a-flashing-for-convenient-cashing = На нём мигает <b>считыватель ID-карт</b> для удобного обналичивания.
 # machine draft
 id-card-reader = Считыватель ID-карт
 # BandaStation: code/game/objects/items/crab17.dm

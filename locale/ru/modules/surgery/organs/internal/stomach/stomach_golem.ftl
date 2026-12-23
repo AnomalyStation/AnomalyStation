@@ -5,7 +5,12 @@ siezes-up-and-becomes-as-rigid-as = { CAPITALIZE(CASE($a1, "nom")) } цепен�
 # machine draft
 your-limbs-fall-still-you-no-longer = Ваши конечности замирают. У вас больше нет сил двигаться!
 # machine draft
-as-still-as-a-statue = { $a1 } { $a2 } неподвижно, как статуя!
+as-still-as-a-statue = { CAPITALIZE(WORD($a1)) } неподвиж{ GENDER($a1) ->
+        [female] на
+        [neuter] но
+        [plural] ны
+       *[male] ен
+    }, как статуя!
 # machine draft
 slowly-stirs-back-into-motion = { CAPITALIZE(CASE($a1, "nom")) } медленно приходит в движение!
 # machine draft

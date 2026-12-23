@@ -870,7 +870,7 @@ public partial class obj_item_integrated_circuit : obj_item
         if (display_name != "")
         {
             if (!Dm.truthy(admin_only))
-                shell.name = Dm.text("[] ([])", Dm.initial(shell, (atom s) => s.name), strip_html(display_name));
+                shell.name = I18n.Kept(Tx.text, Dm.initial(shell, (atom s) => s.name), strip_html(display_name));
             else
                 shell.name = display_name;
         }

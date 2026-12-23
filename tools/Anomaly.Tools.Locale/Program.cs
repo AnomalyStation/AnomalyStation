@@ -14,8 +14,13 @@ namespace Anomaly.Tools.Locale;
 ///           draft-export, or with files written by hand
 /// stats     how much of each language is human text, machine draft and missing
 /// check     find broken translations (arguments, HTML tags, forms of names) and broken English files
-/// draft-export  write the keys with no translation as numbered lists for drafting (build/locale/drafts; --size, --out; --only REGEX and --skip REGEX choose the groups)
-/// draft-apply   put the answered lists into locale/&lt;code&gt;, marked as machine drafts
+/// draft-export  write the keys with no translation as numbered lists for drafting (build/locale/drafts; --size, --out; --only REGEX and --skip REGEX choose the groups;
+///               --name NAME names the lists, default messages). --keys FILE lists the keys of that file instead, translated or not,
+///               each with the translation it has now
+/// draft-apply   put the answered lists (--name) into locale/&lt;code&gt;, marked as machine drafts; --replace: also over a translation that is there
+/// words         add the attack verbs and body zones of the types' data that locale/en/misc lacks (after the types are generated anew)
+/// pieces        list the messages whose call passes a bare English word as a value, for draft-export --keys (build/locale/pieces.txt);
+///               --keyed also takes a value that is a short text with a key of its own (build/locale/pieces-keyed.txt)
 /// import-banda   not available until it is rewritten to fill the messages by key (--selftest checks its converter of DM literals)
 /// </code>
 /// Options: <c>--repo DIR</c> (default: found by walking up from the working folder), <c>--lang CODE</c> (default: all; ru for the drafts).
@@ -24,17 +29,20 @@ public static class Program
 {
     public static int Main(string[] args)
     {
-        if (args.Length == 0) { Console.Error.WriteLine("usage: Anomaly.Tools.Locale assign-keys [--client]|update|stats|check|draft-export|draft-apply|import-banda [--repo DIR] [--lang CODE]"); return 2; }
+        if (args.Length == 0) { Console.Error.WriteLine("usage: Anomaly.Tools.Locale assign-keys [--client]|update|stats|check|draft-export|draft-apply|words|pieces|import-banda [--repo DIR] [--lang CODE]"); return 2; }
         string repo = Option(args, "--repo") ?? FindRepo();
         string lang = Option(args, "--lang");
+        string name = Option(args, "--name") ?? "messages";
         string drafts = Option(args, "--out") ?? Path.Combine(repo, "build", "locale", "drafts");
         switch (args[0])
         {
             case "assign-keys" when args.Contains("--client"): return ClientKeys.Run(repo);
             case "assign-keys": return AssignKeys.Run(repo, args.Contains("--list"));
             case "update": return Messages.Update(repo, lang, Option(args, "--since") ?? "HEAD");
-            case "draft-export": return Messages.DraftExport(repo, lang ?? "ru", drafts, int.Parse(Option(args, "--size") ?? "500"), Option(args, "--only"), Option(args, "--skip"));
-            case "draft-apply": return Messages.DraftApply(repo, lang ?? "ru", drafts);
+            case "draft-export": return Messages.DraftExport(repo, lang ?? "ru", drafts, name, int.Parse(Option(args, "--size") ?? "500"), Option(args, "--only"), Option(args, "--skip"), Option(args, "--keys"));
+            case "draft-apply": return Messages.DraftApply(repo, lang ?? "ru", drafts, name, args.Contains("--replace"));
+            case "words": return Words.Collect(repo);
+            case "pieces": return Words.Pieces(repo, Path.Combine(repo, "build", "locale", args.Contains("--keyed") ? "pieces-keyed.txt" : "pieces.txt"), args.Contains("--keyed"));
             case "stats": return Messages.Stats(repo, lang);
             case "check": return Messages.Check(repo, lang);
             case "import-banda":

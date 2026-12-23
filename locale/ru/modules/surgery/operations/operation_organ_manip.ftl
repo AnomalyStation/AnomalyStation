@@ -3,7 +3,10 @@ organ = { $a1 } / орган
 # machine draft
 remove = снять { CASE($a1, "acc") }
 # machine draft
-remove-from-the = Извлеките { CASE($a1, "acc") } из { CASE($a2, "gen") }.
+remove-from-the = Извлеките { CASE($a1, "acc") } из { $a2 ->
+        [patient] пациента
+       *[limb] конечности
+    }.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 patient = пациента
 # machine draft
@@ -11,7 +14,10 @@ limb = конечность
 # BandaStation: code/modules/surgery/operations/operation_organ_manip.dm
 insert = Вставить { $a1 }.
 # machine draft
-insert-into-the = вставьте { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+insert-into-the = вставьте { CASE($a1, "acc") } в { $a2 ->
+        [patient] пациента
+       *[limb] конечность
+    }.
 # machine draft
 you-begin-to-remove-from = Вы начинаете вынимать { CASE($a1, "acc") } из { CASE($a2, "gen") }...
 # machine draft
@@ -27,7 +33,7 @@ begins-to-insert-into = { CAPITALIZE(CASE($a1, "nom")) } начинает вст
 # machine draft
 begins-to-insert-something-into = { CAPITALIZE(CASE($a1, "nom")) } начинает что-то вставлять в { CASE($a2, "acc") }.
 # machine draft
-you-can-feel-something-being-placed-in = Вы чувствуете, как что-то помещают в ваш { CASE($a1, "acc") }!
+you-can-feel-something-being-placed-in = Вы чувствуете, как что-то помещают в вашу { CASE($a1, "acc") }!
 # machine draft
 you-successfully-extract-from = Вы успешно извлекаете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
 # machine draft
@@ -35,7 +41,7 @@ successfully-extracts-from = { CAPITALIZE(CASE($a1, "nom")) } успешно и�
 # machine draft
 successfully-extracts-something-from = { CAPITALIZE(CASE($a1, "nom")) } успешно извлекает что-то из { CASE($a2, "gen") }!
 # machine draft
-your-throbs-with-pain-you-cant-feel = Ваш { $a1 } пульсирует болью, вы больше не чувствуете свой { CASE($a2, "acc") }!
+your-throbs-with-pain-you-cant-feel = Ваша { CASE($a1, "nom") } пульсирует болью, вы больше не чувствуете { CASE($a2, "acc") }!
 # machine draft
 you-successfully-insert-into = Вы успешно вставляете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # machine draft
@@ -43,7 +49,7 @@ successfully-inserts-into = { CAPITALIZE(CASE($a1, "nom")) } успешно вс
 # machine draft
 successfully-inserts-something-into = { CAPITALIZE(CASE($a1, "nom")) } успешно вставляет что-то в { CASE($a2, "acc") }.
 # machine draft
-your-throbs-with-pain-as-your-new = Ваш { $a1 } пульсирует болью, пока оживает ваш новый { $a2 }!
+your-throbs-with-pain-as-your-new = Ваша { CASE($a1, "nom") } пульсирует болью, пока оживает новый орган: { CASE($a2, "nom") }!
 # BandaStation: code/modules/surgery/operations/operation_organ_manip.dm
 if-operating-on-the-bone-must-be = если оперируется { $a1 }, кость ДОЛЖНА быть распилена
 # BandaStation: code/modules/surgery/operations/operation_amputation.dm

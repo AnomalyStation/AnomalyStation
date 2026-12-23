@@ -7,15 +7,24 @@ total-power-load-excess-power = Общая мощность: { $a1 }{"\u000A"}Н
 # machine draft
 the-cable-is-not-powered = На кабеле нет питания.
 # machine draft
-l1 = L1:{ $a1 }.
+l1 = L1: { $a1 ->
+        [Connect] подключено
+       *[Disconnect] отключено
+    }.
 # machine draft
 connect = Подключить
 # BandaStation: code/modules/bitrunning/objects/hololadder.dm
 disconnect = отключить
 # machine draft
-l2 = L2:{ $a1 }.
+l2 = L2: { $a1 ->
+        [Connect] подключено
+       *[Disconnect] отключено
+    }.
 # machine draft
-l3 = L3:{ $a1 }.
+l3 = L3: { $a1 ->
+        [Connect] подключено
+       *[Disconnect] отключено
+    }.
 # machine draft
 you-toggle-l1-connection = Вы переключаете соединение L1.
 # machine draft
@@ -27,13 +36,19 @@ you-dont-have-the-dexterity-to-do = У вас недостаточно ловк�
 # machine draft
 you-push-the-reset-button = Вы нажимаете кнопку сброса.
 # machine draft
-cable = кабель { CASE($a1, "gen") }
+cable = { $a1 ->
+        [piece] кусок
+       *[coil] моток
+    } кабеля
 # BandaStation: code/game/objects/structures/tables_racks.dm
 piece = кусок
 # machine draft
 coil = виток
 # machine draft
-a-of-insulated-power-cable = { $a1 } изолированного силового кабеля.
+a-of-insulated-power-cable = { $a1 ->
+        [piece] Кусок
+       *[coil] Моток
+    } изолированного силового кабеля.
 # machine draft
 multilayer-cable-hub = многослойный кабельный узел
 # machine draft
@@ -45,11 +60,20 @@ a-multi-z-layer-cable-hub = Кабельный узел мультиуровня
 # machine draft
 limb-not-damaged = конечность не повреждена
 # machine draft
-starts-to-fix-some-of-the-wires = { CAPITALIZE(CASE($a1, "nom")) } начинает чинить провода в { $a2 } { $a3 }.
+starts-to-fix-some-of-the-wires = { CAPITALIZE(CASE($a1, "nom")) } начинает чинить провода в { CASE($a3, "pre") }{ $a2 ->
+        [his] {""}
+        [her] {""}
+        [their] {""}
+        [its] {""}
+       *[other] {" "}{ $a2 }
+    }.
 # machine draft
 s = { CASE($a1, "gen") }
 # machine draft
-you-start-fixing-some-of-the-wires = Вы начинаете чинить провода в { $a1 } { $a2 }.
+you-start-fixing-some-of-the-wires = Вы начинаете чинить проводку в { CASE($a2, "pre") }{ $a1 ->
+        [your] {""}
+       *[other] {" "}у { $a1 }
+    }.
 # BandaStation: code/datums/wounds/burns.dm
 your = вас
 # machine draft

@@ -64,3 +64,6 @@ jams-into-s-empty-socket = { $a1 } jams { $a2 } into { $a3 }'s empty socket!
 forces-into-your-empty-socket-and-it = { $a1 } forces { $a2 } into your empty socket, and it locks into place!
 you-could-perform-on-with = You could perform { $a1 } on { $a2 } with \a { $a3 }...
 s-seems-to-malfunction = { $a1 }'s { $a2 } seems to malfunction!
+limb = limb
+why-is-it-detached = Why is it detached...
+text-4 = { $a1 } { $a2 }

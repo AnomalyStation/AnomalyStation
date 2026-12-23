@@ -18,10 +18,10 @@ you-hear-something-rumbling = Вы слышите урчание.
 something-is-rumbling-inside-your-stomac = Что-то урчит у вас в желудке!
 # BandaStation: code/_onclick/item_attack.dm
 attacks = атакует
-# BandaStation: code/modules/mob/living/carbon/alien/organs.dm
-wall-with-the = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } стенки { $a3 } с помощью { $a4 }!
-# BandaStation: code/modules/mob/living/carbon/alien/organs.dm
-your-stomach-wall-with-the = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } стенки вашего желудка с помощью { $a3 }!
+# machine draft
+wall-with-the = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } стенку { $a3 } с помощью { CASE($a4, "gen") }!
+# machine draft
+your-stomach-wall-with-the = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } стенку вашего желудка с помощью { CASE($a3, "gen") }!
 # BandaStation: code/modules/mob/living/carbon/alien/organs.dm
 blows-a-hole-in-and-escapes = { CAPITALIZE(CASE($a1, "nom")) } вылезает из { $a2 }, образуя дыру!
 # BandaStation: code/modules/mob/living/carbon/alien/organs.dm
@@ -29,4 +29,4 @@ as-your-hives-food-bursts-out-of = Когда еда вашего улья вы�
 # BandaStation: code/modules/mob/living/carbon/alien/organs.dm
 escapes-from-your-hell-that-hurts = { CAPITALIZE(CASE($a1, "nom")) } вылезает из { $a2 }. Черт, это было больно.
 # machine draft
-has-been-gibbed-by-something-inside-stom = был растерзан чем-то в желудке { CASE($a1, "gen") }.
+has-been-gibbed-by-something-inside-stom = был растерзан чем-то внутри { WORD($a1) } желудка.

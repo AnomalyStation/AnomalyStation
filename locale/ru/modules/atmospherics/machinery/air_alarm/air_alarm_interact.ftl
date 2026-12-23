@@ -5,7 +5,10 @@ you-start-prying-out-the-circuit = Вы начинаете вынимать пл
 # machine draft
 you-remove-the-air-alarm-electronics = Вы снимаете электронику воздушной сигнализации.
 # machine draft
-the-wires-have-been = Провода { $a1 }.
+the-wires-have-been = Провода { $a1 ->
+         [exposed] открыты
+        *[unexposed] скрыты
+    }.
 # machine draft
 you-cut-the-final-wires = Вы перерезаете последние провода.
 # machine draft
@@ -13,7 +16,10 @@ you-detach-from-the-wall = Вы отсоединяете { CASE($a1, "acc") } о
 # machine draft
 it-does-nothing = Это ничего не делает!
 # machine draft
-you-the-air-alarm-interface = Вы { $a1 } интерфейс воздушной сигнализации.
+you-the-air-alarm-interface = Вы { $a1 ->
+         [lock] блокируете
+        *[unlock] разблокируете
+    } интерфейс воздушной сигнализации.
 # BandaStation: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm
 access-denied = Доступ запрещен.
 # machine draft

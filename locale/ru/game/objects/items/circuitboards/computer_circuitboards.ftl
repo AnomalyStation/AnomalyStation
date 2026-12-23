@@ -7,11 +7,14 @@ track-all-station-and-mining-alarms = следит за всеми тревог�
 # machine draft
 track-alarms-on-the-same-z-level = отслеживает тревоги на том же уровне по Z
 # machine draft
-the-board-mode-can-be-changed-with = Режим платы можно сменить с помощью { CASE($a1, "gen") }.
+the-board-mode-can-be-changed-with = Режим платы можно сменить <b>мультитулом</b>.
 # machine draft
 multitool = мультитул
 # machine draft
-tracking-set-to = слежение установлено на { CASE($a1, "acc") }
+tracking-set-to = слежение установлено на { $a1 ->
+         [station] станцию
+        *[z-level] Z-уровень
+    }
 # BandaStation: code/datums/quirks/positive_quirks/spacer.dm
 station = станционной
 # machine draft
@@ -65,9 +68,18 @@ you-change-the-routing-protocols-allowin = Вы меняете протокол�
 # machine draft
 you-reset-the-destination-routing-protoc = Вы сбрасываете протоколы маршрутизации назначения и спектр приёмника до заводских настроек.
 # machine draft
-the-board-is-configured-to-researched-no = Плата настроена на { $a1 } исследованных узлов по радио.
+the-board-is-configured-to-researched-no = Плата настроена { $a1 ->
+        [silence] не сообщать
+       *[announce] сообщать
+    } по радио об исследованных узлах.
 # machine draft
-the-board-is-and-can-be-with = Плата { $a1 }, и её можно { $a2 } с помощью ID с доступом к исследованиям.
+the-board-is-and-can-be-with = Плата { $a1 ->
+        [locked] заблокирована
+       *[unlocked] разблокирована
+    }, и её можно { $a2 ->
+        [unlocked] разблокировать
+       *[locked] заблокировать
+    } с помощью ID с доступом к исследованиям.
 # machine draft
 you-magnetically-trigger-the-locking-mec = Вы магнитным образом запускаете механизм блокировки, заставляя его разблокироваться.
 # machine draft
@@ -93,6 +105,6 @@ no-shuttle-available-for-linking = Нет доступного шаттла дл
 # machine draft
 cannot-link-to-this-kind-of-shuttle = Невозможно привязаться к этому типу шаттла!
 # machine draft
-the-tram-id-can-be-changed-with = ID трамвая можно изменить с помощью инструмента: { $a1 }. Режим установки меняется инструментом: { $a2 }.
+the-tram-id-can-be-changed-with = ID трамвая можно изменить <b>мультитулом</b>. Режим установки меняется <b>отвёрткой</b>.
 # machine draft
 is-set-to-the-theme-you-can = Для { CASE($a1, "gen") } выбрана тема «{ $a2 }». Изменить настройку можно отвёрткой.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_station_alert;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_machinery_computer_station_alert : obj_machinery_comput
         }
         else
         {
-            name = "local alert console";
+            name = I18n.T(Tx.local_alert_console);
             alert_control = Dm.@new<datum_station_alert>(this, Dm.list(ALARM_ATMOS, ALARM_FIRE, ALARM_POWER), Dm.list(z), Dm.named("title", name));
         }
         RegisterSignals(alert_control.listener, Dm.list(COMSIG_ALARM_LISTENER_TRIGGERED, COMSIG_ALARM_LISTENER_CLEARED), nameof(update_alarm_display));

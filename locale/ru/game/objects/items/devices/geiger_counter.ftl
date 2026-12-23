@@ -11,7 +11,10 @@ ambient-radiation-levels-highly-above-av = Фоновый уровень рад�
 # machine draft
 ambient-radiation-levels-reaching-critic = Фоновый уровень радиации достигает критического!
 # machine draft
-switch = переключатель { CASE($a1, "gen") }
+switch = { $a1 ->
+         [on] включить
+        *[off] выключить
+    }
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
@@ -21,7 +24,10 @@ scans-with = { $a1 } просканировал { $a2 } через { $a3 }.
 # machine draft
 you-scan-s-radiation-levels-with = Вы сканируете уровень радиации { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }...
 # machine draft
-is-free-of-radioactive-contamination = { $a1 } { $a2 } свободен от радиоактивного заражения.
+is-free-of-radioactive-contamination = { $a1 } { $a2 ->
+         [Subject] Субъект свободен
+        *[Target] Цель свободна
+    } от радиоактивного заражения.
 # machine draft
 subject = Субъект
 # BandaStation: code/modules/antagonists/revolution/revolution.dm

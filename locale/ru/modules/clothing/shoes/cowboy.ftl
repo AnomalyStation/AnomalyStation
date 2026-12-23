@@ -1,7 +1,11 @@
 # machine draft
 recoils-as-something-slithers-out-of = { CAPITALIZE(CASE($a1, "nom")) } отшатывается, когда из { CASE($a2, "gen") } что-то выползает.
 # machine draft
-you-feel-a-sudden-stabbing-pain-in = Вы чувствуете внезапную колющую боль в { CASE($a1, "pre") }!
+you-feel-a-sudden-stabbing-pain-in = Вы чувствуете внезапную колющую боль в { $a1 ->
+        [foot] ступне
+        [toe] пальце ноги
+       *[ankle] лодыжке
+    }!
 # machine draft
 foot = ступня
 # machine draft

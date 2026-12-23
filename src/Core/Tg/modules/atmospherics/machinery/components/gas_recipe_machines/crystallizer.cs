@@ -288,7 +288,7 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer :
             for (float i = 1; i <= amount_produced; i++)
             {
                 obj creation = Dm.@new(path, get_step(this, SOUTH)) as obj;
-                creation.name = Dm.text("[] []", quality_control, creation.name);
+                creation.name = I18n.Kept(Tx.text, quality_control, creation.name);
                 if (Dm.truthy(selected_recipe.dangerous))
                 {
                     investigate_log(Dm.text("[] has been created in the crystallizer.", creation.name), INVESTIGATE_ENGINE);

@@ -14,10 +14,10 @@ has-slot-for-filters = В { CASE($a1, "pre") } { $a2 } { $a2 ->
         [many] слотов
     } для фильтров.
 # machine draft
-currently-there-filter-with-durability = Сейчас { $a1 } { $a2 } { $a2 ->
+currently-there-filter-with-durability = Сейчас установлено: { $a2 } { $a2 ->
         [one] фильтр
-       *[few] фильтра
-        [many] фильтров
+        [few] фильтра
+       *[many] фильтров
     } с прочностью { $a3 }%.
 # machine draft
 the-filters-can-be-removed-by-right = Фильтры можно снять правым кликом пустой рукой по { CASE($a1, "dat") }.

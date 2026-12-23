@@ -41,6 +41,9 @@ cannot-install = нельзя установить!
 # machine draft
 encryption-key-installed = ключ шифрования установлен
 # machine draft
-you-toggle-high-volume-mode = Вы переключаете режим повышенной громкости { $a1 }.
+you-toggle-high-volume-mode = Вы { $a1 ->
+        [on] включаете
+       *[off] выключаете
+    } режим повышенной громкости.
 # machine draft
 use-ctrl-click-to-enable-or-disable = Используйте ctrl-клик, чтобы включить или отключить подсказки.

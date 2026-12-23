@@ -44,6 +44,10 @@ public class NoStaticStateTests
         (typeof(MinimapSeam), "_displayTags"),
         // a minimap drawing's raster, kept weakly per drawing object (no state shared between worlds)
         (typeof(MinimapSeam), "_rasters"),
+        // the record of a key's own text, one string per key; and of a kept text (a made name), weakly per string object:
+        // facts about a string, which no other world holds or can change
+        (typeof(I18n), "OfKey"),
+        (typeof(I18n), "OfKept"),
     };
 
     [Fact]

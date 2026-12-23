@@ -421,8 +421,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_wheelys : obj_vehicle
     // tg: code/modules/vehicles/scooter.dm:311  (the generated constructor, kept here: hand mode, see the header)
     public obj_vehicle_ridden_scooter_skateboard_wheelys()
     {
-        name = "Wheely-Heels";
-        desc = "Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.";
+        name = I18n.T(Tx.wheely_heels);
+        desc = I18n.T(Tx.uses_patented_retractable_wheel_technolo);
         icon_state = null;
         density = 0;
         instability = 12;

@@ -63,39 +63,33 @@ you-start-prying-the-windoor-into-the = Вы начинаете вставлят
 # machine draft
 you-finish-the-windoor = Вы заканчиваете сборку оконной двери.
 # machine draft
-can-be-down = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } вниз.
+can-be-down = { CAPITALIZE(CASE($a1, "nom")) } можно <b>прикрутить</b> к полу.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft
-could-also-be-with-a = { CAPITALIZE(CASE($a1, "nom")) } также можно { $a2 } с помощью { CASE($a3, "gen") }.
+could-also-be-with-a = { CAPITALIZE(CASE($a1, "nom")) } также можно <b>разрезать</b> <b>сварочным аппаратом</b>.
 # machine draft
 cut-apart = разрезано
 # machine draft
 welder = сварочный аппарат
 # machine draft
-needs-or-could-be-from-the-floor = { CAPITALIZE(CASE($a1, "nom")) } нужны { CASE($a2, "nom") }, либо { GENDER($a1) ->
-       *[male] его
+needs-or-could-be-from-the-floor = { CAPITALIZE(CASE($a1, "dat")) } нужна <b>проводка</b>; также { GENDER($a1) ->
         [female] её
-        [neuter] его
         [plural] их
-    } можно { $a3 } от пола.
+       *[male] его
+    } можно <b>открутить</b> от пола.
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 wiring = проводку
 # machine draft
 un-wrenched = откручено
 # machine draft
-needs-to-continue-installation-or-to-tak = { CAPITALIZE(CASE($a1, "nom")) } требует { CASE($a2, "acc") } для продолжения установки или { CASE($a3, "acc") } для разборки.
+needs-to-continue-installation-or-to-tak = { CAPITALIZE(CASE($a1, "nom")) } требует <b>электронику шлюза</b> для продолжения установки или <b>кусачки</b> для разборки.
 # machine draft
 airlock-electronics = электроника шлюза
 # machine draft
 wirecutters = кусачки
 # machine draft
-is-ready-to-be-into-place-with = { CAPITALIZE(CASE($a1, "nom")) } готов{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    } быть { CASE($a2, "ins") } на место с помощью { CASE($a3, "gen") }.
+is-ready-to-be-into-place-with = { CAPITALIZE(CASE($a1, "acc")) } осталось <b>поддеть</b> <b>ломом</b>, чтобы поставить на место.
 # machine draft
 levered = поддето
 # machine draft

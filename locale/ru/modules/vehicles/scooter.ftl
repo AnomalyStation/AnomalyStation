@@ -7,7 +7,7 @@ crashes-into-and-gets-dumped-straight-in = { CAPITALIZE(CASE($a1, "nom")) } вр
 # BandaStation: code/modules/vehicles/motorized_wheelchair.dm
 crashes-into-sending-flying = { CAPITALIZE(CASE($a1, "nom")) } врезается в { CASE($a2, "acc") }, отправляя { CASE($a3, "acc") } в полёт!
 # machine draft
-loses-footing-and-slams-on-the-ground = { CAPITALIZE(CASE($a1, "nom")) } теряет опору { CASE($a2, "gen") } и с грохотом падает на землю!
+loses-footing-and-slams-on-the-ground = { CAPITALIZE(CASE($a1, "nom")) } теряет равновесие и с грохотом падает на землю!
 # machine draft
 straight-up-gets-grinded-into-the-ground = { CAPITALIZE(CASE($a1, "nom")) } буквально втаптывается в землю { CASE($a2, "ins") } { CASE($a3, "ins") }! Радикально!
 # machine draft
@@ -37,3 +37,13 @@ you-deconstruct-the-wheels-on = Вы разбираете колёса на { CA
 you-pop-the-back-into-place = Вы вправляете { CASE($a1, "acc") } на место.
 # machine draft
 you-pop-out-the = Вы вынимаете { CASE($a1, "acc") }.
+# machine draft
+wheely-heels = роликовые каблуки
+    .gen = роликовых каблуков
+    .dat = роликовым каблукам
+    .acc = роликовые каблуки
+    .ins = роликовыми каблуками
+    .pre = роликовых каблуках
+    .gender = plural
+# machine draft
+uses-patented-retractable-wheel-technolo = Запатентованная технология убирающихся колёсиков. Не жертвуйте скоростью ради стиля — хотя ни того, ни другого тут особо не получите.

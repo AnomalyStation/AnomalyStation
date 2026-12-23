@@ -103,8 +103,8 @@ public partial class atom_movable_screen_alert_status_effect_his_grace : atom_mo
         datum_status_effect_his_grace HG = attached_effect as datum_status_effect_his_grace;
         object His = HG.word;
         object Him = HG.word2;
-        name = Dm.text("[] Grace", His);
-        desc = Dm.text("[] Grace hungers, and you must feed [].", His, Him);
+        name = I18n.Kept(Tx.grace, His);
+        desc = I18n.Kept(Tx.grace_hungers_and_you_must_feed, His, Him);
         icon_state = Dm.text("[]_grace", lowertext(Dm.text("[]", His)));
         desc += Dm.text("<br><font size=3><b>Current Bloodthirst: []</b></font>", HG.bloodlust)
             + Dm.text("<br>Becomes undroppable at <b>[]</b>", HIS_GRACE_FAMISHED)

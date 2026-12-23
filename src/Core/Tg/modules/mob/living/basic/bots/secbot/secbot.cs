@@ -21,8 +21,8 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/secbot/secbot.dm:2
     public mob_living_basic_bot_secbot()
     {
-        name = Dm.text("\\improper Securitron");
-        desc = "A little security robot. He looks less than thrilled.";
+        name = I18n.T(Tx.securitron);
+        desc = I18n.T(Tx.a_little_security_robot_he_looks_less);
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "secbot";
         base_icon_state = "secbot";

@@ -41,7 +41,7 @@ public partial class datum_mafia_role_obsessed : datum_mafia_role
         }
         if (obsession == null)
             obsession = pick(all_roles_shuffle) as datum_mafia_role; //okay no town just pick anyone here
-        desc = Dm.initial(this, (datum_mafia_role_obsessed r) => r.desc) + I18n.T(Tx.target, obsession.body.real_name);
+        desc = Dm.initial(this, (datum_mafia_role_obsessed r) => r.desc) + I18n.Kept(Tx.target, obsession.body.real_name);
         obj_item_modular_computer modpc = player_pda;
         if (modpc != null)
             Waiting.NoSleep(modpc.update_static_data_for_all_viewers());

@@ -209,8 +209,8 @@ public partial class obj_item_construction_rdd : obj_item_construction
     // tg: code/game/objects/items/rcd/RDD.dm:167
     public obj_item_construction_rdd()
     {
-        name = "rapid-decoration-device (RDD)";
-        desc = "A device used to rapidly deploy plastic decorative flora. Internally synthesizes cheap plastic replicas of natural scenery.";
+        name = I18n.T(Tx.rapid_decoration_device_rdd);
+        desc = I18n.T(Tx.a_device_used_to_rapidly_deploy_plastic);
         icon = Dm.resource("icons/obj/tools.dmi");
         icon_state = "rdd";
         inhand_icon_state = "rdd";

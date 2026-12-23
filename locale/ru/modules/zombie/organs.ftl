@@ -5,14 +5,14 @@ you-feel-sick = Вас тошнит...
 # machine draft
 you-can-feel-your-heart-stopping-but = Вы чувствуете, как сердце останавливается, но что-то не так... жизнь не покинула ваше разбитое тело. Вы чувствуете лишь глубокий неизменный голод, который не остановит даже смерть, вы восстанете снова!
 # machine draft
-suddenly-convulses-as-gain-a-ravenous-hu = { CAPITALIZE(CASE($a1, "nom")) } внезапно содрогается, пока { $a2 }{ $a3 } обретает{ GENDER($a3) ->
-       *[male] {""}
-        [female] ет
-        [neuter] ет
-        [plural] ют
-    } ненасытный голод в { $a4 } глазах!
+suddenly-convulses-as-gain-a-ravenous-hu = { CAPITALIZE(CASE($a1, "nom")) } внезапно содрогается,{ $a3 } в { GENDER($a4) ->
+        [female] её
+        [neuter] его
+        [plural] их
+       *[male] его
+    } глазах загорается ненасытный голод!
 # machine draft
-stagger-to-feet-and = {" "}встают на { $a1 } ноги и
+stagger-to-feet-and = {" "}поднимается на ноги, и
 # machine draft
 do-you-want-to-be-a = Хотите стать: { $a1 }?
 # machine draft

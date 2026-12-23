@@ -5,7 +5,10 @@ sensor-turned-off = датчик выключен
 # machine draft
 ports-reset = порты сброшены
 # machine draft
-port = порт { CASE($a1, "gen") }
+port = { $a1 ->
+         [input] Входной
+        *[output] Выходной
+    } порт
 # machine draft
 input = вход
 # machine draft
@@ -27,13 +30,13 @@ has-been-added-to-multitool-buffer = { CAPITALIZE(CASE($a1, "nom")) } добав
         [plural] ы
     } в буфер мультитула.
 # machine draft
-its-in-place = { $a1 } на месте
+its-in-place = Он <b>прикручен</b> на месте.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft
-it-should-be-in-place-to-turn = Чтобы включить, это нужно { $a1 } на месте.
+it-should-be-in-place-to-turn = Чтобы включить его, он должен быть <b>прикручен</b> на месте.
 # machine draft
-it-could-be-apart = Это можно { $a1 } на части.
+it-could-be-apart = Его можно разобрать <b>сваркой</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # machine draft

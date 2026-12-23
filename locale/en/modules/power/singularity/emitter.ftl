@@ -33,3 +33,7 @@ disk-inserted = disk inserted
 you-update-the-s-diode-configuration-wit = You update the { $a1 }'s diode configuration with the { $a2 }.
 wont-fit = { $a1 } won't fit!
 id-lock-shorted-out = id lock shorted out
+switch-to-manual-firing = Switch to Manual Firing
+the-emitter-will-only-fire-on-your = The emitter will only fire on your command and at your designated target
+switch-to-automatic-firing = Switch to Automatic Firing
+emitters-will-switch-to-periodic-firing = Emitters will switch to periodic firing at your last target

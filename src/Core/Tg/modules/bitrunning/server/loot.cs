@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_server_loot;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
         var certificate = await Dm.new_async<obj_item_paper>();
         certificate.add_raw_text(get_completion_certificate(time_difference, grade));
-        certificate.name = "certificate of domain completion";
+        certificate.name = I18n.T(Tx.certificate_of_domain_completion);
         certificate.update_appearance();
 
         var reward_cache = await Dm.new_async<obj_structure_closet_crate_secure_bitrunning_decrypted>(this, generated_domain, bonus);

@@ -560,7 +560,7 @@ public partial class obj_structure_toilet_secret : obj_structure_toilet
         if (secret_type == null)
             return dot;
         var secret = (obj_item)Dm.@new((Type)secret_type, this);
-        secret.desc = Dm.text("[] It's a secret!", secret.desc);
+        secret.desc = I18n.Kept(Tx.its_a_secret, secret.desc);
         add_cistern_item(secret);
         return dot;
     }

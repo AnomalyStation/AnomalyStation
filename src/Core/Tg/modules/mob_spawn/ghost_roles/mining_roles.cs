@@ -189,8 +189,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_ash_walker : obj_effe
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:211 (the var block, hand-written with the team's var)
     public obj_effect_mob_spawn_ghost_role_human_ash_walker()
     {
-        name = "ash walker egg";
-        desc = "A man-sized yellow egg, spawned from some unfathomable creature. A humanoid silhouette lurks within.";
+        name = I18n.T(Tx.ash_walker_egg);
+        desc = I18n.T(Tx.a_man_sized_yellow_egg_spawned_from);
         prompt_name = "necropolis ash walker";
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "large_egg";

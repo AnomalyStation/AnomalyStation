@@ -39,3 +39,4 @@ a-spirit-has-entered-taking-upon-the = A spirit has entered { $a1 }, taking upon
 is-inhaling-it-looks-like-trying-to = { $a1 } is inhaling { $a2 }! It looks like { $a3 } trying to visit the astral plane!
 s-punishment = { $a1 }'s punishment
 a-prison-for-those-who-lost-s = A prison for those who lost { $a1 }'s game.
+text = { $a1 }: { $a2 }

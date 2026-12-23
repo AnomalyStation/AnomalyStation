@@ -779,13 +779,13 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             if (Dm.eq(sw__1, "Personal")) // only the player who swiped their id has access
             {
                 id_card = WEAKREF(id) as datum_weakref;
-                name = Dm.text("[] suit storage unit", id.registered_name);
-                desc = Dm.text("Owned by []. []", id.registered_name, Dm.initial(this, (atom p) => p.desc));
+                name = I18n.Kept(Tx.suit_storage_unit, id.registered_name);
+                desc = I18n.Kept(Tx.owned_by, id.registered_name, Dm.initial(this, (atom p) => p.desc));
             }
             else if (Dm.eq(sw__1, "Departmental")) // anyone who has the same access permissions as this id has access
             {
-                name = Dm.text("[] suit storage unit", id.assignment);
-                desc = Dm.text("Its a [] suit storage unit. []", id.assignment, Dm.initial(this, (atom p) => p.desc));
+                name = I18n.Kept(Tx.suit_storage_unit, id.assignment);
+                desc = I18n.Kept(Tx.its_a_suit_storage_unit, id.assignment, Dm.initial(this, (atom p) => p.desc));
                 set_access(id.GetAccess() as DmList);
             }
             else if (Dm.eq(sw__1, "None")) // free for all

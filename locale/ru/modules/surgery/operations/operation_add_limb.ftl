@@ -14,16 +14,16 @@ replace-the-patients-missing-limb-with = Замените отсутствующ
 you-begin-to-attach-s-to = Вы начинаете заменять отсутствующий { $a1 } в { $a2 }...
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 begins-to-attach-s-to = { $a1 } начинает заменять отсутствующую { $a2 } в { $a3 }.
-# BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-you-feel-an-uncomfortable-sensation-wher = Вы испытываете неприятное ощущение там, где должна быть ваша { $a1 }!
-# BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-you-succeed-in-replacing-s = Вам удалось заменить { $a2 } у { $a1 }.
-# BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-successfully-replaces-s-with = { $a1 } успешно заменяет { $a3 } у { $a2 } на { $a4 }!
-# BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-successfully-replaces-s = { $a1 } успешно заменяет { $a3 } у { $a2 } !
-# BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-you-feel-synthetic-sensation-wash-from-y = Вы ощущаете синтетическое чувство, которое распространяется от вашей { $a1 }, снова чувствуя её!
+# machine draft
+you-feel-an-uncomfortable-sensation-wher = Вы испытываете неприятное ощущение там, где должна быть ваша { CASE($a1, "nom") }!
+# machine draft
+you-succeed-in-replacing-s = Вам удалось заменить { CASE($a2, "acc") } у { CASE($a1, "gen") }.
+# machine draft
+successfully-replaces-s-with = { CAPITALIZE(CASE($a1, "nom")) } успешно заменяет { CASE($a3, "acc") } у { CASE($a2, "gen") } на { CASE($a4, "acc") }!
+# machine draft
+successfully-replaces-s = { CAPITALIZE(CASE($a1, "nom")) } успешно заменяет { CASE($a3, "acc") } у { CASE($a2, "gen") }!
+# machine draft
+you-feel-synthetic-sensation-wash-from-y = Вы ощущаете синтетические сигналы от { CASE($a1, "gen") } и снова чувствуете её!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-attach = Вы прикрепляете { $a1 }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm

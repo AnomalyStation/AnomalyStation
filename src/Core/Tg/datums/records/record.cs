@@ -262,7 +262,7 @@ public partial class datum_record_crew : datum_record
         if (Dm.truthy(description))
             final_paper_text += Dm.text("- []<br>", description);
 
-        printed_paper.name = I18n.T(Tx.sr, print_count, name);
+        printed_paper.name = I18n.Kept(Tx.sr, print_count, name);
         printed_paper.add_raw_text(final_paper_text);
         printed_paper.update_appearance();
 

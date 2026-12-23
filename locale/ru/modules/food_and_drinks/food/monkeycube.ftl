@@ -11,7 +11,7 @@ fails-to-expand = { CAPITALIZE(CASE($a1, "nom")) } не удаётся расш�
 # machine draft
 chickens-out = { CAPITALIZE(CASE($a1, "nom")) } трусит!
 # machine draft
-realizes-body-wont-activate = { CAPITALIZE(CASE($a1, "nom")) } понимает, что тело { CASE($a2, "gen") } не активирует { CASE($a3, "acc") }!
+realizes-body-wont-activate = { CAPITALIZE(CASE($a1, "nom")) } понимает, что своим телом { CASE($a3, "acc") } не активировать!
 # machine draft
 your-body-wont-activate = Ваше тело не активирует { CASE($a1, "acc") }...
 # machine draft

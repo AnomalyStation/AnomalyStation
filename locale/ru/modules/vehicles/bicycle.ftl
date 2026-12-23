@@ -15,7 +15,10 @@ started-repairing = начат ремонт { CASE($a1, "gen") }
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 you-hear-welding = Вы слышите звук сварки.
 # machine draft
-repaired = { $a1 } починено { $a2 }
+repaired = { $a1 ->
+        [fully] Полностью
+       *[partially] Частично
+    } починено: { $a2 }
 # BandaStation: code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm
 fully = является
 # BandaStation: code/modules/mod/modules/modules_ninja.dm

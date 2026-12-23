@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_holder_reactions;
 
 namespace Anomaly.Core.Tg;
 
@@ -349,8 +350,8 @@ public partial class datum_reagents : datum
                 if (extract.extract_uses <= 0) // give the notification that the slime core is dead
                 {
                     my_atom.visible_message(span_notice(Dm.text("[] \\The []'s power is consumed in the reaction.", iconhtml, my_atom)));
-                    extract.name = "used slime extract";
-                    extract.desc = "This extract has been used up.";
+                    extract.name = I18n.T(Tx.used_slime_extract);
+                    extract.desc = I18n.T(Tx.this_extract_has_been_used_up);
                     extract.can_grind = FALSE;
                 }
             }

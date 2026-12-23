@@ -13,7 +13,7 @@ explodes = { CAPITALIZE(CASE($a1, "nom")) } взрывается!
 # BandaStation: code/modules/projectiles/pins.dm
 dna-lock-set = ДНК-замок установлен
 # machine draft
-you-set-the-pin-to = Вы устанавливаете боёк: { $a1 }.
+you-set-the-pin-to = Вы настраиваете боёк на { $a1 }.
 # BandaStation: code/modules/projectiles/pins.dm
 process-payment-for-every-shot = оплату каждым выстрелом
 # BandaStation: code/modules/projectiles/pins.dm
@@ -21,7 +21,12 @@ one-time-license-payment = одноразовую оплату лицензии
 # BandaStation: code/modules/projectiles/pins.dm
 this-firing-pin-is-currently-authorized = Этот ударник настроен на оплату счета имени: { $a1 }.
 # machine draft
-this-has-a-cost-of = Стоимость { $a1 } ({ $a2 }): { $a3 } { $a4 }.
+this-has-a-cost-of = Стоимость { CASE($a1, "gen") } ({ $a2 }): { $a3 } { $a3 ->
+        [one] кредит
+        [few] кредита
+        [many] кредитов
+       *[other] кредита
+    }.
 # machine draft
 per-shot = на выстрел
 # machine draft
@@ -49,7 +54,12 @@ error-user-balance-insufficent-for-succe = ОШИБКА: Недостаточн�
 # BandaStation: code/modules/projectiles/pins.dm
 error-user-has-no-valid-bank-account = ОШИБКА: Пользователь не имеет действующего банковского счета для снятия средств!
 # machine draft
-do-you-wish-to-pay-for = Хотите заплатить { $a1 } { $a2 } за { CASE($a3, "acc") }?
+do-you-wish-to-pay-for = Хотите заплатить { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+        [many] кредитов
+       *[other] кредита
+    } за { $a3 }?
 # BandaStation: code/modules/projectiles/pins.dm
 each-shot-of = каждый выстрел из { CASE($a1, "gen") }
 # BandaStation: code/modules/projectiles/pins.dm

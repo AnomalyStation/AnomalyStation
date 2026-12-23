@@ -9,4 +9,4 @@ youre-holding-up-the-tram-asshole = ТЫ ЗАДЕРЖИВАЕШЬ ТРАМВАЙ
 # machine draft
 pulling-emergency-exit = тянем аварийный выход!
 # machine draft
-it-has-an-emergency-mechanism-to-open = Есть аварийный механизм, позволяющий в экстренной ситуации открыть с помощью: { $a1 }.
+it-has-an-emergency-mechanism-to-open = Есть аварийный механизм, позволяющий в экстренной ситуации открыть двери <b>просто руками</b>.

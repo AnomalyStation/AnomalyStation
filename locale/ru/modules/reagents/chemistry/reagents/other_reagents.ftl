@@ -31,7 +31,7 @@ that-tasted-horrible = Это было ужасно на вкус.
 # machine draft
 s-collar-pops-up-without-warning = <b>Ошейник { CASE($a1, "gen") }</b> внезапно поднимается.</span>
 # machine draft
-flexes-arms = <b>{ $a1 }</b> напрягает руки { CASE($a2, "gen") }.
+flexes-arms = <b>{ $a1 }</b> напрягает руки.
 # machine draft
 youve-become = Вы стали { CASE($a1, "ins") }!
 # machine draft
@@ -45,7 +45,10 @@ you-feel-like-royalty = Вы чувствуете себя королевско�
 # machine draft
 you-feel-like-an-impostor = Вы чувствуете себя самозванцем...
 # machine draft
-hair-starts-sprouting-from-your = Из вашего { CASE($a1, "gen") } начинают расти волосы.
+hair-starts-sprouting-from-your = На { $a1 ->
+        [face] вашем лице
+       *[scalp] вашей голове
+    } начинают расти волосы.
 # machine draft
 face = лицо
 # machine draft
@@ -53,7 +56,7 @@ scalp = скальп
 # machine draft
 your-hair-starts-growing-at-an-incredibl = Ваши { $a1 } волосы начинают расти с невероятной скоростью!
 # machine draft
-facial = {" "}лицевой
+facial = {" "}лицевые
 # machine draft
 you-feel-your-scalp-mutate-but-you = Вы чувствуете, как мутирует ваша кожа головы, но вы всё равно безнадёжно лысы.
 # machine draft

@@ -1,10 +1,10 @@
-# BandaStation: code/modules/reagents/reagent_containers/condiment.dm
-is-trying-to-eat-the-entire-it = { CAPITALIZE(CASE($a1, "nom")) } пытается проглотить { CASE($a2, "acc") } целиком! Кажется, { GENDER($a2) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } не знает, как работает еда!
+# machine draft
+is-trying-to-eat-the-entire-it = { CAPITALIZE(CASE($a1, "nom")) } пытается проглотить { CASE($a2, "acc") } целиком! Кажется, { WORD($a3) } забыл{ GENDER($a3) ->
+        [female] а
+        [neuter] о
+        [plural] и
+       *[male] {""}
+    }, как работает еда!
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 swallows-some-of-the-contents-of = { CAPITALIZE(CASE($a1, "nom")) } проглатывает немного содержимого { CASE($a2, "gen") }.
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
@@ -50,3 +50,7 @@ you-retreat-inward-and-recall-the-teachi = <b><i>Вы копаетесь в св
 flour-egg-yolk-or-soy-milk-sugar = { $a1 } муки, { $a2 } яичного желтка (или соевого молока), { $a3 } сахара - получается тесто для торта. Из него можно сделать тесто для пирога.
 # machine draft
 flour-water-makes-normal-dough-you-can = { $a1 } муки и { $a2 } воды дают обычное тесто. Из него можно сделать плоское тесто.
+# machine draft
+a-small-condiment-pack-it-is-empty = Маленький пакетик приправы. Он пуст.
+# machine draft
+a-small-condiment-pack-the-label-says = Маленький пакетик приправы. На этикетке написано, что внутри { $a1 }.

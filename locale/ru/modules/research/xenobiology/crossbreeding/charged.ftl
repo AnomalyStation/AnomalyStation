@@ -31,7 +31,12 @@ you-decide-not-to-become-a-slime = Вы решаете пока не стано�
 # machine draft
 fizzes-uselessly = { CAPITALIZE(CASE($a1, "nom")) } бесполезно шипит.
 # machine draft
-suddenly-shifts-form-as-dissolves-into-s = { CAPITALIZE(CASE($a1, "nom")) } внезапно меняет форму, пока { CAPITALIZE(CASE($a2, "nom")) } растворяется в { $a3 } коже!
+suddenly-shifts-form-as-dissolves-into-s = { CAPITALIZE(CASE($a1, "nom")) } внезапно меняет форму, пока { CASE($a2, "nom") } растворяется в { GENDER($a1) ->
+        [female] её
+        [neuter] его
+        [plural] их
+       *[male] его
+    } коже!
 # machine draft
 starts-shuddering-violently = { CAPITALIZE(CASE($a1, "nom")) } начинает яростно дрожать!
 # machine draft

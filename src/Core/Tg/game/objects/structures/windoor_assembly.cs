@@ -145,9 +145,9 @@ public partial class obj_structure_windoor_assembly : obj_structure
                 to_chat(user, span_notice(I18n.T(Tx.you_reinforce_the_windoor)));
                 secure = TRUE;
                 if (Dm.truthy(anchored))
-                    name = "secure anchored windoor assembly";
+                    name = I18n.T(Tx.secure_anchored_windoor_assembly);
                 else
-                    name = "secure windoor assembly";
+                    name = I18n.T(Tx.secure_windoor_assembly);
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -173,9 +173,9 @@ public partial class obj_structure_windoor_assembly : obj_structure
                 to_chat(user, span_notice(I18n.T(Tx.you_wire_the_windoor)));
                 cables_added = TRUE;
                 if (Dm.truthy(secure))
-                    name = "secure wired windoor assembly";
+                    name = I18n.T(Tx.secure_wired_windoor_assembly);
                 else
-                    name = "wired windoor assembly";
+                    name = I18n.T(Tx.wired_windoor_assembly);
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -206,7 +206,7 @@ public partial class obj_structure_windoor_assembly : obj_structure
             }
 
             to_chat(user, span_notice(I18n.T(Tx.you_install_the_airlock_electronics)));
-            name = "near finished windoor assembly";
+            name = I18n.T(Tx.near_finished_windoor_assembly);
             electronics = (obj_item_electronics_airlock)tool;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -287,9 +287,9 @@ public partial class obj_structure_windoor_assembly : obj_structure
             to_chat(user, span_notice(I18n.T(Tx.you_secure_the_windoor_assembly)));
             await set_anchored(TRUE);
             if (Dm.truthy(secure))
-                name = "secure anchored windoor assembly";
+                name = I18n.T(Tx.secure_anchored_windoor_assembly);
             else
-                name = "anchored windoor assembly";
+                name = I18n.T(Tx.anchored_windoor_assembly);
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -304,9 +304,9 @@ public partial class obj_structure_windoor_assembly : obj_structure
         to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_windoor_assembly)));
         await set_anchored(FALSE);
         if (Dm.truthy(secure))
-            name = "secure windoor assembly";
+            name = I18n.T(Tx.secure_windoor_assembly);
         else
-            name = "windoor assembly";
+            name = I18n.T(Tx.windoor_assembly);
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -350,9 +350,9 @@ public partial class obj_structure_windoor_assembly : obj_structure
         Dm.@new<obj_item_stack_cable_coil>(get_turf(user), 1);
         cables_added = FALSE;
         if (Dm.truthy(secure))
-            name = "secure anchored windoor assembly";
+            name = I18n.T(Tx.secure_anchored_windoor_assembly);
         else
-            name = "anchored windoor assembly";
+            name = I18n.T(Tx.anchored_windoor_assembly);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -373,7 +373,7 @@ public partial class obj_structure_windoor_assembly : obj_structure
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 100)) && electronics != null)
             return ITEM_INTERACT_BLOCKING;
         to_chat(user, span_notice(I18n.T(Tx.you_remove_the_airlock_electronics)));
-        name = "wired windoor assembly";
+        name = I18n.T(Tx.wired_windoor_assembly);
         obj_item_electronics_airlock scrap;
         scrap = electronics;
         electronics = null;

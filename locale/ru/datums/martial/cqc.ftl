@@ -12,15 +12,19 @@ making-sure-to-avoid-s-you-twist = Стараясь избежать { CASE($a2,
         [neuter] него
         [plural] них
     }!
-# BandaStation: code/datums/martial/cqc.dm
-and-twists-s-arm-behind-back = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a4 } и выкручивает руку { CASE($a4, "gen") } за { GENDER($a4) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } спиной!
-# BandaStation: code/datums/martial/cqc.dm
-you = Вы { $a1 } { $a2 }!
+# machine draft
+and-twists-s-arm-behind-back = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [dodges] уклоняется от атаки
+       *[blocks] блокирует атаку
+    } ({ $a3 }) и выкручивает { CASE($a4, "dat") } руку за спину!
+# machine draft
+you = { $a1 ->
+        [block] Вы блокируете атаку: { $a2 }!
+        [dodge] Вы уклоняетесь от атаки: { $a2 }!
+        [kick] Вы пинаете { CASE($a2, "acc") }!
+        [stomp] Вы топчете { CASE($a2, "acc") }!
+       *[other] Вы проводите приём CQC против { CASE($a2, "gen") }!
+    }
 # BandaStation: code/datums/martial/cqc.dm
 slams-into-the-ground = { $a1 } швыряет { CASE($a2, "acc") } на землю!
 # machine draft
@@ -29,22 +33,12 @@ youre-slammed-into-the-ground-by = { CAPITALIZE(CASE($a1, "nom")) } впечат
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
 # BandaStation: code/datums/martial/cqc.dm
 you-slam-into-the-ground = Вы швыряете { CASE($a1, "acc") } на землю!
-# BandaStation: code/datums/martial/cqc.dm
-kicks-s-head-knocking-out = { $a1 } пинает голову { CASE($a2, "gen") }, выводя { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } из сознания!
+# machine draft
+kicks-s-head-knocking-out = { CAPITALIZE(CASE($a1, "nom")) } пинает { CASE($a2, "acc") } в голову, вырубая!
 # BandaStation: code/datums/martial/boxing.dm
 youre-knocked-unconscious-by = Вас вырубает { $a1 }!
-# BandaStation: code/datums/martial/cqc.dm
-you-kick-s-head-knocking-out = Вы пинаете голову { CASE($a1, "gen") }, выводя { GENDER($a1) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } из сознания!
+# machine draft
+you-kick-s-head-knocking-out = Вы пинаете { CASE($a1, "acc") } в голову, вырубая!
 # BandaStation: code/datums/martial/cqc.dm
 kicks-back = { CAPITALIZE(CASE($a1, "nom")) } отбрасывает { CASE($a2, "acc") } назад!
 # BandaStation: code/datums/martial/cqc.dm
@@ -94,9 +88,17 @@ your-legs-are-sweeped-by = { CAPITALIZE(CASE($a1, "nom")) } делает вам 
 # BandaStation: code/datums/martial/cqc.dm
 you-leg-sweep = Вы делаете подсечку { CASE($a1, "dat") }!
 # machine draft
-ed = { $a1 } { $a2 } { CASE($a3, "acc") }!
+ed = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [kick] пинает { CASE($a3, "acc") }
+        [stomp] топчет { CASE($a3, "acc") }
+       *[other] проводит приём CQC против { CASE($a3, "gen") }
+    }!
 # machine draft
-youre-ed-by = Вас { $a1 } { CASE($a2, "ins") }!
+youre-ed-by = { $a1 ->
+        [kick] { CAPITALIZE(CASE($a2, "nom")) } пинает вас!
+        [stomp] { CAPITALIZE(CASE($a2, "nom")) } топчет вас!
+       *[other] { CAPITALIZE(CASE($a2, "nom")) } проводит против вас приём CQC!
+    }
 # BandaStation: code/datums/martial/cqc.dm
 puts-into-a-chokehold = { $a1 } берёт { CASE($a2, "acc") } на удушающий захват!
 # BandaStation: code/datums/martial/cqc.dm
@@ -108,7 +110,7 @@ strikes-s-jaw-with-their-hand = { CAPITALIZE(CASE($a1, "nom")) } бьёт по �
 # machine draft
 strikes-your-jaw-leaving-you-disoriented = { CAPITALIZE(CASE($a1, "nom")) } бьёт вас в челюсть, { $a2 } вы дезориентированы!
 # machine draft
-you-strike-s-jaw-leaving-disoriented = Вы бьёте { CASE($a1, "gen") } по челюсти,{ $a2 } дезориентируя { CASE($a3, "acc") }!
+you-strike-s-jaw-leaving-disoriented = Вы бьёте по челюсти { CASE($a1, "gen") }, дезориентируя { CASE($a3, "acc") }!
 # BandaStation: code/datums/martial/cqc.dm
 fails-to-disarm = У { $a1 } не выходит разоружить { CASE($a2, "acc") }!
 # BandaStation: code/datums/martial/cqc.dm
@@ -131,3 +133,8 @@ shove-grab-decent-stamina-damage = { $a1 }: Толчок-захват. Прил�
 in-addition-by-having-your-throw-mode = <b><i>В дополнение, включив режим броска при нападении, вы переходите в режим активной защиты, где у вас есть шанс заблокировать удары противника, а иногда даже провести контратаку.</i></b>
 # machine draft
 shove-shove-punch-mainly-offensive-move = { $a1 }: толчок, толчок, удар. В основном атакующий приём: огромный урон и приличный урон выносливости.
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [dodges] уклоняется от атаки
+       *[blocks] блокирует атаку
+    }: { $a3 }!

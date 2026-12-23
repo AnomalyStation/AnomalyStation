@@ -17,7 +17,10 @@ set = задано { $a1 }
 # machine draft
 you-change-the-platform-id-on-to = Вы меняете ID платформы на { CASE($a1, "pre") } на { CASE($a2, "acc") }.
 # machine draft
-mode = режим: { $a1 }
+mode = режим: { $a1 ->
+        [fast] быстрый
+       *[safe] безопасный
+    }
 # machine draft
 fast = быстро
 # machine draft
@@ -27,7 +30,10 @@ there-is-an-x-showing-on-the = На дисплее горит X.
 # machine draft
 left-click-to-link-to-a-tram = ЛКМ, чтобы привязать к трамваю.
 # machine draft
-the-rapid-mode-light-is = Индикатор быстрого режима: { $a1 }.
+the-rapid-mode-light-is = Индикатор быстрого режима { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm

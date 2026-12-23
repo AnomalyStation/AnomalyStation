@@ -162,12 +162,12 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
                 if (istype(item, typeof(obj_item_disk)))
                 {
                     parcel.base_icon_state = "deliveryfloppy";
-                    parcel.name = "floppy disk parcel";
+                    parcel.name = I18n.T(Tx.floppy_disk_parcel);
                 }
                 else
                 {
                     parcel.base_icon_state = Dm.text("deliverypackage[]", size);
-                    parcel.name = Dm.text("[] parcel", weight_class_to_text(size));
+                    parcel.name = I18n.Kept(Tx.parcel, weight_class_to_text(size));
                 }
                 parcel.update_weight_class(size);
                 size = min(size, 5);

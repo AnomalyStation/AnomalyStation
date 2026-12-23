@@ -24,8 +24,8 @@ public partial class obj_item_pizzabox : obj_item
     // tg: code/modules/food_and_drinks/pizzabox.dm:10
     public obj_item_pizzabox()
     {
-        name = "pizza box";
-        desc = "A box suited for pizzas.";
+        name = I18n.T(Tx.pizza_box);
+        desc = I18n.T(Tx.a_box_suited_for_pizzas);
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "pizzabox";
         base_icon_state = "pizzabox";
@@ -97,23 +97,23 @@ public partial class obj_item_pizzabox : obj_item
         if (Dm.truthy(open))
         {
             if (pizza_item != null)
-                desc = I18n.T(Tx.it_appears_to_have_inside_use_your, desc, pizza_item, Dm.truthy(pizza_item.sliced) ? I18n.T(Tx.it_is_sliced) : "");
+                desc = I18n.Kept(Tx.it_appears_to_have_inside_use_your, desc, pizza_item, Dm.truthy(pizza_item.sliced) ? I18n.T(Tx.it_is_sliced) : "");
             if (bomb != null)
             {
-                desc = I18n.T(Tx.wait_what_it_has_inside, desc, bomb);
+                desc = I18n.Kept(Tx.wait_what_it_has_inside, desc, bomb);
                 if (Dm.truthy(bomb_defused))
-                    desc = I18n.T(Tx.the_bomb_seems_inert_use_your_other, desc);
+                    desc = I18n.Kept(Tx.the_bomb_seems_inert_use_your_other, desc);
                 if (Dm.truthy(bomb_active))
-                    desc = I18n.T(Tx.it_looks_like_its_about_to_go, desc);
+                    desc = I18n.Kept(Tx.it_looks_like_its_about_to_go, desc);
             }
         }
         else
         {
             obj_item_pizzabox box = Dm.truthy(Dm.length(boxes)) ? boxes[Dm.length(boxes)] as obj_item_pizzabox : this;
             if (Dm.truthy(Dm.length(boxes)))
-                desc = I18n.T(Tx.a_pile_of_boxes_suited_for_pizzas, Dm.length(boxes) + 1);
+                desc = I18n.Kept(Tx.a_pile_of_boxes_suited_for_pizzas, Dm.length(boxes) + 1);
             if (box.boxtag != "")
-                desc = I18n.T(Tx.the_s_tag_reads, desc, Dm.truthy(Dm.length(boxes)) ? I18n.T(Tx.top_box) : I18n.T(Tx.box), box.boxtag);
+                desc = I18n.Kept(Tx.the_s_tag_reads, desc, Dm.truthy(Dm.length(boxes)) ? I18n.T(Tx.top_box) : I18n.T(Tx.box), box.boxtag);
         }
         return dot;
     }

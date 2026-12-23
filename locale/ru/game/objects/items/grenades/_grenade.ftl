@@ -17,12 +17,7 @@ is-set-for-instant-detonation = { CAPITALIZE(CASE($a1, "nom")) } настрое�
         [plural] ы
     } на мгновенный подрыв.
 # machine draft
-it-looks-like-already-been-used = Похоже, { CAPITALIZE(CASE($a1, "nom")) } уже использован{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    }.
+it-looks-like-already-been-used = Похоже, это уже использовали.
 # machine draft
 you-try-prying-off-your-hand = Вы пытаетесь стащить { CASE($a1, "acc") } со своей руки...
 # machine draft
@@ -34,7 +29,7 @@ you-modify-the-time-delay-its-set = Вы меняете задержку вре�
 # machine draft
 you-modify-the-time-delay-its-set-2 = Вы меняете задержку времени. Установлено: { $a1 }.
 # machine draft
-hits-s-setting-it-off-what-a = { CAPITALIZE(CASE($a1, "nom")) } попадает по { CASE($a3, "acc") } { CASE($a2, "gen") }, запуская его! Какой выстрел!
+hits-s-setting-it-off-what-a = { CAPITALIZE(CASE($a1, "nom")) } попадает в { CASE($a3, "acc") } { CASE($a2, "gen") }, вызывая взрыв! Какой выстрел!
 # machine draft
 primes-then-eats-it-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } взводит { CASE($a2, "acc") } и съедает! Похоже, это попытка покончить с собой!
 # machine draft

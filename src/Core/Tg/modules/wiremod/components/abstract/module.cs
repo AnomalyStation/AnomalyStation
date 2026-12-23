@@ -350,7 +350,7 @@ public partial class obj_item_integrated_circuit_module : obj_item_integrated_ci
     {
         base.set_display_name(new_name);
         attached_module.display_name = Dm.str(new_name);
-        attached_module.name = Dm.text("module ([])", new_name);
+        attached_module.name = I18n.Kept(Tx.module, new_name);
     }
 
     // tg: code/modules/wiremod/components/abstract/module.dm:38

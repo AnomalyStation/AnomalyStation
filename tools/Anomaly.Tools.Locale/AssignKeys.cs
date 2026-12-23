@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Anomaly.Core.DmShim;
 
 namespace Anomaly.Tools.Locale;
@@ -9,7 +10,7 @@ namespace Anomaly.Tools.Locale;
 /// <c>assign-keys</c> (docs/ai/specs/localization.md 3.6): gives every <c>I18n.T("English", ...)</c> of the
 /// translated code a key, writes the English text into <c>locale/en/&lt;group&gt;.ftl</c> and rewrites the call to
 /// name the key (<c>I18n.T(Tx.name, ...)</c>). A file's texts are one group, named as the file; the same text in
-/// one file shares a key. Run again after new code is written: calls that already name a key are left alone.
+/// one file shares a key. <c>I18n.Kept</c>, for a text that something keeps, is treated the same. Run again after new code is written: calls that already name a key are left alone.
 /// </summary>
 public static class AssignKeys
 {
@@ -24,7 +25,7 @@ public static class AssignKeys
         foreach (string file in SourceFiles(code))
         {
             string text = File.ReadAllText(file);
-            if (!text.Contains("I18n.T(", StringComparison.Ordinal)) continue;
+            if (!Call.IsMatch(text)) continue;
             string group = Path.GetRelativePath(code, file).Replace('\\', '/');
             group = group.Substring(0, group.Length - ".cs".Length);
             string className = ClassName(group);
@@ -41,10 +42,11 @@ public static class AssignKeys
 
             var added = new List<string>();
             var edits = new List<(int Start, int End, string With)>();
-            for (int at = text.IndexOf("I18n.T(", StringComparison.Ordinal); at >= 0; at = text.IndexOf("I18n.T(", at + 7, StringComparison.Ordinal))
+            foreach (Match call in Call.Matches(text))
             {
-                if (at > 0 && (char.IsLetterOrDigit(text[at - 1]) || text[at - 1] == '_') || InComment(text, at)) continue;
-                int start = at + 7;
+                int at = call.Index;
+                if (InComment(text, at)) continue;
+                int start = at + call.Length;
                 while (start < text.Length && char.IsWhiteSpace(text[start])) start++;
                 int end = start;
                 if (text.AsSpan(start).StartsWith("Tx.")) continue;                  // already a key
@@ -92,6 +94,8 @@ public static class AssignKeys
         Console.WriteLine($"{calls} calls in {files} files now name a key; {keys} new keys; {left} calls pass text made at run time and have no key" + (listLeft || left == 0 ? "" : " (--list names them)"));
         return 0;
     }
+
+    static readonly Regex Call = new(@"\bI18n\.(?:T|Kept)\(", RegexOptions.Compiled);
 
     static IEnumerable<string> SourceFiles(string folder) =>
         Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories)

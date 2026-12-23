@@ -11,7 +11,10 @@ warning-slime-is-hungry = Внимание: слайм голоден
 # machine draft
 electric-charge-strength-health = {"\u000A"}Сила электрического заряда: { $a1 }{"\u000A"}Здоровье: { $a2 }%
 # machine draft
-possible-mutation = {"\u000A"}Возможная мутация{ $a1 }:{" "}
+possible-mutation = {"\u000A"}{ $a1 ->
+        [s] Возможные мутации
+       *[other] Возможная мутация
+    }:{" "}
 # machine draft
 none-detected = {" "}Не обнаружено.
 # machine draft

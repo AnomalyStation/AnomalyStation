@@ -256,8 +256,8 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
             to_chat(user, span_notice(I18n.T(Tx.you_finish_roasting, held_sausage)));
             playsound(this, Dm.resource("sound/items/tools/welder2.ogg"), 50, TRUE);
             await held_sausage.add_atom_colour(rgb(103, 63, 24), FIXED_COLOUR_PRIORITY);
-            held_sausage.name = I18n.T(Tx.roasted, target.name, held_sausage.name);
-            held_sausage.desc = I18n.T(Tx.it_has_been_cooked_to_perfection_on, held_sausage.desc, target);
+            held_sausage.name = I18n.Kept(Tx.roasted, target.name, held_sausage.name);
+            held_sausage.desc = I18n.Kept(Tx.it_has_been_cooked_to_perfection_on, held_sausage.desc, target);
             update_appearance();
         }
         else
@@ -286,7 +286,7 @@ public partial class obj_item_melee_cleric_mace : obj_item_melee
         await base.finalize_material_effects(materials);
         datum_material material = await get_material_from_slot(typeof(datum_material_slot_handle)) as datum_material;
         if (material != null)
-            desc = I18n.T(Tx.its_handle_is_made_of, Dm.initial(this, (atom p) => p.desc), material.name);
+            desc = I18n.Kept(Tx.its_handle_is_made_of, Dm.initial(this, (atom p) => p.desc), material.name);
     }
 
     // tg: code/game/objects/items/weaponry/melee/misc.dm:272

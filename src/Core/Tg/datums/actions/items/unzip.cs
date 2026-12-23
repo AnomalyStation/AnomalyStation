@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_unzip;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,13 +29,13 @@ public partial class datum_action_item_action_zipper : datum_action_item_action
     {
         if (Dm.truthy(new_zip))
         {
-            name = "Unzip";
-            desc = "Unzip your equipped duffelbag so you can access its contents.";
+            name = I18n.T(Tx.unzip);
+            desc = I18n.T(Tx.unzip_your_equipped_duffelbag_so_you_can);
         }
         else
         {
-            name = "Zip";
-            desc = "Zip your equipped duffelbag so you can move around faster.";
+            name = I18n.T(Tx.zip);
+            desc = I18n.T(Tx.zip_your_equipped_duffelbag_so_you_can);
         }
         Waiting.NoSleep(build_all_button_icons(UPDATE_BUTTON_NAME));
     }

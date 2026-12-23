@@ -142,3 +142,49 @@ name-effects-required-acolytes = <b>Название:</b> { $a1 }{"\u000A"}<b>Э
 keyword = <b>Ключевое слово:</b> { $a1 }
 # machine draft
 sacrifices-unrewarded = <b>Невознаграждённые жертвоприношения:</b> { $a1 }
+# machine draft
+converted = { GENDER($a1) ->
+        [female] обращённая
+        [neuter] обращённое
+        [plural] обращённые
+       *[male] обращённый
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+        [female] обращённой
+        [neuter] обращённого
+        [plural] обращённых
+       *[male] обращённого
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] обращённой
+        [neuter] обращённому
+        [plural] обращённым
+       *[male] обращённому
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] обращённую
+        [neuter] обращённое
+        [plural] обращённые
+       *[male] обращённый
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] обращённой
+        [neuter] обращённым
+        [plural] обращёнными
+       *[male] обращённым
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] обращённой
+        [neuter] обращённом
+        [plural] обращённых
+       *[male] обращённом
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+dark-spirit-of = тёмный дух { $a1 }
+    .gen = тёмного духа { $a1 }
+    .dat = тёмному духу { $a1 }
+    .acc = тёмного духа { $a1 }
+    .ins = тёмным духом { $a1 }
+    .pre = тёмном духе { $a1 }
+    .gender = male

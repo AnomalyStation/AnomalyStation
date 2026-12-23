@@ -92,9 +92,9 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
     {
         string initial_name = Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.name);
         if (stage == GRENADE_EMPTY)
-            name = Dm.text("[] casing", initial_name);
+            name = I18n.Kept(Tx.casing, initial_name);
         else if (stage == GRENADE_WIRED)
-            name = Dm.text("unsecured []", initial_name);
+            name = I18n.Kept(Tx.unsecured, initial_name);
         else if (stage == GRENADE_READY)
             name = initial_name;
         return base.update_name(updates);
@@ -105,9 +105,9 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
     {
         string initial_name = Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.name);
         if (stage == GRENADE_EMPTY)
-            desc = Dm.text("A do it yourself []! []", initial_name, Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.casedesc));
+            desc = I18n.Kept(Tx.a_do_it_yourself, initial_name, Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.casedesc));
         else if (stage == GRENADE_WIRED)
-            desc = Dm.text("An unsecured [] assembly.", initial_name);
+            desc = I18n.Kept(Tx.an_unsecured_assembly, initial_name);
         else if (stage == GRENADE_READY)
             desc = Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.desc);
         return base.update_desc(updates);

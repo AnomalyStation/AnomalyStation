@@ -47,3 +47,11 @@ s-punch-strikes-with-force = Удар { CASE($a1, "gen") } бьёт с сило�
 s-powerfist-lets-out-a-loud-hiss = Силовой кулак { CASE($a1, "gen") } громко шипит, пока { CAPITALIZE(CASE($a2, "nom")) } бьёт { CASE($a4, "acc") }!
 # machine draft
 you-cry-out-in-pain-as-s = Вы вскрикиваете от боли, когда удар { CASE($a1, "gen") } отбрасывает вас назад!
+# BandaStation: modular_bandastation/translations/public/ru_names/power-fist.toml
+power-fist = силовая перчатка
+    .gen = силовой перчатки
+    .dat = силовой перчатке
+    .acc = силовую перчатку
+    .ins = силовой перчаткой
+    .pre = силовой перчатке
+    .gender = female

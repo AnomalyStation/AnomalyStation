@@ -6,8 +6,13 @@ your-training-has-allowed-you-to-overcom = Ваши тренировки поз�
 you-have-proved-your-devotion-to-revolut = Вы доказали свою преданность революции! Теперь вы глава революционеров!
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
 deconverted = деконвертирован!
-# BandaStation: code/modules/antagonists/revolution/revolution.dm
-looks-like-just-remembered-real-allegian = { $a1 } похоже, { $a2 } только что вспомнил { $a3 } истинную приверженность!
+# machine draft
+looks-like-just-remembered-real-allegian = { CAPITALIZE(CASE($a1, "nom")) } выглядит так, будто только что вспомнил{ GENDER($a1) ->
+         [female] {"а"}
+         [neuter] {"о"}
+         [plural] {"и"}
+        *[male] {""}
+    } свою истинную приверженность!
 # machine draft
 you-are-no-longer-a-brainwashed-revoluti = Вы больше не революционер с промытыми мозгами! Память о времени мятежа туманна... единственное, что вы помните, - имя того, кто промыл вам мозги....
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
@@ -18,8 +23,13 @@ the-frames-firmware-detects-and-deletes = Прошивка оправы обна
 your-objective-is-invalid-please-try-aga = Ваша цель недействительна. Пожалуйста, попробуйте снова.
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
 you-are-a-member-of-the-revolutionaries = Теперь вы являетесь частью руководства революционеров!
-# BandaStation: code/modules/antagonists/revolution/revolution.dm
-must-be-conscious-before-you-can-convert = { $a1 } должен быть в сознании, прежде чем вы сможете конвертировать { $a2 }!
+# machine draft
+must-be-conscious-before-you-can-convert = { WORD($a1) } { GENDER($a1) ->
+         [female] должна
+         [neuter] должно
+         [plural] должны
+        *[male] должен
+    } быть в сознании, прежде чем вы сможете обратить { CASE($a2, "acc") }!
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
 s-mind-is-so-vacant-that-it = Разум { $a1 } настолько пуст, что не поддается влиянию!
 # BandaStation: code/modules/antagonists/revolution/revolution.dm

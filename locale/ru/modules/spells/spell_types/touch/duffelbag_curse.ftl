@@ -5,7 +5,7 @@ the-weight-of-this-bag-becomes-overburde = Вес этой сумки стано
 # machine draft
 a-growling-duffel-bag-appears-on = На { CASE($a1, "pre") } появляется рычащая спортивная сумка!
 # machine draft
-you-feel-something-attaching-itself-to-y = Вы чувствуете, как что-то прикрепляется к вам, и сильное желание подробно обсудить { CASE($a1, "acc") }!
+you-feel-something-attaching-itself-to-y = Вы чувствуете, как что-то прикрепляется к вам, и вас тянет подробно поговорить на тему: { $a1 }!
 # machine draft
 you-really-dont-feel-like-talking-about = Сегодня вам совсем не хочется говорить с незнакомцами на эту тему: { $a1 }.
 # machine draft

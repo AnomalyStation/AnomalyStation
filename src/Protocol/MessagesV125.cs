@@ -7,6 +7,7 @@ namespace Anomaly.Protocol;
 // - MessageId.KeyedText (server to client, Control): a ServerText with, for the parts of the line the server
 //   knows the making of, the text's key and the arguments behind the English text (docs/ai/specs/localization.md 3.4).
 //   The client renders its language's text of that key with them; a part it has no translation for stays English.
+// - ContextHintsMessage.NameRecord: the same for the name of the thing at the crosshair.
 
 /// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>
 public enum TextArgKind : byte
@@ -55,8 +56,19 @@ public static class TextRecords
     public const int MaxRuns = 64;
     public const int MaxArgs = 32;
     /// <summary>How deep a record may hold records; a deeper one is sent as plain text.</summary>
-    public const int MaxDepth = 4;
+    public const int MaxDepth = 8;
     /// <summary>How many parts a line's walk may have for a run to name one.</summary>
     public const int MaxParts = 4096;
     public const int MaxGenderBytes = 16;
+    /// <summary>The largest <see cref="ContextHintsMessage.NameRecord"/>; the sender leaves a larger one out.</summary>
+    public const int MaxNameRecordBytes = 2048;
+
+    /// <summary>At most how many bytes <paramref name="record"/> takes on the wire.</summary>
+    public static int SizeOf(TextRecord record)
+    {
+        int size = 8 + 1;
+        foreach (TextArg arg in record.Args)
+            size += 1 + 5 + System.Text.Encoding.UTF8.GetByteCount(arg.Text ?? "") + 1 + MaxGenderBytes + 8 + (arg.Nested == null ? 0 : SizeOf(arg.Nested));
+        return size;
+    }
 }

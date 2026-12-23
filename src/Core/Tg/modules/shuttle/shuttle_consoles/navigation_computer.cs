@@ -56,7 +56,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
         {
             my_port.delete_after = TRUE;
             my_port.shuttle_id = null;
-            my_port.name = Dm.text("Old []", my_port.name);
+            my_port.name = I18n.Kept(Tx.old, my_port.name);
             my_port = null;
         }
         else
@@ -315,7 +315,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
             my_port.unregister();
             my_port.delete_after = TRUE;
             my_port.shuttle_id = null;
-            my_port.name = Dm.text("Old []", my_port.name);
+            my_port.name = I18n.Kept(Tx.old, my_port.name);
             my_port = null;
         }
 

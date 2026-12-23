@@ -387,7 +387,7 @@ public partial class obj_structure_flora_tree : obj_structure_flora
         if (Dm.truthy(has_gravity(my_turf))) // If a tree falls in the forest, it makes a sound unless it doesn't have gravity.
             playsound(my_turf, Dm.resource("sound/effects/meteorimpact.ogg"), 100, FALSE, extrarange: TREE_FALL_EXTRARANGE);
         obj_structure_flora_tree_stump new_stump = Dm.@new<obj_structure_flora_tree_stump>(my_turf);
-        new_stump.name = I18n.T(Tx.stump, name);
+        new_stump.name = I18n.Kept(Tx.stump, name);
         return dot;
     }
 

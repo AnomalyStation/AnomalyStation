@@ -5,3 +5,5 @@ oh-no-the-present-that-opened-had = Oh no! The present that { $a1 } opened had n
 unwraps-finding-inside = { $a1 } unwraps \the { $a2 }, finding \a { $a3 } inside!
 this-gift-isnt-for-you-and-you = This gift isn't for you, and you don't want to get on Santa's bad side!
 for = { $a1 } for { $a2 } ({ $a3 })
+gift = gift
+presents-eek = PRESENTS!!!! eek!

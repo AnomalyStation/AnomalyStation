@@ -20,7 +20,7 @@ public partial class obj_item_vending_refill : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.restocking_unit, machine_name);
+        name = I18n.Kept(Tx.restocking_unit, machine_name);
         return dot;
     }
 

@@ -70,9 +70,9 @@ public partial class datum_component_revenant_ability : datum_component
     {
         datum_action_cooldown_spell spell = (datum_action_cooldown_spell)parent;
         if (Dm.truthy(locked))
-            spell.name = Dm.text("[] ([]SE)", Dm.initial(spell, nameof(spell.name)), unlock_amount);
+            spell.name = I18n.Kept(Tx.se, Dm.initial(spell, nameof(spell.name)), unlock_amount);
         else
-            spell.name = Dm.text("[] ([]E)", Dm.initial(spell, nameof(spell.name)), cast_amount);
+            spell.name = I18n.Kept(Tx.e, Dm.initial(spell, nameof(spell.name)), cast_amount);
         Waiting.NoSleep(spell.build_all_button_icons());
     }
 

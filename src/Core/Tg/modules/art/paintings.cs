@@ -845,7 +845,7 @@ public partial class obj_structure_sign_painting : obj_structure_sign
         new_canvas.generated_icon = I;
         new_canvas.icon_generated = TRUE;
         new_canvas.finalized = TRUE;
-        new_canvas.name = Dm.text("painting - []", painting.title);
+        new_canvas.name = I18n.Kept(Tx.painting, painting.title);
         current_canvas = new_canvas;
         add_art_element();
         current_canvas.update_appearance();

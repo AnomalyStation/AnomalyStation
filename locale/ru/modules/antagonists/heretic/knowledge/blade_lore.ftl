@@ -10,3 +10,10 @@ entered-duelist-stance = дуэльная стойка принята
 effect-owner-throws-off-the-stun = %EFFECT_OWNER сбрасывает оглушение!
 # machine draft
 you-throw-off-the-stun = Вы сбрасываете оглушение!
+# machine draft
+looks-unnaturally-poised = { CAPITALIZE(CASE($a1, "nom")) } выглядит неестественно { GENDER($a1) ->
+         [female] собранной
+         [neuter] собранным
+         [plural] собранными
+        *[male] собранным
+    }.

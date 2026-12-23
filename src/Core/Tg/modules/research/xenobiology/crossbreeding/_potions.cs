@@ -175,7 +175,7 @@ public partial class obj_item_slimepotion_spaceproof : obj_item_slimepotion
             return ITEM_INTERACT_BLOCKING;
         }
         to_chat(user, span_notice(I18n.T(Tx.you_slather_the_blue_gunk_over_the, clothing)));
-        clothing.name = Dm.text("pressure-resistant []", clothing.name);
+        clothing.name = I18n.Kept(Tx.pressure_resistant, clothing.name);
         await clothing.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
         await clothing.add_atom_colour(color_transition_filter(COLOR_NAVY, SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
         clothing.min_cold_protection_temperature = SPACE_SUIT_MIN_TEMP_PROTECT;
@@ -214,7 +214,7 @@ public partial class obj_item_slimepotion_lavaproof : obj_item_slimepotion
 
         obj_item clothing = (obj_item)interacting_with;
         to_chat(user, span_notice(I18n.T(Tx.you_slather_the_red_gunk_over_the, clothing)));
-        clothing.name = Dm.text("lavaproof []", clothing.name);
+        clothing.name = I18n.Kept(Tx.lavaproof, clothing.name);
         await clothing.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
         await clothing.add_atom_colour(color_transition_filter(COLOR_MAROON, SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
         clothing.resistance_flags = Dm.bitor(clothing.resistance_flags, LAVA_PROOF);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_camera_presets;
 
 namespace Anomaly.Core.Tg;
 
@@ -254,7 +255,7 @@ public partial class obj_machinery_camera : obj_machinery
         if (Dm.truthy(isMotion()))
             return;
         if (Dm.eq(name, Dm.initial(GetType(), (atom a) => a.name)))
-            name = "motion-sensitive security camera";
+            name = I18n.T(Tx.motion_sensitive_security_camera);
         if (proximity_monitor == null)
             proximity_monitor = Dm.@new<datum_proximity_monitor>(this);
         camera_upgrade_bitflags = Dm.bitor(camera_upgrade_bitflags, CAMERA_UPGRADE_MOTION);
@@ -266,7 +267,7 @@ public partial class obj_machinery_camera : obj_machinery
     public virtual void removeMotion()
     {
         if (Dm.eq(name, "motion-sensitive security camera"))
-            name = "security camera";
+            name = I18n.T(Tx.security_camera);
         camera_upgrade_bitflags = Dm.bitand(camera_upgrade_bitflags, Dm.bitnot(CAMERA_UPGRADE_MOTION));
         if (area_motion == null)
             QDEL_NULL(ref proximity_monitor);

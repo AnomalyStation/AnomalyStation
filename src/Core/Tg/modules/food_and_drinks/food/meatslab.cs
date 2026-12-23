@@ -482,7 +482,7 @@ public partial class obj_item_food_meat_steak : obj_item_food_meat
     [SignalHandler]
     public virtual void on_microwave_cooked(datum source = null, atom source_item = null, float? cooking_efficiency = null)
     {
-        name = I18n.T(Tx.steak, source_item.name);
+        name = I18n.Kept(Tx.steak, source_item.name);
     }
 }
 
@@ -501,9 +501,9 @@ public partial class obj_item_food_meat_steak_plain_human : obj_item_food_meat_s
         subjectname = origin_meat.subjectname;
         subjectjob = origin_meat.subjectjob;
         if (Dm.truthy(subjectname))
-            name = I18n.T(Tx.meatsteak, origin_meat.subjectname);
+            name = I18n.Kept(Tx.meatsteak, origin_meat.subjectname);
         else if (Dm.truthy(subjectjob))
-            name = I18n.T(Tx.meatsteak, origin_meat.subjectjob);
+            name = I18n.Kept(Tx.meatsteak, origin_meat.subjectjob);
     }
 }
 
@@ -540,7 +540,7 @@ public partial class obj_item_food_meat_rawcutlet : obj_item_food_meat
         mutable_appearance filling = mutable_appearance(icon, "rawcutlet_coloration") as mutable_appearance;
         filling.color = original_slab.slab_color;
         add_overlay(filling);
-        name = I18n.T(Tx.raw_cutlet, original_atom.name);
+        name = I18n.Kept(Tx.raw_cutlet, original_atom.name);
         meat_type = original_atom.name;
     }
 }
@@ -558,9 +558,9 @@ public partial class obj_item_food_meat_rawcutlet_plain_human : obj_item_food_me
         subjectname = origin_meat.subjectname;
         subjectjob = origin_meat.subjectjob;
         if (Dm.truthy(subjectname))
-            name = I18n.T(Tx.raw_cutlet, origin_meat.subjectname);
+            name = I18n.Kept(Tx.raw_cutlet, origin_meat.subjectname);
         else if (Dm.truthy(subjectjob))
-            name = I18n.T(Tx.raw_cutlet, origin_meat.subjectjob);
+            name = I18n.Kept(Tx.raw_cutlet, origin_meat.subjectjob);
     }
 }
 
@@ -619,7 +619,7 @@ public partial class obj_item_food_meat_cutlet : obj_item_food_meat
             return;
 
         obj_item_food_meat_rawcutlet original_cutlet = (obj_item_food_meat_rawcutlet)source_item;
-        name = I18n.T(Tx.cutlet, original_cutlet.meat_type);
+        name = I18n.Kept(Tx.cutlet, original_cutlet.meat_type);
     }
 }
 
@@ -635,8 +635,8 @@ public partial class obj_item_food_meat_cutlet_plain_human : obj_item_food_meat_
 
         obj_item_food_meat origin_meat = (obj_item_food_meat)source_item;
         if (Dm.truthy(subjectname))
-            name = I18n.T(Tx.text, origin_meat.subjectname, Dm.initial(this, (atom a) => a.name));
+            name = I18n.Kept(Tx.text, origin_meat.subjectname, Dm.initial(this, (atom a) => a.name));
         else if (Dm.truthy(subjectjob))
-            name = I18n.T(Tx.text, origin_meat.subjectjob, Dm.initial(this, (atom a) => a.name));
+            name = I18n.Kept(Tx.text, origin_meat.subjectjob, Dm.initial(this, (atom a) => a.name));
     }
 }

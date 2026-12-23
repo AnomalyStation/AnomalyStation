@@ -24,3 +24,5 @@ suddenly-appears-in-s-hand = { CAPITALIZE(CASE($a1, "nom")) } внезапно �
 has-no-translocation-crystals-to-link-to = У { CASE($a1, "gen") } нет кристаллов трансляции, к которым можно привязаться!
 # machine draft
 you-cant-unlink-s-translocation-crystals = Вы не можете разорвать связь кристаллов трансляции { CASE($a1, "gen") }.
+# machine draft
+recall = Призвать: { $a1 }

@@ -132,8 +132,8 @@ public partial class obj_item_mod_construction_plating : obj_item_mod_constructi
     {
         object dot = base.Initialize(mapload, __extra);
         datum_mod_theme used_theme = GLOB.mod_themes[theme] as datum_mod_theme;
-        name = I18n.T(Tx.mod_external_plating, used_theme.name);
-        desc = Dm.text("[] []", desc, used_theme.desc);
+        name = I18n.Kept(Tx.mod_external_plating, used_theme.name);
+        desc = I18n.Kept(Tx.text, desc, used_theme.desc);
         icon_state = Dm.text("[]-plating", used_theme.default_skin);
         return dot;
     }

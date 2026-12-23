@@ -7,12 +7,15 @@ it-needs = Требуется:
 # machine draft
 unit-of = { $a1 } { $a1 ->
         [one] единица
-       *[few] единицы
-        [many] единиц
-    } { CASE($a2, "gen") }
+        [few] единицы
+       *[many] единиц
+    } { CASE($a3, "gen") }
 # machine draft
-text = { $a1 } { $a2 }
+text = { $a1 ->
+        [a] {""}
+       *[other] { $a1 }{" "}
+    }{ $a2 }
 # machine draft
-of = { $a1 } из
+of = { $a1 } шт.:
 # BandaStation: code/modules/language/common.dm
 a = а

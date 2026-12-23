@@ -3,7 +3,10 @@ raises-arm-looking-for-a-high-five = { CAPITALIZE(CASE($a1, "nom")) } подни
 # machine draft
 you-post-up-looking-for-a-high = Вы встаёте в стойку, ожидая «пятюню»!
 # machine draft
-you-cant-with-no-open-hands = Вы не можете { $a1 } { CASE($a2, "acc") } без свободных рук!
+you-cant-with-no-open-hands = Вы не можете дать { $a1 ->
+        [high-ten] десять
+       *[high-five] пять
+    } { CASE($a2, "dat") } без свободных рук!
 # machine draft
 you-give-high-tenning-your-all = Вы выкладываетесь по полной, давая пятюню { CASE($a1, "dat") }!
 # machine draft

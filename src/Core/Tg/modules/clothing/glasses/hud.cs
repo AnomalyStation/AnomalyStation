@@ -24,7 +24,7 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) || Dm.truthy(Dm.bitand(dot, EMP_PROTECT_SELF)))
             return dot;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
-        desc = Dm.text("[] The display is flickering slightly.", desc);
+        desc = I18n.Kept(Tx.the_display_is_flickering_slightly, desc);
         return dot;
     }
 
@@ -35,7 +35,7 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
             return FALSE;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
         balloon_alert(user, I18n.T(Tx.display_scrambled));
-        desc = Dm.text("[] The display is flickering slightly.", desc);
+        desc = I18n.Kept(Tx.the_display_is_flickering_slightly, desc);
         return TRUE;
     }
 

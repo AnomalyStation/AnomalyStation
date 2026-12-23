@@ -1184,7 +1184,10 @@ public sealed partial class ServerHost
             atom outOfReachTarget = s.HoverOutOfReach;
             s.HoverOutOfReach = null;
             if (s.Connection == null || s.State != SessionState.Joined) return;
-            var message = new ContextHintsMessage { Name = name == null ? null : Truncate(name, Limits.MaxContextNameBytes) };
+            // a name may start with DM's \improper mark, which no font draws and no lookup by text knows
+            var message = new ContextHintsMessage { Name = name == null ? null : Truncate(ReplicatedFields.WireName(name), Limits.MaxContextNameBytes) };
+            if (s.Localized && I18n.OfString(name) is { } made && ChatRouter.Wire(made, 1) is { } record && TextRecords.SizeOf(record) <= TextRecords.MaxNameRecordBytes)
+                message.NameRecord = record;
             // version 12: an item in a hand or slot is a screen target too; DV696: so is an item the player's carried storages show (hovered by its id)
             if (ClientSeam.IsScreenTarget(viewer, target) || IsStoredShown(viewer.mob, target))
             {
@@ -1218,6 +1221,7 @@ public sealed partial class ServerHost
             if (outOfReach)
             {
                 message.Name = "";
+                message.NameRecord = null;
                 hints = Array.Empty<ScreentipHint>();
             }
 
@@ -1522,7 +1526,7 @@ public sealed partial class ServerHost
         }
 
         // A record in the protocol's form; null when it does not fit the message's bounds.
-        private static TextRecord Wire(I18n.Record record, int depth)
+        internal static TextRecord Wire(I18n.Record record, int depth)
         {
             if (depth > TextRecords.MaxDepth || record.Args.Length > TextRecords.MaxArgs)
                 return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_medbot_medbot;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,8 +23,8 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:4
     public mob_living_basic_bot_medbot()
     {
-        name = Dm.text("\\improper Medibot");
-        desc = "A little medical robot. He looks somewhat underwhelmed.";
+        name = I18n.T(Tx.medibot);
+        desc = I18n.T(Tx.a_little_medical_robot_he_looks_somewhat);
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "medbot_generic_idle";
         base_icon_state = "medbot";

@@ -16,3 +16,4 @@ setter-and-getter-count-at-maximum-capac = setter and getter count at maximum ca
 linked-printer-not-found = linked printer not found!
 failed-to-make-the-component = failed to make the component!
 circuit-needs-to-be-in-a-compatible = circuit needs to be in a compatible shell
+text = { $a1 } ({ $a2 })

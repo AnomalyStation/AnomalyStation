@@ -5,4 +5,7 @@ smoke-charges-on-cooldown = дымовые заряды на перезаряд�
 # machine draft
 out-of-smoke-charges = закончились дымовые заряды!
 # machine draft
-zoom-mode-abled = Режим масштабирования { $a1 }.
+zoom-mode-abled = Режим приближения { $a1 ->
+        [en] включён
+       *[dis] отключён
+    }.

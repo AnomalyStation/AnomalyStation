@@ -49,7 +49,10 @@ error-access-controller-damaged = Ошибка, контроллер досту�
 # BandaStation: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm
 access-denied = Доступ запрещен.
 # machine draft
-you-the-controls = Вы { $a1 } управление.
+you-the-controls = Вы { $a1 ->
+        [lock] блокируете
+       *[unlock] разблокируете
+    } управление.
 # machine draft
 the-access-controller-is-damaged = Контроллер доступа повреждён!
 # machine draft

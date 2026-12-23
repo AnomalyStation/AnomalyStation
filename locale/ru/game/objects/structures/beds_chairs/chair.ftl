@@ -28,12 +28,12 @@ you-try-to-pick-up-but-it = Вы пытаетесь поднять { CASE($a1, "
 grabs = { $a1 } хватает { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/beds_chairs/chair.dm
 you-grab = Вы хватаете { CASE($a1, "acc") }.
-# BandaStation: code/game/objects/structures/beds_chairs/chair.dm
-sits-down-on-pulling-the-overhead-restra = { $a1 } усаживается в { $a2 }, опуская ограничитель.
+# machine draft
+sits-down-on-pulling-the-overhead-restra = { CAPITALIZE(CASE($a1, "nom")) } усаживается в { CASE($a2, "acc") }, опуская ограничитель.
 # BandaStation: code/game/objects/structures/beds_chairs/chair.dm
 you-sit-down-on-pulling-the-overhead = Вы усаживаетесь в { $a1 }, опуская ограничитель.
-# BandaStation: code/game/objects/structures/beds_chairs/chair.dm
-sits-down-on-pulling-the-overhead-restra-2 = { $a1 } усаживает { $a2 } в { $a3 }, опуская ограничитель.
+# machine draft
+sits-down-on-pulling-the-overhead-restra-2 = { CAPITALIZE(CASE($a1, "nom")) } усаживает { CASE($a2, "acc") } в { CASE($a3, "acc") }, опуская ограничитель.
 # BandaStation: code/game/objects/structures/beds_chairs/chair.dm
 sits-you-down-on-pulling-the-overhead = { $a1 } усаживает вас в { $a2 }, опуская ограничитель.
 # machine draft
@@ -44,13 +44,8 @@ you-flip-the-overhead-restraint-up-stand = Вы поднимаете верхн�
 flips-the-overhead-restraint-up-standing-2 = { CAPITALIZE(CASE($a1, "nom")) } поднимает верхний ограничитель, поднимая { CASE($a2, "acc") } с { CASE($a3, "gen") }.
 # machine draft
 flips-the-overhead-restraint-up-standing-3 = { CAPITALIZE(CASE($a1, "nom")) } поднимает верхний ограничитель, поднимая вас с { CASE($a2, "gen") }.
-# BandaStation: code/game/objects/structures/beds_chairs/chair.dm
-begins-hitting-self-with-it-looks-like = { $a1 } заносит над собой { $a3 }! Кажется, { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пытается совершить самоубийство!
+# machine draft
+begins-hitting-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } заносит над собой { CASE($a3, "acc") }! Похоже на попытку самоубийства!
 # machine draft
 you-need-ground-to-plant-this-on = Для посадки нужна земля!
 # BandaStation: code/modules/research/rdconsole.dm

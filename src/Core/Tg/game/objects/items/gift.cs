@@ -30,8 +30,8 @@ public partial class obj_item_gift : obj_item
     // tg: code/game/objects/items/gift.dm:8  (a hand-written var block: contains_type holds a type path, types-converter.md 3.4)
     public obj_item_gift()
     {
-        name = "gift";
-        desc = "PRESENTS!!!! eek!";
+        name = I18n.T(Tx.gift);
+        desc = I18n.T(Tx.presents_eek);
         icon = Dm.resource("icons/obj/storage/wrapping.dmi");
         icon_state = "giftdeliverypackage3";
         inhand_icon_state = "gift";
@@ -199,7 +199,7 @@ public partial class obj_item_gift_anything : obj_item_gift
             return;
 
         var recipient_mind = (datum_mind)recipient;
-        name = I18n.T(Tx.@for, Dm.initial(this, (obj_item p) => p.name), recipient_mind.name, recipient_mind.assigned_role.title);
+        name = I18n.Kept(Tx.@for, Dm.initial(this, (obj_item p) => p.name), recipient_mind.name, recipient_mind.assigned_role.title);
         recipient_ref = WEAKREF(recipient_mind) as datum_weakref;
     }
 }

@@ -1,7 +1,13 @@
 # machine draft
-s-wireless-port-has-been = Беспроводной порт { CASE($a1, "gen") } был { $a2 }!
+s-wireless-port-has-been = Беспроводной порт { CASE($a1, "gen") } был { $a2 ->
+        [disabled] отключён
+       *[enabled] включён
+    }!
 # machine draft
-your-subspace-transceiver-has-been = Ваш субпространственный трансивер { $a1 }!
+your-subspace-transceiver-has-been = Ваш субпространственный трансивер { $a1 ->
+        [enabled] включён
+       *[disabled] отключён
+    }!
 # machine draft
 your-system-files-are-being-wiped = ВАШИ СИСТЕМНЫЕ ФАЙЛЫ СТИРАЮТСЯ!
 # machine draft

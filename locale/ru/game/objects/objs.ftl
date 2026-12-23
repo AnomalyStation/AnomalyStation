@@ -1,7 +1,7 @@
 # machine draft
-with = { $a1 } { $a2 } { $a3 } с { $a4 }{ $a5 }
+with = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }{ $a5 }
 # machine draft
-you-with = Вы { $a1 } { $a2 } с { $a3 }{ $a4 }
+you-with = Вы { WORD($a1) } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }{ $a4 }
 # BandaStation: code/game/objects/objs.dm
 renameable = с возможностью переименования
 # BandaStation: code/game/objects/objs.dm
@@ -15,6 +15,12 @@ needs-to-be-on-the-floor-to = { CAPITALIZE(CASE($a1, "nom")) } не имеет �
 # BandaStation: code/game/objects/objs.dm
 you-fail-to-secure = Вам не удалось прикрутить { CASE($a1, "acc") }.
 # machine draft
-you-begin-securing = Вы начинаете { $a1 }закреплять { CASE($a2, "acc") }...
+you-begin-securing = Вы начинаете { $a1 ->
+         [un] откреплять
+        *[other] закреплять
+    } { CASE($a2, "acc") }...
 # machine draft
-you-secure = Вы { $a1 }закрепляете { CASE($a2, "acc") }.
+you-secure = Вы { $a1 ->
+         [un] открепляете
+        *[other] закрепляете
+    } { CASE($a2, "acc") }.

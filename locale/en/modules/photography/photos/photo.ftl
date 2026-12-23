@@ -7,3 +7,4 @@ what-would-you-like-to-label-the = What would you like to label the photo?
 photo-labelling = Photo Labelling
 photo = photo{ $a1 }
 text = - '{ $a1 }'
+photo-2 = photo - { $a1 }

@@ -89,6 +89,8 @@ my-eyes-i-cannot-see-clearly = Мои глаза — я не могу ясно �
 # machine draft
 my-name-it-doesnt-fit-me = Моё имя - оно мне не подходит - { $a1 }...
 # machine draft
-the-ground-splits-beneath-as-hand-leaves = Земля раскалывается под { CASE($a1, "ins") }, когда { $a2 } рука покидает зеркало!
+the-ground-splits-beneath-as-hand-leaves = Земля раскалывается под { CASE($a1, "ins") }, когда рука { CASE($a1, "gen") } покидает зеркало!
 # machine draft
 perfect-much-better-now-nobody-will-be = Идеально. Гораздо лучше! Теперь <i>никто</i> не сможет устоять пред ва-
+# machine draft
+oh-no-seven-years-of-bad-luck = О нет, семь лет несчастий!

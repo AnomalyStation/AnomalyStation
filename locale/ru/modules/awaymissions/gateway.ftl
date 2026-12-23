@@ -10,3 +10,13 @@ recalibration-successful = Перекалибровка успешна!
 home-gateway-is-not-responding = Домашний шлюз не отвечает!
 # machine draft
 the-station-gate-has-detected-your-exile = Станционные врата обнаружили ваш имплант изгнания и блокируют проход.
+# BandaStation: modular_bandastation/translations/public/ru_names/Gateway.toml
+gateway = врата
+    .gen = врат
+    .dat = вратам
+    .acc = врата
+    .ins = вратами
+    .pre = вратах
+    .gender = plural
+# machine draft
+a-mysterious-gateway-built-by-unknown-ha = Таинственные врата, построенные неведомыми руками, позволяют перемещаться быстрее света в далёкие уголки космоса.

@@ -867,7 +867,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         if (Dm.truthy(novariants))
             return null;
         object dot = base.update_name(updates);
-        name = I18n.T(Tx.cable, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
+        name = I18n.Kept(Tx.cable, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
         return dot;
     }
 
@@ -877,7 +877,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         if (Dm.truthy(novariants))
             return null;
         object dot = base.update_desc(updates);
-        desc = I18n.T(Tx.a_of_insulated_power_cable, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
+        desc = I18n.Kept(Tx.a_of_insulated_power_cable, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
         return dot;
     }
 

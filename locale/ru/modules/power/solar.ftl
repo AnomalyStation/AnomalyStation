@@ -25,13 +25,19 @@ cant-secure-in-space = нельзя закрепить в космосе!
 # machine draft
 secured-assembly-in-the-way = мешает закреплённая сборка!
 # machine draft
-wrenches-the-solar-assembly = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }затягивает болты солнечной сборки{ $a3 }.
+wrenches-the-solar-assembly = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [un] откручивает солнечную сборку
+       *[other] прикручивает солнечную сборку на место
+    }.
 # BandaStation: code/game/objects/objs.dm
 un = от
 # machine draft
 into-place = {" "}на место
 # machine draft
-you-wrench-the-solar-assembly = Вы { $a1 }откручиваете солнечную сборку{ $a2 }.
+you-wrench-the-solar-assembly = Вы { $a1 ->
+        [un] откручиваете солнечную сборку
+       *[other] прикручиваете солнечную сборку на место
+    }.
 # machine draft
 takes-out-the-electronics-from-the-solar = { CAPITALIZE(CASE($a1, "nom")) } достаёт электронику из солнечной сборки.
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_records_medical;
 
 namespace Anomaly.Core.Tg;
 
@@ -210,7 +211,7 @@ public partial class obj_machinery_computer_records_medical : obj_machinery_comp
         target.minor_disabilities_desc = "";
         target.physical_status = "";
         target.mental_status = "";
-        target.name = "Unknown";
+        target.name = I18n.T(Tx.unknown);
         target.quirk_notes = "";
         target.rank = "Unknown";
         target.species = "Unknown";

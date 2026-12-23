@@ -35,7 +35,13 @@ hardy = выносливый
 # machine draft
 sturdy = прочный
 # machine draft
-you-feel = Вы чувствуете { CASE($a1, "acc") }!
+you-feel = Вы чувствуете себя { $a1 ->
+        [brawny] мускулистым
+        [tenacious] цепким
+        [tough] крепким
+        [hardy] выносливым
+       *[sturdy] прочным
+    }!
 # machine draft
 you-no-longer-feel = Вы больше не чувствуете: { $a1 }.
 # machine draft
@@ -59,13 +65,13 @@ appears-from-nowhere-covered-in-blood = { CAPITALIZE(CASE($a1, "nom")) } поя�
 # machine draft
 you-cant-feel-your-hands = Вы не чувствуете рук!
 # machine draft
-clutches-at-chest-as-if-heart-stopped = { CAPITALIZE(CASE($a1, "nom")) } хватается за грудь, будто { $a2 } сердце остановилось!
+clutches-at-chest-as-if-heart-stopped = { CAPITALIZE(CASE($a1, "nom")) } хватается за грудь, будто сердце остановилось!
 # machine draft
 shivers-with-renewed-vigor = { CAPITALIZE(CASE($a1, "nom")) } дрожит с новой силой!
 # machine draft
 one-taste-of-fills-you-with-energy = Один вкус { CASE($a1, "gen") } наполняет вас энергией!
 # machine draft
-lurches-to-feet = { CAPITALIZE(CASE($a1, "nom")) } с трудом встаёт на { $a2 } ноги!
+lurches-to-feet = { CAPITALIZE(CASE($a1, "nom")) } с трудом вскакивает на ноги!
 # machine draft
 up-and-at-em-kid = Вставай, малыш.
 # machine draft
@@ -90,7 +96,7 @@ becomes-older-than-any-man-should-be = { CAPITALIZE(CASE($a1, "nom")) } стан
 # machine draft
 coughs-up-some-oil = откашливает немного масла
 # machine draft
-swallows-the-lump-in-throat = сглатывает ком в горле { CASE($a1, "gen") }
+swallows-the-lump-in-throat = сглатывает ком в горле
 # machine draft
 gags = кляпы
 # machine draft
@@ -111,3 +117,11 @@ you-take-a-moment-to-silently-savor = Вы на мгновение молча н
 this-cant-end-like-this-blood-rushes = Это не может так закончиться... Кровь отливает от вашей головы...
 # machine draft
 you-double-over-in-pain-as-you = Вы сгибаетесь от боли, чувствуя, как глазные яблоки расплываются прямо в голове!
+# machine draft
+mixed-wine = смешанное вино ({ $a1 })
+    .gen = смешанного вина ({ $a1 })
+    .dat = смешанному вину ({ $a1 })
+    .acc = смешанное вино ({ $a1 })
+    .ins = смешанным вином ({ $a1 })
+    .pre = смешанном вине ({ $a1 })
+    .gender = neuter

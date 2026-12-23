@@ -14,3 +14,41 @@ transit-location-designated = Транзитное место назначено
 jumped-to = Прыжок к { CASE($a1, "dat") }.
 # machine draft
 unknown-object-detected-in-landing-zone = В зоне посадки обнаружен неизвестный объект. Укажите другое место.
+# machine draft
+old = { GENDER($a1) ->
+        [female] старая
+        [neuter] старое
+        [plural] старые
+       *[male] старый
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] старой
+        [neuter] старого
+        [plural] старых
+       *[male] старого
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] старой
+        [neuter] старому
+        [plural] старым
+       *[male] старому
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] старую
+        [neuter] старое
+        [plural] старые
+       *[male] старый
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] старой
+        [neuter] старым
+        [plural] старыми
+       *[male] старым
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] старой
+        [neuter] старом
+        [plural] старых
+       *[male] старом
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

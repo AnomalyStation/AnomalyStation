@@ -34,3 +34,4 @@ its-tipped = it's tipped!
 replacing-jug = replacing jug...
 attached = attached
 flips-on-its-side-and-spills-everywhere = \The { $a1 } flips on it's side and spills everywhere!
+stationary = stationary { $a1 }

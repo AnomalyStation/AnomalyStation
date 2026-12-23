@@ -21,9 +21,9 @@ public partial class obj_item_organ_ears : obj_item_organ
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:2-16
     public obj_item_organ_ears()
     {
-        name = "ears";
+        name = I18n.T(Tx.ears);
         icon_state = "ears";
-        desc = "There are three parts to the ear. Inner, middle and outer. Only one of these parts should be normally visible.";
+        desc = I18n.T(Tx.there_are_three_parts_to_the_ear);
         zone = BODY_ZONE_HEAD;
         slot = ORGAN_SLOT_EARS;
         gender = PLURAL;

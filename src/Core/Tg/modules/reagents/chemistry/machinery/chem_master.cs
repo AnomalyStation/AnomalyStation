@@ -29,8 +29,8 @@ public partial class obj_machinery_chem_master : obj_machinery
     // constructor to the hand-written part, types-converter.md 3.2)
     public obj_machinery_chem_master()
     {
-        name = Dm.text("\\improper ChemMaster 3000");
-        desc = "Used to separate chemicals and distribute them in a variety of forms.";
+        name = I18n.T(Tx.chemmaster_3000);
+        desc = I18n.T(Tx.used_to_separate_chemicals_and_distribut);
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "chemmaster";
         base_icon_state = "chemmaster";

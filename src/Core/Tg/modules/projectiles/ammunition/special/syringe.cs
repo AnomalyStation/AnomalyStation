@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_ammunition_special_syringe;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,7 +91,7 @@ public partial class obj_item_ammo_casing_chemgun : obj_item_ammo_casing
             if (CG.syringes_left <= 0)
                 return;
             await ((datum_reagents)CG.reagents).trans_to(loaded_projectile, 15, transferred_by: user);
-            loaded_projectile.name = "piercing chemical dart";
+            loaded_projectile.name = I18n.T(Tx.piercing_chemical_dart);
             CG.syringes_left--;
         }
         await base.ready_proj(target, user, quiet, zone_override, fired_from);

@@ -49,3 +49,4 @@ wear = Wear { $a1 }
 cant-be-adjusted = can't be adjusted!
 you-adjust-the-suit-to-wear-it = You adjust the suit to wear it more casually.
 you-adjust-the-suit-back-to-normal = You adjust the suit back to normal.
+under = under

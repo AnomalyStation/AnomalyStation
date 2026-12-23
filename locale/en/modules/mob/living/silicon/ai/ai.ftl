@@ -48,3 +48,5 @@ core-damage-detected = CORE DAMAGE DETECTED!
 your-core-has-been-destroyed = Your core has been destroyed!
 you-are-already-in-your-main-core = You are already in your Main Core.
 linked-core-not-detected = Linked core not detected!
+ai-eye = { $a1 } (AI Eye)
+unknown-ai = unknown AI

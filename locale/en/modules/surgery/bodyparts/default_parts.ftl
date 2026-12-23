@@ -1,1 +1,14 @@
 you-lose-control-of-your = You lose control of your { $a1 }!
+its-impolite-to-stare-at-a-persons = It's impolite to stare at a person's chest.
+arm = arm
+hey-buddy-give-me-a-hand-and = Hey buddy give me a HAND and report this to the github because you shouldn't be seeing this.
+left-arm = left arm
+did-you-know-that-the-word-sinister = Did you know that the word 'sinister' stems originally from the Latin 'sinestra' (left hand), because the left hand was supposed to be possessed by the devil? This arm appears to be possessed by no one though.
+right-arm = right arm
+over-87-of-humans-are-right-handed = Over 87% of humans are right handed. That figure is much lower among humans missing their right arm.
+leg = leg
+this-item-shouldnt-exist-talk-about-brea = This item shouldn't exist. Talk about breaking a leg. Badum-Tss!
+left-leg = left leg
+some-athletes-prefer-to-tie-their-left = Some athletes prefer to tie their left shoelaces first for good luck. In this instance, it probably would not have helped.
+right-leg = right leg
+you-put-your-right-leg-in-your = You put your right leg in, your right leg out. In, out, in, out, shake it all about. And apparently then it detaches.{"\u000A"}The hokey pokey has certainly changed a lot since space colonisation.

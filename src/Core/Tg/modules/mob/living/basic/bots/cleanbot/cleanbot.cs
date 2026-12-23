@@ -21,8 +21,8 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:4
     public mob_living_basic_bot_cleanbot()
     {
-        name = Dm.text("\\improper Cleanbot");
-        desc = "A little cleaning robot, he looks so excited!";
+        name = I18n.T(Tx.cleanbot);
+        desc = I18n.T(Tx.a_little_cleaning_robot_he_looks_so);
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "cleanbot0";
         health = 25;

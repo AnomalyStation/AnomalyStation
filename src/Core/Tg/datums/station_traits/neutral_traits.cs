@@ -266,7 +266,7 @@ public partial class obj_item_birthday_invite : obj_item
     // tg: code/datums/station_traits/neutral_traits.dm:274
     public virtual void setup_card(object birthday_name = null)
     {
-        desc = I18n.T(Tx.a_card_stating_that_its_s_birthday, birthday_name);
+        desc = I18n.Kept(Tx.a_card_stating_that_its_s_birthday, birthday_name);
         icon_state = "paperslip_words";
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
     }

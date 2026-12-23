@@ -9,19 +9,22 @@ slicing = прорезая
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
 piercing = пронзая
 # machine draft
-at-the-remaining = , { $a1 } в оставшиеся { $a2 }
+at-the-remaining = , { $a1 ->
+        [slicing] рассекая
+       *[piercing] пронзая
+    } уцелевшие ткани: { $a2 }
 # machine draft
-with = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }{ $a3 } с помощью { CASE($a4, "gen") }{ $a5 }!
+with = { CAPITALIZE(CASE($a1, "acc")) } { WORD($a2) }{ $a3 } { CASE($a4, "nom") }{ $a5 }!
 # machine draft
-youre-with = Вас { $a1 }{ $a2 } с помощью { $a3 }{ $a4 }!
+youre-with = Вас { WORD($a1) }{ $a2 } { CASE($a3, "nom") }{ $a4 }!
 # machine draft
-you-with = Вы { $a1 } { $a2 }{ $a3 } с помощью { CASE($a4, "gen") }!
+you-with = Вы { WORD($a1) } { CASE($a2, "acc") }{ $a3 } с помощью { CASE($a4, "gen") }{ $a5 }!
 # machine draft
-with-2 = { $a1 } { $a2 } { $a3 }{ $a4 } с помощью { $a5 }{ $a6 }!
+with-2 = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }{ $a4 } с помощью { CASE($a5, "gen") }{ $a6 }!
 # machine draft
-you-with-2 = { $a1 } { $a2 } вас{ $a3 } с помощью { $a4 }{ $a5 }!
+you-with-2 = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } вас{ $a3 } с помощью { CASE($a4, "gen") }{ $a5 }!
 # machine draft
-you-yourself-with = Вы { $a1 } себя{ $a2 } с помощью { CASE($a3, "gen") }{ $a4 }!
+you-yourself-with = Вы { WORD($a1) } себя{ $a2 } с помощью { CASE($a3, "gen") }{ $a4 }!
 # machine draft
 you-cant-put-out-with-just-your = Вы не можете потушить { CASE($a1, "acc") } одними голыми руками!
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
@@ -156,7 +159,7 @@ stuck-to = застревает у вас на
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
 embedded-in = впивается у вас в
 # machine draft
-there-is-your = {"\u0009"} <a href='byond://?src={ $a1 };embedded_object={ $a2 };embedded_limb={ $a3 }'> Есть { $a4 } { $a5 } { $a6 } ваш { $a7 }!</a>
+there-is-your = {"\u0009"} <a href='byond://?src={ $a1 };embedded_object={ $a2 };embedded_limb={ $a3 }'> У вас в теле торчит { $a4 } { $a5 }! Место: { CASE($a7, "nom") }.</a>
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
 you-cant-grasp-your-with-itself = Вы не можете прижать вашу { CASE($a1, "acc") } ею же!
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
@@ -166,7 +169,10 @@ you-try-grasping-at-your = Вы пытаетесь прижать { CASE($a1, "a
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
 you-fail-to-grasp-your = У вас не получается прижать { CASE($a1, "acc") }.
 # machine draft
-you-stop-holding-onto-your = Вы перестаёте держаться за свой{ $a1 }.
+you-stop-holding-onto-your = { $a1 ->
+        [self] Вы перестаёте держаться за себя.
+       *[other] Вы отпускаете часть тела:{ $a1 }.
+    }
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
 self = себя
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm

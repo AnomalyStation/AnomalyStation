@@ -9,8 +9,12 @@ changes-s-hairstyle-to = { CAPITALIZE(CASE($a1, "nom")) } меняет прич�
 # machine draft
 you-change-s-hairstyle-to = Вы меняете причёску { CASE($a1, "gen") } на { CASE($a2, "acc") }.
 # machine draft
-you-cant-get-a-good-look-at = Вы не можете хорошо рассмотреть волосы { CASE($a1, "gen") }!
+you-cant-get-a-good-look-at = Вы не можете хорошо рассмотреть { WORD($a1) } волосы!
 # machine draft
-have-no-head = У { CASE($a1, "gen") } нет головы!
+have-no-head = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } нет головы!
 # machine draft
 you-adjust-the-to-look-just-like = Вы подгоняете { CASE($a1, "acc") } под { CASE($a3, "acc") } { CASE($a2, "gen") }.

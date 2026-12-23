@@ -25,7 +25,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:2-23
     public obj_item_organ_lungs()
     {
-        name = "lungs";
+        name = I18n.T(Tx.lungs);
         icon_state = "lungs";
 
         zone = BODY_ZONE_CHEST;
@@ -1340,8 +1340,8 @@ public partial class obj_item_organ_lungs_smoker_lungs : obj_item_organ_lungs
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:982-987
     public obj_item_organ_lungs_smoker_lungs()
     {
-        name = "smoker lungs";
-        desc = "A pair of lungs that look sickly, a result from smoking a lot.";
+        name = I18n.T(Tx.smoker_lungs);
+        desc = I18n.T(Tx.a_pair_of_lungs_that_look_sickly);
         icon_state = "lungs_smoker";
         breath_noise = "an unsteady, wheezing rhythm";
         maxHealth = SMOKER_ORGAN_HEALTH;

@@ -13,13 +13,19 @@ but-its-too-dark-to-make-out = ...Но слишком темно, чтобы ч�
 # machine draft
 you-read-through-the-chart-for-old = <hr>Вы просматриваете таблицу, по старой памяти.
 # machine draft
-e-f-p-yep-you-can-read = "E, F, P..." Да, вы можете прочитать до строки { $a1 }.
+e-f-p-yep-you-can-read = "E, F, P..." Да, вы можете прочитать всё вплоть до строки: { $a1 ->
+        [red] красной
+       *[other] коричневой (постойте, разве она не должна быть красной?)
+    }.
 # machine draft
 brown-wait-isnt-it-supposed-to-be = коричневый - постойте, разве он не должен быть красным? -
 # BandaStation: code/modules/antagonists/abductor/abductee/abductee_objectives.dm
 red = красным цветом
 # machine draft
-e-f-p-you-can-make-out = "E, F, P..." Вы различаете большинство букв, но дальше строки { $a1 } становится трудновато.
+e-f-p-you-can-make-out = "E, F, P..." Вы различаете большинство букв, но становится трудновато после строки: { $a1 ->
+        [green] зелёной
+       *[other] серой (постойте, разве она не должна быть зелёной?)
+    }.
 # machine draft
 grey-wait-isnt-it-supposed-to-be = серый - постойте, разве он не должен быть зелёным? -
 # BandaStation: code/modules/antagonists/abductor/abductee/abductee_objectives.dm

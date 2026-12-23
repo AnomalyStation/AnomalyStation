@@ -24,8 +24,8 @@ public partial class obj_machinery_ore_silo : obj_machinery
     // tg: code/modules/mining/machine_silo.dm:27
     public obj_machinery_ore_silo()
     {
-        name = "ore silo";
-        desc = "An all-in-one bluespace storage and transmission system for the station's mineral distribution needs.";
+        name = I18n.T(Tx.ore_silo);
+        desc = I18n.T(Tx.an_all_in_one_bluespace_storage_and);
         icon = Dm.resource("icons/obj/machines/ore_silo.dmi");
         icon_state = "silo";
         density = 1;

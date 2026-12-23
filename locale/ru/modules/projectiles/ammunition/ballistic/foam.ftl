@@ -5,7 +5,7 @@ although-this-one-doesnt-look-too-safe = ... Хотя этот выглядит 
 # machine draft
 ages-8-and-up = От 8 лет.
 # machine draft
-insert-a-small-item = { CAPITALIZE(CASE($a1, "nom")) } вставляет маленький предмет{ $a2 }.
+insert-a-small-item = { $a1 } вставить маленький предмет{ $a2 }.
 # machine draft
 you-can = Вы можете
 # machine draft

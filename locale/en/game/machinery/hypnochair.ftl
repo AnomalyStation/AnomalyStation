@@ -12,3 +12,5 @@ you-hear-a-metallic-creaking-from = You hear a metallic creaking from { $a1 }.
 successfully-broke-out-of = { $a1 } successfully broke out of { $a2 }!
 you-successfully-break-out-of = You successfully break out of { $a1 }!
 s-door-wont-budge = { $a1 }'s door won't budge!
+enhanced-interrogation-chamber = enhanced interrogation chamber
+a-device-used-to-perform-enhanced-interr = A device used to perform "enhanced interrogation" through invasive mental conditioning.

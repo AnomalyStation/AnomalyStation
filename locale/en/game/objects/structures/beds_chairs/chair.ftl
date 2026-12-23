@@ -45,3 +45,4 @@ lets-go-of = { $a1 } lets go of { $a2 }.
 you-let-go-of = You let go of { $a1 }.
 forces-to-let-go-of = { $a1 } forces { $a2 } to let go of { $a3 }!
 forces-you-to-let-go-of = { $a1 } forces you to let go of { $a2 }!
+tactical = tactical { $a1 }

@@ -15,7 +15,7 @@ an-interns-mistakes = ошибки стажёра
 # machine draft
 budget-cuts = сокращение бюджета
 # machine draft
-your-stations-friendly-bots-have-had-the = Языковая матрица дружелюбных ботов вашей станции выгорела из-за { CASE($a1, "gen") }, что привело к странным и незнакомым речевым шаблонам.
+your-stations-friendly-bots-have-had-the = Языковая матрица дружелюбных ботов вашей станции выгорела (причина: { $a1 }), что привело к странным и незнакомым речевым шаблонам.
 # machine draft
 a-software-update = обновление ПО
 # machine draft
@@ -27,7 +27,7 @@ a-subdued-machine-uprising = подавленное восстание маши�
 # machine draft
 a-clowns-prank = розыгрыш клоуна
 # machine draft
-your-stations-machinery-have-had-their-l = Языковая матрица механизмов вашей станции выгорела из-за { CASE($a1, "gen") }, что привело к странным и незнакомым речевым шаблонам.
+your-stations-machinery-have-had-their-l = Языковая матрица механизмов вашей станции выгорела (причина: { $a1 }), что привело к странным и незнакомым речевым шаблонам.
 # BandaStation: code/datums/station_traits/negative_traits.dm
 advisory-level-error = Уровень предупреждения: <b>ОШИБКА</b></center><BR>
 # BandaStation: code/datums/station_traits/negative_traits.dm

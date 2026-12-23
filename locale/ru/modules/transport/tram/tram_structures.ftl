@@ -1,9 +1,9 @@
 # machine draft
-the-panel-is-to-the-frame-to = Панель { $a1 } к каркасу. Для демонтажа используйте { CASE($a2, "acc") }
+the-panel-is-to-the-frame-to = Панель <b>прикручена</b> к каркасу. Чтобы разобрать, используйте <b>отвёртку</b>.
 # machine draft
-the-panel-is-but-into-the-frame = Панель { $a1 }, но { $a2 } в раму. Чтобы разобрать, используйте { CASE($a3, "acc") }
+the-panel-is-but-into-the-frame = Панель <b>откручена</b>, но всё ещё <b>вставлена</b> в раму. Чтобы разобрать, используйте <b>лом</b>.
 # machine draft
-the-panel-is-out-of-the-frame = Панель { $a1 } из рамы, но всё ещё{ $a2 } Для разборки используйте { CASE($a3, "acc") }
+the-panel-is-out-of-the-frame = Панель <b>вынута</b> из рамы, но всё ещё <b>подключена проводами</b>. Чтобы разобрать, используйте <b>кусачки</b>.
 # machine draft
 knocks-on = { CAPITALIZE(CASE($a1, "nom")) } стучит в { CASE($a2, "acc") }.
 # machine draft
@@ -47,9 +47,9 @@ the-panels-falls-out-of-the-way = Панели отваливаются, отк�
 # machine draft
 you-begin-breaking-down = Вы начинаете разбирать { CASE($a1, "acc") }.
 # machine draft
-the-spoiler-is-in-place = Спойлер { $a1 } на месте!
+the-spoiler-is-in-place = Спойлер <b>приварен</b> на месте!
 # machine draft
-the-spoiler-can-be-locked-in-place = Спойлер можно зафиксировать на месте с помощью { CASE($a1, "gen") }
+the-spoiler-can-be-locked-in-place = Спойлер можно зафиксировать на месте <b>сварочным аппаратом</b>.
 # machine draft
 locks-up-due-to-its-servo-overheating = { CAPITALIZE(CASE($a1, "nom")) } заклинивает из-за перегрева сервопривода!
 # machine draft
@@ -61,7 +61,7 @@ you-begin-to-weld = Вы начинаете заваривать { CASE($a1, "ac
 # machine draft
 repairing-damage = починка повреждений
 # machine draft
-preventing-retraction = препятствует втягиванию
+preventing-retraction = чтобы не дать ему втянуться
 # machine draft
 welds-in-place-with = { CAPITALIZE(CASE($a1, "nom")) } приваривает { CASE($a2, "acc") } на месте с помощью { CASE($a3, "gen") }.
 # machine draft
@@ -85,4 +85,4 @@ wedges-into-the-tram-panels-gap-in = { CAPITALIZE(CASE($a1, "nom")) } вклин
 # machine draft
 you-wedge-into-the-tram-panels-gap = Вы вклиниваете { CASE($a1, "acc") } в зазор между панелью трама и рамой и начинаете поддевать...
 # machine draft
-the-electronics-panel-is-sparking-occasi = Электронная панель время от времени искрит. Её можно перезагрузить с помощью: { $a1 }
+the-electronics-panel-is-sparking-occasi = Электронная панель время от времени искрит. Её можно сбросить <b>мультитулом</b>.

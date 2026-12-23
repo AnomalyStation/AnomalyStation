@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_martial_arts_spider_bite;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class obj_item_book_granter_martial_spider_bite : obj_item_book_g
         object dot = base.update_appearance(updates);
         if (uses <= 0)
         {
-            name = "empty scroll";
-            desc = "It's completely blank.";
+            name = I18n.T(Tx.empty_scroll);
+            desc = I18n.T(Tx.its_completely_blank);
             icon_state = "blankscroll";
         }
         else

@@ -308,7 +308,7 @@ public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
             effects[choice.name] = effect;
         }
         var continuation = Dm.@new<datum_radial_menu_choice>();
-        continuation.name = "Continuation";
+        continuation.name = I18n.T(Tx.continuation);
         continuation.image = Dm.image(icon: "icons/mob/actions/actions_cult.dmi", icon_state: "draw");
         continuation.info = I18n.T(Tx.the_ultimate_use_of_your_gathered_power);
         options[continuation.name] = continuation;

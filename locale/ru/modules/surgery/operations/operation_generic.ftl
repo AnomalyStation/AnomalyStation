@@ -9,7 +9,7 @@ you-feel-a-stabbing-in-your = Вы чувствуете колющую боль 
 # machine draft
 blood = Кровь
 # machine draft
-pools-around-the-incision-in = { CAPITALIZE(CASE($a1, "nom")) } скапливается вокруг разреза на { CASE($a2, "pre") }.
+pools-around-the-incision-in = { CAPITALIZE(CASE($a1, "nom")) } скапливается вокруг разреза, рассекающего { CASE($a2, "acc") }.
 # BandaStation: code/modules/surgery/operations/operation_generic.dm
 any-sharp-edged-item-with-decent-force = Любой острый предмет, требующий усилия
 # machine draft
@@ -33,7 +33,7 @@ you-begin-to-clamp-bleeders-in = Вы начинаете зажимать кро
 # machine draft
 begins-to-clamp-bleeders-in = { CAPITALIZE(CASE($a1, "nom")) } начинает зажимать кровоточащие сосуды в { CASE($a2, "pre") }.
 # machine draft
-you-feel-a-pinch-as-the-bleeding = Вы чувствуете укол, когда кровотечение в вашем { CASE($a1, "pre") } замедляется.
+you-feel-a-pinch-as-the-bleeding = Вы чувствуете укол, когда кровотечение в вашей { CASE($a1, "pre") } замедляется.
 # BandaStation: code/modules/surgery/operations/operation_generic.dm
 the-limb-must-have-blood-vessels = конечность должна иметь кровеносные сосуды
 # machine draft
@@ -47,13 +47,13 @@ you-begin-to-saw-through-the-bone = Вы начинаете перепилива
 # machine draft
 begins-to-saw-through-the-bone-in = { CAPITALIZE(CASE($a1, "nom")) } начинает перепиливать кость в { CASE($a2, "pre") }.
 # machine draft
-you-feel-a-horrid-ache-spread-through = Вы чувствуете ужасную боль, расходящуюся внутри вашего { CASE($a1, "gen") }!
+you-feel-a-horrid-ache-spread-through = Вы чувствуете ужасную боль, расходящуюся внутри вашей { CASE($a1, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
 you-saw-open = Вы распилили кости { CASE($a1, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
 saws-open = { $a1 } распилил кости { CASE($a2, "gen") }!
 # machine draft
-it-feels-like-something-just-broke-in = Вам кажется, что в вашем { CASE($a1, "pre") } что-то только что сломалось!
+it-feels-like-something-just-broke-in = Вам кажется, что в вашей { CASE($a1, "pre") } что-то только что сломалось!
 # BandaStation: code/modules/surgery/operations/operation_generic.dm
 the-limb-must-have-bones = конечность должна иметь кости
 # machine draft
@@ -83,8 +83,11 @@ makes-an-incision-in-the-organs-within = { CAPITALIZE(CASE($a1, "nom")) } дел
 # machine draft
 you-feel-a-sharp-pain-from-inside = Вы чувствуете резкую боль внутри { CASE($a1, "gen") }!
 # machine draft
-you-feel-a-severe-stinging-pain-spreadin = Вы чувствуете сильную жгучую боль, расходящуюся по коже, когда её оттягивают ({ $a1 }).
+you-feel-a-severe-stinging-pain-spreadin = Вы чувствуете сильную жгучую боль, расходящуюся по { CASE($a1, "dat") }, когда кожу оттягивают.
 # machine draft
-your-is-being = Ваша часть тела ({ $a1 }): { $a2 }!
+your-is-being = { CAPITALIZE(CASE($a1, "nom")) }: рану { $a2 ->
+        [pinched] зашивают
+       *[burned] прижигают
+    }!
 # machine draft
-you-feel-a-grinding-sensation-in-your = Вы чувствуете скрежет, когда кости вправляют на место ({ $a1 }).
+you-feel-a-grinding-sensation-in-your = Вы чувствуете скрежет в { CASE($a1, "pre") }, когда кости вправляют на место.

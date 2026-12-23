@@ -953,7 +953,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         sawn_off = TRUE;
         if (Dm.truthy(_listen_lookup?[COMSIG_GUN_SAWN_OFF]))
             _SendSignal(COMSIG_GUN_SAWN_OFF, Dm.list(this));
-        name = Dm.text("sawn-off []", name);
+        name = I18n.Kept(Tx.sawn_off, name);
         desc = sawn_desc as string;
         update_weight_class(WEIGHT_CLASS_NORMAL);
         //The file might not have a "gun" icon, let's prepare for this

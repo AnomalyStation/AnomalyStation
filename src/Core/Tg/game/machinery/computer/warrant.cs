@@ -218,8 +218,8 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
         playsound(this, Dm.resource("sound/machines/printer.ogg"), 100, TRUE);
 
         obj_item_paper bounty = Dm.@new<obj_item_paper>(null);
-        bounty.name = I18n.T(Tx.bounty_for, target.name);
-        bounty.desc = I18n.T(Tx.a_bounty_for, warrant.fine, MONEY_SYMBOL, target.name);
+        bounty.name = I18n.Kept(Tx.bounty_for, target.name);
+        bounty.desc = I18n.Kept(Tx.a_bounty_for, warrant.fine, MONEY_SYMBOL, target.name);
         bounty.add_raw_text(bounty_text);
         await bounty.update_icon();
 

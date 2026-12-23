@@ -38,7 +38,7 @@ public partial class datum_status_effect_ghoul : datum_status_effect
         if (linked_alert == null)
             return dot;
         if (master_mind != null)
-            linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(Tx.you_are_an_eldritch_monster_reanimated_t, master_mind)) as string;
+            linked_alert.desc = Dm.add(linked_alert.desc, I18n.Kept(Tx.you_are_an_eldritch_monster_reanimated_t, master_mind)) as string;
         if (Dm.isnum(new_max_health))
         {
             if (Dm.num(new_max_health) > Dm.initial(new_owner, (mob_living p) => p.maxHealth))

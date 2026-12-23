@@ -1,0 +1,10 @@
+netpod-breached = Netpod Breached
+someone-is-prying-open-the-netpod-find = Someone is prying open the netpod. Find an exit.
+integrity-compromised = Integrity Compromised
+the-netpod-is-damaged-find-an-exit = The netpod is damaged. Find an exit.
+domain-rebooting = Domain Rebooting
+the-domain-is-rebooting-find-an-exit = The domain is rebooting. Find an exit.
+security-breach = Security Breach
+a-hostile-entity-is-breaching-the-safeho = A hostile entity is breaching the safehouse. Find an exit.
+threat-detected = Threat Detected
+data-stream-abnormalities-present = Data stream abnormalities present.

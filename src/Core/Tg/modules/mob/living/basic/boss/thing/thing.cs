@@ -307,7 +307,7 @@ public partial class obj_structure_thing_boss_phase_depleter : obj_structure
         density = FALSE;
         obj_flags = Dm.num(Dm.bitand(obj_flags, Dm.bitnot(CAN_BE_HIT)));
         set_circuit_floor(FALSE);
-        name = "hatch";
+        name = I18n.T(Tx.hatch);
         icon_state = "thingdepleter_infloor";
     }
 

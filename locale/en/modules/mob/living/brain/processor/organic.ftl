@@ -27,3 +27,4 @@ this-does-not-seem-to-fit = This { $a1 } does not seem to fit!
 indicates-that-the-brain-is-damaged = \The { $a1 } indicates that the brain is damaged!
 if-used-to-create-a-cyborg-it = If used to create a cyborg, it will be unlinked from the station's AI. The lawset cannot be modified until it is synced to a module rack or an AI.
 if-used-to-create-an-ai-it = If used to create an AI, it will not automatically sync to a module rack. The lawset cannot be modified until it is synced to a module rack.
+s-brain = { $a1 }'s brain

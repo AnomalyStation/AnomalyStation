@@ -7,11 +7,14 @@ storing-up-to-material-units = Вмещает до <b>{ $a1 }</b> единиц �
 # machine draft
 material-consumption-at = Расход материалов: <b>{ $a1 }%</b>.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно { $a2 ->
+        [close] закрыть
+       *[open] открыть
+    } <b>отвёрткой</b>.
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>ломом</b>.
 # machine draft
-the-board-can-be-ejected-via = Доску можно извлечь с помощью { CASE($a1, "gen") }.
+the-board-can-be-ejected-via = Плату можно извлечь: <b>Ctrl-клик</b>.
 # machine draft
 the-following-components-must-be-inserte = Следующие компоненты нужно вставить вручную перед упаковкой:
 # machine draft

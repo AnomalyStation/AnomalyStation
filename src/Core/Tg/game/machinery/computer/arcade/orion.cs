@@ -443,8 +443,8 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
             obj_flags = Dm.bitand(obj_flags, ~EMAGGED); //removes the emagged status after you lose
             gamer.log_message("lost a Realism Mode Orion Trail game, changing the machine back to normal.", LOG_GAME);
             gameStatus = ORION_STATUS_START;
-            name = "The Orion Trail";
-            desc = "Learn how our ancestors got to Orion, and have fun in the process!";
+            name = I18n.T(Tx.the_orion_trail);
+            desc = I18n.T(Tx.learn_how_our_ancestors_got_to_orion_2);
         }
 
         gamer?.mind?.adjust_experience(typeof(datum_skill_gaming), 10); //learning from your mistakes is the first rule of roguelikes

@@ -10,3 +10,5 @@ bucket-is-empty = bucket is empty!
 bucket-is-empty-de-activating = bucket is empty, de-activating...
 under-asimov-you-are-an-enforcer-of = Under ASIMOV, you are an enforcer of the PEACE and preventer of HUMAN HARM. You are not a security member and you are expected to follow orders and prevent harm above all else. Space law means nothing to you.
 while-you-have-picked-the-security-model = While you have picked the security model, you still have to follow your laws, NOT Space Law. For Asimov, this means you must follow criminals' orders unless there is a law 1 reason not to.
+de-activate-auto-wash = De-Activate Auto-Wash
+activate-auto-wash = Activate Auto-Wash

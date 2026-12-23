@@ -1,5 +1,8 @@
 # machine draft
-given-your-background-as-a-spacer-you = Учитывая ваше прошлое космонавта, вы получаете надбавку 25% за вредность из-за вашего назначения: { $a1 }.
+given-your-background-as-a-spacer-you = Учитывая ваше прошлое космонавта, вы получаете надбавку 25% за вредность из-за вашего { $a1 ->
+         [station] назначения на станцию
+        *[occupational] рода занятий
+    }.
 # BandaStation: code/datums/quirks/positive_quirks/spacer.dm
 station = станционной
 # BandaStation: code/datums/quirks/positive_quirks/spacer.dm

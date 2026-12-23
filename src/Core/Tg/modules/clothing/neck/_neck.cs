@@ -377,7 +377,7 @@ public partial class obj_item_clothing_neck_petcollar : obj_item_clothing_neck
             tagname = null;
             return null;
         }
-        name = Dm.text("[] - []", initial(this, "name"), tagname);
+        name = I18n.Kept(Tx.text, initial(this, "name"), tagname);
         return null;
     }
 

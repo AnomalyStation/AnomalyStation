@@ -7,6 +7,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 using Tx = Anomaly.Core.Tg.Texts.__HELPERS_mobs;
+using Tz = Anomaly.Core.Tg.Texts.misc_zones;
 
 namespace Anomaly.Core.Tg;
 
@@ -414,27 +415,27 @@ public static partial class GlobalProcs
     {
         object sw__1 = zone;
         if (Dm.eq(sw__1, BODY_ZONE_CHEST))
-            return "chest";
+            return Tz.chest.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_HEAD))
-            return "head";
+            return Tz.head.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_PRECISE_R_HAND))
-            return "right hand";
+            return Tz.right_hand.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_PRECISE_L_HAND))
-            return "left hand";
+            return Tz.left_hand.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_L_ARM))
-            return "left arm";
+            return Tz.left_arm.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_R_ARM))
-            return "right arm";
+            return Tz.right_arm.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_L_LEG))
-            return "left leg";
+            return Tz.left_leg.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_R_LEG))
-            return "right leg";
+            return Tz.right_leg.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_PRECISE_L_FOOT))
-            return "left foot";
+            return Tz.left_foot.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_PRECISE_R_FOOT))
-            return "right foot";
+            return Tz.right_foot.Text;
         else if (Dm.eq(sw__1, BODY_ZONE_PRECISE_GROIN))
-            return "groin";
+            return Tz.groin.Text;
         else
             return zone;
     }

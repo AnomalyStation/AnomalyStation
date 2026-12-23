@@ -32,13 +32,19 @@ disruptor-wave-released = волна дезинтегратора выпущен
 # machine draft
 you-release-a-disruptor-wave-disabling-a = Вы испускаете волну-подавитель, отключая все ближайшие радиоустройства.
 # machine draft
-you = Вы { $a1 } { $a2 }.
+you = Вы { $a1 ->
+        [deactivate] выключаете
+       *[activate] включаете
+    } { CASE($a2, "acc") }.
 # machine draft
 deactivate = деактивировать
 # machine draft
 activate = активировать
 # machine draft
-the-jammer = { $a1 } глушилку
+the-jammer = { $a1 ->
+        [deactivated] глушилка выключена
+       *[activated] глушилка включена
+    }
 # BandaStation: code/__HELPERS/roundend.dm
 deactivated = деактивирован
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm

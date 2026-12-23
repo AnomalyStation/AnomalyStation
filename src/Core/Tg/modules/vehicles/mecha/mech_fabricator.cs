@@ -279,7 +279,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         being_built = D;
         build_finish = world.time + get_construction_time_w_coeff(Dm.initial(D.GetType(), (datum_design d) => d.construction_time));
         build_start = world.time;
-        desc = I18n.T(Tx.its_building, D.name);
+        desc = I18n.Kept(Tx.its_building, D.name);
 
         return true;
     }
@@ -343,7 +343,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         if (Dm.truthy(exit.density))
         {
             await say(I18n.T(Tx.error_the_part_outlet_is_obstructed));
-            desc = I18n.T(Tx.its_trying_to_dispense_the_fabricated_bu, dispensed_design.name);
+            desc = I18n.Kept(Tx.its_trying_to_dispense_the_fabricated_bu, dispensed_design.name);
             stored_part = built_part;
             return false;
         }

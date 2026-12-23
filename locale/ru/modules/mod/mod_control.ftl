@@ -1,9 +1,12 @@
 # machine draft
-fall-apart-completely-destroyed = { CAPITALIZE(CASE($a1, "nom")) } разваливается, полностью уничтожен{ GENDER($a1) ->
-       *[male] {""}
+fall-apart-completely-destroyed = { CAPITALIZE(CASE($a1, "nom")) } развалива{ GENDER($a1) ->
+        [plural] ются
+       *[other] ется
+    }, полностью уничтожен{ GENDER($a1) ->
         [female] а
         [neuter] о
         [plural] ы
+       *[male] {""}
     }!
 # machine draft
 charge = Заряд: { $a1 }.
@@ -54,13 +57,19 @@ interrupted = прервано!
 # BandaStation: code/modules/surgery/organs/internal/heart/heart_anomalock.dm
 core-removed = ядро извлечено
 # machine draft
-cover = { CAPITALIZE(CASE($a1, "nom")) } крышка...
+cover = Крышка { $a1 ->
+        [closing] закрывается
+       *[opening] открывается
+    }...
 # machine draft
 closing = закрывается
 # machine draft
 opening = открывается
 # machine draft
-cover-2 = крышка { CASE($a1, "gen") }
+cover-2 = крышка { $a1 ->
+        [closed] закрыта
+       *[opened] открыта
+    }
 # BandaStation: code/game/machinery/_machinery.dm
 closed = закрыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -80,13 +89,19 @@ already-has-core = уже есть ядро!
 # BandaStation: code/modules/surgery/organs/internal/heart/heart_anomalock.dm
 core-installed = ядро установлено
 # machine draft
-access = доступ { CASE($a1, "gen") }
+access = доступ { $a1 ->
+        [locked] заблокирован
+       *[unlocked] разблокирован
+    }
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 locked = заблокирован
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 unlocked = разблокирован
 # machine draft
-electromagnetic-pulse-detected = { CAPITALIZE(CASE($a1, "nom")) } обнаружен электромагнитный импульс!
+electromagnetic-pulse-detected = { $a1 ->
+        [Light] Обнаружен слабый электромагнитный импульс!
+       *[Strong] Обнаружен сильный электромагнитный импульс!
+    }
 # machine draft
 light = Свет
 # machine draft

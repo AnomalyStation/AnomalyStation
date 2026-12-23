@@ -31,7 +31,7 @@ are-minor-undead-minor-undead-enjoy-some = { CAPITALIZE(CASE($a1, "nom")) } - м
 # BandaStation: code/modules/food_and_drinks/machinery/processor.dm
 is-empty = Внутри { CASE($a1, "gen") } пусто!
 # machine draft
-stabs-with-sharp-teeth-and-drains-its = { CAPITALIZE(CASE($a1, "nom")) } вонзает { $a3 } острые зубы в { CASE($a2, "acc") } и высасывает содержимое!
+stabs-with-sharp-teeth-and-drains-its = { CAPITALIZE(CASE($a1, "nom")) } вонзает свои острые зубы в { CASE($a2, "acc") } и высасывает содержимое!
 # machine draft
 you-stab-with-your-sharp-teeth-and = Вы вонзаете острые зубы в { CASE($a1, "acc") } и высасываете содержимое!
 # machine draft

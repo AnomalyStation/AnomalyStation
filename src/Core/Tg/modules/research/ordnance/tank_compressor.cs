@@ -222,7 +222,7 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
     public virtual async DmTask record_data()
     {
         datum_data_compressor_record new_record = Dm.@new<datum_data_compressor_record>();
-        new_record.name = I18n.T(Tx.log_recording, record_number);
+        new_record.name = I18n.Kept(Tx.log_recording, record_number);
         new_record.experiment_source = inserted_tank.name;
         new_record.timestamp = Dm.text("[] (PT: [])", server_timestamp(ic_time: TRUE), round_timestamp());
         foreach ((object gas_path, object amount) in Dm.pairs(leaked_gas_buffer.moles))

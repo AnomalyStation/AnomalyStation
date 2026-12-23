@@ -3,7 +3,10 @@ machine-busy = машина занята!
 # BandaStation: code/game/machinery/barsigns.dm
 access-denied = в доступе отказано!
 # machine draft
-machine = Автомат { CASE($a1, "gen") }
+machine = { $a1 ->
+        [Close] Закрыть
+       *[Open] Открыть
+    } автомат
 # machine draft
 close-panel-first = сначала закройте панель!
 # machine draft

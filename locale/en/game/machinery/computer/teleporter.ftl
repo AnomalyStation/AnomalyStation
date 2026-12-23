@@ -9,3 +9,5 @@ select-a-location-to-lock-in = Select a location to lock in
 locking-computer = Locking Computer
 no-active-connected-stations-located = No active connected stations located.
 select-a-station-to-lock-in = Select a station to lock in
+teleporter-control-console = teleporter control console
+used-to-control-a-linked-teleportation-h = Used to control a linked teleportation Hub and Station.

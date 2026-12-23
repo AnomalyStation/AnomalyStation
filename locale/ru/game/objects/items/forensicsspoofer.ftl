@@ -1,5 +1,8 @@
 # machine draft
-now = теперь { $a1 }
+now = { $a1 ->
+        [scanning] теперь сканирование
+       *[applying] теперь нанесение
+    }
 # machine draft
 scanning = сканирование
 # BandaStation: code/game/objects/items/stacks/medical.dm
@@ -9,7 +12,10 @@ points-at-and-performs-a-forensic-scan = { CAPITALIZE(CASE($a1, "nom")) } нап
 # machine draft
 nothing = ничего!
 # machine draft
-new-prints-fibers = { $a1 } новых отпечатков/волокон
+new-prints-fibers = { $a1 ->
+        [no] нет новых отпечатков/волокон
+       *[other] новых отпечатков/волокон: { $a1 }
+    }
 # BandaStation: code/modules/language/spinwarder.dm
 no = но
 # machine draft
@@ -27,7 +33,10 @@ too-many-prints-cancel-to-discard-all = Слишком много отпечат
 # machine draft
 what-to-discard = Что сбросить
 # machine draft
-no-selected = { CASE($a1, "acc") } не выбрано!
+no-selected = { $a1 ->
+        [fiber] волокно не выбрано!
+       *[fingerprint] отпечаток не выбран!
+    }
 # machine draft
 fiber-2 = волокно
 # machine draft
@@ -37,6 +46,9 @@ please-wait = подождите!
 # machine draft
 already-present = уже на месте!
 # machine draft
-added = { $a1 } добавлено
+added = { $a1 ->
+        [fiber] волокно добавлено
+       *[fingerprint] отпечаток добавлен
+    }
 # BandaStation: code/modules/mob/living/carbon/human/human_helpers.dm
 unknown = Неизвестный

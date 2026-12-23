@@ -1,20 +1,18 @@
 # machine draft
-is-it-looks-like-trying-to-commit = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }! Похоже, { CAPITALIZE(CASE($a4, "nom")) } пытается совершить сэппуку!
+is-it-looks-like-trying-to-commit = { CAPITALIZE(CASE($a1, "nom")) }, { $a2 } { CASE($a3, "acc") }, явно пытается совершить сэппуку!
 # machine draft
-slitting-stomach-open-with = вспарываю { CASE($a1, "dat") } живот с помощью
+slitting-stomach-open-with = вспарывая себе живот и пуская в дело
 # machine draft
 falling-on = падая на
 # machine draft
-barely-missing-nose = , едва не задев { CASE($a1, "acc") } нос
+barely-missing-nose = , едва не задев себе нос
 # machine draft
-swings-light-in-the-process = { CAPITALIZE(CASE($a1, "nom")) } взмахивает { CASE($a2, "ins") } { $a3 }{ $a4 }. При этом { CAPITALIZE(CASE($a5, "nom")) } свет{ GENDER($a5) ->
-       *[male] ит
-        [female] ит
-        [neuter] ит
-        [plural] ят
-    } { CASE($a6, "acc") } { CASE($a7, "acc") }.
+swings-light-in-the-process = { CAPITALIZE(CASE($a1, "nom")) } взмахивает { CASE($a3, "ins") }{ $a4 }, попутно поджигая { CASE($a8, "acc") }.
 # machine draft
-text = { $a1 } { $a2 }
+text = { CAPITALIZE(CASE($a1, "nom")) }: { $a2 ->
+        [enabled] включено
+       *[disabled] выключено
+    }
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 enabled = включено
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm

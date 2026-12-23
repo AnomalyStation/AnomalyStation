@@ -9,7 +9,7 @@ you-feel-sluggish = Вы чувствуете вялость.
 # machine draft
 you-no-longer-feel-vigorous = Вы больше не чувствуете бодрости.
 # machine draft
-contents-of-s-intestines-spill-out-from = Содержимое кишок { CASE($a1, "gen") } вываливается из огромной раны на { $a2 } { $a3 }!
+contents-of-s-intestines-spill-out-from = Содержимое кишок { CASE($a1, "gen") } вываливается из огромной раны на { CASE($a3, "pre") }!
 # machine draft
 contents-of-your-intestines-spill-out-fr = Содержимое ваших кишок вываливается из огромной раны на вашей { CASE($a1, "pre") }!
 # machine draft
@@ -48,3 +48,13 @@ incision-mended = разрез зашит
 your-stomach-reels-in-pain-as-youre = Ваш желудок скручивает от боли: вы не в силах удержать всю эту еду!
 # machine draft
 doubles-over-from-s-punch-vomiting-out = { CAPITALIZE(CASE($a1, "nom")) } сгибается от удара { CASE($a2, "gen") }, извергая содержимое своего желудка!
+# machine draft
+stomach = желудок
+    .gen = желудка
+    .dat = желудку
+    .acc = желудок
+    .ins = желудком
+    .pre = желудке
+    .gender = male
+# machine draft
+onaka-ga-suite-imasu = Онака га суитэ имасу.

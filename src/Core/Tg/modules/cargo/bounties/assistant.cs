@@ -111,7 +111,7 @@ public partial class datum_bounty_item_assistant_fish_fluid : datum_bounty_item_
     {
         await base.New(__extra);
         fluid_type = pick(AQUARIUM_FLUID_FRESHWATER, AQUARIUM_FLUID_SALTWATER, AQUARIUM_FLUID_SULPHWATEVER);
-        name = I18n.T(Tx.fish, fluid_type);
+        name = I18n.Kept(Tx.fish, fluid_type);
         description = I18n.T(Tx.we_need_fish_to_populate_our_aquariums, LOWER_TEXT(fluid_type));
     }
 

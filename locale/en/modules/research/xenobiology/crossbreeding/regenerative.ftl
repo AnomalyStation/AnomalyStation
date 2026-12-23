@@ -23,3 +23,6 @@ you-feel-more-calm = You feel more calm.
 the-milky-goo-flows-over-falling-into = The milky goo flows over { $a1 }, falling into a weak puddle.
 the-milky-goo-flows-from-your-skin = The milky goo flows from your skin, forming an imperfect copy of you.
 some-of-the-milky-goo-sprays-onto = Some of the milky goo sprays onto you, as well!
+slimy-closet = slimy closet
+looking-closer-it-seems-to-be-made = Looking closer, it seems to be made of a sort of solid, opaque, metal-like goo.
+fireproofed = fireproofed { $a1 }

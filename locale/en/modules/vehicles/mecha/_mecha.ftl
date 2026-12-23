@@ -37,3 +37,5 @@ cools-down-and-the-humming-stops = { $a1 } cools down and the humming stops.
 mech-has-no-lights = mech has no lights!
 no-power-for-lights = no power for lights!
 lights = lights { $a1 }
+exosuit = exosuit
+exosuit-2 = Exosuit

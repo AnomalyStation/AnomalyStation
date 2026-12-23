@@ -1,7 +1,12 @@
 # BandaStation: code/modules/food_and_drinks/machinery/processor.dm
 is-empty = Внутри { CASE($a1, "gen") } пусто!
 # machine draft
-attempts-to-on-self = { CAPITALIZE(CASE($a1, "nom")) } пытается { $a2 } { CASE($a3, "acc") } на себе.
+attempts-to-on-self = { CAPITALIZE(CASE($a1, "nom")) } пытается { $a2 ->
+        [swallow] проглотить { CASE($a3, "acc") }
+        [apply] наклеить на себя { CASE($a3, "acc") }
+        [spray] распылить на себя { CASE($a3, "acc") }
+       *[other] применить на себе { CASE($a3, "acc") }
+    }.
 # machine draft
 you-yourself-with = Вы { $a1 } себя с помощью { CASE($a2, "gen") }.
 # machine draft
@@ -15,6 +20,6 @@ s-you-down-with = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас с помощ�
 # machine draft
 one-full-bottle-can-restore-a-corpse = Один полный флакон может восстановить труп, иссушенный ожогами.
 # machine draft
-you-will-now-apply-the-medigels-contents = Теперь содержимое медгеля будет наноситься в режиме { $a1 }. За одно применение расходуется ед.: { $a2 }.
+you-will-now-apply-the-medigels-contents = Вы меняете режим нанесения медгеля. Теперь за одно применение расходуется ед.: { $a2 }.
 # machine draft
 s-burns-need-to-be-repaired-first = Прежде чем синтплоть уберёт обугливание, нужно залечить ожоги { CASE($a1, "gen") }!

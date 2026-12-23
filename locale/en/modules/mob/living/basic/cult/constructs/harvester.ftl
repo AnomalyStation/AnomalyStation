@@ -7,3 +7,5 @@ your-link-to-the-mansus-suddenly-snaps = Your link to the mansus suddenly snaps 
 suddenly-crumbles-to-dust = { $a1 } suddenly crumbles to dust!
 your-body-wilts-and-withers-as-it = Your body wilts and withers as it comes near { $a1 }'s aura.
 eldritch-energies-emanate-from-your-body = Eldritch energies emanate from your body.
+none-can-hide-from-narsie-activate-to = None can hide from Nar'Sie, activate to track a survivor attempting to flee the red harvest!
+activate-to-track-narsie = Activate to track Nar'Sie!

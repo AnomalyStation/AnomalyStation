@@ -23,8 +23,8 @@ public partial class obj_structure_closet_crate_critter : obj_structure_closet_c
     // tg: code/game/objects/structures/crates_lockers/crates/critter.dm:2  (the generated constructor, kept here: hand mode, see above)
     public obj_structure_closet_crate_critter()
     {
-        name = "critter crate";
-        desc = "A crate designed for safe transport of animals. It has an oxygen tank for safe transport in space.";
+        name = I18n.T(Tx.critter_crate);
+        desc = I18n.T(Tx.a_crate_designed_for_safe_transport_of);
         icon_state = "crittercrate";
         base_icon_state = "crittercrate";
         horizontal = 0;

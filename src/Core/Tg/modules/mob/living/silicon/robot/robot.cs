@@ -1136,7 +1136,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         shell = TRUE;
         braintype = "AI Shell";
-        name = Dm.text("Empty AI Shell-[]", identifier);
+        name = I18n.Kept(Tx.empty_ai_shell, identifier);
         real_name = name;
         Dm.combine(ref GLOB.available_ai_shells, this);
         if (!QDELETED(builtInCamera))
@@ -1169,7 +1169,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             qdel(boris);
         shell = FALSE;
         Dm.remove(ref GLOB.available_ai_shells, this);
-        name = Dm.text("Unformatted Cyborg-[]", identifier);
+        name = I18n.Kept(Tx.unformatted_cyborg, identifier);
         real_name = name;
         if (!QDELETED(builtInCamera))
             builtInCamera.c_tag = real_name;
@@ -1366,7 +1366,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         static_image.appearance_flags = Dm.bitor(static_image.appearance_flags, KEEP_TOGETHER);
         Dm.append(ref static_image.overlays, static_overlay);
         static_image.@override = TRUE;
-        static_image.name = "unknown cyborg";
+        static_image.name = I18n.T(Tx.unknown_cyborg);
 
         return static_image;
     }

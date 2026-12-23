@@ -28,7 +28,12 @@ you-feel-incredibly-relaxed = Вы чувствуете невероятное �
 # machine draft
 you-snap-out-of-your-trance = Вы выходите из транса!
 # machine draft
-seem-slow-and-unfocused = { CAPITALIZE(CASE($a1, "nom")) } кажется медлительным и рассеянным{ $a2 }.
+seem-slow-and-unfocused = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [female] ит медлительной и рассеянной
+        [neuter] ит медлительным и рассеянным
+        [plural] ят медлительными и рассеянными
+       *[male] ит медлительным и рассеянным
+    }.
 # machine draft
 your-head-hurts = У вас болит голова.
 # BandaStation: code/modules/antagonists/heretic/items/heretic_grenade.dm
@@ -60,7 +65,11 @@ your-windpipe-feels-like-a-straw = Ваша трахея кажется соло
 # machine draft
 your-breathing-becomes-tremendously-diff = Дышать становится чрезвычайно трудно.
 # machine draft
-you-feel-very = Вы чувствуете себя очень { $a1 }.
+you-feel-very = { $a1 ->
+         [woozy] Вам очень дурно.
+         [faint] Вы вот-вот упадёте в обморок.
+        *[dizzy] У вас сильно кружится голова.
+    }
 # BandaStation: code/modules/mob/living/blood.dm
 dizzy = головокружение
 # BandaStation: code/modules/mob/living/blood.dm
@@ -94,11 +103,11 @@ youre-covered-in-more-ants = Вы покрыты ЕЩЁ БОЛЬШИМ числ�
 # machine draft
 all-of-the-ants-are-off-of = Все муравьи сошли с вашего тела!
 # machine draft
-covered-in-ants = { $a1 } { $a2 } покрыт{ GENDER($a1) ->
-       *[male] {""}
+covered-in-ants = { CAPITALIZE(WORD($a1)) } покрыт{ GENDER($a1) ->
         [female] а
         [neuter] о
         [plural] ы
+       *[male] {""}
     } муравьями!
 # machine draft
 you-scratch-at-the-ants-on-your = Вы расчёсываете муравьёв на своей голове!.
@@ -122,3 +131,37 @@ my-body-cant-handle-the-mutations-i = Моё тело не выдерживае�
 aahh-this-situation-has-only-been-made = ААА! СИТУАЦИЮ ТОЛЬКО УХУДШИЛО ПОЯВЛЕНИЕ ЕЩЁ БОЛЬШЕГО КОЛИЧЕСТВА МУРАВЬЁВ!!
 # machine draft
 you-suddenly-feel-at-peace-and-feel = Вы вдруг ощущаете покой и не чувствуете нужды в резких или необдуманных действиях...
+# machine draft
+wrath = Гнев { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .gen = Гнева { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .dat = Гневу { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .acc = Гнев { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .ins = Гневом { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .pre = Гневе { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .gender = male
+# machine draft
+you-fled-from-grace-instead-of-feeding = Вы бежали от { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости, вместо того чтобы накормить { $a2 ->
+        [Her] Её
+       *[Him] Его
+    }, и теперь страдаете.

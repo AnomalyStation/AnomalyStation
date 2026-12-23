@@ -58,3 +58,4 @@ woofs-twice = woofs twice.
 looks-at-the-area-where-was = looks at the area where \the { $a1 } was.
 eats = { $a1 } eats { $a2 }!
 you-eat = You eat { $a1 }.
+slice-of = slice of { $a1 }

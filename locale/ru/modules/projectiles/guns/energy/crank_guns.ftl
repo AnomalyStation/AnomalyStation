@@ -1,5 +1,5 @@
 # machine draft
-you-can-to-learn-a-little-more = Вы можете { $a1 }, чтобы узнать немного больше о { CASE($a2, "pre") }.
+you-can-to-learn-a-little-more = Узнайте немного больше о { CASE($a2, "pre") }: { $a1 }.
 # machine draft
 think-carefully = подумайте хорошенько
 # machine draft

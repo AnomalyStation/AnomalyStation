@@ -299,8 +299,8 @@ public partial class obj_item_gun_ballistic_shotgun_hook : obj_item_gun_ballisti
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:382
     public obj_item_gun_ballistic_shotgun_hook()
     {
-        name = "hook modified sawn-off shotgun";
-        desc = "Range isn't an issue when you can bring your victim to you.";
+        name = I18n.T(Tx.hook_modified_sawn_off_shotgun);
+        desc = I18n.T(Tx.range_isnt_an_issue_when_you_can);
         icon_state = "hookshotgun";
         inhand_icon_state = "hookshotgun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");

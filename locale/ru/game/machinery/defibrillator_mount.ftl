@@ -1,11 +1,14 @@
 # machine draft
 there-is-a-defib-unit-hooked-up = Подключён дефибриллятор. Alt-клик, чтобы снять.
 # machine draft
-its-locking-clamps-can-be-engaged-by = Его зажимы можно { $a1 } с помощью ID с доступом.
+its-locking-clamps-can-be-engaged-by = Его зажимы можно { $a1 ->
+        [dis] разжать
+       *[other] защёлкнуть
+    }, проведя ID-картой с доступом.
 # machine draft
 theres-no-defibrillator-unit-loaded = Блок дефибриллятора не загружен!
 # machine draft
-holding-s-paddles = { CAPITALIZE(CASE($a1, "nom")) } держит электроды { CASE($a2, "gen") }!
+holding-s-paddles = Электроды { CASE($a2, "gen") } уже в руках!
 # machine draft
 s-paddles-overextend-and-come-out-of = Дефибрилляторные пластины { CASE($a1, "gen") } вытягиваются и вылетают из ваших рук!
 # machine draft
@@ -23,7 +26,10 @@ insufficient-access = Недостаточно доступа.
 # machine draft
 you-cant-engage-the-clamps-on-a = Нельзя зафиксировать зажимы на дефибрилляторе, которого нет.
 # machine draft
-clamps-engaged = Зажимы { $a1 }активированы.
+clamps-engaged = Зажимы { $a1 ->
+        [dis] отпущены
+       *[other] защёлкнуты
+    }.
 # machine draft
 there-isnt-any-defibrillator-to-clamp-in = Нет дефибриллятора, который можно закрепить!
 # machine draft

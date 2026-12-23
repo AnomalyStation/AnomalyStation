@@ -53,3 +53,13 @@ it-is-not-attuned-to-a-specific = Не настроен на конкретны�
 it-is-attuned-to = Настроено на { CASE($a1, "acc") }.
 # machine draft
 your-existence-as-a-living-creature-snap = Ваше существование в качестве живого создания обрывается: ваш облик статуи рассыпается!
+# machine draft
+tongue = язык
+    .gen = языка
+    .dat = языку
+    .acc = язык
+    .ins = языком
+    .pre = языке
+    .gender = male
+# machine draft
+a-fleshy-muscle-mostly-used-for-lying = Мясистая мышца, которой в основном врут.

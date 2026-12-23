@@ -32,7 +32,10 @@ begins-attaching-to = { CAPITALIZE(CASE($a1, "nom")) } начинает прик
 # machine draft
 you-begin-attaching-to = Вы начинаете прикреплять { CASE($a1, "acc") } к { CASE($a2, "dat") }.
 # machine draft
-the-iv-drip-is-now = Капельница теперь { $a1 }.
+the-iv-drip-is-now = Капельница теперь в режиме { $a1 ->
+         [injecting] введения
+        *[other] забора крови
+    }.
 # machine draft
 injecting = введение
 # machine draft
@@ -48,12 +51,10 @@ it-has-an-internal-chemical-storage = Имеется встроенное хра
 # machine draft
 no-chemicals-are-attached = Химикаты не подключены.
 # machine draft
-is-connected = { CAPITALIZE(CASE($a1, "nom")) } подключен{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    }.
+is-connected = { $a1 ->
+         [Nothing] Ничего не подключено.
+        *[other] Подключено: { $a1 }.
+    }
 # BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
 nothing = Ничего
 # machine draft

@@ -22,6 +22,6 @@ is-not-ready-yet = { CAPITALIZE(CASE($a1, "nom")) } ещё не готов{ GEND
 # machine draft
 pops-back-into-reality = { CAPITALIZE(CASE($a1, "nom")) } возвращается в реальность!
 # machine draft
-leaving-a-hole-in-place = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, оставляя дыру на месте { CASE($a3, "gen") }!
+leaving-a-hole-in-place = { CAPITALIZE(CASE($a1, "nom")) } пропадает из этой реальности, оставляя на своём месте дыру!
 # machine draft
 its-shaped-an-awful-lot-like = Это очень похоже на { CASE($a1, "acc") }.

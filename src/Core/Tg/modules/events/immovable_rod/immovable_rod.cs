@@ -280,7 +280,7 @@ public partial class obj_effect_immovablerod : obj_effect
                 if (Dm.truthy(dnd_style_level_up))
                 {
                     transform = (transform as matrix).Scale(1.005f, 1.005f);
-                    name = I18n.T(Tx.of_sentient_slaying, Dm.initial(this, (atom p) => p.name), num_sentient_mobs_hit);
+                    name = I18n.Kept(Tx.of_sentient_slaying, Dm.initial(this, (atom p) => p.name), num_sentient_mobs_hit);
                 }
             }
         }

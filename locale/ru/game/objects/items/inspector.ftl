@@ -1,5 +1,8 @@
 # machine draft
-cell-cover = крышка батареи { CASE($a1, "gen") }
+cell-cover = { $a1 ->
+        [opened] крышка батареи открыта
+       *[closed] крышка батареи закрыта
+    }
 # BandaStation: code/game/machinery/_machinery.dm
 opened = открыта
 # BandaStation: code/game/machinery/_machinery.dm

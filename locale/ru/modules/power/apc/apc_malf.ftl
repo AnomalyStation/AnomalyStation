@@ -38,3 +38,19 @@ transfers-to = { $a1 } перемещает { $a2 } в { CASE($a3, "acc") }!
 transfer-complete-is-now-stored-in = Передача завершена! { $a1 } теперь сохранён в { CASE($a2, "acc") }.
 # BandaStation: code/modules/power/apc/apc_malf.dm
 transfer-complete-youve-been-stored-in-s = Передача завершена! Вы были сохранены в { $a2 } у { $a1 }.
+# machine draft
+apc-copy = копия в ЛКП ({ $a1 })
+    .gen = копии в ЛКП ({ $a1 })
+    .dat = копии в ЛКП ({ $a1 })
+    .acc = копию в ЛКП ({ $a1 })
+    .ins = копией в ЛКП ({ $a1 })
+    .pre = копии в ЛКП ({ $a1 })
+    .gender = female
+# machine draft
+ai-eye = { $a1 } (глаз ИИ)
+    .gen = { $a1 } (глаз ИИ)
+    .dat = { $a1 } (глаз ИИ)
+    .acc = { $a1 } (глаз ИИ)
+    .ins = { $a1 } (глаз ИИ)
+    .pre = { $a1 } (глаз ИИ)
+    .gender = male

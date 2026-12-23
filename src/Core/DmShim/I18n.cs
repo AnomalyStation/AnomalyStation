@@ -14,6 +14,11 @@ namespace Anomaly.Core.DmShim;
 /// A text is found again by its value (<see cref="Find"/>): the code that wraps it in tags or passes it on needs
 /// no change.
 /// </para>
+/// <para>
+/// A text that something keeps (an atom's name, its description) is shown long after that. It is known by the string itself, not by
+/// its value: a key's own text always, a text with arguments when it was made by <see cref="Kept"/>. So a player's text that
+/// reads the same is never taken for it.
+/// </para>
 /// </summary>
 public static class I18n
 {
@@ -73,6 +78,21 @@ public static class I18n
 
     private const int RecentLimit = 8192;
 
+    // The records of kept strings, by the string itself: the texts of keys without arguments, one string for each key, for good;
+    // and the texts of Kept, each for as long as something holds it. Both are facts about a string, the same in every world.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Record> OfKey = new(ReferenceEqualityComparer.Instance);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<string, Record> OfKept = new();
+
+    /// <summary>Tells that <paramref name="text"/> is the string every use of <paramref name="key"/> without arguments gets.</summary>
+    internal static void NoteKeyText(TextKey key, string text)
+    {
+        if (text.Length > 0) OfKey.TryAdd(text, new Record(key, Array.Empty<Arg>())); // "" is one string for all
+    }
+
+    /// <summary>The record of <paramref name="text"/> as this very string; null for a string of any other origin.</summary>
+    public static Record OfString(string text)
+        => string.IsNullOrEmpty(text) ? null : OfKey.TryGetValue(text, out Record record) || OfKept.TryGetValue(text, out record) ? record : null;
+
     private static Store Of(World world) => world.GetExtension(static _ => new Store());
 
     /// <summary>
@@ -99,6 +119,19 @@ public static class I18n
     }
 
     /// <summary>
+    /// <see cref="T(TextKey, object[])"/> for a text that something keeps, such as an atom's name or description: its record lasts
+    /// as long as the string does, and is made whether the world records or not, since the text may be made long before a client needs it.
+    /// </summary>
+    public static string Kept(TextKey key, params object[] args)
+    {
+        string text = T(key, args);
+        if (args is not { Length: > 0 } || text.Length == 0) return text;
+        World world = World.CurrentOrNull;
+        OfKept.AddOrUpdate(text, new Record(key, CaptureAll(world == null ? null : Of(world), args)));
+        return text;
+    }
+
+    /// <summary>
     /// A text that has no key: exactly <c>Dm.text(template, args)</c>, and never recorded. Only for text held in data
     /// and passed on, and for code that has not been given keys yet (the locale tool's <c>assign-keys</c> gives them).
     /// </summary>
@@ -114,20 +147,11 @@ public static class I18n
         if (world == null || string.IsNullOrEmpty(english)) return null;
         Store store = Of(world);
         if (!store.Recording) return null;
-        return store.Recent.TryGetValue(english, out Record record) || store.Plain.TryGetValue(english, out record) ? record : null;
+        return OfString(english) ?? ByValue(store, english);
     }
 
-    /// <summary>
-    /// Remembers the name of <paramref name="atom"/> by its type's key, while it still has that name: for code that passes the bare
-    /// name on as text, where a name given to one atom (a player's) must stay as it is.
-    /// </summary>
-    public static void NoteName(IDmAtom atom)
-    {
-        World world = World.CurrentOrNull;
-        if (world == null || Of(world) is not { Recording: true } store) return;
-        string name = DmTextRender.StripMarkers(atom.name ?? "");
-        if (name.Length > 0 && DmTypeConstants.Instance.NameKeyOf(atom, name) is { } own) store.Plain.TryAdd(name, new Record(own, Array.Empty<Arg>()));
-    }
+    private static Record ByValue(Store store, string english)
+        => store is { Recording: true } && english.Length > 0 && (store.Recent.TryGetValue(english, out Record record) || store.Plain.TryGetValue(english, out record)) ? record : null;
 
     private static void Remember(Store store, TextKey key, object[] args, string text)
     {
@@ -137,9 +161,14 @@ public static class I18n
             store.Plain.TryAdd(text, new Record(key, Array.Empty<Arg>()));
             return;
         }
+        Put(store, text, new Record(key, CaptureAll(store, args)));
+    }
+
+    private static Arg[] CaptureAll(Store store, object[] args)
+    {
         var parts = new Arg[args.Length];
-        for (int i = 0; i < args.Length; i++) parts[i] = Capture(args[i]);
-        Put(store, text, new Record(key, parts));
+        for (int i = 0; i < args.Length; i++) parts[i] = Capture(store, args[i]);
+        return parts;
     }
 
     private static void Put(Store store, string text, Record record)
@@ -152,7 +181,17 @@ public static class I18n
         store.Recent[text] = record;
     }
 
-    private static Arg Capture(object arg)
+    // The record of a kept text that is put into another one. The line may show it inside tags, as a part of its own, so
+    // it is remembered by its value too, as a text made now is.
+    private static Record Shown(Store store, string text, string shown)
+    {
+        Record kept = OfString(text);
+        if (kept is { Args.Length: > 0 } && store is { Recording: true }) Put(store, shown, kept);
+        return kept;
+    }
+
+    // store: what the current world remembers, or null outside a world
+    private static Arg Capture(Store store, object arg)
     {
         switch (arg)
         {
@@ -162,14 +201,15 @@ public static class I18n
             {
                 string name = DmTextRender.StripMarkers(atom.name ?? "");
                 if (DmTypeConstants.Instance.NameKeyOf(atom, name) is { } own) return new Arg(ArgKind.Name, name, gender: atom.gender, key: own);
-                // a name given at run time by a recorded text ("broken airlock") carries that text's record
-                Record made = Find(name);
+                // a name set by code ("broken airlock") carries its text's record; one a player gave has none, whatever it reads
+                Record made = Shown(store, atom.name, name);
                 return made != null ? new Arg(ArgKind.Nested, name, gender: atom.gender, nested: made) : new Arg(ArgKind.Name, name, gender: atom.gender);
             }
             case string s:
             {
-                Record made = Find(s);
-                return made != null ? new Arg(ArgKind.Nested, s, nested: made) : new Arg(ArgKind.Raw, s);
+                string shown = DmTextRender.StripMarkers(s);
+                Record made = Shown(store, s, shown) ?? ByValue(store, s);
+                return made != null ? new Arg(ArgKind.Nested, shown, nested: made) : new Arg(ArgKind.Raw, s);
             }
             case double or float or int or long or short or byte:
                 return new Arg(ArgKind.Number, Dm.text("[]", arg), Convert.ToDouble(arg, System.Globalization.CultureInfo.InvariantCulture));

@@ -262,7 +262,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T(Tx.pipe_cleaner, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
+        name = I18n.Kept(Tx.pipe_cleaner, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
         return dot;
     }
 

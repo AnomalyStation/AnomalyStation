@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_gimmick_disks_dungeon_disk;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_item_reagent_containers_cup_bottle_alchemist_random : o
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.text("[] bottle", pick(possible_adjectives));
+        name = I18n.Kept(Tx.bottle, pick(possible_adjectives));
         return dot;
     }
 

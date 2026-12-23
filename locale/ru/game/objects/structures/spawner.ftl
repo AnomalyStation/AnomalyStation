@@ -13,17 +13,7 @@ is-violently-pulled-into-the-link = { CAPITALIZE(CASE($a1, "acc")) } с сило
 # machine draft
 touching-the-portal-you-are-quickly-pull = Коснувшись портала, вы быстро втягиваетесь в мир невообразимого ужаса!
 # machine draft
-its-but-flesh-has-an-ashy-texture = Это { $a1 }, но { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } плоть имеет пепельную текстуру, а { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } лицо лишено черт, кроме жуткой улыбки.
+its-but-flesh-has-an-ashy-texture = Это { $a1 }, но плоть у этого существа пепельная, а на безликом лице лишь жуткая улыбка.
 # machine draft
 reemerges-from-the-link = { CAPITALIZE(CASE($a1, "nom")) } возвращается из связи!
 # machine draft

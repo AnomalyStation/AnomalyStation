@@ -39,3 +39,7 @@ use-in-hand-to-change-the-linked = Use in hand to change the linked dimension. C
 none-output-will-be-random = None, output will be random
 set-to = set to { $a1 }
 found-triggered = { $a1 } found, { $a2 } triggered.
+syndicate-bomb = syndicate bomb
+a-large-and-menacing-device-can-be = A large and menacing device. Can be bolted down with a wrench.
+multi-dimensional-payload = multi-dimensional payload
+a-wicked-payload-meant-to-wildly-transmu = A wicked payload meant to wildly transmutate terrain over a wide area, a power no mere human should wield.

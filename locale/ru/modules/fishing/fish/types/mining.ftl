@@ -1,7 +1,7 @@
 # machine draft
 its-bones = Это кости.
 # machine draft
-swallows-whole-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже, { $a3 } пытается покончить с собой!
+swallows-whole-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже на попытку самоубийства!
 # machine draft
 s-skin-melts-off = Кожа { CASE($a1, "gen") } плавится!
 # machine draft

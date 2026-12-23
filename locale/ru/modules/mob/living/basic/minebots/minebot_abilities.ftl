@@ -1,8 +1,14 @@
 # machine draft
-lights = свет { CASE($a1, "gen") }!
+lights = свет { $a1 ->
+        [on] включён
+       *[other] выключен
+    }!
 # machine draft
 no-ore = нет руды!
 # machine draft
-you-toggle-your-meson-vision = Вы переключаете своё мезонное зрение { $a1 }.
+you-toggle-your-meson-vision = Вы { $a1 ->
+        [on] включаете
+       *[other] выключаете
+    } своё мезонное зрение.
 # machine draft
 cant-be-used-here = здесь не использовать!

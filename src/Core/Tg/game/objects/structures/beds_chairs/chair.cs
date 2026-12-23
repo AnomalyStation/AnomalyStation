@@ -32,7 +32,7 @@ public partial class obj_structure_chair : obj_structure
         object dot = base.Initialize(mapload, __extra);
         if (prob(0.2f))
         {
-            name = Dm.text("tactical []", name);
+            name = I18n.Kept(Tx.tactical, name);
             fishing_modifier -= 8;
         }
         MakeRotate();

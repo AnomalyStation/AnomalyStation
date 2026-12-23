@@ -115,8 +115,8 @@ public partial class obj_item_station_charter : obj_item
         minor_announce(I18n.T(Tx.has_designated_your_station_as, ureal_name, html_decode(station_name())), I18n.T(Tx.captains_charter)); //decode station_name to avoid minor_announce double encode
         log_game(Dm.text("[] has renamed the station as [].", ukey, station_name()));
 
-        name = I18n.T(Tx.station_charter_for, station_name());
-        desc = I18n.T(Tx.an_official_document_entrusting_the_gove, station_name(), uname);
+        name = I18n.Kept(Tx.station_charter_for, station_name());
+        desc = I18n.Kept(Tx.an_official_document_entrusting_the_gove, station_name(), uname);
         SSblackbox.record_feedback("text", "station_renames", 1, Dm.text("[]", station_name()));
         if (!Dm.truthy(unlimited_uses))
             used = TRUE;
@@ -132,8 +132,8 @@ public partial class obj_item_station_charter_banner : obj_item_station_charter
         set_station_name(designation);
         minor_announce(I18n.T(Tx.has_designated_the_as, ureal_name, name_type, html_decode(station_name())), I18n.T(Tx.captains_banner)); //decode station_name to avoid minor_announce double encode
         log_game(Dm.text("[] has renamed the [] as [].", ukey, name_type, station_name()));
-        name = I18n.T(Tx.banner_of, station_name());
-        desc = I18n.T(Tx.the_banner_bears_the_official_coat_of, station_name(), uname);
+        name = I18n.Kept(Tx.banner_of, station_name());
+        desc = I18n.Kept(Tx.the_banner_bears_the_official_coat_of, station_name(), uname);
         SSblackbox.record_feedback("text", "station_renames", 1, Dm.text("[]", station_name()));
         if (!Dm.truthy(unlimited_uses))
             used = TRUE;

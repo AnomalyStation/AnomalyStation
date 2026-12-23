@@ -50,6 +50,6 @@ snaps-fingers-in-front-of-s-face = { CAPITALIZE(CASE($a1, "nom")) } щёлкае
 # machine draft
 crushes-you-psychically-with-a-snap-of = давит вас психически щелчком { CASE($a1, "gen") } пальцев
 # machine draft
-lays-hands-on-but-it-shears-with = { CAPITALIZE(CASE($a1, "nom")) } возлагает руки на { CASE($a2, "acc") }, но тот рассекает { CASE($a3, "acc") } ослепительной энергией!
+lays-hands-on-but-it-shears-with = { CAPITALIZE(CASE($a1, "nom")) } возлагает руки на { CASE($a2, "acc") }, но прикосновение рассекает { CASE($a3, "acc") } ослепительной энергией!
 # machine draft
 hurting-you = { $a1 } { $a2 }, причиняя вам боль!

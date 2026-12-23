@@ -58,3 +58,5 @@ a-thin-lattice-of-slightly-twitching-ten = Тонкая решётка слег�
 a-thick-wall-of-writhing-tendrils = Толстая стена извивающихся щупалец.
 # machine draft
 a-thick-wall-of-lifeless-tendrils = Толстая стена безжизненных щупалец.
+# machine draft
+text-3 = { $a1 }

@@ -27,8 +27,8 @@ public partial class obj_item_defibrillator : obj_item
     // so they are hand-written too (types-converter.md 3, "Hand"; the conformance test compares them with tg's).
     public obj_item_defibrillator()
     {
-        name = "defibrillator";
-        desc = "A device that delivers powerful shocks to detachable paddles that resuscitate incapacitated patients. Has a rear bracket for attachments to wall mounts and medical cyborgs.";
+        name = I18n.T(Tx.defibrillator);
+        desc = I18n.T(Tx.a_device_that_delivers_powerful_shocks_t);
         icon = Dm.resource("icons/obj/medical/defib.dmi");
         icon_state = "defibunit";
         inhand_icon_state = "defibunit";

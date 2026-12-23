@@ -9,7 +9,7 @@ had-no-date = У { CASE($a1, "gen") } не было даты!
 # machine draft
 and-had-a-successful-date = { CAPITALIZE(CASE($a1, "nom")) } и { CAPITALIZE(CASE($a2, "nom")) } успешно сходили на свидание!
 # machine draft
-failed-to-protect-date = { CAPITALIZE(CASE($a1, "nom")) } не удалось защитить { CASE($a2, "acc") }, { $a3 } свидание!
+failed-to-protect-date = { CAPITALIZE(CASE($a1, "dat")) } не удалось защитить { CASE($a2, "acc") } — свою пару на свидании!
 # machine draft
 and-both-failed-to-protect-each-other = { CAPITALIZE(CASE($a1, "nom")) } и { CAPITALIZE(CASE($a2, "nom")) } оба не смогли защитить друг друга на своём свидании!
 # machine draft

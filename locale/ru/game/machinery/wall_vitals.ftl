@@ -26,3 +26,13 @@ lets-out-a-high-pitch-beep = издаёт высокий писк.
 lets-out-a-beep = издаёт писк.
 # machine draft
 you-try-to-comprehend-the-display-but = Вы пытаетесь разобраться в показаниях дисплея, но они слишком сложны для вашего понимания.
+# machine draft
+vitals-display = монитор жизненных показателей
+    .gen = монитора жизненных показателей
+    .dat = монитору жизненных показателей
+    .acc = монитор жизненных показателей
+    .ins = монитором жизненных показателей
+    .pre = мониторе жизненных показателей
+    .gender = male
+# machine draft
+a-screen-that-displays-the-vitals-of = Экран, показывающий жизненные показатели пациента.

@@ -76,7 +76,7 @@ public partial class obj_effect_temp_visual_resonance : obj_effect_temp_visual
         if (Dm.eq(mode, RESONATOR_MODE_MATRIX))
         {
             icon_state = "shield2";
-            name = "resonance matrix";
+            name = I18n.T(Tx.resonance_matrix);
             RegisterSignal(this, COMSIG_ATOM_ENTERED, nameof(burst));
             Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), TgState.Current.obj_effect_temp_visual_resonance__Initialize__loc_connections));
         }
@@ -118,7 +118,7 @@ public partial class obj_effect_temp_visual_resonance : obj_effect_temp_visual
         string initial_name = Dm.str(Dm.initial(type, (obj_effect_temp_visual_resonance r) => r.name));
         if (Dm.truthy(lavaland_equipment_pressure_check(proj_turf)))
         {
-            name = Dm.text("strong []", initial_name);
+            name = I18n.Kept(Tx.strong, initial_name);
             resonance_damage *= 3;
         }
         else

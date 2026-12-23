@@ -26,3 +26,17 @@ no = Нет
 already-reviving = уже возрождаемся!
 # machine draft
 our-body-has-sustained-severe-damage-and = Наше тело получило тяжёлые повреждения, и на регенерацию уйдёт { $a1 }больше времени.
+# machine draft
+reviving-stasis = воскрешающий стазис
+    .gen = воскрешающего стазиса
+    .dat = воскрешающему стазису
+    .acc = воскрешающий стазис
+    .ins = воскрешающим стазисом
+    .pre = воскрешающем стазисе
+    .gender = male
+# machine draft
+revive = Воскреснуть
+# machine draft
+we-arise-once-more = Мы восстаём вновь.
+# machine draft
+we-fall-into-a-stasis-allowing-us = Мы впадаем в стазис, что позволяет нам регенерировать и обмануть врагов.

@@ -3,13 +3,13 @@ currently-at-tier = Сейчас уровень { $a1 }.
 # machine draft
 can-be-upgraded-by-using-a-tier = Можно улучшить деталью уровня { $a1 }.
 # machine draft
-can-be-out = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } наружу.
+can-be-out = { CAPITALIZE(CASE($a1, "acc")) } можно извлечь <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
 is-missing-a = Не хватает { CASE($a1, "gen") }.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно открыть или закрыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -17,11 +17,11 @@ closed = закрыта
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
-it-can-rotated-with-a = Можно повернуть с помощью { CASE($a1, "gen") }
+it-can-rotated-with-a = Можно повернуть, используя { $a1 }
 # machine draft
 wrench = гаечный ключ
 # machine draft
-the-full-machine-can-be-apart = Всю машину можно { $a1 } на части
+the-full-machine-can-be-apart = Всю машину можно разобрать <b>ломом</b>.
 # machine draft
 turn-it-off = выключите!
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
@@ -46,11 +46,11 @@ replaced-part-with-the-one-in-hand = деталь заменена той, чт�
 # machine draft
 installed-new-part = новая деталь установлена
 # machine draft
-open-its-panel-to-change-cable-layer = { CAPITALIZE(CASE($a1, "nom")) }, чтобы открыть панель и сменить слой кабеля.
+open-its-panel-to-change-cable-layer = <b>Открутите</b> панель, чтобы сменить слой кабеля.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 screw = винтом
 # machine draft
-the-parts-need-to-be-linked-via = Части нужно связать с помощью { CASE($a1, "gen") }
+the-parts-need-to-be-linked-via = Части нужно связать, используя { $a1 }
 # machine draft
 multitool = мультитул
 # machine draft

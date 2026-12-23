@@ -7,7 +7,7 @@ this-boulder-would-take-more-steps-to = Для переработки или р�
 # machine draft
 you-can-crush-this-boulder-with-your = Вы можете раздавить этот валун голыми руками.
 # machine draft
-can-either-be-cracked-open-by-or = { CAPITALIZE(CASE($a1, "acc")) } можно либо расколоть { CASE($a2, "ins") }, либо переработать в листы с помощью { CASE($a3, "gen") }. Нетронутые валуны можно собрать с помощью { CASE($a4, "gen") }.
+can-either-be-cracked-open-by-or = { CAPITALIZE($a1) }: их можно расколоть (подходят: { $a2 }) или переработать в листы (подходят: { $a3 }). Нетронутые валуны можно собрать с помощью { $a4 }.
 # machine draft
 boulders = Валуны
 # machine draft
@@ -36,4 +36,4 @@ looks-weaker = выглядит слабее!
 # machine draft
 text = { $a1 } { $a2 }
 # machine draft
-something-falls-out-of = { $a1 } Что-то выпадает из { CASE($a2, "gen") }!
+something-falls-out-of = Бум! Что-то выпадает из { CASE($a2, "gen") }!

@@ -3,6 +3,9 @@ no-choice-selected-audible-voice-changin = Выбор не сделан, слы�
 # machine draft
 crewmembers-records-voice-has-been-chang = Голос в записи члена экипажа был изменён, выберите другой.
 # machine draft
-the-voice-changer-is-now = Изменитель голоса теперь { $a1 }!
+the-voice-changer-is-now = Изменитель голоса теперь { $a1 ->
+        [on] включён
+       *[off] выключен
+    }!
 # machine draft
 does-not-have-a-voice-changer = У { CASE($a1, "gen") } нет изменителя голоса.

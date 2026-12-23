@@ -5,7 +5,10 @@ you-need-a-free-hand-to-hold = Нужна свободная рука, чтоб�
 # machine draft
 nozzle-snaps-back = сопло возвращается на место
 # machine draft
-you-the-nozzle-youll-now-use-units = Вы { $a1 } насадку. Теперь за одно распыление будет расходоваться { $a2 } ед.
+you-the-nozzle-youll-now-use-units = Вы { $a1 ->
+        [remove] снимаете
+       *[affix] надеваете
+    } насадку. Теперь за одно распыление будет расходоваться { $a2 } ед.
 # machine draft
 switched-to-resin-launcher = переключено на смоляной метатель
 # machine draft

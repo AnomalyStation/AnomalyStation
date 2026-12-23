@@ -253,4 +253,94 @@ public class KeyedTextGameplayTests
         InLanguage([(Anomaly.Core.Tg.Texts.types_mob_living_basic.mob_living_basic_mouse, "мышь")],
             () => Assert.Contains("<em>мышь</em>.", Loc.Html(mouse.Html, mouse.Runs)));
     }
+
+    /// <summary>
+    /// Names and descriptions that code gives a thing, seen by a client that came long after: in the examine box, inside a
+    /// message, and at the crosshair. The article is the English text's own; what a player wrote stays.
+    /// </summary>
+    [Fact]
+    public void Names_made_at_run_time_come_with_their_keys()
+    {
+        var config = new ServerConfig { Seed = 19116, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19116, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player bob = w.Join("Bob"); // an English client: nothing is recorded
+        mob b = In(w, () => (GLOB.directory["bob"] as client).mob);
+        T Make<T>(Func<object, T> make) where T : atom => In(w, () => make(b.loc));
+        obj_item_card_id card = Make(at => Dm.@new<obj_item_card_id_advanced>(at));
+        In(w, () =>
+        {
+            card.registered_name = "Zq Ann";
+            card.assignment = "Assistant";
+            card.update_label();
+            return 0;
+        });
+        obj_item_clothing_shoes shoes = Make(at => Dm.@new<obj_item_clothing_shoes_sneakers_black>(at));
+        obj_item_clothing_under brown = Make(at => Dm.@new<obj_item_clothing_under_color_brown>(at));
+        obj_machinery_chem_master machine = Make(at => Dm.@new<obj_machinery_chem_master>(at));
+        obj_item_screwdriver renamed = Make(at => Dm.@new<obj_item_screwdriver>(at));
+        renamed.name = new string("brown jumpsuit"); // what a player typed
+
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        alice.Session.ShowsAnotherLanguage = () => true;
+        bob.Session.ShowsAnotherLanguage = () => false;
+        var got = new List<ServerText>();
+        alice.Client.ServerTextReceived += got.Add;
+        ContextHintsMessage hover = null, bobs = null;
+        alice.Client.ContextHintsReceived += h => hover = h;
+        bob.Client.ContextHintsReceived += h => bobs = h;
+        w.Run(Second);
+        In(w, () => { Anomaly.Core.Kernel.Waiting.NoSleep((GLOB.directory["alice"] as client).mob.forceMove(b.loc)); return 0; }); // in reach of the things
+        w.Run(Second);
+
+        ServerText Told(string start, Func<string> line)
+        {
+            got.Clear();
+            In(w, () => { to_chat((GLOB.directory["alice"] as client).mob, line()); return 0; });
+            w.Run(Second);
+            return Assert.Single(got, t => (t.Html ?? "").Contains(start));
+        }
+        ContextHintsMessage Hovered(RealHeadlessWorld.Player player, atom what)
+        {
+            hover = bobs = null;
+            Assert.True(player.Session.Hover(new ClickTarget(TargetKind.Entity, In(w, () => what.dm_id), 0, 0, 0, 16, 16), w.Now));
+            w.Run(Second);
+            return player == alice ? hover : bobs;
+        }
+
+        var wearing = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_examine.wearing_around_neck;
+        ServerText Wears(atom what) => Told("around", () => I18n.T(wearing, "She", "is", what.examine_title(null), "her"));
+        ServerText wornCard = Wears(card), wornShoes = Wears(shoes), wornBrown = Wears(brown), wornRenamed = Wears(renamed);
+        Assert.Contains("a pair of <em>", wornShoes.Html);
+        ServerText box = Told("ChemMaster", () => "<i>" + machine.desc + "</i> ChemMaster");
+        ContextHintsMessage cardName = Hovered(alice, card), machineName = Hovered(alice, machine), renamedName = Hovered(alice, renamed), english = Hovered(bob, card);
+
+        Assert.Equal("Zq Ann's ID Card (Assistant)", cardName.Name);
+        Assert.Equal((cardName.Name, null), (english.Name, english.NameRecord)); // the English client is sent the name alone
+        Assert.Equal("ChemMaster 3000", machineName.Name); // without \improper's mark
+        Assert.Equal(("brown jumpsuit", null), (renamedName.Name, renamedName.NameRecord));
+
+        Loc.Set(new LocaleData { Code = "ru" }, new FluentMessages(Russian(), "ru", Loc.EntryOf, Loc.WordOf));
+        try
+        {
+            string Shown(ServerText line) => HtmlText.ToPlain(Loc.Html(line.Html, line.Runs));
+            Assert.Contains("ID-карта «Zq Ann» (Ассистент)", Shown(wornCard));
+            Assert.DoesNotContain("a pair of", Shown(wornShoes));
+            Assert.Contains("коричневый комбинезон", Shown(wornBrown));
+            Assert.Contains("brown jumpsuit", Shown(wornRenamed));
+            Assert.DoesNotContain("Used to separate", Shown(box));
+            Assert.Equal("ID-карта «Zq Ann» (Ассистент)", Loc.Name(cardName.Name, cardName.NameRecord));
+            Assert.Equal("ID-карта «Zq Ann» (Ассистент)", Loc.T(Loc.Name(cardName.Name, cardName.NameRecord))); // looked up again as it is drawn
+            Assert.Equal("ХимМастер 3000", Loc.Name(machineName.Name, machineName.NameRecord));
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally { Loc.Set(null); }
+    }
+
+    // the Russian files of the checkout
+    private static string Russian()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
+            if (File.Exists(Path.Combine(dir.FullName, "AnomalyStation.sln"))) return Path.Combine(dir.FullName, "locale", "ru");
+        throw new InvalidOperationException("AnomalyStation.sln not found above the tests");
+    }
 }

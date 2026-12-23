@@ -23,3 +23,5 @@ but-theres-nothing-inside = , but there's nothing inside.
 fully-intact = fully intact!
 mending-the-incision = mending the incision...
 incision-mended = incision mended
+stomach = stomach
+onaka-ga-suite-imasu = Onaka ga suite imasu.

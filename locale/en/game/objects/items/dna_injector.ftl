@@ -7,3 +7,4 @@ injects-with-the-syringe-with = { $a1 } injects { $a2 } with the syringe with { 
 injects-you-with-the-syringe-with = { $a1 } injects you with the syringe with { $a2 }!
 you-inject-yourself-with = You inject yourself with { $a1 }.
 it-appears-that-does-not-have-compatible = It appears that { $a1 } does not have compatible DNA.
+text = { $a1 }{ $a2 }

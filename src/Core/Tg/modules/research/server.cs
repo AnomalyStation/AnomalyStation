@@ -44,7 +44,7 @@ public partial class obj_machinery_rnd_server : obj_machinery_rnd
             }
         }
         Dm.combine(ref stored_research.techweb_servers, this);
-        name = Dm.text("[] []", name, num2hex(rand(1, 65535), -1)); //gives us a random four-digit hex number as part of the name. Y'know, for fluff.
+        name = I18n.Kept(Tx.text, name, num2hex(rand(1, 65535), -1)); //gives us a random four-digit hex number as part of the name. Y'know, for fluff.
         return dot;
     }
 

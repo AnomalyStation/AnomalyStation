@@ -3,7 +3,7 @@ you-cannot-make-here-you-need-a = Вы не можете приготовить 
 # machine draft
 it-can-be-turned-into-with = Это можно превратить в { $a1 } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }!
 # machine draft
-it-can-be-turned-into-with-2 = Это можно превратить в { $a1 } { $a2 }{ $a3 } с помощью { CASE($a4, "gen") }!
+it-can-be-turned-into-with-2 = Инструмент: { $a4 }. Получится: { $a2 } ({ $a1 } шт.).
 # machine draft
 it-can-be-turned-into-some-with = Это можно превратить в { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }!
 # machine draft

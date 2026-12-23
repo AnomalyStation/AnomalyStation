@@ -5,3 +5,5 @@ you-hear-a-faint-buzz = You hear a faint buzz.
 s-firmware-appears-to-be-malfunctioning = { $a1 }'s firmware appears to be malfunctioning!
 however-you-can-reset-it-with-while = However, you can reset it with { $a1 }, while its { $a2 }!
 has-signed-up-as = { $a1 } has signed up as { $a2 }
+automated-announcement-system = \improper Automated Announcement System
+an-automated-announcement-system-that-ha = An automated announcement system that handles minor announcements over the radio.

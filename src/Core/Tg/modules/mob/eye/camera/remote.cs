@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_eye_camera_remote;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class mob_eye_camera_remote : mob_eye_camera
         {
             new_user.remote_control = this;
             await new_user.reset_perspective(this);
-            name = Dm.text("Camera Eye ([])", new_user.name);
+            name = I18n.Kept(Tx.camera_eye, new_user.name);
 
             client new_user_client = GetViewerClient();
             if (user_image != null && new_user_client != null)

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_stumps;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_bodypart_head_stump : obj_item_bodypart_head
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        name = "stump";
+        name = I18n.T(Tx.stump);
         // these traits are largely redundant, as many places that check for disabled limbs filter stumps.
         // however, marking them as unusable for the sake of completeness might make it easier to work with.
         ADD_TRAIT(this, TRAIT_PARALYSIS, INNATE_TRAIT);
@@ -41,7 +42,7 @@ public partial class obj_item_bodypart_leg_left_stump : obj_item_bodypart_leg_le
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        name = "stump";
+        name = I18n.T(Tx.stump);
         ADD_TRAIT(this, TRAIT_PARALYSIS, INNATE_TRAIT);
         return dot;
     }
@@ -56,7 +57,7 @@ public partial class obj_item_bodypart_leg_right_stump : obj_item_bodypart_leg_r
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        name = "stump";
+        name = I18n.T(Tx.stump);
         ADD_TRAIT(this, TRAIT_PARALYSIS, INNATE_TRAIT);
         return dot;
     }
@@ -71,7 +72,7 @@ public partial class obj_item_bodypart_arm_left_stump : obj_item_bodypart_arm_le
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        name = "stump";
+        name = I18n.T(Tx.stump);
         ADD_TRAIT(this, TRAIT_PARALYSIS, INNATE_TRAIT);
         return dot;
     }
@@ -86,7 +87,7 @@ public partial class obj_item_bodypart_arm_right_stump : obj_item_bodypart_arm_r
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        name = "stump";
+        name = I18n.T(Tx.stump);
         ADD_TRAIT(this, TRAIT_PARALYSIS, INNATE_TRAIT);
         return dot;
     }

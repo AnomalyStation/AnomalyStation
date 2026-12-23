@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_carp_megacarp;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class mob_living_basic_carp_mega : mob_living_basic_carp
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.text("[] []", pick(GLOB.megacarp_first_names), pick(GLOB.megacarp_last_names));
+        name = I18n.Kept(Tx.text, pick(GLOB.megacarp_first_names), pick(GLOB.megacarp_last_names));
         melee_damage_lower = Dm.num(melee_damage_lower) + rand(2, 10);
         melee_damage_upper = Dm.num(melee_damage_upper) + rand(10, 20);
         maxHealth = Dm.num(maxHealth) + rand(30, 60);

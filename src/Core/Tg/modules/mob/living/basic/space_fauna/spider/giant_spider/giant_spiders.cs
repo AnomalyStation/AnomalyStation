@@ -261,8 +261,8 @@ public partial class mob_living_basic_spider_giant_tarantula : mob_living_basic_
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341
     public mob_living_basic_spider_giant_tarantula()
     {
-        name = "tarantula";
-        desc = "Furry and black, it makes you shudder to look at it. This one has abyssal red eyes.";
+        name = I18n.T(Tx.tarantula);
+        desc = I18n.T(Tx.furry_and_black_it_makes_you_shudder);
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "tarantula";
         icon_living = "tarantula";

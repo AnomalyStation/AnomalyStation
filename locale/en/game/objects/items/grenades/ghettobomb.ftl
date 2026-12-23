@@ -13,3 +13,5 @@ need-15-length = need 15 length!
 wires-attached = wires attached
 unsecure-assembly-first = unsecure assembly first!
 attached = attached
+improvised-explosive = improvised explosive
+an-improvised-explosive-device = An improvised explosive device.

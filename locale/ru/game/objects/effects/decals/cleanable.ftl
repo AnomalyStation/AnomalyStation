@@ -8,6 +8,6 @@ is-full = { CAPITALIZE(CASE($a1, "nom")) } полон{ GENDER($a1) ->
         [plural] ы
     }!
 # machine draft
-you-scoop-up-into = Вы сгребаете { $a1 }{ CASE($a2, "acc") } в { CASE($a3, "acc") }!
+you-scoop-up-into = Вы сгребаете { CASE($a2, "acc") } в { CASE($a3, "acc") }!
 # machine draft
 some-of = немного{" "}

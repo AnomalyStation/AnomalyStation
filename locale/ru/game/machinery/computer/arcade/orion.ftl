@@ -40,3 +40,13 @@ learn-how-our-ancestors-got-to-orion = Узнайте, как наши пред�
 this-is-ship-id-to-orion-port = Говорит корабль № { $a1 }, вызываем диспетчерскую порта Орион. Заходим на посадку, приём.
 # machine draft
 uh-port-having-some-issues-with-our = Э-э, порт? У нас тут проблемы с реактором, не могли бы взглянуть? Приём.
+# machine draft
+learn-how-our-ancestors-got-to-orion-2 = Узнайте, как наши предки добрались до Ориона, и заодно повеселитесь!
+# BandaStation: modular_bandastation/translations/public/ru_names/The_Orion_Trail.toml
+the-orion-trail = игровой автомат "The Orion Trail"
+    .gen = игрового автомата "The Orion Trail"
+    .dat = игровому автомату "The Orion Trail"
+    .acc = игровой автомат "The Orion Trail"
+    .ins = игровым автоматом "The Orion Trail"
+    .pre = игровом автомате "The Orion Trail"
+    .gender = male

@@ -9,4 +9,4 @@ alt-click-to-detach = Alt-клик по { CASE($a1, "dat") }, чтобы отс�
 # machine draft
 youre-not-sure-how-they-get-the = Вы не уверены, как корабли попадают в такие штуки, но почти уверены, что знаете, как достать его.
 # machine draft
-you-can-reform-into-its-bottled-shape = Вы можете вернуть { CASE($a1, "dat") } форму бутылки, потерев нос дракона ({ $a2 }).
+you-can-reform-into-its-bottled-shape = <b>Alt-клик</b> по носу дракона снова уберёт { CASE($a1, "acc") } в бутылку.

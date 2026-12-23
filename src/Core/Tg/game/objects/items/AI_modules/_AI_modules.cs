@@ -366,7 +366,7 @@ public partial class obj_item_ai_module_law_core_round_default_fallback : obj_it
         object dot = base.Initialize(mapload, __extra);
         object default_laws = get_round_default_lawset();
         datum_ai_laws default_laws__obj = Dm.@new((Type)default_laws) as datum_ai_laws;
-        name = Dm.text("'[]' Core AI Module", default_laws__obj.name);
+        name = I18n.Kept(Tx.core_ai_module, default_laws__obj.name);
         laws = default_laws__obj.inherent;
         return dot;
     }

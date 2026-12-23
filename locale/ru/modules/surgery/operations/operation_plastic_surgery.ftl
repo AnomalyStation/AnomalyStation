@@ -24,10 +24,15 @@ finishes-the-operation-on = { CAPITALIZE(CASE($a1, "nom")) } заканчива�
 s-face = лицо { CASE($a1, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_plastic_surgery.dm
 the-pain-fades-your-face-feels-normal = Боль утихает, ваше лицо снова кажется нормальным!
-# BandaStation: code/modules/surgery/operations/operation_plastic_surgery.dm
-you-alter-s-appearance-completely-now = Вы полностью изменили внешность { $a1 }, теперь это { $a4 }.
-# BandaStation: code/modules/surgery/operations/operation_plastic_surgery.dm
-alters-s-appearance-completely-now = { $a1 } полностью изменил внешность { $a2 }, теперь это { $a5 }!
+# machine draft
+you-alter-s-appearance-completely-now = Вы полностью изменили внешность { CASE($a1, "gen") }, теперь это { $a4 }.
+# machine draft
+alters-s-appearance-completely-now = { CAPITALIZE(CASE($a1, "nom")) } полностью измени{ GENDER($a1) ->
+        [female] ла
+        [neuter] ло
+        [plural] ли
+       *[male] л
+    } внешность { CASE($a2, "gen") }, теперь это { $a5 }!
 # machine draft
 finishes-the-operation-on-2 = { CAPITALIZE(CASE($a1, "nom")) } заканчивает операцию на { CASE($a2, "pre") }.
 # BandaStation: code/modules/surgery/operations/operation_plastic_surgery.dm

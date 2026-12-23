@@ -19,9 +19,15 @@ stuck-on-your-hand = застревает на руке!
 # machine draft
 is-in-the-way = { CAPITALIZE(CASE($a1, "nom")) } мешает!
 # machine draft
-you-put-to = Вы кладёте { CASE($a1, "acc") } { $a2 } в { CASE($a3, "acc") }.
+you-put-to = Вы кладёте { CASE($a1, "acc") } { $a2 ->
+        [on] на
+       *[other] в
+    } { CASE($a3, "acc") }.
 # machine draft
-puts-to = { CAPITALIZE(CASE($a1, "nom")) } кладёт { CASE($a2, "acc") } { $a3 } в { CASE($a4, "acc") }.
+puts-to = { CAPITALIZE(CASE($a1, "nom")) } кладёт { CASE($a2, "acc") } { $a3 ->
+        [on] на
+       *[other] в
+    } { CASE($a4, "acc") }.
 # BandaStation: code/datums/storage/storage.dm
 nothing-to-pick-up = нечего собирать!
 # BandaStation: code/datums/storage/storage.dm

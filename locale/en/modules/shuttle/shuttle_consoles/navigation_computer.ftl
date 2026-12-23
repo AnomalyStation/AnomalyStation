@@ -6,3 +6,4 @@ invalid-transit-location = Invalid transit location.
 unknown-object-detected-in-landing-zone = Unknown object detected in landing zone. Please designate another location.
 transit-location-designated = Transit location designated.
 jumped-to = Jumped to { $a1 }.
+old = Old { $a1 }

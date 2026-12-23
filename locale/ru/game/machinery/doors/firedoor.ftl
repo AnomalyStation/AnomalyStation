@@ -21,9 +21,15 @@ unfastens-s-bolts = { CAPITALIZE(CASE($a1, "nom")) } откручивает бо
 # machine draft
 you-undo-s-floor-bolts = Вы отпускаете болты пола { CASE($a1, "gen") }.
 # machine draft
-s-bolts = { $a1 } { $a2 } болты { CASE($a3, "gen") }.
+s-bolts = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [unlocks] отпирает
+       *[locks] запирает
+    } болты { CASE($a3, "gen") }.
 # machine draft
-you-s-floor-bolts = Вы { $a1 } болты пола { CASE($a2, "gen") }.
+you-s-floor-bolts = Вы { $a1 ->
+        [unlock] отпираете
+       *[lock] запираете
+    } болты пола { CASE($a2, "gen") }.
 # machine draft
 it-is-unbolted-from-the-floor-the = Он <i>отвинчен</i> от пола. Плату можно вынуть <b>ломом</b>.
 # machine draft
@@ -93,3 +99,13 @@ circuit-installed = схема установлена
 refuses-to-budge = отказывается поддаваться!
 # machine draft
 it-is-welded-shut-the-floor-bolts = Дверь <i>заварена</i>. Напольные болты зафиксированы <b>винтами</b>.
+# machine draft
+this-one-looks-a-bit-sus = { $a1 } Выглядит как-то подозрительно...
+# machine draft
+text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
+    .gen = { CASE($a2, "gen") } { $a3 } ({ $a1 })
+    .dat = { CASE($a2, "dat") } { $a3 } ({ $a1 })
+    .acc = { CASE($a2, "acc") } { $a3 } ({ $a1 })
+    .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
+    .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
+    .gender = { GENDER($a2) }

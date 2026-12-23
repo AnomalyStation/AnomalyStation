@@ -5,7 +5,10 @@ pulls-up-the-pipe-cleaner = { CAPITALIZE(CASE($a1, "nom")) } поднимает 
 # machine draft
 you-pull-up-the-pipe-cleaner = Вы поднимаете кабель-ёршик.
 # machine draft
-pipe-cleaner = шнур { $a1 }
+pipe-cleaner = { $a1 ->
+        [piece] кусок
+       *[coil] моток
+    } шнура
 # BandaStation: code/game/objects/structures/tables_racks.dm
 piece = кусок
 # machine draft

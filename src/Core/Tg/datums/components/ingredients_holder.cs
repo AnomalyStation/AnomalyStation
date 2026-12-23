@@ -55,7 +55,7 @@ public partial class datum_component_ingredients_holder : datum_component
 
         ingredient_names = processed_holder.ingredient_names;
         custom_name = processed_holder.custom_name;
-        atom_parent.name = I18n.T(Tx.text, custom_adjective(), custom_name, atom_parent.name);
+        atom_parent.name = I18n.Kept(Tx.text, custom_adjective(), custom_name, atom_parent.name);
         foreach (object fillcol in Dm.each(processed_holder.filling_colors))
             apply_fill(fillcol);
         return null;
@@ -268,7 +268,7 @@ public partial class datum_component_ingredients_holder : datum_component
         }
         if (!Dm.truthy(custom_name))
             set_custom_name(ingredient);
-        atom_parent.name = I18n.T(Tx.text, custom_adjective(), custom_name, Dm.initial(atom_parent, (atom a) => a.name));
+        atom_parent.name = I18n.Kept(Tx.text, custom_adjective(), custom_name, Dm.initial(atom_parent, (atom a) => a.name));
         if (Dm.truthy(atom_parent._listen_lookup?[COMSIG_ATOM_CUSTOMIZED]))
             atom_parent._SendSignal(COMSIG_ATOM_CUSTOMIZED, Dm.list(atom_parent, ingredient));
         if (Dm.truthy(ingredient._listen_lookup?[COMSIG_ITEM_USED_AS_INGREDIENT]))

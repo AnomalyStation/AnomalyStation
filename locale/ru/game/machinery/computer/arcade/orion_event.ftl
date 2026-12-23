@@ -76,7 +76,10 @@ and-s-arms-twist-and-contort-into = {" "}Руки { CASE($a1, "gen") } и { CASE
 # machine draft
 s-arm-twists-and-contorts-into-a = {" "}Рука { CASE($a1, "gen") } скручивается и превращается в гротескное лезвие!
 # machine draft
-the-changeling-vanish-into-space-through = {" "}{ $a1 }, генокрад, исчезает в космосе через шлюзы! Вы в безопасности... пока что.
+the-changeling-vanish-into-space-through = {" "}{ $a1 }, { $a2 ->
+        [s] генокрады исчезают
+       *[other] генокрад исчезает
+    } в космосе через шлюзы! Вы в безопасности... пока что.
 # machine draft
 sensing-unfavorable-odds = Чувствуются неблагоприятные шансы
 # machine draft
@@ -93,9 +96,15 @@ corners-and-impales-them-through-the-sto = { CAPITALIZE(CASE($a1, "nom")) } за
 # machine draft
 decapitates-in-a-single-cleaving-arc = { CAPITALIZE(CASE($a1, "nom")) } обезглавливает { CASE($a2, "acc") } одним рубящим взмахом!
 # machine draft
-you-valiantly-fight-off-the-changeling = {" "}Вы доблестно отбиваетесь от генокрада!
+you-valiantly-fight-off-the-changeling = {" "}Вы доблестно отбиваетесь от { $a1 ->
+        [s] генокрадов
+       *[other] генокрада
+    }!
 # machine draft
-well-its-perfectly-good-food-you-cut = {" "}Что ж, вполне годная еда... Вы разделываете генокрада на мясо, получая { $a2 } Еды!
+well-its-perfectly-good-food-you-cut = {" "}Что ж, вполне годная еда... Вы разделываете { $a1 ->
+        [s] генокрадов
+       *[other] генокрада
+    } на мясо, получая { $a2 } Еды!
 # machine draft
 you-were-swept-away-into-the-black = Вас затягивает в чёрную дыру.
 # machine draft

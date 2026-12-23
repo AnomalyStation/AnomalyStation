@@ -197,7 +197,7 @@ public partial class obj_machinery_doppler_array : obj_machinery
             return FALSE;
 
         datum_data_tachyon_record new_record = Dm.@new<datum_data_tachyon_record>();
-        new_record.name = I18n.T(Tx.log_recording, record_number);
+        new_record.name = I18n.Kept(Tx.log_recording, record_number);
         new_record.timestamp = Dm.text("[] (PT: [])", server_timestamp(ic_time: TRUE), round_timestamp());
         new_record.coordinates = Dm.text("[], []", epicenter.x, epicenter.y);
         new_record.displacement = Dm.num(took);

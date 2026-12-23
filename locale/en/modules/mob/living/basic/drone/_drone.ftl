@@ -9,3 +9,5 @@ its-screws-are-slightly-loose = Its screws are slightly loose.
 its-screws-are-very-loose = Its screws are very loose!
 a-message-repeatedly-flashes-on-its-disp = A message repeatedly flashes on its display: "REBOOT -- REQUIRED".
 a-message-repeatedly-flashes-on-its-disp-2 = A message repeatedly flashes on its display: "ERROR -- OFFLINE".
+drone = Drone
+a-maintenance-drone-an-expendable-robot = A maintenance drone, an expendable robot built to perform station repairs.

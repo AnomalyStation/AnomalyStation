@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_growninedible;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_grown : obj_item
     // tg: code/modules/hydroponics/growninedible.dm:6 (the hand-declared seed makes the class's var block hand-written: its overrides move here)
     public obj_item_grown()
     {
-        name = "grown_weapon";
+        name = I18n.T(Tx.grown_weapon);
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hydroponics.dmi");
         abstract_type = typeof(obj_item_grown);

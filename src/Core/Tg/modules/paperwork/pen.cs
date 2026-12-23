@@ -184,7 +184,7 @@ public partial class obj_item_pen_fourcolor : obj_item_pen
                 break;
         }
         to_chat(user, span_notice(I18n.T(Tx.will_now_write_in, this, chosen_color)));
-        desc = I18n.T(Tx.its_a_fancy_four_color_ink_pen, chosen_color);
+        desc = I18n.Kept(Tx.its_a_fancy_four_color_ink_pen, chosen_color);
         balloon_alert(user, I18n.T(Tx.clicked));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE, -3);
         return dot;
@@ -618,7 +618,7 @@ public partial class datum_atom_skin_cap_pen : datum_atom_skin
     public override void apply(atom apply_to = null, mob user = null)
     {
         base.apply(apply_to, user);
-        apply_to.desc = I18n.T(Tx.its_an_expensive_fountain_pen_the_nib, preview_name);
+        apply_to.desc = I18n.Kept(Tx.its_an_expensive_fountain_pen_the_nib, preview_name);
         apply_to.update_desc();
     }
 

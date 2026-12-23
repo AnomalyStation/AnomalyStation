@@ -24,14 +24,9 @@ begins-beating-self-to-death-with-s = { CAPITALIZE(CASE($a1, "nom")) } начи�
 # machine draft
 you-grip-the-blade-too-hard-and = Вы слишком сильно сжимаете клинок и случайно роняете его!
 # machine draft
-barely-missing-nose = , едва не задев { CASE($a1, "acc") } нос
+barely-missing-nose = , едва не задев себе нос
 # machine draft
-swings-light-in-the-process = { CAPITALIZE(CASE($a1, "nom")) } взмахивает { CASE($a2, "ins") } { $a3 }{ $a4 }. При этом { CAPITALIZE(CASE($a5, "nom")) } свет{ GENDER($a5) ->
-       *[male] ит
-        [female] ит
-        [neuter] ит
-        [plural] ят
-    } { CASE($a6, "acc") }.
+swings-light-in-the-process = { CAPITALIZE(CASE($a1, "nom")) } взмахивает { CASE($a3, "ins") }{ $a4 }, попутно поджигая { CASE($a7, "acc") }.
 # machine draft
 its-starting-to-look-like-a-triple = Начинает походить на тройную радугу — нет, неважно.
 # machine draft

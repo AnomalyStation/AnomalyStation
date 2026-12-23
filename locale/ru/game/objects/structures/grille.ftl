@@ -13,7 +13,10 @@ hits = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a2, "acc") }.
 # machine draft
 mangles = { CAPITALIZE(CASE($a1, "nom")) } калечит { CASE($a2, "acc") }.
 # machine draft
-text = { $a1 } { $a2 } { $a3 }.
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [unfastens] откручивает
+        *[fastens] прикручивает
+    } { CASE($a3, "acc") }.
 # machine draft
 you-fasten-to-the-floor = Вы крепите { CASE($a1, "acc") } к полу.
 # machine draft
@@ -37,6 +40,6 @@ grille-rebuilt = решётка восстановлена
 # machine draft
 window-already-here = окно уже здесь!
 # machine draft
-its-secured-in-place-with-the-rods = Закреплено на месте винтами ({ $a1 }). Прутья, похоже, вы { $a2 } без труда.
+its-secured-in-place-with-the-rods = Закреплено на месте <b>винтами</b>. Прутья, похоже, можно <b>перекусить</b>.
 # machine draft
-the-anchoring-screws-are-the-rods-look = Крепёжные винты: { $a1 }. Прутья, похоже, вы { $a2 } без труда.
+the-anchoring-screws-are-the-rods-look = Крепёжные винты <b>выкручены</b>. Прутья, похоже, можно <b>перекусить</b>.

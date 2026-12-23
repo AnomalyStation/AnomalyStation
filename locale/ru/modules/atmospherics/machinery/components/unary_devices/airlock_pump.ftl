@@ -23,8 +23,8 @@ cycling-setup-failed-no-opposite-airlock = Не удалось настроит�
 # machine draft
 cycling-setup-complete = Настройка цикла завершена.
 # machine draft
-you-align-yourself-with-the-output = Вы выравниваетесь по выходу { CASE($a1, "gen") }.
+you-align-yourself-with-the-output = Вы выравниваетесь по выходу своего слоя.
 # machine draft
-whirrs-as-lose-power-disengaging-airlock = { CAPITALIZE(CASE($a1, "nom")) } жужжит, пока { CAPITALIZE(CASE($a2, "nom")) } теряет питание, отключая болты шлюза.
+whirrs-as-lose-power-disengaging-airlock = { CAPITALIZE(CASE($a1, "nom")) } жужжит, теряя питание и отключая болты шлюза.
 # machine draft
-whirrs-as-regain-power-re-engaging-airlo = { CAPITALIZE(CASE($a1, "nom")) } жужжит, пока { CAPITALIZE(CASE($a2, "nom")) } восстанавливает питание, снова задействуя болты шлюза.
+whirrs-as-regain-power-re-engaging-airlo = { CAPITALIZE(CASE($a1, "nom")) } жужжит, восстанавливая питание и снова задействуя болты шлюза.

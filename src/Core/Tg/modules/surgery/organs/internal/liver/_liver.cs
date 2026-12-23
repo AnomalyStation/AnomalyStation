@@ -28,8 +28,8 @@ public partial class obj_item_organ_liver : obj_item_organ
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:6-24
     public obj_item_organ_liver()
     {
-        name = "liver";
-        desc = "Pairing suggestion: chianti and fava beans.";
+        name = I18n.T(Tx.liver);
+        desc = I18n.T(Tx.pairing_suggestion_chianti_and_fava_bean);
         icon_state = "liver";
 
         w_class = WEIGHT_CLASS_SMALL;

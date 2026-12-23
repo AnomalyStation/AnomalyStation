@@ -7,7 +7,7 @@ this-can-only-be-used-on-yourself = Это можно использовать �
 # machine draft
 presses-against-you = { CAPITALIZE(CASE($a1, "nom")) } прижимает { CASE($a2, "acc") } к вам!
 # machine draft
-you-press-against-injecting = Вы прижимаете { CASE($a1, "acc") } к { CASE($a2, "dat") }, вводя { CASE($a3, "acc") }.
+you-press-against-injecting = Вы прижимаете { CASE($a1, "acc") } к { CASE($a2, "dat") }, вводя { CASE($a3, "dat") } содержимое.
 # machine draft
 you-press-against-yourself-and-it-flatte = Вы прижимаете { CASE($a1, "acc") } к себе, и { GENDER($a1) ->
        *[male] он

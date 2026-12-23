@@ -23,13 +23,13 @@ scoffs-at-the-idea-of-healing-such = { CAPITALIZE(CASE($a1, "nom")) } презр
 # machine draft
 you-feel-charged-by-the-power-of = Вы чувствуете заряд силы { CASE($a1, "gen") }!
 # machine draft
-with-the-power-of = { $a1 } { $a2 } { $a3 } силой { CASE($a4, "gen") }!
+with-the-power-of = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") } силой { CASE($a4, "gen") }!
 # machine draft
 repairs-and-charges = чинит и заряжает
 # machine draft
 repairs = ремонтирует
 # machine draft
-the-inner-machinations-of-you = Внутренние механизмы { CASE($a1, "gen") } { $a2 } вас!
+the-inner-machinations-of-you = Тайная воля { CASE($a1, "gen") } { $a2 } вас!
 # machine draft
 does-not-accept-pity-amounts-of-power = { CAPITALIZE(CASE($a1, "nom")) } не принимает жалкие порции энергии.
 # machine draft

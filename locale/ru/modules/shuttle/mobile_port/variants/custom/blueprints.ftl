@@ -87,10 +87,18 @@ in-this-mode-it-can-be-used = В этом режиме это можно исп�
 # machine draft
 the-currently-loaded-plans-are-for-a = Загруженные планы относятся к шаттлу, которого больше нет. По умолчанию включится режим постройки шаттла.
 # machine draft
-it-has-the-plans-for-currently-loaded = В нём загружены планы { CASE($a1, "gen") }, и его можно использовать для расширения { CASE($a2, "gen") } или изменения областей { CASE($a3, "gen") }.
+it-has-the-plans-for-currently-loaded = В нём загружены планы { CASE($a1, "gen") }, с его помощью можно расширить судно или изменить его зоны.
 # machine draft
 this-is-the-master-blueprint-for-you-2 = Это мастер-чертёж для { CASE($a1, "gen") }. Его можно скопировать на чистые чертежи или другому инженерному киборгу с установленным модулем базы данных шаттлов.
 # machine draft
 only-the-master-blueprint-for-grants-you = Только главный чертёж { CASE($a1, "gen") } даёт вам право переименовать это судно!
 # machine draft
 it-has-the-plans-for-on-it = На нём есть планы { CASE($a1, "gen") }, с его помощью можно расширить судно или изменить его зоны.
+# machine draft
+shuttle-blueprint-database = база данных чертежей шаттла ({ $a1 })
+    .gen = базы данных чертежей шаттла ({ $a1 })
+    .dat = базе данных чертежей шаттла ({ $a1 })
+    .acc = базу данных чертежей шаттла ({ $a1 })
+    .ins = базой данных чертежей шаттла ({ $a1 })
+    .pre = базе данных чертежей шаттла ({ $a1 })
+    .gender = female

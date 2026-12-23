@@ -1,5 +1,5 @@
 # machine draft
-it-can-be-with-a-shovel = Это можно { $a1 } лопатой.
+it-can-be-with-a-shovel = Лопатой это можно <b>раскопать или закопать</b>.
 # machine draft
 youll-need-a-shovel-to-cover-it = Чтобы засыпать это, вам понадобится лопата.
 # machine draft
@@ -9,9 +9,15 @@ you-start-removing = Вы начинаете снимать { CASE($a1, "acc") }
 # machine draft
 you-remove-completely = Вы полностью снимаете { CASE($a1, "acc") }.
 # machine draft
-is-attempting-to = { CAPITALIZE(CASE($a1, "nom")) } пытается { $a2 } { CASE($a3, "acc") }.
+is-attempting-to = { CAPITALIZE(CASE($a1, "nom")) } пытается { $a2 ->
+        [close] закрыть
+       *[other] раскопать
+    } { CASE($a3, "acc") }.
 # machine draft
-you-start = Вы начинаете { $a1 } { $a2 }.
+you-start = Вы начинаете { $a1 ->
+        [closing] закрывать
+       *[other] раскапывать
+    } { CASE($a2, "acc") }.
 # machine draft
 did-someone-say-something-im-sure-it = Кто-то что-то сказал? Наверняка ничего.
 # machine draft

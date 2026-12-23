@@ -1,5 +1,8 @@
 # machine draft
-you-the-interface = Вы { $a1 } интерфейс.
+you-the-interface = Вы { $a1 ->
+        [lock] блокируете
+       *[unlock] разблокируете
+    } интерфейс.
 # machine draft
 lock = замок
 # machine draft
@@ -39,3 +42,13 @@ error-small-crates-may-only-be-purchased = ОШИБКА: Малые ящики �
 you-insert-the-disk-into-allowing-for = Вы вставляете диск в { CASE($a1, "acc") }, открывая доступ к продвинутым средствам доставки припасов.
 # machine draft
 error-r0uting-pro7o-ol-malf-ct-on = (&!#@ОШИБКА: R0UTING_#PRO7O&OL СБОЙ(*CT#ON. $UG%ESTE@ ДЕЙ5ТВ#Е: !^/PULS3-%E)ET CIR*)ITB%ARD.
+# machine draft
+express-supply-console = консоль экспресс-поставок
+    .gen = консоли экспресс-поставок
+    .dat = консоли экспресс-поставок
+    .acc = консоль экспресс-поставок
+    .ins = консолью экспресс-поставок
+    .pre = консоли экспресс-поставок
+    .gender = female
+# machine draft
+this-console-allows-the-user-to-purchase = Эта консоль позволяет заказать посылку, которая прибудет в 40 раз быстрее: это стало возможным благодаря новой «1500-мм орбитальной рельсовой пушке» от Nanotrasen. Все покупки практически мгновенны - выбирайте внимательно

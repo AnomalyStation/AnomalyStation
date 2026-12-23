@@ -29,25 +29,21 @@ you-could-swear-youve-been-hearing-adver = Вы могли бы поклясть
 set-to = установлено на { CASE($a1, "acc") }
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 turned-off = выключение
-# BandaStation: code/game/objects/items/toys.dm
-consumes-it-looks-like-trying-to-commit = { $a1 } consumes { $a2 }! Кажется, { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пытается совершить самоубийство!
 # machine draft
-tries-consuming-but-no-mouth = { CAPITALIZE(CASE($a1, "nom")) } пытается съесть { CASE($a2, "acc") }... но у { CASE($a3, "gen") } { $a4 } нет рта!
+consumes-it-looks-like-trying-to-commit = { CAPITALIZE(CASE($a1, "nom")) } поглощает { CASE($a2, "acc") }! Похоже, это попытка покончить с собой!
+# machine draft
+tries-consuming-but-no-mouth = { CAPITALIZE(CASE($a1, "nom")) } пытается съесть { CASE($a2, "acc") }... но рта-то нет!
 # machine draft
 panics-and-starts-choking-self-to-death = { CAPITALIZE(CASE($a1, "nom")) } паникует и начинает душить себя до смерти!
 # machine draft
 regurgitates = { CAPITALIZE(CASE($a1, "nom")) } изрыгает { CASE($a2, "acc") }!
 # machine draft
-there-cap-left = Осталось { $a1 } { $a2 } { $a2 ->
-        [one] капсюль
-       *[few] капсюля
-        [many] капсюлей
-    }.
+there-cap-left = { $a2 ->
+        [one] Остался { $a2 } капсюль.
+        [few] Осталось { $a2 } капсюля.
+        [many] Осталось { $a2 } капсюлей.
+       *[other] Осталось { $a2 } капсюля.
+    }
 # BandaStation: code/modules/language/calcic.dm
 is = ис
 # BandaStation: code/modules/language/common.dm
@@ -69,7 +65,7 @@ you-fire-at = Вы стреляете { CASE($a1, "ins") } в { CASE($a2, "acc")
 # BandaStation: code/game/objects/items/toys.dm
 you-hear-a-gunshot = Вы слышите выстрел!
 # machine draft
-text = { $a1 } { $a2 }
+text = { CAPITALIZE(CASE($a2, "nom")) }: { $a1 }.
 # machine draft
 flicked-out = выщелкнуто
 # machine draft
@@ -77,7 +73,13 @@ pushed-in = вдавлено
 # machine draft
 it-has-a-lighting-dial-currently-set = У него есть регулятор освещения, сейчас установленный на { $a1 }, который, похоже, можно повернуть <b>отвёрткой</b>.
 # machine draft
-changed-to = изменено на { CASE($a1, "acc") }
+changed-to = изменено на { $a1 ->
+        [red] красный
+        [blue] синий
+        [green] зелёный
+        [purple] фиолетовый
+       *[other] { $a1 }
+    }
 # machine draft
 its-already-fabulous = Оно уже великолепно!
 # machine draft

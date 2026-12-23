@@ -20,8 +20,11 @@ pushing = , толкая { CASE($a1, "acc") }
 you-5 = Вы { $a1 } { $a2 }{ $a3 }!
 # BandaStation: code/datums/martial/kaza_ruk.dm
 you-hear-aggressive-shuffling = Вы слышите агрессивное шарканье!
-# BandaStation: code/datums/martial/boxing.dm
-youre-by = Вы получаете { $a1 } от { CASE($a2, "gen") }!
+# machine draft
+youre-by = { CAPITALIZE(CASE($a2, "nom")) } { $a1 ->
+        [pushed] отталкивает
+       *[shoved] толкает
+    } вас!
 # BandaStation: code/modules/mob/living/basic/basic_defense.dm
 pushed = подталкивает
 # BandaStation: code/modules/mob/living/basic/basic_defense.dm

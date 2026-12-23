@@ -5,7 +5,10 @@ flashes-a-message-across-its-screen-wipi = На экране { CASE($a1, "gen") 
 # machine draft
 bleeps-electronically = { CAPITALIZE(CASE($a1, "nom")) } электронно пищит.
 # machine draft
-its-master-id-string-seems-to-be = Похоже, его главная ID-строка: { $a1 }.
+its-master-id-string-seems-to-be = Похоже, его главная ID-строка: { $a1 ->
+        [empty] пусто
+       *[other] { $a1 }
+    }.
 # machine draft
 a-hard-light-holographic-avatar-represen = Голографический аватар из жёсткого света, представляющий пИИ. Этот выглядит как { $a1 }.
 # machine draft
@@ -22,3 +25,11 @@ your-mental-faculties-leave-you = Ваши умственные способно
 oblivion = забвение...{" "}
 # machine draft
 you-dont-think-this-is-what-narsie = Вы не думаете, что Нар'Си имела в виду именно это, когда просила о кровавых жертвоприношениях...
+# machine draft
+pai-directives = директивы пИИ
+    .gen = директив пИИ
+    .dat = директивам пИИ
+    .acc = директивы пИИ
+    .ins = директивами пИИ
+    .pre = директивах пИИ
+    .gender = plural

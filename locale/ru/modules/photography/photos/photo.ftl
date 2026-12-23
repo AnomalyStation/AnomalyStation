@@ -16,3 +16,11 @@ photo = фото{ $a1 }
 text = - '{ $a1 }'
 # machine draft
 is-taking-one-last-look-at-it = { CAPITALIZE(CASE($a1, "nom")) } в последний раз смотрит на { CASE($a2, "acc") }! Похоже, это прощание с жизнью!
+# machine draft
+photo-2 = фото — { $a1 }
+    .gen = фото — { $a1 }
+    .dat = фото — { $a1 }
+    .acc = фото — { $a1 }
+    .ins = фото — { $a1 }
+    .pre = фото — { $a1 }
+    .gender = neuter

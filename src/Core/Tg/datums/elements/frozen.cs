@@ -47,7 +47,7 @@ public partial class datum_element_frozen : datum_element
             return ELEMENT_INCOMPATIBLE;
 
         ADD_TRAIT(target_obj, TRAIT_FROZEN, ELEMENT_TRAIT(type));
-        target_obj.name = Dm.text("frozen []", target_obj.name);
+        target_obj.name = I18n.Kept(Tx.frozen, target_obj.name);
         await target_obj.add_atom_colour(GLOB.freon_color_matrix, TEMPORARY_COLOUR_PRIORITY);
         target_obj.alpha -= 25;
 

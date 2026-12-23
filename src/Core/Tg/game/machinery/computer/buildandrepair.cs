@@ -492,7 +492,7 @@ public partial class obj_structure_frame_computer_rcd : obj_structure_frame_comp
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         // yeah...
-        name = "computer frame";
+        name = I18n.T(Tx.computer_frame);
         icon = Dm.resource("icons/obj/devices/stock_parts.dmi");
         return base.Initialize(mapload, __extra);
     }

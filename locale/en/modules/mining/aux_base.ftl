@@ -24,3 +24,7 @@ no-mining-shuttle-signal-detected-please = No mining shuttle signal detected. Pl
 unable-to-secure-a-valid-docking-zone = Unable to secure a valid docking zone. Please try again in an open area near, but not within the auxiliary mining base.
 the-mining-shuttle-must-not-land-within = The mining shuttle must not land within the mining base itself.
 mining-shuttle-calibration-successful-sh = Mining shuttle calibration successful! Shuttle interface available at base console.
+auxiliary-base-management-console = auxiliary base management console
+allows-a-deployable-expedition-base-to-b = Allows a deployable expedition base to be dropped from the station to a designated mining location. It can also interface with the mining shuttle at the landing site if a mobile beacon is also deployed.
+landing-zone = Landing Zone ({ $a1 }, { $a2 })
+auxiliary-base-landing-site = auxiliary base landing site

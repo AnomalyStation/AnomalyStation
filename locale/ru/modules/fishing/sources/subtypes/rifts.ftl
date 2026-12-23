@@ -5,7 +5,7 @@ tendrils-lash-out-from-and-greedily-drag = Щупальца вырываются
 # machine draft
 a-is-snatched-up-from-beneath-the = { CAPITALIZE(CASE($a1, "nom")) } выхвачен из-под мистических глубин { CASE($a2, "gen") }!
 # machine draft
-reels-in-catching-a-glimpse-into-the = { CAPITALIZE(CASE($a1, "nom")) } вытягивает { CASE($a2, "acc") } { CASE($a3, "acc") }, мельком заглянув в мир за гранью!
+reels-in-catching-a-glimpse-into-the = { CAPITALIZE(CASE($a1, "nom")) } вытягивает { CASE($a3, "acc") }, мельком заглянув в мир за гранью!
 # machine draft
 you-catch-a-glimpse-into-the-workings = Вы ловите... проблеск работы самого Мансуса!
 # machine draft

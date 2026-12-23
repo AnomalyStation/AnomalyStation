@@ -7,11 +7,11 @@ you-smell-a-burnt-smell-coming-from = Вы чувствуете, как { $a1 } 
 # BandaStation: code/datums/components/bakeable.dm
 you-smell-a-burnt-smell = Вы чувствуете запах горелого...
 # machine draft
-can-be-into-some = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } в { CASE($a3, "acc") }.
+can-be-into-some = { CAPITALIZE(CASE($a1, "acc")) } можно <b>запечь</b> и получить { CASE($a3, "acc") }.
 # BandaStation: code/datums/components/bakeable.dm
 baked = запекается
 # machine draft
-can-be-into = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } в { CASE($a3, "acc") }.
+can-be-into = { CAPITALIZE(CASE($a1, "acc")) } можно <b>запечь</b> и получить { CASE($a3, "acc") }.
 # BandaStation: code/datums/components/bakeable.dm
 probably-needs-to-be-baked-a-bit = Наверное, { CASE($a1, "acc") } нужно выпекать немного дольше!
 # BandaStation: code/datums/components/bakeable.dm

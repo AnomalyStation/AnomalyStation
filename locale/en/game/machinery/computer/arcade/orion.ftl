@@ -19,3 +19,5 @@ this-is-ship-id-to-orion-port = This is ship ID #{ $a1 } to Orion Port Authority
 uh-port-having-some-issues-with-our = Uh, Port? Having some issues with our reactor, could you check it out? Over.
 oh-god-code-eight-code-eight-its = Oh, God! Code Eight! CODE EIGHT! IT'S GONNA BL-
 explodes = { $a1 } explodes!
+the-orion-trail = The Orion Trail
+learn-how-our-ancestors-got-to-orion-2 = Learn how our ancestors got to Orion, and have fun in the process!

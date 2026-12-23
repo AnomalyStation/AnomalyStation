@@ -28,3 +28,5 @@ currently-occupied-rooms = Currently Occupied Rooms:
 no-currenty-occupied-rooms = No currenty occupied rooms.
 vacated-rooms = Vacated Rooms:
 no-vacated-rooms = No vacated rooms.
+hilberts-hotel-room = Hilbert's Hotel Room { $a1 }
+room-storage = Room { $a1 } Storage

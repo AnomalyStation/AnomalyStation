@@ -1,5 +1,8 @@
 # machine draft
-no-longer-wearing-that-id-card = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } больше не носит эту ID-карту.
+no-longer-wearing-that-id-card = { CAPITALIZE(WORD($a1)) } больше не нос{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } эту ID-карту.
 # machine draft
 you-dont-have-that-good-of-a = У вас не такая хорошая память. Осмотрите { CASE($a1, "acc") } ещё раз.
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
@@ -9,17 +12,34 @@ you-cant-make-out-that-id-from = Вы не можете разобрать ID-к
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 this-is-s-id-card = Это <em>ID-карта { CASE($a1, "gen") }</em>.
 # machine draft
-name = &bull; Имя: { $a1 }
+name = &bull; Имя: { $a1 ->
+        [Unknown] неизвестно
+       *[other] { $a1 }
+    }
 # machine draft
-job = &bull; Должность: { $a1 }
+job = &bull; Должность: { $a1 ->
+        [Unassigned] не назначена
+       *[other] { $a1 }
+    }
 # machine draft
-age = &bull; Возраст: { $a1 }
+age = &bull; Возраст: { $a1 ->
+        [Unknown] неизвестно
+       *[other] { $a1 }
+    }
 # machine draft
-gender = &bull; Пол: { $a1 }
+gender = &bull; Пол: { $a1 ->
+        [Unknown] неизвестно
+        [male] мужской
+        [female] женский
+       *[other] { $a1 }
+    }
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 blood-type = &bull; Тип крови: { $a1 }
 # machine draft
-species = &bull; Вид: { $a1 }
+species = &bull; Вид: { $a1 ->
+        [Unknown] неизвестен
+       *[other] { $a1 }
+    }
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 its-too-late-to-use-this-now = Уже поздно использовать это!
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
@@ -75,7 +95,10 @@ criminal-status = {"\u000A"}<b>Криминальный статус:</b> { $a1 
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 citations = {"\u000A"}<b>Штрафы:</b> { $a1 }
 # machine draft
-note = {"\u000A"}<b>Примечание:</b> { $a1 }
+note = {"\u000A"}<b>Примечание:</b> { $a1 ->
+        [None] нет
+       *[other] { $a1 }
+    }
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 rapsheet-incidents = {"\u000A"}<b>Уголовное дело:</b> { $a1 } инцидентов
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
@@ -100,10 +123,15 @@ successfully-added-a-crime = Преступление успешно добав�
 security-note = Примечание для охраны
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 security-records = Записи охраны
-# BandaStation: code/modules/mob/living/carbon/human/human.dm
-no-exposed-skin-on = нет оголённой плоти на { $a1 }!
 # machine draft
-dead = { $a1 } { $a2 } мёртв!
+no-exposed-skin-on = нет открытой кожи на { CASE($a1, "pre") }!
+# machine draft
+dead = { CAPITALIZE(WORD($a1)) } мёртв{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[other] {""}
+    }!
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 remove-mask-first = снимите { GENDER($a1) ->
        *[male] его
@@ -121,17 +149,20 @@ performs-cpr-on = { CAPITALIZE(CASE($a1, "nom")) } проводит СЛР { CAS
 you-perform-cpr-on = Вы проводите СЛР { CASE($a1, "dat") }.
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 still-isnt-up-you-try-harder = { CAPITALIZE(CASE($a1, "nom")) } всё ещё лежит! Вы стараетесь усерднее!
-# BandaStation: code/modules/mob/living/carbon/human/human.dm
-you-cant-fireman-carry-while-standing = Вы не можете поднять { CASE($a1, "acc") } на плечи, пока { GENDER($a1) ->
-       *[male] он
+# machine draft
+you-cant-fireman-carry-while-standing = Вы не можете взвалить { CASE($a1, "acc") } на плечи, пока { GENDER($a1) ->
         [female] она
         [neuter] оно
         [plural] они
-    } сопротивляется!
-# BandaStation: code/modules/mob/living/carbon/human/human.dm
-starts-lifting-onto-back = { CAPITALIZE(CASE($a1, "nom")) } начинает{ $a2 } поднимать { CASE($a3, "acc") } на свои плечи...
-# BandaStation: code/modules/mob/living/carbon/human/human.dm
-you-start-to-lift-onto-your-back = Вы{ $a1 } начинаете поднимать { CASE($a2, "acc") } на свои плечи...
+       *[other] он
+    } сто{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } на ногах!
+# machine draft
+starts-lifting-onto-back = { CAPITALIZE(CASE($a1, "nom")) } начинает взваливать { CASE($a3, "acc") } себе на спину...
+# machine draft
+you-start-to-lift-onto-your-back = Вы начинаете взваливать { CASE($a2, "acc") } себе на спину...
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 fails-to-fireman-carry = { CAPITALIZE(CASE($a1, "dat")) } не удается поднять { CASE($a2, "acc") } на плечи!
 # BandaStation: code/modules/mob/living/carbon/human/human.dm

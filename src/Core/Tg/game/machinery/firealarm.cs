@@ -110,7 +110,7 @@ public partial class obj_machinery_firealarm : obj_machinery
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[] [] []", get_area_name(my_area), Dm.initial(this, (atom p) => p.name), id_tag);
+        name = I18n.Kept(Tx.text, get_area_name(my_area), Dm.initial(this, (atom p) => p.name), id_tag);
         return dot;
     }
 

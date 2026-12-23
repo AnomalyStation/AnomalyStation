@@ -22,7 +22,10 @@ has-done-action-new-vote-started-it = <span class='deadsay italics bold'>{ CAPIT
         [many] секунд
     }.</span>
 # machine draft
-currently-under-deadchat-control-using-t = { CAPITALIZE(CASE($a1, "nom")) } сейчас управляется мёртвым чатом по набору правил { $a2 }!
+currently-under-deadchat-control-using-t = { CAPITALIZE(WORD($a1)) } сейчас управляется мёртвым чатом по правилам «{ $a2 ->
+        [democracy] демократия
+       *[anarchy] анархия
+    }»!
 # machine draft
 your-deadchat-control-inputs-are-still-o = Ваше управление из чата мёртвых ещё перезаряжается: { $a1 } сек.
 # machine draft

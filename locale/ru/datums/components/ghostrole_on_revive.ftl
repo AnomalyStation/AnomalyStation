@@ -5,7 +5,7 @@ recovered-crew = Спасённый экипаж
 # machine draft
 get-a-job-and-get-back-to = Найди работу и возвращайся к работе!
 # machine draft
-another-soul-may-take-place-if-put = Другая душа может занять место { CASE($a1, "gen") }, если её поместить в тело...
+another-soul-may-take-place-if-put = Другая душа может занять { WORD($a1) } место, если поместить её в тело...
 # machine draft
 would-you-like-to-play-as = Хотите играть за { CASE($a1, "acc") }?
 # machine draft

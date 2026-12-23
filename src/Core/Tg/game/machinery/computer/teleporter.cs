@@ -31,8 +31,8 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
     // (types-converter.md 3.2, mode Hand), so the constructor the generator wrote is here.
     public obj_machinery_computer_teleporter()
     {
-        name = "teleporter control console";
-        desc = "Used to control a linked teleportation Hub and Station.";
+        name = I18n.T(Tx.teleporter_control_console);
+        desc = I18n.T(Tx.used_to_control_a_linked_teleportation_h);
         icon_state = "computer";
         icon_screen = "teleport";
         icon_keyboard = "teleport_key";

@@ -19,3 +19,5 @@ you-feel-healthy-like-if-your-body = You feel healthy, like if your body is litt
 you-dont-feel-any-healthier = You don't feel any healthier.
 you-feel-fast = You feel fast!
 you-slow-down = You slow down.
+grace = { $a1 } Grace
+grace-hungers-and-you-must-feed = { $a1 } Grace hungers, and you must feed { $a2 }.

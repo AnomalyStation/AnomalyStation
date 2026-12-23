@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_beekeeping_honeycomb;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_food_honeycomb : obj_item_food
         datum_reagent R = ispath(reagent, typeof(datum_reagent)) && reagent as Type != typeof(datum_reagent) ? Dm.initial((Type)reagent, (datum_reagent p) => p) : null;
         if (R != null)
         {
-            name = Dm.text("honeycomb ([])", R.name);
+            name = I18n.Kept(Tx.honeycomb, R.name);
             honey_color = R.color as string;
             await ((datum_reagents)reagents).add_reagent(R.type, 5);
         }

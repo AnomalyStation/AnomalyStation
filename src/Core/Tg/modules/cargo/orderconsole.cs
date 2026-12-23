@@ -456,7 +456,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                     if (Dm.truthy(length(SSshuttle.shopping_list)))
                     {
                         var requisition_paper = Dm.@new<obj_item_paper_requisition>(get_turf(this));
-                        requisition_paper.name = I18n.T(Tx.requisition_form_pt, server_timestamp(ic_time: TRUE), round_timestamp());
+                        requisition_paper.name = I18n.Kept(Tx.requisition_form_pt, server_timestamp(ic_time: TRUE), round_timestamp());
                         string requisition_text = I18n.T(Tx.supply_requisition, station_name());
                         requisition_text += "<hr/>";
                         requisition_text += I18n.T(Tx.time_of_order, UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(ic_time: TRUE)), I18n.T(Tx.shift_time, round_timestamp())));

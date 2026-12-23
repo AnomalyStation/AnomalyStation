@@ -1,7 +1,7 @@
 # machine draft
 its-current-color-and-layer-are-and = Его текущие цвет и слой: { $a1 } и { $a2 }. Используйте в руке, чтобы изменить.
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>гаечным ключом</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft
@@ -15,6 +15,6 @@ wrench-duct = Открутить трубу
 # machine draft
 pick-duct = Выбрать трубу
 # machine draft
-place-on-ground-to-create-duct = Положите на землю и { $a1 }, чтобы создать трубу.
+place-on-ground-to-create-duct = Положите на пол и примените { $a1 }, чтобы создать трубу.
 # machine draft
 wrench = гаечный ключ

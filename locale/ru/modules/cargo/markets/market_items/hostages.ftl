@@ -3,7 +3,10 @@ weve-recently-acquired-a-fine-from-a = Недавно мы приобрели о
 # machine draft
 for-a-limited-time-were-offering-this = Только на ограниченное время мы предлагаем вам купить (выкупить) { CASE($a1, "acc") }.
 # machine draft
-may-be-delivered-handcuffed-for-safety-o = { CAPITALIZE(CASE($a1, "nom")) } может быть доставлен в наручниках, разумеется, для безопасности.
+may-be-delivered-handcuffed-for-safety-o = { WORD($a1) } { GENDER($a1) ->
+        [plural] могут быть доставлены
+       *[other] может быть доставлен
+    } в наручниках, разумеется, для безопасности.
 # machine draft
 a-appears = { CAPITALIZE(CASE($a1, "nom")) } появляется { $a2 }!
 # BandaStation: code/__DEFINES/inventory.dm

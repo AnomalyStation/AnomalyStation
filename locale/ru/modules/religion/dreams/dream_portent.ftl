@@ -41,7 +41,12 @@ the-moon-crosses-the-horizon-bringing-fo = луна пересекает гор�
 # machine draft
 a-mysterious-figure-appears-cloaked-in-s = появляется таинственная фигура, окутанная тенью
 # machine draft
-they-depart-leaving-you-with-a-sense = они уходят, оставляя у вас чувство { CASE($a1, "gen") }
+they-depart-leaving-you-with-a-sense = они уходят, оставляя у вас чувство { $a1 ->
+        [wonder] изумления
+        [dread] ужаса
+        [curiosity] любопытства
+       *[foreboding] дурного предчувствия
+    }
 # machine draft
 wonder = чудо
 # machine draft
@@ -55,7 +60,12 @@ an-incomprehensible-entity-envelops-you = непостижимая сущнос�
 # machine draft
 the-entity-releases-you-leaving-you-with = сущность отпускает вас, оставляя вас с чувством благоговения и страха
 # machine draft
-an-old-approaches-you-offering-cryptic-a = старый { CAPITALIZE(CASE($a1, "nom")) } подходит к вам, предлагая загадочный совет
+an-old-approaches-you-offering-cryptic-a = { $a1 ->
+        [man] старик
+        [woman] старуха
+        [prophet] старый пророк
+       *[oracle] старый оракул
+    } подходит к вам, предлагая загадочный совет
 # BandaStation: code/modules/language/beachbum.dm
 man = чувак
 # machine draft
@@ -131,7 +141,10 @@ the-doors-of-the-mansus-loom-ahead = перед вами вырисовываю�
 # machine draft
 intricately-decorated-but-cracked-broken = затейливо украшено, но треснуто, сломано и запечатано
 # machine draft
-a-great-locked-away-for-good = великий { $a1 } заперт навсегда
+a-great-locked-away-for-good = { $a1 ->
+        [force] великая сила, навеки заточённая
+       *[evil] великое зло, навеки заточённое
+    }
 # machine draft
 force = сила
 # machine draft
@@ -275,7 +288,11 @@ the-reflection-is-warped-and-distorted = отражение искажено и 
 # machine draft
 but-unquestionably-you = но несомненно вы
 # machine draft
-you-feel-a-ghostly = вы чувствуете призрачный { CASE($a1, "acc") }
+you-feel-a-ghostly = вы чувствуете { $a1 ->
+        [presence] призрачное присутствие
+        [entity] призрачную сущность
+       *[figure] призрачную фигуру
+    }
 # machine draft
 presence = присутствие
 # machine draft
@@ -423,7 +440,11 @@ a-lone-figure-in-the-distance = одинокая фигура вдали
 # machine draft
 shrouded-in-mystery = окутано тайной
 # machine draft
-a-stalking-through-the-shadows = { $a1 } крадётся сквозь тени
+a-stalking-through-the-shadows = { $a1 ->
+        [beast] зверь
+        [monster] чудовище
+       *[animal] животное
+    } крадётся сквозь тени
 # machine draft
 beast = зверь
 # machine draft
@@ -433,7 +454,11 @@ animal = животного
 # machine draft
 its-intentions-unknown = его намерения неизвестны
 # machine draft
-a-rolling-in = { CAPITALIZE(CASE($a1, "nom")) } закатывается
+a-rolling-in = { $a1 ->
+        [fog] наползает туман
+        [haze] наползает дымка
+       *[cloud] наплывает облако
+    }
 # machine draft
 fog = туман
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_temporary_visuals_miscellaneous;
 
 namespace Anomaly.Core.Tg;
 
@@ -219,9 +220,9 @@ public partial class obj_effect_constructing_effect : obj_effect
         object dot = base.update_name(updates);
 
         if (status == RCD_DECONSTRUCT)
-            name = "deconstruction effect";
+            name = I18n.T(Tx.deconstruction_effect);
         else
-            name = "construction effect";
+            name = I18n.T(Tx.construction_effect);
         return dot;
     }
 

@@ -3,9 +3,9 @@ awakens-suddenly-overloading-your-sensor = { CAPITALIZE(CASE($a1, "nom")) } вн
 # BandaStation: code/modules/antagonists/changeling/powers/defib_grasp.dm
 one-of = одну из рук
 # machine draft
-the-power-of-course-through-us-reviving = Сила { CASE($a1, "gen") } пронзает нас, пробуждая из стазиса! С этой новой энергией мы отрываем { $a2 }руки { CASE($a3, "gen") }!
+the-power-of-course-through-us-reviving = Сила { CASE($a1, "gen") } пронзает нас, пробуждая из стазиса! С этой новой энергией мы расправляемся с руками { CASE($a3, "gen") }!
 # machine draft
-awakens-suddenly-snapping-your-arms-off = { CAPITALIZE(CASE($a1, "nom")) } внезапно просыпается, отрывая { $a2 }ваши руки!
+awakens-suddenly-snapping-your-arms-off = { CAPITALIZE(CASE($a1, "nom")) } внезапно просыпается и расправляется с вашими руками!
 # BandaStation: code/modules/antagonists/changeling/powers/defib_grasp.dm
 awakens-suddenly = { CAPITALIZE(CASE($a1, "nom")) } внезапно просыпается!
 # BandaStation: code/modules/antagonists/changeling/powers/defib_grasp.dm

@@ -28,8 +28,8 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
     // block is hand-written (types-converter.md 3.2, mode Hand), so the constructor and dm_init_vars the generator wrote are here.
     public obj_machinery_computer_prisoner_gulag_teleporter_computer()
     {
-        name = "labor camp teleporter console";
-        desc = "Used to send criminals to the Labor Camp.";
+        name = I18n.T(Tx.labor_camp_teleporter_console);
+        desc = I18n.T(Tx.used_to_send_criminals_to_the_labor);
         icon_screen = "explosive";
         icon_keyboard = "security_key";
         circuit = typeof(obj_item_circuitboard_computer_gulag_teleporter_console);

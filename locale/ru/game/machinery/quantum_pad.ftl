@@ -1,5 +1,8 @@
 # machine draft
-it-is-linked-to-another-pad = Эта площадка { $a1 } связана с другой.
+it-is-linked-to-another-pad = Эта площадка { $a1 ->
+        [currently] сейчас
+       *[not] не
+    } связана с другой.
 # machine draft
 the-panel-is-screwed-in-obstructing-the = Панель <i>прикручена</i>, закрывая соединительное устройство.
 # BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm

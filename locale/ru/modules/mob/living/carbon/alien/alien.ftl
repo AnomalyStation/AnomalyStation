@@ -13,3 +13,11 @@ you-hear-thrashing = Вы слышите мечение.
 begins-to-twist-and-contort = { CAPITALIZE(CASE($a1, "nom")) } начинает извиваться и изменяться!
 # BandaStation: code/modules/mob/living/carbon/alien/alien.dm
 you-begin-to-evolve = Вы начинаете эволюционировать!
+# BandaStation: modular_bandastation/translations/public/ru_names/alien.toml
+alien = чужой
+    .gen = чужого
+    .dat = чужому
+    .acc = чужого
+    .ins = чужим
+    .pre = чужом
+    .gender = female

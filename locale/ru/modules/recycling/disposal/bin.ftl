@@ -1,5 +1,8 @@
 # machine draft
-you-the-screws-around-the-power-connecti = Вы { $a1 } винты вокруг силового разъёма.
+you-the-screws-around-the-power-connecti = Вы { $a1 ->
+        [remove] выкручиваете
+       *[attach] закручиваете
+    } винты вокруг силового разъёма.
 # machine draft
 you-start-slicing-the-floorweld-off = Вы начинаете срезать сварку пола с { CASE($a1, "gen") }...
 # machine draft

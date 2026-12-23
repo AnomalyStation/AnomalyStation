@@ -7,3 +7,4 @@ you-cant-improve-any-further = You can't improve { $a1 } any further!
 doesnt-have-any-availible-armor-slots = { $a1 } doesn't have any availible armor slots!
 cannot-be-used-for-armoring-while-theres = { $a1 } cannot be used for armoring while there's something inside!
 you-strengthen-improving-its-resistance = You strengthen { $a1 }, improving its resistance against attacks.
+text = { $a1 } { $a2 }

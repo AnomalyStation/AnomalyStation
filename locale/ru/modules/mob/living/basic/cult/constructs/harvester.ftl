@@ -16,3 +16,7 @@ suddenly-crumbles-to-dust = { CAPITALIZE(CASE($a1, "nom")) } внезапно р
 your-body-wilts-and-withers-as-it = Ваше тело чахнет и увядает, приближаясь к ауре { CASE($a1, "gen") }.
 # machine draft
 eldritch-energies-emanate-from-your-body = От вашего тела исходят потусторонние энергии.
+# machine draft
+none-can-hide-from-narsie-activate-to = Никому не укрыться от Нар'Си: активируйте, чтобы выследить выжившего, пытающегося бежать от алой жатвы!
+# machine draft
+activate-to-track-narsie = Активируйте, чтобы выследить Нар'Си!

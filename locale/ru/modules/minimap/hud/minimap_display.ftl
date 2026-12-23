@@ -1,7 +1,7 @@
 # machine draft
 cleared-all-minimap-drawings = Все рисунки на миникарте стёрты.
 # machine draft
-cleared-all-annotations-on-z-level = Все пометки ({ $a1 }) на уровне { $a2 } стёрты.
+cleared-all-annotations-on-z-level = Все метки на уровне { $a2 } стёрты.
 # machine draft
 what-would-you-like-the-label-at = Что написать на метке в точке { $a1 }?
 # machine draft

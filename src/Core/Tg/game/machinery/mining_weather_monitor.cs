@@ -152,7 +152,7 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         if (core == null)
             name = Dm.initial(this, (obj_machinery_power_weather_tower p) => p.name);
         else
-            name = Dm.text("anomalous []", Dm.initial(this, (obj_machinery_power_weather_tower p) => p.name));
+            name = I18n.Kept(Tx.anomalous, Dm.initial(this, (obj_machinery_power_weather_tower p) => p.name));
         return dot;
     }
 

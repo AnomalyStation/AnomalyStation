@@ -792,10 +792,10 @@ public partial class datum_wound : datum
         if (Dm.truthy(Dm.bitand(wound_flags, ACCEPTS_GAUZE)) && current_gauze != null)
         {
             object sling_condition = get_gauze_condition();
-            desc = I18n.T(Tx.is_fastened_in_a_sling_of, victim.p_Their(), limb.plaintext_zone, sling_condition, current_gauze.name);
+            desc = I18n.Kept(Tx.is_fastened_in_a_sling_of, victim.p_Their(), limb.plaintext_zone, sling_condition, current_gauze.name);
         }
         else
-            desc = I18n.T(Tx.text_3, victim.p_Their(), limb.plaintext_zone, examine_desc);
+            desc = I18n.Kept(Tx.text_3, victim.p_Their(), limb.plaintext_zone, examine_desc);
 
         desc = Dm.text("[]", modify_desc_before_span(desc, user));
 

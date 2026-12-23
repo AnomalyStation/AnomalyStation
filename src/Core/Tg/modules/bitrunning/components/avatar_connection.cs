@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_components_avatar_connection;
 
 namespace Anomaly.Core.Tg;
 
@@ -254,8 +255,8 @@ public partial class datum_component_avatar_connection : datum_component
             ALERT_BITRUNNER_CROWBAR,
             typeof(atom_movable_screen_alert_bitrunning),
             new_master: intruder) as atom_movable_screen_alert_bitrunning;
-        alert.name = "Netpod Breached";
-        alert.desc = "Someone is prying open the netpod. Find an exit.";
+        alert.name = I18n.T(Tx.netpod_breached);
+        alert.desc = I18n.T(Tx.someone_is_prying_open_the_netpod_find);
     }
 
     /// Triggers when the netpod is taking damage and is under 50%
@@ -268,8 +269,8 @@ public partial class datum_component_avatar_connection : datum_component
             ALERT_BITRUNNER_INTEGRITY,
             typeof(atom_movable_screen_alert_bitrunning),
             new_master: source as atom) as atom_movable_screen_alert_bitrunning;
-        alert.name = "Integrity Compromised";
-        alert.desc = "The netpod is damaged. Find an exit.";
+        alert.name = I18n.T(Tx.integrity_compromised);
+        alert.desc = I18n.T(Tx.the_netpod_is_damaged_find_an_exit);
     }
 
     //if your bitrunning avatar somehow manages to acquire and consume a red pill, they will be ejected from the Matrix
@@ -308,8 +309,8 @@ public partial class datum_component_avatar_connection : datum_component
             ALERT_BITRUNNER_SHUTDOWN,
             typeof(atom_movable_screen_alert_bitrunning),
             new_master: hackerman) as atom_movable_screen_alert_bitrunning;
-        alert.name = "Domain Rebooting";
-        alert.desc = "The domain is rebooting. Find an exit.";
+        alert.name = I18n.T(Tx.domain_rebooting);
+        alert.desc = I18n.T(Tx.the_domain_is_rebooting_find_an_exit);
     }
 
     /// Triggers whenever an antag steps onto an exit turf and the server is emagged
@@ -323,8 +324,8 @@ public partial class datum_component_avatar_connection : datum_component
             ALERT_BITRUNNER_BREACH,
             typeof(atom_movable_screen_alert_bitrunning),
             new_master: source as atom) as atom_movable_screen_alert_bitrunning;
-        alert.name = "Security Breach";
-        alert.desc = "A hostile entity is breaching the safehouse. Find an exit.";
+        alert.name = I18n.T(Tx.security_breach);
+        alert.desc = I18n.T(Tx.a_hostile_entity_is_breaching_the_safeho);
     }
 
     /// Server has spawned a ghost role threat
@@ -337,8 +338,8 @@ public partial class datum_component_avatar_connection : datum_component
             ALERT_BITRUNNER_THREAT,
             typeof(atom_movable_screen_alert_bitrunning),
             new_master: source as atom) as atom_movable_screen_alert_bitrunning;
-        alert.name = "Threat Detected";
-        alert.desc = "Data stream abnormalities present.";
+        alert.name = I18n.T(Tx.threat_detected);
+        alert.desc = I18n.T(Tx.data_stream_abnormalities_present);
     }
 
     /// Returns the mind to the old body

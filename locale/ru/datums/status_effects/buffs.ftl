@@ -45,3 +45,37 @@ you-feel-healthy-like-if-your-body = Вы чувствуете себя здор
 you-feel-fast = Вы ощущаете прилив скорости!
 # machine draft
 you-slow-down = Вы замедляетесь.
+# machine draft
+grace = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милость
+    .gen = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .dat = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .acc = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милость
+    .ins = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милостью
+    .pre = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .gender = female
+# machine draft
+grace-hungers-and-you-must-feed = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милость голодает, и вы должны накормить { $a2 ->
+        [Her] Её
+       *[Him] Его
+    }.

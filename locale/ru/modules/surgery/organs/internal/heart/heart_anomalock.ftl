@@ -25,7 +25,7 @@ yeah-press-a-metal-disk-to-the = Посмотрим, что выйдет, есл
 # BandaStation: code/modules/surgery/organs/internal/heart/heart_anomalock.dm
 an-electrical-arc-strikes-your-stethosco = Электрическая дуга попадает в ваш стетоскоп и проникает в вас!
 # machine draft
-heart-produces = Сердце { CASE($a1, "gen") } производит { CASE($a2, "acc") }.
+heart-produces = { CAPITALIZE(WORD($a1)) } сердце издаёт звук: { $a2 }.
 # BandaStation: code/modules/surgery/organs/internal/heart/heart_anomalock.dm
 you-feel-a-burst-of-energy-its = Вы чувствуете прилив сил! Со щитом или на щите!
 # BandaStation: code/modules/surgery/organs/internal/heart/heart_anomalock.dm

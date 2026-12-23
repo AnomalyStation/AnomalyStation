@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_clusterbuster;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class obj_item_grenade_clusterbuster_segment : obj_item_grenade_c
 
         if (@base != null)
         {
-            name = Dm.text("[] segment", @base.name);
+            name = I18n.Kept(Tx.segment, @base.name);
             base_state = Dm.text("[]_segment", @base.base_state);
             icon_state = base_state;
             payload_spawner = @base.payload_spawner;

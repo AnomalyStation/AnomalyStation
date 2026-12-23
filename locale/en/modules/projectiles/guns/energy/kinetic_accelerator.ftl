@@ -11,3 +11,4 @@ the-modkit-youre-trying-to-install-would = The modkit you're trying to install w
 you-dont-have-room-remaining-needed-to = You don't have room(<b>{ $a1 }%</b> remaining, { $a2 }% needed) to install this modkit. Use a crowbar or right click with an empty hand to remove existing modkits.
 you-install-the-modkit = You install the modkit.
 choose-color = Choose Color
+weakened = weakened { $a1 }

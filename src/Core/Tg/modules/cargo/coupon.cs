@@ -83,8 +83,8 @@ public partial class obj_item_coupon : obj_item
     // tg: code/modules/cargo/coupon.dm:49
     public obj_item_coupon()
     {
-        name = "coupon";
-        desc = "It doesn't matter if you didn't want it before, what matters now is that you've got a coupon for it!";
+        name = I18n.T(Tx.coupon);
+        desc = I18n.T(Tx.it_doesnt_matter_if_you_didnt_want);
         icon_state = "data_1";
         icon = Dm.resource("icons/obj/card.dmi");
         item_flags = NOBLUDGEON;
@@ -142,7 +142,7 @@ public partial class obj_item_coupon : obj_item
     // tg: code/modules/cargo/coupon.dm:91
     public override object update_name(float? updates = null)
     {
-        name = I18n.T(Tx.coupon_off, round(Dm.num(discount_pct_off) * 100), Dm.initial(discounted_pack, (datum_supply_pack p) => p.name));
+        name = I18n.Kept(Tx.coupon_off, round(Dm.num(discount_pct_off) * 100), Dm.initial(discounted_pack, (datum_supply_pack p) => p.name));
         return base.update_name(updates);
     }
 

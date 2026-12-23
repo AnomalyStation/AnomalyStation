@@ -83,3 +83,6 @@ you-shove-into = You shove { $a1 } into { $a2 }!
 not-yours-to-rename = not yours to rename!
 stabs-with-precision-s-electronics-with = { $a1 } stabs with precision { $a2 }'s electronics with { $a3 }!
 you-stab-with-precision-s-electronics-wi = You stab with precision { $a1 }'s electronics with { $a2 }!
+s-locker = { $a1 }'s locker
+it-has-been-id-locked-to = { $a1 } It has been ID locked to { $a2 }.
+it-has-been-access-locked-to-s = { $a1 } It has been access locked to { $a2 }s.

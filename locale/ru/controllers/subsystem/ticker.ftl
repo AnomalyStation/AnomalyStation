@@ -18,3 +18,9 @@ central-command-personnel-update = Обновление по персоналу 
 welcome-to = <b>Добро пожаловать на { $a1 }!</b>
 # machine draft
 welcome-to-enjoy-your-stay = Добро пожаловать на { $a1 }, приятного пребывания!
+# machine draft
+the = <b>{ $a1 }</b> ({ $a2 }), { $a3 } ({ $a4 }){"\u000A"}
+# machine draft
+ghosted = Ушёл в призраки
+# machine draft
+suicide = Самоубийство

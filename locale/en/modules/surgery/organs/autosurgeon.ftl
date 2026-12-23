@@ -13,3 +13,5 @@ you-press-a-button-on-as-it-2 = You press a button on { $a1 } as it plunges into
 insertion-failed = insertion failed!
 theres-no-implant-in-for-you-to = There's no implant in { $a1 } for you to remove!
 you-remove-the-from = You remove the { $a1 } from { $a2 }.
+text = { $a1 } ({ $a2 })
+looks-like-its-been-used-up = { $a1 } Looks like it's been used up.

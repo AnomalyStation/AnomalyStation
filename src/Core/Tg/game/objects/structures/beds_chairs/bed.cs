@@ -426,8 +426,8 @@ public partial class obj_structure_bed_dogbed : obj_structure_bed
             return FALSE; //Failed
 
         owned = TRUE;
-        name = I18n.T(Tx.s_bed, furball);
-        desc = I18n.T(Tx.s_bed_looks_comfy, furball);
+        name = I18n.Kept(Tx.s_bed, furball);
+        desc = I18n.Kept(Tx.s_bed_looks_comfy, furball);
         return TRUE; // Let any callers know that this bed is ours now
     }
 

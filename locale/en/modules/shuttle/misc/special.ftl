@@ -11,3 +11,5 @@ try-pulling-a-valid-id-space-cash = Try pulling a valid ID, space cash, holochip
 welcome-to-first-class = Welcome to first class, { $a1 }!{ $a2 }
 here-is-your-change = {" "}Here is your change.
 received-you-need-more = { $a1 } { $a2 } received. You need { $a3 } { $a4 } more.
+oh-no-not-again = Oh no, not again.
+inert = inert { $a1 }

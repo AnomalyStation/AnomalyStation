@@ -43,3 +43,5 @@ cuts-apart = { $a1 } cuts apart { $a2 }!
 you-cut-into-metal = You cut { $a1 } into metal.
 circuit-installed = circuit installed
 refuses-to-budge = refuses to budge!
+this-one-looks-a-bit-sus = { $a1 } This one looks a bit sus...
+text = { $a1 } { $a2 } { $a3 }

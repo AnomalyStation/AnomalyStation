@@ -11,7 +11,11 @@ computer = компьютер
 # BandaStation: code/game/machinery/_machinery.dm
 machine = машина
 # machine draft
-connected-to = подключено к { CASE($a1, "dat") }
+connected-to = подключено к { $a1 ->
+        [computer] компьютеру
+        [machine] машине
+       *[port] порту
+    }
 # machine draft
 detached-too-far-away = отсоединено, слишком далеко
 # machine draft

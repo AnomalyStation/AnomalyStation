@@ -7,10 +7,10 @@ it-is-waiting-on-other-buffers-to = Ожидает активации други
 # machine draft
 it-is-sending-reagents = Передаёт реагенты.
 # machine draft
-its-activation-threshold-can-be-changed = Порог его активации можно изменить с помощью { CASE($a1, "gen") }.
+its-activation-threshold-can-be-changed = Порог активации можно изменить <b>рукой</b>.
 # BandaStation: modular_bandastation/translations/public/ru_emotes.toml
 hand = рука
 # machine draft
-its-connections-can-be-changed-with-a = Его соединения можно изменить с помощью { CASE($a1, "gen") }.
+its-connections-can-be-changed-with-a = Соединения можно изменить, нужна { $a1 }.
 # machine draft
 screwdriver = отвёртка

@@ -55,6 +55,20 @@ public class ProtocolV125Tests
     }
 
     [Fact]
+    public void AHoverAnswerCarriesItsNamesRecord()
+    {
+        var record = new TextRecord(5, [new TextArg(TextArgKind.Raw, "Ann"), new TextArg(TextArgKind.Nested, "in", Nested: new TextRecord(6, []))]);
+        var hints = new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = 3, Name = "Ann's ID Card", HeldUse = "Use", NameRecord = record };
+        Assert.True(Codec.TryDecode(Codec.Encode(hints), out ContextHintsMessage back, out ProtocolError error), error.ToString());
+        Assert.Equal((hints.Name, hints.HeldUse, 5UL), (back.Name, back.HeldUse, back.NameRecord.Key));
+        Assert.Equal(record.Args.Select(a => (a.Kind, a.Text, a.Nested?.Key)), back.NameRecord.Args.Select(a => (a.Kind, a.Text, a.Nested?.Key)));
+
+        // the size the sender goes by is never under the real one
+        byte[] plain = Codec.Encode(new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = 3, Name = "Ann's ID Card", HeldUse = "Use" });
+        Assert.InRange(TextRecords.SizeOf(record), Codec.Encode(hints).Length - plain.Length, TextRecords.MaxNameRecordBytes);
+    }
+
+    [Fact]
     public void AKeysHashIsTheSameEverywhere()
     {
         // FNV-1a, 64 bits, over the id's UTF-16 units as two bytes each: pinned, since the server and the client must agree

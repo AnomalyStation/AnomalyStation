@@ -19,12 +19,7 @@ you-already-are-offering-battle-to-someo = Вы уже предлагаете к
 # machine draft
 you-offer-battle-to = Вы вызываете { CASE($a1, "acc") } на бой!
 # machine draft
-wants-to-battle-with-attack-them-with = <b>{ CAPITALIZE(CASE($a1, "nom")) } хочет сразиться с { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } { CASE($a3, "ins") }!</b> <i>Атакуйте их игрушечным мехом, чтобы начать бой.</i>
+wants-to-battle-with-attack-them-with = <b>{ CAPITALIZE(CASE($a1, "nom")) } хочет устроить бой, выставив { CASE($a3, "acc") }!</b> <i>Атакуйте их игрушечным мехом, чтобы начать бой.</i>
 # machine draft
 you-telekinetically-play-with = Вы телекинетически играете с { CASE($a1, "ins") }.
 # machine draft
@@ -136,13 +131,30 @@ i-went-easy-on-you = Я БЫЛ С ТОБОЙ МЯГОК.
 # machine draft
 of-course = КОНЕЧНО.
 # machine draft
-is-in-combat = { $a1 } { $a2 } в бою.
+is-in-combat = { $a1 ->
+        [his] Его { CASE($a2, "nom") }
+        [her] Её { CASE($a2, "nom") }
+        [its] Его { CASE($a2, "nom") }
+        [their] Их { CASE($a2, "nom") }
+       *[other] { CAPITALIZE($a1) } { CASE($a2, "nom") }
+    } в бою.
 # BandaStation: code/datums/wounds/bones.dm
 your = у вас
 # machine draft
 your-is-in-combat = Ваш { $a1 } в бою.
 # machine draft
-isnt-ready-for-battle = { $a1 } { $a2 } не готов к бою.
+isnt-ready-for-battle = { $a1 ->
+        [his] Его { CASE($a2, "nom") }
+        [her] Её { CASE($a2, "nom") }
+        [its] Его { CASE($a2, "nom") }
+        [their] Их { CASE($a2, "nom") }
+       *[other] { CAPITALIZE($a1) } { CASE($a2, "nom") }
+    } не готов{ GENDER($a2) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[male] {""}
+    } к бою.
 # machine draft
 your-isnt-ready-for-battle = Ваш { $a1 } не готов к бою.
 # machine draft

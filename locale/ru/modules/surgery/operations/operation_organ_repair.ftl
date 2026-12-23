@@ -53,7 +53,7 @@ blood = крови
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 you-screw-up-in-attaching-the-graft = Вы ошибаетесь при креплении шунта, и он отрывается, повреждая часть сердца!
 # machine draft
-screws-up-causing-to-spurt-out-of = { CAPITALIZE(CASE($a1, "nom")) } ошибается, и { CAPITALIZE(CASE($a2, "nom")) } обильно бьёт фонтаном из груди { CASE($a3, "gen") }!
+screws-up-causing-to-spurt-out-of = { CAPITALIZE(CASE($a1, "nom")) } ошибается, и из груди { CASE($a3, "gen") } фонтаном бьёт { CASE($a2, "nom") }!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 your-chest-burns-you-feel-like-youre = Грудь горит; кажется, вы сходите с ума от боли!
 # BandaStation: code/modules/surgery/operations/operation_generic.dm

@@ -87,8 +87,8 @@ public partial class datum_component_glitch : datum_component
             ALERT_BITRUNNER_GLITCH,
             typeof(atom_movable_screen_alert_bitrunning),
             new_master: source as atom) as atom_movable_screen_alert_bitrunning;
-        alert.name = "Source Broken";
-        alert.desc = "Our byteforge has been broken.";
+        alert.name = I18n.T(Tx.source_broken);
+        alert.desc = I18n.T(Tx.our_byteforge_has_been_broken);
 
         if (!iscarbon(parent)) // Too powerful!
             return;

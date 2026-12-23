@@ -20,3 +20,5 @@ s-powerfist-lets-out-a-weak-hiss = { $a1 }'s powerfist lets out a weak hiss as {
 s-punch-strikes-with-force = { $a1 }'s punch strikes with force!
 s-powerfist-lets-out-a-loud-hiss = { $a1 }'s powerfist lets out a loud hiss as { $a2 } punch{ $a3 } { $a4 }!
 you-cry-out-in-pain-as-s = You cry out in pain as { $a1 }'s punch flings you backwards!
+power-fist = power-fist
+a-metal-gauntlet-with-a-piston-powered = A metal gauntlet with a piston-powered ram on top for that extra 'oomph' in your punch.

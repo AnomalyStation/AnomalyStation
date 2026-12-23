@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_decals_blood;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,7 +117,7 @@ public partial class datum_element_decal_blood : datum_element_decal
         if (blood_type != null)
             blood_descriptor = LOWER_TEXT(blood_type.get_blood_name()) as string;
 
-        @override[EXAMINE_POSITION_BEFORE] = Dm.text("[]-stained", blood_descriptor);
+        @override[EXAMINE_POSITION_BEFORE] = I18n.T(Tx.stained, blood_descriptor);
     }
 
     /// DEVIATION(DV1701): tg draws no blood on in-hand sprites; here the item's stain is laid over its in-hand sprite, cut to its shape

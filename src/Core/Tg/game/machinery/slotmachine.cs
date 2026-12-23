@@ -233,7 +233,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
                 name = (string)msg;
 
             playsound(this, Dm.resource("sound/machines/terminal/terminal_success.ogg"), 50, TRUE);
-            desc = I18n.T(Tx.owned_by_draws_directly_from_account, id_bank_account.account_holder, user.p_their());
+            desc = I18n.Kept(Tx.owned_by_draws_directly_from_account, id_bank_account.account_holder, user.p_their());
             house_bank_account = id_bank_account;
             to_chat(user, span_notice(I18n.T(Tx.you_link_the_slot_machine_to_s, id_bank_account.account_holder)));
             return ITEM_INTERACT_SUCCESS;
