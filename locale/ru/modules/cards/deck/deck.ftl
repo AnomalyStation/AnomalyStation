@@ -44,3 +44,5 @@ is-forced-to-play-52-card-pickup = { CAPITALIZE(CASE($a1, "nom")) } вынужд
     } играть в «52 карты подбирай»!
 # machine draft
 you-are-forced-to-play-52-card = Вы вынуждены играть в «52 карты подбирай».
+# machine draft
+is-slitting-wrists-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } режет себе запястья при помощи { CASE($a3, "gen") }! Похоже, удача отвернулась!

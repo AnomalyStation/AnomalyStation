@@ -10,3 +10,7 @@ plunging-clogged-vent = прочищаем засорённую вентиляц
 finished-plunging = прочистка завершена
 # machine draft
 plunger = вантуз
+# machine draft
+somethings-moving-around-in-it-but-its = Внутри что-то шевелится, но заваренное отверстие не выпускает это наружу.
+# machine draft
+somethings-trying-to-get-out-you-could = Что-то пытается выбраться наружу. Отправить это обратно поможет { $a1 }.

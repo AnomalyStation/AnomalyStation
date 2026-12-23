@@ -42,7 +42,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
     {
         var dot = (DmList)await base.examine(user, __extra);
         if (Dm.truthy(hijack_announce))
-            Dm.append(ref dot, span_danger("Security systems present on console. Any unauthorized tampering will result in an emergency announcement."));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.security_systems_present_on_console_any)));
         if (Dm.truthy(user?.mind?.get_hijack_speed()))
         {
             Dm.append(ref dot, span_danger(I18n.T(Tx.alt_click_on_this_to_attempt_to, (SSshuttle.emergency as obj_docking_port_mobile_emergency).hijack_status, HIJACK_COMPLETED)));

@@ -30,3 +30,15 @@ reemerges-from-the-link = { CAPITALIZE(CASE($a1, "nom")) } возвращает�
 a-has-been-created-in = { CAPITALIZE(CASE($a1, "nom")) } создан в { CASE($a2, "pre") }!
 # BandaStation: code/modules/antagonists/heretic/structures/mawed_crucible.dm
 its-at-stability = Стабильность: <b>{ $a1 }%</b>.
+# machine draft
+a-direct-link-to-another-dimension-full = Прямая связь с другим измерением, полным существ, не слишком радых вас видеть. { $a1 }
+# machine draft
+the-voices-of-the-damned-echo-relentless = Голоса проклятых неумолимо отдаются эхом в вашем разуме, отражаясь от стен вашей личности тем сильнее, чем больше вы сосредотачиваетесь на { CASE($a1, "pre") }. Голова раскалывается, лучше держаться подальше...
+# machine draft
+the-gateway-will-create-one-weak-proteon = Врата будут создавать по одной слабой конструкции-протеону каждые { $a1 } с, всего не более { $a2 }, и ими могут управлять духи мёртвых.
+# machine draft
+awakens-glowing-an-eerie-red-as-it = { CAPITALIZE(CASE($a1, "nom")) } пробуждается, зловеще светясь красным, выходя из оцепенения!
+# machine draft
+awoken = пробуждение!
+# machine draft
+completely-falls-apart-the-screams-of-th = { CAPITALIZE(CASE($a1, "nom")) } полностью разваливается, крики проклятых достигают лихорадочной высоты и медленно тают в пустоте.

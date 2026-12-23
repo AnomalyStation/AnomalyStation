@@ -21,3 +21,9 @@ transfer-successful = Перевод выполнен
 error-reconstruction-in-progress = ОШИБКА: идёт реконструкция.
 # machine draft
 error-unable-to-locate-artificial-intell = ОШИБКА: Не удаётся найти искусственный интеллект.
+# machine draft
+exe-installed-and-executed-successfully = { $a1 } ({ $a2 }.exe): установка и запуск выполнены успешно. Локальная копия удалена.
+# machine draft
+you-have-been-downloaded-to-a-mobile = Вы загружены на мобильное устройство хранения. Удалённого доступа по-прежнему нет.
+# machine draft
+exe-removed-from-host-terminal-and-store = { $a1 } ({ $a2 }.exe): удаление с главного терминала и сохранение в локальной памяти выполнены.

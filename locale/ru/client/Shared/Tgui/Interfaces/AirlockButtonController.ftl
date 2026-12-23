@@ -6,3 +6,9 @@ no-doors-detected = Двери не обнаружены
 interior-door = внутренняя дверь
 # machine draft
 exterior-door = внешняя дверь
+# machine draft
+close = Закрыть: { $a1 }
+# machine draft
+cycle-to = Переключить: { $a1 }
+# machine draft
+open = Открыть: { $a1 }

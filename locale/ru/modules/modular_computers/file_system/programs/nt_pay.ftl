@@ -18,3 +18,5 @@ you-cannot-afford-it = Вы не можете себе этого позволи
 you-received-s-reason-transfer-from = Вы получили { $a1 } { $a2 }. Причина: перевод от { CASE($a3, "gen") }
 # machine draft
 you-send-s-to-now-you-have = Вы отправляете { $a1 } { $a2 } на { CASE($a3, "acc") }. Теперь у вас { $a4 } { $a5 }
+# machine draft
+the-app-cant-find-who-youre-trying = Приложение не может найти получателя платежа. Вы правильно ввели платёжный токен?

@@ -42,3 +42,7 @@ contact-with-sears-your-undead-flesh = Прикосновение { CASE($a1, "g
 dimensionally-unstable = пространственно нестабильный
 # machine draft
 dimensionally-penetrating = пронзая измерения
+# machine draft
+randomly-teleports-whoever-comes-into-co = Случайным образом телепортирует всех, кто с ним соприкоснётся, в радиусе (в тайлах): { $a1 }
+# machine draft
+ignores-all-means-of-skin-protection-whe = Игнорирует любую защиту кожи при срабатывании других эффектов материала

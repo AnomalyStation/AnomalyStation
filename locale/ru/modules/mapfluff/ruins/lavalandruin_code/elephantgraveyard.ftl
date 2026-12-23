@@ -30,3 +30,7 @@ you-fail-to-dig-yourself-out-of = Вам не удаётся выкопатьс�
 you-touch-the-pool-of-oil-only = Вы касаетесь лужи масла и вымазываетесь им с головы до ног. Разумно смыть это водой.
 # machine draft
 you-fill-in-the-oil-well-with = Вы засыпаете нефтяную скважину землёй.
+# machine draft
+the-ground-here-is-too-hard-to = Земля здесь слишком твёрдая, чтобы копать голыми руками. Понадобится лопата.
+# machine draft
+you-triumphantly-surface-out-of-scatteri = Вы триумфально выбираетесь из { CASE($a1, "gen") }, разбрасывая землю вокруг могилы!

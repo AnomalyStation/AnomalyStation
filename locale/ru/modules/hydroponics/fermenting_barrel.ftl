@@ -28,3 +28,5 @@ cant-ferment-this = это не заквасить!
 cant-take-from-bag = нельзя достать из сумки!
 # machine draft
 cant-take-fruit = нельзя брать плоды!
+# machine draft
+it-is-currently-closed-letting-it-fermen = Сейчас бочка закрыта: в ней могут бродить фрукты, а из крана можно набирать реагенты.

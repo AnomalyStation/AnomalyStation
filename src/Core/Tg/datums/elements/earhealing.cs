@@ -119,8 +119,8 @@ public partial class datum_component_wearertargeting_earprotection : datum_compo
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.eq(protection_amount, EAR_PROTECTION_NORMAL))
-            examine_list["sound-proof"] = I18n.T(Tx.it_protects_the_ears_from_flashbangs_and);
+            examine_list[I18n.T(Tx.sound_proof)] = I18n.T(Tx.it_protects_the_ears_from_flashbangs_and);
         else if (protection_amount >= EAR_PROTECTION_HEAVY)
-            examine_list["sound-proof"] = I18n.T(Tx.it_provides_protection_against_flashbang, Dm.eq(protection_amount, EAR_PROTECTION_FULL) ? "full" : "heavy");
+            examine_list[I18n.T(Tx.sound_proof)] = I18n.T(Tx.it_provides_protection_against_flashbang, Dm.eq(protection_amount, EAR_PROTECTION_FULL) ? "full" : "heavy");
     }
 }

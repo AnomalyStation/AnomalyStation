@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_dextrous;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class mob_living_basic_guardian_dextrous : mob_living_basic_guard
         DmList dot = await base.examine(user, __extra) as DmList;
         if (internal_storage == null || Dm.truthy(Dm.bitand(internal_storage.item_flags, ABSTRACT)))
             return dot;
-        Dm.append(dot, span_info(Dm.text("It is holding [] in its internal storage.", internal_storage.examine_title(user))));
+        Dm.append(dot, span_info(I18n.T(Tx.it_is_holding_in_its_internal_storage, internal_storage.examine_title(user))));
         return dot;
     }
 

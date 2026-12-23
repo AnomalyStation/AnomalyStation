@@ -54,3 +54,7 @@ unhooks-from = { CAPITALIZE(CASE($a1, "nom")) } отцепляет { CASE($a2, "
 you-slide-out-from-and-unhook-the-2 = Вы вытаскиваете { CASE($a1, "acc") } из { CASE($a2, "gen") } и отсоединяете зарядные кабели.
 # BandaStation: code/game/objects/structures/table_frames.dm
 deconstructing = разборка...
+# machine draft
+due-to-a-security-situation-its-locking = Из-за угрозы безопасности фиксаторы можно переключить, проведя любой ID-картой.
+# machine draft
+you-slide-out-from-and-unhook-the = Вы вынимаете { CASE($a1, "acc") } из { CASE($a2, "gen") } и отсоединяете зарядные кабели, опуская на пол.

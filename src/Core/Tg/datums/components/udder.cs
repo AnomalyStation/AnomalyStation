@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_udder;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,11 +60,11 @@ public partial class datum_component_udder : datum_component
 
         float udder_filled_percentage = Dm.num((udder.reagents as datum_reagents).total_volume) / Dm.num((udder.reagents as datum_reagents).maximum_volume) * 100;
         if (udder_filled_percentage >= 0 && udder_filled_percentage <= 10)
-            Dm.append(ref examine_list, span_notice(Dm.text("[]'s [] is dry.", parent, udder.name)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.s_is_dry, parent, udder.name)));
         else if (udder_filled_percentage >= 11 && udder_filled_percentage <= 99)
-            Dm.append(ref examine_list, span_notice(Dm.text("[]'s [] can be milked if you have something to contain it.", parent, udder.name)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.s_can_be_milked_if_you_have, parent, udder.name)));
         else if (udder_filled_percentage == 100)
-            Dm.append(ref examine_list, span_notice(Dm.text("[]'s [] is round and full, and can be milked if you have something to contain it.", parent, udder.name)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.s_is_round_and_full_and_can, parent, udder.name)));
     }
 
     ///signal called on parent being attacked with an item

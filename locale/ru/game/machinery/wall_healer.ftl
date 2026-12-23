@@ -127,3 +127,19 @@ body = тело
 nothing-happens-seems-like-needs-to-rech = Ничего не происходит. Похоже, { CAPITALIZE(CASE($a1, "nom")) } нужно перезарядиться.
 # machine draft
 nothing-happens-seems-like-youre-in-good = Ничего не происходит. Кажется, вы и так в достаточно хорошей форме.
+# machine draft
+puts-hand-in-and-immediately-some-kind = { CAPITALIZE(CASE($a1, "nom")) } суёт руку в { CASE($a3, "acc") }, и какой-то датчик тут же сканирует эту руку.
+# machine draft
+you-put-your-hand-in-and-immediately = Вы суёте руку в { CASE($a1, "acc") }, и какой-то датчик тут же сканирует вашу руку.
+# machine draft
+puts-hand-in-but-it-doesnt-respond = { CAPITALIZE(CASE($a1, "nom")) } суёт руку в { CASE($a3, "acc") }, но ответа нет. Похоже, аппарат неисправен.
+# machine draft
+you-put-s-hand-in-and-immediately = Вы суёте руку { CASE($a1, "gen") } в { CASE($a2, "acc") }, и какой-то датчик тут же сканирует эту руку.
+# machine draft
+puts-your-hand-in-and-immediately-some = { CAPITALIZE(CASE($a1, "nom")) } суёт вашу руку в { CASE($a2, "acc") }, и какой-то датчик тут же сканирует вашу руку.
+# machine draft
+you-put-s-hand-in-but-it = Вы суёте руку { CASE($a1, "gen") } в { CASE($a2, "acc") }, но ответа нет. Похоже, аппарат неисправен.
+# machine draft
+you-try-to-retrieve-some-gauze-but-3 = Вы пытаетесь достать марлю, но она застревает в окне выдачи.
+# machine draft
+several-instruments-and-syringes-work-on = Инструменты и шприцы обрабатывают вашу конечность ({ $a1 }). Вам становится немного лучше.

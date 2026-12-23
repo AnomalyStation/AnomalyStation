@@ -22,3 +22,5 @@ obj-machinery-atmospherics-pipe-layer_manifold-supply = труба подачи 
     .ins = трубой подачи воздуха
     .pre = трубе подачи воздуха
     .gender = female
+# machine draft
+obj-machinery-atmospherics-pipe-layer_manifold--desc = Особая труба для перемычки между слоями труб.

@@ -132,3 +132,13 @@ complexity = Сложность
 configure = Настроить
 # machine draft
 pin = Закрепить
+# machine draft
+calling = Вызов ({ $a1 })
+# machine draft
+call = Вызвать ({ $a1 })
+# machine draft
+slot = Слот: { $a1 }
+# machine draft
+background = Фон: { $a1 }
+# machine draft
+of-complexity-used = Использовано сложности: { $a1 } из { $a2 }

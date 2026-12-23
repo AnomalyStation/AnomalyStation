@@ -14,3 +14,7 @@ you-deactivate = Вы деактивируете { CASE($a1, "acc") }.
 the-shoes-are-enabled = Обувь включена.
 # machine draft
 the-shoes-are-disabled = Обувь отключена.
+# machine draft
+you-feel-a-bit-safer-but-a = Вам становится чуть спокойнее... но где-то в глубине сознания таится демоническое присутствие...
+# machine draft
+this-power-cannot-be-used-if-your = Эту силу нельзя использовать, если всё ваше бренное тело распалось на атомы...

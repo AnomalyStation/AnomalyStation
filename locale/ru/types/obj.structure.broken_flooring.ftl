@@ -6,3 +6,5 @@ obj-structure-broken_flooring = сломанная плитка
     .ins = сломанной плиткой
     .pre = сломанной плитке
     .gender = female
+# machine draft
+obj-structure-broken_flooring--desc = Кусок сломанного пола.

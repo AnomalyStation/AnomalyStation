@@ -29,3 +29,5 @@ invitation = Приглашение
 yes = Да
 # BandaStation: code/game/objects/items/cards_ids.dm
 no = Нет
+# machine draft
+has-seen-a-true-dark-evil-in = { CAPITALIZE(CASE($a1, "nom")) } видит истинное тёмное зло в сердце { CASE($a2, "gen") } и обрушивает кару!

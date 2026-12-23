@@ -28,3 +28,13 @@ abandon-quest = Бросить квест
 game-over = Игра окончена
 # machine draft
 main-menu = Главное меню
+# machine draft
+hp = ОЗ: { $a1 }/{ $a2 }
+# machine draft
+mp = ОМ: { $a1 }/{ $a2 }
+# machine draft
+rest-g = Отдых ({ $a1 } зол.)
+# machine draft
+s-hp = ОЗ ({ $a1 }): { $a2 }/{ $a3 }
+# machine draft
+s-mp = ОМ ({ $a1 }): { $a2 }

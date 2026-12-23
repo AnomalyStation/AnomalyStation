@@ -32,3 +32,5 @@ total-hits = Всего попаданий: <b>{ $a1 }</b>
 current-lap = Текущий круг: <b>{ $a1 }</b>
 # machine draft
 alt-click-to-lap-the-hit-counter = <b>Alt-клик, чтобы отметить круг на счётчике ударов.</b>
+# machine draft
+you-can-see-a-display-on-the = Сзади виден дисплей. Однако, чтобы прочитать его, нужно подойти ближе.

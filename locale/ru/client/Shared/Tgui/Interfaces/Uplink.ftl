@@ -26,3 +26,5 @@ renegotiate-contract = Пересмотреть контракт
 replace-your-existing-primary-objectives = Заменить ваши текущие основные цели своей. Это действие можно выполнить только один раз.
 # machine draft
 connection-secure = Соединение защищено
+# machine draft
+tc = { $a1 } ТК

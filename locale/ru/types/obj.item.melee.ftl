@@ -710,3 +710,143 @@ obj-item-melee-touch_attack-smite = карающее касание
     .gender = neuter
 # BandaStation
 obj-item-melee-touch_attack-star_touch = Касание Звезды
+# machine draft
+obj-item-melee-arm_blade--desc = Гротескный клинок из кости и плоти, рассекающий людей, как горячий нож масло.
+# machine draft
+obj-item-melee-arm_blade-false--desc = Гротескная масса плоти, бывшая когда-то вашей рукой. На первый взгляд опасна, но видно, что на деле она тупая и бесполезная.
+# machine draft
+obj-item-melee-arm_blade-slime--desc = То, что осталось от костей в вашей руке. Невероятно острое и причиняет боль и вам, и вашим противникам.
+# machine draft
+obj-item-melee-baseball_bat--desc = Нет в лиге такого черепа, что выдержал бы отбивающего.
+# machine draft
+obj-item-melee-baseball_bat-ablative--desc = Эта бита сделана из материала с высокой отражающей способностью и крепкой бронёй.
+# machine draft
+obj-item-melee-baseball_bat-homerun--desc = Штука выглядит опасной... В смысле, опасно хорошей в бейсболе.
+# machine draft
+obj-item-melee-baton-abductor--desc = Четырёхрежимная дубинка для обезвреживания и связывания образцов.
+# machine draft
+obj-item-melee-baton-nunchaku--desc = Самый распространённый спортинвентарь во всём Синдикате; титановые стержни весят строго 13 фунтов
+# machine draft
+obj-item-melee-beesword--desc = Взят у гигантской пчелы и тысячу раз прокован в чистом мёде. Жалит сквозь что угодно.
+# machine draft
+obj-item-melee-blood_magic--desc = Зловещая аура, искажающая течение реальности вокруг.
+# machine draft
+obj-item-melee-blood_magic-armor--desc = При касании наденет на культиста боевое снаряжение культа.
+# machine draft
+obj-item-melee-blood_magic-construction--desc = Оскверняет некоторые металлические предметы при касании.
+# machine draft
+obj-item-melee-blood_magic-manipulator--desc = Впитывает кровь из всего, чего вы касаетесь. Касание культистов и конструктов может их исцелять. Используйте в руке, чтобы сотворить высший обряд.
+# machine draft
+obj-item-melee-blood_magic-shackles--desc = При касании начнёт заковывать жертву в наручники и, в случае успеха, лишит её голоса.
+# machine draft
+obj-item-melee-blood_magic-stun--desc = При касании оглушит и лишит голоса слабую духом жертву.
+# machine draft
+obj-item-melee-blood_magic-teleport--desc = При касании телепортирует культиста к руне телепортации.
+# machine draft
+obj-item-melee-chainofcommand--desc = Инструмент великих людей для усмирения бурлящих толп. Правым кликом можно подгонять союзников.
+# machine draft
+obj-item-melee-chainofcommand-tailwhip--desc = Хлыст из отрубленных хвостов ящеров.
+# machine draft
+obj-item-melee-chainofcommand-tailwhip-kitty--desc = Хлыст из отрубленных хвостов кошек.
+# machine draft
+obj-item-melee-cleaving_saw--desc = Эта пила, отлично пускающая кровь чудовищам, превращается в длинный тесак, использующий центробежную силу.
+# machine draft
+obj-item-melee-cleric_mace--desc = Внук дубины, но дед бейсбольной биты. Известнее всего тем, что в былые дни её носили священные ордена.
+# machine draft
+obj-item-melee-cultblade--desc = Меч, гудящий нечестивой энергией. Светится тусклым красным светом.
+# machine draft
+obj-item-melee-cultblade-dagger--desc = Странный кинжал, которым, говорят, зловещие группы «готовят» труп перед жертвоприношением своим тёмным богам.
+# machine draft
+obj-item-melee-cultblade-halberd--desc = Алебарда с нестабильным лезвием из кристаллизованной крови. Похоже, связана со своим создателем. И, признаться, это скорее бердыш, чем алебарда.
+# machine draft
+obj-item-melee-cultblade-haunted--desc = Жуткий меч, клинок которого не столько «чёрный», сколько «абсолютное ничто». Он светится яростной, сдерживаемой зелёной энергией.
+# machine draft
+obj-item-melee-curator_whip--desc = Несколько эксцентричный и устаревший, но жалит всё так же чертовски больно.
+# machine draft
+obj-item-melee-energy-axe--desc = Заряженный энергией боевой топор.
+# machine draft
+obj-item-melee-energy-blade--desc = Сконцентрированный луч энергии в форме клинка. Очень стильно... и смертельно.
+# machine draft
+obj-item-melee-energy-blade-hardlight--desc = Чрезвычайно острый клинок из твёрдого света. Бьёт весьма ощутимо.
+# machine draft
+obj-item-melee-energy-sword--desc = Да пребудет сила внутри тебя.
+# machine draft
+obj-item-melee-energy-sword-holographic--desc = Да пребудет с тобой сила. Вроде того.
+# machine draft
+obj-item-melee-energy-sword-nullrod--desc = Если ты сразишь меня, я стану робастнее, чем ты можешь себе представить.
+# machine draft
+obj-item-melee-energy-sword-nullrod-pirate--desc = Убедить отдел кадров, что ваша религия включает пиратство, было делом нелёгким.
+# machine draft
+obj-item-melee-energy-sword-nullrod-red--desc = Прискорбно неэффективен на крутой местности.
+# machine draft
+obj-item-melee-energy-sword-pirate--desc = Аррр, дружище.
+# machine draft
+obj-item-melee-energy-sword-saber-cyborg-saw--desc = Для тяжёлой резки. Клинок из углеволокна дополнен переключаемой кромкой из твёрдого света, резко повышающей остроту.
+# machine draft
+obj-item-melee-energy-sword-surplus--desc = Громоздкий, переусложнённый и всё же как-то выпускаемый массово. Двойные энергетические клинки теоретически компенсируют плохую режущую плоскость, создаваемую излучателем. Когда в отчаянной схватке не остаётся героев, убей или будешь убит.
+# machine draft
+obj-item-melee-flyswatter--desc = Полезна для убийства вредителей любых размеров.
+# machine draft
+obj-item-melee-ghost_sword--desc = Ржавый затупившийся клинок. Не похоже, что он нанесёт много урона. Слабо светится.
+# machine draft
+obj-item-melee-moonlight_greatsword--desc = Только никому не говорите, что вкачали хоть что-то в ловкость.
+# machine draft
+obj-item-melee-parsnip_sabre--desc = Странное, но изящное оружие. На удивление острое для штуки из пастернака.
+# machine draft
+obj-item-melee-roastingstick--desc = Телескопическая палочка для жарки с миниатюрным генератором щита, чтобы пробираться в разные высокотехнологичные экранированные печи и костры.
+# machine draft
+obj-item-melee-rune_carver--desc = Небольшой нож из холодной стали, чистой и совершенной. Его острота режет даже титан, но лишь немногие способны пробудить опасности, таящиеся под реальностью.
+# machine draft
+obj-item-melee-sabre--desc = Изящное оружие: мономолекулярная кромка с лёгкостью рассекает плоть и кость.
+# machine draft
+obj-item-melee-sickly_blade-ash--desc = Расплавленный и невыкованный кусок металла, покорёженный в пепел и шлак. Несотворённый, он стремится быть большим, чем есть, и тупой кромкой наносит забитые сажей раны.
+# machine draft
+obj-item-melee-sickly_blade-cosmic--desc = Частица небесного резонанса в форме клинка, сотканного из звёзд. Переливчатый изгнанник, чертящий сияющие следы и отчаянно ищущий единения.
+# machine draft
+obj-item-melee-sickly_blade-cursed--desc = Тёмный клинок, проклятый вечно кровоточить. В непрестанной борьбе между потусторонним и тьмой он вынужден признавать хозяином любого, кто его возьмёт. Роговица его глаза без конца роняет кровь на землю, но пронзительный взгляд не отрывается от вас.
+# machine draft
+obj-item-melee-sickly_blade-dark--desc = Доблестный клинок, расколотый и изорванный. Он рубит яростно. Серебряные шрамы навеки связали его с тёмным предназначением.
+# machine draft
+obj-item-melee-sickly_blade-flesh--desc = Полумесяц клинка, рождённый из искажённого плотью существа. Всё чувствуя, он жаждет разделить с другими страдания, что вынес из своего жуткого происхождения.
+# machine draft
+obj-item-melee-sickly_blade-lock--desc = Клинок и ключ — ключ от чего? Какие великие врата он отпирает?
+# machine draft
+obj-item-melee-sickly_blade-moon--desc = Железный клинок, отражающий истину земли: однажды все присоединятся к труппе. Труппе, несущей радость и вырезающей улыбки на лицах, хотят они того или нет.
+# machine draft
+obj-item-melee-sickly_blade-rust--desc = Этот клинок-полумесяц дряхл и рассыпается ржавчиной. Но всё ещё кусает, разрывая плоть и кость зазубренными гнилыми зубами.
+# machine draft
+obj-item-melee-sickly_blade-training--desc = Клинок, из жалости данный тем, кто не способен принять истину. Пусть он будет благословением в то недолгое время, что проведёт рядом с вами.
+# machine draft
+obj-item-melee-sickly_blade-void--desc = Лишённый всякой материи, этот клинок отражает ничто. Он — истинное воплощение чистоты и хаоса, что следует за её наступлением.
+# machine draft
+obj-item-melee-skateboard--desc = Скейтборд. Можно поставить на колёса и кататься, а можно использовать как радикальное оружие.
+# machine draft
+obj-item-melee-skateboard-holyboard--desc = Доска, благословенная богами и наделённая силой грайндить за наши грехи. На обороте инициалы «J.C.».
+# machine draft
+obj-item-melee-skateboard-hoverboard--desc = Привет из прошлого, такое ретро!
+# machine draft
+obj-item-melee-skateboard-improvised--desc = Скейтборд, собранный из подручных средств. Можно поставить на колёса и кататься, а можно использовать как радикальное оружие.
+# machine draft
+obj-item-melee-skateboard-pro--desc = Профессиональный скейтборд марки EightO. Выглядит крепким и добротным.
+# machine draft
+obj-item-melee-supermatter_sword--desc = На станции, полной плохих идей, это, пожалуй, худшая.
+# machine draft
+obj-item-melee-synthetic_arm_blade--desc = Гротескный клинок, при ближайшем рассмотрении сделанный из синтетической плоти, но как оружие, судя по всему, всё равно бьёт очень больно.
+# machine draft
+obj-item-melee-touch_attack--desc = Дай пять?
+# machine draft
+obj-item-melee-touch_attack-duffelbag--desc = Где тут ближайший бар?
+# machine draft
+obj-item-melee-touch_attack-flesh_to_stone--desc = И это главное, потому что так сказала плоть в камень!
+# machine draft
+obj-item-melee-touch_attack-lay_on_hands--desc = В отличие от ваших любимых настолок, на себя это, увы, не наложить, так что козлом отпущения это не послужит.
+# machine draft
+obj-item-melee-touch_attack-mansus_fist--desc = Зловещая аура, искажающая течение реальности вокруг. Сбивает с ног, наносит лёгкие ушибы и большой урон выносливости. По мере расширения ваших познаний о Мансусе получает дополнительные полезные эффекты.
+# machine draft
+obj-item-melee-touch_attack-scream_for_me--desc = Гарантированно заставит жертв кричать, или вернём деньги!
+# machine draft
+obj-item-melee-touch_attack-shock--desc = Как когда шаркаешь ногами по ворсистому ковру, чтобы щёлкнуть друзей током, только гораздо менее безопасно.
+# machine draft
+obj-item-melee-touch_attack-smite--desc = Эта моя рука сияет грозной силой!
+# machine draft
+obj-item-melee-touch_attack-star_touch--desc = Зловещая аура, искажающая течение реальности вокруг. Тех, кто отмечен звёздной меткой, усыпляет на 4 секунды, а неотмеченным ставит метку.

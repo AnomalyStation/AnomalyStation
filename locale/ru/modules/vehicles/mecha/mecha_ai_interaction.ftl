@@ -42,3 +42,7 @@ press-the-middle-mouse-button-or-the = • Нажмите среднюю кно�
 clicks-with-safety-enabled-will-pass-ai = • Клики при включённой защите будут передавать команды ИИ как обычно.
 # machine draft
 do-not-attempt-to-leave-the-station = Не пытайтесь покидать сектор станции.
+# machine draft
+must-have-maintenance-protocols-active-i = Для переноса у { CASE($a1, "gen") } должны быть активны протоколы обслуживания.
+# machine draft
+you-have-been-downloaded-to-a-mobile = Вас загрузили на мобильное устройство хранения данных. Беспроводное соединение отключено.

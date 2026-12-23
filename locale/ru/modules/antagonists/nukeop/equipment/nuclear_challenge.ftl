@@ -20,3 +20,5 @@ its-too-late-to-declare-hostilities-your = Слишком поздно объя�
 war-has-already-been-declared = Война уже объявлена!
 # machine draft
 you-shouldnt-have-this = У вас не должно быть этого!
+# machine draft
+the-shuttle-has-already-been-moved-you = Шаттл уже отправлен! Вы утратили право объявить войну.

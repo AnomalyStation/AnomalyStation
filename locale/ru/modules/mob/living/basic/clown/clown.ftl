@@ -12,3 +12,5 @@ your-throat-muscles-relax = Мышцы вашего горла расслабл�
 your-prank-pouch-is-empty = Ваш мешочек для розыгрышей пуст.
 # machine draft
 cant-do-that-here = здесь это сделать нельзя!
+# machine draft
+your-throat-muscles-tense-up-left-click = Мышцы вашего горла напрягаются. <B>Нажмите ЛКМ, чтобы отрыгнуть забавный кусочек!</B>

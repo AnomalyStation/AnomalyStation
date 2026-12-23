@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot;
 
 namespace Anomaly.Core.Tg;
 
@@ -132,14 +133,14 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         {
             if (cell != null)
             {
-                Dm.append(ref dot, span_notice(Dm.text("It has \\a [] installed.", cell)));
-                Dm.append(ref dot, span_info("You can use a <b>crowbar</b> to remove it."));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_installed, cell)));
+                Dm.append(ref dot, span_info(I18n.T(Tx.you_can_use_a_crowbar_to_remove)));
             }
             else
-                Dm.append(ref dot, span_notice("It has an empty compartment where a <b>power cell</b> can be installed."));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_an_empty_compartment_where_a)));
         }
         if (load != null) //observer check is so we don't show the name of the ghost that's sitting on it to prevent metagaming who's ded.
-            Dm.append(ref dot, span_notice(Dm.text("\\A [] is on its load platform.", isobserver(load) ? "ghostly figure" : load)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_on_its_load_platform, isobserver(load) ? "ghostly figure" : load)));
         return dot;
     }
 

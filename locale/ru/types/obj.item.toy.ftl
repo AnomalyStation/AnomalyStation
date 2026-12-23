@@ -1466,3 +1466,239 @@ obj-item-toy-xmas_cracker = новогодняя хлопушка
     .ins = новогодней хлопушкой
     .pre = новогодней хлопушке
     .gender = female
+# machine draft
+obj-item-toy-ammo-gun--desc = Не забудьте переработать коробку в автолате, когда она опустеет.
+# machine draft
+obj-item-toy-balloon--desc = Без него не обходится ни один день рождения. Запечатан механической блюспейс-оболочкой, так что парит, несмотря ни на что.
+# machine draft
+obj-item-toy-balloon-arrest--desc = Наполовину надутый шар про бойз-бэнд Arreyst, популярный лет десять назад и прославившийся насмешками над красными комбинезонами как немодными.
+# machine draft
+obj-item-toy-balloon-corgi--desc = Шар в форме головы корги. Для тех, кто круглый год хороший мальчик.
+# machine draft
+obj-item-toy-balloon-heart--desc = Шар в форме сердца. Как мило.
+# machine draft
+obj-item-toy-balloon-long--desc = Идеальный шар, чтобы скручивать из него потешные фигуры. Запечатан механической блюспейс-оболочкой, так что парит, несмотря ни на что.
+# machine draft
+obj-item-toy-balloon-syndicate--desc = На обороте бирка с надписью «НАХ НТ!11!».
+# machine draft
+obj-item-toy-balloon_animal-ai--desc = Не слишком правдоподобное чучело из шаров в виде ядра ИИ станции. Настоящий ИИ вряд ли бы так улыбался.
+# machine draft
+obj-item-toy-balloon_animal-banana--desc = Банан из воздушного шара. На таком не поскользнёшься. Зато хорош для психологической войны.
+# machine draft
+obj-item-toy-balloon_animal-cat--desc = Без острых когтей коты из шариков, пожалуй, милее живых, хотя и не такие понятные, тёплые и пушистые.
+# machine draft
+obj-item-toy-balloon_animal-clown--desc = Клоун из шаров с улыбкой от уха до уха и дальше!
+# machine draft
+obj-item-toy-balloon_animal-dog--desc = Чучело хорошего мальчика из шаров. С настоящим не сравнить, но оно старается.
+# machine draft
+obj-item-toy-balloon_animal-ethereal--desc = Чучело этериала-артиста из шаров. Клоунада — тоже искусство, поэтому этериалов и тянуло на планету клоунов, где их охотно принимали. Не обращайте внимания на голову-лампочку, это тоже искусство.
+# machine draft
+obj-item-toy-balloon_animal-fly--desc = Чучело человека-мухи из шаров. К счастью, рвота из шариков не прилагается.
+# machine draft
+obj-item-toy-balloon_animal-guy--desc = Чучело самого обычного стандартного мужика из шаров. Интересно, платит ли он шариковые налоги. Наверное, уклоняется.
+# machine draft
+obj-item-toy-balloon_animal-lizard--desc = Чучело ящера из шаров. Один из первых видов, освоившихся в культуре планеты клоунов. Может, потому что они от природы смешные?
+# machine draft
+obj-item-toy-balloon_animal-moth--desc = Чучело рядового обитателя мотыльковых флотилий из шаров. Очень немногие из них решают осесть на планете клоунов, зато у тех, кто остаётся, лучшие номера с «исчезновением лоскутка».
+# machine draft
+obj-item-toy-balloon_animal-nukie--desc = Чучело ядерного оперативника Синдиката из шаров. Сделано, чтобы то ли задобрить их и молиться о выживании, то ли посмеяться над ними.
+# machine draft
+obj-item-toy-balloon_animal-plasmaman--desc = Чучело плазмамена из шаров. Одни из редчайших на планете клоунов: появились лишь недавно благодаря бойкой торговле между планетой клоунов и NT.
+# machine draft
+obj-item-toy-balloon_animal-podguy--desc = Чучело под-человека из шаров. Правда, у настоящих под-людей головы, а не стебли с листьями.
+# machine draft
+obj-item-toy-balloon_animal-slime--desc = Чучело одной особи галактического слизневого бедствия фиолетовой разновидности из шаров. Слаймы как-то пытались захватить планету клоунов. Их быстро смыли цветы, брызгающие водой.
+# machine draft
+obj-item-toy-balloon_animal-xeno--desc = Чучело жуткого ксеноса из шаров! Впрочем, сам он слишком мягкий, чтобы кого-то напугать.
+# machine draft
+obj-item-toy-basketball--desc = Вот ваш шанс, станцуйте на Space Jam.
+# machine draft
+obj-item-toy-beach_ball-baseball--desc = Войдите в мир сотрясений мозга и станьте тем, кем вам суждено было стать.
+# machine draft
+obj-item-toy-beach_ball-branded--desc = Простой пляжный мяч — один из самых популярных товаров Nanotrasen. «Почему мы делаем пляжные мячи? Потому что можем! (TM)» — Nanotrasen
+# machine draft
+obj-item-toy-braintoy--desc = Игрушка марки Mr. Monstrous, имитирующая человеческий мозг запахом и на ощупь.
+# machine draft
+obj-item-toy-brokenradio--desc = Старое радио, которое при включении выдаёт одни помехи.
+# machine draft
+obj-item-toy-captainsaid--desc = Величайший союзник любого капитана при исследовании бескрайней пустоты космоса, теперь с цветным дисплеем!
+# machine draft
+obj-item-toy-captainsaid-collector--desc = Экземпляр самой первой партии «Помощника капитана». Работает так же, как поздние, просто дороже. Для истинных аристократов.
+# machine draft
+obj-item-toy-cards-cardhand--desc = Несколько карт не из колоды, которые принято держать в руке.
+# machine draft
+obj-item-toy-cards-deck--desc = Колода игральных карт космического качества.
+# machine draft
+obj-item-toy-cards-deck-blank--desc = Колода игральных карт, на которых можно писать что угодно.
+# machine draft
+obj-item-toy-cards-deck-cardshoe--desc = Прозрачный пластиковый раздатчик на большое число карт. К счастью или к сожалению, устроен так, чтобы карты не разлетелись при броске.
+# machine draft
+obj-item-toy-cards-deck-cas--desc = Колода для игры «Карты против космоса», популярной и спустя столько веков. Внимание: может содержать следы сломанной четвёртой стены. Это белая колода.
+# machine draft
+obj-item-toy-cards-deck-cas-black--desc = Колода для игры «Карты против космоса», популярной и спустя столько веков. Внимание: может содержать следы сломанной четвёртой стены. Это чёрная колода.
+# machine draft
+obj-item-toy-cards-deck-kotahi--desc = Колода карт КОТАХИ. Домашние правила для споров не прилагаются.
+# machine draft
+obj-item-toy-cards-deck-syndicate--desc = Колода игральных карт космического качества. Они кажутся необычно жёсткими.
+# machine draft
+obj-item-toy-cards-deck-syndicate-holographic--desc = Колода голографических игральных карт.
+# machine draft
+obj-item-toy-cards-deck-tarot--desc = Полная игровая колода таро из 78 карт: 4 масти по 14 карт и полный набор козырей.
+# machine draft
+obj-item-toy-cards-deck-tarot-haunted--desc = Жутковатая колода таро. Вы чувствуете сверхъестественное присутствие, связанное с картами...
+# machine draft
+obj-item-toy-cards-deck-wizoff--desc = Колода «Битвы волшебников». Сразитесь в магической битве за судьбу вселенной: тяни 5! Играй 5! Лучший из 5! Прилагается карточка с правилами.
+# machine draft
+obj-item-toy-cattoy--desc = Разноцветная игрушечная мышка!
+# machine draft
+obj-item-toy-clockwork_watch--desc = Стильные часы в стиле стимпанк из тысяч крошечных шестерёнок.
+# machine draft
+obj-item-toy-crayon--desc = Разноцветный карандаш. Выглядит вкусно. Ммм...
+# machine draft
+obj-item-toy-crayon-mime--desc = Очень грустный на вид карандаш.
+# machine draft
+obj-item-toy-crayon-spraycan--desc = Металлический баллончик с вкусной краской.
+# machine draft
+obj-item-toy-crayon-spraycan-borg--desc = Металлический баллончик с блестящей синтезированной краской.
+# machine draft
+obj-item-toy-crayon-spraycan-hellcan--desc = Похоже, в этом баллончике не краска...
+# machine draft
+obj-item-toy-crayon-spraycan-infinite--desc = Теперь на 30% больше блюспейс-технологий.
+# machine draft
+obj-item-toy-crayon-spraycan-lubecan--desc = Эту штуку едва удаётся удержать.
+# machine draft
+obj-item-toy-crayon-spraycan-mimecan--desc = Искусство лучше видеть, а не слышать.
+# machine draft
+obj-item-toy-crayon-spraycan-roboticist--desc = Краска для перестайлинга неприсоединённых роботизированных конечностей. Увы, не блестит, как хром.
+# machine draft
+obj-item-toy-crayon-white--desc = Белоснежный мелок.
+# machine draft
+obj-item-toy-dodgeball--desc = Для самой жестокой и унизительной из детских игр.
+# machine draft
+obj-item-toy-dummy--desc = Это манекен, балбес.
+# machine draft
+obj-item-toy-eightball--desc = Чёрный шар с трафаретной белой восьмёркой на боку. Кажется, он наполнен тёмной жидкостью.{"\u000A"}По инструкции нужно задать вопрос вслух и встряхнуть.
+# machine draft
+obj-item-toy-eightball-broken--desc = Чёрный шар с трафаретной белой восьмёркой на боку. Он треснул и, похоже, пуст.
+# machine draft
+obj-item-toy-eldritch_book--desc = Игрушечная книга, очень похожая на Кодекс Цикатрикс. Обтянута фальшивой человеческой плотью из полиэстера, на обложке огромный игрушечный глаз. Руны — бессмыслица, демонов ими не призвать... Наверное?
+# machine draft
+obj-item-toy-foam_runic_scepter--desc = Поролоновая копия скипетров, которыми волшебники играют в вендомантский футбол.
+# machine draft
+obj-item-toy-foamblade--desc = На нём написано «Фанат №1 Sternside Changs».
+# machine draft
+obj-item-toy-foamfinger--desc = болейте за своих! постойте, а на этой станции вообще есть спортивная команда?
+# machine draft
+obj-item-toy-gun--desc = Почти как настоящий! От 8 лет. Когда кончатся пистоны, сдайте на переработку в автолат.
+# machine draft
+obj-item-toy-hazard_warning--desc = Осторожно, лава.
+# machine draft
+obj-item-toy-hazard_warning-plasma--desc = Осторожно, плазма.
+# machine draft
+obj-item-toy-intento--desc = По сути бесполезно для любых намерений.
+# machine draft
+obj-item-toy-katana--desc = Прискорбно слаба в D20.
+# machine draft
+obj-item-toy-minimeteor--desc = Переживите вновь восторг метеорного дождя! SweetMeat-eor Co. не несёт ответственности за травмы, головные боли и потерю слуха, вызванные «Мини-метеором».
+# machine draft
+obj-item-toy-nuke--desc = Пластиковая модель ядерного взрывного устройства.
+# machine draft
+obj-item-toy-plush--desc = Это особая плюшевая игрушка кодера, не воровать.
+# machine draft
+obj-item-toy-plush-abductor--desc = Плюшевый инопланетный абдуктор. Бирка на непонятном языке.
+# machine draft
+obj-item-toy-plush-abductor-agent--desc = Плюшевый агент абдукторов. К его руке прикреплена оглушающая дубинка, вроде бы неактивная. Я бы с ним один не оставался.
+# machine draft
+obj-item-toy-plush-awakenedplushie--desc = Древняя плюшевая игрушка, познавшая истинную природу реальности.
+# machine draft
+obj-item-toy-plush-beeplushie--desc = Милая игрушка, похожая на ещё более милую пчелу.
+# machine draft
+obj-item-toy-plush-bubbleplush--desc = Дружелюбный красный демон, дарящий хорошим шахтёрам подарки.
+# machine draft
+obj-item-toy-plush-carpplushie--desc = Очаровательная мягкая игрушка, похожая на космического карпа.
+# machine draft
+obj-item-toy-plush-carpplushie-nullrod--desc = Очаровательная мягкая игрушка, похожая на бога всех карпов. Зубы на вид весьма острые. Активируйте, чтобы получить благословение Карпси.
+# machine draft
+obj-item-toy-plush-donkpocket--desc = Излюбленный мягкий спутник матёрого предателя.
+# machine draft
+obj-item-toy-plush-horse--desc = Мягкая плюшевая лошадка. Эта гнедая, в белых носочках.
+# machine draft
+obj-item-toy-plush-human--desc = Это фетровый плюшевый человек. Исполнение — самого низкого качества. Человек плачет. Человек кричит.
+# machine draft
+obj-item-toy-plush-lizard_plushie--desc = Очаровательная мягкая игрушка, похожая на человека-ящера.
+# machine draft
+obj-item-toy-plush-lizard_plushie-green--desc = Очаровательная мягкая игрушка, похожая на зелёного человека-ящера. Она наполняет вас ностальгией и душевностью.
+# machine draft
+obj-item-toy-plush-lizard_plushie-greyscale--desc = Очаровательная мягкая игрушка, похожая на человека-ящера. Эта сделана на заказ.
+# machine draft
+obj-item-toy-plush-lizard_plushie-space--desc = Очаровательная мягкая игрушка, похожая на очень решительного ящера-космопроходца. Бесконечность не предел, малыш.
+# machine draft
+obj-item-toy-plush-lizard_plushie-space-green--desc = Очаровательная мягкая игрушка, похожая на очень решительного зелёного ящера-космопроходца. Бесконечность не предел, малыш. Она наполняет вас ностальгией и душевностью.
+# machine draft
+obj-item-toy-plush-monkey--desc = На бирке: «Уп-ииик! Я шимпанзе!», а на обороте: «Теперь в ГИГАНТСКОМ РАЗМЕРЕ!»
+# machine draft
+obj-item-toy-plush-moth--desc = Плюшевый очаровательный человек-мотылёк. Букашка, которую хочется обнимать!
+# machine draft
+obj-item-toy-plush-narplush--desc = Маленькая мягкая кукла древней богини Нар'Си. Кто решил, что это хорошая детская игрушка?
+# machine draft
+obj-item-toy-plush-nukeplushie--desc = Мягкая игрушка в виде ядерного оперативника Синдиката. На бирке утверждается, что оперативники — чистый вымысел.
+# machine draft
+obj-item-toy-plush-pkplush--desc = Плюшевый киборг-миротворец. Только вы можете предотвратить вред людям!
+# machine draft
+obj-item-toy-plush-plasmamanplushie--desc = Мягкая игрушка, похожая на ваших фиолетовых коллег. Ммм, да, в лучших традициях плазмаменов она совсем не милая, как ни старался дизайнер.
+# machine draft
+obj-item-toy-plush-ratplush--desc = Очаровательный плюшевый заводной юстициар собственной персоной с новыми, улучшенными пружинными ручками.
+# machine draft
+obj-item-toy-plush-rouny--desc = Плюшевый ксеноморф-бегун, выпущенный к столетию битвы за LV-426. Куда приятнее обнимать, чем настоящего.
+# machine draft
+obj-item-toy-plush-shark--desc = Плюшевая, слегка мультяшная акула. На бирке она зовётся «hákarl», и сказано, что сделал её малоизвестный производитель мебели в старой Скандинавии.
+# machine draft
+obj-item-toy-plush-slimeplushie--desc = Очаровательная мягкая игрушка, похожая на слайма. По сути, просто мячик-сокс.
+# machine draft
+obj-item-toy-plush-snakeplushie--desc = Очаровательная мягкая игрушка, похожая на змею. Не путать с настоящей.
+# machine draft
+obj-item-toy-plush-unicorn--desc = Мягкий плюшевый единорог. У него волшебная аура.
+# machine draft
+obj-item-toy-plush-whiny_plushie--desc = Древняя плюшевая игрушка, требующая постоянного общества, потому что её слишком надолго забыли.
+# machine draft
+obj-item-toy-redbutton--desc = Большая пластиковая красная кнопка. На обороте: «От HonkCo Pranks!»
+# machine draft
+obj-item-toy-seashell--desc = Пусть у вас всегда будет ракушка в кармане и песок в ботинках. Что бы это ни значило.
+# machine draft
+obj-item-toy-singlecard--desc = Игральная карта для карточных игр вроде покера.
+# machine draft
+obj-item-toy-singlecard-wizoff_ruleset--desc = Свод правил карточной игры «Битва волшебников».
+# machine draft
+obj-item-toy-snappop--desc = Вау!
+# machine draft
+obj-item-toy-snappop-phoenix--desc = Вау! И вау! И ещё раз вау!
+# machine draft
+obj-item-toy-snowball--desc = Плотный комок снега. Хорош, чтобы кидаться в людей.
+# machine draft
+obj-item-toy-spinningtoy--desc = Крутящаяся игрушка марки «Сингуло».
+# machine draft
+obj-item-toy-spinningtoy-dark_matter--desc = <i>«Пережив встречу с этой ужасной штукой, я сразу понял, что мне делать: продавать игрушки по её мотивам. »</i><br>— главный инженер Тэнсин Накамура
+# machine draft
+obj-item-toy-sprayoncan--desc = Какая проблема номер один стоит сегодня перед нашей станцией?
+# machine draft
+obj-item-toy-sword--desc = Дешёвая пластиковая копия энергетического меча. Реалистичные звуки! От 8 лет.
+# machine draft
+obj-item-toy-talking--desc = Обычная фигурка, не изображающая никого конкретного.
+# machine draft
+obj-item-toy-talking-ai--desc = Маленькая игрушечная модель ядра ИИ с настоящим объявлением законов!
+# machine draft
+obj-item-toy-talking-codex_gigas--desc = Инструмент, помогающий писать про выдуманных дьяволов!
+# machine draft
+obj-item-toy-talking-griffin--desc = Фигурка по образу «Грифона», криминального гения.
+# machine draft
+obj-item-toy-talking-owl--desc = Фигурка по образу «Совы», защитника справедливости.
+# machine draft
+obj-item-toy-toy_dagger--desc = Дешёвая пластиковая копия кинжала. Производство THE ARM Toys, Inc.
+# machine draft
+obj-item-toy-toy_xeno--desc = MEGA представляет новую фигурку из «Xenos Isolated»! В комплекте реалистичные звуки! Потяните за шнурок.
+# machine draft
+obj-item-toy-waterballoon--desc = Полупрозрачный шарик. Внутри ничего нет.
+# machine draft
+obj-item-toy-windup_toolbox--desc = Игрушечная копия ящика для инструментов, которая дребезжит, когда поворачиваешь ключ.
+# machine draft
+obj-item-toy-xmas_cracker--desc = Способ применения: нужны два человека, чтобы тянуть с обоих концов.

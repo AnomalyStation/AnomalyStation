@@ -1190,3 +1190,299 @@ obj-item-food-grown-whitebeet = белая свекла
     .ins = белой свеклой
     .pre = белой свекле
     .gender = female
+# machine draft
+obj-item-food-grown-aloe--desc = Срезанные листья алоэ.
+# machine draft
+obj-item-food-grown-ambrosia--desc = Это растение.
+# machine draft
+obj-item-food-grown-ambrosia-deus--desc = Съев это, вы чувствуете себя бессмертным!
+# machine draft
+obj-item-food-grown-ambrosia-gaia--desc = Съев это, вы <i>становитесь</i> бессмертным.
+# machine draft
+obj-item-food-grown-ambrosia-vulgaris--desc = Это растение, содержащее разные целебные вещества.
+# machine draft
+obj-item-food-grown-apple--desc = Кусочек Эдема.
+# machine draft
+obj-item-food-grown-apple-gold--desc = На яблоке красуется слово «Kallisti».
+# machine draft
+obj-item-food-grown-ash_flora--desc = Что это? Чужак, вот что. Расскажите об этом кому-нибудь.
+# machine draft
+obj-item-food-grown-ash_flora-cactus_fruit--desc = Плод кактуса в толстой красноватой кожуре. И немного пепла.
+# machine draft
+obj-item-food-grown-ash_flora-fireblossom--desc = Цветок огнецвета.
+# machine draft
+obj-item-food-grown-ash_flora-fonarstolbe--desc = Плод фонарстолбе. Слабо светится голубым.
+# machine draft
+obj-item-food-grown-ash_flora-glowgrowth--desc = Толстый пласт светящихся грибов.
+# machine draft
+obj-item-food-grown-ash_flora-inozhakust--desc = Размятые лозы инозхакуста, собранные во что было под рукой.
+# machine draft
+obj-item-food-grown-ash_flora-mushroom_cap--desc = Шляпка большого гриба.
+# machine draft
+obj-item-food-grown-ash_flora-mushroom_leaf--desc = Лист - от гриба.
+# machine draft
+obj-item-food-grown-ash_flora-mushroom_stem--desc = Длинная грибная ножка. Слегка светится.
+# machine draft
+obj-item-food-grown-ash_flora-plasma_flower--desc = Кусок лозы с кристаллизовавшимся плазменным цветком.
+# machine draft
+obj-item-food-grown-ash_flora-podsneyzka--desc = Пучок пятнистых цветков подснежки, сложенных внутрь себя. Пахнут немного тухлым мясом.
+# machine draft
+obj-item-food-grown-ash_flora-seraka--desc = Мелкие, насыщенные вкусом грибы родом с Тизиры.
+# machine draft
+obj-item-food-grown-ash_flora-shavings--desc = Стружки от высокого гриба. Если набрать побольше, сойдёт за миску.
+# machine draft
+obj-item-food-grown-ash_flora-vahrezjia--desc = Связка стеблей вахрезжии. На удивление грубые.
+# machine draft
+obj-item-food-grown-banana--desc = Отличный реквизит для клоуна.
+# machine draft
+obj-item-food-grown-banana-bunch--desc = Изысканная гроздь бананов. Почти неземная пухлость направляет мысли всякого взыскательного артиста к божественному.
+# machine draft
+obj-item-food-grown-banana-bunch-monkeybomb--desc = Изысканная гроздь бананов. Их неземная пухлость, кажется, что-то скрывает.
+# machine draft
+obj-item-food-grown-banana-mime--desc = Отличный реквизит для мима.
+# machine draft
+obj-item-food-grown-bell_pepper--desc = Крупный неострый перец, годный на многое.
+# machine draft
+obj-item-food-grown-berries--desc = Питательно!
+# machine draft
+obj-item-food-grown-berries-death--desc = Так вкусно, что вы умрёте!
+# machine draft
+obj-item-food-grown-berries-glow--desc = Питательно!
+# machine draft
+obj-item-food-grown-berries-poison--desc = Так вкусно, что вы можете умереть!
+# machine draft
+obj-item-food-grown-bluecherries--desc = Это вишни, которые голубые.
+# machine draft
+obj-item-food-grown-bungofruit--desc = Странный фрукт: жёсткая кожистая оболочка защищает сочную мякоть и крупное ядовитое семя.
+# machine draft
+obj-item-food-grown-bungopit--desc = Крупное семя; говорят, оно достаточно сильно, чтобы остановить человеку сердце.
+# machine draft
+obj-item-food-grown-butterbeans--desc = Мягкие, сливочные, молочные... Их можно почти намазывать на тост.
+# machine draft
+obj-item-food-grown-cabbage--desc = Фуууууууууу. Капуста.
+# machine draft
+obj-item-food-grown-cannabis--desc = Недавно легализована в большинстве галактик.
+# machine draft
+obj-item-food-grown-cannabis-anti--desc = Глядя на неё, вы чувствуете себя нормально. Какого чёрта?
+# machine draft
+obj-item-food-grown-cannabis-death--desc = Выглядит мрачновато. Ну да ладно.
+# machine draft
+obj-item-food-grown-cannabis-rainbow--desc = А она должна так светиться...?
+# machine draft
+obj-item-food-grown-cannabis-ultimate--desc = Глядя на неё, вы чувствуете головокружение. Какого чёрта?
+# machine draft
+obj-item-food-grown-cannabis-white--desc = Гладкая и приятная на ощупь.
+# machine draft
+obj-item-food-grown-carrotlike--desc = Что это? Точно не морковь. Расскажите об этом кому-нибудь.
+# machine draft
+obj-item-food-grown-carrotlike-cahnroot--desc = Сильно изменённая версия земной моркови, изначально выведенная предприимчивым учёным Мотылькового флота по имени Cahn'Mang, чтобы выживать в самых скудных условиях.
+# machine draft
+obj-item-food-grown-carrotlike-carrot--desc = Полезна для глаз!
+# machine draft
+obj-item-food-grown-carrotlike-parsnip--desc = Близкий родственник моркови.
+# machine draft
+obj-item-food-grown-cherries--desc = Отлично для украшения!
+# machine draft
+obj-item-food-grown-cherry_bomb--desc = Кажется, вы слышите шипение крошечного фитиля.
+# machine draft
+obj-item-food-grown-cherrybulbs--desc = Похожи на маленькие космические новогодние гирлянды!
+# machine draft
+obj-item-food-grown-chili--desc = Острый! Погодите... ОН МЕНЯ ЖЖЁТ!!
+# machine draft
+obj-item-food-grown-citrus--desc = Такой кислый, что у вас перекосит лицо.
+# machine draft
+obj-item-food-grown-citrus-lemon--desc = Если жизнь даёт вам лимоны, делайте лимонад.
+# machine draft
+obj-item-food-grown-citrus-lime--desc = Такой кислый, что у вас перекосит лицо.
+# machine draft
+obj-item-food-grown-citrus-orange--desc = Пряный на вкус фрукт.
+# machine draft
+obj-item-food-grown-citrus-orange_3d--desc = Эта штука с трудом укладывается в голове.
+# machine draft
+obj-item-food-grown-cocoapod--desc = От него толстеют... М-м-м... шоколадка.
+# machine draft
+obj-item-food-grown-coffee--desc = Высушите их, чтобы получить кофе.
+# machine draft
+obj-item-food-grown-coffee-robusta--desc = Повышает робастность на 37 процентов!
+# machine draft
+obj-item-food-grown-corn--desc = Не хватает масла!
+# machine draft
+obj-item-food-grown-cucumber--desc = Продолговатый и зелёный, с пупырышками, эталон салатов.
+# machine draft
+obj-item-food-grown-drake_beet--desc = Несмотря на устрашающий вид, драконья свёкла богата сахарами, вытянутыми из почвы. И чуточку острая.
+# machine draft
+obj-item-food-grown-eggplant--desc = Может, внутри курица?
+# machine draft
+obj-item-food-grown-eggy--desc = Там ОБЯЗАНА быть курица.
+# machine draft
+obj-item-food-grown-firelemon--desc = Создан, чтобы сжигать дома.
+# machine draft
+obj-item-food-grown-flower--desc = Как бы ни называлась...? Что-то тут не так, расскажите об этом кому-нибудь.
+# machine draft
+obj-item-food-grown-flower-harebell--desc = «Я скорбную могилу твою украшу: не будет недостатка ни в цветке, похожем на лицо твоё, - бледной примуле, ни в лазоревом колокольчике, подобном твоим жилам; ни в листе шиповника, который, не в укор ему, не был душистее твоего дыхания».
+# machine draft
+obj-item-food-grown-flower-moonflower--desc = Хранить не ближе 50 ярдов от оборотней.
+# machine draft
+obj-item-food-grown-flower-poppy--desc = Издавна символ покоя, мира и смерти.
+# machine draft
+obj-item-food-grown-flower-poppy-blessed--desc = Странный мак, никогда не видевший дневного света.
+# machine draft
+obj-item-food-grown-flower-poppy-geranium--desc = Прекрасный голубой цветок.
+# machine draft
+obj-item-food-grown-flower-poppy-geranium-fraxinella--desc = Прекрасный светло-розовый цветок.
+# machine draft
+obj-item-food-grown-flower-poppy-lily--desc = Прекрасный белый цветок.
+# machine draft
+obj-item-food-grown-flower-rainbow_flower--desc = Прекрасный цветок, годный почти для любого окрашивания.
+# machine draft
+obj-item-food-grown-flower-rose--desc = Классический fleur d'amour - цветок любви. Берегитесь шипов!
+# machine draft
+obj-item-food-grown-flower-sunflower--desc = Он прекрасен! Один человек может забить вас до смерти, если вы их потопчете.
+# machine draft
+obj-item-food-grown-flower-trumpet--desc = Яркий цветок с лёгким запахом свежескошенной травы. Прикосновение к нему спустя некоторое время окрашивает кожу, хотя на большинство других поверхностей это явление не влияет.
+# machine draft
+obj-item-food-grown-galaxythistle--desc = Эта колючая гроздь цветочков напоминает вам о горах.
+# machine draft
+obj-item-food-grown-garlic--desc = Вкусный, но с запахом, способным сразить наповал.
+# machine draft
+obj-item-food-grown-gatfruit--desc = Пахнет горящим порохом.
+# machine draft
+obj-item-food-grown-ghost_chili--desc = Кажется, он тихонько вибрирует.
+# machine draft
+obj-item-food-grown-grapes--desc = Питательно!
+# machine draft
+obj-item-food-grown-grass--desc = Зелёная и сочная.
+# machine draft
+obj-item-food-grown-grass-carpet--desc = Мрачная тайна текстильной промышленности.
+# machine draft
+obj-item-food-grown-grass-fairy--desc = Голубая, светится и слегка пахнет грибами.
+# machine draft
+obj-item-food-grown-greenbeans--desc = Просто и полезно, чего ещё надо?
+# machine draft
+obj-item-food-grown-herbs--desc = Пучок разных трав. Почему-то вы всегда умудряетесь вытащить нужную.
+# machine draft
+obj-item-food-grown-icepepper--desc = Мутантный сорт чили.
+# machine draft
+obj-item-food-grown-jumpingbeans--desc = Э-э, почему они так двигаются?
+# machine draft
+obj-item-food-grown-koibeans--desc = Что-то в них подозрительное: они очень мягкие, так и хочется сжать!
+# machine draft
+obj-item-food-grown-korta_nut--desc = Маленький орех большой важности. У него перечная скорлупа, которую можно смолоть в муку, и мягкая мясистая сердцевина, дающая при отжиме молочную жидкость. А можно есть целиком - быстрый перекус.
+# machine draft
+obj-item-food-grown-korta_nut-sweet--desc = Сладкое лакомство, любимое ящерами.
+# machine draft
+obj-item-food-grown-kronkus--desc = Кусок зрелой лозы кронкуса. Издаёт резкий и тошнотворный запах.{"\u000A"}{"\u000A"}Её можно сбродить и получить неочищенный экстракт, которым бродяги с космобарж не дают себе уснуть, когда в их лачуги ползут пары двигателей.{"\u000A"}{"\u000A"}Говорят, дальнейшая переработка даёт кронкаин, но сведения об этом строго контролируются.
+# machine draft
+obj-item-food-grown-kudzupod--desc = <I>Pueraria Virallis</I>: инвазивный вид с лозами, быстро ползущими и обвивающими всё, чего касаются.
+# machine draft
+obj-item-food-grown-lanternfruit--desc = Мягко светящийся плод с черенком в форме ручки, любимец эфириалов!
+# machine draft
+obj-item-food-grown-laugh--desc = Ridens Cicer, гарантированно резко поднимет настроение после употребления!
+# machine draft
+obj-item-food-grown-meatwheat--desc = Пропитанные кровью колосья. Их можно размолоть в то, что сойдёт за мясо, если очень прищуриться.
+# machine draft
+obj-item-food-grown-melonlike--desc = Вам казалось, что это дыня, но это точно не она. Расскажите об этом кому-нибудь.
+# machine draft
+obj-item-food-grown-melonlike-barrelmelon--desc = Питательные вещества внутри этой дыни спрессовались и сбродили в крепкий спирт.
+# machine draft
+obj-item-food-grown-melonlike-holymelon--desc = Воду в этой дыне освятило некое божество, особенно неравнодушное к арбузам.
+# machine draft
+obj-item-food-grown-melonlike-watermelon--desc = Он полон водянистой радости.
+# machine draft
+obj-item-food-grown-mushroom-amanita--desc = <I>Amanita Muscaria</I>: выучите ядовитые грибы наизусть. Собирайте только те, что знаете.
+# machine draft
+obj-item-food-grown-mushroom-angel--desc = <I>Amanita Virosa</I>: смертельно ядовитый базидиомицет, полный альфа-аматоксинов.
+# machine draft
+obj-item-food-grown-mushroom-chanterelle--desc = <I>Cantharellus Cibarius</I>: эти весёлые жёлтые грибочки выглядят очень аппетитно!
+# machine draft
+obj-item-food-grown-mushroom-glowshroom--desc = <I>Mycena Bregprox</I>: этот вид грибов светится в темноте.
+# machine draft
+obj-item-food-grown-mushroom-glowshroom-glowcap--desc = <I>Mycena Ruthenia</I>: этот вид грибов светится в темноте, но на самом деле не биолюминесцентный. Они тёплые на ощупь...
+# machine draft
+obj-item-food-grown-mushroom-glowshroom-shadowshroom--desc = <I>Mycena Umbra</I>: этот вид грибов испускает тень вместо света.
+# machine draft
+obj-item-food-grown-mushroom-jupitercup--desc = Странный красный гриб с влажной скользкой поверхностью. Интересно, сколько крошечных червячков нашли внутри свою судьбу.
+# machine draft
+obj-item-food-grown-mushroom-libertycap--desc = <I>Psilocybe Semilanceata</I>: освободите себя!
+# machine draft
+obj-item-food-grown-mushroom-odious_puffball--desc = <I>Lycoperdon Faetidus</I>: этот дождевик считается большой напастью не только из-за крайне раздражающих спор, но и из-за внушительных размеров и неприглядного вида.
+# machine draft
+obj-item-food-grown-mushroom-plumphelmet--desc = <I>Plumus Hellmus</I>: пухленький, мягкий и т-такой манящий~
+# machine draft
+obj-item-food-grown-mushroom-reishi--desc = <I>Ganoderma lucidum</I>: особый гриб, известный целебными и снимающими стресс свойствами.
+# machine draft
+obj-item-food-grown-mushroom-walkingmushroom--desc = <I>Plumus Locomotus</I>: начало великого похода.
+# machine draft
+obj-item-food-grown-nettle--desc = Пожалуй, <B>не</B> стоит трогать это голыми руками...
+# machine draft
+obj-item-food-grown-nettle-death--desc = <span class='danger'>Светящаяся</span> крапива вызывает в вас <span class='bolddanger'>ярость</span> от одного взгляда на неё!
+# machine draft
+obj-item-food-grown-oat--desc = Ешь овёс - делай присед.
+# machine draft
+obj-item-food-grown-olive--desc = Маленький цилиндрический солёный плод, близкий родственник манго. Можно растереть в пасту и смешать с водой для хорошего масла.
+# machine draft
+obj-item-food-grown-onion--desc = Не из-за чего плакать.
+# machine draft
+obj-item-food-grown-onion-red--desc = Вопреки названию, фиолетовый.
+# machine draft
+obj-item-food-grown-peace--desc = Растение, выведенное путём обширной генной инженерии и многократных прививок. Ходят слухи, что оно несёт мир всякому, кто его съест. В широком агронаучном сообществе получило прозвище «Pax Mundi».
+# machine draft
+obj-item-food-grown-peanut--desc = Вкусная пара земляных орешков, скрытая в прочной скорлупе.
+# machine draft
+obj-item-food-grown-peas--desc = Наконец-то... горох.
+# machine draft
+obj-item-food-grown-peppercorn--desc = Этому пыльному чудищу нужен бог...
+# machine draft
+obj-item-food-grown-pineapple--desc = Блорбл.
+# machine draft
+obj-item-food-grown-plum--desc = Любимый фрукт поэтов. Зашибись.
+# machine draft
+obj-item-food-grown-plum-plumb--desc = Кажется очень тяжёлым.
+# machine draft
+obj-item-food-grown-potato--desc = Свари! Разомни! Брось в рагу!
+# machine draft
+obj-item-food-grown-potato-sweet--desc = Сладкий.
+# machine draft
+obj-item-food-grown-potato-wedges--desc = Аккуратно нарезанные дольки картофеля.
+# machine draft
+obj-item-food-grown-pumpkin--desc = Большая и страшная.
+# machine draft
+obj-item-food-grown-pumpkin-blumpkin--desc = Ядовитый родич тыквы.
+# machine draft
+obj-item-food-grown-random--desc = Что это вообще может быть?
+# machine draft
+obj-item-food-grown-redbeet--desc = Красную свёклу не перешибить.
+# machine draft
+obj-item-food-grown-rice--desc = Рис знакомству.
+# machine draft
+obj-item-food-grown-soybeans--desc = Довольно пресные, но какие возможности...
+# machine draft
+obj-item-food-grown-star_cactus--desc = Колючий круглый комок колючих звёздных кактусов. И нет, звёздным его называют не потому, что он в космосе.
+# machine draft
+obj-item-food-grown-sugarcane--desc = Приторно-сладкий.
+# machine draft
+obj-item-food-grown-sugarcane-saltcane--desc = Безбожно солёный, погибель слизней, сокровище лошадей.
+# machine draft
+obj-item-food-grown-tea--desc = Эти ароматные верхушки чайного куста можно высушить и получить чай.
+# machine draft
+obj-item-food-grown-tobacco--desc = Высушите их, чтобы было что покурить.
+# machine draft
+obj-item-food-grown-tobacco-space--desc = Высушите их, чтобы было что покурить по-космически.
+# machine draft
+obj-item-food-grown-toechtauese--desc = Веточка с ягодами тёхтаузе. На Мотыльковом флоте их обожают, но не в таком виде.
+# machine draft
+obj-item-food-grown-tomato--desc = Я говорю «помидор», вы говорите «томат».
+# machine draft
+obj-item-food-grown-tomato-blood--desc = Такой кровавый... такой... очень... кровавый.... ААААА!!!!
+# machine draft
+obj-item-food-grown-tomato-blue--desc = Я говорю «голубой помидор», вы говорите «голубой томат».
+# machine draft
+obj-item-food-grown-tomato-blue-bluespace--desc = Такой смазанный, что можно проскользнуть сквозь пространство-время.
+# machine draft
+obj-item-food-grown-tomato-killer--desc = Я говорю «помидор», вы говорите «томат»... БОЖЕ, ОН ЖРЁТ МОИ НОГИ!!
+# machine draft
+obj-item-food-grown-vanillapod--desc = От него толстеют... М-м-м... ваниль.
+# machine draft
+obj-item-food-grown-wheat--desc = Эх... пшеница... опять по зёрнышку?
+# machine draft
+obj-item-food-grown-whitebeet--desc = Белую свёклу не перешибить.

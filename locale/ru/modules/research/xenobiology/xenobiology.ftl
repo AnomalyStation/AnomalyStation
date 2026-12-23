@@ -271,3 +271,15 @@ you-activate-and-fresh-air-bursts-out = Вы активируете { CASE($a1, 
 you-feel-time-slow-down = Вы чувствуете, как время замедляется...
 # machine draft
 you-feel-different-2 = Вы чувствуете себя иначе...
+# machine draft
+you-dump-the-maximizer-on-the-slime = Вы выливаете максимизатор на экстракт слайма. Теперь его можно использовать в общей сложности 5 раз!
+# machine draft
+you-apply-the-enhancer-to-the-slime = Вы наносите усилитель на экстракт слайма. Теперь его можно использовать ещё один раз.
+# machine draft
+this-slime-has-already-consumed-a-mutato = Этот слайм уже поглотил мутатор, ещё один сделал бы его слишком нестабильным!
+# machine draft
+your-old-name-of-fades-away-and = Ваше старое имя { $a1 } угасает, и новое имя { $a2 } закрепляется в вашем сознании.
+# machine draft
+your-mind-tingles-as-you-are-fed = Когда вам скармливают зелье, ваш разум покалывает. Теперь вы слышите радиоволны!
+# machine draft
+your-skin-starts-forming-odd-patterns-pa = На вашей коже начинают проступать странные узоры, умиротворяющие существ вокруг.

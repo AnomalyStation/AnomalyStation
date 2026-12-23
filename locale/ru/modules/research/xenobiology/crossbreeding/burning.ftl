@@ -61,3 +61,7 @@ lets-off-a-hypnotizing-pink-glow = { CAPITALIZE(CASE($a1, "nom")) } излуча
 crystallizes-into-a-large-shield = { CAPITALIZE(CASE($a1, "nom")) } кристаллизуется в большой щит!
 # machine draft
 flattens-into-a-glowing-rainbow-blade = { CAPITALIZE(CASE($a1, "nom")) } расплющивается в светящийся радужный клинок.
+# machine draft
+a-baby-slime-emerges-from-and-it = Из { CASE($a1, "gen") } появляется детёныш слайма, трётся о { CASE($a2, "acc") } и голодно булькает!
+# machine draft
+sublimates-the-flesh-around-s-arm-transf = { CAPITALIZE(CASE($a1, "nom")) } испаряет плоть на руке { CASE($a2, "gen") }, превращая кость в жуткий клинок!

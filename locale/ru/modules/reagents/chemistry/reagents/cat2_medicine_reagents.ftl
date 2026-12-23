@@ -24,3 +24,13 @@ a-rubbery-liquid-coats-s-burns-looks = Резиновая жидкость по�
 your-body-is-trying-to-give-up = Ваше тело пытается сдаться, но сердце всё ещё бьётся!
 # machine draft
 you-feel-something-rupturing-inside-your = Вы чувствуете, как что-то разрывается в вашей груди!
+# machine draft
+you-lose-and-the-malevolent-spirits-smir = Вы проигрываете, и злобные духи зловеще ухмыляются, окружая ваше тело.
+# machine draft
+you-feel-more-tired-than-you-usually = Вы чувствуете себя более усталым, чем обычно. Возможно, если немного прикрыть глаза...
+# machine draft
+the-liquid-fails-to-properly-stick-on = Жидкость не держится как следует на { CASE($a1, "pre") }. Сначала нужно залечить ожоги { CASE($a2, "gen") }!
+# machine draft
+the-liquid-fails-to-properly-stick-on-2 = Жидкость не держится как следует на { CASE($a1, "pre") }. Её недостаточно, чтобы убрать обугливание!
+# machine draft
+a-rubbery-liquid-partially-mends-it-seem = Резиновая жидкость частично заживляет { CASE($a1, "acc") }... Похоже, чтобы полностью убрать обугливание, нужно ещё!

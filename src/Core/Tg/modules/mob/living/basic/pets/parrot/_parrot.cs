@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_parrot__parrot;
 
 namespace Anomaly.Core.Tg;
 
@@ -163,7 +164,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         obj_item held_item = get_active_held_item() as obj_item;
-        Dm.append(ref dot, Dm.text("It appears to []", held_item == null ? "not be holding anything." : Dm.text("be holding \\a [].", held_item)));
+        Dm.append(ref dot, I18n.T(Tx.it_appears_to, held_item == null ? "not be holding anything." : I18n.T(Tx.be_holding, held_item)));
 
         if (stat != DEAD)
             return dot;

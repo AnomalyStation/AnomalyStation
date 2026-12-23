@@ -82,3 +82,9 @@ leave-a-comment = Оставить комментарий.
 by-redacted-d-notice-notice = Автор: [УДАЛЕНО]. D-уведомление.
 # machine draft
 this-message-was-deemed-dangerous-to-the = Это сообщение признано опасным для общего благополучия станции и помечено D-уведомлением.
+# machine draft
+posted-by = Опубликовал: { $a1 }
+# machine draft
+attention = ВНИМАНИЕ: { $a1 }
+# machine draft
+by-at = Автор: { $a1 }, время: { $a2 }

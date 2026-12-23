@@ -18,3 +18,5 @@ you-have-been-locked-down = Вас заблокировали!
 notice-cyborg-lockdown-lifted = ВНИМАНИЕ - блокировка киборга снята
 # machine draft
 alert-cyborg-lockdown-detected = ВНИМАНИЕ - обнаружена блокировка киборга
+# machine draft
+the-approximate-location-of-the-console = Примерное местоположение консоли, удерживающей вас в блокировке: { $a1 }

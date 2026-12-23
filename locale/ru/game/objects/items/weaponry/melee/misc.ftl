@@ -98,3 +98,7 @@ bam-bo-2 = бам-Бо
 bamboo-bo = бамбуковый Бо
 # machine draft
 you-easily-splat = Вы легко давите { CASE($a1, "acc") }.
+# machine draft
+begins-to-tie-a-noose-with-s = { CAPITALIZE(CASE($a1, "nom")) } начинает вязать петлю из шнура { CASE($a2, "gen") }! Похоже на попытку самоубийства!
+# machine draft
+is-strangling-self-with-s-cord-it = { CAPITALIZE(CASE($a1, "nom")) } душит себя шнуром { CASE($a3, "gen") }! Похоже на попытку самоубийства!

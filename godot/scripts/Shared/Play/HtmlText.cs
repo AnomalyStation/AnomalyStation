@@ -707,7 +707,7 @@ public static class HtmlText
             end++;
         switch (tag.Substring(0, end))
         {
-            case "br" or "p" or "div" or "li" or "tr" or "hr" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6" or "table" or "ul" or "ol" or "center" or "blockquote" or "pre":
+            case "br" or "p" or "div" or "li" or "tr" or "hr" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6" or "table" or "ul" or "ol" or "center" or "blockquote" or "pre" or "fieldset" or "legend":
                 return true;
         }
         return false;

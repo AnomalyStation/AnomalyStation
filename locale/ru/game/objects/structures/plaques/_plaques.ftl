@@ -42,3 +42,5 @@ you-engrave = Вы гравируете { CASE($a1, "acc") }.
 fastens-to = { CAPITALIZE(CASE($a1, "nom")) } пристёгивает { CASE($a2, "acc") } к { CASE($a3, "dat") }.
 # machine draft
 you-attach-to = Вы прикрепляете { CASE($a1, "acc") } к { CASE($a2, "dat") }.
+# machine draft
+title-this-plaque-e-g-best-hop = Дайте название этой табличке. (например, «Награда лучшему ГП», «Великий мемориал войны пеплоходцев»)

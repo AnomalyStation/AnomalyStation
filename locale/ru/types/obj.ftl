@@ -417,3 +417,19 @@ obj-tear_in_reality = разрыв в ткани реальности
     .ins = разрывом в ткани реальности
     .pre = разрыве в ткани реальности
     .gender = male
+# machine draft
+obj-energy_ball--desc = Энергетический шар.
+# machine draft
+obj-lightning_thrower--desc = Разогнанный СМЭС, переполненный энергией.
+# machine draft
+obj-narsie--desc = Ваш разум начинает пузыриться и растекаться, пытаясь постичь увиденное.
+# machine draft
+obj-reality_tear--desc = Вглядываясь в бездну, вы можете думать лишь об одном... «А стоит ли мне стоять так близко?»
+# machine draft
+obj-reality_tear-temporary--desc = Благодарите судьбу, что это оказалось не рядом с вами.
+# machine draft
+obj-singularity--desc = Гравитационная сингулярность.
+# machine draft
+obj-singularity-dark_matter--desc = <i>«Она и прекрасна, и ужасна, космический парадокс, противоречащий всякой логике. Я не могу отвести от неё глаз, хотя знаю, что она может поглотить нас всех в мгновение ока».</i><br>- Старший инженер Тэнсин Накамура
+# machine draft
+obj-tear_in_reality--desc = Это неправильно.

@@ -78,7 +78,7 @@ public partial class datum_latejoin_menu : datum
     public virtual void scream_at_player(mob_dead_new_player player = null)
     {
         if (!Dm.truthy(player.jobs_menu_mounted))
-            to_chat(player, span_notice("If the late join menu isn't showing, hold CTRL while clicking the join button!"));
+            to_chat(player, span_notice(I18n.T(Tx.if_the_late_join_menu_isnt_showing)));
     }
 
     // tg: code/modules/mob/dead/new_player/latejoin_menu.dm:42

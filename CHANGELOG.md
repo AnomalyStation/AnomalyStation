@@ -15,6 +15,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - A language is a folder of plain files (`assets/locale`), so another language can be added without changing the game.
 - Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
 - Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).
+- Examine boxes and the messages of joining a round are shown in the chosen language too, where it has them.
+
+### Fixed
+
+- An examine box shows the description on its own line, not run together with the name.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 

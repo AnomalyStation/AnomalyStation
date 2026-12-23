@@ -30,3 +30,25 @@ sending = Отправка...{" "}
 starts-charging-up = { CAPITALIZE(CASE($a1, "nom")) } начинает заряжаться.
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm
 ready-for-delivery = Готов к доставке.
+# machine draft
+you-toggle = Вы переключаете { CASE($a1, "acc") }: { $a2 }.
+# machine draft
+the-scrambling-signal-can-now-be-tracked = Теперь сигнал глушителя можно отследить по GPS.
+# machine draft
+turning-the-scrambler-on-will-make-the = Если включить скремблер, шаттл можно будет отследить по GPS. Вы уверены, что хотите это сделать?
+# machine draft
+scrambler = Скремблер
+# machine draft
+you-retrieve-the-siphoned = Вы забираете выкачанное: { $a1 }!
+# machine draft
+theres-nothing-to-withdraw = Снимать нечего.
+# machine draft
+data-theft-signal-detected-source-regist = Обнаружен сигнал кражи данных; источник зарегистрирован на местных GPS-устройствах.
+# machine draft
+locator-recharging = локатор перезаряжается!
+# machine draft
+no-valuables-located-try-again-later = Ценностей не обнаружено. Повторите попытку позже.
+# machine draft
+located-at = Обнаружено: { $a1 } (зона: { $a2 })
+# machine draft
+a-million-voices-echo-in-your-head = Миллион голосов отдаётся эхом у вас в голове... <i>"Йа-а-арр, спасибо за добычу, сухопутная крыса. За тебя возьмут выкуп с твоей станции, так что скоро мы отправим тебя обратно...</i>

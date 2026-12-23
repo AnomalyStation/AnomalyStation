@@ -76,3 +76,7 @@ you-feel-a-sudden-weakness-as-blood = Вы чувствуете внезапну
 and-into = {" "}и в { CASE($a1, "acc") }
 # machine draft
 blood-from-nearby-creatures-is-drawn-tow = Кровь ближайших существ притягивается к { CASE($a1, "dat") } и стекает в { CASE($a2, "acc") }!
+# machine draft
+you-arent-quite-sure-what-this-is = Вы не совсем понимаете, что это. Может, в отделе РнД знают, что с этим делать?
+# machine draft
+begins-to-shake-and-in-the-distance = { CAPITALIZE(CASE($a1, "nom")) } начинает трястись, и вдалеке раздаётся шум беснующихся животных!

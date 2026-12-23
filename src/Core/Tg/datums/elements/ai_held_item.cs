@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_ai_held_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,7 +82,7 @@ public partial class datum_element_ai_held_item : datum_element
         obj_item carried_item = get_held_item(source);
         if (carried_item == null)
             return;
-        Dm.append(ref examine_text, span_notice(Dm.text("[] [] carrying [].", source.p_They(), source.p_are(), carried_item.examine_title(user))));
+        Dm.append(ref examine_text, span_notice(I18n.T(Tx.carrying, source.p_They(), source.p_are(), carried_item.examine_title(user))));
     }
 
     /// If we died, drop anything we were carrying

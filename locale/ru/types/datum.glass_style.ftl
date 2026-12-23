@@ -2785,3 +2785,657 @@ datum-glass_style-has_foodtype-soup-watery_soup = Миска воды
     .ins = Миской воды
     .pre = Миске воды
     .gender = female
+# machine draft
+datum-glass_style-drinking_glass-absinthe--desc = Крепок ровно настолько, насколько пахнет.
+# machine draft
+datum-glass_style-drinking_glass-acid_spit--desc = Напиток от Nanotrasen. Сделан из живых инопланетян.
+# machine draft
+datum-glass_style-drinking_glass-admiralty--desc = Слава адмиралу, ибо несёт он добрые вести и ром в придачу.
+# machine draft
+datum-glass_style-drinking_glass-agua_fresca--desc = На 90% вода, но всё равно освежает.
+# machine draft
+datum-glass_style-drinking_glass-ale--desc = Ледяная пинта вкуснейшего эля.
+# machine draft
+datum-glass_style-drinking_glass-alexander--desc = Сливочное изысканное наслаждение, которое крепче, чем кажется.
+# machine draft
+datum-glass_style-drinking_glass-alliescocktail--desc = Напиток из ваших союзников.
+# machine draft
+datum-glass_style-drinking_glass-aloe--desc = Очень, очень, очень хорошо.
+# machine draft
+datum-glass_style-drinking_glass-aloejuice--desc = Полезный и освежающий сок.
+# machine draft
+datum-glass_style-drinking_glass-amaretto--desc = Сладкий и тягучий на вид напиток.
+# machine draft
+datum-glass_style-drinking_glass-amaretto_alexander--desc = Сливочное изысканное наслаждение, и впрямь такое же мягкое, каким кажется.
+# machine draft
+datum-glass_style-drinking_glass-amaretto_sour--desc = Эта сладкая вариация сауэра полюбилась тизирианцам за свою орехово-яичную натуру. Всё равно отлично подходит почти под любой вкус, если вы не веган.
+# machine draft
+datum-glass_style-drinking_glass-amasec--desc = Всегда пригодится перед БОЕМ!!!
+# machine draft
+datum-glass_style-drinking_glass-amaterasu--desc = И вышла Аматэрасу из Небесного грота, и свет вернулся в мир.
+# machine draft
+datum-glass_style-drinking_glass-andalusia--desc = Приятный напиток со странным названием.
+# machine draft
+datum-glass_style-drinking_glass-antifreeze--desc = Предельное освежение.
+# machine draft
+datum-glass_style-drinking_glass-ants--desc = До дна...?
+# machine draft
+datum-glass_style-drinking_glass-aperitivo--desc = Ярко-красный цвет будит аппетит, но, пожалуй, сначала стоит это с чем-нибудь смешать.
+# machine draft
+datum-glass_style-drinking_glass-applejack--desc = Кажется, вы могли бы пить это всю ночь напро-ло-шадь.
+# machine draft
+datum-glass_style-drinking_glass-arnold_palmer--desc = После пары глотков хочется помахать клюшкой для гольфа.
+# machine draft
+datum-glass_style-drinking_glass-atomicbomb--desc = Nanotrasen не может нести юридическую ответственность за ваши действия после употребления.
+# machine draft
+datum-glass_style-drinking_glass-b52--desc = Калуа, ирландские сливки и коньяк. Вас разбомбит.
+# machine draft
+datum-glass_style-drinking_glass-bacchus_blessing--desc = Вы и не думали, что жидкость может быть настолько отвратительной. Вы точно уверены...?
+# machine draft
+datum-glass_style-drinking_glass-bahama_mama--desc = Тропический коктейль со сложным букетом вкусов.
+# machine draft
+datum-glass_style-drinking_glass-banana--desc = Сырая сущность банана. ХОНК.
+# machine draft
+datum-glass_style-drinking_glass-banana_peel--desc = Древние предания клоунов гласят, что пюре из банановой кожуры полезно для крови, но вы правда собираетесь слушать медицинские советы клоуна о бананах?
+# machine draft
+datum-glass_style-drinking_glass-bananahonk--desc = Напиток из клоунского рая.
+# machine draft
+datum-glass_style-drinking_glass-bananashake--desc = Молочный коктейль со вкусом банана.
+# machine draft
+datum-glass_style-drinking_glass-banzai_ti--desc = Напиток, чтобы прожить десять тысяч лет, — так что пейте медленно.
+# machine draft
+datum-glass_style-drinking_glass-barefoot--desc = Босая и беременная.
+# machine draft
+datum-glass_style-drinking_glass-bartenders_handshake--desc = Воистину напиток, который может полюбить только родная мать (или отец).
+# machine draft
+datum-glass_style-drinking_glass-bastion_bourbon--desc = Если вам тоскливо, положитесь на маслянистый вкус нашего бурбона «Бастион».
+# machine draft
+datum-glass_style-drinking_glass-beepsky_smash--desc = Тяжёлый, горячий и крепкий. Совсем как железный кулак ЗАКОНА.
+# machine draft
+datum-glass_style-drinking_glass-beer--desc = Ледяная пинта пива.
+# machine draft
+datum-glass_style-drinking_glass-beer-green--desc = Ледяная пинта зелёного пива. Празднично.
+# machine draft
+datum-glass_style-drinking_glass-beer-light--desc = Ледяная пинта солодового ликёра.
+# machine draft
+datum-glass_style-drinking_glass-berry_blast--desc = Классический напиток, свежеприготовленный из собранных вручную ягод. Или нет.
+# machine draft
+datum-glass_style-drinking_glass-berryjuice--desc = Ягодный сок. А может, это варенье. Какая разница?
+# machine draft
+datum-glass_style-drinking_glass-between_the_sheets--desc = Единственный напиток с этикеткой, напоминающей о политике нулевой терпимости Nanotrasen к беспорядочным связям.
+# machine draft
+datum-glass_style-drinking_glass-bilk--desc = Варево из молока и пива. Для алкоголиков, боящихся остеопороза.
+# machine draft
+datum-glass_style-drinking_glass-bitters--desc = Обычно это с чем-нибудь смешивают, но дело ваше.
+# machine draft
+datum-glass_style-drinking_glass-bitters_soda--desc = Более мягкая и сухая замена имбирному пиву для успокоения бурлящих животиков. Формально содержит алкоголь, но в столь малой доле, что детям и беременным можно не волноваться.
+# machine draft
+datum-glass_style-drinking_glass-black_russian--desc = Для тех, кто не переносит лактозу. Такой же шикарный, как «Белый русский».
+# machine draft
+datum-glass_style-drinking_glass-blank_paper--desc = Шипучий коктейль для тех, кто хочет начать с чистого листа.
+# machine draft
+datum-glass_style-drinking_glass-blazaam--desc = Бокал будто скользит между реальностями. Заодно помогает избавиться от Беренстейнов.
+# machine draft
+datum-glass_style-drinking_glass-blood--desc = Вы уверены, что это томатный сок?
+# machine draft
+datum-glass_style-drinking_glass-bloody_mary--desc = Томатный сок с водкой и капелькой лайма. На вкус как жидкое убийство.
+# machine draft
+datum-glass_style-drinking_glass-blue_blazer--desc = Зрелищный напиток, придуманный одним из отцов коктейльного дела: пылающий виски переливают между двумя стаканами. Не подавать, если на улице выше пятидесяти градусов по Фаренгейту, — хотя на космической станции это не особо волнует.
+# machine draft
+datum-glass_style-drinking_glass-blue_hawaiian--desc = Тропический отпуск в бокале.
+# machine draft
+datum-glass_style-drinking_glass-bluecherryshake--desc = Экзотический голубой молочный коктейль.
+# machine draft
+datum-glass_style-drinking_glass-booger--desc = Фууу...
+# machine draft
+datum-glass_style-drinking_glass-bosozoku--desc = Освежающий летний напиток, любимый по всему Марсу и за его пределами. Любое сходство с шанди или радлером случайно.
+# machine draft
+datum-glass_style-drinking_glass-boston_sour--desc = Классическая вариация виски-сауэра, где яичный белок даёт текстуру и плотность. Вопреки некоторым утверждениям, алкоголь виски белок не стерилизует, но если с яйцами обращались правильно, то, наверное, всё в порядке...
+# machine draft
+datum-glass_style-drinking_glass-branca_menta--desc = Бокал «Бранка Мента» — идеально для ленивых жарких воскресных летних вечеров.
+# machine draft
+datum-glass_style-drinking_glass-brandy_crusta--desc = Сахарный ободок этого напитка напоминает приторный снег… или просто сладкую «Маргариту».
+# machine draft
+datum-glass_style-drinking_glass-brave_bull--desc = Текила и кофейный ликёр, соединённые в аппетитную смесь. Пейте до дна.
+# machine draft
+datum-glass_style-drinking_glass-bug_spray--desc = Ваши глаза начинают слезиться, когда до них добирается едкий спиртовой дух.
+# machine draft
+datum-glass_style-drinking_glass-bungojuice--desc = Экзотика! Вы уже чувствуете себя как в отпуске.
+# machine draft
+datum-glass_style-drinking_glass-cafe_latte--desc = Приятный, крепкий и освежающий напиток для чтения.
+# machine draft
+datum-glass_style-drinking_glass-caramelshake--desc = Молочный коктейль со вкусом карамели.
+# machine draft
+datum-glass_style-drinking_glass-carrotjuice--desc = Всё равно что морковка, только без хруста.
+# machine draft
+datum-glass_style-drinking_glass-casino--desc = Для тех случаев, когда хочется чувствовать себя шикарно, спуская зарплату в игровых автоматах.
+# machine draft
+datum-glass_style-drinking_glass-champagne--desc = В высоком фужере отчётливо видно, как медленно поднимаются пузырьки.
+# machine draft
+datum-glass_style-drinking_glass-changelingsting--desc = Жгучий напиток.
+# machine draft
+datum-glass_style-drinking_glass-cherryshake--desc = Молочный коктейль со вкусом вишни.
+# machine draft
+datum-glass_style-drinking_glass-choccyshake--desc = Молочный коктейль со вкусом шоколада.
+# machine draft
+datum-glass_style-drinking_glass-chocolatepudding--desc = Вкусно.
+# machine draft
+datum-glass_style-drinking_glass-cinderella--desc = В этой штуке нет ни капли алкоголя.
+# machine draft
+datum-glass_style-drinking_glass-coconut_milk--desc = Квинтэссенция тропиков, надёжно заключённая в стакане.
+# machine draft
+datum-glass_style-drinking_glass-coconut_rum--desc = Вдохните и расслабьтесь: вы в отпуске, пока этот стакан не опустеет.
+# machine draft
+datum-glass_style-drinking_glass-coffee--desc = Не уроните, а то кипяток и осколки разлетятся во все стороны.
+# machine draft
+datum-glass_style-drinking_glass-cognac--desc = Чёрт, стоит только взять это в руки, и чувствуешь себя каким-то французским аристократом.
+# machine draft
+datum-glass_style-drinking_glass-cream--desc = Фууу...
+# machine draft
+datum-glass_style-drinking_glass-cream_soda--desc = Классический космоамериканский газированный напиток со вкусом ванили.
+# machine draft
+datum-glass_style-drinking_glass-creme_de_cacao--desc = С этого скромного ингредиента начался миллион исков о дедовщине и алкогольных отравлений.
+# machine draft
+datum-glass_style-drinking_glass-creme_de_coconut--desc = Ничуть не грозный стакан кокосового ликёра.
+# machine draft
+datum-glass_style-drinking_glass-creme_de_menthe--desc = Только глядя на него, почти ощущаешь первое дыхание весны.
+# machine draft
+datum-glass_style-drinking_glass-crevice_spike--desc = Либо вышибет из вас хмель, либо вырубит напрочь. Скорее всего, и то и другое.
+# machine draft
+datum-glass_style-drinking_glass-cuba_libre--desc = Классическая смесь рома, колы и лайма. Любимый напиток революционеров всех стран!
+# machine draft
+datum-glass_style-drinking_glass-cucumberjuice--desc = Стакан огуречного сока.
+# machine draft
+datum-glass_style-drinking_glass-cucumberlemonade--desc = Лимонад пахнет огурцом; уверен, меня не отравят.
+# machine draft
+datum-glass_style-drinking_glass-curacao--desc = Он синий, да-ба-ди.
+# machine draft
+datum-glass_style-drinking_glass-daiquiri--desc = Чистый, простой, натуральный. Кубинская классика.
+# machine draft
+datum-glass_style-drinking_glass-dark_and_stormy--desc = Гром и молния, очень, очень страшно.
+# machine draft
+datum-glass_style-drinking_glass-demonsblood--desc = От одного взгляда на эту штуку волосы на затылке встают дыбом.
+# machine draft
+datum-glass_style-drinking_glass-devilskiss--desc = Жутковатое времечко!
+# machine draft
+datum-glass_style-drinking_glass-doctor_delight--desc = Любимый напиток космического доктора. Гарантированно восстанавливает телесные повреждения; побочные эффекты включают тягу к еде и голод.
+# machine draft
+datum-glass_style-drinking_glass-dr_gibb--desc = Доктор Гибб. Не так опасен, как может показаться по названию.
+# machine draft
+datum-glass_style-drinking_glass-driestmartini--desc = Только для опытных. Вам кажется, что в стакане плавает песок.
+# machine draft
+datum-glass_style-drinking_glass-drunken_espatier--desc = Напиток, с которым легче смотреть в лицо смерти.
+# machine draft
+datum-glass_style-drinking_glass-drunkenblumpkin--desc = Напиток для пьяниц.
+# machine draft
+datum-glass_style-drinking_glass-duplex--desc = Пить один компонент отдельно от другого считается ужасным моветоном.
+# machine draft
+datum-glass_style-drinking_glass-erikasurprise--desc = Сюрприз в том, что он зелёный!
+# machine draft
+datum-glass_style-drinking_glass-ersatzche--desc = Любопытный напиток, придуманный в баре-гриле «Синяя комната» в Новой Осаке. Вкусная вариация на тему мексиканского тепаче на пивной основе.
+# machine draft
+datum-glass_style-drinking_glass-fanciulli--desc = Стакан Фанчулли. Это просто Манхэттен с Фернетом.
+# machine draft
+datum-glass_style-drinking_glass-fernet--desc = Стакан чистого Фернета. Только законченный безумец станет пить такое в одиночку.
+# machine draft
+datum-glass_style-drinking_glass-fernet_cola--desc = Обрезанная бутылка из-под колы, наполненная Фернет-колой. Нет ничего лучше после того, как объешься как свинья.
+# machine draft
+datum-glass_style-drinking_glass-fetching_fizz--desc = Вызывает у пьющего магнетизм. Начинался как барный розыгрыш, но стал популярен у шахтёров и сборщиков металлолома. Металлическое послевкусие.
+# machine draft
+datum-glass_style-drinking_glass-fire_ants--desc = Это ужасная идея.
+# machine draft
+datum-glass_style-drinking_glass-flip_cocktail--desc = Раскалённая кочерга, к сожалению, не прилагается.
+# machine draft
+datum-glass_style-drinking_glass-four_bit--desc = Прямиком из недр марсианского хакерского слёта.
+# machine draft
+datum-glass_style-drinking_glass-french_75--desc = Названный в честь полевого артиллерийского орудия французских войск начала XX века, этот изысканный коктейль с шампанским не раз менялся на протяжении истории, но его способность навевать победу осталась неизменной.
+# machine draft
+datum-glass_style-drinking_glass-fringe_weaver--desc = Удивительно, как он не выливается из стакана.
+# machine draft
+datum-glass_style-drinking_glass-frosty_dorf--desc = Травяной вариант дварфийской классики. От него хочется выкопать крепость в горе.
+# machine draft
+datum-glass_style-drinking_glass-fruit_wine--desc = Вино из выращенных растений.
+# machine draft
+datum-glass_style-drinking_glass-fuel--desc = Если вы не промышленный инструмент, пить это, скорее всего, небезопасно.
+# machine draft
+datum-glass_style-drinking_glass-funky_monkey--desc = Классический напиток из шоколада и банана. Официально ни одна обезьяна не пострадала.
+# machine draft
+datum-glass_style-drinking_glass-gargle_blaster--desc = Словно вам вышибают мозги долькой лимона, обёрнутой вокруг большого золотого кирпича.
+# machine draft
+datum-glass_style-drinking_glass-garibaldi--desc = Напиток объединителей и революционеров.
+# machine draft
+datum-glass_style-drinking_glass-gibbfloats--desc = Доктор Гибб с мороженым сверху.
+# machine draft
+datum-glass_style-drinking_glass-gin--desc = Кристально чистый стакан джина «Гриффитер».
+# machine draft
+datum-glass_style-drinking_glass-gin_garden--desc = Эй, кто-то забыл положить в мой коктейль травы и... огурец!
+# machine draft
+datum-glass_style-drinking_glass-ginfizz--desc = Освежающе лимонный, восхитительно сухой.
+# machine draft
+datum-glass_style-drinking_glass-ginger_amaretto--desc = Веточка розмарина придаёт напитку приятный аромат, и она тут всё-таки не только для понтов!
+# machine draft
+datum-glass_style-drinking_glass-gintonic--desc = Мягкий, но всё же отличный коктейль. Пейте, как истинный англичанин.
+# machine draft
+datum-glass_style-drinking_glass-godfather--desc = Классика из старой Италии, любимая гангстерами; молитесь, чтобы апельсиновая цедра не оказалась у вас во рту.
+# machine draft
+datum-glass_style-drinking_glass-godmother--desc = Коктейль с чудесным свежим ароматом, истинное сицилийское наслаждение.
+# machine draft
+datum-glass_style-drinking_glass-goldschlager--desc = Стопроцентное доказательство того, что девочки-подростки выпьют что угодно, лишь бы в нём было золото.
+# machine draft
+datum-glass_style-drinking_glass-grappa--desc = Отличный напиток, изначально придуманный, чтобы не пропадали отходы виноделия.
+# machine draft
+datum-glass_style-drinking_glass-grasshopper--desc = Вы и не знали, что съедобные напитки бывают такими зелёными.
+# machine draft
+datum-glass_style-drinking_glass-green_giant--desc = Классический напиток, если вам нравятся сок из ростков пшеницы и семена чиа.
+# machine draft
+datum-glass_style-drinking_glass-grenadine--desc = Вкусный ароматизированный сироп.
+# machine draft
+datum-glass_style-drinking_glass-grey_bull--desc = Как ни странно, он не серый.
+# machine draft
+datum-glass_style-drinking_glass-grog--desc = Прекрасный и добротный напиток для Космоса.
+# machine draft
+datum-glass_style-drinking_glass-hakka_mate--desc = Идеальный напиток для хакинга. Только не лейте его на компьютер, это вас лишь замедлит.
+# machine draft
+datum-glass_style-drinking_glass-hcider--desc = На вкус как осень... а нет, листопад!
+# machine draft
+datum-glass_style-drinking_glass-hearty_punch--desc = Ароматный напиток, который подают обжигающе горячим. По народным преданиям, он чуть ли не мёртвого поднимет.
+# machine draft
+datum-glass_style-drinking_glass-helianthus--desc = Ещё одна причина отрезать себе ухо...
+# machine draft
+datum-glass_style-drinking_glass-herbal_liqueur--desc = Интересно, сколько же трав понадобилось на этот стакан.
+# machine draft
+datum-glass_style-drinking_glass-hippies_delight--desc = Напиток, который любили в 1960-х.
+# machine draft
+datum-glass_style-drinking_glass-hiveminderaser--desc = На случай, когда даже щит разума не спасает.
+# machine draft
+datum-glass_style-drinking_glass-holywater--desc = Стакан святой воды.
+# machine draft
+datum-glass_style-drinking_glass-hooch--desc = Вот теперь вы действительно опустились на самое дно... ваша печень собрала вещи и ушла прошлой ночью.
+# machine draft
+datum-glass_style-drinking_glass-hot_ice_coffee--desc = Изысканный напиток - явно обошёлся недёшево.
+# machine draft
+datum-glass_style-drinking_glass-hot_toddy--desc = Хоть на мгновение уносит вас прочь от холода той морозной дыры, в которой вы находитесь.
+# machine draft
+datum-glass_style-drinking_glass-hydrogen_peroxide--desc = Отец всех освежающих напитков. Наверняка отличный на вкус, верно?
+# machine draft
+datum-glass_style-drinking_glass-ice--desc = Вообще-то туда полагается налить что-нибудь ещё...
+# machine draft
+datum-glass_style-drinking_glass-icecoffee--desc = Напиток, чтобы взбодриться и освежиться!
+# machine draft
+datum-glass_style-drinking_glass-iced_beer--desc = Пиво такое ледяное, что воздух вокруг него замерзает.
+# machine draft
+datum-glass_style-drinking_glass-icegrave--desc = Один большой кубик льда, плавающий в жидкостях, по большей части непригодных для людей. Стакан покрыт инеем; чудо, что он ещё не лопнул.
+# machine draft
+datum-glass_style-drinking_glass-icetea--desc = Натуральный вкус, богатый антиоксидантами.
+# machine draft
+datum-glass_style-drinking_glass-imperial_mai_tai--desc = Ну кто в наше время вообще тратится на оршад? Орех корта - вот новый тренд, детка.
+# machine draft
+datum-glass_style-drinking_glass-improved_whiskey--desc = Потомок «Олд фэшнда», который заодно старше самого «Олд фэшнда» лет на десять. Знаток истории коктейлей сумеет разрешить этот парадокс.
+# machine draft
+datum-glass_style-drinking_glass-irish_cream--desc = Сливки, смешанные с виски. А чего вы ещё ждали от ирландцев?
+# machine draft
+datum-glass_style-drinking_glass-irishcarbomb--desc = Ирландская бомба в машине.
+# machine draft
+datum-glass_style-drinking_glass-irishcoffee--desc = Кофе и алкоголь. По утрам пить это веселее, чем мимозу.
+# machine draft
+datum-glass_style-drinking_glass-italian_coco--desc = Вариация на тему зимнего фаворита, чтобы угодить всем.
+# machine draft
+datum-glass_style-drinking_glass-jack_rose--desc = Ещё немного таких, и вам и впрямь начнёт казаться, что пальцы ног у вас - розы.
+# machine draft
+datum-glass_style-drinking_glass-jungle_bird--desc = СКРИИ! Никаких пьяных в машинном отделении! СКРИИ!
+# machine draft
+datum-glass_style-drinking_glass-kahlua--desc = ЧЁРТ, ЭТА ШТУКА ВЫГЛЯДИТ РОБАСТНО!
+# machine draft
+datum-glass_style-drinking_glass-kamikaze--desc = Божественный ветер.
+# machine draft
+datum-glass_style-drinking_glass-kings_ransom--desc = Странный напиток, ухитряющийся соединить множество, казалось бы, несовместимых вкусов в один гармоничный.
+# machine draft
+datum-glass_style-drinking_glass-konococo_rumtini--desc = Считается вполне приличным напитком на завтрак в Малых Гавайях.
+# machine draft
+datum-glass_style-drinking_glass-kortara--desc = Перебродивший нектар ореха корта, который любят ящеры по всей галактике.
+# machine draft
+datum-glass_style-drinking_glass-kumicho--desc = Как и американский Крёстный отец, Кумитё изыскан, крепок и почти наверняка связан с незаконной деятельностью.
+# machine draft
+datum-glass_style-drinking_glass-last_word--desc = Говорит сам за себя.
+# machine draft
+datum-glass_style-drinking_glass-lemon_lime--desc = Вы почти уверены, что настоящие фрукты к этому ни разу не прикасались.
+# machine draft
+datum-glass_style-drinking_glass-lemonade--desc = От этого напитка почему-то накатывает ностальгия.
+# machine draft
+datum-glass_style-drinking_glass-lemonjuice--desc = Кисло...
+# machine draft
+datum-glass_style-drinking_glass-limejuice--desc = Стакан кисло-сладкого лаймового сока.
+# machine draft
+datum-glass_style-drinking_glass-long_haul--desc = Идеальный спутник одинокого дальнего перелёта.
+# machine draft
+datum-glass_style-drinking_glass-long_john_silver--desc = Назван в честь знаменитого пирата, который то ли существовал, то ли нет. Но зачем позволять правде портить хорошую байку?
+# machine draft
+datum-glass_style-drinking_glass-longislandicedtea--desc = Весь домашний бар, собранный в восхитительную смесь. Только для пьющих женщин средних лет.
+# machine draft
+datum-glass_style-drinking_glass-manhattan--desc = Любимый напиток детектива под прикрытием. Джин он так и не смог переносить...
+# machine draft
+datum-glass_style-drinking_glass-manhattan_proj--desc = Любимый напиток учёного для размышлений о том, как взорвать станцию.
+# machine draft
+datum-glass_style-drinking_glass-manly_dorf--desc = Мужественное пойло из эля и пива. Только для настоящих мужчин.
+# machine draft
+datum-glass_style-drinking_glass-maraschino--desc = Если смешивание сахара с алкоголем и правда приводит к похмелью, то пить это неразбавленным - верный способ это проверить.
+# machine draft
+datum-glass_style-drinking_glass-margarita--desc = Со льдом и солью на краешке. Арриба~!
+# machine draft
+datum-glass_style-drinking_glass-martini--desc = Чёрт, бармен его даже размешал, а не взболтал.
+# machine draft
+datum-glass_style-drinking_glass-mary_pickford--desc = Может вызвать лёгкое кокетство.
+# machine draft
+datum-glass_style-drinking_glass-maui_sunrise--desc = Сделайте глоток и перенеситесь в штат Алоха. Метафорически, конечно.
+# machine draft
+datum-glass_style-drinking_glass-mauna_loa--desc = Лаваленд в напитке... кружке... вулкане... в общем, в этой штуке.
+# machine draft
+datum-glass_style-drinking_glass-mead--desc = Напиток из Вальхаллы.
+# machine draft
+datum-glass_style-drinking_glass-melon_baller--desc = Чудесно свежий дынный смузи. Гарантированно скрасит ваш день.
+# machine draft
+datum-glass_style-drinking_glass-melon_soda--desc = Любим японскими детьми и тридцатилетними японофилами.
+# machine draft
+datum-glass_style-drinking_glass-menthol--desc = Естественный мятный вкус и очень лёгкое чувство онемения.
+# machine draft
+datum-glass_style-drinking_glass-mississippi_queen--desc = Маллеты и обрезанные джинсы не прилагаются.
+# machine draft
+datum-glass_style-drinking_glass-mojito--desc = Напиток, который выглядит так же освежающе, как и на вкус.
+# machine draft
+datum-glass_style-drinking_glass-monkey_energy--desc = Зверя выпустить можно, но без хлопка банки?
+# machine draft
+datum-glass_style-drinking_glass-moonshine--desc = Вот теперь вы действительно опустились на самое дно... ваша печень собрала вещи и ушла прошлой ночью.
+# machine draft
+datum-glass_style-drinking_glass-moscow_mule--desc = Прохладный напиток, напоминающий вам о Дерелиште.
+# machine draft
+datum-glass_style-drinking_glass-mouthwash--desc = Бутылка ополаскивателя для рта. На этикетке гордо заявлено: «Убивает 99,9% всех микробов». Впрочем, сахара в нём, похоже, больше, чем спирта. Пахнет как дыхание ледяного дрейка.
+# machine draft
+datum-glass_style-drinking_glass-mouthwash_strong--desc = Бутылка крепкого ополаскивателя для рта с повышенным содержанием спирта. На этикетке гордо заявлено: «Убивает 99,9% всех микробов». На этикетке поменьше написано: «Отвечайте за свою гигиену».
+# machine draft
+datum-glass_style-drinking_glass-mushroom_tea--desc = Для напитка на удивление пикантный.
+# machine draft
+datum-glass_style-drinking_glass-narsour--desc = От нового хитового коктейля, вдохновлённого пивоварнями «РУКИ», вы мигом закричите «Фуу ма'джин»!
+# machine draft
+datum-glass_style-drinking_glass-navy_rum--desc = Грота-брас сплеснить, и боже, храни короля.
+# machine draft
+datum-glass_style-drinking_glass-negroni--desc = Да здравствует багровый граф.
+# machine draft
+datum-glass_style-drinking_glass-nekomimosa--desc = Приторная каша из коктейля, посвящённая попзвезде-фелиниду, покорившей Марс несколько лет назад.
+# machine draft
+datum-glass_style-drinking_glass-neurotoxin--desc = Напиток, который гарантированно собьёт вас с катушек.
+# machine draft
+datum-glass_style-drinking_glass-nothing--desc = Абсолютно ничего.
+# machine draft
+datum-glass_style-drinking_glass-nuclear_daiquiri--desc = Фанковая бомба в стакане.
+# machine draft
+datum-glass_style-drinking_glass-nuclear_daiquiri_thermo--desc = Глядя на этот напиток, вы будто слышите неровное тиканье.
+# machine draft
+datum-glass_style-drinking_glass-nuka_cola--desc = Не плачь, не поднимай глаза, это всего лишь ядерная пустошь.
+# machine draft
+datum-glass_style-drinking_glass-old_fashioned--desc = Оригинальный коктейль... с добавлением некоторых анахронизмов.
+# machine draft
+datum-glass_style-drinking_glass-old_timer--desc = ВНИМАНИЕ! Может вызвать преждевременное старение!
+# machine draft
+datum-glass_style-drinking_glass-painkiller--desc = Сочетание тропических соков и рома. Уж от этого вам точно станет лучше.
+# machine draft
+datum-glass_style-drinking_glass-patron--desc = Попиваю Патрон в баре, вокруг дамы так себе.
+# machine draft
+datum-glass_style-drinking_glass-peppermint_patty--desc = Хмельное мятное горячее какао, согревающее нутро холодной ночью.
+# machine draft
+datum-glass_style-drinking_glass-pina_colada--desc = Если вы любите пина-коладу и попадать под дождь... что ж, этот напиток вам понравится.
+# machine draft
+datum-glass_style-drinking_glass-pina_olivada--desc = Баланс фруктового ананаса и густого, насыщенного оливкового масла. Хорошо перемешать перед употреблением.
+# machine draft
+datum-glass_style-drinking_glass-planet_cracker--desc = Хотя историки полагают, что напиток изначально создали в честь окончания важного конфликта в прошлом человечества, о его происхождении почти забыли, и сегодня он скорее считается символом человеческого превосходства.
+# machine draft
+datum-glass_style-drinking_glass-plumwine--desc = Похоже на вечер за сочинением изящных стихов.
+# machine draft
+datum-glass_style-drinking_glass-pod_tesla--desc = Оседлайте молнию! Заряжает этериалов, подавляет фобии и даёт сильную временную устойчивость к электричеству.
+# machine draft
+datum-glass_style-drinking_glass-poets_dream--desc = «У обитающих за завесой мало времени на поэзию, - говорят, - зато на поэтов у них времени предостаточно». Или там было «с поэтами они потрясающе проводят время»?
+# machine draft
+datum-glass_style-drinking_glass-poisonberryjuice--desc = Ягодный сок. А может, и яд. Да какая разница?
+# machine draft
+datum-glass_style-drinking_glass-potato_juice--desc = Бе-е...
+# machine draft
+datum-glass_style-drinking_glass-pousse_cafe--desc = Если бармен подаёт вам это без заказа, он, вероятно, хочет вас впечатлить. Если заказали вы сами, он, вероятно, хочет насадить вашу голову на пику.
+# machine draft
+datum-glass_style-drinking_glass-protein_blend--desc = Мерзость даже по меркам ящеров.
+# machine draft
+datum-glass_style-drinking_glass-pruno--desc = Тюремное вино из фруктов, сахара и отчаяния. Служба безопасности обожает его конфисковывать, и это единственное доброе дело, которое она когда-либо делала.
+# machine draft
+datum-glass_style-drinking_glass-prunomix--desc = Фрукты, сахар, дрожжи и вода, перетёртые в вонючую жижу.
+# machine draft
+datum-glass_style-drinking_glass-pumpkin_latte--desc = Смесь кофе и тыквенного сока.
+# machine draft
+datum-glass_style-drinking_glass-pwr_game--desc = Отлично идёт с салатом Влада.
+# machine draft
+datum-glass_style-drinking_glass-quadruple_sec--desc = Грозный и законопослушный напиток, так и подбивающий вас нарушить закон и доставить ему удовольствие. Но на службе всё равно пить нельзя.
+# machine draft
+datum-glass_style-drinking_glass-quintuple_sec--desc = Ныне ты стал законом, разрушителем клоунов.
+# machine draft
+datum-glass_style-drinking_glass-ramos_gin_fizz--desc = Этот коктейль совершает ересь, смешивая цитрусы и сливки, но при правильной технике не сворачивается и даёт прекрасную бархатистую пенную шапку. Знаменит вкусом, знаменит новаторством, знаменит тем, как муторно его готовить.
+# machine draft
+datum-glass_style-drinking_glass-ramp_rager--desc = Бешено пузырящийся напиток, способный довести людей до исступления. Приглашение к барной драке.
+# machine draft
+datum-glass_style-drinking_glass-red_city_am--desc = Популярный в барах Новой Осаки напиток на завтрак - для предприимчивого дневного пьяницы.
+# machine draft
+datum-glass_style-drinking_glass-red_mead--desc = Напиток истинного викинга, приготовленный на крови врагов.
+# machine draft
+datum-glass_style-drinking_glass-red_planet--desc = Патриотический марсианский напиток, который обычно пьют 15 сентября: в этот день после Марсианского восстания объявили мир, а по Марсианской концессии Марс получил полноценное представительство в Терранской Федерации.
+# machine draft
+datum-glass_style-drinking_glass-red_queen--desc = ВЫПЕЙ МЕНЯ.
+# machine draft
+datum-glass_style-drinking_glass-rice_beer--desc = Стакан отличного лёгкого рисового пива. Лучше всего пить холодным.
+# machine draft
+datum-glass_style-drinking_glass-rootbeer--desc = Стакан чрезвычайно ядрёного и неимоверно сладкого рутбира.
+# machine draft
+datum-glass_style-drinking_glass-roy_rogers--desc = 90% сахара в стакане.
+# machine draft
+datum-glass_style-drinking_glass-rubberneck--desc = Популярный напиток среди приверженцев полностью синтетической диеты.
+# machine draft
+datum-glass_style-drinking_glass-rum--desc = Теперь хочется вымолить себе пиратский костюм, правда?
+# machine draft
+datum-glass_style-drinking_glass-rum_coke--desc = Классический выбор космических студентов из братств.
+# machine draft
+datum-glass_style-drinking_glass-saibasan--desc = Напиток в честь 600-летия непрерывной деятельности Cybersun Industries. Официально на станциях Nanotrasen его положено называть «Гонконгским кулером», но название отстой.
+# machine draft
+datum-glass_style-drinking_glass-sake--desc = Традиционная чашечка саке.
+# machine draft
+datum-glass_style-drinking_glass-salt_and_swell--desc = Ах, люблю я бывать у моря.
+# machine draft
+datum-glass_style-drinking_glass-sangria--desc = Винный пунш для жарких летних дней. Будем надеяться, что кровопускания при его создании не было.
+# machine draft
+datum-glass_style-drinking_glass-sanraizusoda--desc = Популярный японский детский десерт, ставший взрослым благодаря выпивке. Кампай!
+# machine draft
+datum-glass_style-drinking_glass-sazerac--desc = Классический коктейль из Нового Орлеана: креольский биттер и ополаскивание стакана абсентом придают ему восхитительный анисовый аромат.
+# machine draft
+datum-glass_style-drinking_glass-sbiten--desc = Пряная смесь водки и специй. Очень горячо.
+# machine draft
+datum-glass_style-drinking_glass-screwdrivercocktail--desc = Простая, но великолепная смесь водки и апельсинового сока. Самое то для уставшего инженера.
+# machine draft
+datum-glass_style-drinking_glass-sea_breeze--desc = Мятный, шоколадный и сливочный. Как мятное мороженое с шоколадной крошкой, только пить!
+# machine draft
+datum-glass_style-drinking_glass-sea_lantern--desc = Слоистый коктейль из фонарстольбе и клубничного коктейля, отдалённо напоминающий морской маяк из учебников истории. Развитие гидролокаторов и датчиков давно сделало эти сооружения ненужными.
+# machine draft
+datum-glass_style-drinking_glass-sentai_quencha--desc = На вкус как абсолютная сила ниндзя. И дыня. И цитрус. И ещё кое-что.
+# machine draft
+datum-glass_style-drinking_glass-seraka_extract--desc = Глубоко пикантный, горький, и от него кровь сворачивается в жилах. В общем и целом отличный напиток.
+# machine draft
+datum-glass_style-drinking_glass-shamblers--desc = Ммм, шамблерненько.
+# machine draft
+datum-glass_style-drinking_glass-shirley_temple--desc = Имбирный эль с переработанным гренадином.{" "}
+# machine draft
+datum-glass_style-drinking_glass-shochu--desc = Стакан крепкого рисового вина.
+# machine draft
+datum-glass_style-drinking_glass-sidecar--desc = Единственная поездка, в которой вы охотно отдадите руль.
+# machine draft
+datum-glass_style-drinking_glass-silencer--desc = Напиток из рая мимов.
+# machine draft
+datum-glass_style-drinking_glass-singulo--desc = Блюспейс-напиток.
+# machine draft
+datum-glass_style-drinking_glass-snowwhite--desc = Холодное угощение.
+# machine draft
+datum-glass_style-drinking_glass-sodawater--desc = Содовая. Почему бы не сделать виски с содовой?
+# machine draft
+datum-glass_style-drinking_glass-sol_dry--desc = Успокаивающий мягкий напиток из имбиря.
+# machine draft
+datum-glass_style-drinking_glass-soy_latte--desc = Приятный и освежающий напиток для чтения.
+# machine draft
+datum-glass_style-drinking_glass-soymilk--desc = Белая и питательная соевая вкуснятина!
+# machine draft
+datum-glass_style-drinking_glass-space_cola--desc = Стакан освежающей «Космо-колы».
+# machine draft
+datum-glass_style-drinking_glass-space_up--desc = Спейс-ап. Помогает не терять хладнокровие.
+# machine draft
+datum-glass_style-drinking_glass-spacemountainwind--desc = «Спейс маунтин винд». Как известно, гор в космосе нет, есть только ветер.
+# machine draft
+datum-glass_style-drinking_glass-spritz--desc = Пожалуй, лучший способ начать вечер в городе.
+# machine draft
+datum-glass_style-drinking_glass-squirt_cider--desc = Сидр из бешеного огурца мигом вас закалит. Жаль только затхлое послевкусие.
+# machine draft
+datum-glass_style-drinking_glass-star--desc = Этот коктейль облагораживает простецкий эпплджек сладким вермутом. Одинаково уместен в саду и в поместье.
+# machine draft
+datum-glass_style-drinking_glass-stinger--desc = Интересно, что будет, если поднести это к источнику тепла...
+# machine draft
+datum-glass_style-drinking_glass-stone_cold_stout--desc = Ледяной до смерти напиток, испытание даже для бывалых выпивох. Переживёте его - переживёте что угодно.
+# machine draft
+datum-glass_style-drinking_glass-strawberry_banana--desc = Классический напиток, за которым породнились бесчисленные души...
+# machine draft
+datum-glass_style-drinking_glass-strawberryshake--desc = Молочный коктейль со вкусом клубники.
+# machine draft
+datum-glass_style-drinking_glass-suffering_bastard--desc = Задуманный как средство от похмелья для солдат вдали от дома и позже перенятый тики-барами, этот напиток обладает сверхъестественной способностью лечить головную боль и успокаивать желудок.
+# machine draft
+datum-glass_style-drinking_glass-sugar_rush--desc = Не умеете смешивать «Сахарный раш» - не работайте за стойкой.
+# machine draft
+datum-glass_style-drinking_glass-syndicatebomb--desc = Синдикатская бомба.
+# machine draft
+datum-glass_style-drinking_glass-t_letter--desc = 20-я.
+# machine draft
+datum-glass_style-drinking_glass-tea--desc = Пить это отсюда было бы как-то неправильно.
+# machine draft
+datum-glass_style-drinking_glass-telepole--desc = Жидкий громоотвод. Заряжает этериалов и даёт временную устойчивость к электричеству.
+# machine draft
+datum-glass_style-drinking_glass-tequila--desc = Теперь не хватает только дурацких цветных очков!
+# machine draft
+datum-glass_style-drinking_glass-tequila_sunrise--desc = Ну отлично, теперь у вас ностальгия по рассветам на Терре...
+# machine draft
+datum-glass_style-drinking_glass-the_juice--desc = Пойло из не слишком съедобных вещей, от которого, говорят, чувствуешь себя в двух местах сразу
+# machine draft
+datum-glass_style-drinking_glass-thirteenloko--desc = Это стакан «Тринадцать локо», и качество, судя по всему, высочайшее. У напитка, не у стакана.
+# machine draft
+datum-glass_style-drinking_glass-threemileisland--desc = Стакан этого наверняка предотвратит расплавление.
+# machine draft
+datum-glass_style-drinking_glass-tich_toch--desc = О боже.
+# machine draft
+datum-glass_style-drinking_glass-tiltaellen--desc = Фу... свернулось.
+# machine draft
+datum-glass_style-drinking_glass-tizirian_sour--desc = От Тринидада и Тобаго до Тизирии - коктейли, где основой служит биттер, встречаются крайне редко.
+# machine draft
+datum-glass_style-drinking_glass-toechtauese_juice--desc = Сырой, неразбавленный сок тёхтаюза. Один глоток наполнит вас сожалениями.
+# machine draft
+datum-glass_style-drinking_glass-toechtauese_syrup--desc = Не для питья в чистом виде.
+# machine draft
+datum-glass_style-drinking_glass-tomatojuice--desc = Вы уверены, что это томатный сок?
+# machine draft
+datum-glass_style-drinking_glass-tonic--desc = Хинин на вкус странный, зато хоть космическую малярию отгонит.
+# machine draft
+datum-glass_style-drinking_glass-toxins_special--desc = Ого, эта штука ГОРИТ!
+# machine draft
+datum-glass_style-drinking_glass-trappist--desc = Хмельной католицизм в стакане.
+# machine draft
+datum-glass_style-drinking_glass-triple_citrus--desc = Смесь цитрусовых соков. Терпкая, но мягкая.
+# machine draft
+datum-glass_style-drinking_glass-triple_sec--desc = Стакан чистого трипл-сека.
+# machine draft
+datum-glass_style-drinking_glass-triumphal_arch--desc = Тост за Империю, да стоит она долго.
+# machine draft
+datum-glass_style-drinking_glass-tropical_storm--desc = Не так разрушителен, как настоящий.
+# machine draft
+datum-glass_style-drinking_glass-turbo--desc = Бурный коктейль для ховербайкеров вне закона.
+# machine draft
+datum-glass_style-drinking_glass-vanilla_dream--desc = Классический напиток из ванили и свежих сливок.
+# machine draft
+datum-glass_style-drinking_glass-vanillapudding--desc = Вкусно.
+# machine draft
+datum-glass_style-drinking_glass-vanillashake--desc = Молочный коктейль со вкусом ванили.
+# machine draft
+datum-glass_style-drinking_glass-vermouth--desc = Непонятно, зачем вы вообще пьёте это неразбавленным.
+# machine draft
+datum-glass_style-drinking_glass-vodka--desc = В стакане есть водка. Хунта.
+# machine draft
+datum-glass_style-drinking_glass-vodkamartini--desc = Извращение классического мартини. Всё равно отлично.
+# machine draft
+datum-glass_style-drinking_glass-vodkatonic--desc = Когда джин-тоник недостаточно русский.
+# machine draft
+datum-glass_style-drinking_glass-volt_energy--desc = Резкий, кислый, электризующий!
+# machine draft
+datum-glass_style-drinking_glass-water--desc = Отец всех освежающих напитков.
+# machine draft
+datum-glass_style-drinking_glass-water-salt--desc = Если болит горло, прополощите его солёной водой и увидите, как боль уйдёт. Можно использовать как весьма кустарное наружное средство от ран.
+# machine draft
+datum-glass_style-drinking_glass-watermelonjuice--desc = Стакан арбузного сока.
+# machine draft
+datum-glass_style-drinking_glass-whiskey--desc = Благодаря шелковистому, дымному виски внутри напиток выглядит очень благородно.
+# machine draft
+datum-glass_style-drinking_glass-whiskey-candycorn--desc = Полезно для вашего Воображения.
+# machine draft
+datum-glass_style-drinking_glass-whiskey-kong--desc = Сведёт вас с ума, как обезьяну!&#174;
+# machine draft
+datum-glass_style-drinking_glass-whiskey_cola--desc = Невинная на вид смесь колы и виски. Вкуснота.
+# machine draft
+datum-glass_style-drinking_glass-whiskey_sour--desc = Лимонный сок с виски и щепоткой сахара. На удивление приятно.
+# machine draft
+datum-glass_style-drinking_glass-whiskeysoda--desc = Высшая степень свежести.
+# machine draft
+datum-glass_style-drinking_glass-white_hawaiian--desc = Одна из бесчисленных вариаций «Белого русского»: этот напиток покидает мёрзлый север ради жара огненного кольца с целым букетом поджаристых кокосовых ноток.
+# machine draft
+datum-glass_style-drinking_glass-white_russian--desc = Очень симпатичный на вид напиток. Но это, типа, только твоё мнение, чувак.
+# machine draft
+datum-glass_style-drinking_glass-white_tiziran--desc = У меня была тяжёлая ночь, и я ненавижу этих грёбаных людей, чувак.
+# machine draft
+datum-glass_style-drinking_glass-wine--desc = Очень благородный на вид напиток.
+# machine draft
+datum-glass_style-drinking_glass-wine_voltaic--desc = Наэлектризованное вино. Заряжает этериалов, но при этом нетоксично.
+# machine draft
+datum-glass_style-drinking_glass-wizz_fizz--desc = Стакан пузырится и пенится с прямо-таки волшебной силой.
+# machine draft
+datum-glass_style-drinking_glass-yuck--desc = Воняет как труп, да и выглядит не намного лучше.
+# machine draft
+datum-glass_style-drinking_glass-yuyake--desc = Приторная квинтэссенция 70-х в стакане... 1970-х, разумеется!
+# machine draft
+datum-glass_style-drinking_glass-yuyakita--desc = И я взглянул, и вот, конь бледный, и на нём всадник, которому имя «смерть»; и ад следовал за ним.
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-dreadnog--desc = Чтобы страдать в лучшее время года.
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-eggnog--desc = Чтобы наслаждаться самым чудесным временем года.
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-hot_coco--desc = Любимый зимний напиток, чтобы согреться.
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-milk--desc = Белая и питательная вкуснятина!
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-orangejuice--desc = Витамины! Ура!
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-pineapplejuice--desc = Терпкий, тропический и предмет жарких споров.
+# machine draft
+datum-glass_style-has_foodtype-drinking_glass-plumjuice--desc = Найс.
+# machine draft
+datum-glass_style-has_foodtype-juicebox-applejuice--desc = Сладкий яблочный сок. Не опоздайте в школу!
+# machine draft
+datum-glass_style-has_foodtype-juicebox-chocolate_milk--desc = Молоко для крутых ребят!
+# machine draft
+datum-glass_style-has_foodtype-juicebox-eggnog--desc = Большая коробочка сока для взрослых.
+# machine draft
+datum-glass_style-has_foodtype-juicebox-grapejuice--desc = Вкусный виноградный сок в забавной маленькой упаковке. Безалкогольный!
+# machine draft
+datum-glass_style-has_foodtype-juicebox-milk--desc = Отличный источник кальция для растущих покорителей космоса.
+# machine draft
+datum-glass_style-has_foodtype-juicebox-orangejuice--desc = Прекрасный источник витаминов. Будьте здоровы!
+# machine draft
+datum-glass_style-has_foodtype-juicebox-pineapplejuice--desc = Зачем вам вообще это понадобилось?
+# machine draft
+datum-glass_style-has_foodtype-soup-clown_tears--desc = Не очень-то смешно.
+# machine draft
+datum-glass_style-has_foodtype-soup-tomato-blood--desc = Пахнет медью.
+# machine draft
+datum-glass_style-has_foodtype-soup-watery_soup--desc = Очень мокрая миска.

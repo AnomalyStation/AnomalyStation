@@ -112,3 +112,5 @@ added-in-new-sheets-you-now-have = Добавлено { $a1 } новых лис�
 breaks-apart = { $a1 } распадается на части!
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 removed-pai = пИИ извлечён
+# machine draft
+is-displaying = На { CASE($a1, "pre") } отображается { CASE($a2, "nom") }:

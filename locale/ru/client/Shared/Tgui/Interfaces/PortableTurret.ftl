@@ -24,3 +24,8 @@ non-mindshielded = Без импланта защиты разума
 wanted-criminals = Разыскиваемые преступники
 # machine draft
 cyborgs = Киборги
+# machine draft
+swipe-an-id-card-to-this-interface = Проведите ID-картой, чтобы { $a1 ->
+        [lock] заблокировать
+       *[unlock] разблокировать
+    } этот интерфейс.

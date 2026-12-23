@@ -14,3 +14,5 @@ free = БЕСПЛАТНО
 view-as-list = Показать списком
 # machine draft
 view-as-grid = Показать сеткой
+# machine draft
+left = Осталось: { $a1 }

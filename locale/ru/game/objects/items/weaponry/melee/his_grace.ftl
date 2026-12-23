@@ -112,3 +112,5 @@ s-hunger-recedes = Голод { CASE($a1, "gen") } отступает...
 gods-will-be-watching = Боги будут наблюдать.
 # machine draft
 s-mythical-toolbox-of-three-powers = Мифический ящик с инструментами { CASE($a1, "gen") } с тремя силами
+# machine draft
+s-bloodlust-overcomes-you-must-be-fed = Жажда крови { CASE($a1, "gen") } захлёстывает вас. { CAPITALIZE(CASE($a2, "acc")) } нужно накормить, иначе едой станете вы.

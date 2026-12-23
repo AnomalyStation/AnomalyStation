@@ -14,3 +14,7 @@ s-down-with = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") } с �
 s-you-down-with = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас с помощью { CASE($a3, "gen") }.
 # machine draft
 one-full-bottle-can-restore-a-corpse = Один полный флакон может восстановить труп, иссушенный ожогами.
+# machine draft
+you-will-now-apply-the-medigels-contents = Теперь содержимое медгеля будет наноситься в режиме { $a1 }. За одно применение расходуется ед.: { $a2 }.
+# machine draft
+s-burns-need-to-be-repaired-first = Прежде чем синтплоть уберёт обугливание, нужно залечить ожоги { CASE($a1, "gen") }!

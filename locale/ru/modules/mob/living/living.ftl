@@ -162,3 +162,23 @@ you-cant-comprehend-any-of-this = Вы ничего здесь не понима
 you-need-more-light-to-do-this = Вам нужно больше света!
 # BandaStation: code/modules/mob/living/living.dm
 you-need-gravity-to-do-this = Вам нужна гравитация!
+# machine draft
+you-brace-for-the-fall-you-make = Вы группируетесь перед падением. Вы жёстко приземляетесь на { CASE($a1, "acc") }, но остаётесь невредимы{ $a2 }.
+# machine draft
+what-speech-impediment = Какой дефект речи?
+# machine draft
+impede-speech = Нарушить речь
+# machine draft
+how-long-should-it-last-in-seconds = Сколько это должно длиться (в секундах)? Максимум - бесконечная длительность.
+# machine draft
+duration = Длительность
+# machine draft
+holding = В руках { CASE($a3, "nom") }
+# machine draft
+and = , а также { CASE($a1, "nom") }
+# machine draft
+text-3 = , { CASE($a1, "nom") }
+# machine draft
+you-can-also-see-on-the-photo = На фото также видно { CASE($a1, "acc") }{ $a2 }{ $a3 }
+# machine draft
+looking-a-bit-hurt = , вид немного потрёпанный

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_paper_wizard_paper_wizard;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class mob_living_basic_paper_wizard_copy : mob_living_basic_paper
     {
         object dot = await base.examine(user, __extra);
         if (isobserver(user))
-            Dm.append(ref dot, span_notice("It's an illusion - what is it hiding?"));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_an_illusion_what_is_it_hiding)));
         else
         {
             Dm.@new<obj_effect_temp_visual_small_smoke_halfsecond>(get_turf(this));

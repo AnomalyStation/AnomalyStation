@@ -160,3 +160,29 @@ obj-structure-window-reinforced-titanium = шаттловое окно
     .ins = шаттловым окном
     .pre = шаттловом окне
     .gender = neuter
+# machine draft
+obj-structure-window--desc = Направленное окно.
+# machine draft
+obj-structure-window-bronze--desc = Тончайшее стекло из полупрозрачной, но армированной латуни. Нет, это просто хлипкая бронза!
+# machine draft
+obj-structure-window-cult--desc = Рама из рунного металла, проецирующая мистическое кроваво-красное силовое поле, похожее на окно. Любопытно.
+# machine draft
+obj-structure-window-fulltile--desc = Окно во весь тайл.
+# machine draft
+obj-structure-window-paperframe--desc = Хрупкая перегородка из тонкого дерева и бумаги.
+# machine draft
+obj-structure-window-plasma--desc = Окно из плазмосиликатного сплава. Выглядит невероятно прочным — ни разбить, ни прожечь.
+# machine draft
+obj-structure-window-reinforced--desc = Окно, армированное металлическими стержнями.
+# machine draft
+obj-structure-window-reinforced-fulltile--desc = Окно во весь тайл, армированное металлическими стержнями.
+# machine draft
+obj-structure-window-reinforced-plasma--desc = Окно из плазмосиликатного сплава и каркаса из стержней. Выглядит безнадёжно прочным и, скорее всего, почти огнеупорно.
+# machine draft
+obj-structure-window-reinforced-plasma-plastitanium--desc = Прочное на вид окно из сплава плазмы и титана.
+# machine draft
+obj-structure-window-reinforced-plasma-plastitanium-indestructible--desc = Прочное на вид окно из сплава плазмы и титана.
+# machine draft
+obj-structure-window-reinforced-shuttle--desc = Армированное герметичное окно капсулы.
+# machine draft
+obj-structure-window-reinforced-titanium--desc = Армированное герметичное окно капсулы.

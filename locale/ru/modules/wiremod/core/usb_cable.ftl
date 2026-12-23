@@ -14,3 +14,10 @@ machine = машина
 connected-to = подключено к { CASE($a1, "dat") }
 # machine draft
 detached-too-far-away = отсоединено, слишком далеко
+# machine draft
+is-wrapping-around-neck-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } обматывает { CASE($a2, "acc") } вокруг своей шеи! Похоже, { GENDER($a1) ->
+        [female] она пытается
+        [neuter] оно пытается
+        [plural] они пытаются
+       *[male] он пытается
+    } покончить с собой!

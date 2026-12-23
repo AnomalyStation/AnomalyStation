@@ -36,3 +36,7 @@ cost = Стоимость
 location = Место
 # machine draft
 timestamp = Время
+# machine draft
+pt = { $a1 } PT
+# machine draft
+cr = { $a1 } кр.

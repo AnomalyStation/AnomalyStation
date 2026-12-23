@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_slime_slime;
 
 namespace Anomaly.Core.Tg;
 
@@ -161,16 +162,16 @@ public partial class mob_living_basic_slime : mob_living_basic
         object dot = await base.examine(user, __extra);
         // DM's switch ranges run in order: a value on a shared bound takes the first range.
         if (powerlevel >= SLIME_MIN_POWER && powerlevel <= SLIME_EXTRA_SHOCK_COST)
-            Dm.append(ref dot, "It is flickering gently with harmless levels of electrical activity.");
+            Dm.append(ref dot, I18n.T(Tx.it_is_flickering_gently_with_harmless_le));
         else if (powerlevel >= SLIME_EXTRA_SHOCK_COST && powerlevel <= SLIME_MEDIUM_POWER)
-            Dm.append(ref dot, "It is glowing brightly with medium levels electrical activity.");
+            Dm.append(ref dot, I18n.T(Tx.it_is_glowing_brightly_with_medium_level));
         else if (powerlevel >= SLIME_MEDIUM_POWER && powerlevel <= SLIME_MAX_POWER)
-            Dm.append(ref dot, "It is glowing alarmingly with high levels of electrical activity.");
+            Dm.append(ref dot, I18n.T(Tx.it_is_glowing_alarmingly_with_high_level));
         else if (powerlevel == SLIME_MAX_POWER)
-            Dm.append(ref dot, span_boldwarning("It is radiating with massive levels of electrical activity!"));
+            Dm.append(ref dot, span_boldwarning(I18n.T(Tx.it_is_radiating_with_massive_levels_of)));
 
         if (Dm.truthy(overcrowded))
-            Dm.append(ref dot, span_warning("It seems too overcroweded to properly reproduce!"));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_seems_too_overcroweded_to_properly_re)));
         return dot;
     }
 

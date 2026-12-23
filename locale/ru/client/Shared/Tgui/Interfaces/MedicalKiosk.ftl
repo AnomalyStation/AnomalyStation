@@ -62,3 +62,17 @@ patient-has-no-addictions = У пациента нет зависимостей.
 psychoactive-status = Психоактивное состояние
 # machine draft
 blood-alcohol-content = Алкоголь в крови
+# machine draft
+greetings-valued-employee-please-select = Приветствуем, ценный сотрудник! Выберите нужную процедуру автоматического осмотра. Стоимость диагностики в кредитах: { $a1 }.
+# machine draft
+patient = Пациент: { $a1 }
+# machine draft
+levels = Уровень: { $a1 }
+# machine draft
+information = Сведения: { $a1 }
+# machine draft
+units-of = { $a2 }: { $a1 } ед.
+# machine draft
+overdosing-on = Передозировка: { $a1 }
+# machine draft
+addicted-to = Зависимость: { $a1 }

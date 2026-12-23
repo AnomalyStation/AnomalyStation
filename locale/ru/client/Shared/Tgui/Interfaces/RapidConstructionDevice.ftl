@@ -8,3 +8,5 @@ silo-online = Хранилище в сети
 silo-offline = Хранилище не в сети
 # machine draft
 category = Категория
+# machine draft
+units = {"\u00A0"}{ $a1 } ед.

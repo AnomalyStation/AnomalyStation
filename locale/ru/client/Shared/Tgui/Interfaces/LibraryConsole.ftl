@@ -96,3 +96,13 @@ newscaster = Новости
 are-you-sure-you-want-to-upload = Вы уверены, что хотите загрузить эту книгу в базу данных?
 # machine draft
 upload-to-db = Загрузить в БД
+# machine draft
+return = Вернуть
+# machine draft
+minutes-2 = { $a1 } мин.
+# machine draft
+in-the-name-of = Во имя: { $a1 }
+# machine draft
+for-the-sake-of = Во славу: { $a1 }
+# machine draft
+please-wait-before-sending-your-book-to = Подождите { $a1 }, прежде чем отправлять книгу в новости!

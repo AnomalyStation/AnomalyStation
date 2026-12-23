@@ -26,3 +26,13 @@ esc-close = Esc закрыть
 the-guidebook-could-not-be-loaded-2 = Не удалось загрузить руководство.
 # machine draft
 type-what-you-want-to-know-pages = Введите, что хотите узнать. Ищутся страницы, разделы и текст внутри них; опечатки не страшны.
+# machine draft
+the-guidebook-could-not-be-loaded = Не удалось загрузить руководство: { $a1 }
+# machine draft
+the-games-own-page-made-from-its = { $a1 }  ·  страница самой игры, составленная по её данным
+# machine draft
+pages-sections = Страниц: { $a1 }, разделов: { $a2 }
+# machine draft
+nothing-found-for-try-fewer-words = По запросу «{ $a1 }» ничего не найдено. Попробуйте меньше слов.
+# machine draft
+results = Результатов: { $a1 }

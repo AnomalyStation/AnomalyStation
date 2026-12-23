@@ -1,6 +1,6 @@
-begins-to-slice-neck-with-he-it = { $a1 } begins to slice { $a2 } neck with {"\u0009"}he { $a3 }! It looks like { $a4 } trying to commit suicide!
+begins-to-slice-neck-with-he-it = { $a1 } begins to slice { $a2 } neck with \the { $a3 }! It looks like { $a4 } trying to commit suicide!
 you-need-five-lengths-of-coil-and = You need five lengths of coil and one sheet of glass to make wired glass!
-you-attach-wire-to-he = You attach wire to {"\u0009"}he { $a1 }.
+you-attach-wire-to-he = You attach wire to \the { $a1 }.
 you-need-one-rod-and-one-sheet = You need one rod and one sheet of glass to make reinforced glass!
 you-need-one-rod-and-one-sheet-2 = You need one rod and one sheet of plasma glass to make reinforced plasma glass!
 is-slitting-with-the-shard-of-glass = { $a1 } is slitting { $a2 } { $a3 } with the shard of glass! It looks like { $a4 } trying to commit suicide.

@@ -26,3 +26,5 @@ look-slightly-charred = { CAPITALIZE(CASE($a1, "nom")) } выглядит сле
 casing-is-melted-and-heat-warped = <B>Корпус { CASE($a1, "gen") } расплавлен и деформирован жаром!</B>
 # machine draft
 the-wireless-networking-light-is-blinkin = Индикатор беспроводной сети мигает.
+# machine draft
+core-exe-has-stopped-responding-ntos-is = { $a1 }Core.exe перестал отвечать! NTOS ищет решение проблемы...

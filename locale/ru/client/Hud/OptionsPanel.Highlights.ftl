@@ -54,3 +54,11 @@ no-known-characters-yet-join-the-game = Известных персонажей 
 off = Выкл.
 # machine draft
 nothing-yet-your-name-and-job-come = Пока ничего: ваше имя и должность появятся, когда вы войдёте в раунд.
+# machine draft
+chat-floats-in-upstream-choose-docked-on = В Upstream чат плавающий. Выберите «Закреплён» на странице HUD, чтобы поместить чат в боковую панель. Писать в чат · { $a1 }
+# machine draft
+drag-the-title-bar-to-move-chat = Тяните за заголовок, чтобы переместить чат, или за край, чтобы изменить размер. Писать в чат · { $a1 }
+# machine draft
+characters = Персонажи: { $a1 }
+# machine draft
+highlighted = Подсвечиваются: { $a1 }

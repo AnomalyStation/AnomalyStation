@@ -437,3 +437,111 @@ obj-structure-sign-poster-official-wtf_is_co2 = Углекислый газ
     .ins = Углекислым газом
     .pre = Углекислом газе
     .gender = male
+# machine draft
+obj-structure-sign-poster-official-anniversary_vintage_reprint--desc = Переиздание плаката 2505 года в честь 50-летия Nanoposters Manufacturing, дочерней компании Нанотрейзен.
+# machine draft
+obj-structure-sign-poster-official-bless_this_spess--desc = Плакат, благословляющий это место.
+# machine draft
+obj-structure-sign-poster-official-boombox--desc = Устаревший плакат со списком предполагаемых «слов-убийц» и кодовых фраз. Плакат утверждает, что конкурирующие корпорации используют их для удалённого отключения своих агентов.
+# machine draft
+obj-structure-sign-poster-official-build--desc = Плакат, прославляющий инженерную команду.
+# machine draft
+obj-structure-sign-poster-official-cleanliness--desc = Плакат, предупреждающий об опасности плохой гигиены.
+# machine draft
+obj-structure-sign-poster-official-cohiba_robusto_ad--desc = Cohiba Robusto — сигара с классом.
+# machine draft
+obj-structure-sign-poster-official-corporate_perks_vacation--desc = Этот информационный плакат рассказывает о некоторых призах корпоративной программы поощрений НТ, включая двухнедельный отпуск на двоих на курортной планете Идиллус.
+# machine draft
+obj-structure-sign-poster-official-dick_gum--desc = Плакат, рекламирующий похождения Дика Гамшу, мыши-детектива. Призывает экипаж обрушить мощь правосудия на тех, кто саботирует проводку.
+# machine draft
+obj-structure-sign-poster-official-do_not_question--desc = Плакат, велящий зрителю не спрашивать о том, чего ему знать не положено.
+# machine draft
+obj-structure-sign-poster-official-download--desc = Плакат, напоминающий экипажу, что корпоративные секреты должны оставаться на рабочем месте.
+# machine draft
+obj-structure-sign-poster-official-enlist--desc = Вступайте в резерв Эскадрона смерти Нанотрейзен уже сегодня!
+# machine draft
+obj-structure-sign-poster-official-festive--desc = Плакат, сообщающий о действующих праздниках. Сегодня их нет, так что возвращайтесь к работе.
+# machine draft
+obj-structure-sign-poster-official-foam_force_ad--desc = Foam Force: стреляй пеной, а не то запенят тебя!
+# machine draft
+obj-structure-sign-poster-official-fruit_bowl--desc = {" "}Просто, но захватывает дух.
+# machine draft
+obj-structure-sign-poster-official-get_your_legs--desc = LEGS: лидерство, опыт, гениальность, субординация.
+# machine draft
+obj-structure-sign-poster-official-help_others--desc = Плакат, призывающий помогать коллегам по экипажу.
+# machine draft
+obj-structure-sign-poster-official-here_for_your_safety--desc = Плакат, прославляющий службу безопасности станции.
+# machine draft
+obj-structure-sign-poster-official-high_class_martini--desc = Я же сказал взболтать, а не перемешивать.
+# machine draft
+obj-structure-sign-poster-official-ian--desc = Гав-гав. Тяф.
+# machine draft
+obj-structure-sign-poster-official-ion_rifle--desc = Плакат с изображением ионной винтовки.
+# machine draft
+obj-structure-sign-poster-official-jim_nortons--desc = Реклама «Джим Нортонс», квебекской кофейни, покорившей галактику.
+# machine draft
+obj-structure-sign-poster-official-love_ian--desc = Иан — это любовь, Иан — это жизнь.
+# machine draft
+obj-structure-sign-poster-official-midtown_slice--desc = Реклама Midtown Slice Pizza, официальной пиццерии-партнёра Нанотрейзен. Midtown Slice: кусочек дома, где бы вы ни были.
+# machine draft
+obj-structure-sign-poster-official-mining--desc = Плакат с представителем расы пеплоходцев. Мы всё ещё знаем о них очень мало, будь первопроходцем! Когда люди прочтут этот плакат, им станет лучше!
+# machine draft
+obj-structure-sign-poster-official-moth_delam--desc = Этот информационный плакат с Мотыльком Безопасности™ советует прятаться в шкафчиках при расслоении кристалла суперматерии, чтобы избежать галлюцинаций. Эвакуация, возможно, стратегия получше.
+# machine draft
+obj-structure-sign-poster-official-moth_epi--desc = Этот информационный плакат с Мотыльком Безопасности™ напоминает помогать раненым и погибшим членам экипажа эпинефриновыми инжекторами. «Предотвратите гниение органов одним простым способом!»
+# machine draft
+obj-structure-sign-poster-official-moth_hardhat--desc = Этот информационный плакат с Мотыльком Безопасности™ советует носить каску в опасных местах. «Это как лампа для твоей головы!»
+# machine draft
+obj-structure-sign-poster-official-moth_meth--desc = Этот информационный плакат с Мотыльком Безопасности™ советует получить одобрение главного врача перед варкой метамфетамина. «Держись близко к нужной температуре и никогда не превышай!» ...Вам вообще не следует его делать.
+# machine draft
+obj-structure-sign-poster-official-moth_piping--desc = Этот информационный плакат с Мотыльком Безопасности™ объясняет атмосферным техникам, какие трубы следует использовать. «Трубы, а не насосы! Правильная прокладка труб предотвращает плохую работу!»
+# machine draft
+obj-structure-sign-poster-official-nanomichi_ad--desc = {" "}Плакат, рекламирующий аудиокассеты марки Nanomichi.
+# machine draft
+obj-structure-sign-poster-official-nanotrasen_logo--desc = Плакат с изображением логотипа Нанотрейзен.
+# machine draft
+obj-structure-sign-poster-official-no_erp--desc = Этот плакат напоминает экипажу, что планирование ресурсов предприятия (ERP) запрещено политикой компании в соответствии с правительственным регулированием мегакорпораций на Спинварде.
+# machine draft
+obj-structure-sign-poster-official-obey--desc = Плакат, велящий зрителю подчиняться властям.
+# machine draft
+obj-structure-sign-poster-official-pda_ad--desc = Плакат, рекламирующий новейший КПК от поставщиков Нанотрейзен.
+# machine draft
+obj-structure-sign-poster-official-periodic_table--desc = Периодическая таблица элементов, от водорода до оганессона и всё, что между ними.
+# machine draft
+obj-structure-sign-poster-official-plasma_effects--desc = Этот информационный плакат рассказывает о влиянии длительного воздействия плазмы на мозг.
+# machine draft
+obj-structure-sign-poster-official-report_crimes--desc = Плакат, призывающий быстро сообщать службе безопасности станции о преступлениях и крамольном поведении.
+# machine draft
+obj-structure-sign-poster-official-safety_eye_protection--desc = Плакат, велящий зрителю защищать глаза при работе с химикатами, дымом или ярким светом.
+# machine draft
+obj-structure-sign-poster-official-safety_internals--desc = Плакат, велящий зрителю использовать дыхательный аппарат в тех редких местах, где нет кислорода или воздух отравлен.
+# machine draft
+obj-structure-sign-poster-official-safety_report--desc = Плакат, велящий зрителю сообщать службе безопасности о подозрительной активности.
+# machine draft
+obj-structure-sign-poster-official-science--desc = Плакат с изображением атома.
+# machine draft
+obj-structure-sign-poster-official-soft_cap_pop_art--desc = Плакат-репринт какого-то дешёвого поп-арта.
+# machine draft
+obj-structure-sign-poster-official-space_cops--desc = Плакат, рекламирующий телесериал «Космические копы».
+# machine draft
+obj-structure-sign-poster-official-state_laws--desc = Плакат, велящий киборгам зачитывать свои законы.
+# machine draft
+obj-structure-sign-poster-official-tactical_game_cards--desc = Реклама коллекционных карточек Нанотрейзен: ПОКУПАЙТЕ БОЛЬШЕ КАРТ.
+# machine draft
+obj-structure-sign-poster-official-terragov--desc = Плакат с логотипом и девизом TerraGov, напоминающий, кто присматривает за человечеством.
+# machine draft
+obj-structure-sign-poster-official-the_owl--desc = Сова сделала бы всё возможное, чтобы защитить станцию. А вы?
+# machine draft
+obj-structure-sign-poster-official-there_is_no_gas_giant--desc = Нанотрейзен разослала плакаты вроде этого на все станции, напоминая, что слухи о газовом гиганте ложны.
+# machine draft
+obj-structure-sign-poster-official-twelve_gauge--desc = Плакат, хвастающийся превосходством патронов для дробовика 12-го калибра.
+# machine draft
+obj-structure-sign-poster-official-twenty_four_seven--desc = Реклама супермаркетов 24-Seven, рекламирующая их новые 24-Stops в рамках партнёрства с Нанотрейзен.
+# machine draft
+obj-structure-sign-poster-official-ue_no--desc = Тут всё на японском.
+# machine draft
+obj-structure-sign-poster-official-walk--desc = Плакат, велящий зрителю ходить, а не бегать.
+# machine draft
+obj-structure-sign-poster-official-work_for_a_future--desc = {" "}Плакат, призывающий вас трудиться ради своего будущего.
+# machine draft
+obj-structure-sign-poster-official-wtf_is_co2--desc = Этот информационный плакат объясняет зрителю, что такое углекислый газ.

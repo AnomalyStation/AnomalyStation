@@ -35,3 +35,7 @@ you-modify-the-time-delay-its-set = Вы меняете задержку вре�
 you-modify-the-time-delay-its-set-2 = Вы меняете задержку времени. Установлено: { $a1 }.
 # machine draft
 hits-s-setting-it-off-what-a = { CAPITALIZE(CASE($a1, "nom")) } попадает по { CASE($a3, "acc") } { CASE($a2, "gen") }, запуская его! Какой выстрел!
+# machine draft
+primes-then-eats-it-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } взводит { CASE($a2, "acc") } и съедает! Похоже, это попытка покончить с собой!
+# machine draft
+you-pull-the-pin-on-attached-to = Вы выдёргиваете чеку из { CASE($a1, "gen") }. К ней привязана розовая ленточка с надписью «{ $a2 }»

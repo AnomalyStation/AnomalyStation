@@ -31,3 +31,5 @@ hug-times-while-theyre-alive = Обнимите { $a1 } { $a2 } раз, пока
 take-a-photo-of-while-theyre-alive = Сделайте фото { $a1 }, пока они живы, и храните фотографию у себя.
 # machine draft
 steal-s-family-heirloom-they-cherish = Украдите семейную реликвию { CASE($a1, "gen") }, { $a2 }, которую они берегут.
+# machine draft
+the-did-not-go-near-their-obsession = { CAPITALIZE($a1) }: за весь раунд объект одержимости так и остался без единого визита! Это чрезвычайно впечатляет!

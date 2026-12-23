@@ -76,3 +76,5 @@ you-stumble-a-bit-on-your = Вы слегка спотыкаетесь о сво
 you-begin-the-on = Вы начинаете { $a1 }{ $a2 } { CASE($a3, "acc") } на { CASE($a4, "pre") }...
 # machine draft
 you-the-on = Вы { $a1 }{ $a2 } { CASE($a3, "acc") } на { CASE($a4, "pre") }.
+# machine draft
+begins-the-of = { CAPITALIZE(CASE($a1, "nom")) } начинает { $a2 } { $a3 } своего { CASE($a5, "gen") }.

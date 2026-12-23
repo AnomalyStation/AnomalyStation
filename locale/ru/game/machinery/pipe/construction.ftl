@@ -32,3 +32,5 @@ you-fasten-the-meter-to-the-pipe = Вы крепите счётчик к тру�
 you-need-to-fasten-it-to-the = Нужно закрепить это на полу!
 # machine draft
 you-fasten-the-meter-to = Вы крепите счётчик к { CASE($a1, "dat") }.
+# machine draft
+shoves-in-mouth-and-turns-it-on = { CAPITALIZE(CASE($a1, "nom")) } засовывает { CASE($a2, "acc") } себе в рот и включает! Похоже, это попытка покончить с собой!

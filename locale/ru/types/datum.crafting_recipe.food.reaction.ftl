@@ -134,3 +134,5 @@ datum-crafting_recipe-food-reaction-soup-seed = Мискльмэш (суп из 
     .ins = Мискльмэшем (супом из семян)
     .pre = Мискльмэше (супе из семян)
     .gender = male
+# machine draft
+datum-crafting_recipe-food-reaction-soup-bloodsoup--desc = Пахнет медью.

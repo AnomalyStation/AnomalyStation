@@ -68,3 +68,5 @@ disabled = Отключено
 night-shift-lighting = Ночное освещение
 # machine draft
 dim-lights-to-reduce-power-consumption = Приглушить свет для экономии энергии.
+# machine draft
+executing-software-reboot-in-seconds = Программная перезагрузка через { $a1 } с...

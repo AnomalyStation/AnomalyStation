@@ -6,3 +6,5 @@ locked = Заблокировано
 unlocked = Открыто
 # machine draft
 charge = Заряд
+# machine draft
+kw = { $a1 } / { $a2 } кВт

@@ -255,6 +255,8 @@ public sealed partial class ServerHost
 
         world.usr = avatar;
         _connecting = s;
+        s.Localized = command.Localized;
+        RefreshTextRecording(); // before client/New: the texts of the join itself are recorded
         _connectingClientDeleted = false;
         Profiler.Begin(JoinConnectPiece);
         // an in-process loopback client has no address: it is the host's own, as BYOND's local connection is
@@ -1474,7 +1476,7 @@ public sealed partial class ServerHost
     {
         bool wanted = false;
         foreach (Session s in _sessions)
-            if (s.Localized && s.Client != null) { wanted = true; break; }
+            if (s.Localized && (s.Client != null || s == _connecting)) { wanted = true; break; }
         if (World != null) I18n.SetRecording(World, wanted);
     }
 

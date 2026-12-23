@@ -29,3 +29,5 @@ maybe-you-should-lie-down-for-a = Может, вам стоит немного �
 you-stumbled-and-fall-over = Вы спотыкаетесь и падаете!
 # machine draft
 youre-so-tired-but-you-cant-miss = Вы так устали... но нельзя пропустить этот шаттл...
+# machine draft
+very-flushed-and-movements-jerky-with-br = Лицо сильно раскраснелось, движения дёрганые, а изо рта разит алкоголем.

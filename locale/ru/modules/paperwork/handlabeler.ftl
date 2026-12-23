@@ -46,3 +46,5 @@ already-labelled = уже помечено!
 label-renamed = метка переименована
 # machine draft
 label-removed = метка снята
+# machine draft
+it-has-a-label-with-some-words = Есть этикетка с какой-то надписью. Снимите её ручным этикетировщиком.

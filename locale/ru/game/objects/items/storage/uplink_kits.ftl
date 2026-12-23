@@ -14,3 +14,5 @@ this-implant-does-not-in-any-way = Этот имплант НИКАК не пр�
 you-feel-a-little-less-nuclear = Вы чувствуете себя чуть менее ядерным.
 # machine draft
 youre-no-longer-identified-as-a-nuclear = Вы больше не опознаётесь как ядерный оперативник! Вы вольны следовать любым допустимым целям, даже продолжать охранять диск. Только убедитесь, что ни турели, ни оперативники не убьют вас на месте.
+# machine draft
+you-finish-implanting-but-you-dont-reall = Вы заканчиваете имплантацию { CASE($a1, "dat") }, но особой разницы не замечаете. Хм.

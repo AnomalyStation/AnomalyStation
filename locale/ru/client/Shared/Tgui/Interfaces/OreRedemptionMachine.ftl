@@ -24,3 +24,7 @@ materials = Материалы
 alloys = Сплавы
 # machine draft
 search-material = Поиск материала...
+# machine draft
+cr = { $a1 } кр
+# machine draft
+max = [Макс.: { $a1 }]

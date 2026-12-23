@@ -30,3 +30,5 @@ if-i-do-not-violate-this-oath = Если я не нарушу эту клятв�
 contentment-understanding-and-purpose-wa = Удовлетворение, понимание и цель охватывают вас, когда вы заканчиваете клятву. Вы на секунду задумываетесь о понятии вреда и содрогаетесь.
 # machine draft
 you-forget-what-comes-next-like-a = Вы забываете, что дальше, как последний болван. Бюст Гиппократа смотрит на вас сверху вниз с разочарованием.
+# machine draft
+you-already-dont-want-to-harm-people = Вы и так не хотите никому вредить, это ничего не даст!

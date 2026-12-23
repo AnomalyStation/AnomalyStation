@@ -22,7 +22,7 @@ public partial class obj_structure_holopay : obj_structure
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(force_fee))
             // MONEY_NAME_AUTOPURAL(force_fee) (__DEFINES/economy.dm:99), inline (rules 11.1)
-            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.this_holopay_forces_a_payment_of_per, force_fee, Dm.text("credit[]", force_fee == 1 ? "" : "s"))));
+            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.this_holopay_forces_a_payment_of_per, force_fee, I18n.T(Tx.credit, force_fee == 1 ? "" : "s"))));
         return dot;
     }
 

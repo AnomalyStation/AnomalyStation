@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_captain;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_job_captain : datum_job
     public override object get_radio_information()
     {
         object dot = base.get_radio_information();
-        return Dm.text("[]\nYou have access to all radio channels, but they are not automatically tuned. Check your radio for more information.", dot);
+        return I18n.T(Tx.you_have_access_to_all_radio_channels, dot);
     }
 }
 

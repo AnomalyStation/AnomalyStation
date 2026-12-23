@@ -36,3 +36,5 @@ you-are-too-busy-to-use = Вы слишком заняты, чтобы испо�
 you-start-manually-releasing-the-low-pre = Вы начинаете вручную стравливать манометр низкого давления...
 # machine draft
 luxury-ourple-medipen = роскошный пурпурный медипен
+# machine draft
+begins-to-choke-on-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает давиться { CASE($a2, "ins") }! Похоже на попытку самоубийства!

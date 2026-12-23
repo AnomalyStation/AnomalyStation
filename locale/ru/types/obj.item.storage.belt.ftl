@@ -424,3 +424,87 @@ obj-item-storage-belt-wands = пояс для жезлов
     .ins = поясом для жезлов
     .pre = поясе для жезлов
     .gender = male
+# machine draft
+obj-item-storage-belt--desc = Вмещает разные вещи. Это базовый тип /belt, вы уверены, что он вам положен?
+# machine draft
+obj-item-storage-belt-bandolier--desc = Бандольер для патронов винтовочного, дробового и крупного револьверного калибра.
+# machine draft
+obj-item-storage-belt-chameleon--desc = Для инструментов.
+# machine draft
+obj-item-storage-belt-champion--desc = Докажет всему миру, что вы сильнейший!
+# machine draft
+obj-item-storage-belt-fannypack--desc = Дурацкая поясная сумка для мелочей. То ли достаточно скрытная, то ли достаточно уродливая, чтобы окружающие отводили глаза и не замечали, что вы кладёте в неё или достаёте.
+# machine draft
+obj-item-storage-belt-fannypack-cummerbund--desc = Плиссированный кушак, хорошо сочетающийся с пиджаком.
+# machine draft
+obj-item-storage-belt-grenade--desc = Пояс для гранат.
+# machine draft
+obj-item-storage-belt-holster--desc = Довольно простая, но всё равно крутая на вид кобура для пистолета.
+# machine draft
+obj-item-storage-belt-holster-chameleon--desc = Набедренная кобура, маскирующаяся по технологии «хамелеон». Из-за неё кобуру нельзя закрепить на броне.
+# machine draft
+obj-item-storage-belt-holster-detective--desc = Кобура для пистолетов и небольшого запаса патронов. ВНИМАНИЕ: только для крутых.
+# machine draft
+obj-item-storage-belt-holster-detective-full-ert--desc = С ней вы чувствуете себя крутым, но подозреваете, что это просто перекрашенная кобура детектива из излишков NT.
+# machine draft
+obj-item-storage-belt-holster-energy--desc = Довольно простая пара наплечных кобур с изолирующей подкладкой внутри. Предназначена для энергетического оружия.
+# machine draft
+obj-item-storage-belt-holster-energy-disabler--desc = Довольно простая пара наплечных кобур с изолирующей подкладкой внутри. Предназначена для энергетического оружия. Заводской штамп гласит, что она поставлялась с дизейблером.
+# machine draft
+obj-item-storage-belt-holster-energy-laser_pistol--desc = Довольно простая пара наплечных кобур с изолирующей подкладкой внутри. Предназначена для энергетического оружия. Заводской штамп гласит, что она поставлялась с лазерным пистолетом типа 5C.
+# machine draft
+obj-item-storage-belt-holster-energy-smoothbore--desc = Довольно простая пара наплечных кобур с изолирующей подкладкой внутри. Предназначена для энергетического оружия. Судя по всему, рассчитана на два гладкоствола.
+# machine draft
+obj-item-storage-belt-holster-energy-thermal--desc = Довольно простая пара наплечных кобур с изолирующей подкладкой внутри. Рассчитана на пару термальных пистолетов, но вмещает и некоторые другие энергетические пистолеты.
+# machine draft
+obj-item-storage-belt-holster-nukie--desc = Глубокая наплечная кобура, вмещающая почти любое огнестрельное оружие и патроны к нему.
+# machine draft
+obj-item-storage-belt-holster-nukie-cowboy--desc = Глубокая наплечная кобура, вмещающая почти любое малое огнестрельное оружие и патроны к нему. Эта заточена под пистолеты.
+# machine draft
+obj-item-storage-belt-janitor--desc = Пояс для большинства принадлежностей уборщика.
+# machine draft
+obj-item-storage-belt-medical--desc = Вмещает различное медицинское оборудование.
+# machine draft
+obj-item-storage-belt-military--desc = Тактическая разгрузка абордажных отрядов Синдиката.
+# machine draft
+obj-item-storage-belt-military-abductor--desc = Пояс, который носят агенты абдукторов.
+# machine draft
+obj-item-storage-belt-military-army--desc = Пояс военных.
+# machine draft
+obj-item-storage-belt-military-assault--desc = Тактический штурмовой пояс.
+# machine draft
+obj-item-storage-belt-mining--desc = Универсальная нагрудная разгрузка, которую ценят и шахтёры, и охотники.
+# machine draft
+obj-item-storage-belt-mining-primitive--desc = Универсальный пояс, сплетённый из жил.
+# machine draft
+obj-item-storage-belt-plant--desc = Прочный кожаный пояс для большинства принадлежностей гидропоники.
+# machine draft
+obj-item-storage-belt-security--desc = Вмещает снаряжение охраны вроде наручников и флэшеров.
+# machine draft
+obj-item-storage-belt-security-webbing--desc = Уникальная универсальная разгрузка, вмещающая снаряжение охраны.
+# machine draft
+obj-item-storage-belt-sheath-gladius--desc = Маленькие ножны для маленького меча.
+# machine draft
+obj-item-storage-belt-sheath-grass_sabre--desc = Простые ножны из травы для сабли... какой-нибудь. Настоящая металлическая, правда, может оказаться слишком острой...
+# machine draft
+obj-item-storage-belt-sheath-grass_sabre-gunpowered--desc = Имитация конструкции, выращенной печально известным Тизиранским Плазменным Огнём. Имеет спусковой механизм, чтобы резче выхватывать клинок.
+# machine draft
+obj-item-storage-belt-sheath-hanzo_katana--desc = Обычные чёрные ножны для легендарной стали Ханзо.
+# machine draft
+obj-item-storage-belt-sheath-katana--desc = Ножны для проворной катаны.
+# machine draft
+obj-item-storage-belt-sheath-ninja--desc = Высокотехнологичные ножны катаны, позволяющие быстро действовать клинком.
+# machine draft
+obj-item-storage-belt-sheath-sabre--desc = Богато украшенные ножны для офицерского клинка.
+# machine draft
+obj-item-storage-belt-sheath-sabre-gunpowered--desc = Имитация конструкции, созданной печально известным Холодным Космическим Ветром. Имеет спусковой механизм, чтобы резче выхватывать клинок.
+# machine draft
+obj-item-storage-belt-soulstone--desc = Позволяет быстро доставать осколки в бою, чтобы ни один вражеский дух не ускользнул.
+# machine draft
+obj-item-storage-belt-utility--desc = Для инструментов.
+# machine draft
+obj-item-storage-belt-utility-chief--desc = Для инструментов, выглядит шикарно.
+# machine draft
+obj-item-storage-belt-wand_bandolier--desc = Бандольер для целой кучи жезлов. Если носить на костюме, на ходу меняет разряженные жезлы на свежие.
+# machine draft
+obj-item-storage-belt-wands--desc = Пояс для разных жезлов силы. Настоящая поясная сумка экзотической магии.

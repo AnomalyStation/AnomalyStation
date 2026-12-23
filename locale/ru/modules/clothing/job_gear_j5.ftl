@@ -42,3 +42,5 @@ you-tie-up-like-a-neckerchief = Вы завязываете { CASE($a1, "acc") }
 unties-the-neckerchief = { CAPITALIZE(CASE($a1, "nom")) } развязывает шейный платок.
 # machine draft
 you-untie-the-neckerchief = Вы развязываете шейный платок.
+# machine draft
+is-strangling-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!

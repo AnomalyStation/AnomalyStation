@@ -14,3 +14,7 @@ you-have-been-kicked-for-no-reisin = Вас кикнули БЕЗ ПРИЧИНЫ
 you-arm-causing-it-to-shake-it = Вы взводите { CASE($a1, "acc") }, и он трясётся! Он развернётся через 3 секунды.
 # machine draft
 releases-a-puff-of-smoke-revealing = { CAPITALIZE(CASE($a1, "nom")) } выпускает облачко дыма, открывая { CASE($a2, "acc") }!
+# machine draft
+the-pressure-plate-is-depressed-any-move = Нажимная пластина вдавлена. Теперь любое ваше движение приведёт к срабатыванию.
+# machine draft
+the-pressure-plate-is-depressed-by-any = Нажимную пластину придавливает { CASE($a1, "nom") }. Теперь любое движение приведёт к срабатыванию.

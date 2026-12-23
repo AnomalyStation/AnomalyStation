@@ -153,8 +153,8 @@ public partial class obj_item_gun_ballistic_revolver : obj_item_gun_ballistic
     {
         object dot = await base.examine(user, __extra);
         float live_ammo = get_ammo(FALSE, FALSE);
-        Dm.append(ref dot, Dm.text("[] of those are live rounds.", live_ammo != 0 ? (object)live_ammo : "None"));
-        Dm.append(ref dot, span_notice(Dm.text("It can be spun with [].", EXAMINE_HINT("alt-click"))));
+        Dm.append(ref dot, I18n.T(Tx.of_those_are_live_rounds, live_ammo != 0 ? (object)live_ammo : "None"));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_spun_with, EXAMINE_HINT("alt-click"))));
         return dot;
     }
 
@@ -191,7 +191,7 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(Dm.text("You can change length of your pause before pulling the trigger with [].", EXAMINE_HINT("alt-right-click"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_change_length_of_your_pause, EXAMINE_HINT("alt-right-click"))));
         return dot;
     }
 

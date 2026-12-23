@@ -24,3 +24,7 @@ youre-not-tracking-a-scent-but-the = Вы не выслеживаете запа
 you-smell-out-the-trail-to-yourself = Вы вынюхиваете след до самого себя. Да, это вы.
 # machine draft
 you-consider-s-scent-the-trail-leads = Вы принюхиваетесь к запаху { CASE($a1, "gen") }. След ведёт { $a2 }.
+# machine draft
+the-trail-leads-way-up-above-you = След ведёт... куда-то высоко над вами? Хм. Должно быть, цель очень-очень далеко.
+# machine draft
+the-trail-leads-way-down-below-you = След ведёт... куда-то глубоко под вами? Хм. Должно быть, цель очень-очень далеко.

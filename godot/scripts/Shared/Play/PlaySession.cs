@@ -35,6 +35,7 @@ public sealed class PlaySession : IDisposable
         _feed = feed ?? throw new ArgumentNullException(nameof(feed));
         Options = options ?? new PlayOptions();
         _replica = feed.Replica;
+        _localizedSent = feed is GameClient { Localized: true };
         Prediction = new OwnPrediction(new OwnExcludingView(_replica.CollisionView, () => _replica.OwnEntity), targetDepth: inputBufferTarget, bodyId: () => _replica.OwnEntity);
         Poses = new PoseSource(_replica, Prediction);
         Camera = new CameraLayer { HeadBob = Options.HeadBob, Shake = Options.CameraShake };
@@ -149,10 +150,9 @@ public sealed class PlaySession : IDisposable
         if (_feed.Phase != FeedPhase.Playing)
         {
             _objectChunksSent = 0; // a new join's session starts at the server's own distance
-            _localizedSent = false; // and in English
             return;
         }
-        // version 125: the server is told when this client shows another language, and again when that changes
+        // version 125: the Hello said whether this client shows another language; the server is told when that changes, and keeps it over rounds
         bool localized = ShowsAnotherLanguage();
         if (localized != _localizedSent)
         {
@@ -952,7 +952,7 @@ public sealed class PlaySession : IDisposable
     public int DropsSent { get; private set; }
 
     private int _objectChunks, _objectChunksSent;
-    private bool _localizedSent; // what the server was last told about this client's language
+    private bool _localizedSent; // from the Hello on, what the server was last told about this client's language
 
     /// <summary>Whether this client shows a language other than English: the server is told, and then sends text records with its lines.</summary>
     public Func<bool> ShowsAnotherLanguage = () => Loc.Current != null;

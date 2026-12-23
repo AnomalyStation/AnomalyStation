@@ -24,3 +24,7 @@ wires-attached = провода подключены
 unsecure-assembly-first = сначала расшифруйте сборку!
 # BandaStation: code/datums/components/bayonet_attachable.dm
 attached = прикрепление
+# machine draft
+using-it-in-hand-activates-the-assembly = Использование в руке активирует сборку, то есть таймеры начинают отсчёт и так далее.
+# machine draft
+you-could-stuff-something-in-or-fill = Внутрь можно что-нибудь засунуть или залить топливо или другое летучее химическое вещество..

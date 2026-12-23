@@ -46,3 +46,25 @@ heartbreaking-and-thought-provoking-tea = Душераздирающе и зас
 rated-pg13-a-pangalactic-studios-picture = Рейтинг PG13. Фильм Pangalactic Studios.
 # machine draft
 it-seems-to-be-slightly-cracked = Похоже, он слегка треснул...
+# machine draft
+get-a-taste-of-the-tropics-with = Ощутите вкус тропиков с «Аметистовым рассветом» — одним из множества новых вкусов EisT Energy от EisT.
+# machine draft
+with-pink-grapefruit-yuzu-and-yerba-mate = Розовый грейпфрут, юдзу и йерба мате: «Аметистовый рассвет» отлично начнёт ваше утро или взбодрит в течение дня.
+# machine draft
+get-eist-energy-today-at-your-nearest = Возьмите EisT Energy уже сегодня в ближайшем магазине или онлайн на eist.de.tg/store/.
+# machine draft
+oh-no-theres-been-a-terrible-accident = О нет, на фабрике «Маленьких фруктов» случилась ужасная авария! Мы уменьшили фрукты!
+# machine draft
+wait-hang-on-thats-what-weve-always = Погодите-ка, мы ведь всегда так делали! Именно так: наши жевательные конфеты «Маленькие фрукты» так же полезны, как настоящие фрукты, только меньше и слаще!
+# machine draft
+get-yourself-a-bag-of-our-classic = Возьмите пакетик нашего классического ассорти уже сегодня, а может, вас заинтересуют другие варианты? Весь ассортимент — в экстранете на little_fruits.kr.tg.
+# machine draft
+little-fruits-size-matters = «Маленькие фрукты»: размер имеет значение.
+# machine draft
+terragov-needs-you = ТерраГову нужны вы!
+# machine draft
+a-new-life-in-the-colonies-awaits = Отважных искателей приключений ждёт новая жизнь в колониях! Всем зарегистрированным колонистам гарантированы перелёт, земля и субсидии!
+# machine draft
+you-could-join-the-legacy-of-hardworking = Вы тоже можете продолжить дело трудолюбивых людей, освоивших такие новые рубежи, как Марс, Адаста и Сент-Манго!
+# machine draft
+to-apply-inquire-at-your-nearest-colonia = Чтобы подать заявку, обратитесь в ближайшее отделение по делам колоний для оценки. Наши адреса — на www.terra.gov/colonial_affairs.

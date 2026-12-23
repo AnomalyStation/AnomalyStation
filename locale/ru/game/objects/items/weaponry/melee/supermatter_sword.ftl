@@ -28,3 +28,5 @@ touches-s-blade-it-looks-like-tired = { CAPITALIZE(CASE($a1, "nom")) } каса�
         [neuter] его
         [plural] их
     }!
+# machine draft
+appears-balanced-ever-so-perfectly-on-it = Появляется { CASE($a1, "nom") }, идеально балансируя на рукояти. Ничего зловещего.

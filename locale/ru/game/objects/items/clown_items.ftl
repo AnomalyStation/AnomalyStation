@@ -42,3 +42,5 @@ is-using-to-scrub-themselves-from-the = { CAPITALIZE(CASE($a1, "nom")) } исп�
     } покончить с собой!
 # machine draft
 a-sacred-weapon-of-the-higher-castes = Священное оружие высших каст с планеты клоунов, внушающее страх сердцам врагов. Обращайтесь с ним осторожно.
+# machine draft
+solemnly-points-at-temple-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } торжественно приставляет { CASE($a2, "acc") } к своему виску! Похоже, это попытка покончить с собой!

@@ -56,3 +56,11 @@ travel = Лететь
 exploration = Исследование
 # machine draft
 drone-log = Журнал дрона
+# machine draft
+jettison = Сбросить: { $a1 }
+# machine draft
+eta = Прибытие через: { $a1 }
+# machine draft
+home = База
+# machine draft
+travel-time = Время в пути: { $a1 }

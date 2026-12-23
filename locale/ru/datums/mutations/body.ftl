@@ -71,3 +71,7 @@ subject-will-react-negatively-to-most-fo = Субъект будет отриц�
 you-teeth-and-claws-feel-sharper = Ваши зубы и когти кажутся острее.
 # machine draft
 you-teeth-and-claws-feel-duller = Ваши зубы и когти кажутся тупее.
+# machine draft
+with-a-sickening-720-degree-twist-of = Тошнотворно крутанув спиной на 720 градусов, { CASE($a2, "nom") } растворяется в воздухе.
+# machine draft
+does-a-jump-to-the-left-a = { CAPITALIZE(CASE($a1, "nom")) } делает прыжок влево, шаг вправо и исчезает из реальности.

@@ -264,7 +264,7 @@ public partial class obj_item_modular_computer : obj_item
         object dot = base.get_id_examine_strings(user);
         if (stored_id != null)
         {
-            Dm.append(ref dot, Dm.text("[] is displaying []:", this, stored_id));
+            Dm.append(ref dot, I18n.T(Tx.is_displaying, this, stored_id));
             Dm.append(ref dot, stored_id.get_id_examine_strings(user));
         }
         return dot;

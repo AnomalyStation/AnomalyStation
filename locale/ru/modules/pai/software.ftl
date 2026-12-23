@@ -15,3 +15,5 @@ makes-a-sharp-clicking-sound-as-it = { CAPITALIZE(CASE($a1, "nom")) } издаё
 s-ue-string = UE-строка { CASE($a1, "gen") }: { $a2 }
 # machine draft
 dna-our-stored-masters-dna = ДНК { $a1 } хранимой ДНК Хозяина.
+# machine draft
+is-requesting-a-dna-sample-from-you = { CAPITALIZE(CASE($a1, "nom")) } запрашивает у вас образец ДНК. Разрешить подтвердить вашу личность?

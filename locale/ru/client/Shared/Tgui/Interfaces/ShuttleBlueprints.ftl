@@ -88,3 +88,9 @@ default-area = Зона по умолчанию
 not-on-shuttle = Не на шаттле
 # machine draft
 new-area-name = Название новой зоны
+# machine draft
+expand-the-selected-area-with-the-connec = Расширить выбранную зону присоединённой частью зоны по умолчанию.{ $a1 }
+# machine draft
+merge-the-current-area-into-the-default = Объединить текущую зону с зоной по умолчанию.{ $a1 }
+# machine draft
+remove-all-empty-space-from-the-shuttle = Убрать из шаттла всё пустое пространство.{ $a1 }

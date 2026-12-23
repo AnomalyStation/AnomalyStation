@@ -894,3 +894,75 @@ obj-machinery-door-window-elevator = дверь лифта
     .ins = дверью лифта
     .pre = двери лифта
     .gender = female
+# machine draft
+obj-machinery-door--desc = Открывается и закрывается.
+# machine draft
+obj-machinery-door-airlock-abductor--desc = При нынешнем уровне технологий человечества на взлом этого продвинутого шлюза могут уйти годы... или всё-таки попробовать отвёртку?
+# machine draft
+obj-machinery-door-airlock-bananium--desc = Хонкхонкхонк
+# machine draft
+obj-machinery-door-airlock-cult-weak--desc = Шлюз, наспех осквернённый кровавой магией; в таком состоянии он необычайно хрупок.
+# machine draft
+obj-machinery-door-airlock-plasma--desc = Ну что тут может пойти не так.
+# machine draft
+obj-machinery-door-firedoor--desc = Приложите лом.
+# machine draft
+obj-machinery-door-password--desc = Эта дверь открывается только по паролю.
+# machine draft
+obj-machinery-door-password-voice-sfc--desc = Чтобы открыть эту, нужен особый пароль Синдиката.
+# machine draft
+obj-machinery-door-poddoor--desc = Сверхпрочная взрывозащитная дверь с механическим приводом.
+# machine draft
+obj-machinery-door-poddoor-ert--desc = Сверхпрочная взрывозащитная дверь, открывающаяся только при крайней необходимости.
+# machine draft
+obj-machinery-door-poddoor-lift--desc = Не даёт идиотам вроде вас войти в открытую шахту лифта.
+# machine draft
+obj-machinery-door-poddoor-shutters--desc = Сверхпрочные механические ставни с атмосферным уплотнением, герметичные в закрытом состоянии.
+# machine draft
+obj-machinery-door-poddoor-shutters-radiation--desc = Обшитые свинцом ставни со знаком радиационной опасности. Облучения, особенно от кристалла суперматерии, они не предотвратят, но не дадут радиации уйти так далеко.
+# machine draft
+obj-machinery-door-poddoor-shutters-window--desc = Ставня с толстым прозрачным окном из поликарбоната.
+# machine draft
+obj-machinery-door-puzzle--desc = Эта дверь открывается только при определённых условиях. Выглядит практически неразрушимой.
+# machine draft
+obj-machinery-door-puzzle-keycard--desc = Эта дверь открывается, только если провести ключ-картой. Выглядит практически неразрушимой.
+# machine draft
+obj-machinery-door-puzzle-keycard-blue_required--desc = Похоже, нужна синяя ключ-карта.
+# machine draft
+obj-machinery-door-puzzle-keycard-entry--desc = Начальнику достаётся всё лучшее. Всегда и навечно.
+# machine draft
+obj-machinery-door-puzzle-keycard-icebox-office--desc = Внемли, дорогой экипаж, найдите мой потерянный ключ. Вы найдёте его в направлении на север-за-восток.
+# machine draft
+obj-machinery-door-puzzle-keycard-icebox-processing--desc = Приклеена записка: «Кто из вас, придурков, отправил грёбаный ключ от моего кабинета?».
+# machine draft
+obj-machinery-door-puzzle-keycard-library--desc = Пыльная поцарапанная дверь с прикреплённым толстым замком.
+# machine draft
+obj-machinery-door-puzzle-keycard-office--desc = Начальнику достаётся всё лучшее. Всегда и навечно.
+# machine draft
+obj-machinery-door-puzzle-keycard-roro--desc = Пыльная поцарапанная дверь с прикреплённым толстым замком.
+# machine draft
+obj-machinery-door-puzzle-keycard-stockroom--desc = Начальнику достаётся всё лучшее. Всегда и навечно.
+# machine draft
+obj-machinery-door-puzzle-keycard-syndicate_bio--desc = Заперто. Похоже, чтобы войти, нужен особый ключ доступа.
+# machine draft
+obj-machinery-door-puzzle-keycard-syndicate_bomb--desc = Заперто. Похоже, чтобы войти, нужен особый ключ доступа.
+# machine draft
+obj-machinery-door-puzzle-keycard-syndicate_chem--desc = Заперто. Похоже, чтобы войти, нужен особый ключ доступа
+# machine draft
+obj-machinery-door-puzzle-keycard-syndicate_custodial--desc = Заперто. Похоже, чтобы войти, нужен особый ключ доступа
+# machine draft
+obj-machinery-door-puzzle-keycard-syndicate_fridge--desc = Заперто. Лопес и правда держит камбуз в строгости.
+# machine draft
+obj-machinery-door-puzzle-keycard-yellow_required--desc = Похоже, нужна жёлтая ключ-карта.
+# machine draft
+obj-machinery-door-puzzle-light--desc = Эта дверь открывается, только когда на связанный механизм подано питание. Выглядит практически неразрушимой.
+# machine draft
+obj-machinery-door-puzzle-meatderelict--desc = Побитая, но всё ещё крепкая дверь. Обычные способы разрушения ей нипочём; должно быть, где-то рядом есть способ её открыть.
+# machine draft
+obj-machinery-door-window--desc = Крепкая дверь.
+# machine draft
+obj-machinery-door-window-brigdoor-security-cell--desc = Чтобы держать криминальное отребье взаперти.
+# machine draft
+obj-machinery-door-window-brigdoor-security-holodeck--desc = Чтобы держать криминальное отребье взаперти.
+# machine draft
+obj-machinery-door-window-elevator--desc = Не даёт идиотам вроде вас войти в открытую шахту лифта.

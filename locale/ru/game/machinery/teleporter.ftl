@@ -16,3 +16,11 @@ teleporter-engaged = Телепортер { $a1 }включён!
 dis = дис
 # machine draft
 no-target-detected = Цель не обнаружена.
+# machine draft
+cannot-authenticate-locked-on-coordinate = Не удаётся подтвердить захваченные координаты. Задайте матрицу координат заново.
+# machine draft
+the-panel-is-screwed-in-obstructing-the = Панель <i>привинчена</i> и закрывает связующее устройство и панель проводки.
+# machine draft
+the-linking-device-is-now-able-to = <i>Связующее</i> устройство теперь можно <i>просканировать</i> мультитулом.
+# machine draft
+the-status-display-reads-this-station-ca = На дисплее состояния написано: эту станцию можно связать с другими станциями: <b>{ $a1 }</b>.

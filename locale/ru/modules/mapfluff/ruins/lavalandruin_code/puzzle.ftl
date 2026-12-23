@@ -6,3 +6,5 @@ does-nothing = { CAPITALIZE(CASE($a1, "nom")) } ничего не делает.
 you-trap-in-the-prison-cube = Вы запираете { CASE($a1, "acc") } в тюремном кубе!
 # machine draft
 only-accepts-restrained-or-unconscious-p = { CAPITALIZE(CASE($a1, "nom")) } принимает только скованных или потерявших сознание заключённых.
+# machine draft
+youre-trapped-by-the-prison-cube-you = Вы заперты в тюремном кубе! Вы останетесь внутри, пока кто-нибудь его не решит.

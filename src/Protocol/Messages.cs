@@ -26,7 +26,7 @@ public readonly record struct SessionToken(ulong Low, ulong High)
 /// <summary>
 /// Client to server, the first and only message before <see cref="Welcome"/>; it travels in the transport's connection
 /// request data, so the server refuses a bad one before a connection exists (a request flood is cheap to refuse). Wire:
-/// <c>[Hello][magic "ANOM"][u16 protocol][name][u8 flags][token if flags bit 0][login token if flags bit 1]</c> (flags bit 2: <paramref name="WaitsForLoad"/>) (docs/ai/specs/protocol.md section 3.1). The server answers with a reject
+/// <c>[Hello][magic "ANOM"][u16 protocol][name][u8 flags][token if flags bit 0][login token if flags bit 1]</c> (flags bit 2: <paramref name="WaitsForLoad"/>, bit 3: <paramref name="Localized"/>) (docs/ai/specs/protocol.md section 3.1). The server answers with a reject
 /// (<see cref="DisconnectInfo"/>) or, once the world accepted the player (tg's <c>client/New</c> and <c>mob/Login</c>
 /// finished), with the join sequence.
 /// </summary>
@@ -39,7 +39,11 @@ public readonly record struct SessionToken(ulong Low, ulong High)
 /// the new player in tg's lobby (<c>/mob/dead/new_player</c>, no body) and does not late-join it. The game's own client sets it; a bot or a test
 /// rig that plays at once does not.
 /// </param>
-public readonly record struct Hello(ushort Protocol, string Name, SessionToken ReconnectToken, string LoginToken = null, bool WaitsForLoad = false);
+/// <param name="Localized">
+/// Version 125: the client shows a language other than English, so the lines made while it joins already carry their keys
+/// (<see cref="KeyedText"/>). A language chosen later is told with <see cref="ActionKind.Language"/>.
+/// </param>
+public readonly record struct Hello(ushort Protocol, string Name, SessionToken ReconnectToken, string LoginToken = null, bool WaitsForLoad = false, bool Localized = false);
 
 /// <summary>
 /// Server to client, State channel, the first message of the join sequence (Welcome, <see cref="MapGrid"/>,

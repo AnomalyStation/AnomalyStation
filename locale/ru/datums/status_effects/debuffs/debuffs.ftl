@@ -114,3 +114,11 @@ you-start-to-shake-the-ants-off = Вы начинаете стряхивать �
 you-manage-to-get-some-of-the = Вам удаётся стряхнуть часть муравьёв!
 # machine draft
 neck-is-cut-and-is-bleeding-profusely = Шея перерезана и обильно кровоточит!
+# machine draft
+s-hand-convulses-and-they-drop-their = Рука { CASE($a1, "gen") } судорожно дёргается, и предмет падает: { $a2 }!
+# machine draft
+my-body-cant-handle-the-mutations-i = Моё тело не выдерживает мутаций! Нужно срочно от них избавиться!
+# machine draft
+aahh-this-situation-has-only-been-made = ААА! СИТУАЦИЮ ТОЛЬКО УХУДШИЛО ПОЯВЛЕНИЕ ЕЩЁ БОЛЬШЕГО КОЛИЧЕСТВА МУРАВЬЁВ!!
+# machine draft
+you-suddenly-feel-at-peace-and-feel = Вы вдруг ощущаете покой и не чувствуете нужды в резких или необдуманных действиях...

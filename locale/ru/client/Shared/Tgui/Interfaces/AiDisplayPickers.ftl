@@ -14,3 +14,5 @@ ai-emotions = Эмоции ИИ
 additional-status-display-options = Дополнительные параметры статус-дисплея
 # machine draft
 search-display-options = Поиск параметров дисплея...
+# machine draft
+no-options-found-matching = Нет вариантов по запросу «{ $a1 }»

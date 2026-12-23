@@ -40,3 +40,5 @@ its-stuck = оно застряло!
 bomb-assembled = бомба собрана
 # machine draft
 bomb-disarmed = бомба обезврежена
+# machine draft
+is-putting-s-valve-to-lips-it = { CAPITALIZE(CASE($a1, "nom")) } подносит вентиль { CASE($a2, "gen") } к губам! Похоже на попытку самоубийства!

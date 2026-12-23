@@ -51,3 +51,5 @@ it-can-be-attuned-to-a-different = Его можно настроить на д�
 it-is-not-attuned-to-a-specific = Не настроен на конкретный материнский корабль.
 # machine draft
 it-is-attuned-to = Настроено на { CASE($a1, "acc") }.
+# machine draft
+your-existence-as-a-living-creature-snap = Ваше существование в качестве живого создания обрывается: ваш облик статуи рассыпается!

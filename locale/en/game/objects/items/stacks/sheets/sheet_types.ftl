@@ -1,7 +1,7 @@
 right-click-on-floor-to-build = Right click on floor to build:
 unanchored-wall-girder = - Unanchored wall girder
 computer-or-machine-frame-with-circuitbo = - Computer or Machine frame (with circuitboard)
-begins-whacking-self-over-the-head-with = { $a1 } begins whacking { $a2 }self over the head with {"\u0009"}he { $a3 }! It looks like { $a4 } trying to commit suicide!
+begins-whacking-self-over-the-head-with = { $a1 } begins whacking { $a2 }self over the head with \the { $a3 }! It looks like { $a4 } trying to commit suicide!
 shaped-into-floor-rods-with = { $a1 } shaped { $a2 } into floor rods with { $a3 }.
 you-hear-welding = You hear welding.
 shaped-into-floor-tiles-with = { $a1 } shaped { $a2 } into floor tiles with { $a3 }.

@@ -62,3 +62,5 @@ refresh-avatar-data = Обновить данные аватара.
 connected-clients = Подключённые клиенты
 # machine draft
 none = Нет
+# machine draft
+as = { $a1 } в роли «{ $a2 }»

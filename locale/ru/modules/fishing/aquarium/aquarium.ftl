@@ -8,3 +8,5 @@ fixing-the-aquarium = починка аквариума...
 fish-is-too-big = рыба слишком большая!
 # machine draft
 fish-tank-is-full = аквариум полон!
+# machine draft
+its-cramped-in-there-theres-no-more = Там тесно. Рыбам больше негде размножаться и расти!

@@ -38,3 +38,7 @@ you-set-s-pipe-color-to = Вы задаёте цвет трубы { CASE($a1, "g
 set-new-target-k = Задайте новую цель ({ $a1 }-{ $a2 } K):
 # machine draft
 turned = повёрнуто { $a1 }
+# machine draft
+use-a-wrench-with-left-click-to = {" "}-Гаечным ключом: левый клик — повернуть { CASE($a1, "acc") }, правый — открепить.
+# machine draft
+a-pipe-is-hogging-the-port-remove = Порт занят трубой. Уберите препятствие или смените слой подключения машины.

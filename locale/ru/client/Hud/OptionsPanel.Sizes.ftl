@@ -112,3 +112,55 @@ only = Только
 select-only = Выбрать только { $a1 }
 # machine draft
 back-to-icon-presets = Назад к наборам значков
+# machine draft
+fonts = Шрифты
+# machine draft
+hotbar-and-slot-labels = Подписи хотбара и слотов
+# machine draft
+key-caps = Значки клавиш
+# machine draft
+radial-menus = Радиальные меню
+# machine draft
+hover-names = Названия при наведении
+# machine draft
+tooltips = Подсказки
+# machine draft
+balloon-alerts = Всплывающие уведомления
+# machine draft
+progress-bars = Полосы прогресса
+# machine draft
+minimap-labels = Подписи миникарты
+# machine draft
+hud-text-stat-panel-button-cursor-mode = Текст HUD (кнопка панели статуса, подсказка режима курсора)
+# machine draft
+chat-log = Журнал чата
+# machine draft
+chat-lines-over-the-view = Строки чата поверх обзора
+# machine draft
+chat-tabs-and-buttons = Вкладки и кнопки чата
+# machine draft
+headings = Заголовки
+# machine draft
+esc-menu = Меню Esc
+# machine draft
+headings-and-buttons = Заголовки и кнопки
+# machine draft
+headings-and-tabs = Заголовки и вкладки
+# machine draft
+buttons = Кнопки
+# machine draft
+game-windows = Игровые окна
+# machine draft
+titles = Названия окон
+# machine draft
+hud-windows-stat-panel-say-bar-popups = Окна HUD (панель статуса, строка речи, всплывающие окна)
+# machine draft
+character-preferences-and-late-join = Настройки персонажа и позднее присоединение
+# machine draft
+plain = Простой
+# machine draft
+default-pixel-fonts-for-hud-labels-tabs = По умолчанию: пиксельные шрифты для подписей HUD, вкладок и названий, Verdana для чата и текста окон. Простой: Verdana для всего текста, без пиксельных шрифтов
+# machine draft
+px = { $a1 }% · { $a2 } px
+# machine draft
+scale-the-whole-interface-together-the-h = Масштабирует весь интерфейс сразу: HUD, миникарту, список по правому клику, чат и все окна с их текстом. В пикселях показаны базовые размеры при { $a1 }p до учёта пресетов значков и ограничений раскладки.

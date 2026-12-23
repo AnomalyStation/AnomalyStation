@@ -26,3 +26,5 @@ begins-to-glow-and-vibrate-its-going = { CAPITALIZE(CASE($a1, "nom")) } начи
 is-stuck-to-your-hand = { CAPITALIZE(CASE($a1, "nom")) } прилип к вашей руке!
 # machine draft
 you-put-in-the-chamber = Вы кладёте { CASE($a1, "acc") } в патронник.
+# machine draft
+you-feel-your-flesh-being-torn-from = Вы чувствуете, как от вас отрывают плоть, а кровавая дымка тянется к { CASE($a1, "dat") }!

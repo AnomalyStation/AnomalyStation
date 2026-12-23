@@ -68,3 +68,9 @@ requires-wizard-garb = Требуется одеяние волшебника.
 can-be-cast-without-wizard-garb = Можно применять без одеяния волшебника.
 # machine draft
 no-refunds = Возврата нет.
+# machine draft
+added-by = Добавил: { $a1 }.
+# machine draft
+spell-points = Очки заклинаний: { $a1 }
+# machine draft
+refund = Вернуть: { $a1 }

@@ -26,3 +26,5 @@ you-place-the-poster = Вы вешаете плакат!
 rips-in-a-single-decisive-motion = { CAPITALIZE(CASE($a1, "nom")) } разрывает { CASE($a2, "acc") } одним решительным движением!
 # machine draft
 booby-trap-poster = Плакат-ловушка
+# machine draft
+you-can-booby-trap-the-poster-by = Постер можно заминировать, применив к нему осколок стекла до того, как повесите.

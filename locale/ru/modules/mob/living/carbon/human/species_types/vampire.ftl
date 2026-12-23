@@ -65,3 +65,5 @@ is-draining-your-blood = { CAPITALIZE(CASE($a1, "nom")) } высасывает �
 you-drain-some-blood = Вы выкачиваете немного крови!
 # machine draft
 you-finish-off-s-supply = Вы добиваете запас { CASE($a2, "gen") } { CASE($a1, "gen") }.
+# machine draft
+reeks-of-garlic-you-cant-bring-yourself = От { CASE($a1, "gen") } разит чесноком! Вы не можете заставить себя пить такую порченую кровь.

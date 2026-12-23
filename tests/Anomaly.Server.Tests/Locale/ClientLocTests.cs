@@ -225,6 +225,7 @@ public class ClientLocTests
             var lang = new LocaleData { Code = "zz" };
             Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf));
             English(); // the language has no message for this key
+            Assert.Equal("· имя зк settings", Loc.T(settings, YourName.Shown)); // its value is still shown in the language
             Assert.Equal("зк имя зк", Loc.T(stripping, YourName.Shown));
             Assert.Equal("зк зк лома", Loc.T(stripping, crowbar.Shown));
             Assert.Equal("зк Ann", Loc.T(stripping, "Ann"));

@@ -28,3 +28,13 @@ on = Вкл.
 radio-off = Рация выкл.
 # machine draft
 radio-channels-2 = Каналы рации  ›
+# machine draft
+examine-2 = Осмотреть     { $a1 }
+# machine draft
+installed-key = Установленный ключ · { $a1 }
+# machine draft
+radio-on = Рация включена · { $a1 }
+# machine draft
+pick-which-departments-visits-radio-must = Выберите, какие отделы перебирает { $a1 }. Рация тоже должна быть включена.
+# machine draft
+try-next-channel = Следующий канал    { $a1 }

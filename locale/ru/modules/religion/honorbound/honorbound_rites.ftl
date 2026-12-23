@@ -22,3 +22,5 @@ invitation = Приглашение
 yes = Да
 # BandaStation: code/game/objects/items/cards_ids.dm
 no = Нет
+# machine draft
+this-species-disgusts-they-would-never-b = Этот вид вызывает у { CASE($a1, "gen") } отвращение! Таким никогда не позволят присоединиться к крестовому походу!

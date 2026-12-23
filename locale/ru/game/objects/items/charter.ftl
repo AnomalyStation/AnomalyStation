@@ -33,3 +33,5 @@ captains-banner = Флаг капитана
 banner-of = знамя { CASE($a1, "gen") }
 # machine draft
 the-banner-bears-the-official-coat-of = Знамя несёт официальный герб Нанотрейзен, означающий, что капитан { $a2 } от имени компании заявил права на { CASE($a1, "acc") }.
+# machine draft
+the-proposed-changes-disappear-from-it-l = Предложенные изменения исчезают из { CASE($a1, "gen") }; похоже, их отклонили.

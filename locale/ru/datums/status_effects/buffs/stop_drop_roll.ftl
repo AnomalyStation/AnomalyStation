@@ -12,3 +12,5 @@ successfully-extinguishes-self = { $a1 } успешно тушит себя!
 you-extinguish-yourself = Вы потушили себя.
 # BandaStation: code/datums/status_effects/buffs/stop_drop_roll.dm
 starts-rolling-around-on-the-floor-flail = { $a1 } начинает кататься по полу, размахивая руками!
+# machine draft
+stops-flailing-around-on-the-ground = { CAPITALIZE(CASE($a1, "nom")) } перестаёт кататься по земле.

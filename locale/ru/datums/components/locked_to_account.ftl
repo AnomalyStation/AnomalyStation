@@ -10,3 +10,5 @@ account-lock-bypassed = блокировка счёта обойдена
 s-account-lock-disengages-with-a-soft = Блокировка аккаунта { CASE($a1, "gen") } отключается с тихим щелчком.
 # machine draft
 you-unlock = Вы отпираете { CASE($a1, "acc") }.
+# machine draft
+an-account-lock-prevents-this-from-openi = Блокировка по счёту не даёт это открыть никому, кроме купившего владельца счёта.

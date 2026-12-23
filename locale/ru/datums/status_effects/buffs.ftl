@@ -35,3 +35,13 @@ a-mystical-snake-previously-trapped-upon = Мистическая змея, ра
 health-buffed = здоровье усилено
 # machine draft
 you-dont-feel-any-healthier = Вы не чувствуете себя здоровее.
+# machine draft
+your-arm-suddenly-grows-back-with-the = Ваша рука внезапно отрастает вместе с Жезлом Асклепия!
+# machine draft
+s-soul-is-absorbed-into-the-rod = Душа { CASE($a1, "gen") } поглощается жезлом, освобождая прежнюю змею от службы.
+# machine draft
+you-feel-healthy-like-if-your-body = Вы чувствуете себя здоровее, будто ваше тело стало чуть крепче, чем мгновение назад.
+# machine draft
+you-feel-fast = Вы ощущаете прилив скорости!
+# machine draft
+you-slow-down = Вы замедляетесь.

@@ -8,3 +8,5 @@ search = Поиск...
 make-shortcut = Создать ярлык
 # machine draft
 delete-shortcut = Удалить ярлык
+# machine draft
+play = Воспроизвести { $a1 }

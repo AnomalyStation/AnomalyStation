@@ -44,3 +44,5 @@ you-must-access-the-cyborgs-internals = Вы должны получить до�
 you-have-to-repair-the-cyborg-before = Вы должны отремонтировать киборга, прежде чем использовать этот модуль!
 # machine draft
 this-cyborg-is-already-operational = Этот киборг уже работает!
+# machine draft
+the-defibrillator-pops-out-of-the-chassi = Дефибриллятор выпадает из шасси по мере установки компактного улучшения.

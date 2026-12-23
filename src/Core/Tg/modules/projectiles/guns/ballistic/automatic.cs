@@ -276,10 +276,10 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
     {
         object dot = await base.examine(user, __extra);
         if (shots_before_degradation != 0)
-            Dm.append(ref dot, span_notice(Dm.text("[] can fire [] more times before risking system degradation.", this, shots_before_degradation)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.can_fire_more_times_before_risking_syste, this, shots_before_degradation)));
         else
-            Dm.append(ref dot, span_notice(Dm.text("[] is in the process of system degradation. It is currently at stage [] of []. Use a multitool on [] to recalibrate. Alternatively, insert it into a weapon recharger.", this, degradation_stage, degradation_stage_max, this)));
-        Dm.append(ref dot, span_notice(Dm.text("You can [] to learn a little more about [].", EXAMINE_HINT("look closer"), this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_in_the_process_of_system_degradation, this, degradation_stage, degradation_stage_max, this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_to_learn_a_little_more, EXAMINE_HINT("look closer"), this)));
         return dot;
     }
 

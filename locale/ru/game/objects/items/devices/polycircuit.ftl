@@ -10,3 +10,7 @@ you-wisely-avoid-putting-your-hands-anyw = Вы мудро избегаете с
 you-navigate-the-sharp-edges-of-circuitr = Вы осторожно обходите острые края схемы и извлекаете последнюю плату.
 # machine draft
 you-give-yourself-a-wicked-cut-on = Вы сильно режетесь о многочисленные острые углы и края { CASE($a1, "gen") }!
+# machine draft
+you-spot-your-circuit-and-carefully-atte = Вы замечаете свою схему и осторожно пытаетесь извлечь её из { CASE($a1, "gen") }, не двигайтесь!
+# machine draft
+you-navigate-the-sharp-edges-of-circuitr-2 = Вы пробираетесь между острыми краями схем и извлекаете одну плату из { CASE($a1, "gen") }.

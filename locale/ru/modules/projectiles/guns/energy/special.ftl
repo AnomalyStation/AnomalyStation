@@ -46,3 +46,9 @@ you-dont-have-any-coins-right-now = У вас сейчас нет монет!
 flips-a-coin-towards = { CAPITALIZE(CASE($a1, "nom")) } подбрасывает монету в сторону { CASE($a2, "gen") }!
 # machine draft
 you-flip-a-coin-towards = Вы подбрасываете монету в сторону { CASE($a1, "gen") }!
+# machine draft
+you-insert-into-the-wormhole-projector-a = Вы вставляете { CASE($a1, "acc") } в проектор червоточин, и оружие тихо оживает с гудением.
+# machine draft
+you-insert-into-the-gravitational-manipu = Вы вставляете { CASE($a1, "acc") } в гравитационный манипулятор, и оружие тихо оживает с гудением.
+# machine draft
+it-currently-has-out-of-coins-and = Сейчас монет: { $a1 } из { $a2 }, перезарядка каждой занимает { $a3 } сек.

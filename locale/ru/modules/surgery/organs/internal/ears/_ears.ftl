@@ -18,3 +18,7 @@ subject-is-deaf = Субъект глух.
 you-suddenly-feel-like-youve-lost-your = Вы вдруг чувствуете, что потеряли равновесие.
 # machine draft
 your-sense-of-balance-comes-back-to = Чувство равновесия возвращается к вам.
+# machine draft
+the-ringing-in-your-ears-grows-louder = Звон в ушах становится громче и на мгновение заглушает все внешние звуки.
+# machine draft
+repair-surgically-use-medication-such-as = Восстановите хирургически, примените лекарство (например, { $a1 }) или защищайте уши наушниками.

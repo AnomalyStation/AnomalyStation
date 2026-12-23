@@ -11,3 +11,7 @@ the-contents-of-splash-onto-you-as = Содержимое { CASE($a1, "gen") } �
         [neuter] него
         [plural] них
     } наступаете!
+# machine draft
+begins-to-stab-self-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } начинает колоть себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+you-feel-the-contents-of-splash-onto = Вы наступаете и чувствуете, как на вас выплёскивается содержимое { CASE($a1, "gen") }!

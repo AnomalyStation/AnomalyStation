@@ -134,3 +134,7 @@ you-screw-up-causing-more-damage = Вы совершаете ошибку, на�
 screws-up-causing-brain-damage = { $a1 } совершает ошибку, вызывая повреждение мозга!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 your-head-throbs-with-horrible-pain-thin = Ваша голова пульсирует от ужасной боли; даже думать больно!
+# machine draft
+you-accidentally-stab-right-in-the-brain = Вы случайно бьёте { CASE($a1, "acc") } прямо в мозг! Вернее, ударили бы, будь у { CASE($a2, "gen") } мозг.
+# machine draft
+accidentally-stabs-right-in-the-brain-or = { CAPITALIZE(CASE($a1, "nom")) } случайно бьёт { CASE($a2, "acc") } прямо в мозг! Вернее, так было бы, будь у { CASE($a3, "gen") } мозг.

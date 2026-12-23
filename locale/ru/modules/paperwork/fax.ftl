@@ -30,3 +30,5 @@ received-correspondence-from = Получена корреспонденция �
 s-fax-machine = Факс { CASE($a1, "gen") }
 # machine draft
 fax-machine = Факс { CASE($a1, "gen") }
+# machine draft
+an-image-appears-on-screen-for-a = На экране { CASE($a1, "gen") } на мгновение появляется изображение Иана в фуражке офицера Синдиката.

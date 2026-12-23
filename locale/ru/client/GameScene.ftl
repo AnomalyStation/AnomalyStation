@@ -14,3 +14,7 @@ free-camera = Свободная камера
 third-person = Вид от третьего лица
 # machine draft
 first-person = Вид от первого лица
+# machine draft
+cursor-mode-returns-to-the-view = Режим курсора: { $a1 } — вернуться к обзору
+# machine draft
+cannot-move = {" "} (двигаться нельзя)

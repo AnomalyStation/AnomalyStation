@@ -18,3 +18,9 @@ only-a-more-advanced-species-could-break = Только более развит�
 the-rock-seems-to-be-too-strong = Камень, похоже, слишком прочный, чтобы его разрушить. Может, я смогу сломать его, когда стану мастером-шахтёром.
 # machine draft
 digging = копание...
+# machine draft
+your-tendril-hammer-instictively-digs-an = Ваш щупальцевый молот инстинктивно вгрызается и обвивает { CASE($a1, "acc") }, чтобы это остановить...
+# machine draft
+you-use-to-locate-where-to-cut = С помощью { CASE($a1, "gen") } вы находите, где прервать цепную реакцию, и пытаетесь её остановить...
+# machine draft
+the-chain-reaction-stopped-the-gibtonite = Цепная реакция остановлена! У гибтонита до взрыва оставалось реакций: { $a1 }.

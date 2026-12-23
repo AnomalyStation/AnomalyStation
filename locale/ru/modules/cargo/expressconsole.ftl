@@ -35,3 +35,7 @@ supply-pod-beacon = Маяк грузового стручка №{ $a1 }
 railgun-recalibrating-stand-by = Рельсотрон перекалибруется. Ожидайте.
 # machine draft
 error-small-crates-may-only-be-purchased = ОШИБКА: Малые ящики могут приобретать только частные счета.
+# machine draft
+you-insert-the-disk-into-allowing-for = Вы вставляете диск в { CASE($a1, "acc") }, открывая доступ к продвинутым средствам доставки припасов.
+# machine draft
+error-r0uting-pro7o-ol-malf-ct-on = (&!#@ОШИБКА: R0UTING_#PRO7O&OL СБОЙ(*CT#ON. $UG%ESTE@ ДЕЙ5ТВ#Е: !^/PULS3-%E)ET CIR*)ITB%ARD.

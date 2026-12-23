@@ -24,3 +24,11 @@ turn-over = Перевернуть
 carry = Нести
 # machine draft
 piggyback = Прокатить на спине
+# machine draft
+release-pet = Отпустить питомца
+# machine draft
+grip = Сжать хватку
+# machine draft
+choke = Взять за горло
+# machine draft
+strangle = Душить

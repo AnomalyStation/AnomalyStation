@@ -4,3 +4,5 @@ youre-a-mostly-harmless-bear-butter-hybr = { $a1 }<b> Вы - почти безо
 you-are-a-butter-bear = Вы масляный медведь!
 # machine draft
 your-name-is-now = Теперь вас зовут <b>{ $a1 }</b>!
+# machine draft
+you-are-would-you-like-to-change = Вы — { $a1 }. Хотите сменить имя на другое?

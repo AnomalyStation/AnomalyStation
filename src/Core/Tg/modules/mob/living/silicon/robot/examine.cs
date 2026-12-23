@@ -92,6 +92,6 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     // tg: code/modules/mob/living/silicon/robot/examine.dm:59
     public override object examine_descriptor(mob user = null)
     {
-        return "cyborg";
+        return I18n.T(Tx.cyborg);
     }
 }

@@ -36,3 +36,17 @@ colors = Цвета
 blank-state = Пустое состояние
 # machine draft
 icon-states = Состояния значка
+# machine draft
+ne = СВ
+# machine draft
+se = ЮВ
+# machine draft
+sw = ЮЗ
+# machine draft
+nw = СЗ
+# machine draft
+color-group = Цветовая группа { $a1 }
+# machine draft
+sets-the-direction-of-the-preview-sprite = Задаёт направление спрайта предпросмотра: { $a1 }
+# machine draft
+preview = Предпросмотр ({ $a1 })

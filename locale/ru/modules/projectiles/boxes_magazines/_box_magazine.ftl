@@ -12,3 +12,7 @@ indicator-updated = индикатор обновлён
 you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "acc") }!
 # BandaStation: code/modules/projectiles/boxes_magazines/_box_magazine.dm
 you-remove-a-from = Вы извлекаете патрон из { CASE($a2, "gen") }!
+# machine draft
+it-has-remaining = Внутри ещё остались боеприпасы: <b>{ $a1 }</b> ({ $a2 }).
+# machine draft
+is-ready = Наготове: <b>{ $a1 }</b>.

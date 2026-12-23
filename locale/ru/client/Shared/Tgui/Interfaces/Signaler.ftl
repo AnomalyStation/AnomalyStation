@@ -6,3 +6,5 @@ reset = Сброс
 code = Код:
 # machine draft
 send-signal = Отправить сигнал
+# machine draft
+cooldown-seconds = Перезарядка: { $a1 } с

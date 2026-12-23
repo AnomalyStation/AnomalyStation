@@ -18,3 +18,5 @@ you-process-and-find-yourself-able-to = Вы перерабатываете { CA
        *[few] метров
         [many] метров
     }!
+# machine draft
+you-insert-into-s-compartment-and-it = Вы вставляете { CASE($a1, "acc") } в отсек { CASE($a2, "gen") }, и раздаётся писк: идёт обработка данных.

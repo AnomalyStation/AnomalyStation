@@ -6,3 +6,5 @@ put-in = Положить в { CASE($a1, "acc") }?
 proceed = Продолжить
 # machine draft
 abort = Отмена
+# machine draft
+the-bluespace-interfaces-of-the-two-devi = Блюспейс-интерфейсы двух устройств катастрофически выходят из строя!

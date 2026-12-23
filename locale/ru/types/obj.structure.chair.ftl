@@ -231,3 +231,15 @@ obj-structure-chair-wood = деревянный стул
     .pre = деревянном стуле
 # BandaStation: code/game/objects/structures/beds_chairs/chair.dm
 obj-structure-chair-wood--desc = Крафт нынче в моде.
+# machine draft
+obj-structure-chair-e_chair--desc = Выглядит просто ШОКИРУЮЩЕ!
+# machine draft
+obj-structure-chair-pew--desc = Преклоните здесь колени и молитесь.
+# machine draft
+obj-structure-chair-sofa-bamboo--desc = Самодельная скамья в деревенском стиле.
+# machine draft
+obj-structure-chair-sofa-bench--desc = Идеально спроектирована, чтобы на ней было удобно сидеть и адски неудобно спать.
+# machine draft
+obj-structure-chair-sofa-bench-tram--desc = Идеально спроектирована, чтобы на ней было удобно сидеть и адски неудобно спать.
+# machine draft
+obj-structure-chair-sofa-corp--desc = Мягкий и удобный.

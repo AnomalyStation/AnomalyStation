@@ -48,3 +48,25 @@ scanning-mode = Режим сканирования
 inverted = Инвертировано
 # machine draft
 default = По умолчанию
+# machine draft
+scanner-mode = Режим сканера: { $a1 }
+# machine draft
+trigger-if-the-person-scanned = Срабатывает при { $a1 ->
+        [has] наличии
+       *[other] отсутствии
+    } у проверяемого { $a2 }
+# machine draft
+trigger-if-the-person-scanned-a-disease = Срабатывает при { $a1 ->
+        [has] наличии
+       *[other] отсутствии
+    } у проверяемого болезни уровня «{ $a2 }» или хуже.
+# machine draft
+trigger-if-the-person-scanned-is-of = Срабатывает, если проверяемый { $a1 ->
+        [not] не принадлежит
+       *[other] принадлежит
+    } к расе «{ $a2 }».{ $a3 }
+# machine draft
+trigger-if-the-person-scanned-the-nutrit = Срабатывает при { $a1 ->
+        [has] наличии
+       *[other] отсутствии
+    } у проверяемого уровня сытости «{ $a2 }».

@@ -7826,3 +7826,1903 @@ obj-item-food-yakiimo = яки-имо
     .ins = яки-имо
     .pre = яки-имо
     .gender = neuter
+# machine draft
+obj-item-food--desc = это едят
+# machine draft
+obj-item-food-ant_candy--desc = Колония муравьёв, застывшая в затвердевшем сахаре. Они ведь мёртвые, да?
+# machine draft
+obj-item-food-apple_fritter--desc = Для штуки, похожей на кучу глазированной грязи, она на удивление терпкая. Пахнет так сладко, что можно потерять сознание.
+# machine draft
+obj-item-food-appleslice--desc = Идеальный перекус после школы.
+# machine draft
+obj-item-food-baba_ghanoush--desc = Густой соус из размятых баклажанов, оливкового масла, чеснока и лимонного сока с питой для макания. Вы либо полюбите его, либо возненавидите.
+# machine draft
+obj-item-food-badrecipe--desc = Кого-то за это надо разжаловать из поваров.
+# machine draft
+obj-item-food-badrecipe-moldy--desc = Прогорклая, отвратительная культура плесени и муравьёв. Где-то под этим <i>когда-то</i> была еда.
+# machine draft
+obj-item-food-badrecipe-moldy-bacteria--desc = Этот прогорклый комок мерзкой желчи не только кишит насекомыми, но и изобилует всевозможными микроскопическими культурами. <i>Он шевелится, когда вы не смотрите.</i>
+# machine draft
+obj-item-food-bait--desc = вас подловили на приманку.
+# machine draft
+obj-item-food-bait-doughball--desc = Кусочек теста. Простая, но действенная рыболовная приманка.
+# machine draft
+obj-item-food-bait-doughball-synthetic-super--desc = Будь то травоядные или хищные, ни одна рыба не устоит перед этим.
+# machine draft
+obj-item-food-bait-natural--desc = Рыбы, похоже, никак не могут этим насытиться!
+# machine draft
+obj-item-food-bait-worm--desc = Извивающийся червь из банки с наживкой. Вы же не собираетесь его есть?
+# machine draft
+obj-item-food-bait-worm-premium--desc = Этот червь выглядит весьма утончённо.
+# machine draft
+obj-item-food-baked_cheese--desc = Запечённый круг сыра, тягучий и восхитительный.
+# machine draft
+obj-item-food-baked_cheese_platter--desc = Запечённый круг сыра: любимое блюдо ниан на компанию. Обычно подаётся с хрустящими ломтиками хлеба для макания, ведь лучше хорошего сыра только хороший сыр на хлебе.
+# machine draft
+obj-item-food-baked_potato--desc = Горяченная картофелина, запечённая в духовке. Сама по себе немного пресная.
+# machine draft
+obj-item-food-ballpark_pretzel--desc = Классический немецкий хлеб, превращённый рукой американского империализма в закуску на матчах, а затем доставленный на Красную планету на спинах японских поселенцев. Сколько культур сразу.
+# machine draft
+obj-item-food-banana_fritter--desc = Вездесущий сладкий перекус из большей части приморской Юго-Восточной Азии: у банана в кляре много названий, но все они об одном — банан в тесте, обжаренный.
+# machine draft
+obj-item-food-barrelmelonmush--desc = Шлепок пивной благодати.
+# machine draft
+obj-item-food-barrelmelonslice--desc = Долька пивной благодати.
+# machine draft
+obj-item-food-bbqribs--desc = Рёбрышки, щедро политые соусом барбекю. Самая невеганская вещь на свете.
+# machine draft
+obj-item-food-bearsteak--desc = Потому что просто есть медведя было недостаточно мужественно.
+# machine draft
+obj-item-food-bechamel_sauce--desc = Классический белый соус, общий для нескольких европейских кухонь.
+# machine draft
+obj-item-food-beef_stroganoff--desc = Русское блюдо из говядины и соуса. Очень популярно в Японии, по крайней мере, на это намекают мои анимешки.
+# machine draft
+obj-item-food-beef_wellington--desc = Роскошное полено из говядины под тонким грибным дюкселем и панчеттой, завёрнутое в слоёное тесто.
+# machine draft
+obj-item-food-beef_wellington_slice--desc = Ломтик говядины веллингтон под густой подливой. Просто объедение.
+# machine draft
+obj-item-food-benedict--desc = Тут всего одно яйцо, какая наглость.
+# machine draft
+obj-item-food-big_baked_rice--desc = Любимое блюдо ниан: запечённый рис можно начинить разными овощами и получить вкусное блюдо на компанию. На дно посуды часто выкладывают картофель, чтобы получилась ароматная корочка, за которую за столом идёт ожесточённая борьба.
+# machine draft
+obj-item-food-black_eggs--desc = Деревенское блюдо из сельской Тизиры. Готовится из яиц, крови и дикой зелени. Традиционно едят с корневым хлебом и острым соусом.
+# machine draft
+obj-item-food-boh_loh_yah--desc = Это гонконгское лакомство, сбивающе с толку называемое «ананасовой булочкой», не содержит ни капли ананаса — это булочка вроде сахарного печенья с масляной начинкой.
+# machine draft
+obj-item-food-boiledegg--desc = Яйцо, сваренное вкрутую.
+# machine draft
+obj-item-food-boiledrice--desc = Дымящаяся чашка варёного риса. Сам по себе пресноват, но это основа чего-то вкусного...
+# machine draft
+obj-item-food-boiledspiderleg--desc = Лапа гигантского паука, которая дёргается даже после варки. Гадость!
+# machine draft
+obj-item-food-bonbon--desc = Крошечная сладкая шоколадка.
+# machine draft
+obj-item-food-bonbon-caramel_truffle--desc = Шоколадный трюфель на один укус с тягучей карамельной начинкой.
+# machine draft
+obj-item-food-bonbon-chocolate_truffle--desc = Шоколадный трюфель на один укус с насыщенной начинкой из шоколадного мусса.
+# machine draft
+obj-item-food-bonbon-peanut_butter_cup--desc = Приторно-сладкое шоколадное лакомство с пикантной начинкой из арахисовой пасты.
+# machine draft
+obj-item-food-bonbon-peanut_truffle--desc = Шоколадный трюфель на один укус с хрустящим арахисом.
+# machine draft
+obj-item-food-bowled-amanitajelly--desc = Выглядит подозрительно ядовито.
+# machine draft
+obj-item-food-bowled-fried_eggplant_polenta--desc = Полента с горой сыра, поданная с несколькими кружками жареного баклажана и томатным соусом. Lække!
+# machine draft
+obj-item-food-bowled-hua_mulan_congee--desc = Никто толком не знает, почему эта улыбающаяся миска рисовой каши с яйцами и беконом названа в честь мифологической китайской героини — просто так уж повелось.
+# machine draft
+obj-item-food-bowled-mammi--desc = Миска размякшего хлеба с молоком. Не самым приятным образом напоминает об опорожнении кишечника.
+# machine draft
+obj-item-food-bowled-spacylibertyduff--desc = Желе из кулинарной книги Альфреда Хаббарда.
+# machine draft
+obj-item-food-bowled-wish--desc = Я желаю, чтобы это был суп.
+# machine draft
+obj-item-food-brain_pate--desc = Густое розовое пюре из мелко нарубленных отварных глаз и мозгов, жареного лука и жира. Ящеры клянутся, что это объедение!
+# machine draft
+obj-item-food-branrequests--desc = Сухие хлопья, удовлетворяющие ваши запросы на отруби. На вкус, как ни странно, изюм с солью.
+# machine draft
+obj-item-food-brat_kimchi--desc = Жареное кимчи с сахаром, увенчанное братвурстом. Популярное блюдо в идзакаях на Марсе.
+# machine draft
+obj-item-food-bread-banana--desc = Божественное и сытное лакомство.
+# machine draft
+obj-item-food-bread-corn--desc = Добрый домашний, деревенский, удалой, с пальбой из револьверов, ядрёный, йи-ха кукурузный хлеб.
+# machine draft
+obj-item-food-bread-creamcheese--desc = Ням-ням-ням!
+# machine draft
+obj-item-food-bread-empty--desc = Хлеб, сделанный по вашим самым смелым мечтам.
+# machine draft
+obj-item-food-bread-meat--desc = Кулинарная основа любого уважающего себя красноречи/tg/жентльмена.
+# machine draft
+obj-item-food-bread-mimana--desc = Лучше всего есть молча.
+# machine draft
+obj-item-food-bread-plain--desc = Обычный старый добрый земной хлеб.
+# machine draft
+obj-item-food-bread-reispan--desc = Хотя рисовый хлеб распространён в Азии уже много веков, рейспан в нынешнем виде чаще всего связывают с Марсом, где нехватка пахотной земли заставила проявить изобретательность.
+# machine draft
+obj-item-food-bread-root--desc = Ящерский аналог хлеба из клубней вроде картофеля и ямса с молотыми орехами и семенами. Заметно плотнее обычного хлеба.
+# machine draft
+obj-item-food-bread-sausage--desc = Не думайте об этом слишком много.
+# machine draft
+obj-item-food-bread-spidermeat--desc = Успокаивающе зелёный мясной хлеб из мяса паука.
+# machine draft
+obj-item-food-bread-tofu--desc = Как мясной хлеб, только для вегетарианцев. Суперспособности не гарантируются.
+# machine draft
+obj-item-food-bread-xenomeat--desc = Кулинарная основа любого уважающего себя красноречи/tg/жентльмена. Особо еретический.
+# machine draft
+obj-item-food-breadslice-banana--desc = Ломтик вкуснейшего бананового хлеба.
+# machine draft
+obj-item-food-breadslice-corn--desc = Кусок хрустящего ковбойского кукурузного хлеба. Поглощать с удовлетворением.
+# machine draft
+obj-item-food-breadslice-creamcheese--desc = Ломтик объедения!
+# machine draft
+obj-item-food-breadslice-empty--desc = Ломтик хлеба, сделанного по вашим самым смелым мечтам.
+# machine draft
+obj-item-food-breadslice-meat--desc = Ломтик вкуснейшего мясного хлеба.
+# machine draft
+obj-item-food-breadslice-mimana--desc = Ломтик тишины!
+# machine draft
+obj-item-food-breadslice-moldy--desc = Целые станции разрывались на части в спорах о том, можно ли это ещё есть.
+# machine draft
+obj-item-food-breadslice-moldy-bacteria--desc = Что-то (возможно, некродрожжи) заставило этот хлеб подняться в жутком подобии нежизни. Без присмотра он ползает. Если увидите такое, разыщите священника. Или, может, огнемёт.
+# machine draft
+obj-item-food-breadslice-plain--desc = Ломтик дома.
+# machine draft
+obj-item-food-breadslice-reispan--desc = Ломтик рейспана для сэндвичей по-марсиански.
+# machine draft
+obj-item-food-breadslice-root--desc = Ломтик плотного тягучего корневого хлеба.
+# machine draft
+obj-item-food-breadslice-sausage--desc = Ломтик вкуснейшего колбасного хлеба.
+# machine draft
+obj-item-food-breadslice-spidermeat--desc = Ломтик мясного хлеба из животного, которое, скорее всего, всё ещё желает вам смерти.
+# machine draft
+obj-item-food-breadslice-tofu--desc = Ломтик вкуснейшего хлеба из тофу.
+# machine draft
+obj-item-food-breadslice-xenomeat--desc = Ломтик вкуснейшего мясного хлеба. Особо еретический.
+# machine draft
+obj-item-food-breadstick--desc = Вкуснейшая маслянистая хлебная палочка. Вызывает сильное привыкание, но оно того стоит.
+# machine draft
+obj-item-food-brownie--desc = Квадратный кусок вкуснейшего тягучего брауни. Частая мишень укурков.
+# machine draft
+obj-item-food-brownie_sheet--desc = Неразрезанный лист испечённого брауни, разрежьте его ножом!
+# machine draft
+obj-item-food-bubblegum--desc = Резиновая полоска жвачки. Не особо сытно, зато есть чем заняться.
+# machine draft
+obj-item-food-bubblegum-bubblegum--desc = Резиновая полоска жвачки. Что-то вам кажется, что есть её — плохая идея.
+# machine draft
+obj-item-food-bubblegum-happiness--desc = Резиновая полоска жвачки. Странно пахнет.
+# machine draft
+obj-item-food-bubblegum-wake_up--desc = Резиновая полоска жвачки. На ней оттиснута эмблема Кочевого флота ниан.
+# machine draft
+obj-item-food-bun--desc = Основа любого уважающего себя бургера.
+# machine draft
+obj-item-food-burger-appendix--desc = На вкус как аппендицит.
+# machine draft
+obj-item-food-burger-baconburger--desc = Идеальное сочетание всего американского.
+# machine draft
+obj-item-food-burger-baseball--desc = Ещё тёплый. Пар от него похож на бейсбол.
+# machine draft
+obj-item-food-burger-bearger--desc = Лучше всего подавать «ррр».
+# machine draft
+obj-item-food-burger-big_blue--desc = Оригинальный и лучший «Большой синий», прямиком из любимой бургерной Марса. Лови волну, бро!
+# machine draft
+obj-item-food-burger-bigbite--desc = Забудьте про «Биг Мак». ВОТ где будущее!
+# machine draft
+obj-item-food-burger-black--desc = Это пережарено.
+# machine draft
+obj-item-food-burger-blue--desc = Это что, прожарка «с синевой»?
+# machine draft
+obj-item-food-burger-brain--desc = Странный на вид бургер. Выглядит почти разумным.
+# machine draft
+obj-item-food-burger-catburger--desc = Наконец-то от этих котов и котолюдей есть толк!
+# machine draft
+obj-item-food-burger-chappy--desc = Котлета «чаппи», рождённая однажды ночью во время попойки на кухне «Большого синего бургера», с тех пор стала основой и меню «Большого синего», и гавайской (или хотя бы псевдогавайской) кухни по всей галактике. Учитывая, что большинство ресторанов «Биг Кахуна» на Марсе, неудивительно, что блюдо там популярно.
+# machine draft
+obj-item-food-burger-cheese--desc = Этот благородный бургер гордо стоит в одеянии из золотого сыра.
+# machine draft
+obj-item-food-burger-chicken--desc = Вкуснейший куриный сэндвич; говорят, выручка с этого лакомства помогает объявить вне закона разоружение людей на космических рубежах.
+# machine draft
+obj-item-food-burger-clown--desc = На вкус смешно...
+# machine draft
+obj-item-food-burger-corgi--desc = Чудовище.
+# machine draft
+obj-item-food-burger-crab--desc = Вкуснейшая котлета крабового сорта, шлёпнутая между половинками булочки.
+# machine draft
+obj-item-food-burger-crazy--desc = Похоже на еду, которую приготовил бы слабоумный клоун в тренче.
+# machine draft
+obj-item-food-burger-empoweredburger--desc = Поразительно вкусно, если вы питаетесь электричеством.
+# machine draft
+obj-item-food-burger-empty--desc = Безумный бургер на заказ от сумасшедшего повара.
+# machine draft
+obj-item-food-burger-fish--desc = Словно где-то кричит карп... Отдай мне моё филе карпа, отдай мне этого карпа.
+# machine draft
+obj-item-food-burger-fivealarm--desc = ОСТРО! ОСТРО!
+# machine draft
+obj-item-food-burger-ghost--desc = Слишком жутко!
+# machine draft
+obj-item-food-burger-green--desc = Это не испорченное мясо, это крашеное мясо!
+# machine draft
+obj-item-food-burger-human--desc = Кровавый бургер.
+# machine draft
+obj-item-food-burger-jelly--desc = Кулинарное наслаждение..?
+# machine draft
+obj-item-food-burger-mcguffin--desc = Дешёвая жирная имитация яиц бенедикт.
+# machine draft
+obj-item-food-burger-mime--desc = Его вкус не поддаётся словам.
+# machine draft
+obj-item-food-burger-orange--desc = Содержит 0% сока.
+# machine draft
+obj-item-food-burger-plain--desc = Краеугольный камень любого питательного завтрака.
+# machine draft
+obj-item-food-burger-plain-korta--desc = Простая котлета в булочке из корневого теста.
+# machine draft
+obj-item-food-burger-purple--desc = Царственный и простецкий одновременно.
+# machine draft
+obj-item-food-burger-rat--desc = Примерно то, чего вы и ожидали...
+# machine draft
+obj-item-food-burger-rat-korta--desc = Примерно то, чего вы и ожидали... Только в булочке из корневого теста.
+# machine draft
+obj-item-food-burger-red--desc = Отлично скрывает то, что он сгорел дотла.
+# machine draft
+obj-item-food-burger-rib--desc = Неуловимый бургер в форме рёбрышек, доступный в галактике в ограниченном количестве. Не так хорош, как вам помнится.
+# machine draft
+obj-item-food-burger-roburger--desc = Единственный органический компонент здесь — салатный лист. Бип.
+# machine draft
+obj-item-food-burger-roburger-big--desc = Эта огромная котлета похожа на отраву. Бип.
+# machine draft
+obj-item-food-burger-rootchicken--desc = Вкуснейший куриный сэндвич в мягкой булочке из корневого хлеба.
+# machine draft
+obj-item-food-burger-rootfish--desc = Рыба в лёгком кляре в корневой булочке.
+# machine draft
+obj-item-food-burger-rootguffin--desc = Дешёвая жирная имитация яиц бенедикт, дружелюбная к ящерам.
+# machine draft
+obj-item-food-burger-rootrib--desc = Неуловимый бургер в форме рёбрышек, доступный в галактике в ограниченном количестве. Теперь отвечает требованиям недочеловеков.
+# machine draft
+obj-item-food-burger-sloppy_moe--desc = Фарш с луком и соусом барбекю, неряшливо шлёпнутый на булочку для бургера. Вкусно, но руки точно испачкаете.
+# machine draft
+obj-item-food-burger-sloppyroot--desc = Фарш с луком и сссоусом барбекю, неряшшшливо шлёпнутый на корневую булочку. Вкусно, но руки точно испачкаете.
+# machine draft
+obj-item-food-burger-soylent--desc = Экологичный бургер из переработанной малоценной биомассы.
+# machine draft
+obj-item-food-burger-spell--desc = Это определённо Эй Нат.
+# machine draft
+obj-item-food-burger-superbite--desc = Это гора, а не бургер. ЕДА!
+# machine draft
+obj-item-food-burger-tofu--desc = Что.. это за мясо?
+# machine draft
+obj-item-food-burger-white--desc = Вкуснейший титан!
+# machine draft
+obj-item-food-burger-xeno--desc = Пахнет едко. На вкус как ересь.
+# machine draft
+obj-item-food-burger-yellow--desc = Яркий до последнего кусочка.
+# machine draft
+obj-item-food-burrito--desc = Благодать, завёрнутая в тортилью.
+# machine draft
+obj-item-food-butter--desc = Брусок вкуснейшей золотистой жирной благодати.
+# machine draft
+obj-item-food-butter-on_a_stick--desc = вкуснейшая золотистая жирная благодать на палочке.
+# machine draft
+obj-item-food-butterbiscuit--desc = Вот это да, намажьте мне печенье маслом!
+# machine draft
+obj-item-food-butterdog--desc = Сделан из экзотических сортов масла.
+# machine draft
+obj-item-food-buttered_baked_corn--desc = Что может быть лучше печёной кукурузы? Печёная кукуруза с маслом!
+# machine draft
+obj-item-food-buttered_baked_potato--desc = Горяченная печёная картошка, теперь с кусочком масла внутри. Совершенство.
+# machine draft
+obj-item-food-butteredtoast--desc = Масло, тонким слоем намазанное на тост.
+# machine draft
+obj-item-food-butterslice--desc = Ломтик масла для ваших масляных нужд.
+# machine draft
+obj-item-food-cake-apple--desc = Торт с яблоком в центре.
+# machine draft
+obj-item-food-cake-berry_chocolate_cake--desc = Шоколадный торт с пятью клубничинами сверху. Почему-то именно такая конфигурация торта особенно эстетически приятна ИИ в SELF.
+# machine draft
+obj-item-food-cake-berry_vanilla_cake--desc = Простой торт с ассорти из ежевики и клубники!
+# machine draft
+obj-item-food-cake-birthday--desc = С днём рождения, маленький клоун...
+# machine draft
+obj-item-food-cake-birthday-energy--desc = Калорий как раз на целый отряд ядерных оперативников.
+# machine draft
+obj-item-food-cake-brain--desc = Мягкая тортообразная штуковина.
+# machine draft
+obj-item-food-cake-brioche--desc = Кольцо сладких глазированных булочек.
+# machine draft
+obj-item-food-cake-carrot--desc = Любимый десерт одного хитрого кролика. Не ложь.
+# machine draft
+obj-item-food-cake-cheese--desc = ОПАСНО сырный.
+# machine draft
+obj-item-food-cake-chocolate--desc = Торт с добавлением шоколада.
+# machine draft
+obj-item-food-cake-clown_cake--desc = Смешной торт с клоунским лицом.
+# machine draft
+obj-item-food-cake-empty--desc = Торт на заказ от безумного повара.
+# machine draft
+obj-item-food-cake-empty-vegan--desc = Веганский торт на заказ от по-настоящему безумного повара.
+# machine draft
+obj-item-food-cake-fruit--desc = Вот это добротный тортик, а?
+# machine draft
+obj-item-food-cake-hardware_cake--desc = «Торт» из электронных плат, из которого сочится кислота...
+# machine draft
+obj-item-food-cake-holy_cake--desc = Торт, приготовленный и для ангелов, и для священников! Содержит святую воду.
+# machine draft
+obj-item-food-cake-korta_brittle--desc = Большая плита ириса из орехов корта. Такая сладкая, что это должно быть преступлением!
+# machine draft
+obj-item-food-cake-lemon--desc = Торт с добавлением лимона.
+# machine draft
+obj-item-food-cake-lime--desc = Торт с добавлением лайма.
+# machine draft
+obj-item-food-cake-mothmallow--desc = Лёгкий воздушный веганский зефир с ароматом ванили и рома, покрытый мягким шоколадом. Ниане называют такие höllflöfstarkken: облачные квадратики.
+# machine draft
+obj-item-food-cake-orange--desc = Торт с добавлением апельсина.
+# machine draft
+obj-item-food-cake-pavlova--desc = Сладкая ягодная павлова. Придумана в Новой Зеландии, но названа в честь русской балерины... И научно доказано, что это лучшее блюдо для званых ужинов!
+# machine draft
+obj-item-food-cake-pineapple_cream_cake--desc = Яркий торт со слоем густого крема и ананасом сверху.
+# machine draft
+obj-item-food-cake-plain--desc = Простой торт, не ложь.
+# machine draft
+obj-item-food-cake-plain-vegan--desc = Простой веганский торт, не ложь.
+# machine draft
+obj-item-food-cake-plum--desc = Торт со сливами в центре.
+# machine draft
+obj-item-food-cake-pound_cake--desc = Плотный кекс, чтобы быстро насытить людей.
+# machine draft
+obj-item-food-cake-pumpkinspice--desc = Полый торт с настоящей тыквой.
+# machine draft
+obj-item-food-cake-slimecake--desc = Торт из слаймов. Скорее всего, не под напряжением.
+# machine draft
+obj-item-food-cake-spekkoek--desc = Спекколк, завезённый на Марс голландскими и индонезийскими поселенцами, — обычный праздничный пирог на Красной планете, его часто подают в составе традиционного райсттафеля. Амброзию вульгарис используют как ароматизатор по необходимости глубокого космоса: лист пандана так далеко от Земли редкость.
+# machine draft
+obj-item-food-cake-trumpet--desc = Торт с глазурью из космической трубы.
+# machine draft
+obj-item-food-cake-vanilla_cake--desc = Торт с ванильной глазурью.
+# machine draft
+obj-item-food-cake-wedding--desc = Дорогой многоярусный торт.
+# machine draft
+obj-item-food-cakebatter--desc = Испеките, чтобы получить торт.
+# machine draft
+obj-item-food-cakebatter-vegan--desc = Испеките, чтобы получить веганский торт?
+# machine draft
+obj-item-food-cakeslice-apple--desc = Кусок божественного торта.
+# machine draft
+obj-item-food-cakeslice-berry_chocolate_cake--desc = Просто кусок торта с пятью клубничинами сверху. Почему-то именно такая конфигурация торта особенно эстетически приятна ИИ в SELF.
+# machine draft
+obj-item-food-cakeslice-berry_vanilla_cake--desc = Просто кусок торта с ассорти из ежевики и клубники!
+# machine draft
+obj-item-food-cakeslice-birthday--desc = Кусочек вашего дня рождения.
+# machine draft
+obj-item-food-cakeslice-birthday-energy--desc = Для предателя на ходу.
+# machine draft
+obj-item-food-cakeslice-brain--desc = Дайте-ка я расскажу вам о прионах. ОНИ ОБЪЕДЕНИЕ.
+# machine draft
+obj-item-food-cakeslice-brioche--desc = Вкуснейшая сдоба. Что ещё нужно?
+# machine draft
+obj-item-food-cakeslice-carrot--desc = Морковный кусок морковного торта, морковь полезна для глаз! И тоже не ложь.
+# machine draft
+obj-item-food-cakeslice-cheese--desc = Кусок чистого сырного удовлетворения.
+# machine draft
+obj-item-food-cakeslice-chocolate--desc = Просто кусок торта, и его хватит на всех.
+# machine draft
+obj-item-food-cakeslice-clown_slice--desc = Кусок плохих шуток и дурацкого реквизита.
+# machine draft
+obj-item-food-cakeslice-empty--desc = Кусок торта на заказ от безумного повара.
+# machine draft
+obj-item-food-cakeslice-empty-vegan--desc = Кусок веганского торта на заказ от по-настоящему безумного повара.
+# machine draft
+obj-item-food-cakeslice-fruit--desc = Вот это добротный кусочек, а?
+# machine draft
+obj-item-food-cakeslice-hardware_cake_slice--desc = Кусок электронных плат и немного кислоты.
+# machine draft
+obj-item-food-cakeslice-holy_cake_slice--desc = Кусок божественного торта.
+# machine draft
+obj-item-food-cakeslice-korta_brittle--desc = Кусочек ириса из орехов корта. Злейший враг диабетика.
+# machine draft
+obj-item-food-cakeslice-lemon--desc = Просто кусок торта, и его хватит на всех.
+# machine draft
+obj-item-food-cakeslice-lime--desc = Просто кусок торта, и его хватит на всех.
+# machine draft
+obj-item-food-cakeslice-mothmallow--desc = Пушистые облачка радости странного мотыльково-нианского цвета.
+# machine draft
+obj-item-food-cakeslice-orange--desc = Просто кусок торта, и его хватит на всех.
+# machine draft
+obj-item-food-cakeslice-pavlova--desc = Треснувший кусок павловой, заваленный ягодами. Вы даже разрезали так, что на ваш кусок попало больше ягод, какое восхитительное коварство.
+# machine draft
+obj-item-food-cakeslice-pineapple_cream_cake--desc = Яркий торт со слоем густого крема и ананасом сверху.
+# machine draft
+obj-item-food-cakeslice-plain--desc = Просто кусок торта, и его хватит на всех.
+# machine draft
+obj-item-food-cakeslice-plain-vegan--desc = Просто кусок веганского торта, и его хватит на всех.
+# machine draft
+obj-item-food-cakeslice-plum--desc = Кусок сливового торта.
+# machine draft
+obj-item-food-cakeslice-pound_cake_slice--desc = Кусок плотного кекса, чтобы быстро насытить людей.
+# machine draft
+obj-item-food-cakeslice-pumpkinspice--desc = Пряный кусок тыквенной благодати.
+# machine draft
+obj-item-food-cakeslice-slimecake--desc = Кусок слаймового торта.
+# machine draft
+obj-item-food-cakeslice-spekkoek--desc = Кусок спекколка с вульгарис. Если вы марсианин, это может напомнить вам о доме.
+# machine draft
+obj-item-food-cakeslice-trumpet--desc = Торт с глазурью из космической трубы.
+# machine draft
+obj-item-food-cakeslice-vanilla_slice--desc = Кусок торта с ванильной глазурью.
+# machine draft
+obj-item-food-cakeslice-wedding--desc = По традиции молодожёны кормят друг друга куском торта.
+# machine draft
+obj-item-food-candied_pineapple--desc = Кусочек ананаса в сахаре, высушенный до тягучего лакомства.
+# machine draft
+obj-item-food-candiedapple--desc = Яблоко в сахарной сладости.
+# machine draft
+obj-item-food-candy--desc = Это нуга, любите её или ненавидьте.
+# machine draft
+obj-item-food-candy-bronx--desc = Гарантированное похудение! Вкус «карамельный мокко». Что-то там про употребление продукта...
+# machine draft
+obj-item-food-candy_corn--desc = Горсть кукурузных конфет. Можно хранить в шляпе детектива.
+# machine draft
+obj-item-food-candy_corn-prison--desc = Будь эта кукурузная конфета чуть твёрже, служба безопасности конфисковала бы её как потенциальную заточку.
+# machine draft
+obj-item-food-candy_trash--desc = Остаток выкуренной конфетной сигареты. Можно съесть!
+# machine draft
+obj-item-food-candy_trash-nicotine--desc = Остаток выкуренной конфетной сигареты. Пахнет никотином...?
+# machine draft
+obj-item-food-candyheart--desc = Конфета в форме сердца с надписью:{" "}
+# machine draft
+obj-item-food-canned--desc = Если вы когда-нибудь гадали, откуда берётся воздух...
+# machine draft
+obj-item-food-canned-beans--desc = Музыкальные бобы в чуть менее музыкальной таре.
+# machine draft
+obj-item-food-canned-chap--desc = ЧАП: рубленая ветчина со свининой. Классические американские мясные консервы, которые выиграли мировую войну, а потом отправили миллионы солдат домой с застойной сердечной недостаточностью.
+# machine draft
+obj-item-food-canned-desert_snails--desc = Гигантские улитки из пустыни Тизиры в рассоле. Раковины прилагаются. Сырыми их лучше не есть, если только вы не ящер.
+# machine draft
+obj-item-food-canned-envirochow--desc = Первый полностью экологичный корм для животных, изготовленный по древним британским методам животноводства.
+# machine draft
+obj-item-food-canned-jellyfish--desc = Банка медуз-стрелков в рассоле. Содержат слабый галлюциноген, разрушающийся при готовке.
+# machine draft
+obj-item-food-canned-larvae--desc = Банка пчелиных личинок в меду. Кому-то это наверняка покажется аппетитным.
+# machine draft
+obj-item-food-canned-peaches--desc = Просто милая банка спелых персиков, плавающих в собственном соку.
+# machine draft
+obj-item-food-canned-peaches-maint--desc = У меня есть рот, и я должен есть.
+# machine draft
+obj-item-food-canned-pine_nuts--desc = Маленькая баночка кедровых орехов. Можно есть и так, если вам такое по душе.
+# machine draft
+obj-item-food-canned-squid_ink--desc = Необычный для обычной кухни ингредиент: чернила кальмара придают любому блюду вкус моря, а заодно окрашивают его в угольно-чёрный цвет.
+# machine draft
+obj-item-food-canned-tomatoes--desc = Банка отборных помидоров Сан-Марцано с холмов южной Италии.
+# machine draft
+obj-item-food-cannoli--desc = Сицилийское лакомство, превращающее вас в бывалого мафиози.
+# machine draft
+obj-item-food-caprese_salad--desc = Хотя это далеко не изобретение самих ниан, салат капрезе стал любимцем на борту Флота за простоту приготовления и отличный вкус. У ниан он зовётся zaileskenknusksolt: двухцветный салат на общегалактическом.
+# machine draft
+obj-item-food-carneburrito--desc = Лучшее буррито для любителей мяса.
+# machine draft
+obj-item-food-carrotfries--desc = Вкусная картошка фри из свежей моркови.
+# machine draft
+obj-item-food-chap_hash--desc = Что получится, если соединить ЧАП, лук, перец и картофель? Конечно же, чап-хэш! Добавьте немного «Ред Бэй» — и вкусный завтрак готов.
+# machine draft
+obj-item-food-chapsilog--desc = Традиционный филиппинский силог: синангаг, жареное яйцо и ломтики ЧАП. Простой, но сытный завтрак.
+# machine draft
+obj-item-food-chapslice--desc = Тонкий ломтик ЧАП. Годится для жарки или сэндвичей.
+# machine draft
+obj-item-food-chawanmushi--desc = Легендарный яичный крем, превращающий врагов в друзей. Для кота, пожалуй, слишком горячий.
+# machine draft
+obj-item-food-cheese--desc = Этого, вероятно, не должно существовать.
+# machine draft
+obj-item-food-cheese-cheese_curds--desc = Не путать с творожным сыром. Вкусны во фритюре.
+# machine draft
+obj-item-food-cheese-curd_cheese--desc = Известный в людской кухне под множеством названий, творожный сыр годится для самых разных блюд.
+# machine draft
+obj-item-food-cheese-firm_cheese--desc = Твёрдый выдержанный сыр, по текстуре похож на твёрдый тофу. Из-за малой влажности особенно удобен в готовке, поскольку плохо плавится.
+# machine draft
+obj-item-food-cheese-firm_cheese_slice--desc = Ломтик твёрдого сыра. Отлично подходит для гриля или вкуснейшего песто.
+# machine draft
+obj-item-food-cheese-mozzarella--desc = Вкусный, сливочный и сырный — всё в одной простой упаковке.
+# machine draft
+obj-item-food-cheese-royal--desc = Взойдите на трон. Поглотите круг. Ощутите СИЛУ.
+# machine draft
+obj-item-food-cheese-wedge--desc = Клин вкуснейшего чеддера. Круг, от которого его отрезали, не мог уйти далеко.
+# machine draft
+obj-item-food-cheese-wheel--desc = Большой круг вкуснейшего чеддера.
+# machine draft
+obj-item-food-cheese_pierogi--desc = Изделие из пресного теста с пикантной или сладкой начинкой, сваренное в кипятке. Эти начинены смесью картофеля и сыра.
+# machine draft
+obj-item-food-cheesiehonkers--desc = Сырные закуски на один укус, которые захонкают вам весь рот.
+# machine draft
+obj-item-food-cheesyburrito--desc = Это буррито с сырной начинкой.
+# machine draft
+obj-item-food-cheesyfries--desc = Картошка фри. Под сыром. Ага.
+# machine draft
+obj-item-food-cheesynachos--desc = Вкуснейшее сочетание начос и расплавленного сыра.
+# machine draft
+obj-item-food-cherrycupcake--desc = Сладкий капкейк с кусочками вишни.
+# machine draft
+obj-item-food-cherrycupcake-blue--desc = Синие вишни внутри вкуснейшего капкейка.
+# machine draft
+obj-item-food-chips--desc = Хрустяшки «Чего-за-чипсы» от коммандера Райкера.
+# machine draft
+obj-item-food-chips-shrimp--desc = Жаренные во фритюре чипсы со вкусом креветок. Любимый фастфуд знатоков морепродуктов!
+# machine draft
+obj-item-food-chipsandsalsa--desc = Кукурузные чипсы с чашкой ядрёной сальсы. Вызывают сильное привыкание!
+# machine draft
+obj-item-food-chococoin--desc = Полностью съедобная, но не подбрасываемая праздничная монета.
+# machine draft
+obj-item-food-chococornet--desc = С какой стороны у него голова — с толстой или с тонкой?
+# machine draft
+obj-item-food-chocolatebar--desc = Какая сладкая, откармливающая еда.
+# machine draft
+obj-item-food-chocolatebunny--desc = Содержит менее 10% настоящего кролика!
+# machine draft
+obj-item-food-chocolateegg--desc = Какая сладкая, откармливающая еда.
+# machine draft
+obj-item-food-chocoorange--desc = Праздничный шоколадный апельсин.
+# machine draft
+obj-item-food-cilbir--desc = Яйца на пикантной йогуртовой основе с острым маслом сверху. Изначально турецкое блюдо, попавшее на Марс с немецко-турецкими поселенцами и с тех пор ставшее основой завтраков.
+# machine draft
+obj-item-food-classic_chimichanga--desc = Жаренное во фритюре буррито, щедро набитое мясом и сыром.
+# machine draft
+obj-item-food-classic_hard_shell_taco--desc = Классическое хрустящее тако: самый приятный хруст в галактике.
+# machine draft
+obj-item-food-cnds--desc = Юридически мы не можем заявлять, что они не растают у вас в руках.
+# machine draft
+obj-item-food-cnds-banana_honk--desc = Официальные конфеты клоунов всего мира. Хонк-хонк!
+# machine draft
+obj-item-food-cnds-caramel--desc = Набиты сладкой карамелью, из-за чего становятся худшим кошмаром диабетика.
+# machine draft
+obj-item-food-cnds-peanut_butter--desc = Любимы и маленькими детьми, и инопланетянами.
+# machine draft
+obj-item-food-cnds-random--desc = С одной из четырёх вкуснейших начинок!
+# machine draft
+obj-item-food-cookie--desc = ПЕЧЕНЬКА!!!
+# machine draft
+obj-item-food-cookie-chocolate_chip_cookie--desc = Восхитительно пахнущее печенье с шоколадной крошкой. А где молоко?
+# machine draft
+obj-item-food-cookie-macaron--desc = Кондитерское изделие вроде сэндвича: мягкие половинки и кремовая начинка из безе.
+# machine draft
+obj-item-food-cookie-oatmeal--desc = Лучшее и от печенья, и от овса.
+# machine draft
+obj-item-food-cookie-peanut_butter--desc = Вкусное тягучее печенье с арахисовым маслом.
+# machine draft
+obj-item-food-cookie-raisin--desc = Кому вообще пришло в голову класть изюм в печенье?
+# machine draft
+obj-item-food-cookie-snickerdoodle--desc = Мягкое печенье из ванили и корицы.
+# machine draft
+obj-item-food-cookie-sugar--desc = Точно такое же, как пекла ваша сестрёнка.
+# machine draft
+obj-item-food-cookie-sugar-spookycoffin--desc = Жуть! У него вкуснейший кофейный аромат!
+# machine draft
+obj-item-food-cookie-sugar-spookyskull--desc = Жуть! У него вкуснейший кальциевый аромат!
+# machine draft
+obj-item-food-cookie-thumbprint_cookie--desc = Печенье с ямкой размером с большой палец посередине для начинки. В этом — вишнёвое желе
+# machine draft
+obj-item-food-cornchips--desc = Треугольные кукурузные чипсы. Пресноваты, но с каким-нибудь соусом пошли бы отлично.
+# machine draft
+obj-item-food-cornchips-blue--desc = Что появилось раньше: рэнч или крутой рэнч?
+# machine draft
+obj-item-food-cornchips-green--desc = Сальса запечена прямо внутри, так что соус не нужен.
+# machine draft
+obj-item-food-cornchips-purple--desc = Единственный вкус, который и впрямь отдаёт остротой, как настоящие начос.
+# machine draft
+obj-item-food-cornchips-random--desc = С одним из четырёх вкуснейших вкусов!
+# machine draft
+obj-item-food-cornchips-red--desc = Печально известны тем, что всё, чего вы касаетесь, покрывается оранжевой сырной пылью.
+# machine draft
+obj-item-food-cornedbeef--desc = Теперь вы можете почувствовать себя настоящим туристом на отдыхе в Ирландии.
+# machine draft
+obj-item-food-cornuto--desc = Неаполитанский ванильно-шоколадный рожок мороженого. Он грозно ощетинился посыпкой из карамелизированных орехов.
+# machine draft
+obj-item-food-crab_rangoon--desc = У них много названий: крабовые слойки, сырные вонтоны, крабовые пельмени? Как ни называй, это сказочный взрыв сливочно-сырного краба.
+# machine draft
+obj-item-food-cracker--desc = Это солёный крекер.
+# machine draft
+obj-item-food-crispy_headcheese--desc = Вкусная закуска с улиц Загоскельда: зельц в крошке из корневого хлеба. Обычно подаётся с картошкой фри.
+# machine draft
+obj-item-food-croissant--desc = Вкуснейший маслянистый круассан. Идеальное начало дня.
+# machine draft
+obj-item-food-croque_martienne--desc = Квинтэссенция марсианского завтрака-сэндвича. Яйцо, свиная грудинка, ананас, сыр. Просто. Классика. Есть в каждом кафе Новой Осаки.
+# machine draft
+obj-item-food-crunchy_peanut_butter_tart--desc = Крошечный пирог с начинкой из арахисовой пасты, сливочной глазурью и посыпкой из рубленых орехов.
+# machine draft
+obj-item-food-cubancarp--desc = Гриферский сэндвич, который обжигает язык, а потом оставляет его онемевшим!
+# machine draft
+obj-item-food-cubannachos--desc = Вот это опасно острые начос.
+# machine draft
+obj-item-food-danish_hotdog--desc = Аппетитная булочка с сосиской посередине, под соусом, жареным луком и кольцами солёных огурцов
+# machine draft
+obj-item-food-donkpocket--desc = Излюбленная еда бывалого предателя.
+# machine draft
+obj-item-food-donkpocket-berry--desc = Беспощадно сладкий донк-покет, впервые созданный для операции «Десерт в пустыне».
+# machine draft
+obj-item-food-donkpocket-dank--desc = Излюбленная еда бывалого ботаника.
+# machine draft
+obj-item-food-donkpocket-deluxe--desc = Новейший продукт Донк Ко. Рецепт строго засекречен.
+# machine draft
+obj-item-food-donkpocket-deluxe-nocarb--desc = Излюбленная еда плотоядного предателя.
+# machine draft
+obj-item-food-donkpocket-deluxe-vegan--desc = Классический станционный перекус, теперь с рисом! Сертифицирован как веганский и безжестокостный Фронтом освобождения животных.
+# machine draft
+obj-item-food-donkpocket-gondola--desc = Решение использовать в рецепте настоящее мясо гондолы, мягко говоря, спорное.
+# machine draft
+obj-item-food-donkpocket-honk--desc = Отмеченный наградами донк-покет, покоривший сердца клоунов и людей.
+# machine draft
+obj-item-food-donkpocket-pizza--desc = Вкусный, сырный и на удивление сытный.
+# machine draft
+obj-item-food-donkpocket-spicy--desc = Классический перекус, теперь с острой ноткой, пробуждающейся от нагрева.
+# machine draft
+obj-item-food-donkpocket-teriyaki--desc = Восточноазиатский взгляд на классический станционный перекус.
+# machine draft
+obj-item-food-donkpocket-warm--desc = Горячая излюбленная еда бывалого предателя.
+# machine draft
+obj-item-food-donkpocket-warm-berry--desc = Беспощадно сладкий донк-покет, теперь тёплый и вкусный.
+# machine draft
+obj-item-food-donkpocket-warm-dank--desc = Излюбленная еда бывалого ботаника.
+# machine draft
+obj-item-food-donkpocket-warm-deluxe--desc = Новейший продукт Донк Ко. Хрустящий, тёплый и идеально подрумяненный. Чёрт, какой красавец Донк.
+# machine draft
+obj-item-food-donkpocket-warm-deluxe-nocarb--desc = Тёплая излюбленная еда плотоядного предателя.
+# machine draft
+obj-item-food-donkpocket-warm-deluxe-vegan--desc = Классический станционный перекус, теперь с рисом! Обжарен до совершенства.
+# machine draft
+obj-item-food-donkpocket-warm-gondola--desc = Решение использовать в рецепте настоящее мясо гондолы, мягко говоря, спорное.
+# machine draft
+obj-item-food-donkpocket-warm-honk--desc = Отмеченный наградами донк-покет, теперь тёплый и поджаристый.
+# machine draft
+obj-item-food-donkpocket-warm-pizza--desc = Вкусный, сырный, а горячий ещё лучше.
+# machine draft
+obj-item-food-donkpocket-warm-spicy--desc = Классический перекус, теперь, пожалуй, даже слишком острый.
+# machine draft
+obj-item-food-donkpocket-warm-teriyaki--desc = Восточноазиатский взгляд на классический станционный перекус, теперь горячий и с паром.
+# machine draft
+obj-item-food-donut--desc = Отлично идёт с крепким кофе.
+# machine draft
+obj-item-food-donut-apple--desc = Отлично идёт со стопкой коричного шнапса.
+# machine draft
+obj-item-food-donut-berry--desc = Отлично идёт с соевым латте.
+# machine draft
+obj-item-food-donut-blumpkin--desc = Отлично идёт с кружкой успокаивающего пьяного блумпкина.
+# machine draft
+obj-item-food-donut-bungo--desc = Отлично идёт с банкой «радости хиппи».
+# machine draft
+obj-item-food-donut-caramel--desc = Отлично идёт с кружкой горячего какао.
+# machine draft
+obj-item-food-donut-chaos--desc = Как и жизнь, ни разу не повторяется на вкус.
+# machine draft
+obj-item-food-donut-choco--desc = Отлично идёт со стаканом тёплого молока.
+# machine draft
+obj-item-food-donut-jelly--desc = Желейно завидуете?
+# machine draft
+obj-item-food-donut-jelly-apple--desc = Отлично идёт со стопкой коричного шнапса.
+# machine draft
+obj-item-food-donut-jelly-berry--desc = Отлично идёт с соевым латте.
+# machine draft
+obj-item-food-donut-jelly-blumpkin--desc = Отлично идёт с кружкой успокаивающего пьяного блумпкина.
+# machine draft
+obj-item-food-donut-jelly-bungo--desc = Отлично идёт с банкой «радости хиппи».
+# machine draft
+obj-item-food-donut-jelly-caramel--desc = Отлично идёт с кружкой горячего какао.
+# machine draft
+obj-item-food-donut-jelly-choco--desc = Отлично идёт со стаканом тёплого молока.
+# machine draft
+obj-item-food-donut-jelly-laugh--desc = Отлично идёт с бутылкой бурбона «Бастион»!
+# machine draft
+obj-item-food-donut-jelly-matcha--desc = Отлично идёт с чашкой чая.
+# machine draft
+obj-item-food-donut-jelly-slimejelly--desc = Желейно завидуете?
+# machine draft
+obj-item-food-donut-jelly-slimejelly-apple--desc = Отлично идёт со стопкой коричного шнапса.
+# machine draft
+obj-item-food-donut-jelly-slimejelly-berry--desc = Отлично идёт с соевым латте.
+# machine draft
+obj-item-food-donut-jelly-slimejelly-blumpkin--desc = Отлично идёт с кружкой успокаивающего пьяного блумпкина.
+# machine draft
+obj-item-food-donut-jelly-slimejelly-bungo--desc = Отлично идёт с банкой «радости хиппи».
+# machine draft
+obj-item-food-donut-jelly-slimejelly-caramel--desc = Отлично идёт с кружкой горячего какао.
+# machine draft
+obj-item-food-donut-jelly-slimejelly-choco--desc = Отлично идёт со стаканом тёплого молока.
+# machine draft
+obj-item-food-donut-jelly-slimejelly-laugh--desc = Отлично идёт с бутылкой бурбона «Бастион»!
+# machine draft
+obj-item-food-donut-jelly-slimejelly-matcha--desc = Отлично идёт с чашкой чая.
+# machine draft
+obj-item-food-donut-jelly-slimejelly-trumpet--desc = Отлично идёт с холодной мензуркой малока.
+# machine draft
+obj-item-food-donut-jelly-trumpet--desc = Отлично идёт с холодной мензуркой малока.
+# machine draft
+obj-item-food-donut-laugh--desc = Отлично идёт с бутылкой бурбона «Бастион»!
+# machine draft
+obj-item-food-donut-matcha--desc = Отлично идёт с чашкой чая.
+# machine draft
+obj-item-food-donut-meat--desc = На вкус так же мерзко, как и на вид.
+# machine draft
+obj-item-food-donut-trumpet--desc = Отлично идёт с холодной мензуркой малока.
+# machine draft
+obj-item-food-dough--desc = Кусок теста.
+# machine draft
+obj-item-food-doughslice--desc = Кусочек теста. Из него можно испечь булочку.
+# machine draft
+obj-item-food-drake_ribs--desc = Рёбра из медвежатины и обрезков драконьей шкуры, щедро политые соусом барбекю и холодным соусом. Будь они ещё мясистее, они бы причиняли веганам душевные муки.
+# machine draft
+obj-item-food-drug-meth_crystal--desc = Прозрачное, унылое, на вид поддельное кристаллическое вещество.
+# machine draft
+obj-item-food-drug-moon_rock--desc = Маленький твёрдый комок кронкаина в свободном основании.{"\u000A"}Говорят, средний кронкаиновый наркоман наносит столько же уголовного ущерба, сколько четыре вора-домушника, два поджигателя и один бешеный питбуль вместе взятые.{"\u000A"}{"\u000A"}Печально известен в медицинской среде опасными взаимодействиями с очищающими препаратами!
+# machine draft
+obj-item-food-drug-opium--desc = Немного его, принятого в количестве с зерно чечевицы, — болеутолитель, снотворец и помощник пищеварению... но выпитый в избытке он вредит, делает космонавтов вялыми и убивает.
+# machine draft
+obj-item-food-drug-saturnx--desc = Застывший сгусток чистого сатурна-X.{"\u000A"}Это соединение впервые открыли на заре технологии маскировки и тогда считали перспективным кандидатом. Его сняли с рассмотрения, когда исследователи обнаружили уйму связанных с ним проблем безопасности, включая расстройства мышления и гепатотоксичность.{"\u000A"}С тех пор оно приобрело некоторую популярность как уличный наркотик.
+# machine draft
+obj-item-food-egg--desc = Яйцо!
+# machine draft
+obj-item-food-egg-fertile--desc = Яйцо! Похоже, оплодотворённое.{"\u000A"}Как это можно определить на глаз — загадка.
+# machine draft
+obj-item-food-egg-gland--desc = Яйцо! Выглядит странно...
+# machine draft
+obj-item-food-egg-green-grub_egg--desc = Покрыто отвратительной жидкостью.
+# machine draft
+obj-item-food-egg-organic--desc = 100% натуральное яйцо от лучших несушек.
+# machine draft
+obj-item-food-egg-raptor_egg--desc = Неровное яйцо с шершавой толстой скорлупой.
+# machine draft
+obj-item-food-egg-watcher--desc = Одинокое яйцо, в котором всё ещё пульсирует жизнь, каким-то чудом не тронутое порчей Некрополя.
+# machine draft
+obj-item-food-eggplantparm--desc = Единственный хороший рецепт из баклажанов.
+# machine draft
+obj-item-food-eggsausage--desc = Доброе яйцо с гарниром из сосисок.
+# machine draft
+obj-item-food-eggwrap--desc = Предшественник «свиней в одеялах».
+# machine draft
+obj-item-food-emperor_roll--desc = Популярный на Тизире сэндвич, названный в честь императорской семьи.
+# machine draft
+obj-item-food-enchiladas--desc = Да здравствует Мексика!
+# machine draft
+obj-item-food-energybar--desc = Энергетический батончик с мощным зарядом; вам, вероятно, не стоит его есть, если вы не этериал.
+# machine draft
+obj-item-food-engine_fodder--desc = Обычный перекус инженеров нианского флота из семян, орехов, шоколада, попкорна и картофельных чипсов — калорийный и удобный, когда нужна добавочная порция сил.
+# machine draft
+obj-item-food-epok_epok--desc = Жареный пирожок из Малайзии, попавший в марсианский рацион через Сингапур. Начинён курицей карри с картофелем и ломтиком крутого яйца; популярная уличная еда на Красной планете.
+# machine draft
+obj-item-food-falafel--desc = Бобы, травы, лук и чеснок, растёртые вместе, скатанные в шарик и жаренные во фритюре. Травы придают серединке необычный зелёный цвет.
+# machine draft
+obj-item-food-feizhou_ji--desc = Считается макаосским вариантом пири-пири: фэйчжоу цзи, или galinha à africana, или «африканская курица» (если вам угодно говорить на общем), — популярное блюдо в TID, а вслед за этим и на Марсе из-за наплыва поселенцев из Макао.
+# machine draft
+obj-item-food-fiesta_corn_skillet--desc = Сладко, остро, сочно и донельзя кукурузно.
+# machine draft
+obj-item-food-fish_poke--desc = Простой поке: рис снизу, овощи и рыба сверху. Перед едой перемешать.
+# machine draft
+obj-item-food-fishandchips--desc = Ну я вам скажу, старина.
+# machine draft
+obj-item-food-fishfingers--desc = Рыбный пальчик.
+# machine draft
+obj-item-food-fishfry--desc = Всё при всём, и никакого пакета чипсов...
+# machine draft
+obj-item-food-fishmeat--desc = Филе какой-то рыбы.
+# machine draft
+obj-item-food-fishmeat-armorfish--desc = Бронерыба без потрохов и панциря, готовая к готовке.
+# machine draft
+obj-item-food-fishmeat-carp--desc = Филе космического карпа.
+# machine draft
+obj-item-food-fishmeat-carp-imitation--desc = Почти как настоящее, вроде того.
+# machine draft
+obj-item-food-fishmeat-donkfish--desc = Страшное донк-филе. Ни один вменяемый космонавт не станет это есть, и готовка тут не поможет.
+# machine draft
+obj-item-food-fishmeat-fish_tail--desc = Ценное жирное филе, срезанное прямо с хвоста очень крупной ...рыбы? Из-за редкости в некоторых уголках космоса считается деликатесом.
+# machine draft
+obj-item-food-fishmeat-gunner_jellyfish--desc = Медуза-стрелок без жалящих клеток. В сыром виде слегка галлюциногенна.
+# machine draft
+obj-item-food-fishmeat-moonfish--desc = Филе лунной рыбы.
+# machine draft
+obj-item-food-fishmeat-octopus--desc = Большое щупальце осьминога.
+# machine draft
+obj-item-food-fishmeat-quality--desc = Филе какой-то ценной рыбы.
+# machine draft
+obj-item-food-fishmeat-salmon--desc = Мясистое жирное филе лосося.
+# machine draft
+obj-item-food-flatdough--desc = Раскатанное тесто.
+# machine draft
+obj-item-food-flatrootdough--desc = Раскатанное корневое тесто: можно испечь лепёшку или нарезать на части.
+# machine draft
+obj-item-food-fortunecookie--desc = Правдивое пророчество в каждом печенье!
+# machine draft
+obj-item-food-frenchtoast--desc = Ломтик хлеба, пропитанный яичной смесью и поджаренный на решётке до золотистой корочки. Полейте сиропом!
+# machine draft
+obj-item-food-frickles--desc = Острые жареные огурцы брусочками? Столь смелое сочетание могло появиться только в одном месте — на марсианских стадионах? Ну, не совсем, но там это популярный перекус.
+# machine draft
+obj-item-food-fried_blood_sausage--desc = Кровяная колбаса в кляре, жаренная во фритюре. На улицах Загоскельда её часто подают с картошкой фри как быстрый и простой перекус.
+# machine draft
+obj-item-food-fried_chicken--desc = Сочный кусок курятины, обжаренный до совершенства.
+# machine draft
+obj-item-food-friedegg--desc = Жареное яйцо. С щепоткой соли и перца пошло бы отлично.
+# machine draft
+obj-item-food-friedegg-spore--desc = Жареная спора блоба. С капелькой холодного соуса пошла бы отлично.
+# machine draft
+obj-item-food-fries--desc = Она же картофель по-французски, картофель свободы и так далее.
+# machine draft
+obj-item-food-fudgedice--desc = Маленький кубик шоколада, вкус которого притупляется, если съесть слишком много зараз.
+# machine draft
+obj-item-food-fuegoburrito--desc = Сверхострое буррито.
+# machine draft
+obj-item-food-fueljacks_lunch--desc = Блюдо из жареных овощей, популярное среди топливщиков — отважных ниан, управляющих топливосборщиками, чтобы флот не остановился. Из-за постоянной нужды в топливе и узких окон, когда звёзды (буквально) складываются для добычи, они часто берут еду с собой, чтобы не тратиться на походы в столовую, и разогревают её свежими канистрами.
+# machine draft
+obj-item-food-full_english--desc = Сытная тарелка со всеми гарнирами, вершина искусства завтрака.
+# machine draft
+obj-item-food-futomaki_sushi_roll--desc = Ролл футомаки из варёного яйца, рыбы и огурца. Можно нарезать
+# machine draft
+obj-item-food-futomaki_sushi_slice--desc = Ломтик ролла футомаки из варёного яйца, рыбы и огурца.
+# machine draft
+obj-item-food-garlic_kimchi--desc = Новый поворот классической формулы: кимчи и чеснок наконец вместе в полной гармонии.
+# machine draft
+obj-item-food-garlicbread--desc = Увы, он ограничен.
+# machine draft
+obj-item-food-granola_bar--desc = Сушёная смесь овса, орехов, фруктов и шоколада, спрессованная в тягучий батончик. Отличный перекус в космическом походе.
+# machine draft
+obj-item-food-green_lasagne--desc = Отличная лазанья с песто и белым соусом с травами. Хватит на несколько порций.
+# machine draft
+obj-item-food-green_lasagne_slice--desc = Кусок лазаньи с травами и песто.
+# machine draft
+obj-item-food-griddle_toast--desc = Толсто нарезанный хлеб, идеально поджаренный на решётке.
+# machine draft
+obj-item-food-grilled_beef_gyro--desc = Традиционное греческое блюдо: мясо в пите с помидором, капустой, луком и соусом дзадзики.
+# machine draft
+obj-item-food-grilled_chapslice--desc = Жирный горячий ломтик ЧАП. Важная часть сбалансированного питания.
+# machine draft
+obj-item-food-grilled_cheese--desc = Как предписано лордом Альтоном, да благословится имя его, 99,997% рецептов «сыра на гриле» откровенно лгут: сыр там никогда не жарят на гриле, это просто сэндвич с расплавленным сыром, поджаренный на сковороде. А вот это — настоящий сыр на гриле, со следами решётки и всем прочим.
+# machine draft
+obj-item-food-grilled_moonfish--desc = Пласт жареной лунной рыбы. По традиции подаётся на ломтиках корнеплодов с винным соусом.
+# machine draft
+obj-item-food-grilled_octopus--desc = Простое блюдо из морепродуктов, привычное везде, где едят осьминогов. Марсиане любят его с «Ред Бэй».
+# machine draft
+obj-item-food-gumball--desc = Разноцветный сахарный жевательный шарик.
+# machine draft
+obj-item-food-hard_taco_shell--desc = Твёрдая оболочка для тако, так и ждущая начинки. Используйте на ней ингредиент, чтобы начать делать тако на свой вкус!
+# machine draft
+obj-item-food-hard_taco_shell-empty--desc = Хрустящее тако на заказ.
+# machine draft
+obj-item-food-headcheese--desc = Выдержанный блок зельца. Объедение, если вы ящер.
+# machine draft
+obj-item-food-headcheese_slice--desc = Ломтик зельца для сэндвичей и закусок. Или чтобы пережить холодные тизиранские зимы.
+# machine draft
+obj-item-food-herby_cheese--desc = Сыр — основа нианской кухни, и его часто обогащают разными вкусами ради разнообразия в рационе. Травы — одна из таких добавок, и любят их особенно.
+# machine draft
+obj-item-food-holymelonmush--desc = Шлепок святой благодати.
+# machine draft
+obj-item-food-holymelonslice--desc = Долька святой благодати.
+# machine draft
+obj-item-food-honey_roll--desc = Подслащённая корневая булочка с нарезанными фруктами — сезонный десерт на Тизире.
+# machine draft
+obj-item-food-honeybar--desc = Овёс и орехи, спрессованные в батончик и скреплённые медовой глазурью.
+# machine draft
+obj-item-food-honeybun--desc = Липкая сдобная булочка с медовой глазурью.
+# machine draft
+obj-item-food-honeycomb--desc = Шестигранная сеть медовых сот.
+# machine draft
+obj-item-food-honkdae--desc = Любимый десерт клоунов.
+# machine draft
+obj-item-food-hot_shots--desc = Лучшая закуска для бейсбола. Начав, трудно остановиться!
+# machine draft
+obj-item-food-hotcrossbun--desc = Крест символизирует ассистентов, умерших за ваши грехи.
+# machine draft
+obj-item-food-hotdog--desc = Свежий футовый хот-дог, готовый к заглатыванию.
+# machine draft
+obj-item-food-hugemushroomslice--desc = Ломтик огромного гриба.
+# machine draft
+obj-item-food-icecream--desc = Вкуснейший вафельный рожок, только без мороженого.
+# machine draft
+obj-item-food-icecream-chocolate--desc = Вкуснейший шоколадный рожок, только без мороженого.
+# machine draft
+obj-item-food-icecream-korta--desc = Вкуснейший дружелюбный к ящерам рожок, только без мороженого.
+# machine draft
+obj-item-food-icecreamsandwich--desc = Переносное мороженое в собственной упаковке.
+# machine draft
+obj-item-food-inferno_kimchi--desc = Когда обычное кимчи не может утолить вашу жажду безумной остроты, на помощь приходит адское кимчи.
+# machine draft
+obj-item-food-ink_sac--desc = чернильный мешок какой-то рыбы или моллюска. Его можно законсервировать в процессоре.
+# machine draft
+obj-item-food-izakaya_fries--desc = Любимая картошка фри Новой Осаки вот уже 2 века — и всё благодаря союзу «Ред Бэй», фурикакэ и майонеза.
+# machine draft
+obj-item-food-jelliedtoast--desc = Тост под вкуснейшим джемом.
+# machine draft
+obj-item-food-jupitercupcake--desc = Статичный десерт.
+# machine draft
+obj-item-food-kamaboko--desc = Рыбный пирог по-японски, часто используемый в закусках и рамене.
+# machine draft
+obj-item-food-kamaboko_slice--desc = Ломтик рыбного пирога. Хорош в рамене.
+# machine draft
+obj-item-food-katsu_fillet--desc = Мясо в панировке, жаренное во фритюре, для самых разных блюд.
+# machine draft
+obj-item-food-kebab-ballpark_tsukune--desc = Шашлычки из куриных фрикаделек в кисло-сладком соусе якитори. Привычное зрелище на марсианских стадионах.
+# machine draft
+obj-item-food-kebab-candied_mushrooms--desc = Слегка странное блюдо с Тизиры: грибы серака в карамели на шпажке. Обладает выраженным кисло-сладким характером.
+# machine draft
+obj-item-food-kebab-fiesta--desc = Разные мясо и овощи на палочке.
+# machine draft
+obj-item-food-kebab-human--desc = Человечье мясо на палочке.
+# machine draft
+obj-item-food-kebab-kasei_dango--desc = Шарики данго в японском стиле с гренадином и апельсином — в итоге выглядят как Марс, а на вкус как десерт, по три на палочке.
+# machine draft
+obj-item-food-kebab-monkey--desc = Вкуснейшее мясо на палочке.
+# machine draft
+obj-item-food-kebab-picoss_skewers--desc = Популярная тизиранская уличная еда: маринованная в уксусе бронерыба на шпажке с луком и чили.
+# machine draft
+obj-item-food-kebab-pineapple_skewer--desc = Куски глазированного мяса на шпажке с ломтиками ананаса. На удивление неплохо!
+# machine draft
+obj-item-food-kebab-rat--desc = Не слишком вкусное крысиное мясо на палочке.
+# machine draft
+obj-item-food-kebab-raw_ballpark_tsukune--desc = Сырые куриные фрикадельки на шпажке, готовые превратиться на решётке во что-то вкусное.
+# machine draft
+obj-item-food-kebab-tail--desc = Отрубленный хвост ящера на палочке.
+# machine draft
+obj-item-food-kebab-ti_hoeh_koe--desc = Свиная кровь, смешанная с рисом, обжаренная и посыпанная арахисом и кориандром. Вкус... на любителя, это точно, но он популярен на ночных рынках Проспекта, куда его принесли тайваньские поселенцы.
+# machine draft
+obj-item-food-kebab-tofu--desc = Веганское мясо на палочке.
+# machine draft
+obj-item-food-khachapuri--desc = Хлеб с яйцом и сыром?
+# machine draft
+obj-item-food-khinkali--desc = Сто хинкали? Я что, похож на свинью?
+# machine draft
+obj-item-food-kimchi--desc = Классическое корейское блюдо в марсианском стиле: шинкованная капуста с перцем чили, комбу, бонито и смесью специй.
+# machine draft
+obj-item-food-king_katsu_sandwich--desc = Большой сэндвич с хрустящим кацу, беконом, салатом с кимчи и зеленью, всё на хлебе рейспан. Воистину король мяса между хлебом.
+# machine draft
+obj-item-food-kitzushi--desc = Разновидность инаридзуси, популярная на Марсе среди вульпинов (и всего сообщества зверолюдей): в кармашек китзуси кладут острую смесь сыра и чили для пущего вкуса.
+# machine draft
+obj-item-food-korta_wellington--desc = Роскошное полено из говядины под тонким грибным дюкселем и панчеттой, завёрнутое в тесто корта.
+# machine draft
+obj-item-food-korta_wellington_slice--desc = Ломтик веллингтона из говядины и корта под густой подливой. Просто объедение.
+# machine draft
+obj-item-food-kurry_ok_subsando--desc = Банни-чау встречается с марсианской смекалкой в виде субсандо «кури-ок»: картошка фри и кацу-карри в идеальной гармонии.
+# machine draft
+obj-item-food-lasagna--desc = Кусок лазаньи. Идеально для вечера понедельника.
+# machine draft
+obj-item-food-lil_baked_rice--desc = Одна порция запечённого риса — отличный гарнир или даже полноценный обед.
+# machine draft
+obj-item-food-little_hawaii_hotdog--desc = От приветливых торговцев с проспекта Гонолулу — хот-дог «Маленький Гавайи»: тропический и откармливающий одновременно!
+# machine draft
+obj-item-food-little_shiro_sandwich--desc = Классический марсианский сэндвич, названный в честь первого президента ТерраГов родом с Марса. В нём жареные яйца, говядина пулькоги, салат с кимчи и щедрая шапка моцареллы.
+# machine draft
+obj-item-food-liver_pate--desc = Насыщенная мясная паста из печени, мяса и пары добавок для вкуса.
+# machine draft
+obj-item-food-lizard_dumplings--desc = Размятые корнеплоды, смешанные с мукой корта и сваренные в большой круглый, чуть острый клёцк. Обычно едят в супе.
+# machine draft
+obj-item-food-lizard_escargot--desc = Ещё один пример культурного обмена между ящерами и людьми: эскарго из пустынных улиток ближе к римскому блюду cocleas, чем к современному французскому эскарго. Обычная уличная еда в пустынных городах.
+# machine draft
+obj-item-food-lizard_fries--desc = Одним из многих людских блюд, добравшихся до ящеров, стала картошка фри, на драконьем называемая «помс-франзиски». С мясом барбекю и соусом это сытный обед.
+# machine draft
+obj-item-food-lizard_surf_n_turf--desc = Огромное блюдо лучшего мяса и морепродуктов Тизиры, обычно делимое компанией на пляже. Конечно, никто не мешает вам съесть всё в одиночку... жирдяй.
+# machine draft
+obj-item-food-loaded_baked_potato--desc = Горяченная печёная картофелина с вынутой серединой, смешанной с кусочками бекона, сыром и капустой.
+# machine draft
+obj-item-food-loaded_curds--desc = Что лучше сырных катышков? Жаренные во фритюре сырные катышки! Что лучше жаренных во фритюре сырных катышков? Они же, но с чили (и ещё сыром) сверху! А что лучше этого? Положить всё на картошку фри!
+# machine draft
+obj-item-food-loco_moco--desc = Простая гавайская классика. Сытно, вкусно и дёшево.
+# machine draft
+obj-item-food-mac_balls--desc = Жареные шарики макарон с сыром в кукурузном кляре с томатным соусом. Популярная закуска по всей галактике, особенно на нианском Флоте — там их основой обычно служит «Реди-Донк».
+# machine draft
+obj-item-food-marte_cubano_sandwich--desc = Фьюжн-блюдо с Марса: марте-кубано основан на классическом кубинском сэндвиче, но обновлён под доступные продукты и изменившиеся вкусы.
+# machine draft
+obj-item-food-mashed_potatoes--desc = Сливочная порция картофельного пюре, непременное блюдо многих ужинов в День благодарения.
+# machine draft
+obj-item-food-meat_calzone--desc = Кальцоне с сыром, мясом и томатным соусом. Не обожгите язык!
+# machine draft
+obj-item-food-meat_pierogi--desc = Изделие из пресного теста с пикантной или сладкой начинкой, сваренное в кипятке. Эти начинены смесью картофеля и мяса.
+# machine draft
+obj-item-food-meat_poke--desc = Простой поке: рис снизу, овощи и мясо сверху. Перед едой перемешать.
+# machine draft
+obj-item-food-meatball--desc = Отличная еда со всех сторон. Не поленница.
+# machine draft
+obj-item-food-meatbun--desc = Возможно, не из человека.
+# machine draft
+obj-item-food-meatclown--desc = Вкуснейший круглый кусок мясного клоуна. Какой ужас.
+# machine draft
+obj-item-food-meatloaf--desc = Смесь мяса, лука и чеснока, слепленная в буханку и запечённая в духовке. Щедро покрыта кетчупом. Нарежьте ножом на ломтики!
+# machine draft
+obj-item-food-meatloaf_slice--desc = Ломтик вкуснейшего сочного мясного рулета с кетчупом.
+# machine draft
+obj-item-food-melonfruitbowl--desc = Для тех, кто хочет испытать взрыв вкуса.
+# machine draft
+obj-item-food-melonkeg--desc = Кто бы мог подумать, что водка — это фрукт?
+# machine draft
+obj-item-food-mint--desc = Это всего лишь тоненькая мятная пластинка.
+# machine draft
+obj-item-food-monkeycube--desc = Просто добавьте воды!
+# machine draft
+obj-item-food-monkeycube-bee--desc = Мы были уверены, что это хорошая идея. Просто добавьте воды.
+# machine draft
+obj-item-food-monkeycube-chicken--desc = Новая классика Nanotrasen — куриный кубик. На вкус как всё сразу!
+# machine draft
+obj-item-food-monkeycube-dangerous_horse--desc = Это кубик, который при добавлении воды создаёт пони синдиката, достаточно сильного, чтобы разбить врагу лицо!
+# machine draft
+obj-item-food-monkeycube-gorilla--desc = Кубик гориллы марки «Waffle Corp.». Теперь с дополнительными молекулами!
+# machine draft
+obj-item-food-monkeycube-random--desc = Кубик, который при добавлении воды создаёт случайное существо. Кто знает, что внутри?
+# machine draft
+obj-item-food-moonfish_caviar--desc = Насыщенная паста из икры лунной рыбы. Как правило, только так большинство ящеров и могут её отведать; широко используется в прибрежной кухне.
+# machine draft
+obj-item-food-moonfish_demiglace--desc = Пласт прекрасно обжаренной лунной рыбы на подушке из картофеля и моркови, политый винно-демигласным соусом. Просто изумительно.
+# machine draft
+obj-item-food-moonfish_eggs--desc = Лунная рыба мечет крупную полупрозрачную голубую икру, ценимую в кухне ящеров. Вкусом она напоминает икру осетра, но обычно его описывают как более глубокий и сложный.
+# machine draft
+obj-item-food-moth_cheese_cakes--desc = Элёрёлен (сырные шарики) — традиционный нианский десерт из мягкого сыра, сахарной пудры и муки, скатанный в шарики, обвалянный в кляре и жаренный во фритюре. Часто подаётся с шоколадным соусом или мёдом, а то и с тем и другим!
+# machine draft
+obj-item-food-mothic_pizza_dough--desc = Крепкое клейковинное тесто из кукурузной и пшеничной муки, рассчитанное выдержать сыр и соус.
+# machine draft
+obj-item-food-mothic_salad--desc = Простой салат из капусты, красного лука и помидора. Отличная основа для миллиона разных салатов.
+# machine draft
+obj-item-food-moussaka--desc = Слоёное средиземноморское блюдо из баклажанов, овощей и мяса под соусом бешамель. Можно нарезать
+# machine draft
+obj-item-food-moussaka_slice--desc = Слоёное средиземноморское блюдо из баклажанов, овощей и мяса под соусом бешамель. Объедение!
+# machine draft
+obj-item-food-mozzarella_sticks--desc = Маленькие палочки моцареллы в панировке, обжаренные.
+# machine draft
+obj-item-food-muffin--desc = Вкусный воздушный кексик.
+# machine draft
+obj-item-food-muffin-berry--desc = Вкусный воздушный кексик с ягодами.
+# machine draft
+obj-item-food-muffin-booberry--desc = Мой желудок — кладбище! Ни одно живое существо не утолит мою жажду крови!
+# machine draft
+obj-item-food-muffin-moffin--desc = Вкусный воздушный кексик.
+# machine draft
+obj-item-food-mushroomy_stirfry--desc = Ассорти из грибов, созданное для ваших чудовищных перекусов. Чудесно!
+# machine draft
+obj-item-food-nachos--desc = Чипсы из космической Мексики.
+# machine draft
+obj-item-food-nectar_larvae--desc = Маленькие хрустящие личинки в кисло-сладком остром соусе на нектаре корта. Жукотастически!
+# machine draft
+obj-item-food-nigiri_sushi--desc = Простые нигири: рыба на плотном рисовом шарике, обёрнутом в водоросли, с соевым соусом.
+# machine draft
+obj-item-food-no_raisin--desc = Лучший изюм во Вселенной. Неясно почему.
+# machine draft
+obj-item-food-no_raisin-healthy--desc = Домашний изюм, лучший во всём спессе.
+# machine draft
+obj-item-food-nugget--desc = «Куриный» наггетс, смутно на что-то похожий по форме.
+# machine draft
+obj-item-food-nutrient_bar--desc = Богатый питательными веществвами батончик из пюре инозжакуст с ровно таким количеством сахара, чтобы он не был совсем уж отвратительным.
+# machine draft
+obj-item-food-okonomiyaki--desc = Классика Кансая: окономияки — это пикантный блин с начинкой... да какой угодно, хотя капуста, нагаимо и даси практически обязательны, как и одноимённый соус окономияки.
+# machine draft
+obj-item-food-omelette--desc = Это всё, что вы можете сказать!
+# machine draft
+obj-item-food-onigiri--desc = Треугольный шарик варёного риса с начинкой внутри, обёрнутый водорослями. Можно добавить начинки!
+# machine draft
+obj-item-food-onigiri-empty--desc = Треугольный шарик варёного риса с начинкой внутри, обёрнутый водорослями.
+# machine draft
+obj-item-food-onion_slice--desc = Кольцо, но не для ношения.
+# machine draft
+obj-item-food-onion_slice-red--desc = Блестит, как на редкость низкосортный аметист.
+# machine draft
+obj-item-food-onionrings--desc = Кольца лука в кляре.
+# machine draft
+obj-item-food-oven_baked_corn--desc = Кукурузный початок, запечённый в жаре духовки, пока не вздуется и не почернеет. Любим на Флоте как быстрый, но ароматный и сытный компонент блюд.
+# machine draft
+obj-item-food-pacoca--desc = Традиционное бразильское лакомство из молотого арахиса, сахара и соли, спрессованных в цилиндрик.
+# machine draft
+obj-item-food-pancakes--desc = Пышный блинчик. Более мягкий и превосходящий родственник вафли.
+# machine draft
+obj-item-food-pancakes-blueberry--desc = Пышный и вкусный черничный блинчик.
+# machine draft
+obj-item-food-pancakes-chocolatechip--desc = Пышный и вкусный блинчик с шоколадной крошкой.
+# machine draft
+obj-item-food-pancakes-raw--desc = Едва прожаренное месиво, которое кто-то может принять за блин. Оно тоскует по сковороде.
+# machine draft
+obj-item-food-pastel_de_nata--desc = Придуманные португальскими монахами паштейш-де-ната разошлись по миру вместе с Португальской колониальной империей, включая Макао, откуда они попали на Марс с поселенцами из TID Гонконга и Макао.
+# machine draft
+obj-item-food-pastrybase--desc = Основа любой уважающей себя выпечки.
+# machine draft
+obj-item-food-patty--desc = Котлета Nanotrasen — котлета для нас с тобой!
+# machine draft
+obj-item-food-patzikula--desc = Нежный острый томатный соус, запечённый с яйцами сверху. Вкусно.
+# machine draft
+obj-item-food-pb_ice_cream_mochi--desc = Классический десерт с ночного рынка на улице Аравия в Проспекте: моти с мороженым из арахисовой пасты, начинённые мороженым со вкусом арахисовой пасты и по тайваньской традиции обваленные в дроблёном арахисе.
+# machine draft
+obj-item-food-peanut_butter_brownie--desc = Квадратный кусок вкуснейшего тягучего брауни с арахисовой пастой. Частая мишень укурков.
+# machine draft
+obj-item-food-peanut_butter_brownie_batter--desc = Липкая масса сырого теста для брауни с арахисовым маслом, испеките её в духовке!
+# machine draft
+obj-item-food-peanut_butter_brownie_sheet--desc = Неразрезанный лист испечённого брауни с арахисовой пастой, разрежьте его ножом!
+# machine draft
+obj-item-food-peanuts--desc = Любимец смертельно злых.
+# machine draft
+obj-item-food-peanuts-ban_appeal--desc = Неудачная попытка создать туристическую смесь, запрещённая в 6 секторах. Ежегодное лоббирование отмены запрета отклоняют не из-за того, что яблоки ядовиты, а из-за того, что они продолжают обходить бан.
+# machine draft
+obj-item-food-peanuts-barbecue--desc = Где дым, там не обязательно огонь — иногда это просто соус барбекю.
+# machine draft
+obj-item-food-peanuts-honey_roasted--desc = Странно горький для сладкого лакомства.
+# machine draft
+obj-item-food-peanuts-random--desc = Какой вкус вам достанется?
+# machine draft
+obj-item-food-peanuts-salted--desc = Солёные на вкус.
+# machine draft
+obj-item-food-peanuts-wasabi--desc = Самый яростный из всех вкусов арахиса.
+# machine draft
+obj-item-food-peking_duck_crepes--desc = Это блюдо берёт лучшее из кухонь Пекина и Парижа, чтобы получилась восхитительно пикантная и кисловатая еда.
+# machine draft
+obj-item-food-pesto--desc = Сочетание твёрдого сыра, соли, трав, чеснока, масла и кедровых орехов. Часто используется как соус для пасты или пиццы или намазывается на хлеб.
+# machine draft
+obj-item-food-philadelphia_sushi_roll--desc = Ролл «Филадельфия» из сыра, рыбы и огурца. Можно нарезать
+# machine draft
+obj-item-food-philadelphia_sushi_slice--desc = Ролл «Филадельфия» из сыра, рыбы и огурца.
+# machine draft
+obj-item-food-pickle--desc = Слегка сморщенный тёмный огурец. Пахнет чем-то кислым, но невероятно манит.
+# machine draft
+obj-item-food-pickled_voltvine--desc = Традиционное блюдо из Спраута (там его зовут hinu'sashuruhk): маринованная вольтовая лоза обрела новую жизнь у мастеров маринадов Марса и заняла место в святом пантеоне солений рядом с маринованным имбирём и кимчи (разумеется, после надлежащей разрядки).
+# machine draft
+obj-item-food-pie-amanita_pie--desc = Сладкий и вкусный ядовитый пирог.
+# machine draft
+obj-item-food-pie-applepie--desc = Пирог с начинкой из сладкой-сладкой любви... или яблок.
+# machine draft
+obj-item-food-pie-appletart--desc = Вкусный десерт, который не пройдёт через металлодетектор.
+# machine draft
+obj-item-food-pie-asdfpie--desc = Я испёк тебе пирог!
+# machine draft
+obj-item-food-pie-bacid_pie--desc = О-о, это пирог из... аккумуляторной кислоты? Пожалуй, этериалу он пришёлся бы по вкусу.
+# machine draft
+obj-item-food-pie-baklava--desc = Восхитительная полезная закуска из слоёв орехов и тонкого теста.
+# machine draft
+obj-item-food-pie-bearypie--desc = Никаких бурых медведей, это хороший знак.
+# machine draft
+obj-item-food-pie-berryclafoutis--desc = Никаких чёрных дроздов, это хороший знак.
+# machine draft
+obj-item-food-pie-berrytart--desc = Вкусный десерт из множества разных ягодок на тонком тесте.
+# machine draft
+obj-item-food-pie-blumpkinpie--desc = Странный синий пирог из ядовитого блумпкина.
+# machine draft
+obj-item-food-pie-cherrypie--desc = Так вкусно, что взрослый мужчина заплачет.
+# machine draft
+obj-item-food-pie-cocolavatart--desc = Вкусный десерт из шоколада с жидкой серединкой.
+# machine draft
+obj-item-food-pie-cream--desc = Прямо как дома, на планете клоунов! ХОНК!
+# machine draft
+obj-item-food-pie-dulcedebatata--desc = Вкуснейшее желе из батата.
+# machine draft
+obj-item-food-pie-empty--desc = Пирог на заказ от помешанного повара.
+# machine draft
+obj-item-food-pie-frenchsilkpie--desc = Изысканный пирог с начинкой из сливочного шоколадного мусса под слоем взбитых сливок и шоколадной стружки. Можно нарезать.
+# machine draft
+obj-item-food-pie-frostypie--desc = На вкус как синее и холодное.
+# machine draft
+obj-item-food-pie-grapetart--desc = Вкусный десерт, напоминающий о вине, которое вы так и не сделали.
+# machine draft
+obj-item-food-pie-meatpie--desc = Старый рецепт цирюльника, очень вкусно!
+# machine draft
+obj-item-food-pie-plain--desc = Простой пирог, всё равно вкусный.
+# machine draft
+obj-item-food-pie-plump_pie--desc = Держу пари, вы обожаете всё из толстошлемников!
+# machine draft
+obj-item-food-pie-pumpkinpie--desc = Вкусное лакомство для осенних месяцев.
+# machine draft
+obj-item-food-pie-shepherds_pie--desc = Блюдо из мясного фарша с овощами, запечённое под слоем нежного картофельного пюре. Можно нарезать.
+# machine draft
+obj-item-food-pie-tofupie--desc = Вкуснейший пирог с тофу.
+# machine draft
+obj-item-food-pie-xemeatpie--desc = Вкуснейший мясной пирог. Вероятно, еретический.
+# machine draft
+obj-item-food-piedough--desc = Испеките, чтобы получить пирог.
+# machine draft
+obj-item-food-pierogi--desc = Изделие из пресного теста с пикантной или сладкой начинкой, сваренное в кипятке. Эти начинены смесью картофеля и лука.
+# machine draft
+obj-item-food-pieslice-apple--desc = Кусок уютного яблочного пирога, впереди тёплые осенние воспоминания.
+# machine draft
+obj-item-food-pieslice-bacid_pie--desc = Начинка из аккумуляторной кислоты тревожно-аппетитного ярко-зелёного цвета
+# machine draft
+obj-item-food-pieslice-baklava--desc = Порция восхитительной полезной закуски из слоёв орехов и тонкого теста
+# machine draft
+obj-item-food-pieslice-blumpkin--desc = Кусок пирога из блумпкина со взбитыми сливками. Это вообще съедобно?
+# machine draft
+obj-item-food-pieslice-cherry--desc = Кусок вкуснейшего вишнёвого пирога, надеюсь, это морель!
+# machine draft
+obj-item-food-pieslice-dulcedebatata--desc = Кусок сладкого желе дульсе де батата.
+# machine draft
+obj-item-food-pieslice-empty--desc = Кусок пирога на заказ от помешанного повара.
+# machine draft
+obj-item-food-pieslice-frenchsilk--desc = Кусок французского шёлкового пирога с шоколадным муссом под слоем взбитых сливок и шоколадной стружки. Так вкусно, что можно заплакать.
+# machine draft
+obj-item-food-pieslice-frostypie--desc = Вкусный синий, как мой любимый мелок!
+# machine draft
+obj-item-food-pieslice-meatpie--desc = О, здорово, мясной пирог!
+# machine draft
+obj-item-food-pieslice-pumpkin--desc = Кусок тыквенного пирога со взбитыми сливками. Совершенство.
+# machine draft
+obj-item-food-pieslice-shepherds_pie--desc = Неряшливый кусок пастушьего пирога: мясной фарш с овощами, запечённый под слоем нежного картофельного пюре. Опасно вкусно.
+# machine draft
+obj-item-food-pieslice-tofupie--desc = О, здорово, мясной пирог — ПОГОДИТЕ-КА!!
+# machine draft
+obj-item-food-pieslice-xemeatpie--desc = О боже... Оно всё ещё шевелится?
+# machine draft
+obj-item-food-pigblanket--desc = Крошечная сосиска в слоистом маслянистом тесте. Освободите эту свинку из тюрьмы-одеяла, съев её.
+# machine draft
+obj-item-food-pineapple_fritter--desc = Как и его родственник, банан в кляре, ананас в кляре — популярный перекус, хотя его немного подводит печально известный вкус ананаса «любишь или ненавидишь».
+# machine draft
+obj-item-food-pineapple_salsa--desc = Не слишком жидкая сальса из ананасов, помидоров, лука и чили. Восхитительно контрастные вкусы.
+# machine draft
+obj-item-food-pineappleslice--desc = Нарезанный кусок сочного ананаса.
+# machine draft
+obj-item-food-pistachios--desc = Пачка отборных фисташек марки «Свитис».
+# machine draft
+obj-item-food-pita_bread--desc = универсальная пресная лепёшка средиземноморского происхождения.
+# machine draft
+obj-item-food-pizza--desc = Этой пиццы не должно быть.
+# machine draft
+obj-item-food-pizza-arnold--desc = Алло, вы позвонили в пиццерию Арнольда. Меня сейчас нет, я ушёл убивать пепперони.
+# machine draft
+obj-item-food-pizza-custom--desc = Модная пицца на заказ.
+# machine draft
+obj-item-food-pizza-dank--desc = Излюбленная пицца хиппи.
+# machine draft
+obj-item-food-pizza-donkpocket--desc = Кому это вообще показалось хорошей идеей?
+# machine draft
+obj-item-food-pizza-energy--desc = Этим, пожалуй, можно запитать РИПЛИ. Не стоит это есть, если вы не этериал.
+# machine draft
+obj-item-food-pizza-flatbread-fish--desc = Расслоение суперматерии, клоунские оперативники, на улице холодрыга, а я просто хочу пожарить шашлык, ради Тизиры!
+# machine draft
+obj-item-food-pizza-flatbread-imperial--desc = Лепёшка с паштетом, маринованными овощами и кубиками зельца. Мало кому придётся по вкусу, кроме ящеров.
+# machine draft
+obj-item-food-pizza-flatbread-italic--desc = Появление людской еды на Тизире продвинуло кулинарию ящеров — италийская лепёшка теперь обычное дело в меню заведений навынос на этой планете.
+# machine draft
+obj-item-food-pizza-flatbread-mushroom--desc = Простая замена италийской лепёшке, когда мяса вы уже наелись в другом месте.
+# machine draft
+obj-item-food-pizza-flatbread-nutty--desc = Современные достижения кулинарии позволяют насладиться двойной порцией вкуса орехов корта — и в основе, и в начинке этой лепёшки.
+# machine draft
+obj-item-food-pizza-flatbread-rawmeat--desc = Как ни странно, это тизиранское блюдо — любимое у некоторых людей, пекущихся о здоровье.
+# machine draft
+obj-item-food-pizza-flatbread-rustic--desc = Простое деревенское блюдо с Тизиры, популярное как гарнир к мясу или рыбе. С травами и маслом.
+# machine draft
+obj-item-food-pizza-flatbread-stinging--desc = Бодрящая смесь медуз и пчелиных личинок дарит такие ощущения, что хочется ещё!
+# machine draft
+obj-item-food-pizza-flatbread-zmorgast--desc = Тизиранская вариация оригинального шведского сэндвич-торта: зморгаст — обычное блюдо на семейных посиделках.
+# machine draft
+obj-item-food-pizza-margherita--desc = Самая сырная пицца в галактике.
+# machine draft
+obj-item-food-pizza-meat--desc = Жирная пицца с вкуснейшим мясом.
+# machine draft
+obj-item-food-pizza-mothic_firecracker--desc = Они не шутят, называя это горячим пиццевым пирогом.
+# machine draft
+obj-item-food-pizza-mothic_five_cheese--desc = Любимица мышей, крыс и английских изобретателей.
+# machine draft
+obj-item-food-pizza-mothic_garlic--desc = Лучшая еда в галактике, без вариантов.
+# machine draft
+obj-item-food-pizza-mothic_margherita--desc = Главная особенность нианской пиццы — её продают на вес: отдельные куски за свободные кредиты, а за талон на питание можно купить целый пирог.
+# machine draft
+obj-item-food-pizza-mothic_pesto--desc = Зелёная, как трава в саду. Хотя на нианских кораблях садов не так уж много.
+# machine draft
+obj-item-food-pizza-mothic_white_pie--desc = Вы говорите «помидор», я говорю «томат», а на эту пиццу мы не кладём ни то, ни другое.
+# machine draft
+obj-item-food-pizza-mushroom--desc = Очень особенная пицца.
+# machine draft
+obj-item-food-pizza-pineapple--desc = Пиццевый аналог загадки Эйнштейна.
+# machine draft
+obj-item-food-pizza-sassysage--desc = Дерзость почти ощущается на вкус.
+# machine draft
+obj-item-food-pizza-vegetable--desc = При приготовлении этой пиццы ни один Tomatoes Sapiens не пострадал.
+# machine draft
+obj-item-food-pizzabread--desc = Добавьте ингредиенты, чтобы получилась пицца.
+# machine draft
+obj-item-food-pizzaslice--desc = Этого куска пиццы не должно быть
+# machine draft
+obj-item-food-pizzaslice-ants--desc = Секрет идеального куска пиццы — не переборщить с муравьями.
+# machine draft
+obj-item-food-pizzaslice-arnold--desc = Я зайду, может, дам тебе пиццу, а может, оторву руку.
+# machine draft
+obj-item-food-pizzaslice-custom--desc = Кусок модной пиццы на заказ.
+# machine draft
+obj-item-food-pizzaslice-dank--desc = Такая классная, чувак...
+# machine draft
+obj-item-food-pizzaslice-donkpocket--desc = Пахнет донк-покетом.
+# machine draft
+obj-item-food-pizzaslice-energy--desc = Вы подумываете запитать этим свой МОДсьют. Не стоит это есть, если вы не этериал.
+# machine draft
+obj-item-food-pizzaslice-margherita--desc = Кусок самой сырной пиццы в галактике.
+# machine draft
+obj-item-food-pizzaslice-meat--desc = Питательный кусок мясной пиццы.
+# machine draft
+obj-item-food-pizzaslice-meat-pizzeria--desc = Едва ли питательный кусок мясной пиццы из давно закрытой пиццерии. Твёрдый, как картон, и едва ли съедобный; вряд ли стоит ломать челюсть, пытаясь его съесть.
+# machine draft
+obj-item-food-pizzaslice-moldy--desc = Когда-то это был прекрасный кусок пиццы, а теперь он лежит здесь, прогорклый и лопающийся от спор. Вот досада! Но не будем жить прошлым, будем смотреть только в будущее.
+# machine draft
+obj-item-food-pizzaslice-moldy-bacteria--desc = Эта некогда вкуснейшая пицца не только покрыта слоем плюющегося спорами грибка, но ещё и шевелится и ползает без присмотра, кишя новой жизнью.
+# machine draft
+obj-item-food-pizzaslice-mothic_firecracker--desc = Острый кусок кое-чего весьма приятного.
+# machine draft
+obj-item-food-pizzaslice-mothic_five_cheese--desc = Это самый сырный кусок в галактике!
+# machine draft
+obj-item-food-pizzaslice-mothic_garlic--desc = Лучшее сочетание масляности, чесночности и хрусткости, известное нианам.
+# machine draft
+obj-item-food-pizzaslice-mothic_margherita--desc = Кусок нианской пиццы маргарита, самой скромной из пицц.
+# machine draft
+obj-item-food-pizzaslice-mothic_pesto--desc = Кусок престо-песто-пиццы.
+# machine draft
+obj-item-food-pizzaslice-mothic_white_pie--desc = Сырный, чесночный, с травами, вкуснятина!
+# machine draft
+obj-item-food-pizzaslice-mushroom--desc = Возможно, это последний кусок пиццы в вашей жизни.
+# machine draft
+obj-item-food-pizzaslice-pineapple--desc = Кусок вкуснейшего спора.
+# machine draft
+obj-item-food-pizzaslice-sassysage--desc = Восхитительно дерзко.
+# machine draft
+obj-item-food-pizzaslice-vegetable--desc = Кусок самой зелёной пиццы из всех пицц без зелёных ингредиентов.
+# machine draft
+obj-item-food-plain_hard_shell_taco--desc = Хрустящее тако только с мясом — для привередливых едоков и ребёнка в каждом из нас.
+# machine draft
+obj-item-food-plasma_dog_supreme--desc = Фирменная закуска Сайберсан-парка, дома «Дятлов Новой Осаки»: стадионный хот-дог с самбалом, луком, жаренным на даси, и ананасово-лаймовой сальсой. Ну, вы понимаете — те дерзкие вкусы, что любят на Марсе.
+# machine draft
+obj-item-food-plumphelmetbiscuit--desc = Это превосходно приготовленный бисквит из толстошлемника. Ингредиенты: исключительно искусно измельчённый толстошлемник и хорошо перемолотая дворфийская пшеничная мука.
+# machine draft
+obj-item-food-polar_bear_steak--desc = Потому что есть медведя в огне было недостаточно по-славянски.
+# machine draft
+obj-item-food-popcorn--desc = Теперь найдём какой-нибудь кинотеатр.
+# machine draft
+obj-item-food-popcorn-caramel--desc = Попкорн в карамели. Сладко!
+# machine draft
+obj-item-food-popcorn-salty--desc = Солёный попкорн, классика на все времена.
+# machine draft
+obj-item-food-poppypretzel--desc = Весь перекрученный!
+# machine draft
+obj-item-food-popsicle--desc = М-м-м, этого не должно существовать.
+# machine draft
+obj-item-food-popsicle-creamsicle_berry--desc = Яркое ягодное крем-эскимо. Ягодно хорошее замороженное лакомство.
+# machine draft
+obj-item-food-popsicle-creamsicle_orange--desc = Классическое апельсиновое крем-эскимо. Солнечное замороженное лакомство.
+# machine draft
+obj-item-food-popsicle-jumbo--desc = Роскошное мороженое, покрытое густым шоколадом. Кажется, оно меньше, чем вам помнится.
+# machine draft
+obj-item-food-popsicle-licorice_creamsicle = Батончик Пустоты™
+    .gen = Батончика Пустоты™
+    .dat = Батончику Пустоты™
+    .acc = Батончик Пустоты™
+    .ins = Батончиком Пустоты™
+    .pre = Батончике Пустоты™
+    .gender = male
+# machine draft
+obj-item-food-popsicle-licorice_creamsicle--desc = Солёное лакричное мороженое. Солёное замороженное лакомство.
+# machine draft
+obj-item-food-popsicle-meatsicle--desc = Чудовищная мерзость из сырого мяса на палочке, покрытая сахарной глазурью и замороженная.
+# machine draft
+obj-item-food-popsicle-pineapple_pop--desc = Мало кто любит ананасы так, как марсиане, и этот десерт тому доказательство: замороженный ананас на палочке, лишь слегка обмакнутый в тёмный шоколад.
+# machine draft
+obj-item-food-popsicle-sea_salt--desc = Это небесно-голубое эскимо приправлено лишь отборной импортной морской солью. Солёное... нет, сладкое!
+# machine draft
+obj-item-food-popsicle-topsicle--desc = Замороженное лакомство из тофу и ягодного сока, взбитых до однородности и замороженных. Говорят, его обожают медведи, но это какая-то чепуха...
+# machine draft
+obj-item-food-popsicle-topsicle-banana--desc = Замороженное лакомство из тофу и бананового сока, взбитых до однородности и замороженных. Летом популярно в японской глубинке.
+# machine draft
+obj-item-food-popsicle-topsicle-pineapple--desc = Замороженное лакомство из тофу и ананасового сока, взбитых до однородности и замороженных. Как по телевизору.
+# machine draft
+obj-item-food-poutine--desc = Картошка фри с творожными зёрнами и мясной подливкой.
+# machine draft
+obj-item-food-powercrepe--desc = С великой силой приходят великие крепы.  Похоже на блинчик с желе, но бьёт будь здоров.
+# machine draft
+obj-item-food-prospect_sunrise--desc = Второй по типичности марсианский сэндвич на завтрак. Прекраснейшее сочетание омлета, бекона, солений и сыра. Подаётся в каждом кафе Проспекта.
+# machine draft
+obj-item-food-ratatouille--desc = Идеальное блюдо, чтобы спасти ваш ресторан от мстительного ресторанного критика. Бонусные очки, если у вас под колпаком крыса.
+# machine draft
+obj-item-food-rationpack--desc = Квадратный батончик, который, увы, <i>выглядит</i> как шоколад, в невзрачной серой обёртке. Уже спасал солдатам жизни - обычно тем, что останавливал пули.
+# machine draft
+obj-item-food-raw_baked_rice--desc = Большой противень со слоями картофеля, рисом сверху и овощным бульоном, готовый превратиться в духовке в вкусное блюдо на компанию.
+# machine draft
+obj-item-food-raw_ballpark_pretzel--desc = Скрученный узел из теста, готовый отправиться в духовку, а может, и на гриддл?
+# machine draft
+obj-item-food-raw_breadstick--desc = Сырая полоска теста в форме хлебной палочки.
+# machine draft
+obj-item-food-raw_brownie_batter--desc = Липкая масса сырого теста для брауни, испеките её в духовке!
+# machine draft
+obj-item-food-raw_croissant--desc = Сложенное тесто, готовое превратиться в духовке в круассан.
+# machine draft
+obj-item-food-raw_frenchtoast--desc = Ломтик хлеба, пропитанный взбитым яйцом. Положите на гриддл, чтобы начать готовить!
+# machine draft
+obj-item-food-raw_green_lasagne--desc = Отличная лазанья с песто и белым соусом с травами, готовая к выпечке. Хватит на несколько порций.
+# machine draft
+obj-item-food-raw_headcheese--desc = Распространённое на Тизире блюдо: зельц традиционно делают из головы животного, удалив органы и проварив её, пока она не развалится; затем массу собирают, отцеживают от влаги, щедро солят, утрамбовывают в бруски и оставляют сушиться и зреть несколько месяцев. Получившийся твёрдый брусок по вкусу напоминает сыр.
+# machine draft
+obj-item-food-raw_meat_calzone--desc = Сырой кальцоне, готовый отправиться в духовку.
+# machine draft
+obj-item-food-raw_meatball--desc = Отличная еда со всех сторон. Не поленница. Сыровато
+# machine draft
+obj-item-food-raw_meatloaf--desc = Увесистый «каравай» из рубленого мяса, лука и чеснока. Запеките его в духовке!
+# machine draft
+obj-item-food-raw_mothic_firecracker--desc = Любимица самых отчаянных мотыльков: пицца-петарда ОЧЕНЬ ОЧЕНЬ ОСТРАЯ!
+# machine draft
+obj-item-food-raw_mothic_five_cheese--desc = Веками учёные задавались вопросом: сколько сыра - это слишком много сыра?
+# machine draft
+obj-item-food-raw_mothic_garlic--desc = Ах, чеснок. Всеми любимый ингредиент, кроме разве что вампиров.
+# machine draft
+obj-item-food-raw_mothic_margherita--desc = Ещё одна человеческая классика, перенятая мотыльками: мотыльковая пицца отличается свежими продуктами, особенно свежей моцареллой, и сильной мукой, дающей клейковинное тесто.
+# machine draft
+obj-item-food-raw_mothic_pesto--desc = Песто - популярная у мотыльков начинка для пиццы, вполне возможно потому, что в нём собраны их любимые вкусы: сыр, травы и овощи.
+# machine draft
+obj-item-food-raw_mothic_white_pie--desc = Пицца для ненавистников помидоров.
+# machine draft
+obj-item-food-raw_patty--desc = Я ЕЩЁ.....НЕ ГОТООООВА.
+# machine draft
+obj-item-food-raw_pita_bread--desc = липкий кружок сырой питы.
+# machine draft
+obj-item-food-raw_ratatouille--desc = Нарезанные овощи с соусом из печёного перца. Для крестьянской еды - объедение.
+# machine draft
+obj-item-food-raw_sausage--desc = Кусок длинного перемешанного мяса, но сырой.
+# machine draft
+obj-item-food-raw_stuffed_peppers--desc = Перец без верхушки, набитый смесью сыра с травами и лука. Сырым его, пожалуй, есть не стоит.
+# machine draft
+obj-item-food-raw_tiziran_sausage--desc = Сырая тизиранская кровяная колбаса, готовая вялиться на сушильной стойке.
+# machine draft
+obj-item-food-raw_vegetarian_calzone--desc = Сырой кальцоне, готовый отправиться в духовку.
+# machine draft
+obj-item-food-rawegg--desc = Говорят, полезно, если сумеете это проглотить. Лучше пожарить.
+# machine draft
+obj-item-food-rawegg-spore--desc = Это то самое муравьиное яйцо, о котором все твердят? Лучше пожарить.
+# machine draft
+obj-item-food-rawkhinkali--desc = Сотню хинкали? Я что, похож на свинью?
+# machine draft
+obj-item-food-rawpastrybase--desc = Перед употреблением обязательно приготовить.
+# machine draft
+obj-item-food-ready_donk--desc = Быстрый ужин от Донк: теперь со вкусом!
+# machine draft
+obj-item-food-ready_donk-country_chicken--desc = Классика телеужинов: «хрустящая» жареная курица в деревенской подливке, картофельное пюре и стручковая фасоль.
+# machine draft
+obj-item-food-ready_donk-donkhiladas--desc = Фирменные донкхиладас от Donk Co с соусом Донк - для «настоящего» вкуса Мексики.
+# machine draft
+obj-item-food-ready_donk-donkrange_chicken--desc = Китайская классика: фирменная острая апельсиновая курица от Донк с обжаренными перцами и луком на пропаренном рисе.
+# machine draft
+obj-item-food-ready_donk-mac_n_cheese--desc = Ядовито-оранжевые макароны с сыром за секунды!
+# machine draft
+obj-item-food-ready_donk-nachos_grandes--desc = Готовьтесь ко дню матча с классическими начос гранде от Донк, спонсора серии Донк Сол! Чипсы Боритос, заваленные сыром, острым мясом и фасолью, плюс отдельно гуакамоле, пико и соус Донк. Отбивающий, на позицию!
+# machine draft
+obj-item-food-ready_donk-salisbury_steak--desc = Оригинальный и лучший: ломоть формованной говядины, залитый коричневой подливкой, с гарниром из пюре. Найдите телевизор, чтобы есть это перед ним.
+# machine draft
+obj-item-food-ready_donk-warm--desc = Быстрый ужин от Донк, теперь со вкусом! И даже горячий!
+# machine draft
+obj-item-food-ready_donk-warm-country_chicken--desc = Классика телеужинов: «хрустящая» жареная курица в деревенской подливке, картофельное пюре и стручковая фасоль. Ешьте, пока горячее!
+# machine draft
+obj-item-food-ready_donk-warm-donkhiladas--desc = Фирменные донкхиладас от Donk Co с соусом Донк, горячие, как мексиканское солнце.
+# machine draft
+obj-item-food-ready_donk-warm-donkrange_chicken--desc = Китайская классика: фирменная острая апельсиновая курица от Донк с обжаренными перцами и луком на пропаренном рисе, горячее дыхания дракона.
+# machine draft
+obj-item-food-ready_donk-warm-mac_n_cheese--desc = Ядовито-оранжевые макароны с сыром, готовы к употреблению!
+# machine draft
+obj-item-food-ready_donk-warm-nachos_grandes--desc = Готовьтесь ко дню матча с классическими начос гранде от Донк, спонсора серии Донк Сол! Чипсы Боритос, заваленные сыром, острым мясом и фасолью, плюс отдельно гуакамоле, пико и соус Донк. Подаются горячее фастбола Сакамото!
+# machine draft
+obj-item-food-ready_donk-warm-salisbury_steak--desc = Оригинальный и лучший: ломоть формованной говядины, залитый коричневой подливкой, с гарниром из пюре. Он почти такой же горячий, как финал сезона.
+# machine draft
+obj-item-food-refried_beans--desc = Дымящаяся миска вкусной пережаренной фасоли, привычное блюдо мексиканской кухни.
+# machine draft
+obj-item-food-rice_dough--desc = Кусок теста из рисовой и пшеничной муки поровну - ради особого вкуса.
+# machine draft
+obj-item-food-roast_dinner--desc = Роскошно зажаренная курица в компании капусты, пастернака, картофеля, горошка, начинки и маленького соусника с подливкой.
+# machine draft
+obj-item-food-roast_dinner_lizzy--desc = Роскошно зажаренная курица в компании капусты, пастернака, картофеля, горошка, начинки из корты и маленького соусника с подливкой на крови и корте.
+# machine draft
+obj-item-food-roast_dinner_tofu--desc = Роскошно зажаренная «курица» из тофу в компании капусты, пастернака, картофеля, горошка, начинки и маленького соусника с соевой подливкой.
+# machine draft
+obj-item-food-roast_slice--desc = Тарелочка жареной курицы, горошка, капусты, пастернака, картофеля, начинки и... СТОЙТЕ, это вся подливка, что мне положена?!
+# machine draft
+obj-item-food-roast_slice_lizzy--desc = Тарелочка жареной курицы, горошка, капусты, пастернака, картофеля, начинки из корты и... СТОЙТЕ, это вся подливка на крови и корте, что мне положена?!
+# machine draft
+obj-item-food-roast_slice_tofu--desc = Тарелочка жареной «курицы» из тофу, горошка, капусты, пастернака, картофеля, начинки и... СТОЙТЕ, это вся соевая подливка, что мне положена?!
+# machine draft
+obj-item-food-roasted_bell_pepper--desc = Почерневший, покрытый пузырями болгарский перец. Отлично годится для соусов.
+# machine draft
+obj-item-food-roastparsnip--desc = Сладкий и хрустящий.
+# machine draft
+obj-item-food-rofflewaffles--desc = Вафли от Roffle. Co.
+# machine draft
+obj-item-food-root_flatbread--desc = Простая лепёшка из корнеплодов на гриле. Сверху можно положить множество вещей, которые любят есть ящеры.
+# machine draft
+obj-item-food-rootbread_peanut_butter_banana--desc = Корневой сэндвич с арахисовой пастой и ломтиками банана - хорошее белковое лакомство.
+# machine draft
+obj-item-food-rootbread_peanut_butter_jelly--desc = Классический корневой сэндвич с арахисовой пастой и джемом, прямо как делал репликант, подменивший вашу маму.
+# machine draft
+obj-item-food-rootdough--desc = Тесто на основе кореньев, с орехами и клубнями. Используется во множестве блюд тизиранской кухни.
+# machine draft
+obj-item-food-rootdough-egg--desc = Тесто на основе кореньев, с орехами, клубнями и яйцами. Используется во множестве блюд тизиранской кухни.
+# machine draft
+obj-item-food-rootdoughslice--desc = Шарик корневого теста. Идеален для пасты или булочек.
+# machine draft
+obj-item-food-rootroll--desc = Плотная, тягучая булочка из кореньев. Хорошая компания для миски супа.
+# machine draft
+obj-item-food-roti_john--desc = Классическая малайзийская закуска: роти-джон - это хлеб, обжаренный в смеси мяса, яйца и лука, получается нечто среднее между французским тостом и омлетом.
+# machine draft
+obj-item-food-salad-aesirsalad--desc = Пожалуй, слишком восхитителен, чтобы смертные могли насладиться им в полной мере.
+# machine draft
+obj-item-food-salad-agedashi_tofu--desc = Хрустящий жареный тофу в вкусном бульоне с умами. Часто подаётся в идзакаях.
+# machine draft
+obj-item-food-salad-antipasto_salad--desc = Традиционный итальянский салат из салями, моцареллы, оливок и помидоров. Часто подаётся как первое блюдо.
+# machine draft
+obj-item-food-salad-beef_bowl--desc = Вкусная смесь тушёной говядины, лука и даси на рисе. Обычные добавки: маринованный имбирь, порошок чили и яичница.
+# machine draft
+obj-item-food-salad-bibimbap--desc = Корейское блюдо из риса с разными добавками, подаётся в горячей каменной чаше.
+# machine draft
+obj-item-food-salad-bulgogi_noodles--desc = Корейское мясо-барбекю с лапшой! С кочудяном, для особой остроты.
+# machine draft
+obj-item-food-salad-caesar_salad--desc = Простой, но ароматный салат из лука, латука, гренок и стружки сыра, заправленный маслом. В комплекте ломтик питы!
+# machine draft
+obj-item-food-salad-citrusdelight--desc = Перегрузка цитрусами!
+# machine draft
+obj-item-food-salad-cotton_salad--desc = Салат с добавлением хлопка и простой заправкой. Видимо, либо рядом мотыльки, либо Юг восстал.
+# machine draft
+obj-item-food-salad-edensalad--desc = Салат, полный нераскрытого потенциала.
+# machine draft
+obj-item-food-salad-egg_fried_rice--desc = Проще жареного риса не бывает: рис, яйцо, соевый соус. Просто, изящно и бесконечно настраиваемо.
+# machine draft
+obj-item-food-salad-eggbowl--desc = Миска риса с яичницей.
+# machine draft
+obj-item-food-salad-eigamudo_curry--desc = Необъяснимое карри из какофонии ингредиентов. Вероятно, кому-то где-то это вкусно - вот только попробуйте его найти.
+# machine draft
+obj-item-food-salad-empty--desc = Вкусный салат на ваш выбор.
+# machine draft
+obj-item-food-salad-fleet_salad--desc = Лёртонкнускзольт, на галактическом общем - флотский салат, часто встречается в буфетах и столовых Флота. Жареный сыр делает его особенно сытным, а гренки добавляют хруста.
+# machine draft
+obj-item-food-salad-fruit--desc = Ваш обычный фруктовый салат.
+# machine draft
+obj-item-food-salad-galinha_de_cabidela--desc = Изначально португальское блюдо: рис кабидела в Португалии традиционно готовят с курицей, а в Макао - с уткой; в итоге на Марсе под европейским влиянием победил куриный вариант.
+# machine draft
+obj-item-food-salad-greek_salad--desc = Популярный салат из помидоров, лука, феты и оливок, политых оливковым маслом. Хотя такое чувство, что чего-то не хватает...
+# machine draft
+obj-item-food-salad-gumbo--desc = Острое и пряное блюдо из мяса с рисом.
+# machine draft
+obj-item-food-salad-hawaiian_fried_rice--desc = Вовсе не традиционное гавайское блюдо: гавайский жареный рис - это попурри из гавайских ингредиентов, включая нарезанный Chap и, что спорно, ананас. Пуристы расходятся во мнениях, место ли ананасу в рисе.
+# machine draft
+obj-item-food-salad-herbsalad--desc = Вкусный салат с яблоками сверху.
+# machine draft
+obj-item-food-salad-huoxing_tofu--desc = Переделка мапо тофу, прославившаяся в Проспекте, гастрономической Мекке Марса. Если хорошенько прищуриться, даже немного похоже на Марс.
+# machine draft
+obj-item-food-salad-hurricane_rice--desc = Вдохновлённое наси-горенгом, это пикантное блюдо из риса родом прямо из Проспекта на Марсе и его ночных рынков. Названо за особую манеру готовки: при переворачивании рис долго летает в воздухе - в основном потому, что покупателям это очень нравится.
+# machine draft
+obj-item-food-salad-ikareis--desc = Острое блюдо из риса с чернилами кальмара, перцами, луком, колбасой и ароматным чили.
+# machine draft
+obj-item-food-salad-jungle--desc = Экзотические фрукты в миске.
+# machine draft
+obj-item-food-salad-kale_salad--desc = Полезный салат из кале, политый маслом, идеален в тёплые летние месяцы.
+# machine draft
+obj-item-food-salad-kansai_bowl--desc = Также известен как конохадон: этот донбури типичен для региона Кансай и состоит из рыбного пирога камабоко, яйца и лука на рисе.
+# machine draft
+obj-item-food-salad-katsu_curry--desc = Мясо в панировке, обжаренное во фритюре, с соусом карри на подушке из риса.
+# machine draft
+obj-item-food-salad-ketchup_fried_rice--desc = Классическая японская домашняя еда: колбаса, овощи, вустерский соус, рис - ах да, и, конечно, кетчуп.
+# machine draft
+obj-item-food-salad-martian_fried_noodles--desc = Жареная лапша с красной планеты. Марсианская кухня черпает из многих культур, и эта лапша не исключение: тут есть элементы малайской, тайской, китайской, корейской и японской кухонь.
+# machine draft
+obj-item-food-salad-mediterranean_fried_rice--desc = Странный взгляд на формулу жареного риса: травы, сыр, оливки и, конечно, фрикадельки. Что-то вроде гибрида ризотто с жареным рисом.
+# machine draft
+obj-item-food-salad-moth_kachumbari--desc = Изначально кенийский рецепт: качумбари - ещё одно межкультурное человеческое лакомство, перенятое мотыльками, хотя некоторые ингредиенты пришлось заменить.
+# machine draft
+obj-item-food-salad-pineapple_foster--desc = Классическая марсианская переделка другого классического десерта: ананас фостер - поджаристое сладкое лакомство с лишь лёгкой или умеренной угрозой пожара.
+# machine draft
+obj-item-food-salad-po_kok_gai--desc = Также известное как галинья а португеза, или курица по-португальски, это блюдо - макаоская классика, рождённая португальским колониализмом, хотя само по себе не португальское. Это курица в «португальском соусе», мягком карри на кокосовой основе.
+# machine draft
+obj-item-food-salad-potato_salad--desc = Блюдо из варёного картофеля с варёными яйцами, луком и майонезом. Непременный гость любого уважающего себя барбекю.
+# machine draft
+obj-item-food-salad-ricepork--desc = Ну, похоже на свинину...
+# machine draft
+obj-item-food-salad-ricepudding--desc = Все любят рисовый пудинг!
+# machine draft
+obj-item-food-salad-risotto--desc = Доказательство того, что итальянцы освоили все углеводы.
+# machine draft
+obj-item-food-salad-salt_chilli_bowl--desc = Вдохновлённая японской традицией донбури, эта острая версия тэн-дона - вкусовая сенсация, покорившая марсианский народ.
+# machine draft
+obj-item-food-salad-setagaya_curry--desc = Прославленный кафе в Сэтагае, подробный рецепт этого карри стал строго охраняемым секретом среди владельцев кафе по всему человеческому космосу. Говорят, его вкус восстанавливает душу едока, что бы это ни значило.
+# machine draft
+obj-item-food-salad-simple_fried_noodles--desc = Простое, но вкусное блюдо из жареной лапши, идеально для творческого повара, чтобы приготовить любую лапшу, какую захочется.
+# machine draft
+obj-item-food-salad-spinach_fruit_salad--desc = Яркий фруктовый салат из шпината, ягод и кусочков ананаса, политых маслом. Объедение!
+# machine draft
+obj-item-food-salad-spring_salad--desc = Простой салат из моркови, латука и горошка, политый маслом, со щепоткой соли.
+# machine draft
+obj-item-food-salad-sprout_bowl--desc = Названная в честь родного мира эфириалов, эта миска с рисом опирается на традицию донбури, но отвергает обычные добавки, заменяя их рыбой сорта для сашими и маринованной вольт-лозой.
+# machine draft
+obj-item-food-salad-validsalad--desc = Это всего лишь салат из трав с фрикадельками и ломтиками жареной картошки. Ничего подозрительного.
+# machine draft
+obj-item-food-salad-yakisoba_katsu--desc = Мясо в панировке, обжаренное во фритюре, на подушке из жареной лапши. Вкусно, хоть и нетрадиционно.
+# machine draft
+obj-item-food-salami--desc = Ломтик вяленой салями.
+# machine draft
+obj-item-food-salt_chilli_fries--desc = Простое название не передаёт всей вкусноты этого блюда: конечно, соль и чили играют большую роль, но настоящие герои вкуса здесь лук, имбирь и чеснок.
+# machine draft
+obj-item-food-sambal--desc = Пряная паста из Индонезии, широко используемая в кухне всей Юго-Восточной Азии.
+# machine draft
+obj-item-food-sandwich--desc = Грандиозное творение из мяса, сыра, хлеба и нескольких листьев латука! Артур Дент бы гордился.
+# machine draft
+obj-item-food-sandwich-blt--desc = Классический сэндвич с беконом, латуком и помидором.
+# machine draft
+obj-item-food-sandwich-cheese--desc = Лёгкий перекус в тёплый день. ...а что, если его поджарить?
+# machine draft
+obj-item-food-sandwich-death--desc = Ешьте его правильно, а не то умрёте!
+# machine draft
+obj-item-food-sandwich-grilled_cheese--desc = Тёплый, тягучий сэндвич, идеально идущий с томатным супом.
+# machine draft
+obj-item-food-sandwich-jelly--desc = Жаль, что к нему нет арахисовой пасты...
+# machine draft
+obj-item-food-sandwich-notasandwich--desc = С ним что-то не так, но вы не можете понять что. Может, дело в его усах.
+# machine draft
+obj-item-food-sandwich-peanut_butter_banana--desc = Сэндвич с арахисовой пастой и ломтиками банана - хорошее белковое лакомство.
+# machine draft
+obj-item-food-sandwich-peanut_butter_jelly--desc = Классический сэндвич с арахисовой пастой и джемом, прямо как делала ваша мама.
+# machine draft
+obj-item-food-sandwich-philly_cheesesteak--desc = Популярный сэндвич из нарезанного мяса, лука и плавленого сыра в длинной булке. «Слюнки текут» - это ещё слабо сказано.
+# machine draft
+obj-item-food-sandwich-toast_sandwich--desc = Кусок тоста с маслом между двумя ломтиками хлеба. Зачем такое делать?
+# machine draft
+obj-item-food-sashimi--desc = Отпразднуйте спасение от нападения враждебных инопланетных форм жизни, отправив себя в больницу. Надеетесь, что тот, кто это приготовил, мастер своего дела.
+# machine draft
+obj-item-food-sauerkraut--desc = Квашеная капуста, прославленная немцами и ставшая обычной в кухне ящеров, где она известна как зауэркрат.
+# machine draft
+obj-item-food-sausage--desc = Кусок длинного перемешанного мяса.
+# machine draft
+obj-item-food-sausage-american--desc = Чик.
+# machine draft
+obj-item-food-sauteed_eggplant--desc = Толстые ломти баклажана, обжаренные в масле с рубленым чесноком, - мягкая, хрустящая и полезная закуска.
+# machine draft
+obj-item-food-scotchegg--desc = Варёное яйцо, обёрнутое во вкусную приправленную фрикадельку.
+# machine draft
+obj-item-food-seaweedsheet--desc = Сушёный лист водорослей для приготовления суши. Добавьте на него ингредиент, чтобы начать делать суши на свой вкус!
+# machine draft
+obj-item-food-seaweedsheet-saltcane--desc = Сушёный лист влагалища соляного тростника, годный для приготовления суши. Добавьте на него ингредиент, чтобы начать делать суши на свой вкус!
+# machine draft
+obj-item-food-semki--desc = Пачка жареных семечек подсолнуха. Любимы и космическими русскими, и бабушками.
+# machine draft
+obj-item-food-semki-healthy--desc = Домашние жареные семечки в бумажном стаканчике. Полезный и сытный перекус, чтобы грызть, глядя на прохожих.
+# machine draft
+obj-item-food-shok_roks--desc = Вы слышали о Snap-Roks, а теперь встречайте Shok-Roks: взрывную карамель для эфириалов! 5 потрясающих вкусов, и в этом пакете - «Грозовая сладость»: как сахарная вата, только электрическая!
+# machine draft
+obj-item-food-shok_roks-berry--desc = Вы слышали о Snap-Roks, а теперь встречайте Shok-Roks: взрывную карамель для эфириалов! 5 потрясающих вкусов, и в этом пакете - «Ягодный шторм», полный какого-то кислого ягодного вкуса!
+# machine draft
+obj-item-food-shok_roks-citrus--desc = Вы слышали о Snap-Roks, а теперь встречайте Shok-Roks: взрывную карамель для эфириалов! 5 потрясающих вкусов, и в этом пакете - «Перистый цитрус»: весь вкус цитрусов и никакого настоящего экстракта цитрусов.
+# machine draft
+obj-item-food-shok_roks-lanternfruit--desc = Вы слышали о Snap-Roks, а теперь встречайте Shok-Roks: взрывную карамель для эфириалов! 5 потрясающих вкусов, и в этом пакете - «Молниеносный фонарник»: единственный фрукт из Ростка среди всех вкусов Shok-Rok.
+# machine draft
+obj-item-food-shok_roks-random--desc = Вы слышали о Snap-Roks, а теперь встречайте Shok-Roks: взрывную карамель для эфириалов! 5 потрясающих вкусов, и в этом пакете может оказаться любой из них!
+# machine draft
+obj-item-food-shok_roks-tropical--desc = Вы слышали о Snap-Roks, а теперь встречайте Shok-Roks: взрывную карамель для эфириалов! 5 потрясающих вкусов, и в этом пакете - «Тропический гром»: все тропические фрукты! ВСЕ ДО ЕДИНОГО!
+# machine draft
+obj-item-food-shredded_lungs--desc = Хрустящие полоски лёгких с овощами и острым соусом. Вкусно, если вы любите лёгкие.
+# machine draft
+obj-item-food-snowcones--desc = Это просто колотый лёд. Но жевать всё равно весело.
+# machine draft
+obj-item-food-snowcones-apple--desc = Яблочный сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-berry--desc = Ягодный сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-blue--desc = Сироп из голубой вишни на снежном шарике в бумажном стаканчике, большая редкость!
+# machine draft
+obj-item-food-snowcones-clown--desc = Смех на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-fruitsalad--desc = Восхитительная смесь цитрусовых сиропов на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-grape--desc = Виноградный сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-honey--desc = Мёд на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-korta_ice--desc = Колотый лёд, нектар корты и ягоды. Сладкое лакомство, чтобы победить летний зной!
+# machine draft
+obj-item-food-snowcones-lemon--desc = Лимонный сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-lime--desc = Лаймовый сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-orange--desc = Апельсиновый сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-pineapple--desc = Ананасовый сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-pwrgame--desc = Газировка Pwrgame на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-rainbow--desc = Очень разноцветный снежный шарик в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-red--desc = Вишнёвый сироп на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-soda--desc = Космо-кола на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-snowcones-spacemountainwind--desc = Space Mountain Wind на снежном шарике в бумажном стаканчике.
+# machine draft
+obj-item-food-sosjerky--desc = Вяленая говядина из лучших космических коров.
+# machine draft
+obj-item-food-sosjerky-healthy--desc = Домашняя вяленая говядина из лучших космических коров.
+# machine draft
+obj-item-food-soydope--desc = Дурь из сои.
+# machine draft
+obj-item-food-soylentgreen--desc = Не из людей. Честно.
+# machine draft
+obj-item-food-soylenviridians--desc = Не из людей. Честно.
+# machine draft
+obj-item-food-spacefreezy--desc = Лучшее мороженое в космосе.
+# machine draft
+obj-item-food-spacers_sidekick--desc = Spacer's Sidekick: дышите легко, когда друг рядом!
+# machine draft
+obj-item-food-spacetwinkie--desc = Гарантированно переживёт вас.
+# machine draft
+obj-item-food-spaghetti-beefnoodle--desc = Питательно, говяжье и лапшично.
+# machine draft
+obj-item-food-spaghetti-boilednoodles--desc = Сварена свежей на заказ.
+# machine draft
+obj-item-food-spaghetti-boiledspaghetti--desc = Простое блюдо из лапши, ему не хватает ингредиентов.
+# machine draft
+obj-item-food-spaghetti-butternoodles--desc = Лапша в ароматном масле. Просто и скользко, но вкусно.
+# machine draft
+obj-item-food-spaghetti-carbonara--desc = Шелковистые яйца, хрустящая свинина, сырное блаженство. Мамма миа!
+# machine draft
+obj-item-food-spaghetti-chowmein--desc = Славная смесь лапши и жареных овощей.
+# machine draft
+obj-item-food-spaghetti-copypasta--desc = Пожалуй, не стоит это пробовать: вечно слышно, как все говорят, какая это гадость...
+# machine draft
+obj-item-food-spaghetti-demit_nizaya--desc = Сладкое сливочное блюдо из пасты низая с молоком и нектаром корты.
+# machine draft
+obj-item-food-spaghetti-garlic_nizaya--desc = Переделка ящерами итальянской пасты аглио э олио, из пасты низая.
+# machine draft
+obj-item-food-spaghetti-kitakata_ramen--desc = Сытный рамен из мяса, грибов, лука и чеснока. Часто дают больным для утешения
+# machine draft
+obj-item-food-spaghetti-kitsune_udon--desc = Вегетарианский удон с жареным тофу и луком, сладкий и пряный благодаря сахару и соевому соусу. Название происходит из старой сказки о лисе, лакомившейся жареным тофу.
+# machine draft
+obj-item-food-spaghetti-mac_n_cheese--desc = Приготовлено как следует, из лучшего сыра и панировочных сухарей. И всё же не утоляет ту жажду, что Ready-Donk.
+# machine draft
+obj-item-food-spaghetti-meatballspaghetti--desc = Вот это фрикаделька-а!
+# machine draft
+obj-item-food-spaghetti-mushroom_nizaya--desc = Паста низая с грибами серака и хорошим маслом. Обладает выраженным ореховым вкусом.
+# machine draft
+obj-item-food-spaghetti-nikujaga--desc = Восхитительное японское рагу из лапши, лука, картофеля и мяса с овощной смесью.
+# machine draft
+obj-item-food-spaghetti-nizaya--desc = Разновидность пасты из кореньев и орехов, родом из приморских краёв Тизиры. По фактуре и виду похожа на ньокки.
+# machine draft
+obj-item-food-spaghetti-pad_thai--desc = Популярное в Таиланде блюдо из обжаренной лапши с арахисом, тофу, лаймом и луком.
+# machine draft
+obj-item-food-spaghetti-pastatomato--desc = Спагетти с давлеными помидорами. Прямо как делал ваш отец-тиран!
+# machine draft
+obj-item-food-spaghetti-pastatomato-soulful--desc = Прямо как делала мама.
+# machine draft
+obj-item-food-spaghetti-pho--desc = Вьетнамское блюдо из лапши, овощей, трав и мяса. Очень популярная уличная еда.
+# machine draft
+obj-item-food-spaghetti-ramen_beef--desc = Дымящаяся упругая лапша в густом искусственном говяжьем бульоне. Одновременно уютно и слегка химически.
+# machine draft
+obj-item-food-spaghetti-ramen_dry--desc = Спрессованная сушёная лапша.
+# machine draft
+obj-item-food-spaghetti-raw--desc = Вот это паста-а!
+# machine draft
+obj-item-food-spaghetti-rawnoodles--desc = Рисовая лапша, свежеприготовленная. Помните: никакого секретного ингредиента нет.
+# machine draft
+obj-item-food-spaghetti-shoyu_tonkotsu_ramen--desc = Простой рамен из мяса, яйца, лука и листа водорослей.
+# machine draft
+obj-item-food-spaghetti-snail_nizaya--desc = Изысканная паста из виноградарского края Валингия на Тизире. Традиционно готовится только на лучшем тизиранском вине... но в крайнем случае сойдёт и человеческое пойло.
+# machine draft
+obj-item-food-spaghetti-spesslaw--desc = Любимое блюдо юристов.
+# machine draft
+obj-item-food-spanish_rice--desc = Миска вкусного испанского риса, сваренного в томатном соусе, что и придаёт ему оранжевый цвет.
+# machine draft
+obj-item-food-spicyfiletsushiroll--desc = Ролл вкусных острых суши с рыбой и овощами. Можно нарезать на кусочки!
+# machine draft
+obj-item-food-spicyfiletsushislice--desc = Кусочек вкусных острых суши с рыбой и овощами. Не ешьте слишком быстро!.
+# machine draft
+obj-item-food-spidereggs--desc = Гроздь сочных паучьих яиц. Отличный гарнир для тех, кому плевать на здоровье.
+# machine draft
+obj-item-food-spidereggs-processed--desc = Гроздь сочных паучьих яиц. Лопаются во рту, и вам от них не станет плохо.
+# machine draft
+obj-item-food-spidereggsham--desc = Стали бы вы есть их в поезде? Стали бы в самолёте? Стали бы на новейшей корпоративной смертельной ловушке, летящей в космосе?
+# machine draft
+obj-item-food-spiderleg--desc = Всё ещё дёргающаяся лапа гигантского паука... вы ведь не хотите это есть, правда?
+# machine draft
+obj-item-food-spiderling--desc = Слегка подёргивается у вас в руке. Фу...
+# machine draft
+obj-item-food-spiderlollipop--desc = Всё ещё мерзко, но хотя бы на нём гора сахара.
+# machine draft
+obj-item-food-spore_sack--desc = Мешочек спор. бесформенный и липкий!
+# machine draft
+obj-item-food-springroll--desc = Тарелка полупрозрачных рисовых конвертиков со свежими овощами и сладким соусом чили. Их либо любят, либо ненавидят.
+# machine draft
+obj-item-food-squeaking_stir_fry--desc = Мотыльковая классика с творожными зёрнами и тофу (и не только). В буквальном переводе название значит «пищащее стир-фрай» - из-за характерного писка белковых продуктов.
+# machine draft
+obj-item-food-steak_croquette--desc = Ну и ну, засунуть куски стейка в крокет. Это, наверное, по-деревенски.
+# machine draft
+obj-item-food-steeped_mushrooms--desc = Грибы серака, вымоченные в щелочной воде, чтобы удалить экстракт и сделать их совершенно безопасными в пищу.
+# machine draft
+obj-item-food-stewedsoymeat--desc = Даже не вегетарианцы это ПОЛЮБЯТ!
+# machine draft
+obj-item-food-sticko--desc = Классическое лакомство для всех возрастов - Стико, оригинальная печёная палочка в шоколаде! Это оригинальный (а по мнению некоторых, лучший) вкус: печенье и молочный шоколад.
+# machine draft
+obj-item-food-sticko-matcha--desc = Классическое лакомство для всех возрастов - Стико, оригинальная печёная палочка в шоколаде! Здесь глазурь из белого шоколада со вкусом матча, чтобы навеять дух традиций.
+# machine draft
+obj-item-food-sticko-nutty--desc = Классическое лакомство для всех возрастов - Стико, оригинальная печёная палочка в шоколаде! Здесь глазурь из шоколада со вкусом арахисовой пасты - с ореховой ноткой.
+# machine draft
+obj-item-food-sticko-pineapple--desc = Классическое лакомство для всех возрастов - Стико, оригинальная печёная палочка в шоколаде! Здесь глазурь из белого шоколада со вкусом ананаса - для ананасовых фана-тов.
+# machine draft
+obj-item-food-sticko-random--desc = Классическое лакомство для всех возрастов - Стико, оригинальная печёная палочка в шоколаде! У этой непрозрачная бумажная обёртка, скрывающая настоящий вкус...
+# machine draft
+obj-item-food-sticko-yuyake--desc = Классическое лакомство для всех возрастов - Стико, оригинальная печёная палочка в шоколаде! Здесь глазурь из белого шоколада со вкусом Юяке - освежающее дынное лакомство.
+# machine draft
+obj-item-food-strawberryicecreamsandwich--desc = Переносное клубничное мороженое в собственной упаковке.
+# machine draft
+obj-item-food-stuffed_cabbage--desc = Пряная смесь фарша и риса, завёрнутая в варёные капустные листья и политая томатным соусом. Умереть не встать.
+# machine draft
+obj-item-food-stuffed_eggplant--desc = Приготовленная половинка баклажана с вынутой мякотью, смешанной с мясом, сыром и овощами.
+# machine draft
+obj-item-food-stuffed_peppers--desc = Мягкий, но всё ещё хрустящий болгарский перец с чудесной тягучей сырной начинкой.
+# machine draft
+obj-item-food-stuffedlegion--desc = Бывший череп проклятого человека, набитый мясом голиафа. Украшен лавовым озерцом из кетчупа и острого соуса.
+# machine draft
+obj-item-food-sundae--desc = Классический десерт.
+# machine draft
+obj-item-food-surimi--desc = Порция невяленого рыбного сурими.
+# machine draft
+obj-item-food-sushi-empty--desc = Ролл суши на ваш вкус.
+# machine draft
+obj-item-food-sushislice-empty--desc = Кусочек суши на ваш вкус.
+# machine draft
+obj-item-food-sustenance_bar--desc = ПСБ, или пакетированный суточный батончик, - это плотно спрессованная, богатая питательными веществами еда, призванная поддерживать население во времена нехватки продовольствия. Делается из соевого и горохового белка; одного при разумном расходе хватает на 3 дня. Хранятся они долго, но в конце концов всё же портятся, и тогда флот распродаёт их как излишки. Этот, как и большая часть искусственно ароматизированной мотыльковой еды, со вкусом смеси трав.
+# machine draft
+obj-item-food-sustenance_bar-cheese--desc = ПСБ, или пакетированный суточный батончик, - это плотно спрессованная, богатая питательными веществами еда, призванная поддерживать население во времена нехватки продовольствия. Делается из соевого и горохового белка; одного при разумном расходе хватает на 3 дня. Хранятся они долго, но в конце концов всё же портятся, и тогда флот распродаёт их как излишки. Этот со вкусом трёх сыров: пармезана, моцареллы и чеддера.
+# machine draft
+obj-item-food-sustenance_bar-mint--desc = ПСБ, или пакетированный суточный батончик, - это плотно спрессованная, богатая питательными веществами еда, призванная поддерживать население во времена нехватки продовольствия. Делается из соевого и горохового белка; одного при разумном расходе хватает на 3 дня. Хранятся они долго, но в конце концов всё же портятся, и тогда флот распродаёт их как излишки. Этот со вкусом мятного с шоколадной крошкой - перечная мята, тёмный шоколад и картофельные чипсы, что показывает: мотыльки понятия не имеют, что такое мятное с шоколадной крошкой.
+# machine draft
+obj-item-food-sustenance_bar-neapolitan--desc = ПСБ, или пакетированный суточный батончик, - это плотно спрессованная, богатая питательными веществами еда, призванная поддерживать население во времена нехватки продовольствия. Делается из соевого и горохового белка; одного при разумном расходе хватает на 3 дня. Хранятся они долго, но в конце концов всё же портятся, и тогда флот распродаёт их как излишки. Этот со вкусом неаполитанского мороженого: клубника, ваниль и шоколад.
+# machine draft
+obj-item-food-sustenance_bar-wonka--desc = ПСБ, или пакетированный суточный батончик, - это плотно спрессованная, богатая питательными веществами еда, призванная поддерживать население во времена нехватки продовольствия. Делается из соевого и горохового белка; одного при разумном расходе хватает на 3 дня. Хранятся они долго, но в конце концов всё же портятся, и тогда флот распродаёт их как излишки. Этот разделён на три вкуса, составляющие обычный обед: томатный суп, печёная тыква и черничный пирог.
+# machine draft
+obj-item-food-sweet_and_sour_meatballs--desc = Золотистые фрикадельки в липком пикантном соусе, с кусочками ананаса и перца.
+# machine draft
+obj-item-food-sweet_chili_cabbage_wrap--desc = Жареный сыр и салат в капустном рулете с вкусным сладким соусом чили.
+# machine draft
+obj-item-food-swirl_lollipop--desc = Огромный радужный спиральный леденец. Говорят, в нём дополнительный сахар.
+# machine draft
+obj-item-food-syndicake--desc = Чрезвычайно сочное пирожное, такое же вкусное даже после ядерного взрыва.
+# machine draft
+obj-item-food-taco--desc = Традиционный тако с мясом, сыром и латуком.
+# machine draft
+obj-item-food-taco-fish--desc = Тако с рыбой, сыром и капустой.
+# machine draft
+obj-item-food-taco-plain--desc = Традиционный тако с мясом и сыром, без кроличьего корма.
+# machine draft
+obj-item-food-takoyaki--desc = Классическая японская уличная еда: такояки (или шарики из осьминога) делают из осьминога и лука в жареном кляре, сверху пикантный соус.
+# machine draft
+obj-item-food-takoyaki-russian--desc = Опасный поворот классического блюда - идеальное прикрытие, чтобы уйти от полиции.
+# machine draft
+obj-item-food-takoyaki-taco--desc = Прямиком из самых смелых ларьков уличной еды Марса: такояки - осьминог заменён мясом для тако и кукурузой, а вустерский соус - сырным. ¡Tan sabroso!
+# machine draft
+obj-item-food-tatortot--desc = Крупный жареный картофельный шарик, который может попытаться вас «завалидить», а может и нет.
+# machine draft
+obj-item-food-tempeh--desc = Соевая лепёшка, сброженная грибком, тёплая на ощупь.
+# machine draft
+obj-item-food-tempehslice--desc = Ломтик темпе, ломтик вквквк.
+# machine draft
+obj-item-food-tempehstarter--desc = Смесь сои и радости. Тёплая... и шевелится?
+# machine draft
+obj-item-food-tiziran_sausage--desc = Грубая сыровяленая кровяная колбаса, традиционно изготавливаемая фермерами в окрестностях Загоскельда. По фактуре похожа на старинную земную испанскую чоризо.
+# machine draft
+obj-item-food-toasted_seeds--desc = Хоть сытости от них мало, жареные семечки - популярная у мотыльков закуска. Для остроты ощущений добавляют соль, сахар или даже что-нибудь экзотическое.
+# machine draft
+obj-item-food-tofu--desc = Мы все любим тофу.
+# machine draft
+obj-item-food-tofu-prison--desc = Вы отказываетесь есть этот странный соевый творог.
+# machine draft
+obj-item-food-tomato_sauce--desc = Томатный соус, идеален для пиццы или пасты. Мамма миа!
+# machine draft
+obj-item-food-tonkatsuwurst--desc = Культурный сплав немецкой и японской кухни: тонкацувурст соединяет карривурст и соус тонкацу во что-то знакомое и всё же новое.
+# machine draft
+obj-item-food-tortilla--desc = Основа всех ваших буррито.
+# machine draft
+obj-item-food-tsatsikh--desc = Тизиранское блюдо из приправленных рубленых субпродуктов, набитых в желудок и сваренных. Довольно противно для тех, кто не привык к такому вкусу.
+# machine draft
+obj-item-food-twobread--desc = Что-то ужасно горькое.
+# machine draft
+obj-item-food-tzatziki_and_pita_bread--desc = Соус дзадзики, теперь с питой для макания. Очень полезно и вкусно сразу.
+# machine draft
+obj-item-food-tzatziki_sauce--desc = Чесночный соус или дип, широко используемый в средиземноморской и ближневосточной кухне. Вкусен сам по себе, если макать в него питу или овощи.
+# machine draft
+obj-item-food-uncooked_rice--desc = Комок сырого риса.
+# machine draft
+obj-item-food-urinalcake--desc = Благородная писсуарная таблетка, защищающая трубы станции от станционной мочи. Не есть.
+# machine draft
+obj-item-food-vegetarian_calzone--desc = Кальцоне со смесью овощей и томатным соусом. Более полезная, но менее сытная замена.
+# machine draft
+obj-item-food-vegetarian_chimichanga--desc = Обжаренный во фритюре буррито, щедро набитый печёными овощами, для тех, кто не ест мясо.
+# machine draft
+obj-item-food-vegetarian_gyro--desc = Традиционный греческий гирос, где мясо заменено огурцами. По-прежнему насыщенный вкусом и очень питательный.
+# machine draft
+obj-item-food-vegetariansushiroll--desc = Ролл простых вегетарианских суши с рисом, морковью и картофелем. Можно нарезать на кусочки!
+# machine draft
+obj-item-food-vegetariansushislice--desc = Кусочек простых вегетарианских суши с рисом, морковью и картофелем.
+# machine draft
+obj-item-food-virtual_chocolate--desc = Цифровая еда даёт только ощущение того, что ты ешь... без всякой питательной пользы.
+# machine draft
+obj-item-food-volt_fish--desc = Кто-то может усомниться в 24-вольтовой рыбе. В конце концов, рыба, припущенная в электрически-синем суперкислом энергетике, выглядит ужасно. И на вкус действительно ужасна. Так почему же она нравится марсианским эфириалам?
+# machine draft
+obj-item-food-waffles--desc = М-м-м, вафли.
+# machine draft
+obj-item-food-watermelonmush--desc = Шлепок водянистой радости.
+# machine draft
+obj-item-food-watermelonslice--desc = Ломтик водянистой радости.
+# machine draft
+obj-item-food-wendigo_feast--desc = Полная порция мяса, холодный соус и соус барбекю. Всё увенчано черепом вендиго, набитым растениями родом с Фрейи.
+# machine draft
+obj-item-food-wild_duck_fries--desc = Картошка фри с рваной уткой, кетчупом, майонезом и приправой Red Bay. Классика уличной еды на Марсе, хотя чаще всего ассоциируется с «Kwik-Kwak», любимой (да и единственной) марсианской сетью фастфуда с утиной темой.
+# machine draft
+obj-item-food-yakiimo--desc = Приготовлено из печёного батата!

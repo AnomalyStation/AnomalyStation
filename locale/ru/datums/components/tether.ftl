@@ -24,3 +24,5 @@ tether-extended = трос выдвинут
 too-short = слишком коротко!
 # machine draft
 tether-shortened = трос укорочен
+# machine draft
+your-snaps = Ваш { $a1 } рвётся!

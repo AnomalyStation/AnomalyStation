@@ -41,3 +41,7 @@ exorcises = { CAPITALIZE(CASE($a1, "nom")) } изгоняет { CASE($a2, "acc")
 you-successfully-exorcise = Вы успешно изгоняете { CASE($a1, "acc") }!
 # machine draft
 you-were-destroyed = Вы были уничтожены!
+# machine draft
+the-new-vessel-for-your-spirit-has = Новое вместилище вашего духа уничтожено! Вы остаётесь неприкаянным призраком.
+# machine draft
+your-blade-did-not-select-a-valid = Ваш клинок не выбрал подходящее имя! Подождите, пока он попробует снова.

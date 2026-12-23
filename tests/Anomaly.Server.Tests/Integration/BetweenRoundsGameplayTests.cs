@@ -30,6 +30,8 @@ public class BetweenRoundsGameplayTests
         IConnection aliceConnection = w.Host.LiveSession("Alice").Connection;
         int aliceOrdinal = alice.Client.Session;
         World first = w.World;
+        alice.Session.ShowsAnotherLanguage = () => true; // chosen in the settings: the next round's join knows it
+        w.Run(5);
 
         alice.Session.DevCommand("reboot now");
         RunUntil(w, () => w.Host.Restarts == 1, 200, "world/Reboot asked the host for a new round");
@@ -52,5 +54,8 @@ public class BetweenRoundsGameplayTests
             Assert.IsType<mob_dead_new_player>(mob);
         }
         Assert.Equal(w.Host.AvatarOf("Alice"), alice.Client.OwnEntity);
+        Assert.Equal(new[] { true, false }, new[] { "Alice", "Bob" }.Select(name => w.Host.Log.Commands.Last(c => c.Kind == CommandKind.Join && c.Text == name).Localized));
+        using (w.World.Enter())
+            Assert.True(Anomaly.Core.DmShim.I18n.IsRecording(w.World));
     }
 }

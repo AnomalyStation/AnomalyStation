@@ -18,3 +18,9 @@ protects-wiring-and-contents-from-electr = { CAPITALIZE(CASE($a1, "nom")) } за
 protects-contents-from-electromagnetic-p = { CAPITALIZE(CASE($a1, "nom")) } защищает содержимое { CASE($a2, "gen") } от электромагнитных импульсов.
 # machine draft
 protects-wiring-from-electromagnetic-pul = { CAPITALIZE(CASE($a1, "nom")) } защищает проводку { CASE($a2, "gen") } от электромагнитных импульсов.
+# machine draft
+emp-proof = защищено от ЭМИ
+# machine draft
+emp-resilient = устойчиво к ЭМИ
+# machine draft
+partially-emp-blocking = частично блокирует ЭМИ

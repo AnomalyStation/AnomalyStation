@@ -28,3 +28,5 @@ make-sure-is-fully-off-the-grid = Убедитесь, что { $a1 } полно�
 use-a-misaligned-teleporter-to-make-you = Используйте разлаженный телепортатор, чтобы превратить вас и ваших сограждан из { CASE($a1, "gen") } в мухолюдов. Возьмите лекарство от токсинов!
 # machine draft
 arm-up-the-citizens-of-have-a = Руки вверх. Граждане { CASE($a1, "gen") } имеют право носить оружие.
+# machine draft
+save-the-station-when-it-needs-you = Спасите станцию, когда она будет нуждаться в вас больше всего. Народ государства { $a1 } запомнят как защитников.

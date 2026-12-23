@@ -164,3 +164,11 @@ datum-experiment-scanning-random-plants-wild = Образец мутации д�
 datum-experiment-scanning-reagent-cryostylane = Сканирование чистого Cryostylane
 # BandaStation
 datum-experiment-scanning-reagent-haloperidol = Сканирование чистого Haloperidol
+# machine draft
+datum-experiment = эксперимент
+    .gen = эксперимента
+    .dat = эксперименту
+    .acc = эксперимент
+    .ins = экспериментом
+    .pre = эксперименте
+    .gender = male

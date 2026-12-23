@@ -21,3 +21,5 @@ must-be-wielded = нужно держать обеими руками!
 wield-it-first = сначала возьмите обеими руками!
 # machine draft
 cant-aim-at-yourself = нельзя целиться в себя!
+# machine draft
+does-damage-if-the-target-is-backstabbed = Наносит <b>{ $a1 }</b> урона при ударе цели в спину вместо <b>{ $a2 }</b>.

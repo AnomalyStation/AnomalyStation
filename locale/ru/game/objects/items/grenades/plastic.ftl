@@ -16,3 +16,5 @@ has-planted-on-with-a-second-fuse = { CAPITALIZE(CASE($a1, "nom")) } закла�
 explosive-planted = Взрывчатка заложена
 # machine draft
 you-plant-the-bomb-timer-counting-down = Вы закладываете бомбу. Таймер отсчитывает с { $a1 }.
+# machine draft
+activates-and-holds-it-above-head-it = { CAPITALIZE(CASE($a1, "nom")) } активирует { CASE($a2, "acc") } и поднимает над головой! Похоже, это будет уход с огоньком!

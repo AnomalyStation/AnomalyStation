@@ -480,3 +480,49 @@ disliked-food = Нелюбимая еда
 wait = Стойте!
 # machine draft
 no-dont-delete = Нет, не удалять
+# machine draft
+the-keys-are-rebound-on-the-controls = Клавиши переназначаются на странице «Управление» в окне настроек (F10).
+# machine draft
+is-not-filled-out-properly = ...заполнено неправильно!!!
+# machine draft
+you-are-banned-from = Вам запрещена роль: { $a1 }.
+# machine draft
+days-left = Осталось дней: { $a1 }
+# machine draft
+h-as = { $a1 } ч за роль: { $a2 }
+# machine draft
+day-left = Осталось дней: { $a1 }
+# machine draft
+pda-theme = Тема КПК
+# machine draft
+pda-ringtone = Рингтон КПК
+# machine draft
+voice = Голос
+# machine draft
+select = Выбор: { $a1 }
+# machine draft
+feature-is-not-recognized = Параметр { $a1 } не распознан.
+# machine draft
+search-for-an-item = Поиск предмета...
+# machine draft
+search-results = Результаты поиска
+# machine draft
+no-contents-for-selected-tab = На выбранной вкладке пусто.
+# machine draft
+selected-items = Выбранные предметы
+# machine draft
+clear-all = Очистить всё
+# machine draft
+clears-all-selected-items-from-all-categ = Убирает ВСЕ выбранные предметы из всех категорий.
+# machine draft
+no-items-found = Предметы не найдены!
+# machine draft
+an-unknown-personality = неизвестная личность
+# machine draft
+you-have-no-personality = У вас нет личности.
+# machine draft
+you-are-at-the-maximum-number-of = У вас уже максимальное количество личностей.
+# machine draft
+youre-about-to-delete-forever-are-you = Вы собираетесь навсегда удалить { CASE($a1, "acc") }. Вы уверены, что хотите это сделать?
+# machine draft
+delete = Удалить

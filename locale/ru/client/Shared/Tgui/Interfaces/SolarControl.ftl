@@ -24,3 +24,7 @@ timed = По таймеру
 auto = Авто
 # machine draft
 azimuth = Азимут
+# machine draft
+of = { $a1 } из { $a2 } ({ $a3 }%)
+# machine draft
+auto-2 = { $a1 } ° (авто)

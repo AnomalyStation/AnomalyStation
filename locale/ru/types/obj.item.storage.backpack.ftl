@@ -684,3 +684,193 @@ obj-item-storage-backpack-virology = рюкзак вирусолога
     .ins = рюкзаком вирусолога
     .pre = рюкзаке вирусолога
     .gender = male
+# machine draft
+obj-item-storage-backpack--desc = Носится на спине, и в него складывают вещи.
+# machine draft
+obj-item-storage-backpack-bannerpack--desc = Рюкзак с кучей дополнительного места.  К нему прикреплён флаг с логотипом Nanotrasen, который не снять.
+# machine draft
+obj-item-storage-backpack-bannerpack-blue--desc = Рюкзак с кучей дополнительного места.  К нему прикреплён синий флаг, который не снять.
+# machine draft
+obj-item-storage-backpack-bannerpack-red--desc = Рюкзак с кучей дополнительного места.  К нему прикреплён красный флаг, который не снять.
+# machine draft
+obj-item-storage-backpack-botany--desc = Рюкзак из натуральных волокон.
+# machine draft
+obj-item-storage-backpack-captain--desc = Особый рюкзак, сделанный исключительно для офицеров Nanotrasen.
+# machine draft
+obj-item-storage-backpack-chemistry--desc = Рюкзак, специально созданный отталкивать пятна и опасные жидкости.
+# machine draft
+obj-item-storage-backpack-chief_medic--desc = Рюкзак, в котором как раз хватает карманов для снаряжения главного врача.
+# machine draft
+obj-item-storage-backpack-clown--desc = Рюкзак производства Honk! Co.
+# machine draft
+obj-item-storage-backpack-coroner--desc = Рюкзак, специально созданный для работы в окружении нежити.
+# machine draft
+obj-item-storage-backpack-cultpack--desc = Пригодится и для лишнего снаряжения, и чтобы гордо заявить о своём безумии.
+# machine draft
+obj-item-storage-backpack-duffelbag--desc = Большой вещмешок для дополнительных вещей.
+# machine draft
+obj-item-storage-backpack-duffelbag-captain--desc = Большая спортивная сумка для дополнительного капитанского добра.
+# machine draft
+obj-item-storage-backpack-duffelbag-chemistry--desc = Большой вещмешок для дополнительных химических веществ.
+# machine draft
+obj-item-storage-backpack-duffelbag-chief_medic--desc = Большая спортивная сумка, чтобы тянуть обязанности всего медотдела разом.
+# machine draft
+obj-item-storage-backpack-duffelbag-clown--desc = Большая спортивная сумка для кучи уморительных приколов!
+# machine draft
+obj-item-storage-backpack-duffelbag-cops--desc = Большая спортивная сумка для дополнительного полицейского снаряжения.
+# machine draft
+obj-item-storage-backpack-duffelbag-coroner--desc = Большой вещмешок, вмещающий сразу много органов.
+# machine draft
+obj-item-storage-backpack-duffelbag-cursed--desc = Проклятая клоунская сумка, жаждущая любой еды. Предупреждающая этикетка намекает, что еду внутри она съедает. Если эта еда окажется жутко испорченным месивом, тем, что повар отскрёб из микроволновки, или как-то отравленной, это может плохо сказаться на сумке...
+# machine draft
+obj-item-storage-backpack-duffelbag-drone--desc = Большая спортивная сумка для инструментов и шляп.
+# machine draft
+obj-item-storage-backpack-duffelbag-engineering--desc = Большой вещмешок для дополнительных инструментов и припасов.
+# machine draft
+obj-item-storage-backpack-duffelbag-explorer--desc = Большая спортивная сумка для дополнительных экзотических сокровищ.
+# machine draft
+obj-item-storage-backpack-duffelbag-genetics--desc = Большой вещмешок для дополнительных генетических мутаций.
+# machine draft
+obj-item-storage-backpack-duffelbag-hydroponics--desc = Большой вещмешок для дополнительных садовых инструментов.
+# machine draft
+obj-item-storage-backpack-duffelbag-med--desc = Большой вещмешок для дополнительных медикаментов.
+# machine draft
+obj-item-storage-backpack-duffelbag-mining_conscript--desc = Сумка со всем необходимым члену экипажа, чтобы поддерживать шахтёра в поле.
+# machine draft
+obj-item-storage-backpack-duffelbag-science--desc = Большой вещмешок для дополнительных научных компонентов.
+# machine draft
+obj-item-storage-backpack-duffelbag-sec--desc = Большой вещмешок для дополнительного снаряжения и боеприпасов охраны.
+# machine draft
+obj-item-storage-backpack-duffelbag-sec-surgery--desc = Большая спортивная сумка для дополнительных припасов — у этой есть вкладыш с местом для разных острых на вид инструментов.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie--desc = Большой вещмешок для дополнительного тактического снаряжения. Оснащён смазанной пластитановой молнией для максимально быстрого тактического застёгивания и лучше сбалансирован на спине, чем обычный вещмешок. Вмещает два громоздких предмета!
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-ammo--desc = Большая спортивная сумка для дополнительных боеприпасов и припасов.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-ammo-darkgygax--desc = Большая спортивная сумка, доверху набитая боеприпасами для картечного орудия экзокостюма. Подходит для стандартного снаряжения тёмного Гигакса.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-ammo-mauler--desc = Большая спортивная сумка, доверху набитая разными боеприпасами для экзокостюма. Подходит для стандартного снаряжения тёмного Гигакса.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-firestarter--desc = Большая спортивная сумка с ранцевым огнемётом из Новой России, элитным МОДсьютом, пистолетом «Стечкин АПС», мини-бомбой, патронами и другим снаряжением.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-hitman--desc = Большая спортивная сумка для дополнительных вещей. На спине логотип Nanotrasen.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-med--desc = Большой вещмешок для дополнительных тактических медикаментов.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-med-bioterrorbundle--desc = Большая спортивная сумка со смертоносными химикатами, ручным химическим распылителем, пенной гранатой «Биотеррор», штурмовой винтовкой Donksoft, коробкой противобунтовых дротиков, дротиковым пистолетом и коробкой шприцев.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-med-medicalbundle--desc = Большая спортивная сумка с медицинским оборудованием, ручным пулемётом Donksoft, огромной коробкой противобунтовых дротиков и модулем магнитных ботинок для МОДсьюта.
+# machine draft
+obj-item-storage-backpack-duffelbag-syndie-surgery--desc = Подозрительная на вид сумка для хирургических инструментов.
+# machine draft
+obj-item-storage-backpack-duffelbag-virology--desc = Большой вещмешок для дополнительных пробирок с вирусами.
+# machine draft
+obj-item-storage-backpack-ert--desc = Вместительный рюкзак с множеством карманов, какие носят командиры отрядов быстрого реагирования.
+# machine draft
+obj-item-storage-backpack-ert-clown--desc = Вместительный рюкзак с множеством карманов, какие носят клоуны отрядов быстрого реагирования.
+# machine draft
+obj-item-storage-backpack-ert-engineer--desc = Вместительный рюкзак с множеством карманов, какие носят инженеры отрядов быстрого реагирования.
+# machine draft
+obj-item-storage-backpack-ert-janitor--desc = Вместительный рюкзак с множеством карманов, какие носят уборщики отрядов быстрого реагирования.
+# machine draft
+obj-item-storage-backpack-ert-medical--desc = Вместительный рюкзак с множеством карманов, какие носят медики отрядов быстрого реагирования.
+# machine draft
+obj-item-storage-backpack-ert-security--desc = Вместительный рюкзак с множеством карманов, какие носят офицеры охраны отрядов быстрого реагирования.
+# machine draft
+obj-item-storage-backpack-explorer--desc = Робастный рюкзак, чтобы прятать добычу.
+# machine draft
+obj-item-storage-backpack-floortile--desc = Рюкзак, специально созданный для использования в напольной плитке...
+# machine draft
+obj-item-storage-backpack-genetics--desc = Сумка повышенной прочности на случай, если кто-нибудь рядом озвереет как халк.
+# machine draft
+obj-item-storage-backpack-henchmen--desc = Выдаётся приспешникам, которые это заслужили. Вас это, вероятно, не касается.
+# machine draft
+obj-item-storage-backpack-holding--desc = Рюкзак, открывающийся в локальный карман блюспейса.
+# machine draft
+obj-item-storage-backpack-industrial--desc = Крепкий рюкзак для тяжёлых станционных будней.
+# machine draft
+obj-item-storage-backpack-meat--desc = МЯСО МЯСО МЯСО МЯСО МЯСО МЯСО
+# machine draft
+obj-item-storage-backpack-medic--desc = Рюкзак, специально созданный для работы в стерильной среде.
+# machine draft
+obj-item-storage-backpack-messenger--desc = Модная сумка-мессенджер, известная также как курьерская. Стильная и удобная.
+# machine draft
+obj-item-storage-backpack-messenger-cap--desc = Эксклюзивная курьерская сумка для офицеров Nanotrasen из настоящей китовой кожи.
+# machine draft
+obj-item-storage-backpack-messenger-chem--desc = Стерильная курьерская сумка химических цветов — чтобы не опоздать на сделку в тёмном переулке.
+# machine draft
+obj-item-storage-backpack-messenger-chief_medic--desc = Узкая курьерская сумка, которую главные врачи ценят за то, что она не мешает работать — в отличие от их химиков.
+# machine draft
+obj-item-storage-backpack-messenger-clown--desc = Новейшая «технология» хранения от Honk Co. Кстати, как в такую плоскую штуку столько влезает? Владелец вам точно не расскажет.
+# machine draft
+obj-item-storage-backpack-messenger-coroner--desc = Курьерская сумка, чтобы бодрым шагом незаметно улизнуть с кладбища.
+# machine draft
+obj-item-storage-backpack-messenger-eng--desc = Крепкая курьерская сумка из особо обработанной огнестойкой кожи. И карманов в ней больше обычного.
+# machine draft
+obj-item-storage-backpack-messenger-explorer--desc = Робастная курьерская сумка для добычи и заодно на редкость милый аксессуар к вашей броне из костей дрейка.
+# machine draft
+obj-item-storage-backpack-messenger-gen--desc = Стерильная курьерская сумка генетических цветов, на редкость милый аксессуар для халков.
+# machine draft
+obj-item-storage-backpack-messenger-hyd--desc = Курьерская сумка из натуральных волокон, отличный способ успеть на сходку.
+# machine draft
+obj-item-storage-backpack-messenger-med--desc = Стерильная курьерская сумка, любимая медиками за удобство и изящный профиль.
+# machine draft
+obj-item-storage-backpack-messenger-science--desc = Пригодится, чтобы носить научные материалы и быстрее добираться до целей сканирования.
+# machine draft
+obj-item-storage-backpack-messenger-sec--desc = Робастная курьерская сумка для нужд службы безопасности.
+# machine draft
+obj-item-storage-backpack-messenger-vir--desc = Стерильная курьерская сумка вирусологических цветов, чтобы разворачивать биоугрозы в рекордные сроки.
+# machine draft
+obj-item-storage-backpack-mime = Парсель Парсо
+    .gen = Парселя Парсо
+    .dat = Парселю Парсо
+    .acc = Парселя Парсо
+    .ins = Парселем Парсо
+    .pre = Парселе Парсо
+    .gender = male
+# machine draft
+obj-item-storage-backpack-mime--desc = Безмолвный рюкзак для безмолвных работяг. Silence Co.
+# machine draft
+obj-item-storage-backpack-saddlepack--desc = Рюкзак, который можно навьючить на ездовое животное или носить на спине, меняя одно на другое на ходу. Весьма вместителен, зато вы чувствуете себя буквально вьючным мулом.
+# machine draft
+obj-item-storage-backpack-santabag--desc = Космический Санта разносит в нём подарки всем хорошим детям в космосе на Рождество! Ого, какой он большой!
+# machine draft
+obj-item-storage-backpack-satchel--desc = Модная на вид сумка через плечо.
+# machine draft
+obj-item-storage-backpack-satchel-bunnysatchel--desc = Полезно для глаз.
+# machine draft
+obj-item-storage-backpack-satchel-cap--desc = Эксклюзивная сумка для офицеров Nanotrasen.
+# machine draft
+obj-item-storage-backpack-satchel-chem--desc = Стерильная сумка химических цветов.
+# machine draft
+obj-item-storage-backpack-satchel-chief_medic--desc = Сумка, в которой карманов едва хватает для снаряжения главного врача.
+# machine draft
+obj-item-storage-backpack-satchel-coroner--desc = Сумка, чтобы носить то, что осталось от человеческих тел.
+# machine draft
+obj-item-storage-backpack-satchel-eng--desc = Крепкая сумка с дополнительными карманами.
+# machine draft
+obj-item-storage-backpack-satchel-explorer--desc = Робастная сумка, чтобы прятать добычу.
+# machine draft
+obj-item-storage-backpack-satchel-flat--desc = Очень плоская сумка, легко помещающаяся в тесные места. Сканеры контрабанды не видят её содержимое.
+# machine draft
+obj-item-storage-backpack-satchel-gen--desc = Стерильная сумка генетических цветов.
+# machine draft
+obj-item-storage-backpack-satchel-hyd--desc = Сумка из натуральных волокон.
+# machine draft
+obj-item-storage-backpack-satchel-leather--desc = Весьма роскошная сумка из превосходной кожи.
+# machine draft
+obj-item-storage-backpack-satchel-med--desc = Стерильная сумка, используемая в медицинских отделах.
+# machine draft
+obj-item-storage-backpack-satchel-science--desc = Пригодится, чтобы носить научные материалы.
+# machine draft
+obj-item-storage-backpack-satchel-sec--desc = Робастная сумка для нужд службы безопасности.
+# machine draft
+obj-item-storage-backpack-satchel-vir--desc = Стерильная сумка вирусологических цветов.
+# machine draft
+obj-item-storage-backpack-science--desc = Специально разработанный рюкзак. Огнестойкий и слегка пахнет плазмой.
+# machine draft
+obj-item-storage-backpack-security--desc = Очень робастный рюкзак.
+# machine draft
+obj-item-storage-backpack-snail--desc = Улитки носят её как броню и отсек для хранения.
+# machine draft
+obj-item-storage-backpack-virology--desc = Рюкзак из гипоаллергенных волокон, помогающий не допустить распространения болезней. Пахнет обезьяной.

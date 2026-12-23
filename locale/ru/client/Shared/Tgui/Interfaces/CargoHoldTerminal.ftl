@@ -12,3 +12,9 @@ online = В сети
 not-found = Не найдено
 # machine draft
 cargo-report = Грузовой отчёт
+# machine draft
+recalculate-value = Пересчитать стоимость
+# machine draft
+current-cargo-value = Текущая стоимость груза
+# machine draft
+credits = Кредитов: { $a1 }

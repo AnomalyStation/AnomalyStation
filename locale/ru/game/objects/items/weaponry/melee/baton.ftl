@@ -84,3 +84,7 @@ you-place-firmly-into = Вы крепко вставляете { CASE($a1, "acc"
 suddenly-appears-in-s-hand = { CAPITALIZE(CASE($a1, "nom")) } внезапно появляется в руке { CASE($a2, "gen") }!
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 suddenly-appears = { CAPITALIZE(CASE($a1, "nom")) } внезапно появляется!
+# machine draft
+is-putting-the-live-in-mouth-it = { CAPITALIZE(CASE($a1, "nom")) } засовывает в рот включённый предмет «{ $a2 }»! Похоже на попытку самоубийства!
+# machine draft
+you-cant-put-the-crystal-onto-the = Нельзя установить кристалл на оглушающий прут, пока в нём стоит батарея!

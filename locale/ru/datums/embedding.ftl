@@ -99,3 +99,9 @@ is-violently-torn-from-s = { CAPITALIZE(CASE($a1, "nom")) } яростно вы�
 is-violently-torn-from-your = { CAPITALIZE(CASE($a1, "nom")) } яростно вырван из вашего { CASE($a2, "gen") }!
 # machine draft
 is-sent-flying-towards-as-the-tears = { CAPITALIZE(CASE($a1, "nom")) } отлетает в сторону { CASE($a2, "gen") }, пока { CAPITALIZE(CASE($a3, "nom")) } вырывается из него!
+# machine draft
+you-are-launched-at-as-the-tears = Вас швыряет в сторону { CASE($a1, "gen") }: { CASE($a2, "nom") } вырывается из вашего тела и летит прямо в руку!
+# machine draft
+sticky = липкое
+# machine draft
+embeddable = можно вонзить

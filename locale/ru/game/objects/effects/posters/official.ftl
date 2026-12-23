@@ -16,3 +16,9 @@ it-is-recommended-that-all-individuals-i = Всем лицам, находивш
 for-more-information-please-check-with-t = Для получения дополнительной информации обратитесь на экстранет-сайт ТерраГов по аментию: www.terra.gov/health_and_safety/amenthium/ или к нашим внутренним документам по оценке рисков (документы №47582-b (паспорта безопасности плазмы) и №64210-№64225 (правила использования СИЗ при работе с плазмой), доступные через NanoDoc всем сотрудникам).
 # machine draft
 nanotrasen-always-looking-after-your-hea = Нанотрейзен: всегда заботится о вашем здоровье.
+# machine draft
+from-our-roots-in-trois-rivi-res = С самых истоков в Труа-Ривьер мы с 1965 года стараемся приносить вам лучший кофе, какой только можно купить.
+# machine draft
+so-stop-by-jims-today-have-a = Так что загляните сегодня к Джиму, возьмите чашку горячего кофе и пончик и живите, как квебекцы.
+# machine draft
+jim-nortons-qu-b-cois-coffee-toujours = Квебекский кофе Джима Нортона: Toujours Le Bienvenu.

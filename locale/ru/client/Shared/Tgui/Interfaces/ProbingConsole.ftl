@@ -18,3 +18,11 @@ conscious = В сознании
 experiments = Эксперименты
 # machine draft
 analyze = Анализ
+# machine draft
+machine-report = Отчёт машины
+# machine draft
+probe = Зондировать
+# machine draft
+dissect = Препарировать
+# machine draft
+no-subject = Нет объекта

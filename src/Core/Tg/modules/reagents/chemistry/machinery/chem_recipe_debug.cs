@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_recipe_debug;
 
 namespace Anomaly.Core.Tg;
 
@@ -137,9 +138,9 @@ public partial class obj_machinery_chem_recipe_debug : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!QDELETED(container))
-            Dm.append(dot, span_notice(Dm.text("A container of [] capacity is inside.", Dm.text("[]u", (container.reagents as datum_reagents).maximum_volume))));
+            Dm.append(dot, span_notice(I18n.T(Tx.a_container_of_capacity_is_inside, Dm.text("[]u", (container.reagents as datum_reagents).maximum_volume))));
         else
-            Dm.append(dot, span_notice("No container is present. A new will be created when ejecting."));
+            Dm.append(dot, span_notice(I18n.T(Tx.no_container_is_present_a_new_will)));
         return dot;
     }
 

@@ -96,3 +96,25 @@ obj-item-slimecross-stabilized = стабилизированный экстра
     .ins = стабилизированным экстрактом
     .pre = стабилизированном экстракте
     .gender = male
+# machine draft
+obj-item-slimecross--desc = Чрезвычайно мощный слаймовый экстракт, полученный скрещиванием.
+# machine draft
+obj-item-slimecross-burning--desc = Он бурлит от едва сдерживаемой энергии.
+# machine draft
+obj-item-slimecross-charged--desc = Он искрит электричеством.
+# machine draft
+obj-item-slimecross-chilling--desc = Холодный на ощупь, будто насквозь промёрз.
+# machine draft
+obj-item-slimecross-consuming--desc = Он жаждет... <i>ещё</i>.
+# machine draft
+obj-item-slimecross-industrial--desc = Крепкий гелеобразный экстракт, неравнодушный к плазме и промышленности.
+# machine draft
+obj-item-slimecross-prismatic--desc = Он постоянно мокрый от полупрозрачной цветной слизи.
+# machine draft
+obj-item-slimecross-prismatic-grey--desc = Он постоянно мокрый от прозрачного химиката с резким запахом.
+# machine draft
+obj-item-slimecross-recurring--desc = Крошечное светящееся ядро в нескольких слоях слизи.
+# machine draft
+obj-item-slimecross-reproductive--desc = Он пульсирует странным голодом.
+# machine draft
+obj-item-slimecross-stabilized--desc = Кажется инертным, но всё, чего он касается, мягко светится...

@@ -69,3 +69,13 @@ emergency-teleport-triggered = аварийная телепортация ср�
 you-teleport-into-tries-to-save-you = Вы телепортируетесь в { CASE($a1, "acc") }, { CAPITALIZE(CASE($a2, "nom")) } пытается вас спасти, но...
 # machine draft
 you-teleport-into = Вы телепортируетесь в { CASE($a1, "acc") }.
+# machine draft
+vibrates-but-no-portal-seems-to-appear = { CAPITALIZE(CASE($a1, "nom")) } вибрирует, но портал, похоже, не появляется. Возможно, стоит попробовать что-то другое.
+# machine draft
+the-bluespace-interface-on-your-bag-of = Блюспейс-интерфейс вашей бездонной сумки мешает телепортации!
+# machine draft
+teleports-into-you-knocking-you-to-the = { CAPITALIZE(CASE($a1, "nom")) } телепортируется прямо в вас, сбивая вас с ног блюспейс-волной!
+# machine draft
+blood-visibly-spurts-out-of-as-fails = Из { CASE($a1, "gen") } заметно брызжет кровь: { CASE($a2, "nom") } не может как следует телепортировать тело!
+# machine draft
+blood-visibly-spurts-out-of-you-as = Из вас заметно брызжет кровь: { CASE($a1, "nom") } не может как следует телепортировать ваше тело!

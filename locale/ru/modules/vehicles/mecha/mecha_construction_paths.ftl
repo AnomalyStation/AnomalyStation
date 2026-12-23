@@ -188,3 +188,35 @@ the-external-armor-is-welded-and-the = Внешняя броня приваре�
 inserted = вставлено { $a1 }
 # machine draft
 cut-off-external-armor = внешняя броня срезана
+# machine draft
+the-hydraulic-systems-are-connected-and = Гидравлические системы подключены, и их можно активировать <b>отвёрткой</b>.
+# machine draft
+the-wiring-is-adjusted-and-the-central = Проводка отрегулирована, и открылся слот <b>модуля центрального управления</b>.
+# machine draft
+central-control-module-is-installed-and = Модуль центрального управления установлен, и его можно <b>прикрутить</b> на место.
+# machine draft
+peripheral-control-module-is-installed-a = Модуль управления периферией установлен, и его можно <b>прикрутить</b> на место.
+# machine draft
+weapon-control-module-is-installed-and-c = Модуль управления вооружением установлен, и его можно <b>прикрутить</b> на место.
+# machine draft
+weapon-control-module-is-secured-and-the = Модуль управления вооружением закреплён, и можно добавить <b>сканирующий модуль</b>.
+# machine draft
+peripherals-control-module-is-secured-an-2 = Модуль управления периферией закреплён, и можно добавить <b>сканирующий модуль</b>.
+# machine draft
+the-power-cell-is-secured-sheets-of = Батарея закреплена, { $a1 } { $a1 ->
+        [one] лист
+        [few] листа
+       *[many] листов
+    } { CASE($a2, "gen") } можно использовать как внутреннюю обшивку.
+# machine draft
+inner-plating-is-welded-sheets-of-can = Внутренняя обшивка приварена, { $a1 } { $a1 ->
+        [one] лист
+        [few] листа
+       *[many] листов
+    } { CASE($a2, "gen") } можно использовать как внешнюю броню.
+# machine draft
+plating-is-welded-and-10-rods-can = Обшивка приварена, и 10 <b>стержней</b> можно использовать для установки кабины.
+# machine draft
+the-bluespace-crystal-is-installed-and-c = Блюспейс-кристалл установлен, и его можно <b>подключить проводами</b> к системам меха.
+# machine draft
+the-bluespace-crystal-is-engaged-and-the = Блюспейс-кристалл задействован, и можно добавить <b>батарею</b>.

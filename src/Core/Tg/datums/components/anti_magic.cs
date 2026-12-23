@@ -104,16 +104,16 @@ public partial class datum_component_anti_magic : datum_component
     {
         if (Dm.eq(antimagic_flags, ALL_MAGIC_RESISTANCE))
         {
-            examine_list["magic-proof"] = I18n.T(Tx.it_is_thoroughly_shielded_against_all_kn);
+            examine_list[I18n.T(Tx.magic_proof)] = I18n.T(Tx.it_is_thoroughly_shielded_against_all_kn);
             return;
         }
 
         if (Dm.truthy(Dm.bitand(antimagic_flags, MAGIC_RESISTANCE)))
-            examine_list["warded"] = I18n.T(Tx.it_possesses_a_general_resistance_to_reg);
+            examine_list[I18n.T(Tx.warded)] = I18n.T(Tx.it_possesses_a_general_resistance_to_reg);
         if (Dm.truthy(Dm.bitand(antimagic_flags, MAGIC_RESISTANCE_MIND)))
-            examine_list["telepathy-proof"] = I18n.T(Tx.it_appears_to_be_insulated_against_telep);
+            examine_list[I18n.T(Tx.telepathy_proof)] = I18n.T(Tx.it_appears_to_be_insulated_against_telep);
         if (Dm.truthy(Dm.bitand(antimagic_flags, MAGIC_RESISTANCE_HOLY)))
-            examine_list["blessed"] = I18n.T(Tx.it_is_protected_by_a_divine_shield);
+            examine_list[I18n.T(Tx.blessed)] = I18n.T(Tx.it_is_protected_by_a_divine_shield);
     }
 
     // tg: code/datums/components/anti_magic.dm:112

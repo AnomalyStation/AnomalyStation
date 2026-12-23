@@ -96,3 +96,13 @@ you-feel-significantly-more-mundane = Вы чувствуете себя зна�
 your-pop-as-they-protect-your-mind = Ваши { CAPITALIZE(CASE($a1, "nom")) } лопаются, защищая ваш разум от психических явлений!
 # machine draft
 your-suddenly-burst-apart = Ваш { $a1 } вдруг разлетается на части!
+# machine draft
+puts-against-their-lips-but-s-psychic = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к губам, но психический отпечаток { CASE($a3, "gen") } всасывает { GENDER($a1) ->
+        [female] её
+        [plural] их
+       *[other] его
+    } внутрь!
+# machine draft
+puts-against-their-lips-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к губам! Похоже, сейчас прозвучат какие-то слова!
+# machine draft
+you-start-pulling-and-twisting-trying-to = Вы начинаете тянуть и выкручивать { CASE($a1, "acc") }, пытаясь разделить пополам...

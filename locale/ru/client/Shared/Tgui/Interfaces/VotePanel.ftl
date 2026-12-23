@@ -28,3 +28,14 @@ no-current-vote = Нет текущего голосования
 end-now = Завершить сейчас
 # machine draft
 cancel = Отмена
+# machine draft
+vote-2 = Голосование: { $a1 }
+# machine draft
+votes = { $a1 ->
+        [one] { $a1 } голос
+        [few] { $a1 } голоса
+        [many] { $a1 } голосов
+       *[other] { $a1 } голоса
+    }
+# machine draft
+time-remaining-s = Осталось времени: { $a1 } с

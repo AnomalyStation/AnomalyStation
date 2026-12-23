@@ -36,3 +36,5 @@ cycling-to-exterior-airlock = Переключение на внешний шл�
 exterior-airlock-open = Внешний шлюз открыт
 # machine draft
 unknown = Неизвестно
+# machine draft
+kpa = { $a1 } кПа{" "}

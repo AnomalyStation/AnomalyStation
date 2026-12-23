@@ -26,3 +26,5 @@ message = Сообщение
 recharging = Перезарядка...
 # machine draft
 emp-burst = ЭМИ-импульс
+# machine draft
+kpa = { $a1 } кПа

@@ -90,3 +90,7 @@ finishes-the-airlock = { CAPITALIZE(CASE($a1, "nom")) } заканчивает �
 you-start-finishing-the-airlock = Вы начинаете достраивать шлюз...
 # machine draft
 you-finish-the-airlock = Вы заканчиваете сборку шлюза.
+# machine draft
+the-maintenance-panel-is-wired-but-the = Техническая панель <b>с проводкой</b>, но слот для платы <i>пуст</i>.
+# machine draft
+there-is-a-small-paper-placard-on = На сборке есть небольшая <i>бумажная</i> табличка, на ней написано '{ $a1 }'.

@@ -2718,3 +2718,11 @@ obj-item-circuitboard-mecha-savannah_ivanov-targeting = модуль управ�
     .ins = модулем управления оружием и наводкой экзокостюма "Иванов"
     .pre = модуле управления оружием и наводкой экзокостюма "Иванов"
     .gender = male
+# machine draft
+obj-item-circuitboard-computer-slot_machine--desc = Тему можно сменить отвёрткой.
+# machine draft
+obj-item-circuitboard-machine-chem_master--desc = Переключатель «выбор режима» можно повернуть отвёрткой.
+# machine draft
+obj-item-circuitboard-machine-tesla_coil--desc = Не позволяет метать молнии из рук.
+# machine draft
+obj-item-circuitboard-machine-vendor--desc = Переключатель «выбор бренда» можно повернуть отвёрткой.

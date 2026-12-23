@@ -78,3 +78,13 @@ funding-bonus = Бонус финансирования
 accepted-experiments = Принятые эксперименты
 # machine draft
 technology-sharing = Обмен технологиями
+# machine draft
+optimal-amount-tier = Оптимальное количество ({ $a1 }) - уровень { $a2 }
+# machine draft
+unknown-technology = Неизвестная технология
+# machine draft
+purchase = Купить
+# machine draft
+discount = Скидка: { $a1 }
+# machine draft
+relations = Отношения: { $a1 }

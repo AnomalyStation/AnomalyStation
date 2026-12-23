@@ -152,3 +152,11 @@ special-effect-on-consumption = Особый эффект при употреб�
 make = Создать
 # machine draft
 repeat-this-craft-until-you-run-out = Повторять это создание, пока не кончатся ингредиенты.
+# machine draft
+search-in = Поиск: { $a1 }{ $a2 }
+# machine draft
+load-more = Загрузить ещё { $a1 }...
+# machine draft
+tools-2 = Инструменты: { $a1 }
+# machine draft
+complexity = Сложность: { $a1 }

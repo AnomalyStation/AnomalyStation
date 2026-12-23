@@ -51,3 +51,5 @@ moderate = Умеренная
 severe = <b>Тяжелая</b>
 # BandaStation: code/datums/wounds/_wounds.dm
 critical = <b>Критическая</b>
+# machine draft
+type-severity-description-recommended-tr = Тип: { $a1 }<br>Тяжесть: { $a2 }<br>Описание: { $a3 }<br>Рекомендуемое лечение: { $a4 }

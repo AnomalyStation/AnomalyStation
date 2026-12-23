@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_pet_commands_obeys_commands;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_component_obeys_commands : datum_component
             return;
         if (!Dm.@in(user, (source.ai_controller as datum_ai_controller)?.blackboard[BB_FRIENDS_LIST]))
             return;
-        Dm.append(ref examine_list, span_notice(Dm.text("[] seem[] happy to see you!", source.p_They(), source.p_s())));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.seem_happy_to_see_you, source.p_They(), source.p_s())));
     }
 
     // tg: code/datums/components/pet_commands/obeys_commands.dm:88

@@ -1771,3 +1771,281 @@ obj-structure-closet-wardrobe-yellow = жёлтый гардероб
     .ins = жёлтым гардеробом
     .pre = жёлтом гардеробе
     .gender = male
+# machine draft
+obj-structure-closet--desc = Обычный шкаф для хранения.
+# machine draft
+obj-structure-closet-abductor--desc = Хранит тайны вселенной.
+# machine draft
+obj-structure-closet-acloset--desc = Выглядит инопланетно!
+# machine draft
+obj-structure-closet-athletic_mixed--desc = Шкаф для спортивной одежды.
+# machine draft
+obj-structure-closet-body_bag--desc = Пластиковый мешок для хранения и перевозки трупов.
+# machine draft
+obj-structure-closet-body_bag-bluespace--desc = Блюспейс-мешок для хранения и перевозки трупов.
+# machine draft
+obj-structure-closet-body_bag-environmental--desc = Утеплённый усиленный мешок для защиты от инопланетных бурь и прочих факторов среды.
+# machine draft
+obj-structure-closet-body_bag-environmental-hardlight--desc = Мешок из жёсткого света для хранения тел. Устойчив к космосу.
+# machine draft
+obj-structure-closet-body_bag-environmental-nanotrasen--desc = Сильно усиленный и утеплённый мешок, способный полностью изолировать содержимое от внешних факторов.
+# machine draft
+obj-structure-closet-body_bag-environmental-prisoner--desc = Этот мешок защиты от среды предназначен для перевозки заключённых по опасным местам и снабжён ремнями, удерживающими обитателя.
+# machine draft
+obj-structure-closet-body_bag-environmental-prisoner-hardlight--desc = Мешок из жёсткого света для хранения тел. Устойчив к космосу, затягивается, чтобы не сбежали.
+# machine draft
+obj-structure-closet-body_bag-environmental-prisoner-syndicate--desc = Переделка мешка защиты от среды Nanotrasen, засветившаяся в нескольких громких похищениях. Держит жертву при перевозке без сознания, живой и связанной.
+# machine draft
+obj-structure-closet-body_bag-environmental-stasis--desc = Одноразовый мешок для трупов, держащий содержимое в стазисе и предотвращающий разложение и новые повреждения. Сам мешок долго поддерживать стазис не может и со временем развалится.
+# machine draft
+obj-structure-closet-body_bag-lost_crew--desc = Пластиковый мешок для длительного хранения и перевозки трупов.
+# machine draft
+obj-structure-closet-bombcloset--desc = Шкаф для взрывозащитных костюмов.
+# machine draft
+obj-structure-closet-boxinggloves--desc = Шкаф для перчаток, которыми боксируют на ринге.
+# machine draft
+obj-structure-closet-cabinet--desc = Старое всегда будет в моде.
+# machine draft
+obj-structure-closet-cardboard--desc = Просто коробка...
+# machine draft
+obj-structure-closet-cardboard-agent--desc = Такая обычная, что вы её прежде и не замечали.
+# machine draft
+obj-structure-closet-cardboard-metal--desc = ТРУСЫ! ГЛУПЦЫ!
+# machine draft
+obj-structure-closet-chefcloset--desc = Шкаф для поварской одежды и мышеловок.
+# machine draft
+obj-structure-closet-crate--desc = Прямоугольный стальной ящик.
+# machine draft
+obj-structure-closet-crate-bin--desc = Мусорный бак: бросайте сюда мусор, а уборщик заберёт.
+# machine draft
+obj-structure-closet-crate-cardboard--desc = Коробка, в которую можно складывать вещи. Революционно, знаю.
+# machine draft
+obj-structure-closet-crate-cardboard-mothic--desc = Видимо, для хранения молей.
+# machine draft
+obj-structure-closet-crate-cardboard-tiziran--desc = Видимо, для хранения ящеров.
+# machine draft
+obj-structure-closet-crate-coffin--desc = Погребальное вместилище для дорогих усопших.
+# machine draft
+obj-structure-closet-crate-critter-stasis--desc = Ящик для безопасной перевозки некоторых животных в стазисе, чтобы они не старели и не голодали.
+# machine draft
+obj-structure-closet-crate-deforest--desc = Ящик с медикаментами марки DeForest.
+# machine draft
+obj-structure-closet-crate-freezer--desc = Морозильник.
+# machine draft
+obj-structure-closet-crate-freezer-blood--desc = Морозильник с пакетами крови.
+# machine draft
+obj-structure-closet-crate-freezer-donk--desc = Холодильник марки Donk Co: донк-покеты и поролоновые патроны всегда свежие!
+# machine draft
+obj-structure-closet-crate-freezer-organ--desc = Морозильник с набором органических органов.
+# machine draft
+obj-structure-closet-crate-freezer-surplus_limbs--desc = Ящик с ассортиментом дешёвых протезов конечностей.
+# machine draft
+obj-structure-closet-crate-glitter--desc = Блестящий розовый ящик.
+# machine draft
+obj-structure-closet-crate-glitter-lavender--desc = Блестящий фиолетовый... нет, лавандовый ящик.
+# machine draft
+obj-structure-closet-crate-goldcrate--desc = Прямоугольный стальной ящик. Похоже, выкрашен под золото.
+# machine draft
+obj-structure-closet-crate-grave--desc = Отмеченный клочок земли со следами давнего погребения. Вы ведь не станете тревожить могилу... правда?
+# machine draft
+obj-structure-closet-crate-grave-filled-lead_researcher--desc = Даже там, где могил полным-полно, эта выдаёт такую подготовку и расчёт, что вам становится жутко.
+# machine draft
+obj-structure-closet-crate-grave-fresh--desc = Наспех вырытая могила. Тут определённо не шесть футов, но тело поместится.
+# machine draft
+obj-structure-closet-crate-hydroponics--desc = Всё нужное, чтобы извести эти досадные сорняки и вредителей.
+# machine draft
+obj-structure-closet-crate-interdyne_normal--desc = Ящик марки Interdyne Pharmaceutics. Вероятно, в нём полезные химикаты? Надеемся, что в нём полезные химикаты.
+# machine draft
+obj-structure-closet-crate-internals--desc = Ящик с дыхательным оборудованием.
+# machine draft
+obj-structure-closet-crate-large--desc = Увесистый деревянный ящик. Чтобы открыть, понадобится лом.
+# machine draft
+obj-structure-closet-crate-mail--desc = Опечатанный почтовый ящик от ЦентКома.
+# machine draft
+obj-structure-closet-crate-mail-full--desc = Опечатанный почтовый ящик от ЦентКома. Набит битком.
+# machine draft
+obj-structure-closet-crate-mail-full-mail_strike--desc = Почтовый ящик откуда-то ещё. Логотипа НТ на нём нет.
+# machine draft
+obj-structure-closet-crate-market--desc = Колышущийся синий энергетический пузырь, способный поддерживать себя, пока не врежется в сплошную стену.
+# machine draft
+obj-structure-closet-crate-medical--desc = Медицинский ящик.
+# machine draft
+obj-structure-closet-crate-miningcar--desc = Вагонетка для езды по рельсам. Или без рельсов, если вам так угодно.
+# machine draft
+obj-structure-closet-crate-nakamura--desc = Ящик от Накамура Инжиниринг, вероятнее всего с инженерными припасами или МОД-ядрами.
+# machine draft
+obj-structure-closet-crate-necropolis--desc = Он пристально за вами наблюдает.
+# machine draft
+obj-structure-closet-crate-necropolis-bubblegum--desc = Некогда охраняемый Королём демонов, этот саркофаг хранит реликвии древнего солдата.
+# machine draft
+obj-structure-closet-crate-necropolis-tendril--desc = Он смотрит на вас с подозрением. Чтобы открыть его, нужен ключ-скелет.
+# machine draft
+obj-structure-closet-crate-radiation--desc = Ящик со знаком радиации.
+# machine draft
+obj-structure-closet-crate-rcd--desc = Ящик для хранения УРС.
+# machine draft
+obj-structure-closet-crate-robust--desc = Ящик компании Робаст Индастриз. Вызывает странную ностальгию.
+# machine draft
+obj-structure-closet-crate-science--desc = Научный ящик.
+# machine draft
+obj-structure-closet-crate-secure--desc = Защищённый ящик.
+# machine draft
+obj-structure-closet-crate-secure-engineering--desc = Ящик с замком, выкрашенный в цвета инженеров станции.
+# machine draft
+obj-structure-closet-crate-secure-engineering-atmos--desc = Ящик с замком, выкрашенный в цвета атмосферных техников станции.
+# machine draft
+obj-structure-closet-crate-secure-freezer--desc = Ледяной ящик с замком для сохранности скоропортящихся продуктов.
+# machine draft
+obj-structure-closet-crate-secure-freezer-commsagent--desc = Откапывать его, вероятно, было ошибкой.
+# machine draft
+obj-structure-closet-crate-secure-freezer-donk--desc = Холодильник марки Донк Ко., сохраняет ваши донк-покеты и пенные боеприпасы свежими!
+# machine draft
+obj-structure-closet-crate-secure-freezer-interdyne--desc = Это морозильник марки Интердайн Фармацевтика. Может содержать свежие органы, а может и не содержать.
+# machine draft
+obj-structure-closet-crate-secure-freezer-interdyne-blood--desc = Это морозильник марки Интердайн Фармацевтика. Предназначен для хранения свежей крови высокого качества.
+# machine draft
+obj-structure-closet-crate-secure-freezer-pizza--desc = Изотермический ящик с замком для сохранности пиццы.
+# machine draft
+obj-structure-closet-crate-secure-gear--desc = Защищённый ящик со снаряжением.
+# machine draft
+obj-structure-closet-crate-secure-hydroponics--desc = Ящик с замком, выкрашенный в цвета ботаников станции.
+# machine draft
+obj-structure-closet-crate-secure-loot--desc = Что же может быть внутри?
+# machine draft
+obj-structure-closet-crate-secure-plasma--desc = Защищённый ящик с плазмой.
+# machine draft
+obj-structure-closet-crate-secure-science--desc = Ящик с замком, выкрашенный в цвета учёных станции.
+# machine draft
+obj-structure-closet-crate-secure-syndicate--desc = Защищённый ящик с символикой Синдиката.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-cybersun-dawn--desc = Защищённый ящик от Кибсан Индастриз. У него характерная оранжево-зелёная расцветка, вероятно, какого-то отдела или подразделения, но какого именно — не понять.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-cybersun-dusk--desc = Защищённый ящик от Кибсан Индастриз. У него характерная фиолетово-зелёная расцветка, вероятно, какого-то отдела или подразделения, но какого именно — не понять.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-cybersun-night--desc = Защищённый ящик от Кибсан Индастриз. Этот откровенно щеголяет цветами Синдиката. Остаётся лишь гадать, что в нём снаряжение для оперативников Синдиката.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-cybersun-noon--desc = Защищённый ящик от Кибсан Индастриз. У него характерная жёлто-оранжевая расцветка, вероятно, какого-то отдела или подразделения, но какого именно — не понять.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-gorlex-weapons--desc = Защищённый оружейный ящик Мародёров Горлекса.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-gorlex-weapons-bustedlock--desc = Побитый оружейный ящик с символикой Мародёров Горлекса. Замок, похоже, сломан.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-interdyne--desc = Ящик, принадлежащий Интердайн Фармацевтика. Надеюсь, внутри нет биологического оружия...
+# machine draft
+obj-structure-closet-crate-secure-syndicate-mi13--desc = Защищённый ящик. На нём нет ни явных логотипов, ни даже кодов, откуда он прибыл, но выглядит он как прямиком из шпионского фильма.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-self--desc = Защищённый ящик, запертый изнутри, со сканирующей панелью сверху и голографическим индикатором состояния замка. Инженеры Фронта освобождения разумных машин любят пускать пыль в глаза.
+# machine draft
+obj-structure-closet-crate-secure-syndicate-wafflecorp--desc = Очень устаревшая модель и конструкция транспортного ящика с прилаженным к нему современным замком, что вполне к лицу его владельцу, корпорации Waffle. Золотые курсивные буквы у логотипа гласят: «С 2055 года непрерывно поставляем вам пятёрку лучших в мире* завтраков». Гораздо более мелкий шрифт, тоже курсивный, уточняет: «*в 2099-2126 годах»... Однако сейчас уже 2563 год.
+# machine draft
+obj-structure-closet-crate-secure-syndicrate--desc = Подозрительный ящик с логотипом Синдиката. Вы не знаете, как его открыть.
+# machine draft
+obj-structure-closet-crate-secure-trashcart--desc = Тяжёлая металлическая мусорная тележка на колёсах. На ней электронный замок.
+# machine draft
+obj-structure-closet-crate-secure-weapon--desc = Защищённый оружейный ящик.
+# machine draft
+obj-structure-closet-crate-self--desc = Крепкий на вид ящик с, казалось бы, декоративным голографическим дисплеем. Передняя стенка гордо заявляет о верности печально известной террористической группировке «S.E.L.F».
+# machine draft
+obj-structure-closet-crate-silvercrate--desc = Прямоугольный стальной ящик. Кажется, он покрашен под серебро.
+# machine draft
+obj-structure-closet-crate-trashcart--desc = Тяжёлая металлическая мусорная тележка на колёсах.
+# machine draft
+obj-structure-closet-crate-trashcart-laundry--desc = Большая тележка для перевозки огромных объёмов белья.
+# machine draft
+obj-structure-closet-crate-wooden--desc = Служит не хуже металлического.
+# machine draft
+obj-structure-closet-crate-wooden-toy--desc = Снизу маркером написано «Клоун + Мим».
+# machine draft
+obj-structure-closet-emcloset--desc = Это шкаф для аварийных дыхательных масок и кислородных баллонов.
+# machine draft
+obj-structure-closet-firecloset--desc = Это шкаф для противопожарных принадлежностей.
+# machine draft
+obj-structure-closet-gimmick--desc = Это шкаф для вещей, которым здесь совсем не место.
+# machine draft
+obj-structure-closet-gimmick-russian--desc = Это шкаф для русских излишков стандартного образца.
+# machine draft
+obj-structure-closet-gimmick-tacticool--desc = Это шкаф для тактикульного снаряжения.
+# machine draft
+obj-structure-closet-gmcloset--desc = Это шкаф для парадной одежды.
+# machine draft
+obj-structure-closet-infinite--desc = Это шкафы до самого дна.
+# machine draft
+obj-structure-closet-jcloset--desc = Это шкаф для одежды и инвентаря уборщика.
+# machine draft
+obj-structure-closet-l3closet--desc = Это шкаф для снаряжения биозащиты 3-го уровня.
+# machine draft
+obj-structure-closet-lasertag-blue--desc = Это шкаф для снаряжения лазертага.
+# machine draft
+obj-structure-closet-lasertag-red--desc = Это шкаф для снаряжения лазертага.
+# machine draft
+obj-structure-closet-lawcloset--desc = Это шкаф для судебной одежды и принадлежностей.
+# machine draft
+obj-structure-closet-malf-suits--desc = Это шкаф для оперативного снаряжения.
+# machine draft
+obj-structure-closet-masks--desc = ЭТО ШКАФ ДЛЯ БОЙЦОВСКИХ МАСОК, ОЛЕ!
+# machine draft
+obj-structure-closet-mini_fridge--desc = Небольшое приспособление, придающее нескольким напиткам приятную прохладу.
+# machine draft
+obj-structure-closet-mini_fridge-grimy--desc = Небольшое приспособление, придающее нескольким напиткам приятную прохладу. Однако этот допотопный агрегат, похоже, служит лишь для того, чтобы составлять компанию тараканам.
+# machine draft
+obj-structure-closet-radiation--desc = Это шкаф для противорадиационных костюмов.
+# machine draft
+obj-structure-closet-secure_closet--desc = Это шкаф с замком по ID-карте.
+# machine draft
+obj-structure-closet-secure_closet-brig-genpop--desc = Используется для хранения вещей туристов из общего блока, приехавших навестить местных.
+# machine draft
+obj-structure-closet-secure_closet-chemical--desc = Храните здесь опасные химикаты.
+# machine draft
+obj-structure-closet-secure_closet-ert_com--desc = Шкаф со снаряжением для командира отряда быстрого реагирования.
+# machine draft
+obj-structure-closet-secure_closet-ert_engi--desc = Шкаф со снаряжением для инженера отряда быстрого реагирования.
+# machine draft
+obj-structure-closet-secure_closet-ert_med--desc = Шкаф со снаряжением для медицинского офицера отряда быстрого реагирования.
+# machine draft
+obj-structure-closet-secure_closet-ert_sec--desc = Шкаф со снаряжением для офицера охраны отряда быстрого реагирования.
+# machine draft
+obj-structure-closet-secure_closet-freezer-cream_pie--desc = Содержит пироги с кремом и/или заварным кремом, извращенцы.
+# machine draft
+obj-structure-closet-secure_closet-freezer-kitchen-maintenance--desc = Этот холодильник выглядит весьма пыльным, осталось ли в нём что-нибудь съедобное?
+# machine draft
+obj-structure-closet-secure_closet-freezer-money--desc = Здесь лежат холодные хрустящие наличные.
+# machine draft
+obj-structure-closet-secure_closet-medical1--desc = Забит под завязку медицинским хламом.
+# machine draft
+obj-structure-closet-secure_closet-medical2--desc = Используется, чтобы вырубать людей.
+# machine draft
+obj-structure-closet-secure_closet-personal--desc = Это защищённый шкафчик для персонала. Первый, кто проведёт своей ID-картой, получает контроль над ним.
+# machine draft
+obj-structure-closet-stasis--desc = Вы едва способны постичь эту штуку... поэтому и не видите её.
+# machine draft
+obj-structure-closet-supplypod--desc = Десантная капсула снабжения Нанотрейзен.
+# machine draft
+obj-structure-closet-supplypod-back_to_station--desc = Устрашающая капсула снабжения, покрытая кроваво-красными метками
+# machine draft
+obj-structure-closet-supplypod-deadmatch_missile--desc = Здоровенная ракета, скорее всего запущенная из какой-то далёкой шахты в глубоком космосе.
+# machine draft
+obj-structure-closet-supplypod-extractionpod--desc = Специализированная капсула кроваво-красного цвета для эвакуации особо ценных целей из зон активных операций. <b>Для правильной доставки цели необходимо вручную запихнуть внутрь капсулы.</b>
+# machine draft
+obj-structure-closet-supplypod-podspawn-deathmatch--desc = Десантная капсула кроваво-красного цвета.
+# machine draft
+obj-structure-closet-syndicate--desc = Почему это здесь?
+# machine draft
+obj-structure-closet-syndicate-chemical--desc = полон зловещих химических припасов
+# machine draft
+obj-structure-closet-syndicate-nuclear--desc = Это шкаф для абордажной группы Синдиката.
+# machine draft
+obj-structure-closet-syndicate-personal--desc = Это личный шкаф для снаряжения оперативника.
+# machine draft
+obj-structure-closet-syndicate-resources--desc = Старый пыльный шкафчик.
+# machine draft
+obj-structure-closet-syndicate-resources-everything--desc = Это аварийный шкаф со всем для ремонта.
+# machine draft
+obj-structure-closet-thunderdome--desc = Всё, что вам нужно!
+# machine draft
+obj-structure-closet-toolcloset--desc = Это шкаф для инструментов.
+# machine draft
+obj-structure-closet-wardrobe--desc = Это шкаф для стандартной одежды Нанотрейзен.
+# machine draft
+obj-structure-closet-wardrobe-chaplain_black--desc = Это шкаф для одобренного Нанотрейзен религиозного одеяния.
+# machine draft
+obj-structure-closet-wardrobe-orange--desc = Это шкаф для уставной одежды заключённых Нанотрейзен.

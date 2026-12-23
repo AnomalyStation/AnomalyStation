@@ -70,3 +70,5 @@ create-area = Создать область
 memories = Воспоминания
 # machine draft
 crafting = Крафт
+# machine draft
+action = Действие { $a1 } · { $a2 }

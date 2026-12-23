@@ -35,3 +35,5 @@ squeezes-to-make-it-beat-again = { CAPITALIZE(CASE($a1, "nom")) } сжимает
 you-squeeze-to-make-it-beat-again = Вы сжимаете { CASE($a1, "acc") }, чтобы оно снова билось!
 # machine draft
 you-feel-yourself-dying-but-you-refuse = Вы чувствуете, что умираете, но отказываетесь сдаваться!
+# machine draft
+apply-defibrillation-immediately-similar = Немедленно проведите дефибрилляцию. В экстренных случаях может подойти похожий разряд тока.

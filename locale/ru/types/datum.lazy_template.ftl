@@ -330,3 +330,59 @@ datum-lazy_template-virtual_domain-wendigo--desc = Легенды гласят �
 datum-lazy_template-virtual_domain-xeno_nest = Заражение ксеноморфами
 # BandaStation: code/modules/bitrunning/virtual_domain/domains/xeno_nest.dm
 datum-lazy_template-virtual_domain-xeno_nest--desc = Сканеры нашего корабля обнаружили формы жизни неизвестного происхождения. Дружественные попытки связаться с ними не увенчались успехом.
+# machine draft
+datum-lazy_template-deathmatch-deep_space--desc = Грузовая станция в глубоком космосе подверглась нападению абордажной группы Синдиката.
+# machine draft
+datum-lazy_template-deathmatch-backalley--desc = Эти улицы не для таких, как вы.
+# machine draft
+datum-lazy_template-deathmatch-finaldestination--desc = 1v1v1v1, по одной жизни, Final Destination.
+# machine draft
+datum-lazy_template-deathmatch-instagib--desc = КАЖДОМУ ПО ВИНТОВКЕ МГНОВЕННОГО УБИЙСТВА!
+# machine draft
+datum-lazy_template-deathmatch-lattice_battles--desc = Надоели вечные кулачные бои? Просто перережьте мостки под ногами!
+# machine draft
+datum-lazy_template-deathmatch-maintenance--desc = Тёмные технические туннели, таблетки на полу, самодельное оружие и кровавое месиво. Добро пожаловать в утопию ассистентов.
+# machine draft
+datum-lazy_template-deathmatch-meatower--desc = На этой кухне может быть только один повар
+# machine draft
+datum-lazy_template-deathmatch-mech_madness--desc = Ненавидите мехов? Да? А нам всё равно! Идите драться друг с другом!
+# machine draft
+datum-lazy_template-deathmatch-osha_violator--desc = Что за инженерный отдел без переусложнённого двигателя с разбросанными повсюду конвейерами, эмиттерами и генераторами щита? Правильно, не инженерный отдел.
+# machine draft
+datum-lazy_template-deathmatch-ragecage--desc = Веселье для всей семьи - классическая клетка ярости.
+# machine draft
+datum-lazy_template-deathmatch-raginmages--desc = Приветствуем! Мы волшебники из Федерации волшебников!
+# machine draft
+datum-lazy_template-deathmatch-ragnarok--desc = Культисты, еретики и капелланы рубятся в джунглях за макгаффин.
+# machine draft
+datum-lazy_template-deathmatch-securing--desc = Представляем ринг Службы безопасности: всегда хотели пострелять в людей из дизейблеров? Теперь можно.
+# machine draft
+datum-lazy_template-deathmatch-shooting_range--desc = Простая комната с кучей деревянных баррикад.
+# machine draft
+datum-lazy_template-deathmatch-sniper_elite--desc = Звуки стрельбы и крики людей делают мой день
+# machine draft
+datum-lazy_template-deathmatch-species_warfare--desc = Выберите любимый вид и докажите его превосходство над всеми остальными, более убогими. И над всеми прочими из своего тоже.
+# machine draft
+datum-lazy_template-deathmatch-starwars--desc = Выбирайте своего бойца!
+# machine draft
+datum-lazy_template-deathmatch-sunrise--desc = ОБЕСЧЕЛОВЕЧЬСЯ И ЛИЦОМ К КРОВОПРОЛИТИЮ ОБЕСЧЕЛОВЕЧЬСЯ И ЛИЦОМ К КРОВОПРОЛИТИЮ ОБЕСЧЕЛОВЕЧЬСЯ И ЛИЦОМ К КРОВОПРОЛИТИЮ ОБЕСЧЕЛОВЕЧЬСЯ И ЛИЦОМ К КРОВОПРОЛИТИЮ
+# machine draft
+datum-lazy_template-deathmatch-the_brig--desc = Воссозданный бриг MetaStation.
+# machine draft
+datum-lazy_template-deathmatch-train--desc = В Тизире назревает беда...
+# machine draft
+datum-lazy_template-deathmatch-underground_thunderdome--desc = Нелегальный подпольный Thunderdome, для убийств в особо крупных размерах.
+# machine draft
+datum-lazy_template-virtual_domain = Виртуальный домен
+    .gen = виртуального домена
+    .dat = виртуальному домену
+    .acc = виртуальный домен
+    .ins = виртуальным доменом
+    .pre = виртуальном домене
+    .gender = male
+# machine draft
+datum-lazy_template-virtual_domain--desc = Карта.
+# machine draft
+datum-lazy_template-virtual_domain-psyker_shuffle--desc = Проберитесь в заброшенный уголок виртуального мира, где хранят все ящики. Внимание: виртуальный домен не поддерживает визуальное отображение. Задание нужно выполнить с помощью эхолокации.
+# machine draft
+datum-lazy_template-virtual_domain-psyker_zombies--desc = Ещё один забытый уголок виртуального мира. Его пришлось забросить из-за зомби-вируса. Внимание: виртуальный домен не поддерживает визуальное отображение. Задание нужно выполнить с помощью эхолокации.

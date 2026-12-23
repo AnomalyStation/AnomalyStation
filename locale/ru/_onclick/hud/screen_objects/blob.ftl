@@ -44,3 +44,5 @@ text = { $a1 } ({ $a2 })
 relocate-core = Переместить ядро ({ $a1 })
 # machine draft
 swaps-a-node-and-your-core-for = Меняет узел и ваше ядро на { $a1 } ресурсов.
+# machine draft
+allows-you-to-choose-a-new-strain = Позволяет выбрать новый штамм из { $a1 } случайных вариантов за { $a2 } ресурсов.

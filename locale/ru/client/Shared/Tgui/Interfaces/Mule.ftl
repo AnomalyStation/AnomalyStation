@@ -36,3 +36,5 @@ auto-pickup = Автоподбор
 report-delivery = Отчёт о доставке
 # machine draft
 download-personality = Скачать личность
+# machine draft
+home = База

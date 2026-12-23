@@ -85,3 +85,13 @@ is-inhaling-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } вдых�
 s-punishment = наказание { CASE($a1, "gen") }
 # machine draft
 a-prison-for-those-who-lost-s = Тюрьма для тех, кто проиграл в игру { CASE($a1, "gen") }.
+# machine draft
+a-soulstone-used-to-capture-a-soul = Камень душ, которым захватывают душу мёртвого человека или освобождённой тени.
+# machine draft
+is-capturing-own-soul-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } захватывает собственную душу при помощи { CASE($a3, "gen") }! Это похоже на попытку самоубийства!
+# machine draft
+holds-above-head-and-forces-it-into = { CAPITALIZE(CASE($a1, "nom")) } поднимает { CASE($a2, "acc") } над головой и со вспышкой света вгоняет в { CASE($a4, "acc") }!
+# machine draft
+this-soul-is-mine-sacrifice-them = <b>"Эта душа моя.</b></span> <span class='cultlarge'>ПРИНЕСИТЕ ИХ В ЖЕРТВУ!"
+# machine draft
+the-soul-has-already-fled-its-mortal = Душа уже покинула свою смертную оболочку. Вы пытаетесь вернуть её...

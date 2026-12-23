@@ -27,3 +27,5 @@ you-some-of-s-contents-onto-dissolving = Вы { $a1 } часть содержи�
 you-swallow-something-small = Вы проглатываете что-то маленькое. { $a1 }
 # machine draft
 was-that-in = Это было в { CASE($a1, "pre") }?
+# machine draft
+its-sugary-shell-will-last-approximately = Сахарная оболочка продержится в человеческом желудке примерно { $a1 } сек.

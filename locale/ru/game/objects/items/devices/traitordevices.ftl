@@ -65,3 +65,5 @@ repaired = отремонтировано!
 you-prime-the-penbang = Вы взводите ручку-бомбу! { $a1 }!
 # machine draft
 upon-closer-inspection-you-notice-a-dagg = При ближайшем рассмотрении вы замечаете кинжал, вонзённый в подошву.
+# machine draft
+you-release-a-directed-disruptor-wave-di = Вы выпускаете направленную волну подавителя, отключая все радиоустройства на { CASE($a1, "pre") }.

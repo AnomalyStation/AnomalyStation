@@ -18,3 +18,7 @@ do-not-harm-your-creator = Не вредите { CASE($a1, "dat") }, вашем�
 statue-of-a-corgi = статуя корги
 # machine draft
 if-it-takes-forever-i-will-wait = Если это займёт вечность, я буду ждать вас...
+# machine draft
+you-slowly-come-back-to-your-senses = Вы медленно приходите в себя. Вы снова владеете собой!
+# machine draft
+this-one-seems-a-bit-more-smooth = { $a1 } Этот выглядит чуть более... гладким, чем обычный мозг. Наверное, всё ещё сгодится.

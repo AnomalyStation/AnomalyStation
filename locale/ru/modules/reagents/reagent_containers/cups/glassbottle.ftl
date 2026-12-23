@@ -58,3 +58,7 @@ the-flames-spread-too-far-on-it = Пламя слишком сильно раз�
 you-snuff-out-the-flame-on = Вы гасите пламя на { CASE($a1, "pre") }.
 # machine draft
 a-pungent-smell-emanates-from-like-fruit = От { CASE($a1, "gen") } исходит резкий запах, будто фрукт выблёвывает свои внутренности.
+# machine draft
+fumbles-the-sabrage-and-cuts-in-half = { CAPITALIZE(CASE($a1, "nom")) } не справляется с сабражем и разрубает { CASE($a2, "acc") } пополам, обливаясь содержимым!
+# machine draft
+loosens-the-cork-of-causing-it-to = { CAPITALIZE(CASE($a1, "nom")) } ослабляет пробку { CASE($a2, "gen") }, и та с огромной силой вылетает из бутылки.

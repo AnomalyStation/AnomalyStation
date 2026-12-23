@@ -10,3 +10,5 @@ awakens-suddenly-snapping-your-arms-off = { CAPITALIZE(CASE($a1, "nom")) } вн�
 awakens-suddenly = { CAPITALIZE(CASE($a1, "nom")) } внезапно просыпается!
 # BandaStation: code/modules/antagonists/changeling/powers/defib_grasp.dm
 the-power-of-course-through-us-reviving-2 = Сила { CASE($a1, "gen") } проходит через нас, оживляя нас из стазиса!
+# machine draft
+awakens-suddenly-snatching-out-of-s-hand = { CAPITALIZE(CASE($a1, "nom")) } внезапно пробуждается, выхватывая { CASE($a2, "acc") } из рук { CASE($a3, "gen") } и отрывая руки!

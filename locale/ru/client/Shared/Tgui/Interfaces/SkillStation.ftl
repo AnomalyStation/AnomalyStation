@@ -40,3 +40,5 @@ destroy = Уничтожить
 deactivate = Деактивировать
 # machine draft
 activate = Активировать
+# machine draft
+time-left = Осталось времени: { $a1 }

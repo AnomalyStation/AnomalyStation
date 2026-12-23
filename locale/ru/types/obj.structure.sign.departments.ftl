@@ -294,3 +294,73 @@ obj-structure-sign-departments-xenobio = табличка «Ксенобиоло
     .ins = табличкой «Ксенобиология»
     .pre = табличке «Ксенобиология»
     .gender = female
+# machine draft
+obj-structure-sign-departments-aisat--desc = Табличка, обозначающая сильно укреплённый спутник ИИ.
+# machine draft
+obj-structure-sign-departments-aiupload--desc = Табличка, обозначающая помещение, где загружают законы в ИИ и киборгов станции.
+# machine draft
+obj-structure-sign-departments-atmospherics--desc = Табличка, обозначающая помещение, откуда берётся ваш животворный воздух.
+# machine draft
+obj-structure-sign-departments-bar--desc = Табличка, обозначающая помещение, где смешивают напитки.
+# machine draft
+obj-structure-sign-departments-botany--desc = Табличка, обозначающая помещение, где выращивают растения.
+# machine draft
+obj-structure-sign-departments-cargo--desc = Табличка, обозначающая помещение, где швартуются грузовые корабли.
+# machine draft
+obj-structure-sign-departments-chemistry--desc = Табличка, обозначающая помещение с химическим оборудованием.
+# machine draft
+obj-structure-sign-departments-chemistry-pharmacy--desc = Табличка, обозначающая помещение с аптечным оборудованием.
+# machine draft
+obj-structure-sign-departments-court--desc = Табличка, обозначающая зал суда, где блюдут священный Космический закон.
+# machine draft
+obj-structure-sign-departments-custodian--desc = Табличка, обозначающая помещение, где работает уборщик.
+# machine draft
+obj-structure-sign-departments-custodian_alt--desc = Табличка, обозначающая помещение, где работает уборщик.
+# machine draft
+obj-structure-sign-departments-drop--desc = Табличка, обозначающая помещение, где загружают десантные капсулы.
+# machine draft
+obj-structure-sign-departments-engineering--desc = Табличка, обозначающая помещение, где работают инженеры.
+# machine draft
+obj-structure-sign-departments-evac--desc = Табличка, обозначающая помещение, где проводят эвакуацию.
+# machine draft
+obj-structure-sign-departments-exam_room--desc = Табличка-указатель с надписью «Смотровая».
+# machine draft
+obj-structure-sign-departments-exodrone--desc = Табличка, обозначающая помещение, где используют экзодронов.
+# machine draft
+obj-structure-sign-departments-genetics--desc = Табличка, обозначающая помещение, где исследуют генетику.
+# machine draft
+obj-structure-sign-departments-holy--desc = Табличка, обозначающая религиозное место.
+# machine draft
+obj-structure-sign-departments-holy_alt--desc = Табличка, обозначающая религиозное место.
+# machine draft
+obj-structure-sign-departments-lawyer--desc = Табличка, обозначающая помещение, где работают адвокаты: сюда обращаться за компенсацией за травму шеи от шаттла прибытия.
+# machine draft
+obj-structure-sign-departments-maint--desc = Табличка, обозначающая место, где отделы станции соединены между собой.
+# machine draft
+obj-structure-sign-departments-maint-alt--desc = Табличка, обозначающая место, где отделы станции соединены между собой.
+# machine draft
+obj-structure-sign-departments-med--desc = Табличка, обозначающая помещение медицинского отдела.
+# machine draft
+obj-structure-sign-departments-medbay--desc = Межгалактический символ медицинских учреждений. Здесь вам, вероятно, помогут.
+# machine draft
+obj-structure-sign-departments-morgue--desc = Табличка, обозначающая помещение, где станция хранит вечно растущую груду тел.
+# machine draft
+obj-structure-sign-departments-psychology--desc = Табличка, обозначающая помещение, где работает психолог: он, вероятно, поможет вам навести порядок в голове.
+# machine draft
+obj-structure-sign-departments-restaurant--desc = Табличка, обозначающая помещение, где подают еду.
+# machine draft
+obj-structure-sign-departments-restroom--desc = Табличка, обозначающая туалет.
+# machine draft
+obj-structure-sign-departments-rndserver--desc = Табличка, обозначающая помещение, где хранятся научные данные.
+# machine draft
+obj-structure-sign-departments-science--desc = Табличка, обозначающая помещение, где занимаются исследованиями и наукой.
+# machine draft
+obj-structure-sign-departments-security--desc = Табличка, обозначающая помещение, где закон есть закон.
+# machine draft
+obj-structure-sign-departments-telecomms--desc = Табличка, обозначающая помещение, где хранятся радиосерверы и серверы NTnet станции.
+# machine draft
+obj-structure-sign-departments-vault--desc = Табличка, обозначающая защищённую комнату, где хранятся ресурсы станции и механизм самоуничтожения.
+# machine draft
+obj-structure-sign-departments-virology--desc = Табличка, обозначающая помещение, где расположена лаборатория вирусолога.
+# machine draft
+obj-structure-sign-departments-xenobio--desc = Табличка, обозначающая помещение, где изучают ксенобиологических существ.

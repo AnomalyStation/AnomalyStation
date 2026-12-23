@@ -40,3 +40,9 @@ channels = Каналы
 no-encryption-keys-installed = Ключи шифрования не установлены.
 # machine draft
 tune = Настроить
+# machine draft
+khz = { $a1 } кГц
+# machine draft
+high-volume = Высокая громкость: { $a1 }
+# machine draft
+subspace-tx = Подпространственная передача: { $a1 }

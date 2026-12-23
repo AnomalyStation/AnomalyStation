@@ -543,3 +543,85 @@ obj-item-wallframe-urinal = рама писсуара
     .ins = рамой писсуара
     .pre = раме писсуара
     .gender = female
+# machine draft
+obj-item-wallframe-airalarm--desc = Используется для установки воздушной сигнализации.
+# machine draft
+obj-item-wallframe-apc--desc = Используется для ремонта или установки ЛКП.
+# machine draft
+obj-item-wallframe-barsign--desc = Помогает заманивать всякий сброд в ваш бар. Требуется сборка.
+# machine draft
+obj-item-wallframe-barsign-all_access--desc = Помогает заманивать всякий сброд в ваш бар. Требуется сборка. На этой нет замка доступа.
+# machine draft
+obj-item-wallframe-button--desc = Используется для постройки кнопок.
+# machine draft
+obj-item-wallframe-camera--desc = Базовая конструкция камер Nanotrasen «Мы-всегда-следим-за-вами».
+# machine draft
+obj-item-wallframe-circuit--desc = Коробка, которую можно повесить на стену и установить в неё платы.
+# machine draft
+obj-item-wallframe-defib_mount--desc = Каркас крепления дефибриллятора. После установки его можно снять гаечным ключом.
+# machine draft
+obj-item-wallframe-defib_mount-charging--desc = Каркас крепления дефибриллятора PENLITE. В отличие от обычного крепления, оно может пассивно подзаряжать устройство внутри.
+# machine draft
+obj-item-wallframe-detectiveboard--desc = Доска, на которой улики связывают с преступлениями.
+# machine draft
+obj-item-wallframe-digital_clock--desc = Используется для постройки цифровых часов, просто закрепите на стене.
+# machine draft
+obj-item-wallframe-extinguisher_cabinet--desc = Используется для постройки настенных шкафчиков с огнетушителями.
+# machine draft
+obj-item-wallframe-firealarm--desc = Используется для постройки пожарных сигнализаций.
+# machine draft
+obj-item-wallframe-fireaxecabinet--desc = Обитель главного ночного кошмара окон. Приложите к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-fireaxecabinet-jawsofrecovery--desc = Обитель спасательных челюстей парамедика. Приложите к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-fireaxecabinet-mechremoval--desc = Обитель очень особенного лома. Приложите к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-fish--desc = Каркас крепления для трофейной рыбы, чтобы похвастаться самым славным уловом.
+# machine draft
+obj-item-wallframe-indicator_display--desc = Используется для постройки табло-указателей трама, просто закрепите на стене.
+# machine draft
+obj-item-wallframe-intercom--desc = Готовый к работе интерком. Просто прилепите его к стене и прикрутите!
+# machine draft
+obj-item-wallframe-light_fixture--desc = Используется для постройки светильников.
+# machine draft
+obj-item-wallframe-light_switch--desc = Несмонтированный выключатель света. Прикрепите его к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-mirror--desc = Несмонтированное зеркало. Прикрепите его к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-mirror-broken--desc = Несмонтированное и разбитое зеркало. Прикрепите его к стене для декора.
+# machine draft
+obj-item-wallframe-mirror-heretic--desc = Глядя на своё отражение, вы чувствуете, что могли бы быть лучше.
+# machine draft
+obj-item-wallframe-newscaster--desc = Используется для постройки новостных терминалов, просто закрепите на стене.
+# machine draft
+obj-item-wallframe-noticeboard--desc = Сейчас это скорее планшет для бумаг. Прикрепите к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-painting--desc = Идеальная витрина для ваших любимых воспоминаний о смертельных ловушках.
+# machine draft
+obj-item-wallframe-painting-large--desc = Идеальная витрина для ваших любимых воспоминаний о смертельных ловушках. Убедитесь, что на стене хватит места.
+# machine draft
+obj-item-wallframe-picture--desc = Идеальная витрина для ваших любимых воспоминаний о смертельных ловушках.
+# machine draft
+obj-item-wallframe-requests_console--desc = Несмонтированная консоль запросов. Прикрепите её к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-secure_safe--desc = Запертый сейф. Без питания доступа к нему нет, пока его не вернут на стену.
+# machine draft
+obj-item-wallframe-sinkframe--desc = Каркас раковины, для завершения постройки нужен рециркулятор воды.
+# machine draft
+obj-item-wallframe-sparker--desc = Несмонтированный искровой воспламенитель. Прикрепите его к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-status_display--desc = Используется для постройки табло статуса, просто закрепите на стене.
+# machine draft
+obj-item-wallframe-status_display-vitals--desc = Используется для постройки дисплеев жизненных показателей. Закрепите на стене рядом с блоком стазиса, операционным столом или другой машиной, где могут лежать пациенты, например криокамерой или спальной капсулой.
+# machine draft
+obj-item-wallframe-status_display-vitals-advanced--desc = Используется для постройки продвинутых дисплеев жизненных показателей. Сканирует пациента подробнее, чем обычный дисплей.
+# machine draft
+obj-item-wallframe-telescreen--desc = Каркас телеэкрана, крепящегося на стену. Приложите к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-ticket_machine--desc = Несмонтированный автомат талонов. Прикрепите его к стене, чтобы использовать.
+# machine draft
+obj-item-wallframe-tram--desc = Коробка с оборудованием для управления трамом. Просто закрепите на стене трама.
+# machine draft
+obj-item-wallframe-turret_control--desc = Используется для постройки панелей управления турелями.
+# machine draft
+obj-item-wallframe-urinal--desc = Несмонтированный писсуар. Прикрепите его к стене, чтобы использовать.

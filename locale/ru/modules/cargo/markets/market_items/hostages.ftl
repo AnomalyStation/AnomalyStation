@@ -12,3 +12,7 @@ in-your-hands = в руках
 at-your-feet = у ваших ног
 # machine draft
 you-have-been-bought-back-to-the = Вас <u>выкупили</u> обратно на станцию. Будьте благодарны тому, кто досрочно вытащил вас из камеры предварительного заключения.
+# machine draft
+if-youre-looking-for-a-recently-stolen = Если вы ищете недавно похищенного ({ $a1 }), вы пришли по адресу.
+# machine draft
+disclaimer-the-offer-will-expire-once-th = {" "}ОТКАЗ ОТ ОТВЕТСТВЕННОСТИ: предложение аннулируется, как только существо вернётся на станцию.

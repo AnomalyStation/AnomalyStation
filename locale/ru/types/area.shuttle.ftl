@@ -486,3 +486,5 @@ area-shuttle-transport = Транспортный шаттл
     .ins = Транспортным шаттлом
     .pre = Транспортном шаттле
     .gender = male
+# machine draft
+area-shuttle-transit--desc = Уииииии

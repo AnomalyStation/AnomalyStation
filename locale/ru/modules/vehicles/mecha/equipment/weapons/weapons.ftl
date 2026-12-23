@@ -23,3 +23,5 @@ successfully-loaded = { CAPITALIZE(CASE($a1, "nom")) } успешно загру
         [neuter] о
         [plural] ы
     }.
+# machine draft
+you-have-been-moved-into-you-can = Вас переместили в { CASE($a1, "acc") }. При желании вы можете попытаться вырваться.

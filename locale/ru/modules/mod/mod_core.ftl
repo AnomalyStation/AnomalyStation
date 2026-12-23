@@ -40,3 +40,5 @@ is-ejected-from-as-it-is-inserted = { CAPITALIZE(CASE($a1, "nom")) } выбра�
 you-are-ejected-from-as-it-is = Вас выбрасывает из { CASE($a1, "gen") }, когда его вставляют в { CASE($a2, "acc") }!
 # machine draft
 no-power-source-detected = Источник питания не обнаружен.
+# machine draft
+yet-another-foray-by-the-wizard-federati = {" "}Очередная вылазка Федерации волшебников в опасную область магии душ.

@@ -16,3 +16,5 @@ wanted-for = {"\u000A"}{"\u000A"}<b>РАЗЫСКИВАЕТСЯ:</b>
 redacted = <b>--РЕДАКТИРОВАНО--</b>
 # BandaStation: code/game/machinery/computer/records/security.dm
 details = <b>Детали:</b> { $a1 }{"\u000A"}
+# machine draft
+you-have-been-issued-a-citation-for = Вам выписан штраф { $a1 }{ $a2 } за { $a3 }. Штрафы оплачиваются в службе безопасности.

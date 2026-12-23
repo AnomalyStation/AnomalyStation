@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_sound_emitter;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,12 +45,12 @@ public partial class obj_effect_sound_emitter : obj_effect
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(isobserver(user)))
             return dot;
-        Dm.append(ref dot, Dm.text("[] []", span_boldnotice("Sound File:"), Dm.truthy(sound_file) ? sound_file : "None chosen"));
-        Dm.append(ref dot, span_boldnotice(Dm.text("Mode:</span> []", motus_operandi)));
-        Dm.append(ref dot, span_boldnotice(Dm.text("Range:</span> []", emitter_range)));
-        Dm.append(ref dot, Dm.text("<b>Sound is playing at []% volume.</b>", sound_volume));
+        Dm.append(ref dot, Dm.text("[] []", span_boldnotice(I18n.T(Tx.sound_file)), Dm.truthy(sound_file) ? sound_file : "None chosen"));
+        Dm.append(ref dot, span_boldnotice(I18n.T(Tx.mode, motus_operandi)));
+        Dm.append(ref dot, span_boldnotice(I18n.T(Tx.range, emitter_range)));
+        Dm.append(ref dot, I18n.T(Tx.sound_is_playing_at_volume, sound_volume));
         if (user.client?.holder != null)
-            Dm.append(ref dot, "<b>Alt-click it to quickly activate it!</b>");
+            Dm.append(ref dot, I18n.T(Tx.alt_click_it_to_quickly_activate_it));
         return dot;
     }
 

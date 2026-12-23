@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_snake_banded_snake;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,16 +28,16 @@ public partial class mob_living_basic_snake_banded : mob_living_basic_snake
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_notice("<i>You examine the bands on the snake very closely...</i>"));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_examine_the_bands_on_the_snake)));
         if (Dm.eq(this.poison_reagent, typeof(datum_reagent_consumable_milk)))
         {
             Dm.append(ref dot, span_info(Dm.text("[]", pick(this.rhymes_harmless))));
-            Dm.append(ref dot, span_notice("This snake is not dangerous!"));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_snake_is_not_dangerous)));
         }
         else
         {
             Dm.append(ref dot, span_info(Dm.text("[]", pick(this.rhymes_dangerous))));
-            Dm.append(ref dot, span_notice("This snake is dangerous!"));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_snake_is_dangerous)));
         }
         return dot;
     }

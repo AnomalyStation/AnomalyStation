@@ -76,3 +76,14 @@ polytechnical-difficulties = Политехнические трудности
 as-slowly-stops-resonating-you-find-your = Когда { $a1 } медленно перестаёт резонировать, вы обнаруживаете на коже новые радиационные ожоги.
 # machine draft
 an-unearthly-ringing-fills-your-ears-and = Неземной звон наполняет ваши уши, и вы обнаруживаете на коже новые радиационные ожоги.
+# machine draft
+unwisely-and-body-burns-brilliantly-befo = { CAPITALIZE(CASE($a1, "nom")) } неосторожно { $a2 } { CASE($a3, "acc") }, и { GENDER($a1) ->
+    [female] её
+    [neuter] его
+    [plural] их
+   *[other] его
+    } тело ярко вспыхивает и рассыпается в пепел!
+# machine draft
+smacks-into-the-plating-out-of-nowhere = { CAPITALIZE(CASE($a1, "nom")) } вдруг врезается в обшивку, обращая всё внизу в пепел.
+# machine draft
+the-unearthly-ringing-subsides-and-you-f = Неземной звон стихает, и вы обнаруживаете на коже новые радиационные ожоги.

@@ -120,3 +120,5 @@ you-pet-as-you-hold-only-for = Вы гладите { CASE($a1, "acc") }, дер�
 dances-around = { CAPITALIZE(CASE($a1, "nom")) } пляшет вокруг!
 # machine draft
 you-pet-as-you-hold = Вы гладите { CASE($a1, "acc") }, держа { CASE($a2, "acc") }.
+# machine draft
+starts-rapidly-slapping-self-with-it-loo = { CAPITALIZE(CASE($a1, "nom")) } начинает яростно шлёпать себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!

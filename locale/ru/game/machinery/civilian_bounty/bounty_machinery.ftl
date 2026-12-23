@@ -48,3 +48,5 @@ quantity-requested-reward-cr-cut-cr = <h3>{ $a1 }</h3>{"\u000A"}{"\u0009"}{"\u00
 you-link-with-in-buffer = Вы привязываете { CASE($a1, "acc") } к { $a2 } с помощью буффера { CASE($a3, "gen") }.
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm
 begins-to-beep-loudly = { CAPITALIZE(CASE($a1, "nom")) } начинает громко гудеть!
+# machine draft
+your-bounty-has-been-completed-for-match = Ваш заказ ({ $a1 }) засчитан: он совпал с выполненным заказом станции!

@@ -20,3 +20,5 @@ inserts-a-power-cell-into = { CAPITALIZE(CASE($a1, "nom")) } вставляет 
 you-insert-the-power-cell-into = Вы вставляете элемент питания в { CASE($a1, "acc") }.
 # machine draft
 you-remove-the-power-cell-from = Вы вынимаете элемент питания из { CASE($a1, "gen") }.
+# machine draft
+the-status-display-reads-current-tempera = На дисплее состояния: Текущая температура: <b>{ $a1 }K</b> Текущий заряд:{ $a2 }.

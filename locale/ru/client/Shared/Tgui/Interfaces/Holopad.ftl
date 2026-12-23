@@ -46,3 +46,7 @@ end-recording = Закончить запись
 record = Записать
 # machine draft
 clear-recording = Очистить запись
+# machine draft
+disconnect-call-from = Завершить вызов: { $a1 }
+# machine draft
+answer-call-from = Ответить на вызов: { $a1 }

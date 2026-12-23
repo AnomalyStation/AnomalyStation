@@ -932,3 +932,105 @@ datum-action-vote = голосовать
     .ins = голосовать
     .pre = голосовать
     .gender = neuter
+# machine draft
+datum-action = обычное действие
+    .gen = обычного действия
+    .dat = обычному действию
+    .acc = обычное действие
+    .ins = обычным действием
+    .pre = обычном действии
+    .gender = neuter
+# machine draft
+datum-action-adjust_vision--desc = Лучше видеть в темноте. Или не видеть. Ваше продвинутое зрение позволяет и то и другое.
+# machine draft
+datum-action-chameleon_outfit--desc = ЛКМ: выбрать должность, под которую обновятся все ваши хамелеонные предметы.<br>ПКМ: сохранить текущий хамелеонный набор как собственный комплект.
+# machine draft
+datum-action-change_pointer_color--desc = Задайте свой цвет указателя или верните цвет по умолчанию.
+# machine draft
+datum-action-changeling-augmented_eyesight--desc = Создаёт в наших глазах дополнительные светочувствительные палочки, позволяя зрению проникать сквозь большинство преград. Пока неактивно, защищает наши глаза от вспышек.
+# machine draft
+datum-action-changeling-darkness_adaptation--desc = Пигментация нашей кожи и глаза быстро приспосабливаются к темноте. Включение стоит 15 химикатов. Пока активно, замедляет восстановление химикатов на 15%.
+# machine draft
+datum-action-changeling-defib_grasp--desc = Мы готовимся, находясь в стазисе. Если кто-то из врагов попытается нас дефибриллировать, мы оторвём ему руки и мгновенно завершим стазис.
+# machine draft
+datum-action-changeling-eject_from_hivemind--desc = Изгнать нежелательного члена из разума улья.
+# machine draft
+datum-action-changeling-headcrab--desc = В минуту нужды мы жертвуем нынешним телом: оно резко раздувается, пробивая преграды, а мы перерождаемся в червя. Стоит 20 химикатов.
+# machine draft
+datum-action-changeling-mmi_talk--desc = Наш мозг-приманка помещён в интерфейс человек-машина. Чтобы сохранить тайну, мы можем говорить через приманку, словно это обычный мозг. Услышанную им речь приманка передаёт нам фиолетовым цветом.
+# machine draft
+datum-action-changeling-resonant_shriek--desc = Наши лёгкие и голосовые связки перестраиваются, позволяя издать звук, который оглушает и сбивает с толку всех, кроме генокрадов, из-за чего они отчасти теряют контроль над своими движениями. Лучше всего подходит, чтобы не дать добыче сбежать. Плохо работает в вакууме. Стоит 20 химикатов.
+# machine draft
+datum-action-changeling-sting--desc = Тык-тык.
+# machine draft
+datum-action-changeling_expel_worm--desc = Принудительно изгнать кровяного червя из своего тела.
+# machine draft
+datum-action-consume--desc = Пожрать существо, которое вы тащите, чтобы получить из него питательные вещества.
+# machine draft
+datum-action-echolocation_focus--desc = Сфокусировать эхолокацию, чтобы различать больше деталей или не замечать определённые объекты.
+# machine draft
+datum-action-exit_possession--desc = Покинуть тело, в которое вы вселились. Когда это произойдёт, оно жестоко взорвётся.
+# machine draft
+datum-action-low_sweep--desc = Подсечка, ненадолго сбивающая жертву с ног.
+# machine draft
+datum-action-lung_punch--desc = Мощный удар чуть выше живота жертвы, сдавливающий лёгкие. Некоторое время жертва не сможет дышать.
+# machine draft
+datum-action-mirror_talk--desc = Общаться с миром живых из своей темницы.
+# machine draft
+datum-action-neck_chop--desc = Травмирует шею, на время лишая жертву дара речи.
+# machine draft
+datum-action-peephole_cancel--desc = Перестать смотреть в блюспейс-глазок.
+# machine draft
+datum-action-personality_commune--desc = Отправляет мысли вашему второму сознанию.
+# machine draft
+datum-action-push_weights--desc = Начать тренировку.
+# machine draft
+datum-action-repairbot_resources--desc = Управление вашими ресурсами.
+# machine draft
+datum-action-select_guardian_battlecry--desc = Изменить ту крутую фразу, которую вы выкрикиваете при каждой атаке.
+# machine draft
+datum-action-send_chems--desc = Отправить все свои реагенты в того, в ком застрял химический шип. Одноразово.
+# machine draft
+datum-action-setup_shop--desc = Призывает чудаковатую вывеску распродажи и уютное сиденье, откуда вы будете вести дела.
+# machine draft
+datum-action-spawn_light--desc = Создать источник света по шаблону.
+# machine draft
+datum-action-special_equipment_fallback--desc = Вызвать капсулу снабжения со снаряжением, нужным для определённых целей.
+# machine draft
+datum-action-swap_arts--desc = ЛКМ: посмотреть список приёмов. ПКМ: сменить стиль боя, если их у вас несколько.
+# machine draft
+datum-action-toggle_buffer--desc = Обменять скорость и воду на чистый пол.
+# machine draft
+datum-action-vehicle-ridden-scooter-skateboard-kickflip--desc = Подбросить доску ногой и поймать её.
+# machine draft
+datum-action-vehicle-ridden-scooter-skateboard-ollie--desc = Взлетите! Приземлитесь на стол, чтобы выполнить лихой грайнд.
+# machine draft
+datum-action-vehicle-ridden-wheelchair-bell--desc = Позвонить в звонок.
+# machine draft
+datum-action-vehicle-sealed-cannon--desc = Уничтожьте их их же пушечным мясом!
+# machine draft
+datum-action-vehicle-sealed-climb_out--desc = Выбраться из транспорта!
+# machine draft
+datum-action-vehicle-sealed-dump_kidnapped_mobs--desc = Вывалить на пол все предметы и людей из вашей машины.
+# machine draft
+datum-action-vehicle-sealed-headlights--desc = Врубить дальний свет!
+# machine draft
+datum-action-vehicle-sealed-horn--desc = Посигналить вашим шикарным клаксоном.
+# machine draft
+datum-action-vehicle-sealed-mecha-clarke_scoop_body--desc = Подобрать ближайшее тело.
+# machine draft
+datum-action-vehicle-sealed-mecha-mech_defense_mode--desc = Включить или выключить энергетический щит, который блокирует все атаки с той стороны, куда вы смотрите, но потребляет много энергии.
+# machine draft
+datum-action-vehicle-sealed-mecha-mech_overclock--desc = Повышает скорость и мощность меха ценой выделения тепла.
+# machine draft
+datum-action-vehicle-sealed-mecha-mech_toggle_cabin_seal--desc = Герметичная кабина сохраняет внутри воздух, и в ней можно поднять давление с помощью установленного воздушного баллона.
+# machine draft
+datum-action-vehicle-sealed-noise-buzz--desc = Нет!
+# machine draft
+datum-action-vehicle-sealed-noise-chime--desc = Да!
+# machine draft
+datum-action-vehicle-sealed-remove_key--desc = Вынуть ключ из замка зажигания транспорта.
+# machine draft
+datum-action-vehicle-sealed-roll_the_dice--desc = Нажать одну из этих разноцветных кнопок на приборной панели!
+# machine draft
+datum-action-vehicle-sealed-thank--desc = Они просто делают свою работу.

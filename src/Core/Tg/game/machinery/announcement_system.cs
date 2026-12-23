@@ -411,6 +411,13 @@ public partial class datum_aas_config_entry : datum
 // tg: code/game/machinery/announcement_system.dm:279
 public partial class datum_aas_config_entry_arrival : datum_aas_config_entry
 {
+    // The line is a template a player can edit, so it has no key; while it is still tg's own, its text is the one recorded here.
+    public override object compile_announce(DmList variables_map = null, object announcement_line = null)
+    {
+        I18n.T(Tx.has_signed_up_as, variables_map["PERSON"], variables_map["RANK"]);
+        return base.compile_announce(variables_map, announcement_line);
+    }
+
     // tg: code/game/machinery/announcement_system.dm:288
     public override bool act_up()
     {

@@ -18,3 +18,5 @@ search = Поиск
 search-paintings = Поиск картин...
 # machine draft
 no-paintings-found = Картины не найдены.
+# machine draft
+by = Автор: { $a1 }

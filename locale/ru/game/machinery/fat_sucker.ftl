@@ -63,3 +63,9 @@ must-be-closed-to-its-maintenance-hatch = { CAPITALIZE(CASE($a1, "nom")) } до�
 close = перекрыть
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
+# machine draft
+adults-should-get-a-recommended-20-35 = Взрослым рекомендуется получать 20-35% энергии из жиров.
+# machine draft
+the-emergency-release-is-not-responding = Аварийное открытие не отвечает! Вы начинаете толкать корпус!
+# machine draft
+you-remove-the-access-restrictions-and-l = Вы снимаете ограничения доступа и понижаете порог автоматического извлечения!

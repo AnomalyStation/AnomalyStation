@@ -17,3 +17,5 @@ starts-swelling-unhealthily-in-size-it-l = { CAPITALIZE(CASE($a1, "nom")) } на
         [neuter] него
         [plural] них
     } аллергия на превращение в { CASE($a2, "acc") }!
+# machine draft
+as-your-monkey-features-morph-you-feel = Пока ваши черты преображаются в обезьяньи, вы чувствуете, как подступает аллергия. О нет.

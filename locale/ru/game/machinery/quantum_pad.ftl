@@ -35,3 +35,7 @@ is-unpowered = { CAPITALIZE(CASE($a1, "nom")) } обесточен{ GENDER($a1) 
     }!
 # machine draft
 linked-pad-is-not-responding-to-ping = Связанная площадка не отвечает на пинг. Телепортация прервана.
+# machine draft
+the-linking-device-is-now-able-to = <i>Связующее</i> устройство теперь можно <i>просканировать<i> мультитулом.
+# machine draft
+you-save-the-data-in-buffer-it = Вы сохраняете данные в буфер { CASE($a1, "gen") }. Теперь их можно записать на площадки с закрытыми панелями.

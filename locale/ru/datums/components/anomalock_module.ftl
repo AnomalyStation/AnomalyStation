@@ -20,3 +20,5 @@ unfortunately-due-to-a-design-quirk-its = К сожалению, из-за ос�
 you-need-to-insert-for-this-module = Вам нужно вставить { CASE($a1, "acc") }, чтобы этот модуль работал.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 or = {" "}или{" "}
+# machine draft
+due-to-some-design-quirk-once-a = Из-за особенности конструкции вставленное ядро уже не извлечь.

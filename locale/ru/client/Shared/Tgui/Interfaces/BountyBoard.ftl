@@ -12,3 +12,7 @@ submit-bounty = Отправить награду
 user-details = Данные пользователя
 # machine draft
 reset-account = Сбросить счёт
+# machine draft
+cr = { $a1 } кр
+# machine draft
+delete = Удалить

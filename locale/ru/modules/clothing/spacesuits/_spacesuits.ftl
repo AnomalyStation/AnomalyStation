@@ -49,3 +49,7 @@ the-thermal-regulator-on-has-no-charge = У терморегулятора { CAS
 you-turn-s-thermal-regulator = Вы переключаете терморегулятор { CASE($a2, "gen") }: { $a1 }.
 # machine draft
 you-feel-s-thermal-regulator-switch-by = Вы чувствуете, как терморегулятор { CASE($a1, "gen") } сам переключается { $a2 }!
+# machine draft
+is-beating-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } избивает себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+the-thermal-regulator-is-and-the-tempera = Терморегулятор: { $a1 }, установленная температура — { $a2 } &deg;C ({ $a3 } &deg;F)

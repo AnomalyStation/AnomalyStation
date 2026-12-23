@@ -28,3 +28,5 @@ cannot-install = нельзя установить!
 encryption-key-installed = ключ шифрования установлен
 # machine draft
 overloads = { CAPITALIZE(CASE($a1, "nom")) } перегружается.
+# machine draft
+starts-bouncing-off-head-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает отбивать { CASE($a2, "acc") } от своей головы! Похоже, это попытка покончить с собой!

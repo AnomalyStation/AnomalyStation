@@ -73,3 +73,31 @@ you-feel-less-in-control-of-your = Вы хуже контролируете св
 you-can-feel-your-mind-flickering-on = Вы чувствуете, как ваш разум то включается, то выключается...
 # BandaStation: code/modules/surgery/organs/internal/eyes/_eyes.dm
 irreparable-under-normal-circumstances = Не поддаётся лечению в обычных условиях.
+# machine draft
+pours-the-contents-of-onto-causing-it = { CAPITALIZE(CASE($a1, "nom")) } выливает содержимое { CASE($a2, "gen") } на { CASE($a3, "acc") }, возвращая мозгу первоначальную форму.
+# machine draft
+you-pour-the-contents-of-onto-causing = Вы выливаете содержимое { CASE($a1, "gen") } на { CASE($a2, "acc") }, возвращая мозгу первоначальную форму.
+# machine draft
+mild = Лёгкая{" "}
+# machine draft
+repair-via-brain-surgery-or-medication-s = Лечится операцией на мозге или лекарствами, например: { $a1 }.
+# machine draft
+severe = (тяжёлая){" "}
+# machine draft
+repair-via-brain-surgery = Лечится операцией на мозге.
+# machine draft
+deep-rooted = (глубоко укоренившаяся){" "}
+# machine draft
+repair-via-lobotomy = Лечится лоботомией.
+# machine draft
+fracture-derived = (вызванная переломом){" "}
+# machine draft
+repair-via-treatment-of-wounds-afflictin = Лечится обработкой ран головы.
+# machine draft
+persistent = (стойкая){" "}
+# machine draft
+only-repairable-via-magic = Лечится только магией.
+# machine draft
+permanent = (постоянная){" "}
+# machine draft
+mental-trauma = Психические травмы: { $a1 }.

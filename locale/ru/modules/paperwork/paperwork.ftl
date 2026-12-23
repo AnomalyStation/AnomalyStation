@@ -88,3 +88,9 @@ these-appear-to-just-be-a-photocopy = Похоже, это просто фото
 you-plant-the-firmly-onto-the-front = Вы крепко прижимаете { CASE($a1, "acc") } к передней части документов.
 # machine draft
 its-impossible-to-really-tell-how-old = Невозможно понять, насколько они стары и для чего нужны, но Центральное командование, возможно, всё равно оценит их.
+# machine draft
+you-hunt-through-the-papers-for-somewher = Вы роетесь в бумагах, ища, где бы применить { CASE($a1, "acc") }, но ничего не находите.
+# machine draft
+morphs-into-the-appropriate-stamp-which = { CAPITALIZE(CASE($a1, "nom")) } превращается в нужный штамп, которым вы завершаете оформление документов.
+# machine draft
+the-print-job-on-this-paperwork-has = Из-за качества печати этот документ стал почти нечитаемым.

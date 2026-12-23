@@ -516,7 +516,7 @@ public partial class obj_item_coin : obj_item
     {
         object dot = await base.examine(user, __extra);
         // MONEY_NAME_AUTOPURAL(value) (__DEFINES/economy.dm:99), inline (rules 11.1)
-        Dm.append(ref dot, span_info(I18n.T(Tx.its_worth, value, Dm.text("credit[]", Dm.eq(value, 1) ? "" : "s"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.its_worth, value, I18n.T(Tx.credit, Dm.eq(value, 1) ? "" : "s"))));
         return dot;
     }
 

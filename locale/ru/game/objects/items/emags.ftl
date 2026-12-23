@@ -26,3 +26,17 @@ it-has-charges-remaining = Осталось зарядов: { $a1 }.
 a-small-display-on-the-back-reads = <b>На небольшом дисплее сзади написано:
 # machine draft
 is-recharging = { CAPITALIZE(CASE($a1, "nom")) } перезаряжается!
+# machine draft
+the-cannot-be-affected-by-the-a = { CAPITALIZE(CASE($a2, "nom")) } не действует на { CASE($a1, "acc") }! Нужно более специализированное хакерское устройство.
+# machine draft
+is-unable-to-interface-with-this-it = { CAPITALIZE(CASE($a1, "nom")) } не может подключиться к этому. Похоже, подходит только к электронике шлюзов.
+# machine draft
+you-use-and-it-interfaces-with-the = Вы используете { CASE($a1, "acc") }, и происходит подключение к консоли связи. Назад дороги нет...
+# machine draft
+it-can-only-be-used-on-the = Это можно использовать только на консоли связи.
+# machine draft
+is-used-up = Ресурс { CASE($a1, "gen") } исчерпан.
+# machine draft
+is-unable-to-interface-with-this-it-2 = { CAPITALIZE(CASE($a1, "nom")) } не может подключиться к этому. Похоже, подключается только к консоли связи.
+# machine draft
+charge = <b>ЗАРЯД №{ $a1 }: { $a2 } ({ $a3 })</b>

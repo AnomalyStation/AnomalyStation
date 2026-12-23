@@ -174,6 +174,7 @@ internal sealed class RealHeadlessWorld : IDisposable
     {
         Assert.Equal(FeedPhase.Playing, client.Phase);
         var player = new Player(name, client, new PlaySession(client, new PlayOptions(), inputBufferTarget), inputBufferTarget);
+        if (client.Localized) player.Session.ShowsAnotherLanguage = () => true; // it goes on showing the language its Hello told
         Players.Add(player);
         Run(5);
         return player;

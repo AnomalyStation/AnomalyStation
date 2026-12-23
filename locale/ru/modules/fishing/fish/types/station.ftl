@@ -6,3 +6,5 @@ bernard-fish = бернард-рыба
 matthew-fish = мэтью-рыба
 # machine draft
 a-deliciously-extremophile-alien-fish-sh-2 = <u>Восхитительно</u> вкусная чужая рыба-экстремофил в форме птеродактиля. Дети её обожают.
+# machine draft
+a-deliciously-extremophile-alien-fish-sh = <u>Восхитительно</u> экстремофильная инопланетная рыба в форме динозавра. Дети её обожают.

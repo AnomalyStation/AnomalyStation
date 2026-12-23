@@ -183,9 +183,9 @@ public partial class obj_effect_rune : obj_effect
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(IS_CULTIST(user)) || Dm.eq(user.stat, DEAD)) //If they're a cultist or a ghost, tell them the effects
         {
-            Dm.append(ref dot, Dm.text("<b>Name:</b> []\n<b>Effects:</b> []\n<b>Required Acolytes:</b> []", cultist_name, capitalize(cultist_desc), Dm.truthy(req_cultists_text) ? Dm.text("[]", req_cultists_text) : Dm.text("[]", req_cultists)));
+            Dm.append(ref dot, I18n.T(Tx.name_effects_required_acolytes, cultist_name, capitalize(cultist_desc), Dm.truthy(req_cultists_text) ? Dm.text("[]", req_cultists_text) : Dm.text("[]", req_cultists)));
             if (Dm.truthy(req_keyword) && Dm.truthy(keyword))
-                Dm.append(ref dot, Dm.text("<b>Keyword:</b> []", keyword));
+                Dm.append(ref dot, I18n.T(Tx.keyword, keyword));
         }
         return dot;
     }
@@ -907,7 +907,7 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(IS_CULTIST(user)) || Dm.eq(user.stat, DEAD))
-            Dm.append(ref dot, Dm.text("<b>Sacrifices unrewarded:</b> []", (GLOB.sacrificed?.len ?? 0) - GLOB.sacrifices_used));
+            Dm.append(ref dot, I18n.T(Tx.sacrifices_unrewarded, (GLOB.sacrificed?.len ?? 0) - GLOB.sacrifices_used));
         return dot;
     }
 

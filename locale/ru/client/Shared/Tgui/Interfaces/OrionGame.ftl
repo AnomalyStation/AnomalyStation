@@ -122,3 +122,13 @@ market = Рынок
 raid = Налёт
 # machine draft
 leave = Уйти
+# machine draft
+food-left = Осталось еды: { $a1 }
+# machine draft
+fuel-left = Осталось топлива: { $a1 }
+# machine draft
+hull-parts = Детали корпуса: { $a1 }
+# machine draft
+electronics = Электроника: { $a1 }
+# machine draft
+engine-parts = Детали двигателя: { $a1 }

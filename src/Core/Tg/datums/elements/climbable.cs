@@ -50,7 +50,7 @@ public partial class datum_element_climbable : datum_element
     [SignalHandler]
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list["climbable"] = I18n.T(Tx.it_looks_like_it_can_be_climbed);
+        examine_list[I18n.T(Tx.climbable)] = I18n.T(Tx.it_looks_like_it_can_be_climbed);
     }
 
     // tg: code/datums/elements/climbable.dm:39

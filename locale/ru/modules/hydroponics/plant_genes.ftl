@@ -30,3 +30,7 @@ the-is-overtaken-by = { CAPITALIZE(CASE($a1, "nom")) } захвачен{ GENDER(
 the-spreads = { CAPITALIZE(CASE($a1, "nom")) } распространяется!
 # machine draft
 lets-out-burst-of-laughter = { CAPITALIZE(CASE($a1, "nom")) } разражается смехом.
+# machine draft
+releases-freezing-air-consuming-its-nutr = { CAPITALIZE(CASE($a1, "nom")) } выпускает морозный воздух, расходуя питательные вещества, чтобы нагреть содержимое.
+# machine draft
+releases-a-blast-of-hot-air-consuming = { CAPITALIZE(CASE($a1, "nom")) } выпускает струю горячего воздуха, расходуя питательные вещества, чтобы охладить содержимое.

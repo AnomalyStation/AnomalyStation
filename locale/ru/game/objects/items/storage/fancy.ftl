@@ -10,3 +10,5 @@ ooh-free-coupon = о, бесплатный купон
 remove-lighter = Убрать зажигалку
 # BandaStation: code/datums/elements/surgery_aid.dm
 remove = Убрать { $a1 }
+# machine draft
+theres-a-coupon-on-the-back-of = На обороте пачки есть купон! Его можно оторвать, когда она опустеет.

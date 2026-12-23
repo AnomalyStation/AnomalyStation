@@ -12,3 +12,5 @@ send-tram = Отправить трамвай
 tram-controls = Управление трамваем
 # machine draft
 check-tram-controller = Проверьте контроллер трамвая!
+# machine draft
+the-tram-is-travelling-to = Трамвай направляется в пункт «{ $a1 }»!

@@ -758,3 +758,73 @@ obj-item-dnainjector-xraymut = ДНК-инжектор (Рентген)
     .ins = ДНК-инжектором (Рентген)
     .pre = ДНК-инжекторе (Рентген)
     .gender = male
+# machine draft
+obj-item-dnainjector--desc = Дешёвый одноразовый автоинъектор, вводящий пользователю ДНК.
+# machine draft
+obj-item-dnainjector-activator--desc = При инъекции активирует текущую мутацию, если она есть у субъекта.
+# machine draft
+obj-item-dnainjector-antiblind--desc = ЭТО ЧУДО!!!
+# machine draft
+obj-item-dnainjector-anticlumsy--desc = Примените это для клоуна-охранника.
+# machine draft
+obj-item-dnainjector-anticough--desc = Прекратит этот ужасный шум.
+# machine draft
+obj-item-dnainjector-antideaf--desc = Вы снова будете слышать.
+# machine draft
+obj-item-dnainjector-antidwarf--desc = Поможет вырасти большим и сильным.
+# machine draft
+obj-item-dnainjector-antiepi--desc = Избавит вас от тряски на всю комнату.
+# machine draft
+obj-item-dnainjector-antifire--desc = Лечит огонь.
+# machine draft
+obj-item-dnainjector-antiglasses--desc = Выбросьте эти очки!
+# machine draft
+obj-item-dnainjector-antihulk--desc = Лечит зелёную кожу.
+# machine draft
+obj-item-dnainjector-antipressure--desc = Лечит огонь.
+# machine draft
+obj-item-dnainjector-antistutt--desc = Исправляет тот самый дефект речи.
+# machine draft
+obj-item-dnainjector-antitele--desc = Вы больше не сможете управлять своим разумом.
+# machine draft
+obj-item-dnainjector-antitour--desc = Вылечит синдром Туретта.
+# machine draft
+obj-item-dnainjector-antixray--desc = Вы будете видеть усерднее.
+# machine draft
+obj-item-dnainjector-blindmut--desc = Вы перестанете что-либо видеть.
+# machine draft
+obj-item-dnainjector-clumsymut--desc = Делает миньонов клоуна.
+# machine draft
+obj-item-dnainjector-coughmut--desc = Исторгнет из вашего горла звук ужаса.
+# machine draft
+obj-item-dnainjector-deafmut--desc = Простите, что вы сказали?
+# machine draft
+obj-item-dnainjector-dwarf--desc = Всё-таки мир тесен.
+# machine draft
+obj-item-dnainjector-epimut--desc = Трясись, трясись, тряси всю комнату!
+# machine draft
+obj-item-dnainjector-firemut--desc = Даёт вам огонь.
+# machine draft
+obj-item-dnainjector-glassesmut--desc = Вам понадобятся очки ботана.
+# machine draft
+obj-item-dnainjector-h2m--desc = Сделает вас блохастым мешком.
+# machine draft
+obj-item-dnainjector-hulkmut--desc = Это сделает вас большим и сильным, но наградит скверной болезнью кожи.
+# machine draft
+obj-item-dnainjector-m2h--desc = Сделает вас... менее волосатым.
+# machine draft
+obj-item-dnainjector-pressuremut--desc = Даёт вам огонь.
+# machine draft
+obj-item-dnainjector-stuttmut--desc = Заставит вас з-з-заикаттттьсяяя.
+# machine draft
+obj-item-dnainjector-telemut--desc = Супермозг с телекинезом!
+# machine draft
+obj-item-dnainjector-telemut-darkbundle--desc = Хорошо. Пусть ненависть течёт сквозь тебя.
+# machine draft
+obj-item-dnainjector-timed-h2m--desc = Сделает вас блохастым мешком.
+# machine draft
+obj-item-dnainjector-timed-hulk--desc = Это сделает вас большим и сильным, но наградит скверной болезнью кожи.
+# machine draft
+obj-item-dnainjector-tourmut--desc = Награждает тяжёлым случаем синдрома Туретта.
+# machine draft
+obj-item-dnainjector-xraymut--desc = Наконец-то вы увидите, чем занимается капитан.

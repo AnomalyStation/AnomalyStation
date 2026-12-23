@@ -10,3 +10,5 @@ the-network-is-currently = Сеть сейчас { $a1 }.
 network-linked = сеть подключена!
 # machine draft
 connection-lost = связь потеряна!
+# machine draft
+fully-operational = полностью работоспособна{ $a1 }

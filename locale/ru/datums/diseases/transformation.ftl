@@ -7,8 +7,14 @@ you-feel-a-stabbing-pain-in-your = Вы чувствуете колющую бо
 # machine draft
 you-let-go-of-what-you-were = Вы отпускаете то, что держали.
 # machine draft
-back = назад
+back = спина
 # BandaStation: code/__HELPERS/mobs.dm
 head = голова
 # machine draft
 leg = нога
+# machine draft
+your-itches = У вас чешется { $a1 }.
+# machine draft
+arm = рука
+# machine draft
+elbow = локоть

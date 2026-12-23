@@ -16,3 +16,5 @@ yes = Да
 no = Нет
 # machine draft
 which-part-do-you-wish-to-remove = Какую деталь вы хотите убрать?
+# machine draft
+do-you-want-to-lift-the-blockage = Хотите снять блокировку, из-за которой язык также нельзя сделать { $a1 }?

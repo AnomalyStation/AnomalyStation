@@ -50,3 +50,7 @@ module-rack = Стойка модулей
 controls = Управление
 # machine draft
 refreshes-module-and-link-data = Обновляет данные модулей и связей.
+# machine draft
+other-module-s-are-being-loaded-remotely = Удалённо загружается других модулей: { $a1 }.
+# machine draft
+cooldown-s = Перезарядка: { $a1 } с

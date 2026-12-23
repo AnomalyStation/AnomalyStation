@@ -54,3 +54,21 @@ optimal-temperature = Оптимальная температура
 optimal-ph-range = Оптимальный диапазон pH
 # machine draft
 recipe = Рецепт
+# machine draft
+units = { $a1 } / { $a2 } ед.
+# machine draft
+forms-at-k = Образуется при { $a1 } К
+# machine draft
+heat-between-k-k = Нагревать в пределах { $a1 }–{ $a2 } К
+# machine draft
+cool-between-k-k = Охлаждать в пределах { $a1 }–{ $a2 } К
+# machine draft
+keep-between-k-k = Держать в пределах { $a1 }–{ $a2 } К
+# machine draft
+keep-at-ph = Держать pH { $a1 }
+# machine draft
+keep-between-ph = Держать pH в пределах { $a1 }–{ $a2 }
+# machine draft
+part = { $a1 } ч.{" "}
+# machine draft
+part-2 = { $a1 } ч. { $a3 }

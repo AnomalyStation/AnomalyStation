@@ -16,3 +16,7 @@ supressives = Подавители
 put-the-sample-into-a-growing-vat = Поместите образец в чан для выращивания и залейте необходимые реагенты.
 # machine draft
 reduces-growth-of-other-cell-lines-when = Замедляет рост других клеточных линий, если не подавлен спейсациллином.
+# machine draft
+consume-units-of-every-nutrient-per-seco = Потребляет { $a1 } ед. каждого питательного вещества в секунду и растёт на { $a2 }%.
+# machine draft
+reduced-by-when-infected-with-viruses = Снижено на { $a1 }% при заражении вирусами.

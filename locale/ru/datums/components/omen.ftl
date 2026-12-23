@@ -55,3 +55,7 @@ hits-head-really-badly-falling-down = { CAPITALIZE(CASE($a1, "nom")) } силь�
 you-hit-your-head-really-badly-falling = Вы сильно ударяетесь головой при падении!
 # machine draft
 you-feel-fantastic = Вы чувствуете себя превосходно!
+# machine draft
+as-you-step-on-you-lose-footing = Наступив на { CASE($a1, "acc") }, вы теряете опору, переваливаетесь через перила и падаете за край!
+# machine draft
+you-see-your-reflection-but-it-is = Вы видите своё отражение, но оно злобно ухмыляется и смотрит прямо на вас!

@@ -129,3 +129,5 @@ grab-grab-locks-opponents-into-a-restrai = { $a1 }: Захват Захват. �
 shove-grab-decent-stamina-damage = { $a1 }: Толчок-захват. Приличный урон выносливости.
 # BandaStation: code/datums/martial/cqc.dm
 in-addition-by-having-your-throw-mode = <b><i>В дополнение, включив режим броска при нападении, вы переходите в режим активной защиты, где у вас есть шанс заблокировать удары противника, а иногда даже провести контратаку.</i></b>
+# machine draft
+shove-shove-punch-mainly-offensive-move = { $a1 }: толчок, толчок, удар. В основном атакующий приём: огромный урон и приличный урон выносливости.

@@ -648,3 +648,131 @@ obj-item-clothing-gloves-tinkerer = перчатки мастера
     .ins = перчатками мастера
     .pre = перчатках мастера
     .gender = female
+# machine draft
+obj-item-clothing-gloves-atmos--desc = Сверхпрочные перчатки пожарных. Толстые, негорючие и позволяют быстрее нести людей.
+# machine draft
+obj-item-clothing-gloves-botanic_leather--desc = Эти кожаные перчатки защищают от шипов, колючек, иголок и прочих опасных предметов растительного происхождения. А ещё они довольно тёплые.
+# machine draft
+obj-item-clothing-gloves-boxing--desc = Потому что вам так не хватало ещё одного повода бить коллег.
+# machine draft
+obj-item-clothing-gloves-boxing-evil--desc = От этих странных перчаток исходит необычайно злая аура.
+# machine draft
+obj-item-clothing-gloves-boxing-golden--desc = Действующий чемпион станции!
+# machine draft
+obj-item-clothing-gloves-bracer--desc = На случай, если вы ждёте, что вам дадут по рукам. Умеренно защищают руки.
+# machine draft
+obj-item-clothing-gloves-butchering--desc = Эти перчатки позволяют точно и легко разрывать тела.
+# machine draft
+obj-item-clothing-gloves-captain--desc = Царственные синие перчатки с красивой золотой отделкой, алмазным антиударным покрытием и встроенным тепловым барьером. Шикарно.
+# machine draft
+obj-item-clothing-gloves-cargo_gauntlet--desc = Эти неуклюжие рукавицы позволяют тащить вещи с большей уверенностью, что их у вас не отберут.
+# machine draft
+obj-item-clothing-gloves-chameleon--desc = Эти перчатки защищают от удара током.
+# machine draft
+obj-item-clothing-gloves-chief_engineer--desc = Эти перчатки обеспечивают отличную тепло- и электроизоляцию.
+# machine draft
+obj-item-clothing-gloves-color-black--desc = Эти перчатки огнестойкие.
+# machine draft
+obj-item-clothing-gloves-color-black-security--desc = Эти охранные перчатки снабжены микрочипами, помогающими быстро связывать подозреваемых.
+# machine draft
+obj-item-clothing-gloves-color-blue--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-brown--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-fyellow--desc = Эти перчатки — дешёвая подделка под те самые, вожделенные. Что может пойти не так?
+# machine draft
+obj-item-clothing-gloves-color-fyellow-old--desc = Старые изношенные изоляционные перчатки; будем надеяться, они ещё работают.
+# machine draft
+obj-item-clothing-gloves-color-green--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-grey--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-grey-protects_cold--desc = Пара толстых серых перчаток с подкладкой, защищающей от лютого холода.
+# machine draft
+obj-item-clothing-gloves-color-light_brown--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-orange--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-plasmaman--desc = Прикрывают эти скандально костлявые руки.
+# machine draft
+obj-item-clothing-gloves-color-plasmaman-botanic_leather--desc = Эти кожаные перчатки защищают ваши костлявые руки от шипов, колючек, иголок и прочих опасных предметов растительного происхождения.
+# machine draft
+obj-item-clothing-gloves-color-plasmaman-head_of_personnel--desc = Прикрывают эти скандально костлявые руки. Похоже на попытку сделать копию перчаток капитана.
+# machine draft
+obj-item-clothing-gloves-color-plasmaman-plasmanitrile--desc = Дорогие нитриловые перчатки для плазмаменов.
+# machine draft
+obj-item-clothing-gloves-color-plasmaman-radio--desc = Позволяют плазмаменам с плохо поставленной речью использовать язык жестов по связи.
+# machine draft
+obj-item-clothing-gloves-color-purple--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-rainbow--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-red--desc = Пара перчаток, ничем особенным не выглядят.
+# machine draft
+obj-item-clothing-gloves-color-red-insulated--desc = Эти перчатки защищают от удара током.
+# machine draft
+obj-item-clothing-gloves-color-white--desc = Выглядят весьма нарядно.
+# machine draft
+obj-item-clothing-gloves-color-yellow--desc = Эти перчатки защищают от удара током.
+# machine draft
+obj-item-clothing-gloves-color-yellow-heavy--desc = Удешевлённая версия стандартных изоляционных перчаток с внутренней керамической подкладкой, компенсирующей посредственную резину. Из-за лишнего веса в них неудобнее работать.
+# machine draft
+obj-item-clothing-gloves-color-yellow-sprayon--desc = И как ты их теперь снимешь, ботаник?
+# machine draft
+obj-item-clothing-gloves-combat--desc = Эти тактические перчатки огнеупорны и электроизолированы.
+# machine draft
+obj-item-clothing-gloves-combat-floortile--desc = Мне кажется или на полу лежит пара перчаток?
+# machine draft
+obj-item-clothing-gloves-combat-wizard--desc = Эти перчатки заколдованы, чтобы быть электроизолированными и огнеупорными.
+# machine draft
+obj-item-clothing-gloves-cut--desc = Эти перчатки защитили бы от удара током... будь пальцы закрыты.
+# machine draft
+obj-item-clothing-gloves-cut-heirloom--desc = Старые перчатки, которые ваш прадед много лун назад украл из инженерного отдела. В последнее время им пришлось несладко.
+# machine draft
+obj-item-clothing-gloves-divine_archer--desc = Наручи — мудрый выбор для лучников, не желающих, чтобы одежда мешала натягивать тетиву и стрелять.
+# machine draft
+obj-item-clothing-gloves-fingerless--desc = Простые чёрные перчатки без пальцев для тружеников.
+# machine draft
+obj-item-clothing-gloves-fingerless-punch_mitts--desc = Перчатки без пальцев с мерзкими шипами. Позволяют владельцу использовать боевую технику с дурной славой — охотничий бокс. Этот стиль позволяет молниеносно молотить зверьё в кашу. Отличная тренировка. Крайне не рекомендуется тем, кто хочет выжить.
+# machine draft
+obj-item-clothing-gloves-fishing--desc = Пара перчаток, чтобы рыбачить без удочки, одной лишь грубой <b>атлетической</b> силой. Заодно отличный тренажёр. <i><b>ВНИМАНИЕ</b>: возможны травмы при ловле крупной рыбы.</i>
+# machine draft
+obj-item-clothing-gloves-gauntlets--desc = Кирки... для ваших рук!
+# machine draft
+obj-item-clothing-gloves-kaza_ruk-combatglovesplus--desc = Эти тактические перчатки огнеупорны и электроизолированы. Они словно ведут вас по приёмам недружелюбного к людям-ящерам варианта тизиранского боевого искусства Каза Рук.
+# machine draft
+obj-item-clothing-gloves-kaza_ruk-sec--desc = Эти перчатки словно ведут вас по приёмам недружелюбного к людям-ящерам варианта тизиранского боевого искусства Каза Рук. Вы не совсем понимаете, как им это удаётся. Наверное, наниты.
+# machine draft
+obj-item-clothing-gloves-kim--desc = Дышащие красные перчатки для умелого обращения с ручкой и блокнотом.
+# machine draft
+obj-item-clothing-gloves-latex--desc = Дешёвые стерильные латексные перчатки. Хорошая хватка позволяет быстрее переносить людей.
+# machine draft
+obj-item-clothing-gloves-latex-coroner--desc = Чёрные латексные перчатки с супергидрофобным покрытием. Удобны, чтобы поднимать тела, а не тащить их, оставляя кровавый след.
+# machine draft
+obj-item-clothing-gloves-latex-nitrile--desc = Дорогие стерильные перчатки толще латексных. Отличная хватка позволяет очень быстро переносить пациентов и быстрее пользоваться разными химическими средствами.
+# machine draft
+obj-item-clothing-gloves-mod--desc = Пара рукавиц для МОД-костюма.
+# machine draft
+obj-item-clothing-gloves-plate--desc = Как перчатки, только из металла.
+# machine draft
+obj-item-clothing-gloves-race--desc = Чрезвычайно тонкой работы перчатки для спортсменов, участвующих в соревнованиях по скоростной стрельбе.
+# machine draft
+obj-item-clothing-gloves-radio--desc = Пара электронных перчаток, беспроводно подключающихся к ближайшим рациям. Позволяют пользователям языка жестов «говорить» по связи.
+# machine draft
+obj-item-clothing-gloves-rapid--desc = От одного их вида вас тянет отметелить кого-нибудь до полусмерти.
+# machine draft
+obj-item-clothing-gloves-tackler--desc = Особые перчатки, управляющие сосудами рук владельца: они позволяют нырять головой в стену и одним прыжком сбивать убегающих преступников.
+# machine draft
+obj-item-clothing-gloves-tackler-combat--desc = Боевые перчатки высшего качества с мощным усилением, дающие преимущество в захватах ближнего боя, хотя и утомляют сильнее обычных цепких перчаток. А ещё огнеупорные!
+# machine draft
+obj-item-clothing-gloves-tackler-combat-insulated--desc = Боевые перчатки превосходного качества: хороши для захватов и к тому же гасят удары током.
+# machine draft
+obj-item-clothing-gloves-tackler-dolphin--desc = Обтекаемые цепкие перчатки: хуже сбивают с ног, зато лучше позволяют нестись по коридорам и устраивать аварии.
+# machine draft
+obj-item-clothing-gloves-tackler-football--desc = Перчатки для футболистов! Учат захватывать по-профессиональному.
+# machine draft
+obj-item-clothing-gloves-tackler-offbrand--desc = Потрёпанные перчатки без пальцев, обмотанные липкой лентой. Берегитесь всякого, кто их носит: у него явно нет ни стыда, ни того, что можно потерять.
+# machine draft
+obj-item-clothing-gloves-tackler-rocket--desc = Предел высокого риска и высокой награды: идеально, когда нужно остановить преступника за пятнадцать метров или умереть, пытаясь. Запрещены в большинстве спинвардских лиг американского футбола и регби.
+# machine draft
+obj-item-clothing-gloves-tinkerer--desc = Перегруженные наворотами инженерные перчатки с настроенными подпрограммами автоматического строительства, ускоряющими стройку.

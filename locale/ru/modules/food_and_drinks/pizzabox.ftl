@@ -76,3 +76,11 @@ access-wires = Провода доступа
 this-pizza-box-is-anomalous-and-will = Эта коробка из-под пиццы аномальна и будет производить бесконечную пиццу.
 # machine draft
 another-pizza-immediately-appears-in-the = В коробке тут же появляется ещё одна пицца, что за чёрт?
+# machine draft
+it-appears-to-have-inside-use-your = { $a1 } Похоже, внутри { CASE($a2, "nom") }{ $a3 }. Достаньте это другой рукой.
+# machine draft
+a-pile-of-boxes-suited-for-pizzas = { $a1 ->
+    [one] Стопка коробок для пиццы. Похоже, в стопке { $a1 } коробка.
+    [few] Стопка коробок для пиццы. Похоже, в стопке { $a1 } коробки.
+   *[other] Стопка коробок для пиццы. Похоже, в стопке { $a1 } коробок.
+    }

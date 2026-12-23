@@ -12,3 +12,11 @@ compact-view = Компактный вид
 no-abilities-found = Способности не найдены.
 # machine draft
 no-abilities-in-this-category = В этой категории нет способностей.
+# machine draft
+readapt = Перестроиться ({ $a1 })
+# machine draft
+dna = ДНК: { $a1 }
+# machine draft
+cost-dna = Цена: { $a1 } ДНК
+# machine draft
+owned = { $a1 } (изучено)

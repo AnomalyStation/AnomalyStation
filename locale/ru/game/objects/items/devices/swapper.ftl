@@ -28,3 +28,5 @@ linked-alt-click-to-break-the-quantum = <b>Связано.</b> Alt-клик, ч�
 you-break-the-current-quantum-link = Вы разрываете текущую квантовую связь.
 # machine draft
 activates-and-you-find-yourself-somewher = { CAPITALIZE(CASE($a1, "nom")) } активируется, и вы оказываетесь где-то в другом месте.
+# machine draft
+not-linked-use-on-another-quantum-spin = <b>Нет связи.</b> Примените на другом квантовом спиновом инвертере, чтобы установить квантовую связь.

@@ -58,3 +58,5 @@ look-like-its-system-is-corrupted-and = { CAPITALIZE(CASE($a1, "nom")) } выг�
         [neuter] его
         [plural] их
     } система повреждена и требует перезагрузки.
+# machine draft
+cyborg = киборг

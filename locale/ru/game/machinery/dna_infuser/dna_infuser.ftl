@@ -66,3 +66,5 @@ only-creatures = только существа!
 no-sample-to-eject = нет образца для извлечения!
 # machine draft
 ejected-sample = образец извлечён
+# machine draft
+dna-too-complicated-to-infuse-the-machin = ДНК слишком сложна для инфузии. Сначала машине нужно влить более простую ДНК.

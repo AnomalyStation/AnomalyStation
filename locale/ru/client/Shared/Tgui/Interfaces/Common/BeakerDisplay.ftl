@@ -16,3 +16,9 @@ insert = Вставить
 you-need-to-hold-a-container-in = Вам нужно держать контейнер в руке
 # machine draft
 no-beaker-loaded = Мензурка не загружена
+# machine draft
+units-of = { $a1 } ед.: { $a2 }
+# machine draft
+units = { $a1 }/{ $a2 } ед.
+# machine draft
+units-2 = { $a1 } / { $a2 } ед.{" "}

@@ -10,3 +10,5 @@ the-name-cant-be-used-only-latin = Имя "{ $a1 }" использовать н�
 the-following-quirks-are-incompatible-wi = Следующие черты несовместимы с вашим видом:
 # machine draft
 your-quirks-have-been-reset = Ваши причуды сброшены.
+# machine draft
+the-name-cant-be-used-a-name = Имя «{ $a1 }» использовать нельзя. В имени можно использовать: { $a2 }, и должно быть не меньше двух букв.

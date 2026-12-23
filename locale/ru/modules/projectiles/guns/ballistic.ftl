@@ -126,3 +126,21 @@ tinkering = возня...
 you-modify-now-it-will-fire-rounds = Вы изменяете { CASE($a1, "acc") }. Теперь за раз будет выпущено выстрелов: { $a2 }.
 # machine draft
 you-reset-now-it-will-fire-rounds = Вы сбрасываете настройки { CASE($a1, "gen") }. Теперь за раз будет выпущено выстрелов: { $a2 }.
+# machine draft
+as-if-to-add-insult-to-injury = Словно в довершение всех бед, { CASE($a1, "nom") } падает самым удачным образом... чтобы обжечь вам { $a2 }.
+# machine draft
+it-has-round-remaining = Осталось патронов: <b>{ $a1 }</b>.
+# machine draft
+it-does-not-seem-to-have-a = Похоже, патрона в патроннике нет.
+# machine draft
+the-is-locked-back-and-needs-to = { CAPITALIZE($a1) } на задержке: перед стрельбой или чисткой нагара нужно снять с задержки.
+# machine draft
+it-has-a-suppressor = Имеется глушитель { $a1 }
+# machine draft
+you-get-the-feeling-this-might-explode = У вас такое чувство, что при выстреле эта штука может взорваться...
+# machine draft
+given-the-state-of-the-gun-there = Учитывая состояние оружия, вероятность осечки составляет { $a1 }%.
+# machine draft
+you-get-a-feeling-this-might-explode = У вас такое чувство, что эта штука может взорваться, если стрелять неподходящими боеприпасами...
+# machine draft
+given-the-state-of-the-gun-there-2 = Учитывая состояние оружия, вероятность осечки составляет { $a1 }.

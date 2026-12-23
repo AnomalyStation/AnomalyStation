@@ -10,3 +10,5 @@ is-already-wearing-somthing-on-their-fac = { CAPITALIZE(CASE($a1, "nom")) } уж
 taping-mouth = заклеивание рта...
 # machine draft
 is-attempting-to-tape-your-mouth-closed = { CAPITALIZE(CASE($a1, "nom")) } пытается заклеить вам рот скотчем!
+# machine draft
+you-feel-a-massive-pain-as-hundreds = Вы чувствуете жуткую боль, когда сотни крошечных шипов вырываются из вашего лица!

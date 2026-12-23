@@ -51,3 +51,11 @@ your-arm-is-mutilated-as-you-fail = Вашу руку калечит, когда
 s-arm-is-violently-torn-off-as = Руку { CASE($a1, "gen") } яростно отрывает, когда { $a2 } даёт осечку клинком в ножнах!
 # machine draft
 your-arm-is-torn-off-as-you = Вашу руку отрывает, когда вы не можете безопасно выстрелить клинком!
+# machine draft
+begins-belting-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает хлестать себя { CASE($a3, "ins") }! Похоже, это попытка покончить с собой!
+# machine draft
+a-set-of-snack-tical-webbing-worn = Комплект «снэк-тической» разгрузки, которую носят спортсмены VR-спортивного подразделения { $a1 }.
+# machine draft
+swiftly-draws-and-strikes-during-attack-2 = { CAPITALIZE(CASE($a1, "nom")) } стремительно выхватывает { CASE($a2, "acc") } и наносит удар по { CASE($a3, "dat") } во время атаки, так что рука отлетает прочь!
+# machine draft
+you-feel-a-sharp-pain-as-your = Вы чувствуете резкую боль: сила удара калечит вашу руку!

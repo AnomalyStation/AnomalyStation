@@ -202,3 +202,17 @@ auto-the-closest-of-the-picked-languages = Авто (ближайший из в�
 system-language = Язык системы
 # machine draft
 language = Язык
+# machine draft
+vertical-sync = Вертикальная синхронизация
+# machine draft
+frame-rate-cap = Ограничение частоты кадров
+# machine draft
+extreme-is-every-setting-at-its-highest = «Экстремальный» — все настройки на максимуме, сверх того, что плавно тянет современное оборудование. Рекомендуемый высший пресет — «Высокий».
+# machine draft
+upscaling-fsr-more-fps-for-a-softer = Апскейлинг (FSR): больше FPS ценой более мягкой картинки
+# machine draft
+master = Общая
+# machine draft
+delete-the-downloaded-files = Удалить загруженные файлы: { $a1 }
+# machine draft
+monitors-own-x = Как у монитора ({ $a1 } x { $a2 })

@@ -22,3 +22,5 @@ distance = Расстояние
 power = Питание
 # machine draft
 toggle = Переключить
+# machine draft
+turrets = Турели ({ $a1 })

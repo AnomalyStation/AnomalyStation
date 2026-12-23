@@ -8,3 +8,5 @@ insert-your-coupon-code-here = Введите здесь код купона
 redeemed-coupons = Погашенные купоны
 # machine draft
 printed-coupons = Напечатанные купоны
+# machine draft
+off = { $a1 } (СКИДКА { $a2 }%)

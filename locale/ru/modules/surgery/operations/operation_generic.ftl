@@ -82,3 +82,9 @@ you-make-an-incision-in-the-organs = Вы делаете надрез в орг�
 makes-an-incision-in-the-organs-within = { CAPITALIZE(CASE($a1, "nom")) } делает надрез в органах внутри { CASE($a2, "gen") }!
 # machine draft
 you-feel-a-sharp-pain-from-inside = Вы чувствуете резкую боль внутри { CASE($a1, "gen") }!
+# machine draft
+you-feel-a-severe-stinging-pain-spreadin = Вы чувствуете сильную жгучую боль, расходящуюся по коже, когда её оттягивают ({ $a1 }).
+# machine draft
+your-is-being = Ваша часть тела ({ $a1 }): { $a2 }!
+# machine draft
+you-feel-a-grinding-sensation-in-your = Вы чувствуете скрежет, когда кости вправляют на место ({ $a1 }).

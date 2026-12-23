@@ -62,3 +62,9 @@ click-shortcuts = <b>Горячие клики:</b>
 ctrl-click-a-slime-to-scan-it = &bull; Ctrl-клик по слайму, чтобы просканировать его.
 # machine draft
 alt-click-a-slime-to-feed-it = &bull; Alt-клик по слайму, чтобы скормить ему зелье.
+# machine draft
+needs-to-have-at-least-1-monkey = В { CASE($a1, "pre") } должна храниться хотя бы 1 обезьяна. Сейчас обезьян: { $a2 }.
+# machine draft
+shift-click-a-slime-to-pick-it = &bull; Shift-клик по слайму, чтобы подобрать его, или по полу, чтобы выпустить всех удерживаемых слаймов.
+# machine draft
+ctrl-click-or-a-dead-monkey-to = &bull; Ctrl-клик по мёртвой обезьяне, чтобы переработать её, или по полу, чтобы разместить новую обезьяну.

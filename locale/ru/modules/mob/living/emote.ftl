@@ -32,3 +32,9 @@ unable-to-use-this-emote-must-be = Невозможно использовать
 you-ready-your-kiss-blowing-hand = Вы готовите руку для воздушного поцелуя.
 # machine draft
 youre-incapable-of-blowing-a-kiss-in = В вашем нынешнем состоянии вы не способны послать воздушный поцелуй.
+# machine draft
+you-cannot-send-custom-emotes-banned = Вы не можете отправлять свои эмоции (бан).
+# machine draft
+that-emote-contained-a-word-prohibited-i = Эта эмоция содержит слово, запрещённое в IC-эмоциях! Ознакомьтесь с правилами сервера.
+# machine draft
+your-emote-contains-are-you-sure-you = Ваша эмоция содержит "{ $a1 }". "{ $a2 }", вы уверены, что хотите её отправить?

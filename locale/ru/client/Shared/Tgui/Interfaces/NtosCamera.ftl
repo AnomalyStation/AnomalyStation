@@ -14,3 +14,5 @@ phototrasen-images-tap-right-click-with = Phototrasen Images - нажмите (�
 half-width-aperture = Половина ширины апертуры:
 # machine draft
 half-height-aperture = Половина высоты апертуры:
+# machine draft
+you-need-at-least-sheet-of-paper = Чтобы напечатать фото, нужно листов бумаги не меньше: { $a1 }.

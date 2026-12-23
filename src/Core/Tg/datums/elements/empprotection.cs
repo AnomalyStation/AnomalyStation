@@ -60,20 +60,20 @@ public partial class datum_element_empprotection : datum_element
 
         if (Dm.eq(Dm.bitand(flags, EMP_PROTECT_ALL), EMP_PROTECT_ALL))
         {
-            examine_list["EMP proof"] = I18n.T(Tx.unaffected_by_electromagnetic_pulses_and, source.p_They(), source.p_are(), source.p_their());
+            examine_list[I18n.T(Tx.emp_proof)] = I18n.T(Tx.unaffected_by_electromagnetic_pulses_and, source.p_They(), source.p_are(), source.p_their());
             return;
         }
 
         if (Dm.truthy(Dm.bitand(flags, EMP_PROTECT_SELF)))
-            examine_list["EMP resilient"] = I18n.T(Tx.unaffected_by_electromagnetic_pulses, source.p_They(), source.p_are());
+            examine_list[I18n.T(Tx.emp_resilient)] = I18n.T(Tx.unaffected_by_electromagnetic_pulses, source.p_They(), source.p_are());
 
         if (Dm.eq(Dm.bitand(flags, Dm.bitor(EMP_PROTECT_CONTENTS, EMP_PROTECT_WIRES)), Dm.bitor(EMP_PROTECT_CONTENTS, EMP_PROTECT_WIRES)))
-            examine_list["partially EMP blocking"] = I18n.T(Tx.protects_wiring_and_contents_from_electr, source.p_They(), source.p_their());
+            examine_list[I18n.T(Tx.partially_emp_blocking)] = I18n.T(Tx.protects_wiring_and_contents_from_electr, source.p_They(), source.p_their());
 
         else if (Dm.truthy(Dm.bitand(flags, EMP_PROTECT_CONTENTS)))
-            examine_list["partially EMP blocking"] = I18n.T(Tx.protects_contents_from_electromagnetic_p, source.p_They(), source.p_their());
+            examine_list[I18n.T(Tx.partially_emp_blocking)] = I18n.T(Tx.protects_contents_from_electromagnetic_p, source.p_They(), source.p_their());
 
         else if (Dm.truthy(Dm.bitand(flags, EMP_PROTECT_WIRES)))
-            examine_list["partially EMP blocking"] = I18n.T(Tx.protects_wiring_from_electromagnetic_pul, source.p_They(), source.p_their());
+            examine_list[I18n.T(Tx.partially_emp_blocking)] = I18n.T(Tx.protects_wiring_from_electromagnetic_pul, source.p_They(), source.p_their());
     }
 }

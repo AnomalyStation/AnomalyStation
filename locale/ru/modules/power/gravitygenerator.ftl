@@ -12,3 +12,7 @@ you-mend-the-damaged-framework = Вы чините повреждённый ка
 you-secure-the-plating-to-the-framework = Вы крепите обшивку к каркасу.
 # machine draft
 you-secure-the-screws-of-the-framework = Вы закрепляете винтами каркас.
+# machine draft
+the-entire-frame-is-barely-holding-toget = Весь каркас еле держится, нужно заново затянуть <b>винты</b>.
+# machine draft
+theres-lots-of-broken-seals-on-the = На каркасе много разошедшихся швов, не помешала бы <b>сварка</b>.

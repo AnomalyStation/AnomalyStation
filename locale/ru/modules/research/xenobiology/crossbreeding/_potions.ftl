@@ -86,3 +86,5 @@ the-slime-is-dead = Слизень мёртв!
 the-slime-already-has-no-chance-of = У слайма уже нет шансов мутировать!
 # machine draft
 you-feed-the-slime-the-omnistabilizer-it = Вы скармливаете слайму омностабилизатор. В этом цикле он не будет мутировать!
+# machine draft
+you-pour-the-potion-onto-and-the = Вы выливаете зелье на { CASE($a1, "acc") }, и жидкость застывает в его копию!

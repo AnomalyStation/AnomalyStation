@@ -587,3 +587,91 @@ obj-item-stack-wrapping_paper = Подарочная бумага
     .ins = Подарочной бумагой
     .pre = Подарочной бумаге
     .gender = female
+# machine draft
+obj-item-stack-ammonia_crystals--desc = Кристаллизованный аммиак. Кому-то он ценен, но вряд ли вам.
+# machine draft
+obj-item-stack-arcadeticket--desc = Ух ты! Накопив достаточно таких, можно купить велосипед! ...Ага, как же.
+# machine draft
+obj-item-stack-cable_coil--desc = Моток изолированного силового кабеля.
+# machine draft
+obj-item-stack-candela_beacon--desc = Выдвижной шахтёрский маяк типа «Кандела», способный связываться с ближайшими маяками и устройствами, образуя навигационную сеть без спутников.
+# machine draft
+obj-item-stack-cannonball--desc = Стопка тяжёлых пласталевых пушечных ядер. Артиллерия космической эпохи!
+# machine draft
+obj-item-stack-cannonball-emp--desc = Заряд с двумя камерами, содержимое которых смешивается при ударе и создаёт химический ЭМИ. Что всё это значит? Кто знает. С этими новомодными штуками современное пиратство совсем потеряло душу.
+# machine draft
+obj-item-stack-cannonball-shellball--desc = Разрывное пушечное ядро против техники и батарей. Отлично справляется с любой стеной, обеспечивая лёгкий вход.
+# machine draft
+obj-item-stack-cannonball-the_big_one--desc = Безумное количество взрывчатки, набитое в массивное ядро. Последнее ядро, которое вы выпустите в бою, — в основном потому, что потом стрелять будет не по чему.
+# machine draft
+obj-item-stack-cannonball-trashball--desc = Ком плотно спрессованного мусора. Сойдёт за пушечное ядро, но класть это в настоящую пушку, пожалуй, вредно для здоровья.
+# machine draft
+obj-item-stack-circuit_stack--desc = Плотный переусложнённый пучок электроники, пытавшийся быть многоцелевой схемой. Из него можно вынуть платы... если не истечёте кровью в процессе.
+# machine draft
+obj-item-stack-conveyor--desc = Сборка конвейерной ленты.
+# machine draft
+obj-item-stack-ducts--desc = Стопка труб для жидкостей.
+# machine draft
+obj-item-stack-license_plates-empty--desc = Вместо номера здесь может быть цитата вроде «Живи, смейся, люби».
+# machine draft
+obj-item-stack-license_plates-filled--desc = Тюремный труд окупается.
+# machine draft
+obj-item-stack-light_w--desc = Стеклянная плитка, в которую каким-то образом вмонтирована проводка.
+# machine draft
+obj-item-stack-marker_beacon--desc = Устройства для подсветки пути марки Prism. Шахтёры отмечают ими дороги и предупреждают об опасности.
+# machine draft
+obj-item-stack-medical-poultice--desc = Разновидность примитивной травяной припарки.{"\u000A"}По традиции ею готовят тела к траурному пиру, но она лечит и ссадины с ожогами у живых, хотя при таком применении может вызывать одышку.{"\u000A"}Она пропитана древней мудростью.
+# machine draft
+obj-item-stack-medical-wrap--desc = То, чем можно кого-то обернуть, словно объятиями.
+# machine draft
+obj-item-stack-medical-wrap-gauze--desc = Рулон эластичной ткани, отлично стабилизирующий любые раны — от порезов и ожогов до переломов.
+# machine draft
+obj-item-stack-medical-wrap-sticky_tape--desc = Служит, чтобы приклеивать что-то к чему-то, чтобы приклеить это что-то к людям.
+# machine draft
+obj-item-stack-medical-wrap-sticky_tape-duct--desc = Лента для заделки проколов, дыр и поломок в предметах. Инженеры клянутся ею почти при любом ремонте. Может, даже СЛИШКОМ...
+# machine draft
+obj-item-stack-medical-wrap-sticky_tape-pointy--desc = Служит, чтобы приклеивать что-то к чему-то, чтобы воткнуть это что-то в людей.
+# machine draft
+obj-item-stack-medical-wrap-sticky_tape-pointy-super--desc = Вы и не знали, что лента может выглядеть так зловеще. Добро пожаловать на космическую станцию 13.
+# machine draft
+obj-item-stack-medical-wrap-sticky_tape-super--desc = Возможно, самое хулиганское вещество в галактике. Использовать с крайней неосторожностью.
+# machine draft
+obj-item-stack-medical-wrap-sticky_tape-surgical--desc = Создана для склеивания сломанных костей вместе с костным гелем, а не для розыгрышей.
+# machine draft
+obj-item-stack-ore-bluespace_crystal--desc = Светящийся блюспейс кристалл, о принципе действия которого известно немногое. Выглядит очень хрупким.
+# machine draft
+obj-item-stack-ore-bluespace_crystal-artificial--desc = Искусственно созданный блюспейс кристалл, выглядит хрупким.
+# machine draft
+obj-item-stack-ore-slag--desc = Совершенно бесполезен.
+# machine draft
+obj-item-stack-package_wrap--desc = В это можно заворачивать предметы.
+# machine draft
+obj-item-stack-package_wrap-small--desc = В это можно заворачивать предметы. Рулон какой-то тощий.
+# machine draft
+obj-item-stack-pipe_cleaner_coil--desc = Моток ёршиков для труб. Годится для поделок, но не для строительства.
+# machine draft
+obj-item-stack-rods--desc = Какие-то прутья. Годятся для стройки или чего-то такого.
+# machine draft
+obj-item-stack-rods-lava--desc = Обработанные специальные железные прутья. В вакууме космоса их покрытие отваливается, зато они выдерживают чудовищный жар кипящей лавы.
+# machine draft
+obj-item-stack-rods-shuttle--desc = Обработанные специальные железные прутья для строительства каркасов шаттлов или расширения существующих.
+# machine draft
+obj-item-stack-telecrystal--desc = Покрыт сетью тонко выгравированных геометрических узоров и пульсирует подозрительно заманчивой энергией.
+# machine draft
+obj-item-stack-thermoplastic--desc = Напольная плитка с высоким сцеплением. Искрится на свету.
+# machine draft
+obj-item-stack-wall_filling-plastitanium--desc = Заполнение для стандартной пластитановой стены.
+# machine draft
+obj-item-stack-wall_filling-plastitanium-pod--desc = Заполнение для стены тёмного шаттла. Тёмная тема включена.
+# machine draft
+obj-item-stack-wall_filling-plastitanium-redpod--desc = Заполнение для стены красного тёмного шаттла. Весьма угрожающий вид.
+# machine draft
+obj-item-stack-wall_filling-plastitanium-survivalpod--desc = Заполнение для стены спасательной капсулы, которую часто используют для добычи во враждебной среде.
+# machine draft
+obj-item-stack-wall_filling-plastitaniumglass--desc = Заполнение для стандартного окна из пластитанового стекла.
+# machine draft
+obj-item-stack-wall_filling-plastitaniumglass-pod--desc = Заполнение для изящного, но грозного окна. Встречается в основном во враждебной среде.
+# machine draft
+obj-item-stack-wrapping_paper--desc = Заверните посылки в эту праздничную бумагу, чтобы получились подарки.
+# machine draft
+obj-item-stack-wrapping_paper-small--desc = Заверните посылки в эту праздничную бумагу, чтобы получились подарки. Рулон какой-то тощий.

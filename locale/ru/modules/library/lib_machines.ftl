@@ -83,3 +83,11 @@ begins-to-hum-as-it-warms-up = { CAPITALIZE(CASE($a1, "nom")) } начинает
 whirs-as-it-prints-and-binds-a = { CAPITALIZE(CASE($a1, "nom")) } жужжит, печатая и переплетая новую книгу.
 # machine draft
 print-job = Задание печати №{ $a1 }
+# machine draft
+upload-complete-your-uploaded-title-is-n = Загрузка завершена. Загруженная вами книга теперь доступна в новостных терминалах станции.
+# machine draft
+upload-complete-uploaded-title-will-be-a = Загрузка завершена. Скоро загруженную книгу можно будет напечатать
+# machine draft
+s-printer-hums-as-it-produces-a = Принтер { CASE($a1, "gen") } гудит и выдаёт полностью переплетённую книгу. Как он это сделал?
+# machine draft
+the-book-binder-is-busy-please-wait = Переплётная машина занята. Дождитесь окончания предыдущей операции.

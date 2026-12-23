@@ -52,3 +52,5 @@ you-calmly-yet-firmly-state-your-discont = Вы спокойно, но твёр�
 your-legs-start-to-cave-in-to = Ваши ноги начинают подгибаться под вашей подавляющей гравитацией!
 # machine draft
 your-bones-fragment-horribly-as-the-grav = Ваши кости ужасающе дробятся, пока гравитация давит на вас!
+# machine draft
+the-gravity-of-this-situation-makes-your = Тяжесть положения заставляет ваши кости ломаться, словно палочки от эскимо!

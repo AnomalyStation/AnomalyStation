@@ -36,3 +36,5 @@ this-shell-has-no-usb-ports = у этой оболочки нет USB-порто
 no-circuit-inside = внутри нет схемы
 # machine draft
 circuit-is-locked = схема заблокирована!
+# machine draft
+the-integrated-circuit-is-non-functional = <b>Интегральная схема не работает, пока оболочка не закреплена.</b>

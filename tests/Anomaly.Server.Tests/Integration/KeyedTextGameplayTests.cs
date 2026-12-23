@@ -6,6 +6,11 @@ using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Atom = Anomaly.Core.Tg.Texts.game_atom_atom_examine;
+using Items = Anomaly.Core.Tg.Texts.game_objects_items;
+using Job = Anomaly.Core.Tg.Texts.modules_jobs_job_types__job;
+using Lists = Anomaly.Core.Tg.Texts.__HELPERS__lists;
+using Objs = Anomaly.Core.Tg.Texts.game_objects_objs;
 
 namespace Anomaly.Server.Tests.Integration;
 
@@ -116,5 +121,136 @@ public class KeyedTextGameplayTests
             Directory.Delete(folder, true);
         }
         finally { Loc.Set(null); }
+    }
+
+    // The records of a line's runs, and the records inside them.
+    private static IEnumerable<TextRecord> Records(ServerText line)
+    {
+        IEnumerable<TextRecord> Of(TextRecord r) => r.Args.Where(a => a.Nested != null).SelectMany(a => Of(a.Nested)).Prepend(r);
+        return (line.Runs ?? []).SelectMany(run => Of(run.Record));
+    }
+
+    // Runs <paramref name="check"/> with a language "zz" whose only messages are the given ones.
+    private static void InLanguage((TextKey Key, string Fluent)[] messages, Action check)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "anomaly-keyed-text-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            foreach (var group in messages.GroupBy(m => m.Key.Id.Substring(0, m.Key.Id.LastIndexOf('/'))))
+            {
+                string file = Path.Combine(folder, group.Key + ".ftl");
+                Directory.CreateDirectory(Path.GetDirectoryName(file));
+                File.WriteAllLines(file, group.Select(m => m.Key.Id.Substring(group.Key.Length + 1) + " = " + m.Fluent));
+            }
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf));
+            check();
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally
+        {
+            Loc.Set(null);
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Fact]
+    public void The_first_clients_own_join_comes_with_its_keys()
+    {
+        var config = new ServerConfig { Seed = 19114, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19114, TimeoutSteps = 4000 }, config, strict: false);
+        List<ServerText> Joined(string name, bool localized)
+        {
+            var client = new GameClient(w.Network.CreateClient(), "127.0.0.1", w.Server.Port, name) { Localized = localized };
+            var got = new List<ServerText>();
+            client.ServerTextReceived += got.Add;
+            Assert.Equal(FeedPhase.Playing, w.Connect(client));
+            w.Adopt(name, client);
+            w.Run(Second);
+            return got;
+        }
+
+        List<ServerText> alice = Joined("Alice", true);
+        ServerText role = Assert.Single(alice, t => (t.Html ?? "").Contains("You are the Assistant."));
+        Assert.All(Joined("Bob", false), t => Assert.Null(t.Runs));
+        InLanguage([(Job.you_are_the, "Вы { $a1 }."), (Job.prefix_your_message_with_h_to_speak, "<b>Пишите :h.</b>")], () =>
+        {
+            string shown = Loc.Html(role.Html, role.Runs);
+            Assert.Contains("<b>Вы Assistant.</b>\n", shown);
+            Assert.Contains("\n&bull; As the Assistant you answer directly to", shown); // no text in this language
+            Assert.Contains("\n&bull; <b>Пишите :h.</b>", shown);
+        });
+
+        // a replay joins them the same way
+        CommandLog log = CommandLog.Parse(w.Host.Log.ToText(), out string error);
+        Assert.Null(error);
+        Assert.Equal(new[] { ("Alice", true), ("Bob", false) }, log.Commands.Where(c => c.Kind == CommandKind.Join).Select(c => (c.Text, c.Localized)));
+
+        // the arrival, as the announcement system says it
+        var heard = new List<ServerText>();
+        w.Players[0].Client.ServerTextReceived += heard.Add;
+        In(w, () =>
+        {
+            mob a = (GLOB.directory["alice"] as client).mob;
+            object line = Dm.@new<datum_aas_config_entry_arrival>().compile_announce(Dm.list(Dm.kv("PERSON", "Carol"), Dm.kv("RANK", "Botanist")));
+            Assert.Equal("Carol has signed up as Botanist", line);
+            Anomaly.Core.Kernel.Waiting.Detach(Dm.@new<obj_item_crowbar>(a.loc).say(line));
+            return 0;
+        });
+        w.Run(Second);
+        ServerText arrival = Assert.Single(heard, t => (t.Html ?? "").Contains("Carol has signed up"));
+        InLanguage([(Anomaly.Core.Tg.Texts.game_machinery_announcement_system.has_signed_up_as, "{ $a1 } на борту: { $a2 }")],
+            () => Assert.Contains("Carol на борту: Botanist", Loc.Html(arrival.Html, arrival.Runs)));
+    }
+
+    [Fact]
+    public void An_examine_box_comes_with_the_keys_of_its_sentences()
+    {
+        var config = new ServerConfig { Seed = 19115, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19115, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), bob = w.Join("Bob");
+        alice.Session.ShowsAnotherLanguage = () => true;
+        bob.Session.ShowsAnotherLanguage = () => false;
+        var aliceGot = new List<ServerText>();
+        var bobGot = new List<ServerText>();
+        alice.Client.ServerTextReceived += aliceGot.Add;
+        bob.Client.ServerTextReceived += bobGot.Add;
+        w.Run(Second);
+
+        ServerText Examined(List<ServerText> got, string player, atom what)
+        {
+            got.Clear();
+            In(w, () =>
+            {
+                Anomaly.Core.Kernel.Waiting.Detach((GLOB.directory[player] as client).mob.run_examinate(what));
+                return 0;
+            });
+            w.Run(Second);
+            return Assert.Single(got, t => (t.Html ?? "").Contains("fieldset_legend"));
+        }
+        T Near<T>(Func<object, T> make) where T : atom => In(w, () => make((GLOB.directory["alice"] as client).mob.loc));
+
+        obj_item_crowbar bar = Near(at => Dm.@new<obj_item_crowbar>(at));
+        ServerText box = Examined(aliceGot, "alice", bar);
+        const string english = "That's a pocket crowbar.\nA small crowbar. This handy tool is useful for lots of things, such as prying floor tiles or opening unpowered doors.\n"
+            + "It is a small and conductive item made of iron.\nSee combat information.";
+        Assert.Equal(english, HtmlText.ToPlain(box.Html));
+        ServerText plain = Examined(bobGot, "bob", bar);
+        Assert.Null(plain.Runs);
+        Assert.Equal(english, HtmlText.ToPlain(plain.Html));
+
+        // what is only marks around values ("[].", "[][]<em>[]</em>") needs no text in the language
+        InLanguage([(Atom.text_5, "{ $a1 }"), (Atom.thats, "Это"), (Atom.a, "Это { $a3 } { $a4 }{ $a5 }."), (Atom.made_of, "из { $a1 }"),
+            (Items.item, "предмет"), (Objs.conductive, "проводящий"), (Lists.and, "и"), (Anomaly.Core.Tg.Texts.types_obj_item.obj_item_crowbar, "ломик"), (Anomaly.Core.Tg.Texts.types_obj_item.obj_item_crowbar__desc, "Описание.")], () =>
+        {
+            // a tag with no text in the language keeps its English inside the translated sentence
+            Assert.Equal("Это ломик.\nОписание.\nЭто small и проводящий предмет из iron.\nSee combat information.", HtmlText.ToPlain(Loc.Html(box.Html, box.Runs)));
+        });
+
+        // a sentence that holds a line break itself, and a mob, whose title takes the bare name
+        ServerText beaker = Examined(aliceGot, "alice", Near(at => Dm.@new<obj_item_reagent_containers_cup_beaker>(at)));
+        Assert.Contains(Records(beaker), r => r.Key == Atom.it_contains_nothing.Hash);
+        ServerText mouse = Examined(aliceGot, "alice", Near(at => Dm.@new<mob_living_basic_mouse>(at)));
+        InLanguage([(Anomaly.Core.Tg.Texts.types_mob_living_basic.mob_living_basic_mouse, "мышь")],
+            () => Assert.Contains("<em>мышь</em>.", Loc.Html(mouse.Html, mouse.Runs)));
     }
 }

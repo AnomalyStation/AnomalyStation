@@ -18,3 +18,5 @@ engines = ДВИГАТЕЛИ:
 online = {" "}Работает
 # machine draft
 idle = {" "}Простаивает
+# machine draft
+remaining = Осталось: { $a1 }

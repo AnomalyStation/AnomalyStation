@@ -6,3 +6,5 @@ it-has-use-remaining = Осталось { $a1 } { $a1 ->
        *[few] использования
         [many] использований
     }.
+# machine draft
+seems-to-be-a-faulty-teleportation-scrol = Похоже, { CASE($a1, "nom") } — бракованный свиток телепортации, никакой магии в нём нет.

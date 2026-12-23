@@ -36,3 +36,5 @@ down-to-earth = приземлённый
 true = верно
 # machine draft
 real = настоящий
+# machine draft
+you-appraise-inspecting-the-fine-craftsm = Вы оцениваете { CASE($a1, "acc") }, изучая тонкое мастерство пролетариата... { $a2 }

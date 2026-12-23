@@ -48,3 +48,7 @@ fairly-decent = вполне неплохо
 mediocre = посредственный
 # machine draft
 those-could-work-as-a-throwing-weapon = Это может сгодиться как метательное оружие ({ $a1 }).
+# machine draft
+the-reinforcement-bolts-are-firmly-in-pl = Крепёжные болты { $a1 } и прочно держатся на месте. Чтобы снять пластину, используйте { $a2 }.
+# machine draft
+you-wedge-into-the-tram-panels-gap = Вы вклиниваете { CASE($a1, "acc") } в зазор между панелью трама и рамой и начинаете поддевать...

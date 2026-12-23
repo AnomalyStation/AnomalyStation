@@ -14,3 +14,5 @@ rips-s-out-of-chest = { CAPITALIZE(CASE($a1, "nom")) } вырывает { CASE($
 rips-your-out-of-your-chest = { CAPITALIZE(CASE($a1, "nom")) } вырывает ваш { CASE($a2, "acc") } из вашей груди!
 # machine draft
 you-feel-something-being-torn-out-of = Вы чувствуете, как что-то вырывают из вашей груди!
+# machine draft
+this-heart-is-utterly-lifeless-you-wont = Это сердце совершенно безжизненно, поглотив его, вы не получите никаких даров!

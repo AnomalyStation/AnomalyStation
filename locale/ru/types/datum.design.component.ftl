@@ -726,3 +726,5 @@ datum-design-component-wirenet_send_literal = Компонент передат�
     .ins = Компонентом передатчика литерала списка Wirenet
     .pre = Компоненте передатчика литерала списка Wirenet
     .gender = male
+# machine draft
+datum-design-component--desc = Компонент, входящий в интегральную схему.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types__job;
 
 namespace Anomaly.Core.Tg;
 
@@ -437,21 +438,21 @@ public partial class datum_job : datum
     public virtual DmList get_spawn_message_information()
     {
         DmList info = Dm.list();
-        Dm.append(ref info, Dm.text("<b>You are the [].</b>\n", title));
+        Dm.append(ref info, "<b>" + I18n.T(Tx.you_are_the, title) + "</b>\n");
         object related_policy = get_policy(Dm.truthy(policy_override) ? policy_override : title);
         object radio_info = get_radio_information();
         if (Dm.truthy(related_policy))
             Dm.append(ref info, related_policy);
         if (Dm.truthy(supervisors))
-            Dm.append(ref info, Dm.text("As the [] you answer directly to []. Special circumstances may change this.", title, supervisors));
+            Dm.append(ref info, I18n.T(Tx.as_the_you_answer_directly_to_special, title, supervisors));
         if (Dm.truthy(radio_info))
             Dm.append(ref info, radio_info);
         if (Dm.truthy(req_admin_notify))
-            Dm.append(ref info, "<b>You are playing a job that is important for Game Progression. If you have to disconnect, please notify the admins via adminhelp.</b>");
+            Dm.append(ref info, I18n.T(Tx.you_are_playing_a_job_that_is));
         if (Dm.truthy(config.Get(typeof(datum_config_entry_number_minimal_access_threshold))))
         {
-            Dm.append(ref info, span_boldnotice(Dm.text("As this station was initially staffed with a [] have been added to your ID card.",
-                Dm.truthy(config.Get(typeof(datum_config_entry_flag_jobs_have_minimal_access))) ? "full crew, only your job's necessities" : "skeleton crew, additional access may")));
+            Dm.append(ref info, span_boldnotice(I18n.T(Tx.as_this_station_was_initially_staffed_wi,
+                Dm.truthy(config.Get(typeof(datum_config_entry_flag_jobs_have_minimal_access))) ? I18n.T(Tx.full_crew_only_your_jobs_necessities) : I18n.T(Tx.skeleton_crew_additional_access_may))));
         }
 
         return info;
@@ -462,7 +463,7 @@ public partial class datum_job : datum
     public virtual object get_radio_information()
     {
         if (Dm.truthy(Dm.bitand(job_flags, JOB_CREW_MEMBER)))
-            return "<b>Prefix your message with :h to speak on your department's radio. To see other prefixes, look closely at your headset.</b>";
+            return I18n.T(Tx.prefix_your_message_with_h_to_speak);
         return null;
     }
 

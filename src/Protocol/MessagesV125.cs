@@ -1,6 +1,7 @@
 namespace Anomaly.Protocol;
 
 // Version 125 (docs/ai/specs/protocol.md section 129): game text in the client's language.
+// - Hello.Localized (flags bit 3): the same as the action below, known before the player joins, so the texts of the join carry their keys.
 // - ActionKind.Language (client to server, Control): whether the client shows a language other than English
 //   (ActionMessage.Localized). The server then sends that client its chat lines and balloon alerts as KeyedText.
 // - MessageId.KeyedText (server to client, Control): a ServerText with, for the parts of the line the server
@@ -10,7 +11,10 @@ namespace Anomaly.Protocol;
 /// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>
 public enum TextArgKind : byte
 {
-    /// <summary>Text that is never translated: what a player wrote, or anything of unknown origin.</summary>
+    /// <summary>
+    /// Text with no record: what a player wrote, or anything of unknown origin. It is shown as it is; if it holds tags, the parts
+    /// between them are looked at like the parts of a line.
+    /// </summary>
     Raw = 0,
     /// <summary>The bare name of an atom, with its gender: a language may put it in a grammatical form.</summary>
     Name = 1,
@@ -48,10 +52,10 @@ public readonly record struct KeyedText(string Type, string Html, TextRun[] Runs
 /// <summary>The bounds of <see cref="KeyedText"/>.</summary>
 public static class TextRecords
 {
-    public const int MaxRuns = 32;
+    public const int MaxRuns = 64;
     public const int MaxArgs = 32;
     /// <summary>How deep a record may hold records; a deeper one is sent as plain text.</summary>
-    public const int MaxDepth = 3;
+    public const int MaxDepth = 4;
     /// <summary>How many parts a line's walk may have for a run to name one.</summary>
     public const int MaxParts = 4096;
     public const int MaxGenderBytes = 16;

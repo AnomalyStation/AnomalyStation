@@ -70,3 +70,11 @@ close-chat = Закрыть чат
 delete-chat = Удалить чат
 # machine draft
 photo-preview = Предпросмотр фото
+# machine draft
+sort-by = Сортировка: { $a1 }
+# machine draft
+attach-virus = Прикрепить вирус: { $a1 }
+# machine draft
+this-is-the-beginning-of-your-chat = Это начало вашей переписки с { $a1 }.
+# machine draft
+send-message-to = Отправить сообщение: { $a1 }...

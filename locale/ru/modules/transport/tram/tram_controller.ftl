@@ -67,3 +67,7 @@ access-controller-shorted = управление доступами замкну
 an-error-code-flashes-communications-fau = Мигает код ошибки: сбой связи! { CAPITALIZE(CASE($a1, "nom")) } не отвечает на удалённые команды!
 # machine draft
 needs-tram = нужен трам!
+# machine draft
+the-resets-the-tram-controller-if-a = { CAPITALIZE($a1) } перезагружает контроллер трама, если возникла проблема или требуется перезапуск.
+# machine draft
+the-button-doesnt-appear-to-do-anything = Кнопка, похоже, ничего не делает: у { CASE($a1, "gen") } мигает индикатор отключения питания!

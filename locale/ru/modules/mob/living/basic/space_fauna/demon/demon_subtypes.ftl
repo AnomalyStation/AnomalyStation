@@ -8,3 +8,5 @@ slams-into-with-monstrous-strength = { CAPITALIZE(CASE($a1, "nom")) } вреза
 you-slam-into-with-monstrous-strength = Вы врезаетесь в { CASE($a1, "acc") } с чудовищной силой!
 # machine draft
 laughter = Смех
+# machine draft
+slams-into-you-with-monstrous-strength-s = { CAPITALIZE(CASE($a1, "nom")) } врезается в вас с чудовищной силой, и вы летите, как тряпичная кукла!

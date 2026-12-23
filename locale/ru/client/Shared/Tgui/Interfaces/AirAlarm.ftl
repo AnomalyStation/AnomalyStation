@@ -122,3 +122,12 @@ normal-range = Обычный диапазон
 filters = Фильтры
 # machine draft
 n-a = Н/Д
+# machine draft
+swipe-to-this-interface = Проведите { $a1 }, чтобы { $a2 ->
+        [unlock] разблокировать
+       *[lock] заблокировать
+    } этот интерфейс.
+# machine draft
+editing-the-value-for = Изменение значения «{ $a1 }»: { $a2 }...
+# machine draft
+overclocking = { $a1 } разгон

@@ -11,3 +11,4 @@ continue = continue
 you-reprogram-some-of-s-programming-putt = You reprogram some of { $a1 }'s programming, putting it on timeout for { $a2 } seconds.
 appears-to-be-tampering-with = { $a1 } appears to be tampering with { $a2 }.
 you-hear-someone-tapping-computer-keys = You hear someone tapping computer keys.
+security-systems-present-on-console-any = Security systems present on console. Any unauthorized tampering will result in an emergency announcement.

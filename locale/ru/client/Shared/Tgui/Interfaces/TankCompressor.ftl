@@ -52,3 +52,5 @@ save-to-disk = Сохранить на диск
 save-the-record-selected-to-an-inserted = Сохранить выбранную запись на вставленный диск данных.
 # machine draft
 no-record-selected = Запись не выбрана
+# machine draft
+moles = { $a1 } моль

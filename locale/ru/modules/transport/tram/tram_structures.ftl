@@ -80,3 +80,9 @@ you-finish-welding-it-can-move-freely = Вы заканчиваете прива
         [neuter] жет
         [plural] гут
     } свободно двигаться!
+# machine draft
+wedges-into-the-tram-panels-gap-in = { CAPITALIZE(CASE($a1, "nom")) } вклинивает { CASE($a2, "acc") } в зазор между панелью трама и рамой и начинает поддевать...
+# machine draft
+you-wedge-into-the-tram-panels-gap = Вы вклиниваете { CASE($a1, "acc") } в зазор между панелью трама и рамой и начинаете поддевать...
+# machine draft
+the-electronics-panel-is-sparking-occasi = Электронная панель время от времени искрит. Её можно перезагрузить с помощью: { $a1 }

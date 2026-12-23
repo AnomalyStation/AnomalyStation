@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS__lists;
 
 namespace Anomaly.Core.Tg;
 
@@ -374,7 +375,7 @@ public static partial class GlobalProcs
     public static object english_list(DmList input = null, string nothing_text = null, string and_text = null, string comma_text = null, string final_comma_text = null)
     {
         nothing_text ??= "nothing";
-        and_text ??= " and ";
+        and_text ??= " " + I18n.T(Tx.and) + " "; // the word is a text of its own: a line with tags is translated part by part
         comma_text ??= ", ";
         final_comma_text ??= "";
         float total = length(input);

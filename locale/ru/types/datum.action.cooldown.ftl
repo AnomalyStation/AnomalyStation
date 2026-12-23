@@ -2909,3 +2909,599 @@ datum-action-cooldown-worm_contract = навязать контракт
     .ins = навязать контракт
     .pre = навязать контракт
     .gender = neuter
+# machine draft
+datum-action-cooldown-adrenaline--desc = Взбодрите себя, заставив тело работать на пределе!
+# machine draft
+datum-action-cooldown-alien-acid-corrosion--desc = Окатить объект кислотой, которая со временем его разрушит.
+# machine draft
+datum-action-cooldown-alien-acid-neurotoxin--desc = Плюёт в кого-нибудь нейротоксином, нанося большой урон выносливости.
+# machine draft
+datum-action-cooldown-alien-evolve_to_praetorian--desc = Преторианец.
+# machine draft
+datum-action-cooldown-alien-evolve_to_queen--desc = Вырастить внутренний яйцевой мешок, способный порождать детей. Одновременно может существовать только одна королева.
+# machine draft
+datum-action-cooldown-alien-hide--desc = Позволяет прятаться под столами и некоторыми объектами.
+# machine draft
+datum-action-cooldown-alien-larva_evolve--desc = Эволюционировать в высшую касту чужих.
+# machine draft
+datum-action-cooldown-alien-make_structure-lay_egg--desc = Отложить яйцо, из которого выйдут лицехваты, чтобы оплодотворять добычу.
+# machine draft
+datum-action-cooldown-alien-make_structure-plant_weeds--desc = Посадить немного инопланетной поросли.
+# machine draft
+datum-action-cooldown-alien-make_structure-resin--desc = Выделить прочную пластичную смолу.
+# machine draft
+datum-action-cooldown-alien-promote--desc = Создать королевского паразита, чтобы удостоить одного из своих детей чести быть вашим преторианцем.
+# machine draft
+datum-action-cooldown-alien-regurgitate--desc = Опорожняет содержимое вашего желудка.
+# machine draft
+datum-action-cooldown-alien-transfer--desc = Передать плазму другому чужому.
+# machine draft
+datum-action-cooldown-alien-whisper--desc = Шепнуть кому-нибудь.
+# machine draft
+datum-action-cooldown-bot_announcement--desc = Проиграть заранее записанное сообщение на благо окружающих.
+# machine draft
+datum-action-cooldown-bot_announcement_shortcut--desc = Проиграть заранее записанное сообщение на благо окружающих.
+# machine draft
+datum-action-cooldown-dagger_swing--desc = Помашите своими кинжалами.
+# machine draft
+datum-action-cooldown-exquisite_bunch--desc = Сорвать с головы свою лучшую гроздь бананов. Она особенно питательна для обезьяньего рода. Лёгкий щелчок запустит взрывное дозревание.
+# machine draft
+datum-action-cooldown-fishing_tip--desc = Припомнить рыбацкую мудрость.
+# machine draft
+datum-action-cooldown-fugu_expand--desc = Временно увеличивает ваш размер, делая вас гораздо опаснее и живучее!
+# machine draft
+datum-action-cooldown-gel_cocoon--desc = Помещает существо в кокон, позволяя ему медленно исцеляться. Стоит 30 питания.
+# machine draft
+datum-action-cooldown-globules--desc = Выстреливает в кого-нибудь целебной каплей, которая лечит определённую конечность. Стоит 5 питания.
+# machine draft
+datum-action-cooldown-golem_ore_sight--desc = Заставляет ближайшую руду вибрировать, выдавая своё расположение.
+# machine draft
+datum-action-cooldown-grand_ritual--desc = Указывает направление к средоточию силы, а затем чертит там руну для проведения Великого ритуала. С каждым разом ритуал занимает всё больше времени.
+# machine draft
+datum-action-cooldown-guardian-check_type--desc = Напоминание о том, какие у вас способности.
+# machine draft
+datum-action-cooldown-guardian-communicate--desc = Телепатически общаться со своим пользователем.
+# machine draft
+datum-action-cooldown-guardian-manifest--desc = Ринуться в бой!
+# machine draft
+datum-action-cooldown-guardian-recall--desc = Вернуться к своему пользователю.
+# machine draft
+datum-action-cooldown-guardian-toggle_light--desc = Сиять, как звёздная пыль.
+# machine draft
+datum-action-cooldown-guardian-toggle_mode--desc = Переключить режим способностей.
+# machine draft
+datum-action-cooldown-guardian-toggle_mode-assassin--desc = Войти в скрытность или выйти из неё.
+# machine draft
+datum-action-cooldown-guardian-toggle_mode-gases--desc = Переключить доступные газы.
+# machine draft
+datum-action-cooldown-ink_spit--desc = Плюёт в кого-нибудь чернилами, временно ослепляя.
+# machine draft
+datum-action-cooldown-internal_smelting--desc = Стоя в лаве, вы можете переплавлять руду в слитки в своей внутренней плавильне.
+# machine draft
+datum-action-cooldown-metabolicboost--desc = Даёт временное ускорение. Стоит 10 питания и медленно повышает вашу температуру.
+# machine draft
+datum-action-cooldown-mob_cooldown--desc = Щёлкните эту способность, чтобы атаковать.
+# machine draft
+datum-action-cooldown-mob_cooldown-assume_form--desc = Выберите то, чем хотите притвориться, чтобы слиться с окружением. Щёлкните по себе, чтобы вернуть свой облик.
+# machine draft
+datum-action-cooldown-mob_cooldown-belly_flop--desc = Плюхнитесь на врага пузом!
+# machine draft
+datum-action-cooldown-mob_cooldown-bileworm_spew--desc = Извергнуть шквал комков желчи.
+# machine draft
+datum-action-cooldown-mob_cooldown-bileworm_spew-corrupt--desc = Извергнуть шквал комков осквернённой желчи.
+# machine draft
+datum-action-cooldown-mob_cooldown-blood_rain--desc = Обрушьте дождь из ядовитых капель крови!
+# machine draft
+datum-action-cooldown-mob_cooldown-blood_warp--desc = Позволяет телепортироваться к крови в указанном месте.
+# machine draft
+datum-action-cooldown-mob_cooldown-bot-build_girder--desc = Постройте балку из железных прутьев!
+# machine draft
+datum-action-cooldown-mob_cooldown-bot-foam--desc = Разбросать пену вокруг себя!
+# machine draft
+datum-action-cooldown-mob_cooldown-bot-honk--desc = Дарите всем веселье и радость!
+# machine draft
+datum-action-cooldown-mob_cooldown-bot-sword--desc = Включить или выключить свой меч!
+# machine draft
+datum-action-cooldown-mob_cooldown-bot-vibe--desc = Примените на себе, чтобы убрать цвет!
+# machine draft
+datum-action-cooldown-mob_cooldown-brimbeam--desc = Выпустить шквал адской энергии в выбранном направлении.
+# machine draft
+datum-action-cooldown-mob_cooldown-burrow--desc = Зарыться в мягкий грунт, ускользая от хищников и ускоряясь.
+# machine draft
+datum-action-cooldown-mob_cooldown-charge-rust--desc = Рывок, который можно начать только на ржавом участке пола: он уничтожает все ржавые объекты на пути, наносит большой урон остальным и покрывает ржавчиной всё вокруг вас.
+# machine draft
+datum-action-cooldown-mob_cooldown-charge_apc--desc = Передать заряд в APC.
+# machine draft
+datum-action-cooldown-mob_cooldown-chase_target--desc = Резко ускориться, чтобы настичь цель.
+# machine draft
+datum-action-cooldown-mob_cooldown-chasing_spikes--desc = Послать за целью шипастое подземное щупальце.
+# machine draft
+datum-action-cooldown-mob_cooldown-command_spiders--desc = Отдать приказ всем живым паукам.
+# machine draft
+datum-action-cooldown-mob_cooldown-command_spiders-communication_spiders--desc = Отправить донесение всем живым паукам.
+# machine draft
+datum-action-cooldown-mob_cooldown-command_spiders-warning_spiders--desc = Отправить предупреждение всем живым паукам.
+# machine draft
+datum-action-cooldown-mob_cooldown-create_legion_skull--desc = Создать череп легиона, который погонится за выбранным врагом.
+# machine draft
+datum-action-cooldown-mob_cooldown-create_legion_turrets--desc = Создать часовых легиона, стреляющих по любым врагам.
+# machine draft
+datum-action-cooldown-mob_cooldown-dash--desc = Позволяет совершить рывок к выбранной точке.
+# machine draft
+datum-action-cooldown-mob_cooldown-dash_attack--desc = Позволяет одновременно делать рывок и стрелять по цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-defensive_mode--desc = Включает защитный режим, который уменьшает урон, но замедляет вас.
+# machine draft
+datum-action-cooldown-mob_cooldown-devour--desc = Зарыться под землю, а затем добраться до цели и пожрать её. Перезарядка короткая, но цель должна быть без сознания.
+# machine draft
+datum-action-cooldown-mob_cooldown-direct_and_aoe--desc = Позволяет стрелять прямо в цель и одновременно вокруг себя.
+# machine draft
+datum-action-cooldown-mob_cooldown-domain--desc = Пока включено, постоянно оскверняет местность вокруг, делая её удобнее для вашей крысиной армии.
+# machine draft
+datum-action-cooldown-mob_cooldown-drop_landmine--desc = Поставить мину!
+# machine draft
+datum-action-cooldown-mob_cooldown-ed209_charge--desc = Даже самый могучий квотербек господа бога этого не выдержит.
+# machine draft
+datum-action-cooldown-mob_cooldown-exenterate--desc = Выпотрошить своими лезвиями всё живое в радиусе досягаемости.
+# machine draft
+datum-action-cooldown-mob_cooldown-expel_gas--desc = Начать или прекратить выпускать выбранный газ в окружающую среду.
+# machine draft
+datum-action-cooldown-mob_cooldown-explosive_booby_trap--desc = Превратить неодушевлённый предмет в смертоносную и почти незаметную взрывчатку, срабатывающую от прикосновения.
+# machine draft
+datum-action-cooldown-mob_cooldown-fire_breath-cone--desc = Выдохнуть несколько полос огня в сторону цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-fire_breath-ice--desc = Выпустить во врага полосу холодного огня!
+# machine draft
+datum-action-cooldown-mob_cooldown-fire_breath-ice-eruption--desc = Выпустить холодный огонь во все стороны.
+# machine draft
+datum-action-cooldown-mob_cooldown-fire_breath-mass_fire--desc = Выдыхать пламя во все стороны.
+# machine draft
+datum-action-cooldown-mob_cooldown-goliath_tentacles--desc = Выпустить подземные щупальца в выбранном месте; спустя некоторое время они схватят цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-ground_slam--desc = Удар по земле, от которого вокруг вас расходится ударная волна.
+# machine draft
+datum-action-cooldown-mob_cooldown-guardian_alarm_snare--desc = Поставить невидимую ловушку, которая предупредит вас, когда кто-то её пересечёт.
+# machine draft
+datum-action-cooldown-mob_cooldown-guardian_bluespace_beacon--desc = Отметить землю под ногами как точку телепортации. Alt-щелчок по предметам телепортирует их к вашему маяку.
+# machine draft
+datum-action-cooldown-mob_cooldown-guardian_comms--desc = Телепатически общаться со своим стражем.
+# machine draft
+datum-action-cooldown-mob_cooldown-hivelord_spawn--desc = Выпустить на соседнюю клетку атакующую форму, которая нападёт на вашу цель или на любого поблизости.
+# machine draft
+datum-action-cooldown-mob_cooldown-ice_demon_teleport--desc = Телепортироваться к выбранной цели!
+# machine draft
+datum-action-cooldown-mob_cooldown-lava_swoop--desc = Позволяет преследовать цель, осыпая всё вокруг лавой.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_eggs--desc = Отложить кладку яиц, из которой вскоре вырастет обычный паук.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_eggs-abnormal--desc = Отложить кладку яиц, из которой вскоре вырастет необычный паук.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_eggs-enriched--desc = Отложить кладку яиц, из которой вскоре вырастет редкий паук. Для каждой такой кладки нужно высосать одного человека.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web--desc = Сплести паутину, чтобы замедлять возможную добычу.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-genetic--desc = Сплести паутину. Только вы сможете легко по ней передвигаться.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-sealer--desc = Сплести паутину, чтобы замедлять возможную добычу. Слои паутины можно накладывать друг на друга, получая прочные сооружения.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-solid_web--desc = Сплести паутину, преграждающую путь возможной добыче.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-sticky_web--desc = Сплести липкую паутину, чтобы ловить незваных гостей.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-web_passage--desc = Сплести паутинный проход, скрывающий гнездо от глаз добычи.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-web_reflector--desc = Сплести паутину, отражающую снаряды от гнезда.
+# machine draft
+datum-action-cooldown-mob_cooldown-lay_web-web_spikes--desc = Выпустить шёлковые шипы, чтобы отбить охоту у захватчиков.
+# machine draft
+datum-action-cooldown-mob_cooldown-meteors--desc = Позволяет обрушивать вокруг себя метеоры.
+# machine draft
+datum-action-cooldown-mob_cooldown-missile_launcher--desc = Запустить ракету в цель!
+# machine draft
+datum-action-cooldown-mob_cooldown-mook_ability-mook_jump--desc = Взмыть высоко в воздух!
+# machine draft
+datum-action-cooldown-mob_cooldown-mook_ability-mook_leap--desc = Прыгнуть на врага!
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack--desc = Выпускает набор снарядов по выбранной цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-alternating_circle--desc = Выпускает вокруг вас снаряды поочерёдно.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-colossus_final--desc = Одноразовая способность, выпускающая вокруг вас огромное количество снарядов.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-dir_shots--desc = Выпускает снаряды в определённых направлениях.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-dir_shots-alternating--desc = Выпускает снаряды в чередующихся направлениях.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-kinetic_accelerator--desc = Выпускает по цели снаряд кинетического акселератора.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-leaper_bubble--desc = Выпускает в жертву ядовитый пузырь прыгуна!
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-magicarp_bolt--desc = Выпустить разряд магической силы в цель, по которой вы щёлкнете.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-random_aoe--desc = Выпускает снаряды во все стороны.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-rapid_fire--desc = Многократно выпускает снаряды по указанной цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-rapid_fire-kinetic_accelerator--desc = Выпускает по цели снаряд кинетического акселератора.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-rapid_fire-seedling--desc = Выпустить маленькие лучи солнечной энергии.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-rapid_fire-shrapnel--desc = Выпускает снаряды, которые спустя некоторое время разлетаются на шрапнель.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-shotgun_blast--desc = Выпускает снаряды россыпью, как дробовик.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-shotgun_blast-pattern--desc = Выпускает снаряды чередующейся россыпью, как дробовик.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-spiral_shots--desc = Выпускает снаряды по спирали.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-tendril_lash--desc = Хлестнуть щупальцами в 8 направлениях, подтягивая всё, что заденете, а затем обрушить смертоносную вторую атаку.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-tendril_melee--desc = Пронзить ближайших врагов длинными щупальцами.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-vine_tangle--desc = Хватает цель липкой лозой, позволяя тащить её за собой.
+# machine draft
+datum-action-cooldown-mob_cooldown-projectile_attack-wave--desc = Выпускает вокруг вас снаряды круговой волной.
+# machine draft
+datum-action-cooldown-mob_cooldown-protector_shield--desc = Встать в защитную стойку, которая замедляет вас и снижает ваш урон, но делает почти неуязвимым.
+# machine draft
+datum-action-cooldown-mob_cooldown-recall_guardian--desc = Принудительно отозвать своего стража.
+# machine draft
+datum-action-cooldown-mob_cooldown-replace_guardian--desc = Заменяет разум вашего стража разумом другого призрака.
+# machine draft
+datum-action-cooldown-mob_cooldown-resurface--desc = Зарыться под землю и переместиться в новое место рядом с целью. Чтобы восстановить способность, нужно извергнуть желчь.
+# machine draft
+datum-action-cooldown-mob_cooldown-riot--desc = Поднять армию из полчищ мышей и вредителей, ползающих по техническим тоннелям.
+# machine draft
+datum-action-cooldown-mob_cooldown-secrete_acid--desc = Выделить скользкую кислоту!
+# machine draft
+datum-action-cooldown-mob_cooldown-set_spider_directive--desc = Задать директиву, которой будут следовать ваши будущие дети.
+# machine draft
+datum-action-cooldown-mob_cooldown-shell_retreat--desc = Укрыться в панцире!
+# machine draft
+datum-action-cooldown-mob_cooldown-skull_launcher--desc = Швырнуть живую часть своего тела в далёкое место.
+# machine draft
+datum-action-cooldown-mob_cooldown-slippery_ice_floors--desc = Призвать скользкий ледяной пол повсюду вокруг!
+# machine draft
+datum-action-cooldown-mob_cooldown-sneak--desc = Слиться с окружением.
+# machine draft
+datum-action-cooldown-mob_cooldown-sneak-alien--desc = Слиться с тенями, чтобы выслеживать добычу.
+# machine draft
+datum-action-cooldown-mob_cooldown-sneak-spider--desc = Слиться с паутиной, чтобы выслеживать добычу.
+# machine draft
+datum-action-cooldown-mob_cooldown-solarbeam--desc = Обрушьте на цель всю мощь солнца!
+# machine draft
+datum-action-cooldown-mob_cooldown-spine_traps--desc = Отметить несколько участков поблизости острыми шипами, которые выскочат, если их потревожить.
+# machine draft
+datum-action-cooldown-mob_cooldown-spit_ore--desc = Извергнуть всю поглощённую руду.
+# machine draft
+datum-action-cooldown-mob_cooldown-teleport--desc = Позволяет телепортироваться на некоторое расстояние в случайном направлении.
+# machine draft
+datum-action-cooldown-mob_cooldown-tendril_chaser--desc = Послать за целью шипастое подземное щупальце.
+# machine draft
+datum-action-cooldown-mob_cooldown-tendril_cross_spikes--desc = Создать вокруг себя волну шипов, пронзающих всех, кто в неё попадёт.
+# machine draft
+datum-action-cooldown-mob_cooldown-tentacle_burst--desc = Выпустить подземные щупальца вокруг себя; спустя некоторое время они схватят цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-tentacle_grasp--desc = Выпустить подземные щупальца цепочкой к выбранному месту; спустя некоторое время они схватят цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-the_thing-acid_spit--desc = Плеваться лужами кислоты вокруг себя.
+# machine draft
+datum-action-cooldown-mob_cooldown-the_thing-big_tendrils--desc = Создать шипы квадратом вокруг цели.
+# machine draft
+datum-action-cooldown-mob_cooldown-the_thing-cardinal_tendrils--desc = Создать щупальца по всем четырём сторонам света.
+# machine draft
+datum-action-cooldown-mob_cooldown-the_thing-decimate--desc = Создать шипы вокруг себя.
+# machine draft
+datum-action-cooldown-mob_cooldown-the_thing-shriek--desc = Сбивает с толку всех вокруг.
+# machine draft
+datum-action-cooldown-mob_cooldown-transform_weapon--desc = Перевести оружие в другое состояние.
+# machine draft
+datum-action-cooldown-mob_cooldown-turtle_tree--desc = Пробудить особую способность вашего дерева.
+# machine draft
+datum-action-cooldown-mob_cooldown-watcher_gaze--desc = Спустя некоторое время ослепляет вспышкой всех, кто на вас смотрит.
+# machine draft
+datum-action-cooldown-mob_cooldown-watcher_gaze-fire--desc = Спустя некоторое время обжигает и оглушает всех, кто на вас смотрит.
+# machine draft
+datum-action-cooldown-mob_cooldown-watcher_gaze-ice--desc = Спустя некоторое время замораживает и отталкивает всех, кто на вас смотрит.
+# machine draft
+datum-action-cooldown-mob_cooldown-watcher_overwatch--desc = Пристально следить за действиями цели и автоматически стрелять по ней, если она что-то сделает.
+# machine draft
+datum-action-cooldown-mob_cooldown-web_effigy--desc = Сбросить прочную паутину в форме вашего тела. Она устрашает и может задержать нападающих. Со временем она распадётся.
+# machine draft
+datum-action-cooldown-mob_cooldown-wrap--desc = Замотать что-нибудь или кого-нибудь в кокон. Человека или представителя похожего вида вы к тому же поглотите. Поглощение замотанной жертвы может усилить вашу способность откладывать яйца. Включите эту способность и щёлкните по соседней цели, чтобы начать её заматывать.
+# machine draft
+datum-action-cooldown-monster_core_action-adrenal_boost--desc = Накачать железу рывка, чтобы ускориться. При атмосферном давлении столкновения с объектами могут быть опасны.
+# machine draft
+datum-action-cooldown-monster_core_action-exhale_brimdust--desc = Выкашлять удушливое облако взрывчатой серной пыли, покрывающей всех поблизости.
+# machine draft
+datum-action-cooldown-monster_core_action-regenerative_core--desc = Полностью восстановить тело, израсходовав регенеративное ядро. Если вы тяжело ранены, это произойдёт само.
+# machine draft
+datum-action-cooldown-regurgitate--desc = Отрыгивает один предмет из глубин вашей сумки.
+# machine draft
+datum-action-cooldown-rustle--desc = Стряхнуть несколько банановых кожурок.
+# machine draft
+datum-action-cooldown-spell--desc = Заклинание волшебника.
+# machine draft
+datum-action-cooldown-spell-aoe-area_conversion--desc = Это заклинание мгновенно преобразует небольшой участок вокруг вас.
+# machine draft
+datum-action-cooldown-spell-aoe-blindness--desc = Ваша добыча на мгновение ослепнет, и вы сможете к ней подобраться.
+# machine draft
+datum-action-cooldown-spell-aoe-fiery_rebirth--desc = Заклинание, которое тушит вас и вытягивает жизненную силу из объятых пламенем язычников поблизости, исцеляя вас за каждую осушенную жертву. У тех, кто в критическом состоянии, будут вытянуты последние остатки жизни, и они умрут.
+# machine draft
+datum-action-cooldown-spell-aoe-flicker_lights--desc = Заставляет замерцать множество светильников вокруг вас.
+# machine draft
+datum-action-cooldown-spell-aoe-knock--desc = Это заклинание открывает ближайшие двери и шкафы.
+# machine draft
+datum-action-cooldown-spell-aoe-magic_missile--desc = Это заклинание выпускает несколько медленно летящих магических снарядов по ближайшим целям.
+# machine draft
+datum-action-cooldown-spell-aoe-magic_missile-lesser--desc = Это заклинание выпускает несколько медленно летящих магических снарядов по ближайшим целям.
+# machine draft
+datum-action-cooldown-spell-aoe-moon_ringleader--desc = Крупное заклинание по площади, призывающее ваши копии. Если на копию напасть, она нанесёт урон мозгу и рассудку и ненадолго оглушит всех поблизости.
+# machine draft
+datum-action-cooldown-spell-aoe-repulse-wizard--desc = Это заклинание отшвыривает всё вокруг применившего.
+# machine draft
+datum-action-cooldown-spell-aoe-repulse-xeno--desc = Отбросить нападающих взмахом хвоста.
+# machine draft
+datum-action-cooldown-spell-aoe-revenant-haunt_object--desc = Наделить ближайшие предметы призрачной энергией, заставляя их нападать на смертных поблизости. Чем ближе предмет к вам, тем вероятнее в него вселятся.
+# machine draft
+datum-action-cooldown-spell-aoe-revenant-vortex--desc = Заставляет ближайшие объекты вывалить содержимое и стягивает их к вам.
+# machine draft
+datum-action-cooldown-spell-aoe-revenant-vortex-scatter--desc = Заставляет ближайшие объекты вывалить содержимое и отбрасывает их от вас.
+# machine draft
+datum-action-cooldown-spell-aoe-sacred_flame--desc = Делает всех вокруг вас более горючими и поджигает вас самих.
+# machine draft
+datum-action-cooldown-spell-aoe-wave_of_desperation--desc = Снимает ваши оковы, отталкивает и сбивает с ног стоящих рядом и накладывает на всё вокруг часть эффектов Хватки Мансуса. Можно применить, только будучи скованным. (Фокусировка не требуется)
+# machine draft
+datum-action-cooldown-spell-apply_mutations-mutate--desc = Это заклинание ненадолго превращает вас в гигантского халка с лазерным взором. В отличие от слабой немагической версии, работает на нелюдях и к тому же сохраняет ловкость рук!
+# machine draft
+datum-action-cooldown-spell-basic_heal--desc = Исцеляет заклинателю немного физического урона и ожогов.
+# machine draft
+datum-action-cooldown-spell-basic_projectile-juggernaut--desc = Направляет энергию в вашу перчатку и выстреливает её сущностью вперёд — атака летит медленно, но сокрушительна.
+# machine draft
+datum-action-cooldown-spell-caretaker--desc = Переносит вас в Убежище Смотрителя, делая полупрозрачным и неосязаемым. В Убежище вы перемещаетесь без преград, но не можете пользоваться руками и накладывать заклинания. Войти в Убежище рядом с другими разумными существами нельзя, а прикосновение антимагических артефактов может изгнать вас из него.
+# machine draft
+datum-action-cooldown-spell-charged-beam-fire_blast--desc = Зарядить огненный разряд, который перескакивает между целями поблизости, поджигая их. Уже горящие цели в приоритете. Если цель не загорится или потушит себя до перескока, цепь прервётся.
+# machine draft
+datum-action-cooldown-spell-charged-beam-tesla--desc = Зарядить дугу Теслы и выпустить её в случайные цели поблизости! Во время зарядки можно свободно двигаться. Дуга перескакивает между целями и может сбивать их с ног.
+# machine draft
+datum-action-cooldown-spell-charged-psychic_booster--desc = Зарядите свой разум, чтобы быстрее стрелять из огнестрельного оружия и наводиться на цели. Думайте умнее, а не усерднее.
+# machine draft
+datum-action-cooldown-spell-cone-staggered-cone_of_cold--desc = Выпускает перед вами конус стужи.
+# machine draft
+datum-action-cooldown-spell-cone-staggered-cone_of_cold-void--desc = Выпускает перед вами конус леденящей пустоты, замораживающей всё на своём пути. Враги в конусе получат небольшой урон, замедлятся и будут постепенно промерзать. Кроме того, задетые объекты замёрзнут и смогут разбиться, а пол покроется льдом и станет скользким — хотя при комнатной температуре он вскоре может оттаять.
+# machine draft
+datum-action-cooldown-spell-cone-staggered-entropic_plume--desc = Извергает дурманящий шлейф, который заставляет врагов бить друг друга, ненадолго ослепляет их (тем сильнее, чем дальше) и отравляет (тем слабее, чем дальше). Также оставляет на своём пути ржавчину.
+# machine draft
+datum-action-cooldown-spell-cone-staggered-fire_breath--desc = Вы выдыхаете конус огня прямо перед собой.
+# machine draft
+datum-action-cooldown-spell-conjure-bee--desc = Это заклинание волшебным образом пинает межпространственный улей, мгновенно призывая к вам рой пчёл. Эти пчёлы НЕ дружат ни с кем.
+# machine draft
+datum-action-cooldown-spell-conjure-carp--desc = Это заклинание призывает простого карпа.
+# machine draft
+datum-action-cooldown-spell-conjure-cheese--desc = Это заклинание призывает кучу сырных голов. Какого чёрта?
+# machine draft
+datum-action-cooldown-spell-conjure-construct--desc = Это заклинание призывает конструкта, которым могут управлять тени.
+# machine draft
+datum-action-cooldown-spell-conjure-cosmic_expansion--desc = Это заклинание создаёт область 5x5 из космических полей. Существа на расстоянии до 7 клеток также получат Метку Звезды.
+# machine draft
+datum-action-cooldown-spell-conjure-creature--desc = Это заклинание разрывает ткань реальности, откуда вываливаются жуткие демоны.
+# machine draft
+datum-action-cooldown-spell-conjure-cult_floor--desc = Это заклинание создаёт пол культа.
+# machine draft
+datum-action-cooldown-spell-conjure-cult_wall--desc = Это заклинание создаёт стену культа.
+# machine draft
+datum-action-cooldown-spell-conjure-foam_wall--desc = Создать стену из пены.
+# machine draft
+datum-action-cooldown-spell-conjure-invisible_chair--desc = Своей игрой мим превращает воображаемый стул в настоящий.
+# machine draft
+datum-action-cooldown-spell-conjure-invisible_wall--desc = Своей игрой мим превращает воображаемую стену в настоящую.
+# machine draft
+datum-action-cooldown-spell-conjure-limit_summons-create_afterimages--desc = Создаёт двух иллюзорных двойников, увеличивающих вашу огневую мощь, но разделяющих часть вашей жизненной силы.
+# machine draft
+datum-action-cooldown-spell-conjure-link_worlds--desc = Целое новое измерение, с которым можно поиграть! Правда, его обитатели не обрадуются.
+# machine draft
+datum-action-cooldown-spell-conjure-presents--desc = Это заклинание позволяет залезть в S-пространство и достать подарки! Ура!
+# machine draft
+datum-action-cooldown-spell-conjure-simian--desc = Это заклинание уходит глубоко в стихийный план бананов (обезьяний, не клоунский) и призывает мартышек и горилл, которые тут же слетают с катушек и нападают на всё вокруг. Весело! Их простенькие, легко управляемые умы поверят, что вы их союзник, но лишь на минуту. Если только вы сами не обезьяна.
+# machine draft
+datum-action-cooldown-spell-conjure-soulstone--desc = Это заклинание тянется во владения Нар'Си и призывает сквозь время и пространство один из легендарных осколков.
+# machine draft
+datum-action-cooldown-spell-conjure-summon_ed_swarm--desc = Это заклинание вершит волшебное правосудие.
+# machine draft
+datum-action-cooldown-spell-conjure_item-ash--desc = Сосредотачивает пирокинетические силы, чтобы создать пепел, не пригодный практически ни для чего.
+# machine draft
+datum-action-cooldown-spell-conjure_item-clown_pockets--desc = Достать что-нибудь из ваших загадочно вместительных штанов.
+# machine draft
+datum-action-cooldown-spell-conjure_item-invisible_box--desc = Своей игрой мим превращает воображаемую коробку в настоящую.
+# machine draft
+datum-action-cooldown-spell-conjure_item-snow--desc = Сосредотачивает криокинетические силы, чтобы создать снег, годный для построек из снега.
+# machine draft
+datum-action-cooldown-spell-conjure_item-snowball--desc = Сосредотачивает криокинетические силы, чтобы создавать снежки, которые удобно бросать в людей.
+# machine draft
+datum-action-cooldown-spell-conjure_item-spellpacket--desc = В вашей руке появится выкованный из потусторонних энергий сгусток чистой силы, известный как пакет заклинания: если его бросить, он оглушит цель.
+# machine draft
+datum-action-cooldown-spell-cosmic_rune--desc = Создаёт космическую руну там, где вы стоите; одновременно могут существовать только две. Активация одной руны переносит вас к другой. Все, на ком есть Метка Звезды, переносятся вместе с вами.
+# machine draft
+datum-action-cooldown-spell-emp--desc = Это заклинание вызывает ЭМИ на участке.
+# machine draft
+datum-action-cooldown-spell-emp-disable_tech--desc = Это заклинание выводит из строя всё оружие, камеры и большинство прочей техники в радиусе действия.
+# machine draft
+datum-action-cooldown-spell-farsight--desc = Вы видите дальше обычного.
+# machine draft
+datum-action-cooldown-spell-forcewall-cult--desc = Это заклинание создаёт временное силовое поле, защищающее вас и союзников от обстрела.
+# machine draft
+datum-action-cooldown-spell-forcewall-mime--desc = Возвести невидимую преграду шириной в три клетки.
+# machine draft
+datum-action-cooldown-spell-forcewall-psychic_wall--desc = Возвести психическую стену, отражающую снаряды и не пропускающую ничего сквозь себя.
+# machine draft
+datum-action-cooldown-spell-ghostliness--desc = Заклинание, отделяющее душу от тела и лишь слабо привязывающее её к материальному плану.
+# machine draft
+datum-action-cooldown-spell-jaunt-bloodcrawl--desc = Позволяет исчезать из мира и появляться в нём через лужи крови.
+# machine draft
+datum-action-cooldown-spell-jaunt-bloodcrawl-slaughter_demon--desc = Позволяет исчезать из мира и появляться в нём через лужи крови. Если вы тащите за собой того, кто в критическом состоянии или мёртв, вы пожрёте его и полностью исцелитесь.
+# machine draft
+datum-action-cooldown-spell-jaunt-bloodcrawl-slaughter_demon-funny--desc = Позволяет исчезать из мира и появляться в нём через лужи крови. Если, входя в лужу крови, вы тащите за собой того, кто в критическом состоянии или мёртв — то есть спит, — его пригласят на вечеринку, а вы полностью исцелитесь!
+# machine draft
+datum-action-cooldown-spell-jaunt-creature_teleport--desc = Войти в иной план, где можно проходить сквозь стены, или покинуть его. Войти и выйти можно, только пока на вас никто не смотрит.
+# machine draft
+datum-action-cooldown-spell-jaunt-ethereal_jaunt--desc = Это заклинание делает вашу плоть эфирной, временно превращая вас в невидимку, способного проходить сквозь стены.
+# machine draft
+datum-action-cooldown-spell-jaunt-ethereal_jaunt-shift--desc = Это заклинание позволяет проходить сквозь стены.
+# machine draft
+datum-action-cooldown-spell-jaunt-mirror_walk--desc = Позволяет незримо и свободно перемещаться по станции в мире зеркал. Войти в мир зеркал и выйти из него можно лишь рядом с отражающими поверхностями и предметами: окнами, зеркалами, отражающими стенами или снаряжением. В этом облике вы медленно исцеляетесь.
+# machine draft
+datum-action-cooldown-spell-jaunt-shadow_walk--desc = Даёт неограниченное передвижение в темноте.
+# machine draft
+datum-action-cooldown-spell-lichdom--desc = Заклинание, привязывающее вашу душу к предмету в руках. Привязав душу к предмету, вы станете бессмертным личом. Пока предмет цел, вы будете воскресать после смерти при любых обстоятельствах.
+# machine draft
+datum-action-cooldown-spell-olfaction--desc = Взять след с предмета в руке, чтобы выследить его хозяина. С пустой рукой вы пойдёте по запомненному следу.
+# machine draft
+datum-action-cooldown-spell-pointed-abyssal_gaze--desc = Это заклинание вселяет в цель глубокий ужас, временно леденя и ослепляя её.
+# machine draft
+datum-action-cooldown-spell-pointed-apetra_vulnera--desc = Вызывает сильное кровотечение из всех конечностей цели, получивших больше 15 физического урона. Если ни одна конечность не повреждена достаточно сильно, ранит случайную.
+# machine draft
+datum-action-cooldown-spell-pointed-blind--desc = Это заклинание временно ослепляет одну цель.
+# machine draft
+datum-action-cooldown-spell-pointed-blood_siphon--desc = Нацеленное заклинание, лечащее ваши раны и наносящее урон врагу. Может перекидывать раны между вами и врагом.
+# machine draft
+datum-action-cooldown-spell-pointed-death_glare--desc = Одарить жертву смертельным взглядом.
+# machine draft
+datum-action-cooldown-spell-pointed-declare_evil--desc = Если кто-то столь очевидно является злом этого мира, вы можете потратить огромное количество благосклонности, чтобы объявить его виновным.
+# machine draft
+datum-action-cooldown-spell-pointed-dominate--desc = Это заклинание подчиняет разум низшего существа воле Нар'Си, делая его союзником лишь её прямых последователей.
+# machine draft
+datum-action-cooldown-spell-pointed-lightning_strike--desc = Бьёт цель током огромной молнией. С небольшой задержкой.
+# machine draft
+datum-action-cooldown-spell-pointed-manse_link--desc = Это заклинание позволяет пронзать реальность и соединять разумы через вашу связь Мансуса. Все подключённые к ней разумы смогут скрытно общаться на огромных расстояниях.
+# machine draft
+datum-action-cooldown-spell-pointed-mind_gate--desc = Наносит вам 20 урона мозгу, а цель видит галлюцинацию, впадает в замешательство на 10 секунд и получает кислородное голодание и урон мозгу. Также ослепляет, оглушает и лишает цель речи, а при достаточно низком рассудке ещё и сбивает с ног.
+# machine draft
+datum-action-cooldown-spell-pointed-mind_transfer--desc = Это заклинание позволяет обменяться телами с целью, стоящей рядом.
+# machine draft
+datum-action-cooldown-spell-pointed-mindread--desc = Прочесть мысли цели.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-cryo--desc = Эта сила выпускает в цель ледяной разряд.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-cybersun_barrage--desc = Накапливает пучок лазеров и спустя короткое время посылает его во врага.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-finger_guns--desc = Выстрелить из пальцев до трёх мимических пуль, которые ранят цели и лишают их речи. Нельзя использовать, если у вас что-то в руках.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-fireball--desc = Это заклинание выпускает в цель взрывной огненный шар.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-flesh_restraints--desc = Метнуть в добычу, чтобы обездвижить её.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-furious_steel--desc = Призвать три серебряных клинка, кружащих вокруг вас. Пока они кружат, они защищают вас от атак, но расходуются при этом. Кроме того, щелчком можно метнуть клинки в цель, нанося урон и вызывая кровотечение.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-furious_steel-haunted--desc = Призвать два проклятых клинка, кружащих вокруг вас. Пока они кружат, они защищают вас от атак, но расходуются при этом. Кроме того, щелчком можно метнуть клинки в цель, нанося урон и вызывая кровотечение.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-pyro--desc = Эта сила выпускает в цель раскалённый разряд.
+# machine draft
+datum-action-cooldown-spell-pointed-projectile-star_blast--desc = Это заклинание выпускает в цель неудержимый диск космической энергии, распространяющий Метку Звезды. При повторном применении вы телепортируетесь к диску, а от диска и заклинателя разойдутся космические поля, затягивающие в себя язычников поблизости.
+# machine draft
+datum-action-cooldown-spell-pointed-psychic_projection--desc = Спроецировать свою психику в цель, чтобы исказить её восприятие и внушить беспредельный ужас. Из-за этого она начнёт беспорядочно палить из оружия в руках.
+# machine draft
+datum-action-cooldown-spell-pointed-scan--desc = Просканировать врага, чтобы узнать, где он, и осадить его, увеличив паузу между его атаками.
+# machine draft
+datum-action-cooldown-spell-pointed-swap--desc = Это заклинание позволяет меняться местами с любым живым существом. ПКМ: отметить вторую цель обмена. Она сбрасывается после обмена, или щёлкните ПКМ по себе, чтобы сбросить её.
+# machine draft
+datum-action-cooldown-spell-pointed-sword_fling--desc = Попытаться расшвырять самого себя.
+# machine draft
+datum-action-cooldown-spell-pointed-terrorize--desc = Спроецировать себя в разум жертвы, накапливая в ней ужас. Добыча будет бояться всё сильнее. Шлепок открытой ладонью по перепуганной добыче напугает и дезориентирует её.
+# machine draft
+datum-action-cooldown-spell-pointed-untie_shoes--desc = Это неприметное заклинание развязывает шнурки цели, а потом связывает их между собой.
+# machine draft
+datum-action-cooldown-spell-pointed-void_phase--desc = Позволяет перемигнуть в указанную точку, создавая вокруг неё и вокруг вашего прежнего места пузыри урона 3x3. Минимальная дальность — 3 клетки, максимальная — 9.
+# machine draft
+datum-action-cooldown-spell-realignment--desc = Привести себя в равновесие, быстро восстанавливая выносливость и сокращая оглушения и падения. Во время этого нельзя атаковать. Можно применять несколько раз подряд, но каждое применение удлиняет перезарядку.
+# machine draft
+datum-action-cooldown-spell-sanguine_strike--desc = Зачаровывает ваш следующий удар оружием: он наносит больше урона, лечит вас на величину нанесённого урона и восполняет кровь.
+# machine draft
+datum-action-cooldown-spell-self_amputation--desc = Сосредоточьтесь, чтобы случайная конечность отскочила от вашего тела.
+# machine draft
+datum-action-cooldown-spell-shadow_cloak--desc = Полностью скрывает вашу личность, но не делает вас невидимым. Можно отключить досрочно. Под покровом вы движетесь быстрее, но действуете намного медленнее. Полученный урон может внезапно сорвать покров с неприятными последствиями.{" "}
+# machine draft
+datum-action-cooldown-spell-shapeshift-dragon--desc = Принять облик малого пепельного дракона.
+# machine draft
+datum-action-cooldown-spell-shapeshift-eldritch--desc = Заклинание, позволяющее принять облик другого существа и получить его способности. Сделав выбор, изменить его вы уже не сможете.
+# machine draft
+datum-action-cooldown-spell-shapeshift-eldritch-ascension--desc = Заклинание, позволяющее принять облик другого потустороннего существа и получить его способности. Выбор можно менять в любое время, а если ваш облик погибнет, вы не умрёте.
+# machine draft
+datum-action-cooldown-spell-shapeshift-gorilla--desc = Принять облик могучей гориллы.
+# machine draft
+datum-action-cooldown-spell-shapeshift-polar_bear--desc = Принять облик белого медведя.
+# machine draft
+datum-action-cooldown-spell-shapeshift-shed_human_form--desc = Сбросьте хрупкую оболочку, станьте единым с руками, станьте единым с императором. Наносит смертным поблизости тяжёлый урон мозгу и рассудку.
+# machine draft
+datum-action-cooldown-spell-shapeshift-slime_form--desc = Превратиться из человека в слайма и обратно!
+# machine draft
+datum-action-cooldown-spell-shapeshift-wizard--desc = На время принять чужой облик и пользоваться его природными способностями. Сделанный выбор изменить нельзя.
+# machine draft
+datum-action-cooldown-spell-shapeshift-wolf--desc = Принять облик волка.
+# machine draft
+datum-action-cooldown-spell-smoke--desc = Это заклинание создаёт там, где вы стоите, облако дыма. Оказавшиеся внутри начнут задыхаться и ронять предметы.
+# machine draft
+datum-action-cooldown-spell-smoke-digital--desc = Это заклинание создаёт там, где вы стоите, небольшое облако дыма.
+# machine draft
+datum-action-cooldown-spell-smoke-disable--desc = Это заклинание создаёт облако парализующего дыма.
+# machine draft
+datum-action-cooldown-spell-smoke-lesser--desc = Это заклинание создаёт там, где вы стоите, небольшое облако дыма.
+# machine draft
+datum-action-cooldown-spell-spacetime_dist--desc = Спутать струны пространства-времени вокруг вас, перемешав всё расположение и сделав нормальное передвижение невозможным. Струны вибрируют...
+# machine draft
+datum-action-cooldown-spell-splattercasting--desc = Заклинание, придуманное изгнанным волшебником, одержимым идеей слить первоосновы жизни и магии воедино. Резко сокращает перезарядку всех заклинаний, но каждое будет стоить крови, да и сама она будет из вас утекать. Восполнять её можно из жертв.
+# machine draft
+datum-action-cooldown-spell-stargazer_laser--desc = Порождает чудовищный луч смерти, уничтожающий всё на своём пути. Обладает собственным притяжением, затягивая новые жертвы.
+# machine draft
+datum-action-cooldown-spell-summon_mob--desc = Этим заклинанием можно призвать своего слугу, когда бы он вам ни понадобился.
+# machine draft
+datum-action-cooldown-spell-summonitem--desc = Этим заклинанием можно вернуть в руку заранее отмеченный предмет из любой точки вселенной.
+# machine draft
+datum-action-cooldown-spell-summonitem-abductor--desc = Активация запустит протокол экстренной транслокации вашей дубинки и вернёт её в руку. После этого кристаллы транслокации долго восстанавливаются.
+# machine draft
+datum-action-cooldown-spell-teleport-area_teleport-wizard--desc = Это заклинание телепортирует вас в выбранную вами зону.
+# machine draft
+datum-action-cooldown-spell-teleport-radius_turf-blink--desc = Это заклинание телепортирует вас на небольшое расстояние в случайное место.
+# machine draft
+datum-action-cooldown-spell-teleport-radius_turf-blink-slow--desc = Это заклинание телепортирует вас на небольшое расстояние в случайное место; делать это быстро вы ещё только учитесь.
+# machine draft
+datum-action-cooldown-spell-thermal_vision--desc = Вы видите тепловые следы — ценой собственного зрения.
+# machine draft
+datum-action-cooldown-spell-timestop--desc = Это заклинание останавливает время для всех, кроме вас: вы свободно двигаетесь, пока враги и даже снаряды замерли.
+# machine draft
+datum-action-cooldown-spell-tongue_spike--desc = Выстрелить языком в ту сторону, куда вы смотрите: он вонзится и будет наносить урон, пока его не вытащат.
+# machine draft
+datum-action-cooldown-spell-tongue_spike-chem--desc = Выстрелить языком в ту сторону, куда вы смотрите: он вонзится, нанеся совсем немного урона. Пока шип сидит в другом существе, вы можете передавать ему свои химикаты.
+# machine draft
+datum-action-cooldown-spell-touch-duffelbag--desc = Заклинание, насылающее на цель демона-вещмешка, который замедляет её и медленно пожирает.
+# machine draft
+datum-action-cooldown-spell-touch-flesh_surgery--desc = Заклинание касания, позволяющее извлекать плоть цели или восстанавливать её. ЛКМ извлекает органы жертвы без полноценной операции и потрошения. Ещё можно подобрать отдельный орган и вставить его в жертву. ПКМ по призванным существам и миньонам восстанавливает им здоровье. Им также можно лечить повреждённые органы.
+# machine draft
+datum-action-cooldown-spell-touch-flesh_to_stone--desc = Это заклинание заряжает вашу руку силой, надолго превращающей жертв в неподвижные статуи.
+# machine draft
+datum-action-cooldown-spell-touch-lay_on_hands--desc = Теперь вы можете возлагать руки на других, забирая себе часть их телесных повреждений. Почему-то эта сила плохо ладит с нежитью и людьми со странными взглядами на мораль.
+# machine draft
+datum-action-cooldown-spell-touch-scream_for_me--desc = Это злое заклинание наносит цели множество тяжёлых ран, от которых она, скорее всего, истечёт кровью без немедленной медицинской помощи.
+# machine draft
+datum-action-cooldown-spell-touch-shock--desc = Направьте электричество в руку, чтобы бить людей током. Почти безвредно! Почти...{" "}
+# machine draft
+datum-action-cooldown-spell-touch-smite--desc = Это заклинание заряжает вашу руку нечестивой энергией, от прикосновения которой жертва с грохотом взрывается.
+# machine draft
+datum-action-cooldown-spell-touch-star_touch--desc = Позволяет наложить на цель Метку Звезды. Если жертва уже отмечена, связывает вас с ней космическим лучом. Если связь продержится 8 секунд, жертва уснёт и телепортируется к вам. Касание Звезды также убирает космические руны или, будучи применённым в руке, переносит вас к вашему Звездочёту.
+# machine draft
+datum-action-cooldown-spell-voice_of_god--desc = Говорить невероятно убедительным голосом, заставляя слушателей повиноваться вашим приказам.
+# machine draft
+datum-action-cooldown-spell-voice_of_god-clown--desc = Говорить невероятно смешным голосом, от неожиданности заставляя людей ненадолго вас слушаться.
+# machine draft
+datum-action-cooldown-spell-void--desc = Временно затягивает вас в карман пустоты, делая неуязвимым.
+# machine draft
+datum-action-cooldown-spell-void-cursed--desc = Редкий геном, притягивающий странные силы, которые обычно не наблюдаются. Иногда может затягивать вас случайным образом.
+# machine draft
+datum-action-cooldown-spell-vow_of_silence--desc = Нарушить обет молчания. Навсегда.
+# machine draft
+datum-action-cooldown-spell-wolves_among_sheep--desc = Искажает ткань реальности, создавая волшебную арену, непроходимую для посторонних: все участники заперты и невосприимчивы к любым эффектам контроля и опасностям среды; запертые получают клинок и не могут уйти или выполнить прыжок, пока не нанесут критический удар.
+# machine draft
+datum-action-cooldown-tentacle_slap--desc = Шлёпнуть существо своими щупальцами.
+# machine draft
+datum-action-cooldown-turn_to_statue--desc = Стать изящной серебряной статуей. Её прочность и ваша напрямую связаны, так что будьте осторожны.
+# machine draft
+datum-action-cooldown-worm_contract--desc = Заставляет ваше тело сжаться в одну клетку.

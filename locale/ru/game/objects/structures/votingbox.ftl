@@ -58,3 +58,9 @@ vote = <li>"<span class='vote_box_content'>{ $a1 }</span>" - { $a2 } { $a2 ->
 voting-results-2 = Итоги голосования
 # machine draft
 prints-out-the-voting-tally = { CAPITALIZE(CASE($a1, "nom")) } печатает итоги голосования.
+# machine draft
+unregistered-swipe-id-card-to-register-a = <h1> Не зарегистрировано. Приложите ID-карту, чтобы зарегистрироваться оператором урны для голосования </h1>
+# machine draft
+set-description-set-description = Задать описание: <a href='byond://?src={ $a1 };act=set_desc'>Задать описание</a><br>
+# machine draft
+reset-voted-ids-reset = Сбросить проголосовавшие ID: <a href='byond://?src={ $a1 };act=reset_voted'>Сбросить</a><br>

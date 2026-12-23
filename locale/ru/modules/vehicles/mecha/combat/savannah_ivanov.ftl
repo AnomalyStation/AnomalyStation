@@ -26,3 +26,5 @@ skyfall-aborted = падение с небес отменено
 you-need-to-wait-before-firing-another = Вам нужно подождать { $a1 }, прежде чем наносить очередной удар Иванова.
 # machine draft
 missile-mode-on-click-to-target = режим ракеты включён (щёлкните для выбора цели)
+# machine draft
+clicks-and-whirrs-for-a-moment-with = { CAPITALIZE(CASE($a1, "nom")) } какое-то время щёлкает и жужжит, а из ног доносится низкий гул.

@@ -6,3 +6,5 @@ ore-container = Контейнер для руды
 search-ore = Поиск руды...
 # machine draft
 stock = Запас
+# machine draft
+amount = Количество: { $a1 }

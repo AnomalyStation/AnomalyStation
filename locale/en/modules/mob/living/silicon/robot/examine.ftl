@@ -18,3 +18,4 @@ appear-to-be-an-active-ai-shell = { $a1 } appear{ $a2 } to be an active AI shell
 appear-to-be-an-empty-ai-shell = { $a1 } appear{ $a2 } to be an empty AI shell.
 appear-to-be-in-stand-by-mode = { $a1 } appear{ $a2 } to be in stand-by mode.
 look-like-its-system-is-corrupted-and = { $a1 } look{ $a2 } like its system is corrupted and requires a reset.
+cyborg = cyborg

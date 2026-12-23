@@ -4,3 +4,4 @@ additionally-act-as-a-power-source-for = { $a1 } additionally act{ $a2 } as a po
 the-network-is-currently = The network is currently { $a1 }.
 network-linked = network linked!
 connection-lost = connection lost!
+fully-operational = fully operational{ $a1 }

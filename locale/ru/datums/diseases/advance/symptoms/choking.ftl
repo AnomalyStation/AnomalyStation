@@ -22,3 +22,9 @@ youre-choking = Вы задыхаетесь!
 your-lungs-hurt = Ваши лёгкие болят!
 # machine draft
 it-hurts-to-breathe = Больно дышать!
+# machine draft
+you-cant-breathe = Вы не можете дышать!
+# machine draft
+your-windpipe-feels-thin = Дыхательное горло словно сузилось.
+# machine draft
+your-lungs-feel-small = Лёгкие словно стали меньше.

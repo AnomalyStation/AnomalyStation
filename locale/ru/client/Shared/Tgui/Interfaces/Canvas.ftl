@@ -12,3 +12,7 @@ remove = Убрать
 flood-fill = Заливка
 # machine draft
 pencil = Карандаш
+# machine draft
+add = Добавить { $a1 }
+# machine draft
+sponsored-by = Спонсор: { $a1 }

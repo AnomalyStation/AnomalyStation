@@ -49,3 +49,7 @@ thermal-energy = Тепловая энергия: { $a1 }
 this-node-is-empty = Этот узел пуст!
 # BandaStation: code/modules/food_and_drinks/machinery/processor.dm
 is-empty = Внутри { CASE($a1, "gen") } пусто!
+# machine draft
+s-barometer-function-cant-trace-anything = Барометр { CASE($a1, "gen") } ничего не может отследить, пока буря уже здесь!
+# machine draft
+s-barometer-function-cant-trace-anything-2 = Барометр { CASE($a1, "gen") } ничего не может отследить, пока буря стихает.

@@ -24,3 +24,7 @@ already-contains = { CAPITALIZE(CASE($a1, "nom")) } уже содержит { CA
 you-install-into = Вы устанавливаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
+# machine draft
+is-inhaling-toner-from-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } вдыхает тонер из { CASE($a2, "gen") }! Похоже на попытку самоубийства!
+# machine draft
+is-spraying-toner-on-self-from-it = { CAPITALIZE(CASE($a1, "nom")) } обрызгивает себя тонером из { CASE($a3, "gen") }! Похоже на попытку самоубийства.

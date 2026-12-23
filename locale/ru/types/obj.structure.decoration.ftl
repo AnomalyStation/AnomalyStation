@@ -222,3 +222,29 @@ obj-structure-decoration-rock-volcano = пластиковая вулканич�
     .ins = пластиковой вулканической порой
     .pre = пластиковой вулканической поре
     .gender = female
+# machine draft
+obj-structure-decoration--desc = Дешёвая пластиковая имитация природы. По крайней мере, поливать не нужно.
+# machine draft
+obj-structure-decoration-bush--desc = Пластиковый кустик. Колючий на ощупь и слегка не того цвета.
+# machine draft
+obj-structure-decoration-bush-jungle--desc = Пластиковая листва джунглей. Весь вид и никаких аллергенов.
+# machine draft
+obj-structure-decoration-bush-large--desc = Большой пластиковый куст. Доминирует в комнате своим пустотелым присутствием.
+# machine draft
+obj-structure-decoration-bush-snow--desc = Пластиковый куст, припорошенный искусственным снегом. Зимнее настроение круглый год.
+# machine draft
+obj-structure-decoration-grass--desc = Искусственная трава. На ощупь как металлическая мочалка.
+# machine draft
+obj-structure-decoration-jungle_grass--desc = Пластиковая трава инопланетного вида. Атмосфера джунглей без джунглевых насекомых.
+# machine draft
+obj-structure-decoration-misc-glowgrowth--desc = Большая пластиковая имитация колонии биолюминесцентных грибов. Не очень-то и биолюминесцентная.
+# machine draft
+obj-structure-decoration-rock--desc = Полый пластиковый валун. Издалека на удивление убедителен.
+# machine draft
+obj-structure-decoration-rock-pile--desc = Куча полых пластиковых камней. Достаточно лёгкие, чтобы опрокинуть ногой.
+# machine draft
+obj-structure-decoration-rock-pile-jungle--desc = Искусственные камни в стиле джунглей. Никакой настоящей геологической истории.
+# machine draft
+obj-structure-decoration-rock-pile-jungle-large--desc = Куча больших искусственных камней из джунглей. На удивление лёгкая.
+# machine draft
+obj-structure-decoration-rock-volcano--desc = Любовно раскрашенный миниатюрный пластиковый вулкан.

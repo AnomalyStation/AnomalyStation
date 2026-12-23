@@ -12,3 +12,7 @@ this-weapon-has-no-random-critical-hits = <i>У этого оружия нет �
 folded-big-slappy = сложен Большой Шлёпатель { $a1 }
 # machine draft
 the-weight-of-the-big-slappy-recoils = Вес Большого Шлёпа отдаёт отдачей!
+# machine draft
+begins-digging-into-chest-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает копать себе грудь! Похоже на попытку самоубийства!
+# machine draft
+begins-digging-their-own-grave-it-looks = { CAPITALIZE(CASE($a1, "nom")) } начинает копать себе могилу! Похоже на попытку самоубийства!

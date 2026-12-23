@@ -25,3 +25,5 @@ freight-pod-dispenser-is-recharging-plea = Диспенсер грузовых �
 forms-around = { CAPITALIZE(CASE($a1, "nom")) } образуется вокруг { CASE($a2, "gen") }.
 # machine draft
 materializes-around-you = { CAPITALIZE(CASE($a1, "nom")) } материализуется вокруг вас.
+# machine draft
+this-station-will-create-a-pod-for = Эта станция создаст для вас капсулу, ждать её не нужно.

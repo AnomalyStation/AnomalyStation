@@ -42,3 +42,5 @@ they-hire-assistants-without-doing-backg = ;ОНИ НАНИМАЮТ АССИСТ
 we-live-in-a-zoo-and-we = ;МЫ ЖИВЕМ В ЗООПАРКЕ, И МЫ - ТЕ, ЗА КЕМ ЗДЕСЬ ПРИСМАТРИВАЮТ!!
 # BandaStation: code/modules/clothing/head/tinfoilhat.dm
 we-repeat-our-lives-daily-without-furthe = ;МЫ ПОВТОРЯЕМ СВОЮ ЖИЗНЬ ЕЖЕДНЕВНО, НЕ ЗАДАВАЯ ЛИШНИХ ВОПРОСОВ!!
+# machine draft
+why-would-you-want-to-take-this = Зачем вам это снимать? Хотите, чтобы они залезли вам в голову?!

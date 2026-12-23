@@ -24,3 +24,5 @@ spits-out-a-mouse = { CAPITALIZE(CASE($a1, "nom")) } выплёвывает мы
 you-begin-taking-apart-the = Вы начинаете разбирать { CASE($a1, "acc") }.
 # machine draft
 toilet-broke = унитаз сломан
+# machine draft
+the-falls-into-the-toilet-you-fish = { CAPITALIZE(CASE($a1, "nom")) } падает в унитаз. Вы выуживаете это обратно. Похоже, вы сломали унитаз.

@@ -80,3 +80,7 @@ was-scanned-in-by = <b>{ $a1 }</b> был отсканирован в <b>{ CASE(
 bank-account-not-detected-handling-tip-n = Банковский счёт не обнаружен. Чаевые не зарегистрированы.
 # machine draft
 you-set-the-price-of-to = Вы устанавливаете цену { CASE($a1, "gen") } в { $a2 } { $a3 }.
+# machine draft
+profit-split-on-sale-is-currently-set = Доля прибыли при продаже сейчас: { $a1 }%. <b>Alt-клик</b>, чтобы изменить.
+# machine draft
+the-current-custom-price-is-set-to = Сейчас задана своя цена: { $a1 } { $a2 }. <b>Правый клик</b>, чтобы изменить.

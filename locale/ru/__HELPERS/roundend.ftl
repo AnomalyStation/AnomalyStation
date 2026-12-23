@@ -66,3 +66,7 @@ somehow-nobody-made-any-money-this-shift = Каким-то образом, ни�
 the-crew-delivered-and-opened-pieces-of = Экипаж доставил и вскрыл { $a1 } почтовые отправления{ $a2 }<br>
 # BandaStation: code/__HELPERS/roundend.dm
 show-roundend-report-again = <a href='byond://?src={ $a1 };report=1'>Показать итоги раунда снова</a>
+# machine draft
+played-by-s-laws-were = Законы <b>{ $a1 }</b> (игрок: <b>{ $a2 }</b>) { $a3 }:
+# machine draft
+was-the-rigors-of-being-a-cyborg = { $a1 } тяготы жизни киборга без ИИ.

@@ -21,3 +21,5 @@ you-look-directly-into-good-thing-your = Вы смотрите прямо на {
 stares-blankly-at = { CAPITALIZE(CASE($a1, "nom")) } пустым взглядом смотрит на { CASE($a2, "acc") }!
 # machine draft
 you-look-directly-into-and-feel-weak = Вы смотрите прямо в { CASE($a1, "acc") } и чувствуете слабость.
+# machine draft
+your-head-feels-like-its-collapsing-in = Кажется, что ваша голова схлопывается внутрь себя! Это была очень плохая идея!

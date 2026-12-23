@@ -47,3 +47,5 @@ is-violently-torn-from-s = { $a1 } is violently torn from { $a2 }'s { $a3 }!
 is-violently-torn-from-your = { $a1 } is violently torn from your { $a2 }!
 is-sent-flying-towards-as-the-tears = { $a1 } is sent flying towards { $a2 } as the { $a3 } tears out of them!
 you-are-launched-at-as-the-tears = You are launched at { $a1 } as the { $a2 } tears from your body and towards their hand!
+sticky = sticky
+embeddable = embeddable

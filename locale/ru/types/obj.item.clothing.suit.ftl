@@ -2734,3 +2734,589 @@ obj-item-clothing-suit-wizrobe-yellow = жёлтая мантия волшебн
     .ins = жёлтой мантией волшебника
     .pre = жёлтой мантии волшебника
     .gender = female
+# machine draft
+obj-item-clothing-suit-apron--desc = Простой синий фартук.
+# machine draft
+obj-item-clothing-suit-apron-chef--desc = Простой, скучный белый фартук повара.
+# machine draft
+obj-item-clothing-suit-apron-overalls--desc = Комбинезон, хорошо защищающий более тонкую одежду от капризов стихии.
+# machine draft
+obj-item-clothing-suit-apron-surgical--desc = Стерильный синий хирургический фартук.
+# machine draft
+obj-item-clothing-suit-apron-waders--desc = Пара прочных кожаных болотных сапог: отлично укрывают вашу нежную плоть от разливов, земли и колючек.
+# machine draft
+obj-item-clothing-suit-armor-abductor-vest--desc = Жилет, оснащённый передовой технологией маскировки. Имеет два режима — боевой и скрытный.
+# machine draft
+obj-item-clothing-suit-armor-balloon_vest--desc = Жилет целиком из воздушных шариков, стойкий к любым злым силам, какие только может обрушить на вас мим, включая электричество и огонь. Вот только один удар чем-нибудь острым...
+# machine draft
+obj-item-clothing-suit-armor-bone--desc = Племенной нагрудник, изготовленный из кости животных.
+# machine draft
+obj-item-clothing-suit-armor-bulletproof--desc = Тяжёлый пуленепробиваемый жилет III класса, отлично защищающий носителя от обычного пулевого оружия и в небольшой степени от взрывов.
+# machine draft
+obj-item-clothing-suit-armor-centcom_formal--desc = Стильное пальто, выдаваемое командирам ЦентКома. Идеально, чтобы со стилем отправлять ОБР на самоубийственные задания!
+# machine draft
+obj-item-clothing-suit-armor-changeling--desc = Жёсткий, прочный панцирь из чёрного хитина.
+# machine draft
+obj-item-clothing-suit-armor-dragoon--desc = Кольчуга с прикреплённой к остову драконьей чешуёй, поверх которой идёт усиление из покрытых пеплом мифриловых пластин.
+# machine draft
+obj-item-clothing-suit-armor-durability-barrelmelon--desc = Доспех из бочкодынь. Разит элем и вдохновляет на отважные подвиги. Или, быть может, на драку в баре.
+# machine draft
+obj-item-clothing-suit-armor-durability-holymelon--desc = Доспех из святодынь. Вдохновляет отправиться в какой-нибудь крестовый поход... Скажем, нести шпинат детям?
+# machine draft
+obj-item-clothing-suit-armor-durability-watermelon--desc = Доспех из арбузов. Вряд ли выдержит много ударов, зато хотя бы выглядит серьёзно... Насколько вообще может выглядеть серьёзно надетый арбуз.
+# machine draft
+obj-item-clothing-suit-armor-elder_atmosian--desc = Превосходный доспех из самых прочных и редких материалов, доступных человеку.
+# machine draft
+obj-item-clothing-suit-armor-heavy--desc = Тяжелобронированный костюм, защищающий от умеренного урона.
+# machine draft
+obj-item-clothing-suit-armor-heavy-adamantine--desc = Полный комплект латного доспеха из адамантина. Впечатляюще устойчив к урону, но весит примерно столько же, сколько вы сами.
+# machine draft
+obj-item-clothing-suit-armor-hos--desc = Шинель, усиленная особым сплавом, — немного дополнительной защиты и стиля для тех, чьё присутствие внушает уважение.
+# machine draft
+obj-item-clothing-suit-armor-hos-hos_formal--desc = Для случаев, когда бронежилет недостаточно элегантен.
+# machine draft
+obj-item-clothing-suit-armor-hos-trenchcoat--desc = Тренч, усиленный особым облегчённым кевларом. Вершина тактической гражданской одежды.
+# machine draft
+obj-item-clothing-suit-armor-hos-trenchcoat-winter--desc = Тренч, усиленный особым облегчённым кевларом, с шерстяной подбивкой на воротнике и внутри. В этом пальто вам отчего-то становится одиноко.
+# machine draft
+obj-item-clothing-suit-armor-laserproof--desc = Жилет, отлично защищающий носителя от энергетических снарядов и иногда отражающий их.
+# machine draft
+obj-item-clothing-suit-armor-militia--desc = Изрядно поношенная форма, которую носит ополчение по всему фронтиру; плотная подбивка смягчает удары.
+# machine draft
+obj-item-clothing-suit-armor-reactive--desc = Почему-то, похоже, толку от него мало.
+# machine draft
+obj-item-clothing-suit-armor-reactive-barricade--desc = Экспериментальный доспех, создающий барьеры из другого мира, когда обнаруживает, что носителю грозит опасность.
+# machine draft
+obj-item-clothing-suit-armor-reactive-bioscrambling--desc = Экспериментальный доспех с чувствительными детекторами, подключёнными к клапану выброса биоугрозы. Перемешивает тела окружающих.
+# machine draft
+obj-item-clothing-suit-armor-reactive-ectoplasm--desc = Экспериментальный доспех, оживляющий ближайшие предметы призрачной одержимостью.
+# machine draft
+obj-item-clothing-suit-armor-reactive-fire--desc = Экспериментальный доспех с реактивной сенсорной решёткой, соединённой с огнемётным излучателем. Для пиромана со вкусом.
+# machine draft
+obj-item-clothing-suit-armor-reactive-hallucinating--desc = Экспериментальный доспех с чувствительными детекторами, подключёнными к разуму носителя: посылает мысленные импульсы, вызывающие галлюцинации вокруг вас.
+# machine draft
+obj-item-clothing-suit-armor-reactive-repulse--desc = Экспериментальный доспех, с силой отбрасывающий нападающих.
+# machine draft
+obj-item-clothing-suit-armor-reactive-stealth--desc = Экспериментальный доспех, делающий носителя невидимым при угрозе неминуемого вреда и создающий обманку, которая убегает от владельца. Нельзя сражаться с тем, чего не видишь.
+# machine draft
+obj-item-clothing-suit-armor-reactive-table--desc = Если не можешь победить мемы, прими их.
+# machine draft
+obj-item-clothing-suit-armor-reactive-teleport--desc = Кто-то отделил нашего директора исследований от его собственной головы!
+# machine draft
+obj-item-clothing-suit-armor-reactive-tesla--desc = Экспериментальный доспех с чувствительными детекторами, подключёнными к огромной батарее конденсаторов, из которой торчат излучатели. Бзз.
+# machine draft
+obj-item-clothing-suit-armor-reactive-weather--desc = Экспериментальный доспех, управляющий погодой вокруг носителя в случае опасности.
+# machine draft
+obj-item-clothing-suit-armor-riot--desc = Полугибкий поликарбонатный бронекостюм с плотной подбивкой для защиты от атак в ближнем бою. Помогает носителю не поддаваться толчкам в тесноте.
+# machine draft
+obj-item-clothing-suit-armor-riot-knight--desc = Классический латный доспех, превосходно останавливающий удары в ближнем бою.
+# machine draft
+obj-item-clothing-suit-armor-riot-knight-greyscale--desc = Классический доспех, который можно изготовить из самых разных материалов.
+# machine draft
+obj-item-clothing-suit-armor-riot-knight-warlord--desc = Этот массивный доспех покрыт блестящим слоем золота. Кажется, он отражает почти любой источник света.
+# machine draft
+obj-item-clothing-suit-armor-swat--desc = Тактический костюм, впервые разработанный совместными усилиями ныне несуществующей IS-ERI и Nanotrasen в 2321 году для военных операций. Немного замедляет, но даёт приличную защиту и помогает не поддаваться толчкам в тесноте.
+# machine draft
+obj-item-clothing-suit-armor-tdome-green--desc = Тошнотворного цвета броня.
+# machine draft
+obj-item-clothing-suit-armor-tdome-holosuit-green--desc = Тошнотворного цвета броня.
+# machine draft
+obj-item-clothing-suit-armor-tdome-holosuit-red--desc = Красноватая броня.
+# machine draft
+obj-item-clothing-suit-armor-tdome-red--desc = Красноватая броня.
+# machine draft
+obj-item-clothing-suit-armor-vest--desc = Тонкий бронежилет I класса, дающий приличную защиту от большинства видов урона.
+# machine draft
+obj-item-clothing-suit-armor-vest-alt--desc = Бронежилет I класса, дающий приличную защиту от большинства видов урона.
+# machine draft
+obj-item-clothing-suit-armor-vest-blueshirt--desc = Большой, но удобный кусок брони, защищающий вас от некоторых угроз.
+# machine draft
+obj-item-clothing-suit-armor-vest-capcarapace--desc = Огнеупорный бронированный нагрудник, усиленный керамическими пластинами и пласталевыми наплечниками: дополнительная защита при максимальной подвижности и гибкости. Выдаётся только лучшим людям станции, хотя и натирает соски.
+# machine draft
+obj-item-clothing-suit-armor-vest-capcarapace-captains_formal--desc = Для случаев, когда бронежилет недостаточно элегантен.
+# machine draft
+obj-item-clothing-suit-armor-vest-capcarapace-syndicate--desc = Зловещего вида жилет из передовой брони поверх чёрно-красной огнеупорной куртки. Золотые воротник и наплечники говорят о том, что он принадлежит высокопоставленному офицеру Синдиката.
+# machine draft
+obj-item-clothing-suit-armor-vest-ctf--desc = Стандартный жилет для игры в захват флага.
+# machine draft
+obj-item-clothing-suit-armor-vest-ctf-light--desc = Лёгкий жилет для игры в захват флага.
+# machine draft
+obj-item-clothing-suit-armor-vest-cuirass--desc = Облегчённый латный доспех, всё ещё не пропускающий эти досадные стрелы и при этом позволяющий двигаться.
+# machine draft
+obj-item-clothing-suit-armor-vest-det_suit--desc = Бронежилет со значком детектива.
+# machine draft
+obj-item-clothing-suit-armor-vest-durathread--desc = Жилет из дюранити с полосками кожи вместо противоударных пластин.
+# machine draft
+obj-item-clothing-suit-armor-vest-hop--desc = Стильное пальто, выдаваемое главе персонала.
+# machine draft
+obj-item-clothing-suit-armor-vest-leather--desc = Легкобронированное кожаное пальто — повседневная одежда для старших офицеров. Несёт герб службы безопасности Nanotrasen.
+# machine draft
+obj-item-clothing-suit-armor-vest-marine--desc = Комплект лучших серийных штампованных пласталевых бронепластин с блоком защиты от внешней среды, чтобы вышибать двери в любых условиях.
+# machine draft
+obj-item-clothing-suit-armor-vest-marine-pmc--desc = Комплект лучших серийных штампованных пласталевых бронепластин — вышибать двери и надирать задницы. Выдающаяся живучесть искупает непригодность для космоса
+# machine draft
+obj-item-clothing-suit-armor-vest-marine-sulaco--desc = Старый, потрёпанный комплект лучшей серийной штампованной пласталевой брони. Время отняло у него большую часть защитных свойств, но он всё ещё более чем годен, чтобы показывать ксеносам средний палец.
+# machine draft
+obj-item-clothing-suit-armor-vest-military--desc = Может, он и выглядит грубым, ржавым и побитым, зато сделан из хлама и неудобен в носке.
+# machine draft
+obj-item-clothing-suit-armor-vest-old--desc = Бронежилет 1 класса старого поколения. Из-за износа со временем двигаться в нём стало куда труднее.
+# machine draft
+obj-item-clothing-suit-armor-vest-press--desc = Синий бронежилет, отличающий <i>некомбатантов</i> — «ПРЕССУ», хотя кому какое дело.
+# machine draft
+obj-item-clothing-suit-armor-vest-russian--desc = Пуленепробиваемый жилет в лесном камуфляже. Хорошо, что вокруг столько лесов, где можно спрятаться, правда?
+# machine draft
+obj-item-clothing-suit-armor-vest-russian_coat--desc = Для самых холодных фронтов, сделано из настоящих медведей.
+# machine draft
+obj-item-clothing-suit-armor-vest-secjacket--desc = Красная куртка в красных цветах службы безопасности. Вся в светоотражающих полосах.
+# machine draft
+obj-item-clothing-suit-armor-vest-warden--desc = Тёмно-синяя бронированная куртка с синими знаками различия на плечах и надписью «/Смотритель/», вышитой на одном из нагрудных карманов.
+# machine draft
+obj-item-clothing-suit-armor-vest-warden-alt--desc = Красная куртка с серебряными знаками звания и пристёгнутой сверху бронёй.
+# machine draft
+obj-item-clothing-suit-atmos_overalls--desc = Огнеупорный комбинезон, хорошо защищающий более тонкую одежду от утечек газа.
+# machine draft
+obj-item-clothing-suit-bio_suit--desc = Костюм, защищающий от биологического заражения.
+# machine draft
+obj-item-clothing-suit-bio_suit-plaguedoctorsuit--desc = Он защищал врачей от Чёрной смерти в те времена. Будьте уверены, чёрт возьми, поможет и против вирусов.
+# machine draft
+obj-item-clothing-suit-bluetag--desc = Кусок пластиковой брони. Имеет датчики, реагирующие на красный свет.
+# machine draft
+obj-item-clothing-suit-caution--desc = Осторожно! Мокрый пол!
+# machine draft
+obj-item-clothing-suit-chameleon--desc = Тонкий бронежилет, защищающий от большинства видов урона.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-adept--desc = Идеальный наряд для сожжения неверных.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-ancient--desc = Защищайте сокровище...
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-clock--desc = Шипение пара и тиканье шестерён, что смолкли. Похоже на мёртвую машину, пытающуюся затикать жизнью.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-crusader--desc = Доспех из металла и ткани.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-heretic--desc = Защищает ваше тело от того, чего другие не замечают.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-studentuni--desc = Форма учебного заведения былых времён.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-templar--desc = Так хочет Бог!
+# machine draft
+obj-item-clothing-suit-chaplainsuit-armor-witchhunter--desc = Этот изношенный наряд в своё время повидал немало.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-bishoprobe--desc = Приятно видеть, что собранную вами десятину потратили с толком.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-clownpriest--desc = Для клоуна в сане.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-habit--desc = Никакой монашьей чепухи.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-holidaypriest--desc = Славный нынче праздник, сын мой.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-monkrobeeast--desc = Лучше всего сочетается с бритой головой.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-nun--desc = Максимум благочестия в этой звёздной системе.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-shrinehand--desc = Общаться с духами не поможет, но выглядеть вы будете подобающе.
+# machine draft
+obj-item-clothing-suit-chaplainsuit-whiterobe--desc = Годится для клириков и сонных членов экипажа.
+# machine draft
+obj-item-clothing-suit-coordinator--desc = Куртка организатора вечеринок, стильно!
+# machine draft
+obj-item-clothing-suit-costume-bear_suit--desc = Костюм из 100% медвежьего меха. Пожалуй, выглядел бы куда убедительнее без ОГРОМНОЙ молнии спереди.
+# machine draft
+obj-item-clothing-suit-costume-bronze--desc = Большой лязгающий костюм из бронзы, который не даёт никакой защиты и выглядит крайне немодно. Отлично.
+# machine draft
+obj-item-clothing-suit-costume-bunnysuit--desc = Прыг-прыг-прыг!
+# machine draft
+obj-item-clothing-suit-costume-cardborg--desc = Обычная картонная коробка с прорезанными по бокам дырами.
+# machine draft
+obj-item-clothing-suit-costume-changshan_blue--desc = Роскошно вышитая шёлковая рубашка.
+# machine draft
+obj-item-clothing-suit-costume-changshan_red--desc = Роскошно вышитая шёлковая рубашка.
+# machine draft
+obj-item-clothing-suit-costume-cheongsam_blue--desc = Роскошно вышитое шёлковое платье.
+# machine draft
+obj-item-clothing-suit-costume-cheongsam_red--desc = Роскошно вышитое шёлковое платье.
+# machine draft
+obj-item-clothing-suit-costume-chickensuit--desc = Костюм, созданный давным-давно древней империей KFC.
+# machine draft
+obj-item-clothing-suit-costume-cyborg_suit--desc = Костюм для наряда киборга.
+# machine draft
+obj-item-clothing-suit-costume-deckers--desc = Based? Based на чём?
+# machine draft
+obj-item-clothing-suit-costume-dracula--desc = Похоже, это с площадки очень старого фильма.
+# machine draft
+obj-item-clothing-suit-costume-drfreeze_coat--desc = Лабораторный халат, наделённый силой фич и фризов.
+# machine draft
+obj-item-clothing-suit-costume-football_armor--desc = Выдаётся членам футбольной команды!
+# machine draft
+obj-item-clothing-suit-costume-ghost_sheet--desc = Руки парят сами по себе, так что выходит особенно жутко.
+# machine draft
+obj-item-clothing-suit-costume-gothcoat--desc = Идеально для тех, кто любит маячить в углу бара.
+# machine draft
+obj-item-clothing-suit-costume-hastur--desc = Одеяния, не предназначенные для человека.
+# machine draft
+obj-item-clothing-suit-costume-hawaiian--desc = Крутая рубашка для отдыха на пляже.
+# machine draft
+obj-item-clothing-suit-costume-imperium_monk--desc = А ТЫ убил сегодня ксеноса?
+# machine draft
+obj-item-clothing-suit-costume-irs--desc = Я достаточно безумен, чтобы связаться с Совой, но с налоговой? Не-е-ет, спасибо!
+# machine draft
+obj-item-clothing-suit-costume-joker--desc = Разве не нужно быть смешным, чтобы быть комиком?
+# machine draft
+obj-item-clothing-suit-costume-judgerobe--desc = Эта мантия внушает уважение к власти.
+# machine draft
+obj-item-clothing-suit-costume-justice--desc = выглядит это, прямо скажем, нелепо
+# machine draft
+obj-item-clothing-suit-costume-monkeysuit--desc = Костюм, похожий на примата.
+# machine draft
+obj-item-clothing-suit-costume-nemes--desc = Роскошная космическая гробница в комплект не входит.
+# machine draft
+obj-item-clothing-suit-costume-pg--desc = Напомните службе безопасности, какой ошибкой было выдать заключённым подрывные заряды.
+# machine draft
+obj-item-clothing-suit-costume-pirate--desc = Йарр.
+# machine draft
+obj-item-clothing-suit-costume-pirate-captain--desc = Йарр.
+# machine draft
+obj-item-clothing-suit-costume-poncho--desc = Ваше классическое, не расистское пончо.
+# machine draft
+obj-item-clothing-suit-costume-poncho-green--desc = Ваше классическое, не расистское пончо. Это — зелёное.
+# machine draft
+obj-item-clothing-suit-costume-poncho-ponchoshame--desc = Обречённый жить позорной ролью фальшивого мексиканца, вы стали неразлучны со своим пончо. В буквальном смысле.
+# machine draft
+obj-item-clothing-suit-costume-poncho-red--desc = Ваше классическое, не расистское пончо. Это — красное.
+# machine draft
+obj-item-clothing-suit-costume-shrine_maiden--desc = Так и тянет поизгонять каких-нибудь назойливых ёкаев.
+# machine draft
+obj-item-clothing-suit-costume-snowman--desc = Два белых шара в белых блёстках. Праздники пришли.
+# machine draft
+obj-item-clothing-suit-costume-soviet--desc = Призывник прибыл! При спонсорской поддержке DonkSoft Co. для исторической реконструкции Третьей мировой войны!
+# machine draft
+obj-item-clothing-suit-costume-striped_sweater--desc = Кого-то вам это напоминает, но вы никак не поймёте кого...
+# machine draft
+obj-item-clothing-suit-costume-tmc--desc = Чтобы все знали: вы в лучшей байкерской банде по эту сторону Олдерни.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt--desc = Изношенная, на удивление уютная футболка. Не то чтобы, надев её, вы чувствуете себя в объятиях, но очень близко к тому. Хороша для сна.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-graphic--desc = Изношенная, на удивление уютная футболка с персонажем из Phanic the Weasel спереди. Добавляет очков обаяния себе и носителю и напоминает о временах, когда серия ещё была хороша, — в далёком 2500-м.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-graphic-ian--desc = Изношенная, на удивление уютная футболка с портретом корги Яна. Не то чтобы, надев её, вы чувствуете себя в объятиях, но очень близко к тому. Хороша для сна.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-messy--desc = Эта изношенная, отчего-то уютная футболка достигла более глубокого понимания грязи; может, то, что она до сих пор не стирана, сойдёт за своего рода камуфляж?
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-messy-graphic--desc = Эта изношенная, отчего-то уютная футболка достигла более глубокого понимания грязи. Нормисам никогда не понять, что это коллекционная вещь, а ваше чувство стиля начисто уделывает их. Phanic Phorever.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-messy-graphic-gamer--desc = Мешковатая, донельзя заношенная рубашка с чересчур дерзко красующимся на груди героем старых игр — лаской Phanic. Ваш разум не выдержит натиска воспоминаний обо всём Phanic-фанарте, что вы видели, не говоря уж о вони этого верха.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-messy-graphic-ian--desc = Эта изношенная, отчего-то уютная футболка достигла более глубокого понимания грязи. Кажется, вы начинаете понимать, каково быть бродячим псом, но морда Яна всё же утешает.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-skub--desc = Изношенная, на удивление уютная футболка, заявляющая о вашей позиции «за скаб». К чёрту этих антискабберов.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-skub-anti--desc = Изношенная, на удивление уютная футболка, заявляющая о вашей позиции «против скаба». К чёрту этих проскабберов.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-wornout--desc = Довольно замызганная, но всё ещё уютная футболка. Вы спите в ней уже чересчур долго.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-wornout-graphic--desc = Довольно замызганная, но всё ещё уютная футболка с персонажем из Phanic the Weasel спереди. Потрёпанный вид напоминает ту жуткую часть, где из него сделали вампира. За столько ночей подряд в ней вам должны давать ачивки.
+# machine draft
+obj-item-clothing-suit-costume-wellworn_shirt-wornout-graphic-ian--desc = Довольно замызганная, но всё ещё уютная футболка с портретом корги Яна. Из «слегка поношенной» она перешла в «горячо любимую»; отлично годится в качестве пижамы.
+# machine draft
+obj-item-clothing-suit-costume-whitedress--desc = Нарядное белое платье.
+# machine draft
+obj-item-clothing-suit-costume-xenos--desc = Костюм из хитиновой шкуры чужих.
+# machine draft
+obj-item-clothing-suit-costume-yuri--desc = Юрий — повелитель! При спонсорской поддержке DonkSoft Co. для исторической реконструкции Третьей мировой войны!
+# machine draft
+obj-item-clothing-suit-hazardvest--desc = Сигнальный жилет для рабочих зон.
+# machine draft
+obj-item-clothing-suit-hazardvest-press--desc = Синий сигнальный жилет, отличающий <i>некомбатантов</i> — «ПРЕССУ», хотя кому какое дело.
+# machine draft
+obj-item-clothing-suit-hooded-ablative--desc = Экспериментальный тренч, специально созданный для отражения и поглощения лазеров и выстрелов дизейблера. Впрочем, не ждите, что он сильно поможет против топора или дробовика.
+# machine draft
+obj-item-clothing-suit-hooded-bee_costume--desc = Бзудь настоящей королевой!
+# machine draft
+obj-item-clothing-suit-hooded-berserker--desc = Эта громадная броня словно таит в себе некую тёмную силу, воющую от ярости и жаждущую бойни. Самозатягивающиеся стержневые болты, позволявшие костюму выдерживать космос, давно проржавели. Однако сущность, запечатанная в костюме, словно жаждет ускользающей жизненной силы в останках дрейков. Скармливание ей останков дрейка, похоже, усиливает часть костюма, хотя останки обращаются обратно в безжизненный пепел.
+# machine draft
+obj-item-clothing-suit-hooded-bloated_human--desc = Жутко раздутый костюм, сшитый из человеческой кожи.
+# machine draft
+obj-item-clothing-suit-hooded-carp_costume--desc = Костюм из «синтетической» чешуи карпа. Пахнет.
+# machine draft
+obj-item-clothing-suit-hooded-carp_costume-spaceproof--desc = Стройнящее изделие сомнительной технологии космического карпа; подозреваете, что удары в рукопашной оно не выдержит.
+# machine draft
+obj-item-clothing-suit-hooded-carp_costume-spaceproof-old--desc = Весь в следах укусов и царапинах, но, похоже, всё ещё прекрасно работает.
+# machine draft
+obj-item-clothing-suit-hooded-chaplain_hoodie--desc = Толстовка для послушников капеллана.
+# machine draft
+obj-item-clothing-suit-hooded-chaplain_hoodie-divine_archer--desc = Верхняя накидка божественных лучников. Даёт некоторую защиту.
+# machine draft
+obj-item-clothing-suit-hooded-chaplain_hoodie-leader--desc = Теперь вы готовы к святой водичке по 50 долларов за бутылку.
+# machine draft
+obj-item-clothing-suit-hooded-chaplainsuit-monkhabit--desc = На несколько ступеней выше рваной власяницы.
+# machine draft
+obj-item-clothing-suit-hooded-cloak-drake--desc = Доспех, изготовленный из останков пепельного дрейка.
+# machine draft
+obj-item-clothing-suit-hooded-cloak-godslayer--desc = Доспех, изготовленный из остатков рыцарских лат и частей вендиго.
+# machine draft
+obj-item-clothing-suit-hooded-cloak-goliath--desc = Крепкий практичный плащ из множества материалов, добытых из чудовищ; ценится изгнанниками и отшельниками.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes--desc = Ветхие пыльные одеяния. Изнутри они исписаны странными буквами.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-alt--desc = Бронированные одеяния последователей Нар'Си.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-cult_shield--desc = Усиленная броня, создающая вокруг носителя мощный щит.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-ash--desc = Брошенная догорать в лохмотьях, она стала лишь почерневшим отголоском мантии Дозора. Но задушенные сажей складки отводят клинок и пламя от тела внутри. Краткая передышка перед тем, как его взор обратится внутрь.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-blade--desc = Заточенные края этого древнего доспеха несут откровение, известное жаждущим битвы: истинного воина не отличить от клинка, что он держит.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-cosmic--desc = Мерцающие самоцветы вызывают струйки силы, что кружат вокруг и озаряют носителя тусклым сиянием. Глядя на одеяние, нельзя не почувствовать, что тебя заметили.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-flesh--desc = Гнилая туша — а может, и несколько, — скрученная в мясистые полипы, узлы кишок и треснувшие кости. Как это «носят», разуму не постичь. Оно шевелится, когда думает, что на него не смотрят.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-moon--desc = Сбивающая с толку природа этого пышного облачения изворачивает и путает взгляд. Смотрящий приходит к леденящему откровению: то, что он видит, столь же истинно, как и любое другое лицо.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-rust--desc = Прикосновение к складкам этого простого одеяния наполняет вас тревогой. Даже взгляд на него вызывает головокружение. Какая-то пульсация грозит затянуть вас внутрь.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-eldritch-void--desc = Поначалу пустое полотно этого одеяния будто мерцает слабым холодным светом. Но, присмотревшись к очертаниям складок, вернее назвать это отсутствием такового.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-hardened--desc = Тяжелобронированный экзокостюм воинов культа Нар'Си. Выдерживает открытый вакуум.
+# machine draft
+obj-item-clothing-suit-hooded-cultrobes-void--desc = Чёрное, как смола, не отражающее света. По краям идут рунические символы. С каждой вспышкой вы всё меньше понимаете, что видите.
+# machine draft
+obj-item-clothing-suit-hooded-ethereal_raincoat--desc = {" "}Дождевик, который обычно носят путешественники и туристы, не слишком жалующие дождливую погоду Спраута.
+# machine draft
+obj-item-clothing-suit-hooded-ethereal_raincoat-trailwarden--desc = Мастерски сшитый вручную плащ с масляным отливом; говорят, отлично маскирует среди растительности Спраута. От светящегося узора доносится слабое электрическое гудение.
+# machine draft
+obj-item-clothing-suit-hooded-explorer--desc = Бронированный костюм для исследования суровых мест.
+# machine draft
+obj-item-clothing-suit-hooded-explorer-syndicate--desc = Бронированный костюм для исследования суровых мест, выкрашенный в зловещие красный и чёрный цвета Синдиката. Этот, похоже, бронирован лучше тех, что раздаёт Nanotrasen.
+# machine draft
+obj-item-clothing-suit-hooded-flashsuit--desc = А чего вы ожидали?
+# machine draft
+obj-item-clothing-suit-hooded-hostile_environment--desc = Кросс-кинетический костюм для враждебной среды: создан, чтобы выдерживать все разнообразные опасности Лаваленда. Последнему владельцу этого не хватило.
+# machine draft
+obj-item-clothing-suit-hooded-ian_costume--desc = Костюм, будто кто-то сделал человекоподобного корги; почёсывания пузика не гарантируются.
+# machine draft
+obj-item-clothing-suit-hooded-mysticrobe--desc = В этом вы чувствуете себя созвучнее природе вселенной... а также чуть безответственнее.{" "}
+# machine draft
+obj-item-clothing-suit-hooded-shark_costume--desc = Наконец-то костюм под стать вашей любимой плюшевой игрушке.
+# machine draft
+obj-item-clothing-suit-hooded-shork_costume--desc = Зачем вам вообще это делать?
+# machine draft
+obj-item-clothing-suit-hooded-techpriest--desc = Для тех, кто ОЧЕНЬ любит свои тостеры.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat--desc = Тяжёлая куртка из «синтетического» меха животных.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-captain--desc = Роскошное зимнее пальто, набитое пухом исчезающей птицы Ука и отделанное настоящим соболем. Ткань — до неприличия мягкая микрофибра, а глубокий ультрамарин достижим лишь благодаря крохам кристаллической блюспейс-пыли, вплетённым в нить между плектрами. Чрезвычайно роскошное и чрезвычайно прочное.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-cargo--desc = Песочно-серое зимнее пальто. Бегунок молнии — маленький значок в виде MULE. Наполняет вас теплом яростной независимости.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-cargo-qm--desc = Тёмно-коричневое зимнее пальто с бегунком молнии в виде золотого ящика.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-centcom--desc = Роскошное зимнее пальто ярких зелёного и золотого цветов Центрального командования. Вместо молнии — маленький значок в виде логотипа Nanotrasen.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-custom--desc = Тяжёлая куртка из «синтетического» меха животных, в цветах на заказ.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-engineering--desc = На удивление тяжёлое жёлтое зимнее пальто с оранжевыми светоотражающими полосами. Бегунок молнии — маленький гаечный ключ, а подкладка покрыта радиационно-стойкой серебряно-нейлоновой тканью. Потому что вы этого достойны.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-engineering-atmos--desc = Жёлто-синее зимнее пальто. Бегунок молнии сделан в виде крошечной дыхательной маски.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-engineering-ce--desc = Белое зимнее пальто с зелёными и жёлтыми светоотражающими полосами. Набито асбестом, пропитано антипиреном ПБДЭ, выстлано тончайшим листом свинцовой фольги и плотно подогнано по вашим меркам. Эта крошка спасёт вас от всего, кроме рака щитовидки и системного фиброза, которые вы от неё и получите. Бегунок молнии — крошечный золотой гаечный ключ.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-eva--desc = Плотно утеплённое зимнее пальто, сохраняющее тепло носителя при любых обстоятельствах. Имеет крепление для большого кислородного баллона на спине.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-hop--desc = Уютное зимнее пальто, покрытое густым мехом. На груди гордый жёлтый шеврон, напоминающий всем, что вы тут вторая скрипка.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-hydro--desc = Зелёно-синее зимнее пальто. Бегунок молнии похож на цветок одного из представителей Rosa Hesperrhodos — милую бело-розовую розу. Цвета абсолютно не сочетаются.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-janitor--desc = Фиолетово-бежевое зимнее пальто, пахнущее космическим очистителем.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-medical--desc = Арктически белое зимнее пальто с маленьким синим кадуцеем вместо пластикового бегунка. Шикарно.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-medical-chemistry--desc = Зимнее пальто лабораторного качества из кислотостойких полимеров. Для предприимчивого химика, на ходу сосланного в ледяную пустыню.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-medical-cmo--desc = Зимнее пальто сочного синего цвета с маленьким серебряным кадуцеем вместо пластикового бегунка. Обычную подкладку заменяет исключительно толстый и мягкий слой меха.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-medical-coroner--desc = Зимнее пальто из кислотостойких полимеров — на случай, когда холодных мертвецов становится слишком много.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-medical-paramedic--desc = Зимнее пальто с синими метками. Тёплое, но от биологических агентов вряд ли защитит. Для любящего уют врача, который всегда на ходу.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-medical-viro--desc = Белое зимнее пальто с зелёными метками. Тёплое, но ни простуду, ни другие болезни не отгонит. Возможно, в коридоре от вас будут держаться подальше. Бегунок молнии похож на огромный бактериофаг.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-miner--desc = Пыльное зимнее пальто на пуговицах. Бегунок молнии похож на крошечную кирку.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-pullover--desc = Окрашиваемая толстовка с капюшоном.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-science--desc = Белое зимнее пальто с устаревшей моделью атома вместо пластикового бегунка.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-science-genetics--desc = Белое зимнее пальто со спиралью ДНК на бегунке молнии.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-science-rd--desc = Толстое арктическое зимнее пальто с устаревшей моделью атома вместо пластикового бегунка. Большинство знающих прекрасно понимают, что модель атома Бора устарела ещё к 1930-м, когда общепризнанными стали модели Гейзенберга и Шрёдингера. Тем не менее мы по сей день встречаем её в анахронизмах, ролевых играх и вот, пожалуйста, на бегунке молнии. Зато согреет вас на вашей башне из слоновой кости.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-science-robotics--desc = Чёрное зимнее пальто с крутым пылающим роботическим черепом на бегунке. Это — с ярко-красными узорами и несколькими бесполезными пуговицами.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-security--desc = Красное зимнее пальто с бронеподбивкой. Поблёскивает мягким абляционным покрытием и внушительным духом власти.  Бегунок молнии — пара звенящих крошечных наручников, которые начинают бесить через десять секунд.
+# machine draft
+obj-item-clothing-suit-hooded-wintercoat-zipup--desc = Окрашиваемая толстовка на молнии.
+# machine draft
+obj-item-clothing-suit-jacket-capjacket--desc = Капитан носит её, чтобы показать свой класс.
+# machine draft
+obj-item-clothing-suit-jacket-curator--desc = Модная и легкобронированная, эта куртка любима охотниками за сокровищами по всей галактике.
+# machine draft
+obj-item-clothing-suit-jacket-det_suit--desc = Пиджак, идеальный для свиданий за ужином и уголовных расследований.
+# machine draft
+obj-item-clothing-suit-jacket-det_suit-disco--desc = Похоже, этот блейзер содрали с какого-то давно вымершего диско-зверя. На спине и правом рукаве — загадочный белый прямоугольник.
+# machine draft
+obj-item-clothing-suit-jacket-det_suit-kim--desc = Куртка, какую некогда носили революционные воздушные бригады во время Предстолетней революции. Внутри немало карманов — в основном для блокнотов и компасов.
+# machine draft
+obj-item-clothing-suit-jacket-det_suit-noir--desc = Тёмный пиджак франтоватого частного детектива.
+# machine draft
+obj-item-clothing-suit-jacket-hos-blue--desc = Этот предмет одежды создан специально для утверждения верховной власти.
+# machine draft
+obj-item-clothing-suit-jacket-hos-tan--desc = Этот предмет одежды создан специально для утверждения верховной власти.
+# machine draft
+obj-item-clothing-suit-jacket-officer-blue--desc = Эта куртка — для тех особых случаев, когда офицеру охраны не обязательно носить броню.
+# machine draft
+obj-item-clothing-suit-jacket-officer-tan--desc = Эта куртка — для тех особых случаев, когда офицеру охраны не обязательно носить броню.
+# machine draft
+obj-item-clothing-suit-jacket-quartermaster--desc = Роскошное коричневое двубортное пальто из кожи кенгуру. Золотые манжеты сцеплены и оформлены в виде символа кредитов. В нём вы чувствуете себя важнее, чем, вероятно, есть на самом деле.
+# machine draft
+obj-item-clothing-suit-jacket-straight_jacket--desc = Костюм, полностью сковывающий носителя. Производства Antyphun Corp.
+# machine draft
+obj-item-clothing-suit-jacket-warden-blue--desc = Идеально для смотрителя, желающего произвести на посетителей брига впечатление своим стилем.
+# machine draft
+obj-item-clothing-suit-jacket-warden-tan--desc = Идеально для смотрителя, желающего произвести на посетителей брига впечатление своим стилем.
+# machine draft
+obj-item-clothing-suit-mod--desc = Нагрудник МОД-костюма.
+# machine draft
+obj-item-clothing-suit-mothcoat--desc = Эта своеобразная разгрузка — обычное дело среди экипажей флота молей: она прижимает крылья к телу, не стесняя движений в тесноте корабельных отсеков. С виду грубовата, но на удивление удобна.
+# machine draft
+obj-item-clothing-suit-mothcoat-original--desc = Старомодный лётный костюм флота молей. Идеальный образец живучести и приспособляемости мольего народа — и горькое напоминание о том, что с утратой родной планеты и созданием флота их возлюбленные крылья остаются лишь обузой, обречённой никогда больше не летать.
+# machine draft
+obj-item-clothing-suit-mothcoat-winter--desc = Плотная одежда, которая греет и защищает драгоценные крылья от непогоды; часто надевается и на празднествах. На деле куда тяжелее, чем кажется.
+# machine draft
+obj-item-clothing-suit-pillow_suit--desc = Наполовину человек, наполовину подушка. Целиком БОЙНЯ!
+# machine draft
+obj-item-clothing-suit-redtag--desc = Кусок пластиковой брони. Имеет датчики, реагирующие на синий свет.
+# machine draft
+obj-item-clothing-suit-space--desc = Костюм, защищающий от низкого давления. На спине большая цифра 13.
+# machine draft
+obj-item-clothing-suit-space-eva--desc = Лёгкий скафандр с базовой способностью защищать носителя от космического вакуума в чрезвычайных ситуациях.
+# machine draft
+obj-item-clothing-suit-space-eva-plasmaman--desc = Особый костюм для сдерживания плазмы, пригодный для космоса и надеваемый поверх другой одежды. Как и его меньший собрат, он в критической ситуации сам тушит носителя, причём зарядов вмещает вдвое больше.
+# machine draft
+obj-item-clothing-suit-space-fragile--desc = Громоздкий герметичный костюм для защиты в чрезвычайных ситуациях. Выглядит не слишком прочным.
+# machine draft
+obj-item-clothing-suit-space-freedom--desc = Передовой лёгкий костюм из смеси синтетических перьев и космостойкого материала. В него, похоже, встроена кобура, а крылья будто застряли в режиме «свобода».
+# machine draft
+obj-item-clothing-suit-space-hunter--desc = Особая версия костюма SWAT MK.II, переделанная под грубый и крутой вид. Работает как скафандр, если найдёте шлем.
+# machine draft
+obj-item-clothing-suit-space-nasavoid--desc = Старый тёмно-красный скафандр, разработанный отделением NASA в составе ЦентКома.
+# machine draft
+obj-item-clothing-suit-space-nasavoid-old--desc = Тёмно-красный инженерный скафандр ЦентКома. Время его износило, и двигаться в нём трудно.
+# machine draft
+obj-item-clothing-suit-space-officer--desc = Бронированное космостойкое пальто для спецопераций.
+# machine draft
+obj-item-clothing-suit-space-pirate--desc = Переделанный костюм, позволяющий космическим пиратам брать на абордаж шаттлы и станции, не попадая в пасть пустоты. Даёт дополнительную защиту и легче в движении.
+# machine draft
+obj-item-clothing-suit-space-pirate-silverscale--desc = Скафандр особой выделки под маркой Cybersun: тонкая пластишёлковая оболочка соткана из коконов люмланских молетараканов с чёрного рынка, а отделка выложена костью занзибарского карликового слона, что на грани вымирания. Сапоги из шкуры бельков продаются отдельно.
+# machine draft
+obj-item-clothing-suit-space-santa--desc = Праздничный!
+# machine draft
+obj-item-clothing-suit-space-syndicate--desc = На нём бирка: «Точно не собственность вражеской корпорации, честное слово!»
+# machine draft
+obj-item-clothing-suit-space-syndicate-contract--desc = Особый чёрно-золотой скафандр, быстрее и компактнее стандартного синдикатовского собрата. Ультрасжимается даже в самые тесные пространства.
+# machine draft
+obj-item-clothing-suit-spooky_ghost_sheet--desc = Это явно всего лишь простыня, но, может, всё же примерите?
+# machine draft
+obj-item-clothing-suit-syndicatefake--desc = Пластиковая копия скафандра Синдиката. В нём вы будете вылитый кровожадный агент Синдиката! Это игрушка, для использования в космосе не предназначена!
+# machine draft
+obj-item-clothing-suit-toggle-cargo_tech--desc = Коричнево-чёрная дутая куртка из синтетической ткани. Вдохновлена старыми восточноевропейскими фасонами.
+# machine draft
+obj-item-clothing-suit-toggle-chef--desc = Фартук-куртка высококлассного повара.
+# machine draft
+obj-item-clothing-suit-toggle-jacket-det_trench--desc = Многоцелевой тренч XVIII века. Кто носит такой, тот настроен крайне серьёзно.
+# machine draft
+obj-item-clothing-suit-toggle-jacket-det_trench-noir--desc = Тёмный тренч видавшего виды частного детектива.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat--desc = Костюм, защищающий от мелких разливов химикатов.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-chemist--desc = Костюм, защищающий от мелких разливов химикатов. На плече оранжевая полоса.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-cmo--desc = Синее стандартной модели.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-coroner--desc = Костюм, защищающий от мелких разливов химикатов. На плече чёрная полоса.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-genetics--desc = Костюм, защищающий от мелких разливов химикатов. На плече синяя полоса.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-interdyne--desc = Скорее эксцентричное пальто, чем лабораторный халат. Помогает выдать пятна крови за часть образа. С красными наплечниками.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-mad--desc = В нём вы выглядите способным дать кому-нибудь по башке и запустить его в космос.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-paramedic--desc = Тёмно-синяя куртка парамедика со светоотражающими полосами.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-research_director--desc = Нечто среднее между лабораторным халатом и обычным пальто. Сшито из особой антибактериальной, кислотостойкой и защищающей от биоугроз синтетической ткани.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-roboticist--desc = Скорее эксцентричное пальто, чем лабораторный халат. Помогает выдать пятна крови за часть образа. С красными наплечниками.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-roroco--desc = Костюм, защищающий от мелких разливов химикатов, хотя на глубоком красном их трудно заметить. Зато отлично прячет пятна крови...
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-science--desc = Костюм, защищающий от мелких разливов химикатов. На плече фиолетовая полоса.
+# machine draft
+obj-item-clothing-suit-toggle-labcoat-virologist--desc = Костюм, защищающий от мелких разливов химикатов. На плече зелёная полоса.
+# machine draft
+obj-item-clothing-suit-toggle-lawyer--desc = Деловой пиджак.
+# machine draft
+obj-item-clothing-suit-toggle-owlwings--desc = Мягкий коричневый плащ из синтетических перьев. Приятный на ощупь, стильный, а размах крыльев в 2 метра сведёт дам с ума.
+# machine draft
+obj-item-clothing-suit-toggle-owlwings-griffinwings--desc = Пышный белый плащ из синтетических перьев. Приятный на ощупь, стильный, а размах крыльев в 2 метра сведёт ваших пленников с ума.
+# machine draft
+obj-item-clothing-suit-toggle-suspenders--desc = Они подвешивают иллюзию представления мима.
+# machine draft
+obj-item-clothing-suit-utility-beekeeper_suit--desc = Не подпускают мелких жужжащих паршивцев к вашим мягким местам.
+# machine draft
+obj-item-clothing-suit-utility-bomb_suit--desc = Костюм для безопасной работы со взрывчаткой.
+# machine draft
+obj-item-clothing-suit-utility-fire--desc = Костюм, помогающий защититься от огня и жара.
+# machine draft
+obj-item-clothing-suit-utility-fire-atmos--desc = Дорогой пожарный костюм, защищающий даже от самых смертоносных пожаров на станции. Защищает, даже если носитель горит.
+# machine draft
+obj-item-clothing-suit-utility-fire-heavy--desc = Старый громоздкий термозащитный костюм.
+# machine draft
+obj-item-clothing-suit-utility-radiation--desc = Костюм, защищающий от радиации. На этикетке: «Изготовлено со свинцом. Пожалуйста, не употребляйте изоляцию в пищу».
+# machine draft
+obj-item-clothing-suit-utility-radiation-cbrnsuit--desc = Капюшон, защищающий от радиации, а также от кислот и биологических угроз. На этикетке: «Изготовлено с тонкими свинцовыми листами, пожалуйста, не употребляйте в пищу».
+# machine draft
+obj-item-clothing-suit-wizrobe--desc = Великолепная, усыпанная самоцветами мантия, словно излучающая силу.
+# machine draft
+obj-item-clothing-suit-wizrobe-black--desc = Пугающая чёрная мантия с самоцветами, от которой несёт смертью и тленом.
+# machine draft
+obj-item-clothing-suit-wizrobe-durathread--desc = Довольно скучная мантия из дюранити: защищает не так хорошо, как настоящий доспех, зато куда стильнее.
+# machine draft
+obj-item-clothing-suit-wizrobe-durathread-earth--desc = Довольно скучная мантия из дюранити: защищает не так хорошо, как тканая броня, зато куда стильнее.
+# machine draft
+obj-item-clothing-suit-wizrobe-durathread-electric--desc = Электричество она толком ни проводит, ни изолирует. Зато прочновата, раз сшита из дюранити.
+# machine draft
+obj-item-clothing-suit-wizrobe-durathread-fire--desc = Довольно скучная мантия из дюранити: защищает не так хорошо, как тканая броня, зато куда стильнее.
+# machine draft
+obj-item-clothing-suit-wizrobe-durathread-ice--desc = Довольно скучная мантия из дюранити: защищает не так хорошо, как тканая броня, зато куда стильнее.
+# machine draft
+obj-item-clothing-suit-wizrobe-durathread-necro--desc = Довольно скучная мантия из дюранити: защищает не так хорошо, как тканая броня, зато куда стильнее.
+# machine draft
+obj-item-clothing-suit-wizrobe-fake--desc = Довольно скучная синяя мантия, подражающая настоящим мантиям волшебников.
+# machine draft
+obj-item-clothing-suit-wizrobe-magusblue--desc = Бронированные одеяния, словно излучающие тёмную силу.
+# machine draft
+obj-item-clothing-suit-wizrobe-magusred--desc = Бронированные одеяния, словно излучающие тёмную силу.
+# machine draft
+obj-item-clothing-suit-wizrobe-marisa--desc = Вся магия — в мощи заклинаний, ЗЭ!
+# machine draft
+obj-item-clothing-suit-wizrobe-marisa-fake--desc = Вся магия — в мощи заклинаний, ЗЭ!
+# machine draft
+obj-item-clothing-suit-wizrobe-paper--desc = Мантия, держащаяся на кусочках скотча и клее.
+# machine draft
+obj-item-clothing-suit-wizrobe-red--desc = Великолепная красная, усыпанная самоцветами мантия, словно излучающая силу.
+# machine draft
+obj-item-clothing-suit-wizrobe-santa--desc = Праздничный!
+# machine draft
+obj-item-clothing-suit-wizrobe-tape--desc = Прекрасная мантия из магически настроенного скотча.
+# machine draft
+obj-item-clothing-suit-wizrobe-tape-fake--desc = Наряд исключительно из скотча. Надеть его было непросто.
+# machine draft
+obj-item-clothing-suit-wizrobe-yellow--desc = Великолепная жёлтая, усыпанная самоцветами мантия, словно излучающая силу.

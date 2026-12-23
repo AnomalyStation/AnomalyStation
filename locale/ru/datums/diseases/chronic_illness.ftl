@@ -20,3 +20,11 @@ there-is-no-place-for-you-in = В этой временной линии для 
 is-erased-from-the-timeline = { CAPITALIZE(CASE($a1, "nom")) } стирается из временной линии!
 # machine draft
 you-are-ripped-from-the-timeline = Вас вырывает из временной линии!
+# machine draft
+you-feel-your-heart-slowing = Вы чувствуете, как замедляется сердце...
+# machine draft
+you-relax-and-slow-your-heartbeat = Вы расслабляетесь и замедляете сердцебиение.
+# machine draft
+you-feel-as-though-your-atoms-are = Вам кажется, что ваши атомы ускоряются на месте.
+# machine draft
+you-feel-like-youre-being-torn-apart = Вас словно разрывает на части!

@@ -22,3 +22,5 @@ obj-machinery-atmospherics-pipe-bridge_pipe-supply = труба подачи в�
     .ins = трубой подачи воздуха
     .pre = трубе подачи воздуха
     .gender = female
+# machine draft
+obj-machinery-atmospherics-pipe-bridge_pipe--desc = Метровый отрезок обычной трубы для соединения трубопроводных сетей поверх труб.

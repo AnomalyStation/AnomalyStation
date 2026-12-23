@@ -238,3 +238,27 @@ datum-brain_trauma-voided = Аннулировано
     .gender = neuter
 # BandaStation: code/modules/antagonists/voidwalker/voidwalker_traumas.dm
 datum-brain_trauma-voided--desc = Они узрели тайны космоса, заплатив за это проклятием, которое держит их в плену.
+# machine draft
+datum-brain_trauma = травма мозга
+    .gen = травмы мозга
+    .dat = травме мозга
+    .acc = травму мозга
+    .ins = травмой мозга
+    .pre = травме мозга
+    .gender = female
+# machine draft
+datum-brain_trauma--desc = Травма, вызванная повреждением мозга и причиняющая пациенту проблемы.
+# machine draft
+datum-brain_trauma-mild-muscle_spasms--desc = У пациента бывают мышечные спазмы, из-за которых он непроизвольно двигается.
+# machine draft
+datum-brain_trauma-severe-split_personality--desc = Мозг пациента расщеплён на две личности, которые в случайные моменты перехватывают управление телом.
+# machine draft
+datum-brain_trauma-severe-split_personality-blackout--desc = ЦНС пациента временно угнетена выпитым алкоголем, что блокирует формирование воспоминаний, снижает когнитивные функции и вызывает оцепенение.
+# machine draft
+datum-brain_trauma-severe-split_personality-brainwashing--desc = Мозг пациента расщеплён на две личности, которые в случайные моменты перехватывают управление телом.
+# machine draft
+datum-brain_trauma-special-burdened--desc = Пациент испытывает тягу калечить себя всевозможными тяжкими и ужасающими способами. Похоже, по мере следования этой тяге постепенно проявляется странная генетическая "последовательность".
+# machine draft
+datum-brain_trauma-special-honorbound--desc = Пациент чувствует себя обязанным следовать неким "правилам боя".
+# machine draft
+datum-brain_trauma-special-imaginary_friend-trapped_owner--desc = Похоже, пациент стал мишенью невидимой сущности.

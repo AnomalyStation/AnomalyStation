@@ -38,3 +38,5 @@ you-struggle-to-break-free-from-exacerba = Вы пытаетесь вырват�
 you-hear-a-wet-squishing-noise = Вы слышите влажное хлюпанье..
 # machine draft
 you-fail-to-free-yourself = Вам не удаётся освободиться!
+# machine draft
+you-could-attach-iron-rods-to-it = К нему можно прикрепить железные стержни (<b>{ $a1 }</b> шт.), чтобы сделать <b>мясной крюк</b>.

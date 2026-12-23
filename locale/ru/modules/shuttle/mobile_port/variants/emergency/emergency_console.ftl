@@ -30,3 +30,7 @@ continue = продолжить
 appears-to-be-tampering-with = { CAPITALIZE(CASE($a1, "nom")) }, похоже, взламывает { CASE($a2, "acc") }.
 # machine draft
 you-hear-someone-tapping-computer-keys = Вы слышите, как кто-то стучит по клавишам.
+# machine draft
+you-reprogram-some-of-s-programming-putt = Вы перепрограммируете часть кода { CASE($a1, "gen") }, отправляя в тайм-аут на { $a2 } сек.
+# machine draft
+security-systems-present-on-console-any = На консоли есть системы безопасности. Любое несанкционированное вмешательство вызовет экстренное оповещение.

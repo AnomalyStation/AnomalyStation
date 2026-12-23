@@ -135,7 +135,7 @@ public partial class obj_machinery_power_port_gen : obj_machinery_power
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, Dm.text("It is[]running.", !Dm.truthy(active) ? "n't " : " "));
+        Dm.append(ref dot, I18n.T(Tx.it_is_running, !Dm.truthy(active) ? "n't " : " "));
         return dot;
     }
 

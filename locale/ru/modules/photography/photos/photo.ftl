@@ -14,3 +14,5 @@ photo-labelling = Подпись на фото
 photo = фото{ $a1 }
 # machine draft
 text = - '{ $a1 }'
+# machine draft
+is-taking-one-last-look-at-it = { CAPITALIZE(CASE($a1, "nom")) } в последний раз смотрит на { CASE($a2, "acc") }! Похоже, это прощание с жизнью!

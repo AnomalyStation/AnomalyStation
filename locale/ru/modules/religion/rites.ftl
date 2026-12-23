@@ -63,3 +63,7 @@ you-feel-s-will-to-keep-fighting = Вы чувствуете, как в вас �
 your-spirit-is-already-tenacious = Ваш дух и так живуч!
 # machine draft
 you-feel-s-tenacity-pouring-into-you = Вы чувствуете, как стойкость { CASE($a1, "gen") } перетекает в вас!
+# machine draft
+youve-already-converted-yourself-to-conv = Вы уже обратили себя. Чтобы обращать других, они должны быть пристёгнуты к { CASE($a1, "dat") }.
+# machine draft
+you-feel-your-genes-rattled-and-reshaped = Вы чувствуете, как ваши гены встряхиваются и перестраиваются. <b>Вы становитесь чем-то новым.</b>

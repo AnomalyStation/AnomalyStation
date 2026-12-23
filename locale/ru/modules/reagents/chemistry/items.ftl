@@ -37,3 +37,7 @@ snuffs-out-s-flame = { CAPITALIZE(CASE($a1, "nom")) } гасит пламя { CA
 you-add-the-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # BandaStation: code/modules/surgery/organs/autosurgeon.dm
 you-remove-the-from = Вы убираете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
+# machine draft
+you-switch-the-chemical-analyzer-to-prov = Вы переключаете химический анализатор на подробное описание каждого реагента.
+# machine draft
+you-switch-the-chemical-analyzer-to-not = Вы переключаете химический анализатор так, чтобы в отчёте не было описаний реагентов.

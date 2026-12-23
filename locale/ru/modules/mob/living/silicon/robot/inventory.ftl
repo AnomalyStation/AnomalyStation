@@ -18,3 +18,5 @@ sounds-an-alarm-system-error-module-offl = { CAPITALIZE(CASE($a1, "nom")) } по
 system-error-module-offline = СИСТЕМНАЯ ОШИБКА: модуль { $a1 } ОТКЛЮЧЁН.
 # machine draft
 error-cleared-module-back-online = ОШИБКА УСТРАНЕНА: модуль { $a1 } снова в сети.
+# machine draft
+you-hear-your-built-in-security-camera = Вы слышите, как наводит фокус ваша встроенная камера наблюдения, снова выходя в сеть!

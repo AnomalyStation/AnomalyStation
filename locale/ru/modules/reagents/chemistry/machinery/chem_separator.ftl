@@ -41,3 +41,7 @@ is-stuck-in-your-hand = { CAPITALIZE(CASE($a1, "nom")) } застрял{ GENDER(
 you-take-out-the-output-flask = вы достаёте выходную колбу.
 # machine draft
 you-take-out-the-burner-fuel-container = вы достаёте ёмкость с топливом для горелки
+# machine draft
+the-in-built-condenser-can-facilitate-fa = Встроенный конденсор ускоряет охлаждение, но расходует топливо.
+# machine draft
+for-burner-fuel-plasma-oil-welding-fuel = Топливо для горелки: плазма > нефть > сварочное топливо = кислород > этанол > обезьянья энергия

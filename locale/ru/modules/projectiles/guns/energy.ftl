@@ -34,3 +34,5 @@ is-pretending-to-melt-face-off-with = { CAPITALIZE(CASE($a1, "nom")) } прит�
 tries-to-light-with-but-it-doesnt = { CAPITALIZE(CASE($a1, "nom")) } пытается поджечь { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }, но ничего не выходит. Придурок.
 # machine draft
 casually-lights-with-damn = { CAPITALIZE(CASE($a1, "nom")) } небрежно поджигает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }. Чёрт.
+# machine draft
+tries-to-light-with-but-only-succeeds = { CAPITALIZE(CASE($a1, "nom")) } пытается зажечь { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }, но лишь полностью это уничтожает. Вот болван.

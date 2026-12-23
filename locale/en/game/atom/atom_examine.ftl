@@ -40,3 +40,5 @@ text-4 = <em>{ $a1 }</em>
 text-5 = \a { $a1 }
 text-6 = { $a1 }{ $a2 }<em>{ $a3 }</em>
 text-7 = { $a1 }{" "}
+thats = That's
+this-is = This is

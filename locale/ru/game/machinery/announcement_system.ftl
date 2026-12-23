@@ -10,3 +10,5 @@ you-hear-a-faint-buzz = Вы слышите слабое жужжание.
 s-firmware-appears-to-be-malfunctioning = Прошивка { CASE($a1, "gen") }, похоже, неисправна!
 # machine draft
 however-you-can-reset-it-with-while = Однако вы можете сбросить это с помощью { CASE($a1, "gen") }, пока { CAPITALIZE(CASE($a2, "nom")) }!
+# machine draft
+has-signed-up-as = { $a1 } регистрируется на должность: { $a2 }

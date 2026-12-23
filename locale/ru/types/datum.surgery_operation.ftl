@@ -368,3 +368,49 @@ datum-surgery_operation-organ-stomach_pump = Промывание желудка
 datum-surgery_operation-organ-stomach_pump--desc = Ручное промывание желудка пациента для вызова рвоты и выведения вредных химикатов.
 # BandaStation
 datum-surgery_operation-organ-stomach_pump-mechanic = Очистка нутриент-процессора
+# machine draft
+datum-surgery_operation-basic-close_skin--desc = Заделать разрез на коже пациента, закрыв его. Снимает большинство хирургических состояний.
+# machine draft
+datum-surgery_operation-basic-implant_removal--desc = Попытаться найти и извлечь имплант из пациента. Найденный имплант будет уничтожен, если в руке или рядом нет футляра для имплантов.
+# machine draft
+datum-surgery_operation-basic-incise_skin--desc = Сделать разрез на коже пациента для доступа внутрь. Вызывает хирургическое состояние «кожа разрезана».
+# machine draft
+datum-surgery_operation-basic-saw_bone--desc = Пропилить кости пациента для доступа к внутренним органам. Вызывает хирургическое состояние «кость распилена».
+# machine draft
+datum-surgery_operation-limb-bioware-cortex_imprint-mechanic--desc = Обновить операционную систему роботизированного пациента до «новой версии», улучшив общую производительность и стойкость. Жаль только рекламу.
+# machine draft
+datum-surgery_operation-limb-bioware-ligament_hook-mechanic--desc = Переделать суставы конечностей роботизированного пациента для быстрого отсоединения, чтобы оторванные конечности можно было приставить обратно вручную — ценой того, что и отсоединять их станет проще.
+# machine draft
+datum-surgery_operation-limb-clamp_bleeders--desc = Пережать кровоточащие сосуды в теле пациента, чтобы не допустить кровопотери. Вызывает хирургическое состояние «сосуды пережаты».
+# machine draft
+datum-surgery_operation-limb-close_skin--desc = Заделать разрез на коже пациента, закрыв его. Снимает большинство хирургических состояний.
+# machine draft
+datum-surgery_operation-limb-drill_bones--desc = Просверлить кости пациента. Вызывает хирургическое состояние «кость просверлена».
+# machine draft
+datum-surgery_operation-limb-fix_bones--desc = Срастить распиленные или сломанные кости пациента. Снимает хирургические состояния «кость распилена» и «кость просверлена».
+# machine draft
+datum-surgery_operation-limb-incise_organs--desc = Сделать разрез на ткани внутреннего органа пациента для манипуляций или ремонта. Вызывает хирургическое состояние «орган разрезан».
+# machine draft
+datum-surgery_operation-limb-incise_skin--desc = Сделать разрез на коже пациента для доступа к внутренним органам. Вызывает хирургическое состояние «кожа разрезана».
+# machine draft
+datum-surgery_operation-limb-mechanic_unwrench--desc = Открутить эндоскелет механического пациента для доступа к внутренностям. Снимает хирургическое состояние «кость распилена».
+# machine draft
+datum-surgery_operation-limb-mechanic_wrench--desc = Прикрутить эндоскелет механического пациента на место. Снимает хирургическое состояние «кость распилена».
+# machine draft
+datum-surgery_operation-limb-mechanical_close--desc = Привинтить оболочку механического пациента на место. Снимает большинство хирургических состояний.
+# machine draft
+datum-surgery_operation-limb-mechanical_incision--desc = Отвинтить оболочку механического пациента для доступа к внутренностям. Вызывает хирургическое состояние «кожа разрезана».
+# machine draft
+datum-surgery_operation-limb-mechanical_open--desc = Открыть люк механического пациента для доступа к внутренностям. Вызывает хирургические состояния «кожа раскрыта» и «сосуды пережаты».
+# machine draft
+datum-surgery_operation-limb-prepare_electronics--desc = Подготовить внутреннюю электронику механического пациента к операции. Вызывает хирургическое состояние «орган разрезан».
+# machine draft
+datum-surgery_operation-limb-repair_dislocation--desc = Вправить вывихнутую кость в конечности пациента. Похоже на полевую процедуру, но быстрее и безопаснее благодаря контролируемым условиям.
+# machine draft
+datum-surgery_operation-limb-retract_skin--desc = Оттянуть кожу пациента для доступа к внутренним органам. Вызывает хирургическое состояние «кожа раскрыта».
+# machine draft
+datum-surgery_operation-limb-saw_bones--desc = Пропилить кости пациента для доступа к внутренним органам. Вызывает хирургическое состояние «кость распилена».
+# machine draft
+datum-surgery_operation-limb-unclamp_bleeders--desc = Снять зажимы с сосудов в теле пациента, чтобы кровь снова пошла. Снимает хирургическое состояние «сосуды пережаты».
+# machine draft
+datum-surgery_operation-limb-undo_prepare_cavity--desc = Вернуть грудную полость пациента в исходное состояние.

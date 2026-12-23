@@ -68,3 +68,5 @@ a-wet-growl-echoes-from-your-stomach = Влажное рычание отдаё�
 you-feel-like-the-last-of-are = Вы чувствуете, что последние остатки { CASE($a1, "gen") } покинули ваш организм.
 # machine draft
 you-feel-an-evil-presence-inside-you = Вы чувствуете внутри себя злое присутствие!
+# machine draft
+for-a-moment-you-feel-like-your = На мгновение вам кажется, что всё вокруг движется, но это ваш желудок...

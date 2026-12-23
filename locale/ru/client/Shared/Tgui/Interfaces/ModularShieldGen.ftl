@@ -20,3 +20,7 @@ toggle-power = Переключить питание
 on = Вкл.
 # machine draft
 off = Выкл.
+# machine draft
+regeneration = Восстановление { $a1 }/{ $a2 }
+# machine draft
+radius = Радиус { $a1 }/{ $a2 }

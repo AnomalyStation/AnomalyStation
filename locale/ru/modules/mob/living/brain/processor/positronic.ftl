@@ -64,3 +64,5 @@ punts-hard-sending-flying = { CAPITALIZE(CASE($a1, "nom")) } сильно пин
 punts-you-like-a-football = { CAPITALIZE(CASE($a1, "nom")) } пинает вас как футбольный мяч!
 # machine draft
 you-hear-something-get-hit = Вы слышите, как что-то ударили!
+# machine draft
+become-you-will-longer-be-revivable-and = Стать: { $a1 }?{"\u000A"}Вас больше нельзя будет оживить, а все прошлые жизни будут забыты!

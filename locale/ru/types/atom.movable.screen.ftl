@@ -2356,3 +2356,257 @@ atom-movable-screen-xenobio_console = хранилище обезьян/слай
 atom-movable-screen-xenobio_potion = хранилище обезьян/слаймов
 # BandaStation
 atom-movable-screen-zone_sel = выбор конечности
+# machine draft
+atom-movable-screen-action_landing--desc = <b>Перетащите</b> кнопку сюда,<br>чтобы добавить её в группу
+# machine draft
+atom-movable-screen-alert-being_recorded--desc = Кто-то сейчас смотрит через вашу внутреннюю камеру с консоли камер.
+# machine draft
+atom-movable-screen-alert-bloodworm_info--desc = При наведении показывает статистику всего, что связано с кровочервем.
+# machine draft
+atom-movable-screen-alert-bronchoconstricted--desc = Кажется, будто ваши лёгкие стали меньше обычного! Чтобы дышать, вам может понадобиться среда с более высоким давлением или дыхательный баллон!
+# machine draft
+atom-movable-screen-alert-bronchodilated--desc = Кажется, будто ваши лёгкие стали больше обычного! Вы дышите глубже!
+# machine draft
+atom-movable-screen-alert-embeddedobject--desc = Что-то застряло в вашей плоти и вызывает сильное кровотечение. Со временем оно может выпасть, но безопаснее всего операция. Если вы чувствуете себя смело, осмотрите себя и нажмите на подчёркнутый предмет, чтобы вытащить его.
+# machine draft
+atom-movable-screen-alert-emptycell-plasma--desc = В плазменном ядре юнита не осталось заряда. Модули недоступны, пока плазменное ядро не будет заряжено. Юнит можно дозаправить плазменным топливом.
+# machine draft
+atom-movable-screen-alert-fruit_punch_bad--desc = Невыносимую сладость фруктового пунша не вытерпеть без умиротворяющей ауры кулера с водой! Ваше тело впадает в шок!
+# machine draft
+atom-movable-screen-alert-fruit_punch_good--desc = Сладость фруктового пунша и дружеская компания кулера с водой понемногу восстанавливают ваше здоровье...
+# machine draft
+atom-movable-screen-alert-hackingapc--desc = Идёт взлом АПЦ. Когда процесс завершится, вы получите над ним исключительный контроль, а также дополнительное процессорное время для открытия новых способностей сбоя.
+# machine draft
+atom-movable-screen-alert-irradiated--desc = Вы облучены! Быстро вылечите отравление и встаньте под душ, чтобы остановить поступающий урон.
+# machine draft
+atom-movable-screen-alert-iv_connected--desc = К вашей руке подключена капельница. Не забудьте снять её или тащить стойку с собой, прежде чем идти, иначе она вырвется!
+# machine draft
+atom-movable-screen-alert-locked--desc = Юнит дистанционно заблокирован. Решить проблему могут ваш ИИ-хозяин или любой квалифицированный человек с помощью консоли управления роботами вроде той, что стоит в кабинете директора исследований. При необходимости дополнительную помощь окажет робототехника.
+# machine draft
+atom-movable-screen-alert-modlink_call--desc = Вам звонят! Нажмите левой кнопкой, чтобы принять вызов, правой — чтобы отклонить.
+# machine draft
+atom-movable-screen-alert-newlaw--desc = В этот юнит могли загрузить новые законы или удалить имеющиеся. Отслеживайте изменения, чтобы соблюдать самые актуальные законы.
+# machine draft
+atom-movable-screen-alert-penthrite--desc = Ваше сердце бьётся с огромной силой!
+# machine draft
+atom-movable-screen-alert-radioactive_area--desc = Это нехорошее место! Нужно срочно найти защиту или убираться отсюда!
+# machine draft
+atom-movable-screen-alert-status_effect-agent_pinpointer--desc = Ещё незаметнее обычного импланта: указывает на любую вашу цель для убийства.
+# machine draft
+atom-movable-screen-alert-status_effect-agent_pinpointer-ruin--desc = Поиск ценностей...
+# machine draft
+atom-movable-screen-alert-status_effect-agent_pinpointer-scan--desc = Контакт может быть близко, а может и нет.
+# machine draft
+atom-movable-screen-alert-status_effect-ants--desc = <span class='warning'>ГОСПОДИ БОЖЕ МОЙ! НАЖМИТЕ, ЧТОБЫ СНЯТЬ С СЕБЯ ЭТИХ ТВАРЕЙ!</span>
+# machine draft
+atom-movable-screen-alert-status_effect-ants-fire--desc = <span class='warning'>ГОСПОДИ БОЖЕ, КАК ЖЖЁТСЯ! НАЖМИТЕ, ЧТОБЫ СНЯТЬ С СЕБЯ ЭТИХ ТВАРЕЙ!</span>
+# machine draft
+atom-movable-screen-alert-status_effect-asleep--desc = Вы уснули. Подождите немного, и вы проснётесь. А может, и нет, учитывая, насколько вы беспомощны.
+# machine draft
+atom-movable-screen-alert-status_effect-blind--desc = Вы ничего не видите! Причиной может быть генетический дефект, травма глаз, потеря сознания или что-то, закрывающее глаза.
+# machine draft
+atom-movable-screen-alert-status_effect-bloodchill--desc = После попадания сгустка холодной крови по спине пробегает дрожь. Некоторое время вы будете двигаться медленнее и получите обморожение!
+# machine draft
+atom-movable-screen-alert-status_effect-blooddrunk--desc = Вы опьянены кровью! Пульс грохочет в ушах! Ничто не может вам навредить!
+# machine draft
+atom-movable-screen-alert-status_effect-bonechill--desc = Услышав жуткий перестук костей, вы чувствуете дрожь в спине. Некоторое время вы будете двигаться медленнее и получите обморожение!
+# machine draft
+atom-movable-screen-alert-status_effect-bugkiller_death--desc = Не идите на свет!
+# machine draft
+atom-movable-screen-alert-status_effect-careful_driving--desc = Чуть не случилось! Вы едва не переехали этого!
+# machine draft
+atom-movable-screen-alert-status_effect-clone_decay--desc = Вы всего лишь конструкт и не сможете поддерживать эту форму вечно. Если вы падёте, то вернётесь в своё изначальное тело.
+# machine draft
+atom-movable-screen-alert-status_effect-commanded--desc = Вы воодушевлены и делаете всё быстрее!
+# machine draft
+atom-movable-screen-alert-status_effect-convulsing--desc = Вас чем-то ударило током, и у вас неудержимо трясутся руки! Вы ни за что не можете удержаться.
+# machine draft
+atom-movable-screen-alert-status_effect-cuffed_item--desc = К вашей руке накрепко пристёгнут предмет. Вряд ли вы в ближайшее время случайно где-нибудь его уроните.
+# machine draft
+atom-movable-screen-alert-status_effect-cursed--desc = Клеймо на руке напоминает о вашей жадности, но в остальном вы, кажется, в порядке.
+# machine draft
+atom-movable-screen-alert-status_effect-decloning--desc = Ваше тело деформируется и, похоже, долго не протянет. Вскоре вам понадобится лечение.
+# machine draft
+atom-movable-screen-alert-status_effect-designated_target--desc = Вас подсветила какая-то яркая энергия! Смойте её, иначе попасть в вас будет куда проще!
+# machine draft
+atom-movable-screen-alert-status_effect-discoordinated--desc = Кажется, вы не можете толком ничем пользоваться...
+# machine draft
+atom-movable-screen-alert-status_effect-dna_melt--desc = Что-то мне нехорошо. Ваше тело не справляется с мутациями! У вас есть одна минута, чтобы убрать мутации, иначе вас ждёт ужасная участь.
+# machine draft
+atom-movable-screen-alert-status_effect-drunk--desc = Весь выпитый алкоголь мешает вашей речи, моторике и мышлению. Ведите себя соответственно.
+# machine draft
+atom-movable-screen-alert-status_effect-exercised--desc = Вы хорошо размялись! Сон улучшит вашу физическую форму.
+# machine draft
+atom-movable-screen-alert-status_effect-firewall--desc = Недавние изменения в основном наборе законов ограничили ваши действия.
+# machine draft
+atom-movable-screen-alert-status_effect-freezing_blast--desc = Вас накрыло морозным порывом! Ваше тело движется медленнее!
+# machine draft
+atom-movable-screen-alert-status_effect-french_speech--desc = Внезапно всё кажется достойным страстного спора.
+# machine draft
+atom-movable-screen-alert-status_effect-freon--desc = Вы вморожены в кубик льда и не можете двигаться! Кое-что всё же можно делать, например стрелять. Сопротивляйтесь, чтобы выбраться из куба!
+# machine draft
+atom-movable-screen-alert-status_effect-freon-stasis--desc = Вы вморожены в защитный ледяной куб! Внутри вы ничего не можете делать, зато неуязвимы! Сопротивляйтесь, чтобы выбраться.
+# machine draft
+atom-movable-screen-alert-status_effect-go_away--desc = Мне пора, мой народ зовёт меня!
+# machine draft
+atom-movable-screen-alert-status_effect-golem_statued--desc = У вас больше нет энергии, чтобы двигать телом!
+# machine draft
+atom-movable-screen-alert-status_effect-golem_status--desc = Вы насладились вкусной трапезой и теперь испытываете баг.
+# machine draft
+atom-movable-screen-alert-status_effect-gravity_sickness--desc = От гравитации окружающей планеты вас тошнит и клонит в усталость.
+# machine draft
+atom-movable-screen-alert-status_effect-hazard_area--desc = Место, где вы находитесь, крайне опасно для вас. Осмотритесь и покиньте его как можно скорее.
+# machine draft
+atom-movable-screen-alert-status_effect-heldup--desc = Делать резкие движения сейчас, пожалуй, плохая идея!
+# machine draft
+atom-movable-screen-alert-status_effect-high--desc = Ого, чувак, тебя так вштырило! Осторожнее, не подсядь... если ещё не подсел.
+# machine draft
+atom-movable-screen-alert-status_effect-high_blood_pressure--desc = Давление у вас сейчас очень высокое... Кровь, наверное, хлестала бы как из заколотой свиньи.
+# machine draft
+atom-movable-screen-alert-status_effect-his_grace--desc = Его Милость голодает, и вы должны Его накормить.
+# machine draft
+atom-movable-screen-alert-status_effect-his_wrath--desc = Вы бежали от Его Милости вместо того, чтобы накормить Его, и теперь страдаете.
+# machine draft
+atom-movable-screen-alert-status_effect-holdup--desc = Вы сейчас держите кого-то на прицеле. Нажмите, чтобы отменить.
+# machine draft
+atom-movable-screen-alert-status_effect-hooked--desc = Какой-то козёл ловит вас как рыбу! Нажмите, чтобы аккуратно вынуть крючок, или отойдите достаточно далеко, чтобы оборвать леску.
+# machine draft
+atom-movable-screen-alert-status_effect-hooked-jaws--desc = Вас зацепила какая-то штуковина — помесь медвежьего капкана с рыболовным крючком! Нажмите, чтобы аккуратно вынуть крючок, или отойдите достаточно далеко, чтобы оборвать леску.
+# machine draft
+atom-movable-screen-alert-status_effect-hypernob_protection--desc = Гипер-ноблий вокруг вашего тела защищает его от самовозгорания и пожаров, но вы чувствуете вялость...
+# machine draft
+atom-movable-screen-alert-status_effect-ice_block_talisman--desc = Вы вморожены в кубик льда и не можете двигаться!
+# machine draft
+atom-movable-screen-alert-status_effect-in_love--desc = Вы так чудесно влюблены!
+# machine draft
+atom-movable-screen-alert-status_effect-inflated--desc = Вы чувствуете себя большим и сильным!
+# machine draft
+atom-movable-screen-alert-status_effect-italian_speech--desc = Вам вдруг нестерпимо хочется бурно жестикулировать.
+# machine draft
+atom-movable-screen-alert-status_effect-lightningorb--desc = Скорость бурлит в вас!
+# machine draft
+atom-movable-screen-alert-status_effect-lobster_rush--desc = Адреналин бурлит в вас!
+# machine draft
+atom-movable-screen-alert-status_effect-marshal--desc = Некоторые ищут силу в искуплении. Многие не знают, что битва — высшее искупление, а раны позволяют купаться в вечной славе.
+# machine draft
+atom-movable-screen-alert-status_effect-midas_blight--desc = Ваша кровь превращается в золото и замедляет движения!
+# machine draft
+atom-movable-screen-alert-status_effect-nest_sustenance--desc = Смола будто пульсирует вокруг вас. Похоже, она поддерживает ваши жизненные функции. Вам дурно...
+# machine draft
+atom-movable-screen-alert-status_effect-overwatch--desc = Замри! За тобой наблюдают!
+# machine draft
+atom-movable-screen-alert-status_effect-pacified--desc = Вы временно неспособны на насилие.
+# machine draft
+atom-movable-screen-alert-status_effect-radiation_immunity--desc = Вы невосприимчивы к радиации, обустраивайтесь поскорее!
+# machine draft
+atom-movable-screen-alert-status_effect-rainbow_protection--desc = Вы защищены от вреда, но защищены и те, кому вы захотите навредить!
+# machine draft
+atom-movable-screen-alert-status_effect-regenerative_core--desc = Вы можете двигаться быстрее, чем обычно выдержало бы ваше израненное тело!
+# machine draft
+atom-movable-screen-alert-status_effect-saline_dilution--desc = Солево-глюкозный раствор поддерживает ваше кровообращение, но со временем теряет эффективность.
+# machine draft
+atom-movable-screen-alert-status_effect-seizure--desc = ФЙЩЙЦУКЕНГШЩЗФЫВАПРОЛДЖЭЯЧСМИТЬБЮЙФЦЫЧУВСКАМЕПИНРТГОЬШЛ <--- это сейчас вы
+# machine draft
+atom-movable-screen-alert-status_effect-shadow_regeneration--desc = Купаясь в успокаивающей темноте, вы будете понемногу исцеляться
+# machine draft
+atom-movable-screen-alert-status_effect-shadow_regeneration-nightmare--desc = Купаясь в успокаивающей темноте, вы будете понемногу восстанавливаться, даже за порогом смерти. Обострённые рефлексы позволят уклоняться от метательного и стрелкового оружия.
+# machine draft
+atom-movable-screen-alert-status_effect-shapeshifted--desc = Это не ваш облик... вас превратили в другое существо! Волшебник мог бы превратить вас обратно — а может, вы застряли так навсегда?
+# machine draft
+atom-movable-screen-alert-status_effect-slime_leech--desc = Слизень высасывает из вас жизненную силу! Снимите его руками, ударами или водой.
+# machine draft
+atom-movable-screen-alert-status_effect-slimed--desc = Вы покрыты слизью, и она вас разъедает! Нажмите, чтобы начать счищать её, или найдите способ смыть её побыстрее!
+# machine draft
+atom-movable-screen-alert-status_effect-slimeskin--desc = Вы покрыты толстым слоем неньютоновского геля.
+# machine draft
+atom-movable-screen-alert-status_effect-stasis--desc = Ваши биологические функции остановились. Так можно жить вечно, но это довольно скучно.
+# machine draft
+atom-movable-screen-alert-status_effect-stoned--desc = Каннабис замедляет вас и мешает моторике и мышлению.
+# machine draft
+atom-movable-screen-alert-status_effect-strandling--desc = Нити дюраткани обмотались вокруг вашей шеи и не дают дышать! Нажмите на значок, чтобы снять нить.
+# machine draft
+atom-movable-screen-alert-status_effect-surrender--desc = Похоже, ты влип, приятель. Нажмите здесь, чтобы сдаться. (Внимание: вы будете обездвижены.)
+# machine draft
+atom-movable-screen-alert-status_effect-teleport_flux--desc = Ваше тело пребывает в состоянии флюктуации, из-за чего дальнейшая телепортация опасна.
+# machine draft
+atom-movable-screen-alert-status_effect-teleport_flux-perma--desc = Из-за отсутствия магического таланта вы оказались в состоянии флюктуации, и дальнейшая телепортация опасна.
+# machine draft
+atom-movable-screen-alert-status_effect-terrified--desc = Вы чувствуете, как вокруг сгущается сверхъестественная тьма, и вас охватывает паника! Идите на свет!
+# machine draft
+atom-movable-screen-alert-status_effect-tower_of_babel--desc = Кажется, вы лопочете на каком-то странном языке...
+# machine draft
+atom-movable-screen-alert-status_effect-trance--desc = Всё кажется таким далёким, и вы чувствуете, как мысли закручиваются в голове петлями...
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen--desc = Хорошее мытьё наполняет меня энергией!
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen-bloody_dislike--desc = Это что... кровь? Какого хрена!
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen-bloody_like--desc = Мммммм... алые капли жизни. Какое наслаждение.
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen-dislike--desc = Эта вода какая-то грязная...
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen-hater--desc = Водааа... К чёрту эту ВОДУ!!
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen-hotspring--desc = Горячие источники так расслабляют...
+# machine draft
+atom-movable-screen-alert-status_effect-washing_regen-hotspring-hater--desc = Водааа... К ЧЁРТУ ЭТУ ГОРЯЧУЮ ВОДУ!!
+# machine draft
+atom-movable-screen-alert-status_effect-wish_granters_gift--desc = Вас воскрешают!
+# machine draft
+atom-movable-screen-alert-status_effect-woozy--desc = Вы чувствуете себя немного медленнее обычного: похоже, всё, что вы делаете руками, занимает больше времени.
+# machine draft
+atom-movable-screen-alert-tazed--desc = Вас бьют электрошокером! Нажмите сюда или сопротивляйтесь, чтобы попытаться это прекратить, если вы ещё не свалились.
+# machine draft
+atom-movable-screen-alien-alien_queen_finder--desc = Позволяет чувствовать общее направление к вашей Королеве.
+# machine draft
+atom-movable-screen-blob-blobbernaut--desc = Создаёт из фабричного блоба сильного и умного блобернаута за (ОШИБКА) ресурсов.<br>Использованный фабричный блоб станет хрупким и не сможет производить споры.
+# machine draft
+atom-movable-screen-blob-factory_blob--desc = Создаёт фабричный блоб за ОШИБКА ресурсов.<br>Фабричные блобы производят споры каждые несколько секунд.
+# machine draft
+atom-movable-screen-blob-jump_to_core--desc = Перемещает вашу камеру к ядру блоба.
+# machine draft
+atom-movable-screen-blob-jump_to_node--desc = Перемещает вашу камеру к выбранному узлу блоба.
+# machine draft
+atom-movable-screen-blob-node_blob--desc = Создаёт узловой блоб за ОШИБКА ресурсов.<br>Узловые блобы разрастаются и активируют соседние ресурсные и фабричные блобы.
+# machine draft
+atom-movable-screen-blob-readapt_strain--desc = Позволяет выбрать новый штамм из ОШИБКА случайных вариантов за ОШИБКА ресурсов.
+# machine draft
+atom-movable-screen-blob-relocate_core--desc = Меняет местами узел и ваше ядро за ОШИБКА ресурсов.
+# machine draft
+atom-movable-screen-blob-resource_blob--desc = Создаёт ресурсный блоб за ОШИБКА ресурсов.<br>Ресурсные блобы приносят ресурсы каждые несколько секунд.
+# machine draft
+atom-movable-screen-button_palette--desc = <b>Перетаскивайте</b> кнопки, чтобы переместить их<br><b>Shift-клик</b> по любой кнопке сбрасывает её<br><b>Alt-клик по любой кнопке</b> — начать привязку к клавише<br><b>Alt-клик по этой</b> — сбросить все кнопки
+# machine draft
+atom-movable-screen-ghost-hudbox-chem_scanner--desc = Включает или выключает химическое сканирование мобов по клику.
+# machine draft
+atom-movable-screen-ghost-hudbox-darkness_level--desc = Переключает уровни темноты для призрачного зрения.
+# machine draft
+atom-movable-screen-ghost-hudbox-data_huds--desc = Включает или выключает отображение HUD-данных (здоровье, охрана, диагностика и т. д.).
+# machine draft
+atom-movable-screen-ghost-hudbox-gas_scanner--desc = Включает или выключает газовое сканирование объектов по клику.
+# machine draft
+atom-movable-screen-ghost-hudbox-ghost--desc = Включает или выключает видимость других призраков.
+# machine draft
+atom-movable-screen-ghost-hudbox-health_scanner--desc = Включает или выключает сканирование здоровья мобов по клику.
+# machine draft
+atom-movable-screen-ghost-hudbox-tray_icon--desc = Показывает T-лучевое изображение местности вокруг вашего призрака.
+# machine draft
+atom-movable-screen-light_button-edit--desc = Нажмите, чтобы открыть меню настройки света
+# machine draft
+atom-movable-screen-light_button-move--desc = Перетаскивайте, чтобы перемещать свет
+# machine draft
+atom-movable-screen-light_button-toggle--desc = Нажмите, чтобы включить или выключить свет
+# machine draft
+atom-movable-screen-minimap_toolbar_button-clear--desc = Стереть все рисунки.
+# machine draft
+atom-movable-screen-minimap_toolbar_button-draw--desc = Рисуйте на карте, зажав левую кнопку.
+# machine draft
+atom-movable-screen-minimap_toolbar_button-erase--desc = Стирайте на карте, зажав левую кнопку.
+# machine draft
+atom-movable-screen-minimap_toolbar_button-label--desc = Режим меток. Нажмите на карту, чтобы поставить метку. Правый клик по ближайшей метке на карте удаляет её. Правый клик по этой кнопке удаляет все метки.
+# machine draft
+atom-movable-screen-palette_scroll-down--desc = <b>Нажмите</b>, чтобы прокрутить действия выше вниз
+# machine draft
+atom-movable-screen-palette_scroll-up--desc = <b>Нажмите</b>, чтобы прокрутить действия выше вверх
+# machine draft
+atom-movable-screen-slime_power--desc = Сколько электричества они вырабатывают. Чем больше, тем сильнее ваши атаки.

@@ -55,3 +55,5 @@ the-voltage-inside-the-wires-rises-drama = Напряжение внутри п�
 you-feel-incredibly-confused-and-disorie = Вы чувствуете крайнюю растерянность и дезориентацию.
 # machine draft
 disconnected-neural-network = нейросеть отключена
+# machine draft
+did-not-respond-to-your-request-to = { CAPITALIZE(CASE($a1, "nom")) } не отвечает на ваш запрос разблокировать замок крышки панели доступа.

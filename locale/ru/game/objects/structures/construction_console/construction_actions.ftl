@@ -10,3 +10,7 @@ may-only-be-placed-on-a-floor = { CAPITALIZE(CASE($a1, "nom")) } можно ра
 tiny-fan-placed-fans-remaining = Мини-вентилятор установлен. Осталось вентиляторов: { $a1 }.
 # machine draft
 youve-constructed-an-additional-turret-t = Вы построили дополнительную турель. Осталось турелей: { $a1 }.
+# machine draft
+location-is-obstructed-by-something-plea = Место чем-то занято. Освободите его и попробуйте снова.
+# machine draft
+warning-aux-base-controller-not-found-tu = <b>Внимание:</b> Контроллер вспомогательной базы не найден. Турели могут работать неправильно.

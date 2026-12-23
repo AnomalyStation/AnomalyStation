@@ -41,3 +41,5 @@ cant-build-on-layer = нельзя строить на слое { $a1 }!
 turn-off-multi-layer = выключите многослойный режим!
 # machine draft
 set-pipe-layer-to = слой труб установлен: { $a1 }
+# machine draft
+you-can-right-click-a-pipe-to = Можно <b>щёлкнуть ПКМ</b> по трубе, чтобы настроить RPD на её цвет и слой.

@@ -50,3 +50,5 @@ assign-tab-instead-of-moving-focus = Назначить Tab вместо пер�
 press-a-key = Нажмите клавишу…
 # machine draft
 wheel = Колесо
+# machine draft
+mouse-sensitivity = Чувствительность мыши · { $a1 }

@@ -24,3 +24,5 @@ show-icons = Показывать значки
 use-params = Использовать параметры
 # machine draft
 preview-sound = Прослушать звук
+# machine draft
+search-results-of = Результаты поиска «{ $a1 }»

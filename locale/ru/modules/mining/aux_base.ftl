@@ -46,3 +46,7 @@ no-mining-shuttle-signal-detected-please = Сигнал шахтёрского �
 unable-to-secure-a-valid-docking-zone = Не удалось обеспечить допустимую зону стыковки. Попробуйте снова на открытой местности рядом со вспомогательной шахтёрской базой, но не внутри неё.
 # machine draft
 the-mining-shuttle-must-not-land-within = Шаттл шахты не должен приземляться внутри самой базы шахты.
+# machine draft
+the-auxiliary-bases-console-must-be-with = Чтобы установить связь, консоль вспомогательной базы должна быть не дальше { $a1 } м.
+# machine draft
+mining-shuttle-calibration-successful-sh = Шахтёрский шаттл успешно откалиброван! Интерфейс шаттла доступен на консоли базы.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_scope;
 
 namespace Anomaly.Core.Tg;
 
@@ -157,10 +158,10 @@ public partial class datum_component_scope : datum_component
         switch ((int)zoom_method)
         {
             case ZOOM_METHOD_RIGHT_CLICK:
-                Dm.append(ref examine_list, span_notice(Dm.text("You can [] with <b>right-click</b>.", scope)));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_can_with_right_click, scope)));
                 break;
             case ZOOM_METHOD_WIELD:
-                Dm.append(ref examine_list, span_notice(Dm.text("You can [] by wielding it with both hands.", scope)));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_can_by_wielding_it_with_both, scope)));
                 break;
         }
     }

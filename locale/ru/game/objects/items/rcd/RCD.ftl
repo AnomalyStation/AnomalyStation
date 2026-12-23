@@ -37,3 +37,5 @@ begins-vibrating-violently = <b>{ CAPITALIZE(CASE($a1, "nom")) } начинае�
 no-cell-found = батарея не найдена!
 # machine draft
 insufficient-charge = недостаточно заряда!
+# machine draft
+is-beating-self-to-death-with-it = { CAPITALIZE(CASE($a1, "nom")) } забивает себя до смерти { CASE($a3, "ins") }! Похоже, это попытка покончить с собой!

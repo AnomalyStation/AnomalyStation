@@ -12,3 +12,7 @@ you-could-craft-by-applying-one-of = Вы могли бы создать { CASE(
 extra-ingredients = Дополнительные ингредиенты:
 # BandaStation: code/datums/elements/slapcrafting.dm
 required-tools = Необходимые инструменты:
+# machine draft
+crafting-component = компонент для сборки
+# machine draft
+see-recipe-for = <a href='byond://?src={ $a1 };check_recipe={ $a2 }'>Посмотреть рецепт: { $a3 }</a>

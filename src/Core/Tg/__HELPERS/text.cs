@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_text;
 
 namespace Anomaly.Core.Tg;
 
@@ -1214,22 +1215,22 @@ public static partial class GlobalProcs
         switch (Dm.num(w_class))
         {
             case WEIGHT_CLASS_TINY:
-                dot = "tiny";
+                dot = I18n.T(Tx.tiny);
                 break;
             case WEIGHT_CLASS_SMALL:
-                dot = "small";
+                dot = I18n.T(Tx.small);
                 break;
             case WEIGHT_CLASS_NORMAL:
-                dot = "normal-sized";
+                dot = I18n.T(Tx.normal_sized);
                 break;
             case WEIGHT_CLASS_BULKY:
-                dot = "bulky";
+                dot = I18n.T(Tx.bulky);
                 break;
             case WEIGHT_CLASS_HUGE:
-                dot = "huge";
+                dot = I18n.T(Tx.huge);
                 break;
             case WEIGHT_CLASS_GIGANTIC:
-                dot = "gigantic";
+                dot = I18n.T(Tx.gigantic);
                 break;
             default:
                 dot = "";
@@ -1244,11 +1245,11 @@ public static partial class GlobalProcs
         switch (Dm.num(w_class))
         {
             case >= WEIGHT_CLASS_TINY and <= WEIGHT_CLASS_SMALL:
-                return "This item can fit into pockets, boxes and backpacks.";
+                return I18n.T(Tx.this_item_can_fit_into_pockets_boxes);
             case WEIGHT_CLASS_NORMAL:
-                return "This item can fit into backpacks.";
+                return I18n.T(Tx.this_item_can_fit_into_backpacks);
             case >= WEIGHT_CLASS_BULKY and <= WEIGHT_CLASS_GIGANTIC:
-                return "This item is too large to fit into any standard storage.";
+                return I18n.T(Tx.this_item_is_too_large_to_fit);
         }
         return "";
     }

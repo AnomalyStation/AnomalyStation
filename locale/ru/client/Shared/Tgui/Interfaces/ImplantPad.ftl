@@ -18,3 +18,7 @@ implant-extended-information = Расширенная информация об 
 no-implant-case-detected-please-insert-o = Кейс имплантата не обнаружен. Вставьте его, чтобы увидеть содержимое.
 # machine draft
 implant-case-does-not-have-an-implant = В кейсе нет имплантата. Вставьте имплантат, чтобы продолжить.
+# machine draft
+saved-deathrattle-group = Сохранённая группа предсмертного хрипа: { $a1 }
+# machine draft
+current-deathrattle-group = Текущая группа предсмертного хрипа: { $a1 }

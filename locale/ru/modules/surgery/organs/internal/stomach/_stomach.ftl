@@ -44,3 +44,7 @@ fully-intact = полностью цело!
 mending-the-incision = затягиваем разрез...
 # machine draft
 incision-mended = разрез зашит
+# machine draft
+your-stomach-reels-in-pain-as-youre = Ваш желудок скручивает от боли: вы не в силах удержать всю эту еду!
+# machine draft
+doubles-over-from-s-punch-vomiting-out = { CAPITALIZE(CASE($a1, "nom")) } сгибается от удара { CASE($a2, "gen") }, извергая содержимое своего желудка!

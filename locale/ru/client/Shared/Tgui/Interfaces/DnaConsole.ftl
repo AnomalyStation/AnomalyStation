@@ -178,3 +178,23 @@ amount = Количество
 eject-chromosome = Извлечь хромосому
 # machine draft
 mutation-info = Информация о мутации
+# machine draft
+injector-on-cooldown-s = Инжектор перезаряжается ({ $a1 } с)
+# machine draft
+scramble-dna = Перемешать ДНК{ $a1 }
+# machine draft
+joker-on-cooldown-s = Джокер перезаряжается ({ $a1 } с)
+# machine draft
+compatible-with = Совместимо с: { $a1 }
+# machine draft
+applied-chromosome = Применённая хромосома: { $a1 }
+# machine draft
+delete-from = Удалить ({ $a1 })
+# machine draft
+transfer = Перенести{ $a1 }
+# machine draft
+slot = Слот { $a1 }
+# machine draft
+unique = Уникальные: { $a1 }
+# machine draft
+delete = Удалить

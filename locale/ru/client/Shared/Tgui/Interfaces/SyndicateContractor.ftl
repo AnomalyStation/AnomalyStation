@@ -98,3 +98,5 @@ accept = Принять
 dropoff-location = Место сдачи:
 # machine draft
 dropoff-locator = Локатор места сдачи
+# machine draft
+tc = { $a1 } (+{ $a2 }) ТК

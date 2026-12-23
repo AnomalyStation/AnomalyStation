@@ -648,3 +648,158 @@ obj-item-clothing-glasses-welding = сварочные очки
     .ins = сварочными очками
     .pre = сварочных очках
     .gender = plural
+# machine draft
+obj-item-clothing-glasses-blindfold--desc = Закрывает глаза, не давая видеть.
+# machine draft
+obj-item-clothing-glasses-blindfold-white--desc = Означает, что носитель слеп.
+# machine draft
+obj-item-clothing-glasses-chameleon--desc = Используется инженерами и шахтёрами, чтобы сквозь стены видеть структуру и рельеф независимо от освещения.
+# machine draft
+obj-item-clothing-glasses-cold--desc = Очки для низких температур.
+# machine draft
+obj-item-clothing-glasses-eyepatch--desc = Йарр.
+# machine draft
+obj-item-clothing-glasses-eyepatch-medical--desc = Ею космические анимешники притворяются, что глаза нет, а лишившиеся глаза члены экипажа — что он есть.
+# machine draft
+obj-item-clothing-glasses-godeye--desc = Странный глаз, по слухам, вырванный у всеведущей твари, когда-то бродившей по пустошам.
+# machine draft
+obj-item-clothing-glasses-heat--desc = Очки для высоких температур.
+# machine draft
+obj-item-clothing-glasses-hud = ИЛС
+    .gender = male
+# machine draft
+obj-item-clothing-glasses-hud--desc = Индикатор на лобовом стекле, выдающий важные сведения (почти) в реальном времени.
+# machine draft
+obj-item-clothing-glasses-hud-diagnostic--desc = ИЛС, способный анализировать целостность и состояние роботов и экзокостюмов.
+# machine draft
+obj-item-clothing-glasses-hud-diagnostic-night--desc = Диагностический ИЛС для робототехники с усилителем света.
+# machine draft
+obj-item-clothing-glasses-hud-diagnostic-sunglasses--desc = Солнцезащитные очки с диагностическим ИЛС.
+# machine draft
+obj-item-clothing-glasses-hud-health--desc = ИЛС, сканирующий гуманоидов в поле зрения и выдающий точные данные о состоянии их здоровья.
+# machine draft
+obj-item-clothing-glasses-hud-health-night--desc = Улучшенный медицинский ИЛС, позволяющий врачам находить пациентов в полной темноте.
+# machine draft
+obj-item-clothing-glasses-hud-health-night-cultblind--desc = Да проведёт тебя Нар'Си сквозь тьму и укроет от света.
+# machine draft
+obj-item-clothing-glasses-hud-health-night-meson--desc = Поистине готов к бою.
+# machine draft
+obj-item-clothing-glasses-hud-health-night-science--desc = Тайный медико-научный ИЛС, позволяющий оперативникам находить и умирающих капитанов, и идеальный яд, чтобы их добить, — всё в полной темноте.
+# machine draft
+obj-item-clothing-glasses-hud-health-sunglasses--desc = Солнцезащитные очки с медицинским ИЛС.
+# machine draft
+obj-item-clothing-glasses-hud-medsechud--desc = ИЛС, сканирующий гуманоидов в поле зрения и выдающий точные данные об их здоровье, ID-статусе и охранных записях.
+# machine draft
+obj-item-clothing-glasses-hud-security--desc = ИЛС, сканирующий гуманоидов в поле зрения и выдающий точные данные об их ID-статусе и охранных записях.
+# machine draft
+obj-item-clothing-glasses-hud-security-chameleon--desc = Краденый охранный ИЛС с хамелеонской технологией Синдиката. Защищает от вспышек.
+# machine draft
+obj-item-clothing-glasses-hud-security-night--desc = Улучшенный ИЛС, выдающий данные ID и позволяющий видеть в полной темноте.
+# machine draft
+obj-item-clothing-glasses-hud-security-sunglasses--desc = Солнцезащитные очки с охранным ИЛС.
+# machine draft
+obj-item-clothing-glasses-hud-security-sunglasses-eyepatch--desc = Более крутой родственник солнцезащитных очков с ИЛС.
+# machine draft
+obj-item-clothing-glasses-hud-security-sunglasses-gars--desc = GAR-очки с ИЛС.
+# machine draft
+obj-item-clothing-glasses-hud-security-sunglasses-gars-giga--desc = GIGA GAR-очки с ИЛС.
+# machine draft
+obj-item-clothing-glasses-hud-spacecop--desc = Чтобы считать себя крутым, пока зверски избиваешь протестующих и меньшинства.
+# machine draft
+obj-item-clothing-glasses-hud-spacecop-hidden--desc = Это особенные солнцезащитные очки: они позволяют видеть потенциальных преступников.
+# machine draft
+obj-item-clothing-glasses-hud-toggle--desc = ИЛС с несколькими функциями.
+# machine draft
+obj-item-clothing-glasses-hud-toggle-thermal--desc = Тепловизионный ИЛС в форме очков.
+# machine draft
+obj-item-clothing-glasses-material--desc = Очень сбивающие с толку очки.
+# machine draft
+obj-item-clothing-glasses-material-mining--desc = Используются шахтёрами, чтобы находить руду в толще породы.
+# machine draft
+obj-item-clothing-glasses-material-mining-gar--desc = Сделай невозможное, увидь невидимое!
+# machine draft
+obj-item-clothing-glasses-meson--desc = Используются инженерами и шахтёрами, чтобы видеть сквозь стены основную структуру помещений и рельеф при любом освещении.
+# machine draft
+obj-item-clothing-glasses-meson-engine--desc = Очки инженеров. Режим мезонного сканера позволяет видеть сквозь стены основную структуру помещений и рельеф, а режим T-лучевого сканера — объекты под полом, например кабели и трубы.
+# machine draft
+obj-item-clothing-glasses-meson-engine-atmos_imaging--desc = Очки атмосферных техников, позволяющие видеть тепловую энергию газов на открытых участках.
+# machine draft
+obj-item-clothing-glasses-meson-engine-shuttle--desc = Позволяют видеть границы зон шаттлов.
+# machine draft
+obj-item-clothing-glasses-meson-engine-tray--desc = Используются инженерами, чтобы видеть объекты под полом, например кабели и трубы.
+# machine draft
+obj-item-clothing-glasses-meson-gar--desc = Сделай невозможное, увидь невидимое!
+# machine draft
+obj-item-clothing-glasses-meson-night--desc = Оптический мезонный сканер с усиленным наложением видимого спектра, дающий лучшую чёткость в темноте.
+# machine draft
+obj-item-clothing-glasses-mod--desc = Пара очков для МОД-костюма.
+# machine draft
+obj-item-clothing-glasses-monocle--desc = Какой щегольский окуляр!
+# machine draft
+obj-item-clothing-glasses-night--desc = Теперь вы прям реально видите в темноте!
+# machine draft
+obj-item-clothing-glasses-nightmare_vision--desc = От них исходит гнилостная вонь. Кажется, ни на что не влияют.
+# machine draft
+obj-item-clothing-glasses-orange--desc = Классные оранжевые очки.
+# machine draft
+obj-item-clothing-glasses-osi--desc = Хороших новостей не бывает! Бывают только плохие новости и... странные новости..
+# machine draft
+obj-item-clothing-glasses-overwatch--desc = Невероятно продвинутые солнцезащитные очки, выдающие массу показаний сенсоров и визуальных сводок почти обо всём, на что вы смотрите. Честно говоря, это даже перебор. Через несколько часов ношения у вас, скорее всего, начнётся мигрень.
+# machine draft
+obj-item-clothing-glasses-phantom--desc = Выглядит круто.
+# machine draft
+obj-item-clothing-glasses-prism_glasses--desc = Линзы будто слегка светятся и преломляют свет в ослепительные цвета.
+# machine draft
+obj-item-clothing-glasses-red--desc = Эй, отлично выглядишь, семпай!
+# machine draft
+obj-item-clothing-glasses-regular--desc = Производство компании «Ботан и Ко».
+# machine draft
+obj-item-clothing-glasses-regular-circle--desc = Зачем носить нечто столь спорное и при этом столь смелое?
+# machine draft
+obj-item-clothing-glasses-regular-hipster--desc = Производство компании «Некрутые и Ко».
+# machine draft
+obj-item-clothing-glasses-regular-jamjar--desc = Также известны как «Хранители девственности».
+# machine draft
+obj-item-clothing-glasses-regular-kim--desc = Показывают, что вы умеете пришивать лацкан и выравнивать заднюю шлицу.
+# machine draft
+obj-item-clothing-glasses-regular-thin--desc = Дороже, хрупче и куда менее практичны, зато как модно!
+# machine draft
+obj-item-clothing-glasses-salesman--desc = Очки с линзами необычного цвета. На оправе выгравировано «Лучший продавец 1997».
+# machine draft
+obj-item-clothing-glasses-science--desc = Щегольские защитные очки от брызг химикатов. Оснащены анализатором для сканирования предметов и реагентов.
+# machine draft
+obj-item-clothing-glasses-science-night--desc = Позволяют видеть в темноте и с одного взгляда распознавать химические соединения.
+# machine draft
+obj-item-clothing-glasses-sunglasses--desc = Странная древняя технология для элементарной защиты глаз. Усиленное затемнение блокирует вспышки.
+# machine draft
+obj-item-clothing-glasses-sunglasses-big--desc = Странная древняя технология для элементарной защиты глаз. Увеличенное усиленное затемнение блокирует вспышки.
+# machine draft
+obj-item-clothing-glasses-sunglasses-chemical--desc = Пара безвкусных фиолетовых солнцезащитных очков, позволяющих с одного взгляда распознавать различные химические соединения.
+# machine draft
+obj-item-clothing-glasses-sunglasses-gar--desc = Выйди за пределы невозможного и пошли здравый смысл куда подальше!
+# machine draft
+obj-item-clothing-glasses-sunglasses-gar-giga--desc = Верьте в нас, людей.
+# machine draft
+obj-item-clothing-glasses-sunglasses-gar-giga-red--desc = Мы перерастаем себя, какими были минуту назад. Понемногу продвигаемся с каждым оборотом. Вот так работает бур!
+# machine draft
+obj-item-clothing-glasses-sunglasses-gar-orange--desc = Да кем ты, чёрт возьми, меня считаешь?!
+# machine draft
+obj-item-clothing-glasses-sunglasses-noir--desc = Изящные футуристичные очки, позволяющие увидеть мир в ином свете.
+# machine draft
+obj-item-clothing-glasses-sunglasses-reagent--desc = Солнцезащитные очки со сканером реагентов, которые к тому же дают врождённое понимание вязкости жидкостей в движении.
+# machine draft
+obj-item-clothing-glasses-sunglasses-spy--desc = Производство отдела внедрения и слежки компании «Ботан и Ко». При ближайшем рассмотрении в каждой линзе виден маленький экран.
+# machine draft
+obj-item-clothing-glasses-thermal--desc = Тепловизоры в форме очков.
+# machine draft
+obj-item-clothing-glasses-thermal-eyepatch--desc = Повязка на глаз со встроенной тепловизионной оптикой.
+# machine draft
+obj-item-clothing-glasses-thermal-monocle--desc = Никогда ещё смотреть сквозь стены не было так по-джентльперсонски.
+# machine draft
+obj-item-clothing-glasses-thermal-syndi--desc = Тепловизионные очки со встроенным генератором-хамелеоном.
+# machine draft
+obj-item-clothing-glasses-thermal-xray--desc = Рентгеновские очки производства Синдиката.
+# machine draft
+obj-item-clothing-glasses-trickblindfold--desc = Просвечивающая повязка на глаза, идеальная для жульничества в играх вроде «приколи станбатон клоуну».
+# machine draft
+obj-item-clothing-glasses-welding--desc = Защищают глаза от ярких вспышек; одобрено ассоциацией безумных учёных.

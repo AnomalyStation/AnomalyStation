@@ -11,3 +11,6 @@ no-tram-base = no tram base!
 no-tile = no tile!
 there-is-no-transport-frame-to-attach = There is no transport frame to attach the anchor!
 not-enough-titanium = not enough titanium!
+floor = floor
+you-recognise-the-footprints-as-belongin = You recognise the footprints as belonging to:
+some-feet = &bull; Some <b>{ $a1 } feet</b>.

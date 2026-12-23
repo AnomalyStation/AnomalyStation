@@ -30,3 +30,7 @@ cant-weld-apart = нельзя разварить!
 slicing-apart = разрезание на части...
 # machine draft
 needs-a-floor = нужен пол!
+# machine draft
+the-support-struts-are-unscrewed-and-the = Опорные распорки <i>откручены</i>, а внутренняя <b>решётка</b> цела.
+# machine draft
+the-bolts-are-loosened-but-the-screws = Болты <i>ослаблены</i>, но <b>винты</b> всё ещё скрепляют { CASE($a1, "acc") }.

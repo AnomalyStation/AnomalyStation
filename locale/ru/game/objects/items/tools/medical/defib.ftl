@@ -128,3 +128,11 @@ pings-patients-heart-is-now-beating-agai = { CAPITALIZE(CASE($a1, "nom")) } пи
 buzzes-resuscitation-failed-heart-damage = { CAPITALIZE(CASE($a1, "nom")) } жужжит: реанимация не удалась, обнаружено повреждение сердца.
 # machine draft
 buzzes-patient-is-not-in-a-valid = { CAPITALIZE(CASE($a1, "nom")) } жужжит: Пациент в недопустимом состоянии. Операция прервана.
+# machine draft
+you-need-to-wield-the-paddles-in = Нужно держать электроды обеими руками, прежде чем применять их к кому-либо!
+# machine draft
+lets-out-an-urgent-beep-and-lets = { CAPITALIZE(CASE($a1, "nom")) } издаёт тревожный писк, а затем нарастающий гул...
+# machine draft
+no-intelligence-pattern-can-be-detected = В мозгу пациента не обнаружено признаков разума. Дальнейшие попытки бесполезны.
+# machine draft
+pings-patients-heart-has-stabilized-furt = { CAPITALIZE(CASE($a1, "nom")) } пищит: Сердце пациента стабилизировалось, может потребоваться повторное применение.

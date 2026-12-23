@@ -2730,22 +2730,22 @@ public partial class obj_item : obj
         dot[weight_class_to_text(w_class)] = weight_class_to_tooltip(w_class);
 
         if (Dm.truthy(Dm.bitand(item_flags, CRUEL_IMPLEMENT)))
-            dot[span_red("morbid")] = "It seems quite practical for particularly morbid procedures and experiments.";
+            dot[span_red(I18n.T(Tx.morbid))] = I18n.T(Tx.it_seems_quite_practical_for_particularl);
         if (HAS_TRAIT(this, TRAIT_BLUESPACE_INTERFERENCE))
-            dot["bluespace-active"] = "It is highly active in bluespace and will cause malfunctions in teleporters.";
+            dot[I18n.T(Tx.bluespace_active)] = I18n.T(Tx.it_is_highly_active_in_bluespace_and);
         if (siemens_coefficient == 0)
-            dot["insulated"] = "It is made from a robust electrical insulator and will block any electricity passing through it!";
+            dot[I18n.T(Tx.insulated)] = I18n.T(Tx.it_is_made_from_a_robust_electrical);
         else if (siemens_coefficient <= 0.5f)
-            dot["partially insulated"] = "It is made from a poor insulator that will dampen (but not fully block) electric shocks passing through it.";
+            dot[I18n.T(Tx.partially_insulated)] = I18n.T(Tx.it_is_made_from_a_poor_insulator);
         if (Dm.truthy(Dm.bitand(item_flags, CAN_BE_OVERSLOT)))
-            dot["form-fitting"] = "It does not block MODsuits from deploying when worn.";
+            dot[I18n.T(Tx.form_fitting)] = I18n.T(Tx.it_does_not_block_modsuits_from_deployin);
         return dot;
     }
 
     // tg: code/game/objects/items.dm:435
     public override object examine_descriptor(mob user = null)
     {
-        return "item";
+        return I18n.T(Tx.item);
     }
 
     // tg: code/game/objects/items.dm:438

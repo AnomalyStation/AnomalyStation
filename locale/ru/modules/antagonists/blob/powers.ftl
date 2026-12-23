@@ -80,3 +80,17 @@ there-is-a-blob-there = Там есть блоб!
 you-rally-your-spores = Вы собираете свои споры.
 # machine draft
 you-need-at-least-resources-to-reroll = Вам нужно как минимум { $a1 } ресурсов, чтобы снова перебросить ваш штамм!
+# machine draft
+you-now-require-a-nearby-node-or = Теперь для размещения фабричных и ресурсных блобов нужен узел или ядро поблизости.
+# machine draft
+you-no-longer-require-a-nearby-node = Для размещения фабричных и ресурсных блобов больше не нужен узел или ядро поблизости.
+# machine draft
+you-must-be-on-a-factory-blob = Вы должны находиться на фабрике блоба!
+# machine draft
+this-factory-blob-is-already-sustaining = Эта фабрика блоба уже поддерживает блобернаута.
+# machine draft
+this-factory-blob-is-too-damaged-to = Эта фабрика блоба слишком повреждена, чтобы поддерживать блобернаута.
+# machine draft
+you-attempt-to-produce-a-blobbernaut = Вы пытаетесь создать блобернаута.
+# machine draft
+you-could-not-conjure-a-sentience-for = Не удалось призвать разум для вашего блобернаута. Очки возвращены. Попробуйте позже.

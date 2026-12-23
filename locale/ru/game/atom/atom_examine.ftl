@@ -76,3 +76,11 @@ text-5 = { $a1 }
 text-6 = { $a1 }{ $a2 }<em>{ $a3 }</em>
 # machine draft
 text-7 = { $a1 }{" "}
+# machine draft
+it-is-extremely-robust-itll-probably-wit = Это чрезвычайно прочная вещь! Она наверняка выдержит всё, что с ней может случиться!
+# machine draft
+it-is-extremely-solid-it-should-be = Это чрезвычайно крепкая вещь. Она должна выдержать даже наезд шаттла!
+# machine draft
+thats = Это
+# machine draft
+this-is = Это

@@ -25,3 +25,4 @@ holopay = Holopay: { $a1 }
 you-dont-have-the-money-to-pay = You don't have the money to pay for this.
 has-deposited-at-your-holographic-pay-st = { $a1 } has deposited { $a2 } { $a3 } at your holographic pay stand.
 thank-you-for-your-patronage = Thank you for your patronage, { $a1 }!
+credit = credit{ $a1 }

@@ -16,3 +16,5 @@ noticeably-hurt-limping-from-cuts-and-br = { CAPITALIZE(CASE($a1, "nom")) } за
     }, хромает из-за { $a2 } порезов и ушибов.
 # machine draft
 a-few-minor-bruises-and-scratches = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } несколько небольших синяков и царапин.
+# machine draft
+visibly-injured-a-few-bruises-and-cuts = Заметны повреждения: между перьями видно несколько ушибов и порезов.

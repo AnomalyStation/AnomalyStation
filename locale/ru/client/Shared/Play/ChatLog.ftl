@@ -74,3 +74,7 @@ combat = Бой
 dead = Мёртвые
 # machine draft
 all = Все
+# machine draft
+new-tab = Новая вкладка
+# machine draft
+reconnected = <span class='internal'>Соединение восстановлено</span>

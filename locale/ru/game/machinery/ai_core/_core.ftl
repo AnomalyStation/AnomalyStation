@@ -32,3 +32,13 @@ its-transmitter-seems-to-be = Похоже, его передатчик <b>{ $a1
 you-could-it-by-with-a-multitool = Вы можете { $a1 } это, { $a2 } с помощью мультитула.
 # machine draft
 error-ai-flush-is-in-progress-cannot = ОШИБКА: Идёт очистка ИИ, невозможно выполнить протокол переноса.
+# machine draft
+there-is-a-slot-for-a-circuit = Есть <b>слот</b> для платы, каркас можно <b>расплавить</b>.
+# machine draft
+the-circuit-board-can-be-screwed-into = Плату можно <b>прикрутить</b> на место или <b>поддеть</b> и вынуть.
+# machine draft
+the-frame-can-be-wired-the-circuit = В каркас можно <b>проложить провода</b>, плату можно <b>открутить</b>.
+# machine draft
+you-have-been-uploaded-to-a-stationary = Вы загружены в стационарный терминал. Связь с удалёнными устройствами восстановлена.
+# machine draft
+exe-installed-and-executed-successfully = { $a1 } ({ $a2 }.exe): установка и запуск выполнены успешно. Локальная копия удалена.

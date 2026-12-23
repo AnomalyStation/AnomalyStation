@@ -24,3 +24,7 @@ abductors-cannot-physically-speak-with-t = Похитители не могут 
 tridactyl-hands = Трёхпалые руки
 # machine draft
 abductor-hands-are-not-designed-for-huma = Руки похитителей не рассчитаны на человеческое оборудование. Пользоваться оборудованием станции им трудно.
+# machine draft
+abductors-dont-need-to-breathe-though-ex = Абдукторам не нужно дышать, но вакуум для них всё равно опасен.
+# machine draft
+abductors-are-immune-to-all-viral-infect = Абдукторы невосприимчивы ко всем вирусным инфекциям, естественно встречающимся на станции.

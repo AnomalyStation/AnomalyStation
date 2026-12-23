@@ -56,3 +56,7 @@ scanning-array-power = Мощность сканирующей решётки
 emergency-stop = Аварийная остановка
 # machine draft
 stop-scan = ОСТАНОВИТЬ СКАНИРОВАНИЕ
+# machine draft
+cost-estimate = Оценка затрат: { $a1 }
+# machine draft
+estimated-time = Расчётное время: { $a1 }.

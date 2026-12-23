@@ -14,3 +14,5 @@ you-the-panel = Вы { $a1 } панель.
 access-analysis-module-shorted = модуль анализа доступа закорочен
 # machine draft
 safeties = предохранители { CASE($a1, "gen") }
+# machine draft
+there-seems-to-be-a-firewall-preventing = Похоже, брандмауэр не даёт вам получить доступ к этому устройству!

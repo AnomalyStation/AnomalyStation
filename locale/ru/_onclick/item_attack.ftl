@@ -34,3 +34,5 @@ you-yourself-with = Вы { $a1 } себя{ $a2 } с помощью { CASE($a3, "
 someone-hits-you = Кто-то ударяет вас{ $a1 }!
 # BandaStation: code/_onclick/item_attack.dm
 in-the = {" "}в { $a1 }
+# machine draft
+text = { $a1 }

@@ -14,3 +14,9 @@ hide = Скрыть
 view = Вид
 # machine draft
 refresh-structural-data = Обновить структурные данные
+# machine draft
+wires = Провода ({ $a1 }):
+# machine draft
+blueprints = Чертежи: { $a1 }
+# machine draft
+structural-data = Структурные данные: { $a1 }

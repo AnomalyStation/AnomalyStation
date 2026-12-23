@@ -37,3 +37,5 @@ you-start-patching-some-of-the-holes = Вы начинаете латать ды
 patches-some-of-the-holes-in = { CAPITALIZE(CASE($a1, "nom")) } латает некоторые дыры в { CASE($a2, "pre") }.
 # machine draft
 you-patch-some-of-the-holes-in = Вы заделываете часть дыр в { CASE($a1, "pre") }!
+# machine draft
+it-looks-a-bit-damaged-you-may = Выглядит немного повреждённым, возможно, это можно починить с помощью <b>бумаги</b>.

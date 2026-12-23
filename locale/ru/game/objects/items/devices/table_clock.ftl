@@ -16,3 +16,5 @@ clock-unrepairable = часы не починить!
 fixing-clock = починка часов...
 # machine draft
 clock-repaired = часы починены!
+# machine draft
+it-appears-to-be-currently-broken-you = Похоже, сейчас они сломаны. Используйте в руке, чтобы починить.

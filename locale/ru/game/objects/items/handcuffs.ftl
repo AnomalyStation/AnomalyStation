@@ -36,3 +36,7 @@ ensnares-you = { CAPITALIZE(CASE($a1, "nom")) } опутывает вас!
 you-trigger = Вы приводите { CASE($a1, "acc") } в действие!
 # machine draft
 craft-bola = Сделать болу
+# machine draft
+is-strangling-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя { CASE($a3, "ins") }! Похоже, это попытка покончить с собой!
+# machine draft
+is-sticking-head-in-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } суёт голову в { CASE($a3, "acc") }! Похоже, это попытка покончить с собой!

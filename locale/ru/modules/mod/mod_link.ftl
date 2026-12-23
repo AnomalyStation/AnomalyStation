@@ -50,3 +50,11 @@ cant-call = не вызвать!
 call-denied = вызов отклонён!
 # machine draft
 call-accepted = вызов принят
+# machine draft
+modlink = МОДЛинк
+# machine draft
+the-battery-charge-reads-right-click-wit = Заряд батареи: { $a1 }%. <b>ПКМ</b> пустой рукой, чтобы извлечь её.
+# machine draft
+it-is-missing-a-battery-one-can = Батарея отсутствует, её можно установить, нажав по устройству энергоячейкой.
+# machine draft
+is-calling-you-left-click-this-to = { CAPITALIZE(CASE($a1, "nom")) } ({ $a2 }) вызывает вас! ЛКМ - принять вызов, ПКМ - отклонить.

@@ -132,7 +132,7 @@ public partial class obj_item_clothing_gloves_color_fyellow : obj_item_clothing_
         // Pretend we're always insulated
         if (Dm.truthy(dot["partially insulated"]))
             Dm.remove(ref dot, "partially insulated");
-        dot["insulated"] = "It is made from a robust electrical insulator and will block any electricity passing through it!";
+        dot[I18n.T(Tx.insulated)] = I18n.T(Tx.it_is_made_from_a_robust_electrical);
         return dot;
     }
 }

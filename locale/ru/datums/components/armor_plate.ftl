@@ -19,3 +19,5 @@ you-strengthen-improving-its-resistance = Вы укрепляете { CASE($a1, 
         [neuter] его
         [plural] их
     } сопротивление атакам.
+# machine draft
+it-has-attachment-points-for-strapping-m = Есть крепления, на которые можно закрепить шкуру монстра для дополнительной защиты.

@@ -22,3 +22,7 @@ smashes-into-neck-destroying-esophagus-i = { CAPITALIZE(CASE($a1, "nom")) } вд
         [neuter] ется
         [plural] ются
     } покончить с собой!
+# machine draft
+hooks-both-ends-of-to-their-chest = { CAPITALIZE(CASE($a1, "nom")) } цепляет оба конца { CASE($a2, "gen") } себе за грудь! Похоже на попытку самоубийства!
+# machine draft
+begins-to-tear-head-off-with-it = { CAPITALIZE(CASE($a1, "nom")) } начинает отрывать себе голову { CASE($a3, "ins") }! Похоже на попытку самоубийства!

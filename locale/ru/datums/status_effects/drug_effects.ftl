@@ -13,3 +13,5 @@ drops-to-the-ground-as-start-seizing = { CAPITALIZE(CASE($a1, "nom")) } пада
         [neuter] ет
         [plural] ют
     } биться в судорогах.
+# machine draft
+saline-glucose-solution-was-supporting-y = Физиологический раствор с глюкозой поддерживал ваше кровообращение, и теперь вы восстанавливаетесь.

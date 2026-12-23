@@ -596,3 +596,11 @@ datum-antagonist-xeno-captive = пленный ксеноморф
     .ins = пленным ксеноморфом
     .pre = пленном ксеноморфе
     .gender = male
+# machine draft
+datum-antagonist = антагонист
+    .gen = антагониста
+    .dat = антагонисту
+    .acc = антагониста
+    .ins = антагонистом
+    .pre = антагонисте
+    .gender = male

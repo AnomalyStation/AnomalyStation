@@ -38,3 +38,7 @@ youre-a-mind-magnified-monkey-protect-yo = Вы - обезьяна с усиле
 fizzles-and-breaks-apart = { CAPITALIZE(CASE($a1, "nom")) } шипит и разваливается!
 # machine draft
 falls-off-of-s-head-as-it = { CAPITALIZE(CASE($a1, "nom")) } слетает с головы { CASE($a2, "gen") }, когда меняет форму!
+# machine draft
+falls-silent-and-drops-on-the-floor = { CAPITALIZE(CASE($a1, "nom")) } умолкает и падает на пол. Может, попробовать ещё раз позже?
+# machine draft
+you-feel-your-flicker-of-sentience-rippe = Вы чувствуете, как искра разума вырывается из вас, и всё меркнет...

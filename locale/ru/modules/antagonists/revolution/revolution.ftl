@@ -58,3 +58,5 @@ the-revolutionaries-were = Революционерами были:
 the-heads-of-staff-were = Командованием станции были:
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
 target = Цель
+# machine draft
+your-objective-contains-ic-filtered-word = Ваша цель содержит слова, запрещённые фильтром IC. Уберите их и попробуйте снова.

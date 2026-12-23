@@ -36,3 +36,5 @@ you-deactivate = Вы деактивируете { CASE($a1, "acc") }.
 is-about-to-reach-critical-heat-capacity = { CAPITALIZE(CASE($a1, "nom")) } вот-вот достигнет критической теплоёмкости!
 # machine draft
 power-sunk = Мощность поглощена
+# machine draft
+you-cant-fit-the-screwdriver-into-s = Отвёртка не подходит к болтам { CASE($a1, "gen") }! Попробуйте гаечный ключ.

@@ -52,7 +52,13 @@ public static class Loc
         var shown = new object[args.Length];
         for (int i = 0; i < args.Length; i++) shown[i] = args[i]?.ToString() ?? "";
         var (group, name) = Entry(key);
-        if (Messages is not { } messages || !messages.Has(group, name)) return I18n.T(key, shown);
+        if (Messages is not { } messages) return I18n.T(key, shown);
+        if (!messages.Has(group, name))
+        {
+            // the English frame around values that are still shown in the language ("▸ " + a page's title)
+            for (int i = 0; i < shown.Length; i++) shown[i] = T((string)shown[i]);
+            return I18n.T(key, shown);
+        }
         var values = new LocaleArg[args.Length];
         for (int i = 0; i < args.Length; i++)
         {
@@ -236,12 +242,16 @@ public static class Loc
         var recorded = new Dictionary<string, Anomaly.Protocol.TextRecord>(StringComparer.Ordinal);
         foreach (Anomaly.Protocol.TextRun run in runs)
             if (run.Part < parts.Count) recorded.TryAdd(parts[run.Part], run.Record);
-        return LocaleHtml.Translate(html, part =>
-            recorded.TryGetValue(part, out Anomaly.Protocol.TextRecord record) ? Render(record) ?? Whole(part) : Whole(part), missed);
+        // An argument that holds tags (a list of tags with tooltips) was put together from parts that have their own runs in this
+        // line: they are rendered inside it too. The depth bounds a record whose argument is its own text.
+        string Part(string part, int depth)
+            => (recorded.TryGetValue(part, out Anomaly.Protocol.TextRecord record)
+                ? Render(record, raw => depth < Anomaly.Protocol.TextRecords.MaxDepth ? LocaleHtml.Translate(raw, inner => Part(inner, depth + 1)) : raw) : null) ?? Whole(part);
+        return LocaleHtml.Translate(html, part => Part(part, 1), missed);
     }
 
-    // A record in the language: null when the language has no message for its key.
-    private static string Render(Anomaly.Protocol.TextRecord record)
+    // A record in the language: null when the language has no message for its key. <tagged> translates an argument that holds tags.
+    private static string Render(Anomaly.Protocol.TextRecord record, Func<string, string> tagged)
     {
         FluentMessages messages = Messages;
         if (messages == null) return null;
@@ -252,20 +262,27 @@ public static class Loc
             Anomaly.Protocol.TextArg a = record.Args[i];
             switch (a.Kind)
             {
-                case Anomaly.Protocol.TextArgKind.Raw: args[i] = new LocaleArg(a.Text) { Raw = true }; break;
+                case Anomaly.Protocol.TextArgKind.Raw: args[i] = new LocaleArg(a.Text.Contains('<') ? tagged(a.Text) : a.Text) { Raw = true }; break;
                 case Anomaly.Protocol.TextArgKind.Number: args[i] = new LocaleArg(a.Text, a.Number); break;
                 case Anomaly.Protocol.TextArgKind.Name: args[i] = Name(messages, a); break;
                 case Anomaly.Protocol.TextArgKind.Nested:
                     // a text with its own record: rendered and then shown as it is; untranslated, it is still a name
-                    string nested = Render(a.Nested);
+                    string nested = Render(a.Nested, tagged);
+                    if (nested == null && a.Text.Contains('<')) nested = tagged(a.Text);
                     args[i] = nested != null ? new LocaleArg(nested, gender: a.Gender) { Raw = true } : Name(messages, a);
                     break;
                 default: args[i] = new LocaleArg(a.Text); break;
             }
         }
         var (group, name) = Entry(key);
-        return messages.Render(group, name, args);
+        if (messages.Has(group, name) || !IsFrame(key)) return messages.Render(group, name, args);
+        return I18n.T(key, [.. args.Select(arg => !arg.Raw && arg.Number == null && (arg.Entry ?? EntryOf(arg.Text)) is { } entry ? messages.Render(entry.Group, entry.Name, null) ?? arg.Text : arg.Text)]);
     }
+
+    // A text of the game that is only marks around its arguments ("[].", "<em>[]</em>") reads the same in a language that has no
+    // entry for it.
+    private static bool IsFrame(TextKey key)
+        => key.Template.Contains("[]") && !key.Template.Contains('\\') && !System.Text.RegularExpressions.Regex.Replace(key.Template, "<[^>]*>|&[a-z]+;", "").Any(char.IsLetter);
 
     // A name inside a message: by its type's key, else by its English text, else the interface's translation of that
     // text, which has no forms.

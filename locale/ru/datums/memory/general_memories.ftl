@@ -506,3 +506,17 @@ appears-dejected = выглядит подавленным
 is-filled-with-regret = полон сожаления
 # machine draft
 winces-in-despair = морщится в отчаянии
+# machine draft
+seizing-up-and-falling-limp-their-eyes = { $a1 } бессильно оседает, глаза мертвы и безжизненны
+# machine draft
+raising-the-flag-of-the-revolution-over = { $a1 } поднимает флаг революции над телами бывших диктаторов
+# machine draft
+the-banner-of-nanotrasen-flying-on-the = знамя Nanotrasen развевается на мостике { $a1 }, а рядом гордо стоит { $a2 }
+# machine draft
+the-dusting-of-after-they-got-too = Распыление { $a1 }, подошедшего слишком близко к объекту: { $a2 }
+# machine draft
+sweating-nervously-and-shielding-their-f = { $a1 } нервно потеет и прикрывает лицо, пока { $a2 } громко шумит
+# machine draft
+sweating-nervously-and-shielding-their-f-2 = { $a1 } нервно потеет и прикрывает лицо, пока { $a2 } пронзительно пищит
+# machine draft
+becomes-more-as-their-dna-has-folded = { $a1 } становится всё более { $a2 }, по мере того как в ДНК вплетается { $a3 }.

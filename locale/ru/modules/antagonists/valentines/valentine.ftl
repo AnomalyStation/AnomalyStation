@@ -38,3 +38,5 @@ was-a-third-wheel-but-failed-to = { CAPITALIZE(CASE($a1, "nom")) } был{ GENDE
     } защитить { CASE($a2, "acc") }!
 # machine draft
 protect-your-date = Защитите { CASE($a1, "acc") }, вашу пару.
+# machine draft
+be-a-good-wingman-for-your-master = Будьте хорошим помощником в любовных делах своему ведущему ИИ. Помогите ему защитить его пару — { CASE($a2, "acc") }.

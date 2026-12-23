@@ -22,3 +22,5 @@ set-text = задать текст
 cleared-text = текст очищен
 # machine draft
 locked = заперто!
+# machine draft
+its-secured-to-the-floor-you-could = Прикреплено к полу, можно использовать <b>гаечный ключ</b>, чтобы открепить и переместить.

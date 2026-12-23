@@ -74,3 +74,7 @@ create-custom-setup = Создать свою раскладку
 reset-custom-setup = Сбросить свою раскладку
 # machine draft
 start-now-2 = Начать сейчас!
+# machine draft
+the-lobby-currently-has-12-valid-players = Сейчас в лобби записано подходящих игроков: { $a1 }/12.
+# machine draft
+you-are-the = Вы — { $a1 }

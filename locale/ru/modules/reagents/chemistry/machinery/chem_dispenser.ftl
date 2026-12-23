@@ -10,3 +10,5 @@ you-hear-a-faint-buzz = Вы слышите слабое жужжание.
 cannot-find = { CAPITALIZE(CASE($a1, "nom")) } не может найти <b>{ $a2 }</b>!
 # machine draft
 malfunctions-spraying-chemicals-everywhe = { CAPITALIZE(CASE($a1, "nom")) } даёт сбой и разбрызгивает химикаты повсюду!
+# machine draft
+the-status-display-reads-recharge-rate-e = На дисплее состояния:{"\u000A"}Скорость зарядки: <b>{ $a1 }</b>.{"\u000A"}Расход энергии: <b>{ $a2 }</b>.

@@ -120,3 +120,145 @@ obj-machinery-vending-toyliberationstation = Торговый автомат и�
     .ins = Торговым автоматом игрушек Донксофт Синдиката
     .pre = Торговом автомате игрушек Донксофт Синдиката
     .gender = male
+# machine draft
+obj-machinery-vending--desc = Обычный торговый автомат.
+# machine draft
+obj-machinery-vending-assist--desc = Всё самое лучшее из разной электроники, что только может понадобиться! Не несём ответственности за травмы от безрассудного обращения с деталями.
+# machine draft
+obj-machinery-vending-autodrobe--desc = Торговый автомат с костюмами.
+# machine draft
+obj-machinery-vending-boozeomat--desc = Чудо техники, якобы способное смешать именно тот напиток, какой вам хочется, в тот самый миг, как вы его попросите.
+# machine draft
+obj-machinery-vending-cart--desc = Картриджи для КПК.
+# machine draft
+obj-machinery-vending-cigarette--desc = Если уж хотите заработать рак, так делайте это со вкусом.
+# machine draft
+obj-machinery-vending-cigarette-beach--desc = Теперь с дополнительной премиум-продукцией!
+# machine draft
+obj-machinery-vending-clothing--desc = Торговый автомат с одеждой.
+# machine draft
+obj-machinery-vending-coffee--desc = Торговый автомат, разливающий горячие напитки.
+# machine draft
+obj-machinery-vending-cola--desc = Автомат безалкогольных напитков от Robust Industries, LLC.
+# machine draft
+obj-machinery-vending-cola-pwr_game--desc = Вы хотите — у нас есть. Представлено в партнёрстве с «Салатами Влада».
+# machine draft
+obj-machinery-vending-cola-red--desc = Продаёт колу в космосе.
+# machine draft
+obj-machinery-vending-cola-space_up--desc = Побалуйте себя взрывом вкуса.
+# machine draft
+obj-machinery-vending-cola-starkist--desc = Вкус звезды в жидком виде.
+# machine draft
+obj-machinery-vending-cytopro--desc = Для всех ваших цитологических нужд!
+# machine draft
+obj-machinery-vending-dinnerware--desc = Автомат кухонного и ресторанного оборудования.
+# machine draft
+obj-machinery-vending-donksnack--desc = Автомат закусок от щедрот Донк Ко.
+# machine draft
+obj-machinery-vending-donksofttoyvendor--desc = Одобренный для детей от 8 лет автомат, выдающий игрушки.
+# machine draft
+obj-machinery-vending-drugs--desc = Раздатчик медицинских препаратов.
+# machine draft
+obj-machinery-vending-engineering--desc = Всё, что нужно для самостоятельного ремонта станции.
+# machine draft
+obj-machinery-vending-engivend--desc = Торговля запасными инструментами. Что? Вы ждали остроумного описания?
+# machine draft
+obj-machinery-vending-games--desc = Продаёт вещи, возню с которыми вместо работы капитан и глава персонала вряд ли оценят...
+# machine draft
+obj-machinery-vending-hotdog--desc = Устаревший автомат с хот-догами, цены в котором застряли лет на 20 назад.
+# machine draft
+obj-machinery-vending-hydronutrients--desc = Автомат удобрений для растений.
+# machine draft
+obj-machinery-vending-hydroseeds--desc = Когда семена нужны быстро!
+# machine draft
+obj-machinery-vending-liberationstation--desc = От одного взгляда на автомат вас захлёстывает неодолимая волна <b>древнего патриотизма</b>.
+# machine draft
+obj-machinery-vending-magivend--desc = Волшебный торговый автомат.
+# machine draft
+obj-machinery-vending-medical--desc = Раздатчик медицинских препаратов.
+# machine draft
+obj-machinery-vending-medical-syndicate-cybersun--desc = Продвинутый автомат, выдающий медицинские препараты, как развлекательные, так и лечебные.
+# machine draft
+obj-machinery-vending-modularpc--desc = Все детали, нужные, чтобы собрать свой собственный компьютер.
+# machine draft
+obj-machinery-vending-plasmaresearch--desc = Все нужные вам отличные детали в одном автомате!
+# machine draft
+obj-machinery-vending-robotics--desc = Все инструменты, чтобы создать собственную армию роботов.
+# machine draft
+obj-machinery-vending-runic_vendor--desc = Этот торговый автомат создан для войны! Идеальная приманка на тягу экипажа Nanotrasen к потреблению.
+# machine draft
+obj-machinery-vending-security--desc = Автомат охранного снаряжения.
+# machine draft
+obj-machinery-vending-snack--desc = Автомат с закусками от шоколадной корпорации Getmore, что базируется на Марсе.
+# machine draft
+obj-machinery-vending-sovietsoda = ВОДА
+    .gen = ВОДЫ
+    .dat = ВОДЕ
+    .acc = ВОДУ
+    .ins = ВОДОЙ
+    .pre = ВОДЕ
+    .gender = female
+# machine draft
+obj-machinery-vending-sovietsoda--desc = Старый автомат со сладкой водой.
+# machine draft
+obj-machinery-vending-subtype_vendor--desc = Торговый автомат, выдающий все подтипы определённого типа.
+# machine draft
+obj-machinery-vending-sustenance--desc = Торговый автомат с едой, положенный по разделу 47-C Соглашения NT об этичном обращении с заключёнными.
+# machine draft
+obj-machinery-vending-sustenance-labor_camp--desc = Торговый автомат с едой, положенный по разделу 47-C Соглашения NT об этичном обращении с заключёнными. Этот, впрочем, берёт за товары трудовые очки, если покупатель отбывает срок.
+# machine draft
+obj-machinery-vending-syndichem--desc = Торговый автомат, набитый гранатами и принадлежностями к ним. Спонсор — Donk Co.
+# machine draft
+obj-machinery-vending-tool--desc = Инструменты для инструментов.
+# machine draft
+obj-machinery-vending-toyliberationstation--desc = Сертифицированный автомат с игрушками для детей от 8 лет. Если найти нужные провода, можно разблокировать режим для взрослых!
+# machine draft
+obj-machinery-vending-wallmed = аварийный NanoMed
+    .gen = аварийного NanoMed
+    .dat = аварийному NanoMed
+    .acc = аварийный NanoMed
+    .ins = аварийным NanoMed
+    .pre = аварийном NanoMed
+    .gender = male
+# machine draft
+obj-machinery-vending-wallmed--desc = Настенный раздатчик медицинских принадлежностей, предназначенный для неотложных медицинских случаев.
+# machine draft
+obj-machinery-vending-wardrobe-atmos_wardrobe--desc = Этот малоизвестный торговый автомат выдаёт одежду атмосферным техникам — столь же малоизвестная профессия.
+# machine draft
+obj-machinery-vending-wardrobe-bar_wardrobe--desc = Стильный автомат, выдающий самую стильную барную одежду!
+# machine draft
+obj-machinery-vending-wardrobe-cargo_wardrobe--desc = Высокотехнологичный торговый автомат, чтобы бесплатно покупать одежду для отдела снабжения.
+# machine draft
+obj-machinery-vending-wardrobe-cent_wardrobe--desc = Единственный в своём роде торговый автомат для всех ваших эстетических запросов в духе ЦентКома!
+# machine draft
+obj-machinery-vending-wardrobe-chap_wardrobe--desc = Бог велит вам совершить покупку.
+# machine draft
+obj-machinery-vending-wardrobe-chef_wardrobe--desc = Мяса этот автомат, может, и не выдаёт, зато поварскую одежду — непременно.
+# machine draft
+obj-machinery-vending-wardrobe-chem_wardrobe--desc = Торговый автомат, выдающий одежду для химиков.
+# machine draft
+obj-machinery-vending-wardrobe-coroner_wardrobe--desc = Любимец нигилистов.
+# machine draft
+obj-machinery-vending-wardrobe-curator_wardrobe--desc = Автомат со скудным запасом, способный выдавать лишь одежду для кураторов и библиотекарей.
+# machine draft
+obj-machinery-vending-wardrobe-det_wardrobe--desc = Машина для всех ваших детективных нужд — если вам нужна только одежда.
+# machine draft
+obj-machinery-vending-wardrobe-engi_wardrobe--desc = Торговый автомат, прославившийся выдачей одежды промышленного качества.
+# machine draft
+obj-machinery-vending-wardrobe-gene_wardrobe--desc = Машина, выдающая одежду, связанную с генетикой.
+# machine draft
+obj-machinery-vending-wardrobe-hydro_wardrobe--desc = Машина с запоминающимся названием. Выдаёт одежду и снаряжение для ботаников.
+# machine draft
+obj-machinery-vending-wardrobe-jani_wardrobe--desc = Самоочищающийся торговый автомат, выдающий одежду для уборщиков.
+# machine draft
+obj-machinery-vending-wardrobe-law_wardrobe--desc = Протестую! Этот гардероб выдаёт верховенство права... и одежду для юристов.
+# machine draft
+obj-machinery-vending-wardrobe-medi_wardrobe--desc = Торговый автомат, по слухам, способный выдавать одежду медицинскому персоналу.
+# machine draft
+obj-machinery-vending-wardrobe-robo_wardrobe--desc = Торговый автомат, выдающий одежду, ведомую одним лишь роботехникам.
+# machine draft
+obj-machinery-vending-wardrobe-science_wardrobe--desc = Простой торговый автомат, выдающий отлично скроенную научную одежду. Одобрено космическими кубинцами.
+# machine draft
+obj-machinery-vending-wardrobe-sec_wardrobe--desc = Торговый автомат с одеждой для службы безопасности и всего, что с ней связано!
+# machine draft
+obj-machinery-vending-wardrobe-viro_wardrobe--desc = Нестерилизованная машина, выдающая одежду для вирусологов.

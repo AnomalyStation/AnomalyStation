@@ -35,3 +35,7 @@ was-damaged-in-the-process = { CAPITALIZE(CASE($a1, "nom")) } повреждён
         [neuter] о
         [plural] ы
     } в процессе!
+# machine draft
+its-muscles-are-twitching-slightly-it-se = Мышцы слегка подёргиваются... Похоже, в ней ещё теплится жизнь.
+# machine draft
+the-head-of = Голова { CASE($a1, "gen") }

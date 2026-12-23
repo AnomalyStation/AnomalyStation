@@ -29,3 +29,5 @@ is-blessed-by-holy-fire = { CAPITALIZE(CASE($a1, "nom")) } благословл�
         [neuter] о
         [plural] ы
     } святым огнём!
+# machine draft
+the-sacrifice-has-to-be-on-fire = Чтобы завершить обряд, жертва должна гореть или быть обугленной!

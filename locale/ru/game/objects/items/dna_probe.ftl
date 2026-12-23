@@ -24,3 +24,5 @@ space-carp-dna-is-required-to-use = Для использования механ
 you-pull-out-the-needle-from-and = Вы вынимаете иглу из { CASE($a1, "gen") }, переключаете тумблер и начинаете вводить себе содержимое.
 # BandaStation: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm
 lifesign-alert = Неопознанные формы жизни
+# machine draft
+a-large-organic-energy-flux-has-been = Вблизи { CASE($a1, "gen") } зафиксирован мощный поток органической энергии, ожидайте.

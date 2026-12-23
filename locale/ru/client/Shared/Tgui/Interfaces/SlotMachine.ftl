@@ -84,3 +84,17 @@ to-win-big = сорвать куш!
 available-prize-money = Доступный призовой фонд:
 # machine draft
 current-jackpot = Текущий джекпот:
+# machine draft
+cr = { $a1 } кр.
+# machine draft
+for-only-credit = Всего за { $a1 } кр.!
+# machine draft
+only-credit-for-a-chance = Всего { $a1 } кр. за шанс
+# machine draft
+credit = { $a1 } кр.
+# machine draft
+credit-2 = { $a1 } кр.!
+# machine draft
+so-far-people-have-spun-time = Всего вращений на сегодня: { $a1 }
+# machine draft
+and-won-jackpot = Выиграно джекпотов: { $a1 }!

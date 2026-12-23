@@ -32,3 +32,5 @@ theres-in = В { CASE($a2, "pre") } есть { CASE($a1, "nom") }!!
 injects-you = { CAPITALIZE(CASE($a1, "nom")) } вводит вам инъекцию!
 # machine draft
 as-you-open-you-prick-yourself-on = Когда вы открываете { CASE($a1, "acc") }, вы укалываетесь о шприц внутри!
+# machine draft
+you-inject-units-of-the-solution-the = Вы вводите { $a1 } ед. раствора. Теперь в шприце { $a2 } ед.

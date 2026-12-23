@@ -2454,3 +2454,575 @@ obj-item-clothing-under-trek-q = форма французского марша�
     .ins = формой французского маршала
     .pre = форме французского маршала
     .gender = female
+# machine draft
+obj-item-clothing-under-abductor--desc = Самый передовой комбинезон из известных реальности. Выглядит неудобным.
+# machine draft
+obj-item-clothing-under-chameleon--desc = Простой комбинезон. На запястье маленький регулятор.
+# machine draft
+obj-item-clothing-under-costume-buttondown-shorts--desc = Нарядная рубашка на пуговицах с шортами.
+# machine draft
+obj-item-clothing-under-costume-buttondown-skirt--desc = Нарядная рубашка на пуговицах с юбкой.
+# machine draft
+obj-item-clothing-under-costume-buttondown-slacks--desc = Нарядная рубашка на пуговицах с брюками.
+# machine draft
+obj-item-clothing-under-costume-captain--desc = Зелёный костюм и жёлтый галстук. Воплощение власти.
+# machine draft
+obj-item-clothing-under-costume-captain-skirt--desc = Зелёный костюм с юбкой и жёлтый галстук. Воплощение власти.
+# machine draft
+obj-item-clothing-under-costume-draculass--desc = Платье в духе древней «викторианской» эпохи.
+# machine draft
+obj-item-clothing-under-costume-drfreeze--desc = Комбинезон учёного, переделанный, чтобы выглядеть особенно круто.
+# machine draft
+obj-item-clothing-under-costume-dutch--desc = Вы чувствуете, как назревает <b>чёртов план</b>.
+# machine draft
+obj-item-clothing-under-costume-dutch-syndicate--desc = Вы чувствуете, как назревает <b>чёртов план</b>, а бронеподкладка этого костюма здорово поможет ему сработать.
+# machine draft
+obj-item-clothing-under-costume-gamberson--desc = Пёстрый наряд под средневековый гамбезон.
+# machine draft
+obj-item-clothing-under-costume-gamberson-military--desc = Стёганый средневековый гамбезон. Шерстяных слоёв хватает, чтобы смягчить удар любого мелкого оружия.
+# machine draft
+obj-item-clothing-under-costume-geisha--desc = Милый сэмпай космического ниндзя в комплект не входит.
+# machine draft
+obj-item-clothing-under-costume-gi--desc = Ассистент, ядерщик — неважно. Вы одолеете любого; это называется упорный труд!
+# machine draft
+obj-item-clothing-under-costume-gi-goku--desc = Создано человеком, тронувшим сердца и жизни многих.
+# machine draft
+obj-item-clothing-under-costume-gladiator--desc = Разве вы не развлечены? Разве не за этим вы здесь?
+# machine draft
+obj-item-clothing-under-costume-gladiator-ash_walker--desc = Эта гладиаторская форма покрыта пеплом и изрядно устарела.
+# machine draft
+obj-item-clothing-under-costume-gondola--desc = Вот теперь дело пошло.
+# machine draft
+obj-item-clothing-under-costume-griffin--desc = Мягкий коричневый комбинезон с воротником из белых синтетических перьев и жаждой учинить беспорядок.
+# machine draft
+obj-item-clothing-under-costume-head_of_personnel--desc = Бирюзовый костюм и жёлтый галстук. Властный, но безвкусный ансамбль.
+# machine draft
+obj-item-clothing-under-costume-head_of_personnel-skirt--desc = Бирюзовый костюм с юбкой и жёлтый галстук. Властный, но безвкусный ансамбль.
+# machine draft
+obj-item-clothing-under-costume-henchmen--desc = Крайне кричащий комбинезон для приличного прихвостня. Правила гильдии, сами понимаете.
+# machine draft
+obj-item-clothing-under-costume-jabroni--desc = Кожаный клуб — двумя секторами дальше.
+# machine draft
+obj-item-clothing-under-costume-jackbros--desc = Для времени, когда пора хи-хокнуть пару шлюх.
+# machine draft
+obj-item-clothing-under-costume-joker--desc = Худшее в психическом расстройстве — люди ждут, что вы будете вести себя так, будто его у вас нет.
+# machine draft
+obj-item-clothing-under-costume-kilt--desc = Ботинки и клетка прилагаются.
+# machine draft
+obj-item-clothing-under-costume-kilt-highlander--desc = Только вы достойны этого килта.
+# machine draft
+obj-item-clothing-under-costume-kimono--desc = Роскошное чёрное шёлковое кимоно в традиционном духе, идеальное для изысканных торжеств.
+# machine draft
+obj-item-clothing-under-costume-kimono-purple--desc = Роскошное фиолетовое шёлковое кимоно в традиционном духе, идеальное для изысканных торжеств.
+# machine draft
+obj-item-clothing-under-costume-kimono-red--desc = Роскошное красное шёлковое кимоно в традиционном духе, идеальное для изысканных торжеств.
+# machine draft
+obj-item-clothing-under-costume-lobster--desc = Кто обезглавил талисман колледжа?
+# machine draft
+obj-item-clothing-under-costume-loincloth--desc = Просто кусок кожи, прикрывающий срам. Колется. Тот, кто это сделал, был в отчаянии или дикарём.
+# machine draft
+obj-item-clothing-under-costume-maid--desc = Горничная, сделано в Китае.
+# machine draft
+obj-item-clothing-under-costume-mech_suit--desc = Костюм пилота меха. Ваша задница в нём может казаться большой. Alt-клик — сменить облик.
+# machine draft
+obj-item-clothing-under-costume-mummy--desc = Верните плиту, или страдайте от моих протухших отсылок.
+# machine draft
+obj-item-clothing-under-costume-owl--desc = Мягкий коричневый комбинезон из синтетических перьев и твёрдых убеждений.
+# machine draft
+obj-item-clothing-under-costume-pirate--desc = Йарр.
+# machine draft
+obj-item-clothing-under-costume-redcoat--desc = Выглядит старым.
+# machine draft
+obj-item-clothing-under-costume-referee--desc = Стандартная чёрно-белая полосатая форма, обозначающая власть.
+# machine draft
+obj-item-clothing-under-costume-roman--desc = Древнеримский доспех из металлических и кожаных ремней.
+# machine draft
+obj-item-clothing-under-costume-russian_officer--desc = Последний писк модных русских нарядов.
+# machine draft
+obj-item-clothing-under-costume-sailor--desc = Шкипер в кают-компании глушит джин.
+# machine draft
+obj-item-clothing-under-costume-scarecrow--desc = Идеальный камуфляж, чтобы прятаться в ботанике.
+# machine draft
+obj-item-clothing-under-costume-seifuku--desc = Прямо как в одном из моих японских аниме!
+# machine draft
+obj-item-clothing-under-costume-singer--desc = Стоит взглянуть на это, и хочется запеть.
+# machine draft
+obj-item-clothing-under-costume-skeleton--desc = Чёрный комбинезон с белым рисунком костей. Жуть!
+# machine draft
+obj-item-clothing-under-costume-soviet--desc = За Родину!
+# machine draft
+obj-item-clothing-under-costume-swagoutfit--desc = Может, пойдёшь и раздобудешь себе девчонок?
+# machine draft
+obj-item-clothing-under-costume-traditional--desc = Полный наряд яркой расцветки. Вероятно, традиционного назначения. Может, цвета означают семью, клан или ранг — кто знает.
+# machine draft
+obj-item-clothing-under-costume-villain--desc = Сменить гардероб необходимо, если вы когда-нибудь хотите поймать настоящего супергероя.
+# machine draft
+obj-item-clothing-under-costume-yukata--desc = Удобная чёрная хлопковая юката в традиционном духе, идеальная для неформальной обстановки.
+# machine draft
+obj-item-clothing-under-costume-yukata-green--desc = Удобная зелёная хлопковая юката в традиционном духе, идеальная для неформальной обстановки.
+# machine draft
+obj-item-clothing-under-costume-yukata-white--desc = Удобная белая хлопковая юката в традиционном духе, идеальная для неформальной обстановки.
+# machine draft
+obj-item-clothing-under-dress-eveninggown--desc = Нарядное платье для певиц космических баров.
+# machine draft
+obj-item-clothing-under-dress-sailor--desc = Парадный наряд для ведущей дамы.
+# machine draft
+obj-item-clothing-under-dress-skirt--desc = Симпатичная юбка с милым кардиганом, очень нарядно!
+# machine draft
+obj-item-clothing-under-dress-skirt-plaid--desc = Клетчатая юбка в стиле преппи с белой блузкой.
+# machine draft
+obj-item-clothing-under-dress-skirt-turtleskirt--desc = Повседневная юбка с водолазкой.
+# machine draft
+obj-item-clothing-under-dress-striped--desc = Мода в космосе.
+# machine draft
+obj-item-clothing-under-dress-sundress--desc = Так и хочется резвиться на ромашковом лугу.
+# machine draft
+obj-item-clothing-under-dress-tango--desc = Полно латиноамериканского огня.
+# machine draft
+obj-item-clothing-under-dress-wedding_dress--desc = Роскошное платье для случаев, что бывают раз в жизни.
+# machine draft
+obj-item-clothing-under-ethereal_tunic--desc = Простая туника без рукавов поверх нательного костюма; светится в темноте!
+# machine draft
+obj-item-clothing-under-ethereal_tunic-trailwarden--desc = Годы блужданий по грязи и светящейся флоре Спраута навсегда пачкали одежду фермеров и паломников, и со временем вошло в обычай нарочно красить одежду под этот эффект.
+# machine draft
+obj-item-clothing-under-misc-assistantformal--desc = Парадная одежда ассистента. Зачем ассистенту парадная одежда, до сих пор неизвестно.
+# machine draft
+obj-item-clothing-under-misc-bouncer--desc = Форма из чуть более прочных волокон; делает вас на вид крутым парнем.
+# machine draft
+obj-item-clothing-under-misc-burial--desc = Традиционное погребальное облачение начала XXII века.
+# machine draft
+obj-item-clothing-under-misc-coordinator--desc = Комбинезон, созданный тусовщиками из тусовщиков для тусовщиков.
+# machine draft
+obj-item-clothing-under-misc-durathread--desc = Комбинезон из дюранити: прочные волокна дают носителю некоторую защиту.
+# machine draft
+obj-item-clothing-under-misc-mailman--desc = <i>«Особая доставка!»</i>
+# machine draft
+obj-item-clothing-under-misc-overalls--desc = Прочный комбинезон, чтобы делать дело.
+# machine draft
+obj-item-clothing-under-misc-patriotsuit--desc = Мотоцикл в комплект не входит.
+# machine draft
+obj-item-clothing-under-misc-pj--desc = Уютная одежда для сна: вздремнуть или полениться вместо работы.
+# machine draft
+obj-item-clothing-under-misc-psyche--desc = Отпад!
+# machine draft
+obj-item-clothing-under-misc-syndicate_souvenir--desc = Меня похитил оперативник Синдиката, а мне досталась лишь эта паршивая футболка!
+# machine draft
+obj-item-clothing-under-misc-vice_officer--desc = Штатный наряд красавчика, как по головизору.
+# machine draft
+obj-item-clothing-under-pants-camo--desc = Штаны лесного камуфляжа. Для космической станции, пожалуй, не лучший выбор.
+# machine draft
+obj-item-clothing-under-pants-jeans--desc = Неприметные крепкие джинсы.
+# machine draft
+obj-item-clothing-under-pants-slacks--desc = Удобные брюки.
+# machine draft
+obj-item-clothing-under-pants-slacks-altar--desc = Штаны. На вид и на ощупь неестественные и пахнут свежей кровью.
+# machine draft
+obj-item-clothing-under-pants-track--desc = Спортивные штаны для любителей спорта.
+# machine draft
+obj-item-clothing-under-plasmaman--desc = Особый защитный костюм, позволяющий плазменным формам жизни безопасно жить в кислородной среде; в критической ситуации сам их тушит. Хоть и герметичен, для космоса не годится.
+# machine draft
+obj-item-clothing-under-plasmaman-atmospherics--desc = Герметичный костюм для плазмаменов, работающих атмосферными техниками: обычные фиолетовые полосы заменены на атмосферный синий.
+# machine draft
+obj-item-clothing-under-plasmaman-bitrunner--desc = Защитный костюм, специально созданный для плазмаменов с плохой осанкой.
+# machine draft
+obj-item-clothing-under-plasmaman-botany--desc = Зелёно-синий защитный костюм, оберегающий плазмаменов от мелких травм, причиняемых растениями.
+# machine draft
+obj-item-clothing-under-plasmaman-captain--desc = Синий защитный костюм с золотыми знаками звания «капитан».
+# machine draft
+obj-item-clothing-under-plasmaman-cargo--desc = Общий защитный костюм плазмаменов-квартирмейстеров и грузчиков: различать их по длине штанин оказалось логистически затруднительно.
+# machine draft
+obj-item-clothing-under-plasmaman-centcom_commander--desc = Защитный костюм, который носят высшие командиры ЦентКома.
+# machine draft
+obj-item-clothing-under-plasmaman-centcom_intern--desc = Защитный костюм стажёров ЦентКома. Верх сделан под рубашку поло, чтобы их было легко узнать.
+# machine draft
+obj-item-clothing-under-plasmaman-centcom_official--desc = Защитный костюм офицеров ЦентКома.
+# machine draft
+obj-item-clothing-under-plasmaman-chaplain--desc = Защитный костюм, созданный только для самых набожных плазмаменов.
+# machine draft
+obj-item-clothing-under-plasmaman-chef--desc = Белый защитный костюм плазмамена для кулинарных занятий. Можно спросить, зачем представителю вида, которому не нужно есть, становиться поваром.
+# machine draft
+obj-item-clothing-under-plasmaman-chemist--desc = Защитный костюм плазмамена для химиков.
+# machine draft
+obj-item-clothing-under-plasmaman-chief_engineer--desc = Герметичный костюм для плазмаменов, достаточно безумных, чтобы дослужиться до «главного инженера».
+# machine draft
+obj-item-clothing-under-plasmaman-chief_medical_officer--desc = Защитный костюм тех, чей опыт позволяет быть «главным врачом».
+# machine draft
+obj-item-clothing-under-plasmaman-clown--desc = <i>«ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-plasmaman-coroner--desc = Защитный костюм плазмамена для гробовщиков.
+# machine draft
+obj-item-clothing-under-plasmaman-curator--desc = Переделанный из войд-скафандра, этот костюм стал первым решением Nanotrasen для *логистических проблем*, возникающих при найме плазмаменов. Из-за переделок он больше не годится для космоса. Несмотря на недостатки, такие костюмы всё ещё носят плазмамены-историки и любители старины.
+# machine draft
+obj-item-clothing-under-plasmaman-engineering--desc = Герметичный костюм для плазмаменов-инженеров: обычные фиолетовые полосы заменены на инженерный оранжевый. Защищает носителя от огня и кислоты.
+# machine draft
+obj-item-clothing-under-plasmaman-enviroslacks--desc = Личная затея одного особо щеголеватого плазмамена; Nanotrasen быстро присвоила этот костюм для своих юристов и барменов.
+# machine draft
+obj-item-clothing-under-plasmaman-genetics--desc = Защитный костюм плазмамена для генетиков.
+# machine draft
+obj-item-clothing-under-plasmaman-head_of_personnel--desc = Защитный костюм того, кто занимает должность «глава персонала».
+# machine draft
+obj-item-clothing-under-plasmaman-janitor--desc = Серо-фиолетовый защитный костюм для плазмаменов-уборщиков.
+# machine draft
+obj-item-clothing-under-plasmaman-medical--desc = Костюм для самых плазменных врачей станции.
+# machine draft
+obj-item-clothing-under-plasmaman-mime--desc = Не слишком красочный.
+# machine draft
+obj-item-clothing-under-plasmaman-mining--desc = Герметичный костюм цвета хаки для операций плазмаменов на Лаваленде.
+# machine draft
+obj-item-clothing-under-plasmaman-paramedic--desc = Костюм для плазмаменов-парамедиков станции.
+# machine draft
+obj-item-clothing-under-plasmaman-prisoner--desc = Оранжевый защитный костюм, опознающий и защищающий преступника-плазмамена. Датчики костюма застряли в положении «Полностью включены».
+# machine draft
+obj-item-clothing-under-plasmaman-research_director--desc = Защитный костюм тех, кому хватило знаний дослужиться до должности «директор исследований».
+# machine draft
+obj-item-clothing-under-plasmaman-robotics--desc = Защитный костюм плазмамена для робототехников.
+# machine draft
+obj-item-clothing-under-plasmaman-science--desc = Защитный костюм плазмамена для учёных.
+# machine draft
+obj-item-clothing-under-plasmaman-security--desc = Защитный костюм плазмамена для офицеров охраны, дающий немного дополнительной защиты.
+# machine draft
+obj-item-clothing-under-plasmaman-security-detective--desc = Личная затея одного особо щеголеватого плазмамена; Nanotrasen переделала этот костюм для своих детективов.
+# machine draft
+obj-item-clothing-under-plasmaman-security-head_of_security--desc = Защитный костюм плазмамена с отличиями для тех немногих, чья преданность довела их до должности главы службы безопасности.
+# machine draft
+obj-item-clothing-under-plasmaman-security-warden--desc = Защитный костюм плазмамена для смотрителя; белые полосы отличают его от прочих сотрудников охраны.
+# machine draft
+obj-item-clothing-under-plasmaman-syndicate--desc = Зловещего вида защитный костюм для самых костлявых оперативников.
+# machine draft
+obj-item-clothing-under-plasmaman-viro--desc = Костюм самых защищённых людей на станции — тех, кто полностью невосприимчив к чудовищным порождениям собственных рук.
+# machine draft
+obj-item-clothing-under-rank-captain--desc = Синий комбинезон с золотыми знаками звания «капитан».
+# machine draft
+obj-item-clothing-under-rank-captain-parade--desc = Роскошная одежда капитана для особых случаев.
+# machine draft
+obj-item-clothing-under-rank-captain-royal--desc = Королевская форма капитана. Как раз чтобы командовать офицерами посреди ядерного вторжения.
+# machine draft
+obj-item-clothing-under-rank-captain-skirt--desc = Синий комбинезон с юбкой и золотыми знаками звания «капитан».
+# machine draft
+obj-item-clothing-under-rank-cargo-bitrunner--desc = Кожаный комбинезон битраннера. Безвкусный, но удобный, если долго сидеть.
+# machine draft
+obj-item-clothing-under-rank-cargo-miner--desc = Щегольской комбинезон с крепкими лямками. Очень грязный.
+# machine draft
+obj-item-clothing-under-rank-cargo-miner-lavaland--desc = Серая форма для работы в опасных условиях.
+# machine draft
+obj-item-clothing-under-rank-cargo-qm--desc = Коричневая классическая рубашка с чёрными брюками. Специально разработана для предотвращения травм спины от перекладывания бумажек.
+# machine draft
+obj-item-clothing-under-rank-cargo-qm-skirt--desc = Коричневая классическая рубашка с длинной чёрной юбкой в складку. Специально разработана для предотвращения травм спины от перекладывания бумажек.
+# machine draft
+obj-item-clothing-under-rank-cargo-tech--desc = Коричневый свитер и чёрные джинсы, потому что, честно говоря, кто любит шорты?
+# machine draft
+obj-item-clothing-under-rank-cargo-tech-alt--desc = Я люблю шо-о-орты! Они удобные и легко надеваются!
+# machine draft
+obj-item-clothing-under-rank-cargo-tech-skirt--desc = Коричневый свитер и чёрная юбка ему под стать.
+# machine draft
+obj-item-clothing-under-rank-cargo-tech-skirt-alt--desc = Я люблю ю-ю-юбки! Они удобные и легко надеваются!
+# machine draft
+obj-item-clothing-under-rank-centcom-centcom_skirt--desc = Костюм с юбкой, который носят высшие командиры ЦентКома.
+# machine draft
+obj-item-clothing-under-rank-centcom-commander--desc = Костюм, который носят высшие командиры ЦентКома.
+# machine draft
+obj-item-clothing-under-rank-centcom-intern--desc = Комбинезон стажёров ЦентКома. Верх сделан под рубашку поло, чтобы их было легко узнать.
+# machine draft
+obj-item-clothing-under-rank-centcom-military--desc = Тёмная форма призывных войск ЦентКома.
+# machine draft
+obj-item-clothing-under-rank-centcom-military-eng--desc = Тёмная форма кадровых военных инженеров ЦентКома.
+# machine draft
+obj-item-clothing-under-rank-centcom-officer--desc = Повседневная, но изысканная зелёная водолазка офицеров ЦентКома. Пахнет алоэ.
+# machine draft
+obj-item-clothing-under-rank-centcom-officer-replica--desc = Дешёвая копия водолазки ЦентКома! На воротнике виден логотип Donk Co.
+# machine draft
+obj-item-clothing-under-rank-centcom-officer_skirt--desc = Вариант водолазки ЦентКома с юбкой, более редкий и желанный, чем оригинал.
+# machine draft
+obj-item-clothing-under-rank-centcom-officer_skirt-replica--desc = Дешёвая копия юбки-водолазки ЦентКома! На воротнике виден логотип Donk Co.
+# machine draft
+obj-item-clothing-under-rank-centcom-official--desc = Костюм официальных лиц ЦентКома с серебряной пряжкой ремня, чтобы звание было видно с первого взгляда.
+# machine draft
+obj-item-clothing-under-rank-civilian-chaplain--desc = Чёрный комбинезон, который часто носят верующие.
+# machine draft
+obj-item-clothing-under-rank-civilian-chaplain-divine_archer--desc = Нижнее облачение божественных лучников.
+# machine draft
+obj-item-clothing-under-rank-civilian-chaplain-skirt--desc = Чёрный комбинезон с юбкой. Если вы это носите, религиозная помощь нужна вам, вероятно, больше, чем вы её окажете.
+# machine draft
+obj-item-clothing-under-rank-civilian-clown--desc = <i>«ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-blue--desc = <i>«СИНИЙ ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-green--desc = <i>«ЗЕЛЁНЫЙ ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-jester--desc = Весёлый наряд, в самый раз развлекать своего хозяина, дяденька.
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-jesteralt--desc = Весёлый наряд, в самый раз развлекать своего хозяина, дяденька.
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-orange--desc = <i>«ОРАНЖЕВЫЙ ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-purple--desc = <i>«ФИОЛЕТОВЫЙ ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-rainbow--desc = <i>«Р А Д У Ж Н Ы Й ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-sexy--desc = В этом вы выглядите так и просящим ХОНКа!
+# machine draft
+obj-item-clothing-under-rank-civilian-clown-yellow--desc = <i>«ЖЁЛТЫЙ ХОНК!»</i>
+# machine draft
+obj-item-clothing-under-rank-civilian-cookjorts--desc = Для случаев, когда всё, чего вы хотите от жизни, — это жарить мясо на гриле, чёрт возьми!
+# machine draft
+obj-item-clothing-under-rank-civilian-curator--desc = Очень... практично.
+# machine draft
+obj-item-clothing-under-rank-civilian-curator-nasa--desc = С логотипом NASA, из космостойких материалов.
+# machine draft
+obj-item-clothing-under-rank-civilian-curator-skirt--desc = Очень... практично.
+# machine draft
+obj-item-clothing-under-rank-civilian-curator-treasure_hunter--desc = Крепкая форма, подходящая для охоты за сокровищами.
+# machine draft
+obj-item-clothing-under-rank-civilian-head_of_personnel--desc = Щегольская форма тех, кто заслужил должность «глава персонала».
+# machine draft
+obj-item-clothing-under-rank-civilian-head_of_personnel-skirt--desc = Щегольская форма с юбкой тех, кто заслужил должность «глава персонала».
+# machine draft
+obj-item-clothing-under-rank-civilian-hydroponics--desc = Комбинезон для защиты от мелких опасностей, связанных с растениями.
+# machine draft
+obj-item-clothing-under-rank-civilian-hydroponics-skirt--desc = Комбинезон с юбкой для защиты от мелких опасностей, связанных с растениями.
+# machine draft
+obj-item-clothing-under-rank-civilian-janitor--desc = Официальная форма уборщика станции. Немного защищает от биоугроз.
+# machine draft
+obj-item-clothing-under-rank-civilian-janitor-maid--desc = Простая форма горничной для уборки.
+# machine draft
+obj-item-clothing-under-rank-civilian-janitor-skirt--desc = Официальная юбка уборщика станции. Немного защищает от биоугроз.
+# machine draft
+obj-item-clothing-under-rank-civilian-lawyer--desc = Щегольской прикид.
+# machine draft
+obj-item-clothing-under-rank-civilian-lawyer-beige--desc = Безвкусный костюм, идеальный для КРИМИНАЛЬНОГО юриста!
+# machine draft
+obj-item-clothing-under-rank-civilian-lawyer-beige-skirt--desc = Безвкусный костюм с юбкой, идеальный для КРИМИНАЛЬНОГО юриста!
+# machine draft
+obj-item-clothing-under-rank-civilian-mime--desc = Не слишком красочный.
+# machine draft
+obj-item-clothing-under-rank-civilian-mime-sexy--desc = Довольно неприлично для цирка.
+# machine draft
+obj-item-clothing-under-rank-civilian-mime-skirt--desc = Не слишком красочный.
+# machine draft
+obj-item-clothing-under-rank-civilian-purple_bartender--desc = Похоже, в нём масса фишек!
+# machine draft
+obj-item-clothing-under-rank-engineering-atmospheric_technician--desc = Комбинезон атмосферных техников. Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-engineering-atmospheric_technician-skirt--desc = Комбинезон с юбкой атмосферных техников. Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-engineering-chief_engineer--desc = Сигнальный комбинезон инженеров, достаточно безумных, чтобы дослужиться до «главного инженера». Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-engineering-chief_engineer-skirt--desc = Сигнальный комбинезон с юбкой инженеров, достаточно безумных, чтобы дослужиться до «главного инженера». Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-engineering-chief_engineer-turtleneck--desc = Жёлтая водолазка и белые брюки-чинос для главного инженера с отменным чувством стиля.
+# machine draft
+obj-item-clothing-under-rank-engineering-chief_engineer-turtleneck-skirt--desc = Жёлтая водолазка и белая юбка цвета хаки для главного инженера с отменным чувством стиля.
+# machine draft
+obj-item-clothing-under-rank-engineering-engineer--desc = Оранжевый сигнальный комбинезон инженеров. Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-engineering-engineer-hazard--desc = Сигнальный комбинезон. Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-engineering-engineer-skirt--desc = Оранжевый сигнальный комбинезон с юбкой для инженеров. Из огнестойких материалов.
+# machine draft
+obj-item-clothing-under-rank-medical-chemist--desc = Из особого волокна, дающего особую защиту от биоугроз. С нашивкой химика.
+# machine draft
+obj-item-clothing-under-rank-medical-chemist-skirt--desc = Из особого волокна, дающего особую защиту от биоугроз. С нашивкой химика.
+# machine draft
+obj-item-clothing-under-rank-medical-chief_medical_officer--desc = Комбинезон тех, чей опыт позволяет быть «главным врачом». Немного защищает от биологических угроз.
+# machine draft
+obj-item-clothing-under-rank-medical-chief_medical_officer-scrubs--desc = Приметный бело-бирюзовый хирургический костюм для главных врачей, желающих выглядеть клинически.
+# machine draft
+obj-item-clothing-under-rank-medical-chief_medical_officer-skirt--desc = Комбинезон с юбкой тех, чей опыт позволяет быть «главным врачом». Немного защищает от биологических угроз.
+# machine draft
+obj-item-clothing-under-rank-medical-chief_medical_officer-turtleneck--desc = Голубая водолазка и бежевые чинос для главного врача с отменным чувством стиля.
+# machine draft
+obj-item-clothing-under-rank-medical-chief_medical_officer-turtleneck-skirt--desc = Голубая водолазка и бежевая юбка для главного врача с отменным чувством стиля.
+# machine draft
+obj-item-clothing-under-rank-medical-coroner--desc = Из особого волокна, немного защищающего от биоугроз. На груди повёрнутый набок белый крест, означающий, что носитель — обученный коронер.
+# machine draft
+obj-item-clothing-under-rank-medical-coroner-skirt--desc = Из особого волокна, немного защищающего от биоугроз. На груди повёрнутый набок белый крест, означающий, что носитель — обученный коронер.
+# machine draft
+obj-item-clothing-under-rank-medical-doctor--desc = Из особого волокна, немного защищающего от биоугроз. На груди крест, означающий, что носитель — обученный медработник.
+# machine draft
+obj-item-clothing-under-rank-medical-doctor-nurse--desc = Комбинезон, который обычно носит сестринский персонал медотдела.
+# machine draft
+obj-item-clothing-under-rank-medical-doctor-skirt--desc = Из особого волокна, немного защищающего от биоугроз. На груди крест, означающий, что носитель — обученный медработник.
+# machine draft
+obj-item-clothing-under-rank-medical-paramedic--desc = Из особого волокна, немного защищающего от биоугроз. На груди тёмно-синий крест, означающий, что носитель — обученный парамедик.
+# machine draft
+obj-item-clothing-under-rank-medical-paramedic-skirt--desc = Из особого волокна, немного защищающего от биоугроз. На груди тёмно-синий крест, означающий, что носитель — обученный парамедик.
+# machine draft
+obj-item-clothing-under-rank-medical-scrubs-blue--desc = Из особого волокна, немного защищающего от биоугроз. Этот — нежно-голубой.
+# machine draft
+obj-item-clothing-under-rank-medical-scrubs-coroner--desc = Из особого волокна, немного защищающего от биоугроз. Этот тёмный, как поэзия эмо.
+# machine draft
+obj-item-clothing-under-rank-medical-scrubs-green--desc = Из особого волокна, немного защищающего от биоугроз. Этот — тёмно-зелёный.
+# machine draft
+obj-item-clothing-under-rank-medical-scrubs-purple--desc = Из особого волокна, немного защищающего от биоугроз. Этот — тёмно-фиолетовый.
+# machine draft
+obj-item-clothing-under-rank-medical-virologist--desc = Из особого волокна, дающего особую защиту от биоугроз. С нашивкой вирусолога.
+# machine draft
+obj-item-clothing-under-rank-medical-virologist-skirt--desc = Из особого волокна, дающего особую защиту от биоугроз. С нашивкой вирусолога.
+# machine draft
+obj-item-clothing-under-rank-prisoner--desc = Стандартная тюремная одежда Nanotrasen. Датчики костюма застряли в положении «Полностью включены».
+# machine draft
+obj-item-clothing-under-rank-prisoner-nosensor--desc = Стандартная тюремная одежда Nanotrasen. Датчики костюма застряли в положении «ВЫКЛ».
+# machine draft
+obj-item-clothing-under-rank-prisoner-skirt--desc = Стандартная тюремная одежда Nanotrasen. Датчики костюма застряли в положении «Полностью включены».
+# machine draft
+obj-item-clothing-under-rank-rnd-geneticist--desc = Из особого волокна, дающего особую защиту от биоугроз. С нашивкой генетика.
+# machine draft
+obj-item-clothing-under-rank-rnd-research_director--desc = Костюм тех, кому хватило знаний дослужиться до должности «директор исследований». Ткань немного защищает от биологических загрязнений.
+# machine draft
+obj-item-clothing-under-rank-rnd-research_director-alt--desc = Может, когда-нибудь вы сконструируете собственного получеловека-полусвинью. Ткань немного защищает от биологических загрязнений.
+# machine draft
+obj-item-clothing-under-rank-rnd-research_director-doctor_hilbert--desc = Комбинезон директора исследований, принадлежавший покойному великому доктору Гильберту. Датчики костюма давно перегорели от потрясений отеля Гильберта.
+# machine draft
+obj-item-clothing-under-rank-rnd-research_director-skirt--desc = Костюм с юбкой тех, кому хватило знаний дослужиться до должности «директор исследований». Ткань немного защищает от биологических загрязнений.
+# machine draft
+obj-item-clothing-under-rank-rnd-research_director-turtleneck--desc = Водолазка фирменного фиолетового цвета Nanotrasen и чёрные джинсы для директора с отменным чувством стиля.
+# machine draft
+obj-item-clothing-under-rank-rnd-research_director-turtleneck-skirt--desc = Водолазка фирменного фиолетового цвета Nanotrasen и чёрная юбка для директора с отменным чувством стиля.
+# machine draft
+obj-item-clothing-under-rank-rnd-roboticist--desc = Стройнящий чёрный с усиленными швами; отлично подходит для промышленных работ.
+# machine draft
+obj-item-clothing-under-rank-rnd-roboticist-skirt--desc = Стройнящий чёрный с усиленными швами; отлично подходит для промышленных работ.
+# machine draft
+obj-item-clothing-under-rank-rnd-scientist--desc = Из особого волокна, немного защищающего от взрывчатки. Нашивки обозначают носителя как учёного.
+# machine draft
+obj-item-clothing-under-rank-security-constable--desc = Наряд британского вида.
+# machine draft
+obj-item-clothing-under-rank-security-detective--desc = Кто носит такое, тот настроен серьёзно.
+# machine draft
+obj-item-clothing-under-rank-security-detective-disco--desc = Расклешённые брюки и грязная рубашка, которая, возможно, была шикарной, пока кто-то не помочился в подмышки. Наряд суперзвезды.
+# machine draft
+obj-item-clothing-under-rank-security-detective-kim--desc = Свежий, хорошо отглаженный костюм: деловой, удобный и на удивление внушительный.
+# machine draft
+obj-item-clothing-under-rank-security-detective-noir--desc = Тёмный костюм видавшего виды частного детектива, с зажимом для галстука.
+# machine draft
+obj-item-clothing-under-rank-security-detective-noir-skirt--desc = Серый костюм с юбкой видавшего виды частного детектива, с зажимом для галстука.
+# machine draft
+obj-item-clothing-under-rank-security-detective-skirt--desc = Кто носит такое, тот настроен серьёзно.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security--desc = Комбинезон охраны с отличиями для тех немногих, чья преданность довела их до должности главы службы безопасности.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-alt--desc = Стильная замена обычному комбинезону главы службы безопасности, с тактическими штанами.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-alt-skirt--desc = Стильная замена обычному комбинезону главы службы безопасности, с тактической юбкой.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-formal--desc = Знаки различия на этой форме говорят, что она принадлежит главе службы безопасности.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-grey--desc = Есть старые люди и есть смелые люди, но старых смелых людей очень мало.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-parade--desc = Роскошная одежда главы службы безопасности (мужская) для особых случаев.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-parade-female--desc = Роскошная одежда главы службы безопасности (женская) для особых случаев.
+# machine draft
+obj-item-clothing-under-rank-security-head_of_security-skirt--desc = Комбинезон охраны с юбкой и отличиями для тех немногих, чья преданность довела их до должности главы службы безопасности.
+# machine draft
+obj-item-clothing-under-rank-security-officer--desc = Тактический комбинезон офицера охраны с пряжкой ремня Nanotrasen.
+# machine draft
+obj-item-clothing-under-rank-security-officer-beatcop--desc = Полицейская форма, часто встречающаяся в очередях пончиковых.
+# machine draft
+obj-item-clothing-under-rank-security-officer-blueshirt--desc = Я сейчас немного занят, Кэлхун.
+# machine draft
+obj-item-clothing-under-rank-security-officer-formal--desc = Последний писк моды службы безопасности.
+# machine draft
+obj-item-clothing-under-rank-security-officer-grey--desc = Тактическая реликвия прошлых лет — до того, как Nanotrasen решила, что дешевле красить костюмы в красный, чем отстирывать кровь.
+# machine draft
+obj-item-clothing-under-rank-security-officer-skirt--desc = «Тактическая» форма охраны, где штанины заменены юбкой.
+# machine draft
+obj-item-clothing-under-rank-security-officer-spacepol--desc = Космос, не подвластный мегакорпорациям, планетам и пиратам, находится под юрисдикцией Spacepol.
+# machine draft
+obj-item-clothing-under-rank-security-warden--desc = Парадный костюм офицера охраны с пряжкой ремня Nanotrasen.
+# machine draft
+obj-item-clothing-under-rank-security-warden-formal--desc = Знаки различия на этой форме говорят, что она принадлежит смотрителю.
+# machine draft
+obj-item-clothing-under-rank-security-warden-grey--desc = Парадная реликвия прошлых лет — до того, как Nanotrasen решила, что дешевле красить костюмы в красный, чем отстирывать кровь.
+# machine draft
+obj-item-clothing-under-rank-security-warden-skirt--desc = Парадный костюм с юбкой для офицеров охраны, с пряжкой ремня Nanotrasen.
+# machine draft
+obj-item-clothing-under-rank-station_trait-human_ai--desc = Наряд из чистейшего блюспейса и... шутка, всё фальшивка.
+# machine draft
+obj-item-clothing-under-shorts--desc = Удобные шорты.
+# machine draft
+obj-item-clothing-under-shorts-black--desc = 95% полиэстера, 5% спандекса!
+# machine draft
+obj-item-clothing-under-shorts-blue--desc = 95% полиэстера, 5% спандекса!
+# machine draft
+obj-item-clothing-under-shorts-green--desc = 95% полиэстера, 5% спандекса!
+# machine draft
+obj-item-clothing-under-shorts-grey--desc = 95% полиэстера, 5% спандекса!
+# machine draft
+obj-item-clothing-under-shorts-jeanshorts--desc = Неприметные крепкие джинсовые шорты.
+# machine draft
+obj-item-clothing-under-shorts-purple--desc = 95% полиэстера, 5% спандекса!
+# machine draft
+obj-item-clothing-under-shorts-red--desc = 95% полиэстера, 5% спандекса!
+# machine draft
+obj-item-clothing-under-suit-beige--desc = Отличный светлый костюм; специалисты настаивают, что его не следует путать с уступающим ему желтовато-коричневым.
+# machine draft
+obj-item-clothing-under-suit-black--desc = Чёрный пиджак с угольными брюками и красным галстуком. Очень официально.
+# machine draft
+obj-item-clothing-under-suit-black-skirt--desc = Чёрный пиджак с угольной юбкой и красным галстуком. Очень официально.
+# machine draft
+obj-item-clothing-under-suit-black_really--desc = Официальный чёрный костюм для лучших людей станции.
+# machine draft
+obj-item-clothing-under-suit-black_really-skirt--desc = Официальный чёрный костюм с юбкой для лучших людей станции.
+# machine draft
+obj-item-clothing-under-suit-burgundy--desc = Бордовый костюм и чёрный галстук. Довольно официально.
+# machine draft
+obj-item-clothing-under-suit-carpskin--desc = Роскошный костюм только из отборнейшей чешуи — идеален для тёмных деловых сделок.
+# machine draft
+obj-item-clothing-under-suit-charcoal--desc = Угольный костюм и красный галстук. Очень профессионально.
+# machine draft
+obj-item-clothing-under-suit-checkered--desc = Очень славный у вас костюмчик. Будет жаль, если с ним что-нибудь случится, а?
+# machine draft
+obj-item-clothing-under-suit-navy--desc = Тёмно-синий костюм с красным галстуком для лучших людей станции.
+# machine draft
+obj-item-clothing-under-suit-red--desc = Красный костюм и синий галстук. Довольно официально.
+# machine draft
+obj-item-clothing-under-suit-tan--desc = Желтовато-коричневый костюм. Элегантно, но непринуждённо.
+# machine draft
+obj-item-clothing-under-suit-tuxedo--desc = Официальный чёрный смокинг. Так и веет шиком.
+# machine draft
+obj-item-clothing-under-suit-waiter--desc = Очень элегантная форма со специальным карманом для чаевых.
+# machine draft
+obj-item-clothing-under-suit-white--desc = Белый костюм с пиджаком и синей рубашкой. Хочешь по-плохому? ЛАДНО!
+# machine draft
+obj-item-clothing-under-suit-white-skirt--desc = Белый костюм с юбкой для превосходной хозяйки приёма.
+# machine draft
+obj-item-clothing-under-syndicate--desc = Неприметная и слегка подозрительная водолазка с карго-штанами в цифровом камуфляже.
+# machine draft
+obj-item-clothing-under-syndicate-bloodred--desc = Это всё ещё скрытность, если не осталось свидетелей.
+# machine draft
+obj-item-clothing-under-syndicate-bloodred-sleepytime--desc = Снятся ли оперативникам ядерные овцы?
+# machine draft
+obj-item-clothing-under-syndicate-camo--desc = Зелёная военная камуфляжная форма.
+# machine draft
+obj-item-clothing-under-syndicate-coldres--desc = Неприметная и слегка подозрительная водолазка с карго-штанами в цифровом камуфляже. Внутри особая утепляющая подкладка — и для тепла, и для защиты.
+# machine draft
+obj-item-clothing-under-syndicate-combat--desc = С таким количеством карманов вы готовы к операции.
+# machine draft
+obj-item-clothing-under-syndicate-cybersun--desc = Эта чёрно-оранжевая деловая одежда, похоже, сделана из какого-то защитного лёгкого материала. Идеальна для враждебных поглощений и бюджетных совещаний.
+# machine draft
+obj-item-clothing-under-syndicate-floortilecamo--desc = Новейший полевой камуфляж под напольную плитку для коридорных войн. Лучшие воздухопроницаемость, гибкость и удобство. Дизайн Camo-J's.
+# machine draft
+obj-item-clothing-under-syndicate-ninja--desc = Наноусиленный комбинезон, созданный ради максимального комфорта и тактичности.
+# machine draft
+obj-item-clothing-under-syndicate-rus_army--desc = Армейские спортивные костюмы для сидения на корточках на передовой.
+# machine draft
+obj-item-clothing-under-syndicate-scrubs--desc = Тёмно-бордовый хирургический костюм, тактически созданный по тактическим соображениям.
+# machine draft
+obj-item-clothing-under-syndicate-skirt--desc = Неприметная и слегка подозрительная юбка-водолазка.
+# machine draft
+obj-item-clothing-under-syndicate-sniper--desc = Тактическая водолазка с двойным швом, замаскированная под шёлковый гражданский костюм. Для самого официального оперативника. Воротник очень острый.
+# machine draft
+obj-item-clothing-under-syndicate-soviet--desc = Плохо переведённые этикетки велят стирать это в водке. Отлично подходит для сидения на корточках.
+# machine draft
+obj-item-clothing-under-syndicate-tacticool--desc = Стоит взглянуть, и хочется купить СКС, уйти в лес и -оперировать-.
+# machine draft
+obj-item-clothing-under-syndicate-tacticool-skirt--desc = Стоит взглянуть, и хочется купить СКС, уйти в лес и -оперировать-.
+# machine draft
+obj-item-clothing-under-trek-command--desc = Устаревшая форма командного состава.
+# machine draft
+obj-item-clothing-under-trek-engsec--desc = Устаревшая форма офицеров инженерной службы и охраны.
+# machine draft
+obj-item-clothing-under-trek-medsci--desc = Устаревшая форма офицеров медицинской и научной служб.
+# machine draft
+obj-item-clothing-under-trek-q--desc = С этой формой что-то не так...

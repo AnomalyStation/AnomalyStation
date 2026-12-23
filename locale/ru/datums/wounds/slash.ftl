@@ -80,3 +80,5 @@ is-ripped-open = обнажает глубокий разрез
 is-torn-open = раскрывается огромной зияющей раной
 # BandaStation: code/datums/wounds/slash.dm
 is-ruptured = широко раскрывается
+# machine draft
+you-begin-cauterizing-with-keeping-the-h = Вы начинаете прижигать { CASE($a2, "acc") } { CASE($a1, "gen") } с помощью { CASE($a3, "gen") }, держа в уме подсказки голограммы...

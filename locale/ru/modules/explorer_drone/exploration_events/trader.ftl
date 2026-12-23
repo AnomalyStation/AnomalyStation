@@ -12,3 +12,7 @@ encountered-willing-to-customise-any-id = Встречен { $a1 }, готовы
 you-encounter-a-local-craftsman-willing = Вы встречаете местного мастера, готового бесплатно кастомизировать для вас ID-карту.
 # machine draft
 let-artisan-work-on = Пусть мастер поработает над { CASE($a1, "ins") }.
+# machine draft
+you-encountered-but-could-not-understand = Вы встретили { $a1 }, но без переводчика не смогли понять, чего от вас хотят.
+# machine draft
+you-encounter-but-cannot-understand-what = Вы встречаете { $a1 }, но без переводчика не можете понять, чего от вас хотят.

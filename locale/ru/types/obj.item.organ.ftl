@@ -2189,3 +2189,497 @@ obj-item-organ-zombie_infection = гноящаяся слизь
     .ins = гноящейся слизью
     .pre = гноящейся слизи
     .gender = female
+# machine draft
+obj-item-organ-adamantine_resonator--desc = Фрагменты адамантина есть во всех големах — наследие их происхождения как чисто магических конструктов. С их помощью големы «слышат» послания своих вождей.
+# machine draft
+obj-item-organ-antennae--desc = Усики моли. Что они ей говорят? Что они чуют?
+# machine draft
+obj-item-organ-appendix-fly--desc = Вы понятия не имеете, что это за чертовщина и как она вообще поддерживает в ком-то жизнь.
+# machine draft
+obj-item-organ-appendix-golem--desc = Эта расширенная пищеварительная камера позволяет големам плавить минералы, если они погружены в лаву.
+# machine draft
+obj-item-organ-appendix-pod--desc = Самый странный салат из всех, что вы видели.
+# machine draft
+obj-item-organ-appendix-roach--desc = ДНК таракана, привитая бывшему обычному аппендиксу. Разве может быть <i>хуже</i>?
+# machine draft
+obj-item-organ-body_egg--desc = Всё склизкое и фу.
+# machine draft
+obj-item-organ-body_egg-changeling_egg--desc = Дёргается и вызывает омерзение.
+# machine draft
+obj-item-organ-brain-abductor--desc = Кусок сочного мяса из головы инопланетянина.
+# machine draft
+obj-item-organ-brain-alien--desc = Мы едва понимаем мозги земных животных. Кто знает, что найдётся в мозгу столь развитого вида?
+# machine draft
+obj-item-organ-brain-carp--desc = ДНК карпа, привитая бывшему обычному мозгу.
+# machine draft
+obj-item-organ-brain-cybernetic--desc = Механический мозг, какие стоят внутри андроидов. Не путать с позитронным.
+# machine draft
+obj-item-organ-brain-cybernetic-ai--desc = Можно вставить в тело БЕЗ ОРГАНИЧЕСКИХ ВНУТРЕННИХ ОРГАНОВ (только механические), чтобы им управляли ИИ. Имеет собственный маяк датчиков здоровья. Тело ДОЛЖНО быть гуманоидным, иначе с сознанием случится беда.
+# machine draft
+obj-item-organ-brain-ghost--desc = Как вы вообще умудряетесь это держать?
+# machine draft
+obj-item-organ-brain-golem--desc = Эта россыпь сверкающих самоцветов каким-то образом позволяет голему думать.
+# machine draft
+obj-item-organ-brain-goliath--desc = ДНК голиафа, привитая бывшему обычному мозгу.
+# machine draft
+obj-item-organ-brain-lizard--desc = У этого сочного куска мяса огромные ствол мозга и мозжечок и почти никакой лимбической системы. Хозяин, надо полагать, был весьма хладнокровен.
+# machine draft
+obj-item-organ-brain-lustrous--desc = Вот ваш мозг под блюспейс-пылью. Ни разу не пробуйте.
+# machine draft
+obj-item-organ-brain-pod--desc = Мозг стручкового человека, чуть более растительный, чем человеческий.
+# machine draft
+obj-item-organ-brain-primate--desc = Этот комок мяса мал, но у него увеличенные затылочные доли, чтобы высматривать бананы.
+# machine draft
+obj-item-organ-brain-primitive--desc = У этого сочного куска мяса явно недоразвитая лобная доля.
+# machine draft
+obj-item-organ-brain-psyker--desc = Этот мозг синий, разделён на два полушария и пышет психической силой. Что за чудовище станет им пользоваться?
+# machine draft
+obj-item-organ-brain-shadow--desc = Когда-то это был мозг, пока его не перекроил порождение тени. Он необратимо приспособился к темноте.
+# machine draft
+obj-item-organ-brain-shadow-nightmare--desc = Мясистый нарост, выкопанный из черепа Кошмара.
+# machine draft
+obj-item-organ-cyberimp--desc = Новейший имплант, расширяющий возможности обычного человека.
+# machine draft
+obj-item-organ-cyberimp-arm--desc = Имплант, который вживляют в руку, чтобы её улучшить.
+# machine draft
+obj-item-organ-cyberimp-arm-strongarm--desc = Этот кибернетический имплант усиливает мышцы руки, вкладывая больше силы в каждое действие. Поставьте по одному в каждую руку, чтобы вскрывать двери голыми руками!
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-baton--desc = Незаконный боевой имплант, позволяющий бить из руки обезвреживающими разрядами.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-combat--desc = Мощный кибернетический имплант с боевыми модулями, встроенными в руку пользователя.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-esword--desc = Незаконный и крайне опасный кибернетический имплант, создающий смертоносный клинок из сконцентрированной энергии.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-flash--desc = Встроенный проектор в руке пользователя, служащий мощной светошумовой вспышкой.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-gun-laser--desc = Вариант импланта наручной пушки, стреляющий смертоносными лазерами. Пушка выдвигается из руки и прячется внутрь, когда не нужна.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-gun-taser--desc = Вариант импланта наручной пушки, стреляющий электродами и зарядами дизейблера. Пушка выдвигается из руки и прячется внутрь, когда не нужна.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-medibeam--desc = Кибернетический имплант, позволяющий испускать из руки целебный луч.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-paperwork--desc = Вожделенный имплант глав персонала и прочего высшего командования Nanotrasen: всё нужное для бумажной работы всегда под рукой
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-shard--desc = Жуткий металлический осколок, окружённый тёмными энергиями... поедания супа. Вам, наверное, не кажется, что вы должны были это найти.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-shard-katana--desc = Жуткий металлический осколок, окружённый тёмными энергиями.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-shard-scythe--desc = Этот осколок, похоже, напрямую связан с какой-то зловещей сущностью. Возможно, с вашим богом! А если держать его слишком долго, начинается ужасная сыпь.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-surgery--desc = Набор хирургических инструментов за потайной панелью на руке пользователя.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-surgery-cruel--desc = Переделанный набор хирургических инструментов за потайной панелью на руке. Инструменты кажутся извращёнными и жестокими: они созданы причинять максимум боли, работая с невероятной точностью.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-surgery-emagged--desc = Набор хирургических инструментов за потайной панелью на руке пользователя. С этим, похоже, кто-то поковырялся.
+# machine draft
+obj-item-organ-cyberimp-arm-toolkit-toolset--desc = Урезанная версия набора инструментов инженерного киборга для установки в руку. Содержит улучшенные версии всех инструментов.
+# machine draft
+obj-item-organ-cyberimp-bci--desc = Имплант в голову пользователя, позволяющий управлять микросхемами силой мозга.
+# machine draft
+obj-item-organ-cyberimp-brain--desc = Инжекторы дополнительных подпрограмм для мозга.
+# machine draft
+obj-item-organ-cyberimp-brain-anti_drop--desc = Этот мозговой имплант позволяет принудительно сжимать мышцы кисти, чтобы не ронять предметы. Дёрните ухом для переключения.
+# machine draft
+obj-item-organ-cyberimp-brain-anti_stun--desc = Этот имплант автоматически возвращает вам контроль над центральной нервной системой, сокращая время оглушения.
+# machine draft
+obj-item-organ-cyberimp-brain-connector--desc = Этот киберимплант добавляет порт на затылке, через который можно свободно извлекать и вставлять скиллчипы.
+# machine draft
+obj-item-organ-cyberimp-brain-surgical_processor--desc = Мозговой имплант, позволяющий проводить продвинутые операции где угодно и когда угодно.
+# machine draft
+obj-item-organ-cyberimp-chest--desc = Импланты для органов вашего туловища.
+# machine draft
+obj-item-organ-cyberimp-chest-nutriment--desc = Этот имплант синтезирует и впрыскивает в кровь немного питательных веществ, когда вы умираете с голоду.
+# machine draft
+obj-item-organ-cyberimp-chest-nutriment-black_market--desc = Этот имплант синтезирует и впрыскивает в кровь много питательных веществ когда ни попадя.
+# machine draft
+obj-item-organ-cyberimp-chest-nutriment-plus--desc = Этот имплант синтезирует и впрыскивает в кровь немного питательных веществ, когда вы голодны.
+# machine draft
+obj-item-organ-cyberimp-chest-reviver--desc = Этот имплант попытается привести вас в чувство и подлечить, если вы потеряете сознание. Для слабых сердцем!
+# machine draft
+obj-item-organ-cyberimp-chest-spine--desc = Этот гравитронный спинальный интерфейс улучшает атлетику пользователя и даёт ему большую физическую силу. Есть гнездо для улучшения ядром гравитационной аномалии.
+# machine draft
+obj-item-organ-cyberimp-chest-spine-atlas--desc = Этот гравитронный спинальный интерфейс улучшает атлетику пользователя и даёт ему большую физическую силу. Этот улучшен ядром гравитационной аномалии и позволяет управлять личной гравитацией. Вы не только твёрдо стоите на ногах даже без гравитации, но и относительно легко носите более тяжёлые грузы.
+# machine draft
+obj-item-organ-cyberimp-chest-thrusters--desc = Набор вживляемых сопел. Использует газ из окружающей среды или внутренних баллонов для тяги в невесомости. В отличие от обычных реактивных ранцев, системы стабилизации у него нет.
+# machine draft
+obj-item-organ-cyberimp-eyes--desc = Импланты для ваших глаз.
+# machine draft
+obj-item-organ-cyberimp-eyes-hud--desc = Эти кибернетические глаза выводят ИЛС поверх всего, что вы видите. Наверное.
+# machine draft
+obj-item-organ-cyberimp-eyes-hud-diagnostic--desc = Эти кибернетические глазные импланты выводят диагностический ИЛС поверх всего, что вы видите.
+# machine draft
+obj-item-organ-cyberimp-eyes-hud-medical--desc = Эти кибернетические глазные импланты выводят медицинский ИЛС поверх всего, что вы видите.
+# machine draft
+obj-item-organ-cyberimp-eyes-hud-security--desc = Эти кибернетические глазные импланты выводят охранный ИЛС поверх всего, что вы видите.
+# machine draft
+obj-item-organ-cyberimp-eyes-hud-security-syndicate--desc = Охранный ИЛС-имплант марки Cybersun Industries. Эти незаконные кибернетические глазные импланты выводят охранный ИЛС поверх всего, что вы видите.
+# machine draft
+obj-item-organ-cyberimp-mouth-breathing_tube--desc = Этот простой имплант добавляет на спину разъём внутренних баллонов, позволяя дышать из них без маски и не давая вас задушить.
+# machine draft
+obj-item-organ-ears-babbelfish--desc = Обе половины вавилонской рыбки, раскрученные порознь. Легенды гласят, что вживление их раскрывает психический потенциал. Но ради этого вопля, пожалуй, не стоило.
+# machine draft
+obj-item-organ-ears-cat-cybernetic--desc = Простой кибернетический орган, имитирующий работу ушей.
+# machine draft
+obj-item-organ-ears-cat-cybernetic-upgraded--desc = Кибернетическое кошачье ухо, всё ещё менее прочное, чем человеческие уши.
+# machine draft
+obj-item-organ-ears-cat-cybernetic-volume--desc = Продвинутые кибернетические кошачьи уши, приглушающие громкие звуки, чтобы защитить хозяина.
+# machine draft
+obj-item-organ-ears-cat-cybernetic-whisper--desc = Позволяет легче слышать шёпот. Зато пользователь становится крайне уязвим к громким звукам.
+# machine draft
+obj-item-organ-ears-cat-cybernetic-xray--desc = Силой современной кошачьей инженерии позволяет слышать речь сквозь стены. Зато пользователь становится крайне уязвим к громким звукам.
+# machine draft
+obj-item-organ-ears-cybernetic--desc = Простой кибернетический орган, имитирующий работу ушей.
+# machine draft
+obj-item-organ-ears-cybernetic-upgraded--desc = Кибернетическое ухо, превосходящее органические уши.
+# machine draft
+obj-item-organ-ears-cybernetic-volume--desc = Продвинутые кибернетические уши, приглушающие громкие звуки, чтобы защитить хозяина.
+# machine draft
+obj-item-organ-ears-cybernetic-whisper--desc = Позволяет легче слышать шёпот. Зато пользователь становится особо уязвим к громким звукам.
+# machine draft
+obj-item-organ-ears-cybernetic-xray--desc = Силой современной инженерии позволяет слышать речь сквозь стены. Зато пользователь становится особо уязвим к громким звукам.
+# machine draft
+obj-item-organ-ears-ghost--desc = Чтобы лучше тебя слышать... хотя сквозь стены не слышит.
+# machine draft
+obj-item-organ-ears-penguin--desc = Источник счастливых лапок пингвина.
+# machine draft
+obj-item-organ-ears-pod--desc = Самый странный салат из всех, что вы видели.
+# machine draft
+obj-item-organ-ears-stoat--desc = ДНК горностая, привитая бывшей обычной паре ушей.
+# machine draft
+obj-item-organ-eyes-alien--desc = Оказывается, они у них всё-таки были!
+# machine draft
+obj-item-organ-eyes-dullahan--desc = Абстракция.
+# machine draft
+obj-item-organ-eyes-felinid--desc = Пара сильно отражающих свет глаз с щелевидными зрачками, как у кошки.
+# machine draft
+obj-item-organ-eyes-fly--desc = Кажется, эти глаза смотрят на вас в ответ, с какой стороны на них ни гляди.
+# machine draft
+obj-item-organ-eyes-ghost--desc = Хоть и без зрачков, видят они неплохо.
+# machine draft
+obj-item-organ-eyes-golem--desc = Големы каким-то образом измеряют внешнюю освещённость и чуют руду поблизости этой чувствительной минеральной решёткой.
+# machine draft
+obj-item-organ-eyes-jelly--desc = Эти глаза из мягкого желе. Только, в отличие от всех прочих глаз, их три.
+# machine draft
+obj-item-organ-eyes-lizard--desc = Пара глаз рептилии с тонкими вертикальными щелями вместо зрачков.
+# machine draft
+obj-item-organ-eyes-moth--desc = Эти глаза, похоже, чувствительнее к яркому свету, а в темноте видят не лучше.
+# machine draft
+obj-item-organ-eyes-night_vision-goliath--desc = ДНК голиафа, привитая бывшим обычным глазам.
+# machine draft
+obj-item-organ-eyes-night_vision-maintenance_adapted--desc = Эти красные глаза похожи на два мутных шарика. В темноте они особенно тревожно светятся.
+# machine draft
+obj-item-organ-eyes-night_vision-mushroom--desc = Снаружи глаза грибных людей выглядят вялыми и мёртвыми, а на деле очень развиты.
+# machine draft
+obj-item-organ-eyes-night_vision-rat--desc = ДНК крысы, привитая бывшей обычной паре глаз.
+# machine draft
+obj-item-organ-eyes-pod--desc = Самый странный салат из всех, что вы видели.
+# machine draft
+obj-item-organ-eyes-robotic--desc = Ваше зрение аугментировано.
+# machine draft
+obj-item-organ-eyes-robotic-basic--desc = Пара простых кибернетических глаз, возвращающих зрение, но с некоторой уязвимостью к свету.
+# machine draft
+obj-item-organ-eyes-robotic-flashlight--desc = Это два фонарика, скрученные проволокой. Зачем их вставлять кому-то в голову?
+# machine draft
+obj-item-organ-eyes-robotic-glow--desc = Особые светящиеся глаза для неженок, желающих быть особенными.
+# machine draft
+obj-item-organ-eyes-robotic-glow-moth--desc = Особые светящиеся глаза, чтобы слиться воедино с лампой. Как и настоящие глаза моли, очень чувствительны к яркому свету.
+# machine draft
+obj-item-organ-eyes-robotic-moth--desc = Ваше зрение аугментировано. Как и настоящие глаза моли, очень чувствительны к яркому свету.
+# machine draft
+obj-item-organ-eyes-robotic-shield--desc = Эти реактивные микрощиты защитят вас от сварки и вспышек, не закрывая обзор.
+# machine draft
+obj-item-organ-eyes-robotic-tacvisor--desc = Неудачная попытка встроить систему «свой-чужой» прямо в префронтальную кору солдат: сложный массив датчиков оказался непрактичным, так как лишняя нагрузка мешала узнавать людей по внешности и голосу. Экран нужен лишь для устрашения.
+# machine draft
+obj-item-organ-eyes-robotic-thermals--desc = Эти кибернетические глазные импланты дают тепловое зрение. Вертикальный зрачок прилагается.
+# machine draft
+obj-item-organ-eyes-robotic-xray--desc = Эти кибернетические глаза дают рентгеновское зрение. Моргать бесполезно.
+# machine draft
+obj-item-organ-eyes-robotic-xray-moth--desc = Эти кибернетические подобия глаз моли дают рентгеновское зрение. Моргать бесполезно. Как и настоящие глаза моли, очень чувствительны к яркому свету.
+# machine draft
+obj-item-organ-eyes-shadow--desc = Даже без теневого хозяина взгляд на эти глаза вселяет ужас.
+# machine draft
+obj-item-organ-eyes-snail--desc = У этих глаз, похоже, большой радиус обзора, но с очками они могут быть неудобны.
+# machine draft
+obj-item-organ-eyes-stoat--desc = ДНК горностая, привитая бывшей обычной паре глаз.
+# machine draft
+obj-item-organ-eyes-zombie--desc = Как ни странно, эти полусгнившие глаза видят лучше глаз живого человека.
+# machine draft
+obj-item-organ-fangs--desc = Большие острые клыки. Чтобы кусать.
+# machine draft
+obj-item-organ-fangs-carp--desc = ДНК карпа, привитая бывшим обычным зубам.
+# machine draft
+obj-item-organ-fangs-cat-cybernetic--desc = Набор клыков из пластитана. Чрезвычайно смертоносны. Эти, похоже, подойдут фелиниду. От них можно слегка... одичать.
+# machine draft
+obj-item-organ-fangs-cybernetic--desc = Набор клыков из пластитана. Чрезвычайно смертоносны.
+# machine draft
+obj-item-organ-fangs-stoat--desc = ДНК горностая, привитая бывшим обычным зубам.
+# machine draft
+obj-item-organ-fangs-vampire--desc = Единственное, с чем прилично говорить: «Я высосу тебя досуха!»
+# machine draft
+obj-item-organ-fly--desc = Вы понятия не имеете, что это за чертовщина и как она вообще поддерживает в ком-то жизнь.
+# machine draft
+obj-item-organ-frills--desc = Похожие на уши наружные органы, часто встречающиеся у водных рептилий.
+# machine draft
+obj-item-organ-heart-carp--desc = ДНК карпа, привитая бывшему обычному сердцу.
+# machine draft
+obj-item-organ-heart-cursed--desc = Сердце, которое после вживления заставит вас качать кровь вручную.
+# machine draft
+obj-item-organ-heart-cybernetic--desc = Простое электронное устройство, имитирующее функции органического человеческого сердца.
+# machine draft
+obj-item-organ-heart-cybernetic-anomalock--desc = Передовое киберсердце, созданное для отрядов смерти Nanotrasen, а позже рассекреченное для обычных исследований. Вольтовая технология позволяет сердцу держать тело на ногах в отчаянных обстоятельствах, а аномальная энергия потока перенаправляется, полностью защищая пользователя от ударов током, а сердце — от электромагнитных импульсов. Для питания нужно очищенное ядро потока.
+# machine draft
+obj-item-organ-heart-cybernetic-surplus--desc = Хрупкая пародия на человеческое сердце, больше похожая на водяной насос, чем на сердце. От ЭМИ никак не защищено.
+# machine draft
+obj-item-organ-heart-cybernetic-tier2--desc = Электронное устройство, имитирующее функции органического человеческого сердца. При рваных ранах и кровотечениях сердце быстро начинает само воспроизводить искусственную кровь. Однако из-за несовершенства процесса в крови могут накапливаться токсины.
+# machine draft
+obj-item-organ-heart-cybernetic-tier3--desc = Электронное устройство, имитирующее функции органического человеческого сердца. При физической травме сердце ненадолго включает временные страховки, поддерживающие состояние и подвижность пациента. Кроме того, оно безопасно воспроизводит кровь без риска накопления токсинов.
+# machine draft
+obj-item-organ-heart-demon--desc = Оно всё ещё яростно бьётся, источая ауру чистой ненависти.
+# machine draft
+obj-item-organ-heart-ethereal--desc = Кристаллический орган, служащий этереалам вместо сердца. Может оживить своего хозяина.
+# machine draft
+obj-item-organ-heart-evolved--desc = Оно бьётся всё так же крепко.
+# machine draft
+obj-item-organ-heart-evolved-sacred--desc = Твоя гнусная магия бессильна против силы ЛЮБВИ!!!
+# machine draft
+obj-item-organ-heart-evolved-sacred-dreamer--desc = Изгони тени!
+# machine draft
+obj-item-organ-heart-fly--desc = Вы понятия не имеете, что это за чертовщина и как она вообще поддерживает в ком-то жизнь.
+# machine draft
+obj-item-organ-heart-freedom--desc = Это сердце бьётся со страстью подарить... чему-нибудь свободу.
+# machine draft
+obj-item-organ-heart-gland--desc = Вызывающий тошноту комок извивающейся плоти и металла.
+# machine draft
+obj-item-organ-heart-goliath--desc = ДНК голиафа, привитая бывшему обычному сердцу.
+# machine draft
+obj-item-organ-heart-gondola--desc = ДНК гондолы, привитая бывшему обычному сердцу.
+# machine draft
+obj-item-organ-heart-nightmare--desc = Инопланетный орган, извивающийся и корчащийся на свету.
+# machine draft
+obj-item-organ-heart-pod--desc = Этот растительный орган — электростанция стручкового человека.
+# machine draft
+obj-item-organ-heart-rat--desc = ДНК крысы, привитая бывшему обычному сердцу.
+# machine draft
+obj-item-organ-heart-roach--desc = ДНК таракана, привитая бывшему обычному сердцу.
+# machine draft
+obj-item-organ-heart-stoat--desc = ДНК горностая, привитая бывшему обычному сердцу.
+# machine draft
+obj-item-organ-heart-vampire--desc = Какой-то тип пырнул брата 6000 лет назад, и вот теперь у вас есть это.
+# machine draft
+obj-item-organ-horns--desc = Зачем ящерам вообще рога? Ну, у этого их явно нет.
+# machine draft
+obj-item-organ-legion_tumour--desc = Комок пульсирующей плоти и тёмных щупалец, способный восстанавливать плоть ужасной ценой.
+# machine draft
+obj-item-organ-liver-alien--desc = Печень, принадлежавшая инопланетному убийце; кто знает, чем он питался.
+# machine draft
+obj-item-organ-liver-bloody--desc = Очень губчатая печень, лишь чуть лучше обычной, зато быстрее восполняющая кровь.
+# machine draft
+obj-item-organ-liver-bone--desc = Вы понятия не имеете, что делает этот странный клубок костей.
+# machine draft
+obj-item-organ-liver-bone-plasmaman--desc = Крупный кристалл, каким-то образом способный усваивать химикаты; встречается у плазмаменов.
+# machine draft
+obj-item-organ-liver-cybernetic--desc = Очень простое устройство, имитирующее функции человеческой печени. С токсинами справляется чуть хуже органической.
+# machine draft
+obj-item-organ-liver-cybernetic-surplus--desc = Очень дешёвая протезная печень массового производства для малофункциональных алкоголиков... Больше похожа на водяной фильтр, чем на печень. Очень хрупкая, ужасно фильтрует токсины и крайне слаба к алкоголю. От ЭМИ никак не защищает.
+# machine draft
+obj-item-organ-liver-cybernetic-tier2--desc = Электронное устройство, имитирующее функции человеческой печени. С токсинами справляется чуть лучше органической.
+# machine draft
+obj-item-organ-liver-cybernetic-tier3--desc = Улучшенная кибернетическая печень, призванная ещё сильнее превзойти органическую. Стойка к алкогольному отравлению и отлично фильтрует токсины.
+# machine draft
+obj-item-organ-liver-distillery--desc = Идеальная печень: при любой возможности перегоняет безалкогольные реагенты в спирт.
+# machine draft
+obj-item-organ-liver-evolved--desc = Более крепкая печень, лучше во всём.
+# machine draft
+obj-item-organ-liver-fish--desc = ДНК рыбы, привитая желудку, который теперь использует тетродотоксин как материал для регенерации. Алкоголь он тоже перерабатывает неплохо.
+# machine draft
+obj-item-organ-liver-fly--desc = Вы понятия не имеете, что это за чертовщина и как она вообще поддерживает в ком-то жизнь.
+# machine draft
+obj-item-organ-liver-ghost--desc = Перерабатывает последний алкоголь, выпитый при жизни.
+# machine draft
+obj-item-organ-liver-golem--desc = Пористый камень, способный впитывать химикаты.
+# machine draft
+obj-item-organ-liver-gondola--desc = ДНК гондолы, привитая бывшей обычной печени.
+# machine draft
+obj-item-organ-liver-lizard--desc = Печень, когда-то мутировавшая так, что квазихищные протоящеры смогли усваивать питательные вещества растений ксенофлоры Тизиры. Исследователи считают, что именно это в итоге позволило ящерам процветать как виду.
+# machine draft
+obj-item-organ-liver-pod--desc = Небольшой растительный орган стручковых людей, фильтрующий токсины и помогающий фотосинтезу.
+# machine draft
+obj-item-organ-liver-roach--desc = ДНК таракана, привитая бывшей обычной печени.
+# machine draft
+obj-item-organ-liver-snail--desc = Склизкая печень, без конца выделяющая впечатляющие объёмы смазки. Обычно готовится с оливковым маслом и кинзой и по традиции подаётся под белым флагом.
+# machine draft
+obj-item-organ-lungs-carp--desc = ДНК карпа, привитая бывшим обычным лёгким.
+# machine draft
+obj-item-organ-lungs-cybernetic--desc = Простая кибернетическая версия лёгких обычных гуманоидов.
+# machine draft
+obj-item-organ-lungs-cybernetic-surplus--desc = Два хрупких надувных воздушных мешка, едва имитирующие работу человеческих лёгких. От ЭМИ никак не защищают.
+# machine draft
+obj-item-organ-lungs-cybernetic-tier2--desc = Кибернетическая версия лёгких обычных гуманоидов. Вдыхает больше кислорода, чем органические, и требует чуть меньшего давления.
+# machine draft
+obj-item-organ-lungs-cybernetic-tier3--desc = Улучшенная версия стандартных кибернетических лёгких. Умеет отфильтровывать небольшие концентрации плазмы и углекислого газа.
+# machine draft
+obj-item-organ-lungs-ethereal--desc = Эти экзотические лёгкие на вид хрустящее большинства.
+# machine draft
+obj-item-organ-lungs-ethereal-ethereal_smoker--desc = Пара экзотических лёгких, бледных и хворых на вид, — следствие долгого курения.
+# machine draft
+obj-item-organ-lungs-evolved--desc = Пара лёгких с органической системой фильтрации и более сильной мускулатурой.
+# machine draft
+obj-item-organ-lungs-fish--desc = ДНК рыбы, привитая бывшей обычной паре лёгких: теперь космонавтам нужно дышать водяным паром или держаться в воде.
+# machine draft
+obj-item-organ-lungs-fish-amphibious--desc = ДНК земноводного или полуводного существа, привитая паре лёгких. Дышите под водой и не тоните на суше.
+# machine draft
+obj-item-organ-lungs-fly--desc = Вы понятия не имеете, что это за чертовщина и как она вообще поддерживает в ком-то жизнь.
+# machine draft
+obj-item-organ-lungs-ghost--desc = Никто не знает, чем это вообще должно дышать.
+# machine draft
+obj-item-organ-lungs-lavaland--desc = Некрополь изменил эти лёгкие, чтобы они дышали воздухом Индесифериса — залитой лавой луны.
+# machine draft
+obj-item-organ-lungs-lavaland-goliath--desc = ДНК голиафа, привитая бывшим обычным лёгким.
+# machine draft
+obj-item-organ-lungs-plasmaman--desc = Губчатая масса в форме рёбер, отфильтровывающая плазму из воздуха.
+# machine draft
+obj-item-organ-lungs-plasmaman-plasmaman_smoker--desc = Плазменный фильтр, потерявший цвет от долгого курения.
+# machine draft
+obj-item-organ-lungs-pod--desc = Крупная органелла для хранения кислорода и других важных газов.
+# machine draft
+obj-item-organ-lungs-slime--desc = Крупная органелла для хранения кислорода и других важных газов.
+# machine draft
+obj-item-organ-monster_core-brimdust_sac--desc = Странный орган бримдемона. Можно вытряхнуть его и осыпать себя взрывчатым порошком.
+# machine draft
+obj-item-organ-monster_core-regenerative_core--desc = Всё, что осталось от повелителя улья. Помогает держать тело на ходу, но быстро разлагается в ничто.
+# machine draft
+obj-item-organ-monster_core-regenerative_core-legion--desc = Странный камень, потрескивающий энергией. Может полностью исцелить, но быстро разлагается в ничто.
+# machine draft
+obj-item-organ-monster_core-rush_gland--desc = Раздутый надпочечник омароида. Сожмите его, чтобы получить прилив энергии по требованию.
+# machine draft
+obj-item-organ-mushroom_cap--desc = Вкуснятина, без шляпки.
+# machine draft
+obj-item-organ-pod_hair--desc = Основа для всяких салатов.
+# machine draft
+obj-item-organ-snout--desc = Приглядитесь к этому рыльцу!
+# machine draft
+obj-item-organ-spines--desc = Не настоящий позвоночник, разумеется.
+# machine draft
+obj-item-organ-stomach-bone--desc = Вы понятия не имеете, что делает этот странный клубок костей.
+# machine draft
+obj-item-organ-stomach-bone-plasmaman--desc = Странный кристалл, усваивающий незримую энергию, которой питаются плазмамены.
+# machine draft
+obj-item-organ-stomach-cybernetic--desc = Простое устройство, имитирующее функции человеческого желудка
+# machine draft
+obj-item-organ-stomach-cybernetic-surplus--desc = Механический пластиковый овал, использующий серную кислоту вместо желудочной. Очень хрупкий, с мучительно медленным метаболизмом. От ЭМИ никак не защищает.
+# machine draft
+obj-item-organ-stomach-cybernetic-tier2--desc = Электронное устройство, имитирующее функции человеческого желудка. Чуть лучше справляется с отвратительной едой.
+# machine draft
+obj-item-organ-stomach-cybernetic-tier3--desc = Улучшенный кибернетический желудок, призванный ещё сильнее превзойти органический. Отлично справляется с отвратительной едой.
+# machine draft
+obj-item-organ-stomach-evolved--desc = Высасывает питательные вещества из еды ещё усерднее!
+# machine draft
+obj-item-organ-stomach-fish--desc = ДНК рыбы, привитая желудку, теперь пропитанному слабым запахом соли и слегка подгнившей рыбы.
+# machine draft
+obj-item-organ-stomach-fly--desc = Вы понятия не имеете, что это за чертовщина и как она вообще поддерживает в ком-то жизнь.
+# machine draft
+obj-item-organ-stomach-ghost--desc = Призраки, знаете ли, едят немало. И не только вашу жизнь, клянусь!
+# machine draft
+obj-item-organ-stomach-golem--desc = Каменный орган, перемалывающий и извлекающий питание из минералов.
+# machine draft
+obj-item-organ-stomach-moth--desc = Желудок насекомого, с самого начала приспособленный переваривать волокна ткани. По оценкам, юный человек-моль съедает тканей в 30 раз больше веса своего тела, прежде чем желудок начнёт вырабатывать ферменты и для прочей пищи.
+# machine draft
+obj-item-organ-stomach-pod--desc = Зелёный растительный орган, работающий почти как человеческий желудок.
+# machine draft
+obj-item-organ-stomach-rat--desc = ДНК крысы, привитая бывшему обычному желудку.
+# machine draft
+obj-item-organ-stomach-roach--desc = ДНК таракана, привитая бывшему обычному желудку.
+# machine draft
+obj-item-organ-tail--desc = Отрубленный хвост. От кого вы его отрезали?
+# machine draft
+obj-item-organ-tail-fish--desc = Отрубленный хвост какого-то морского существа... или космонавта с рыбьей ДНК. Гладкий, чуть влажный и уж точно не трепыхается.
+# machine draft
+obj-item-organ-tail-fish-cerulean--desc = Огромный чешуйчатый рыбий хвост, явно отрубленный у кого-то куда крупнее обычного космического карпа.
+# machine draft
+obj-item-organ-tail-fish-cerulean-abyss--desc = Огромный чешуйчатый рыбий хвост, полупрозрачный, с видимым скелетом внутри.
+# machine draft
+obj-item-organ-tail-fish-cerulean-skeletal--desc = Огромный скелет рыбьего хвоста.
+# machine draft
+obj-item-organ-tail-lizard--desc = Отрубленный хвост ящера. Где-то, несомненно, какой-нибудь ненавистник ящеров очень доволен собой.
+# machine draft
+obj-item-organ-tail-lizard-fake--desc = Изготовленный отрубленный хвост ящера. Этот из синтеплоти. Для ящериного вина, наверное, не годится.
+# machine draft
+obj-item-organ-tail-xeno--desc = Длинный гибкий хвост, слегка напоминающий позвоночник; прежнему хозяину служил и оружием, и балансиром.
+# machine draft
+obj-item-organ-tail-xeno_queen--desc = Огромный зазубренный хвост, смертоносный у прежней хозяйки, но, пожалуй, слишком тяжёлый для человеческого позвоночника.
+# machine draft
+obj-item-organ-tongue-abductor--desc = Загадочная структура, позволяющая мгновенно общаться между пользователями. Впечатляет, пока не захочется поесть.
+# machine draft
+obj-item-organ-tongue-alien--desc = По словам ведущих ксенобиологов, эволюционная польза второго рта во рту в том, «что это выглядит круто».
+# machine draft
+obj-item-organ-tongue-bone--desc = Похоже, скелеты меняют издаваемые звуки колебаниями зубов, отсюда их характерное постукивание.
+# machine draft
+obj-item-organ-tongue-bone-plasmaman--desc = Как и ожившие скелеты, плазмамены говорят, вибрируя зубами.
+# machine draft
+obj-item-organ-tongue-carp--desc = ДНК карпа, привитая бывшему обычному языку.
+# machine draft
+obj-item-organ-tongue-cat--desc = Мясистая мышца, в основном для мяуканья. Или укусов.
+# machine draft
+obj-item-organ-tongue-ethereal--desc = Сложный орган этереалов, синтезирующий речь электрическими разрядами.
+# machine draft
+obj-item-organ-tongue-fish--desc = Что любопытно, рыбий язык не так уж отличается от гуманоидного.
+# machine draft
+obj-item-organ-tongue-fish-inky--desc = Чёрный язык, соединённый с двумя раздутыми чёрными мешочками под нёбом.
+# machine draft
+obj-item-organ-tongue-fly--desc = Жуткая на вид мясная трубка, которая, по-видимому, умеет всасывать жидкости.
+# machine draft
+obj-item-organ-tongue-ghost--desc = Жутко даже подумать, что кто-то разговаривает через это.
+# machine draft
+obj-item-organ-tongue-golem--desc = Эта силикатная пластинка не кажется особо подвижной, но големы издают ею звуки.
+# machine draft
+obj-item-organ-tongue-gondola--desc = ДНК гондолы, привитая бывшему обычному языку.
+# machine draft
+obj-item-organ-tongue-jelly--desc = А... Не такого звука я от него ожидал. Похоже на космическую осеннюю птицу.
+# machine draft
+obj-item-organ-tongue-lizard--desc = Тонкая длинная мышца, обычная для рас рептилий; по совместительству, похоже, служит носом.
+# machine draft
+obj-item-organ-tongue-lizard-silver--desc = Генетическая ветвь великосветских Серебряных Чешуй, дающая им способность серебрить. Для них это всё, и предателям общества язык отнимают силой. Что странно, сам он просто синий.
+# machine draft
+obj-item-organ-tongue-monkey--desc = Для яростного верещания. И поедания бананов.
+# machine draft
+obj-item-organ-tongue-moth--desc = У моли нет языка. Кто-нибудь, дозвонитесь богу и передайте ему, что я недоволен.
+# machine draft
+obj-item-organ-tongue-mush--desc = Этим делают «пуф». Понятно?
+# machine draft
+obj-item-organ-tongue-pod--desc = Растительный орган для речи и еды.
+# machine draft
+obj-item-organ-tongue-rat--desc = ДНК крысы, привитая бывшему обычному языку.
+# machine draft
+obj-item-organ-tongue-robot--desc = Синтезатор голоса, способный соединяться с органическими формами жизни.
+# machine draft
+obj-item-organ-tongue-snail--desc = Хитиновая лента с мелкими зубцами; побочный эффект: все улитки говорят НННЕЕЕВВВЕЕЕРРРОООЯЯЯТТТНННОООО МММЕЕЕДДДЛЛЛЕЕЕНННННННОООО.
+# machine draft
+obj-item-organ-tongue-stoat--desc = ДНК горностая, привитая бывшему обычному языку.
+# machine draft
+obj-item-organ-tongue-zombie--desc = Учитывая гниль и то, что он просто тут лежит, вы сомневаетесь, что язык когда-либо выглядел менее соблазнительно.
+# machine draft
+obj-item-organ-vocal_cords-adamantine--desc = Когда адамантин резонирует, начинают резонировать и все кусочки адамантина поблизости. Големы с такими образованиями передают ими сообщения соседним големам.
+# machine draft
+obj-item-organ-vocal_cords-colossus--desc = Они несут голос древнего бога.
+# machine draft
+obj-item-organ-wings--desc = Расправьте крылья и ЛЕТИИИИИИИТЕ!
+# machine draft
+obj-item-organ-wings-angel--desc = Замашки праведника в комплект не входят.
+# machine draft
+obj-item-organ-wings-dragon--desc = Эй, ЭЙ, это НЕ крылья ящера. Крылья дракона. Могучие драконьи крылья.
+# machine draft
+obj-item-organ-wings-fly--desc = Лети, как муха.
+# machine draft
+obj-item-organ-wings-megamoth--desc = Только без кровожадности.
+# machine draft
+obj-item-organ-wings-moth--desc = Расправьте крылья и ПАРИИИИИИТЕ!
+# machine draft
+obj-item-organ-wings-mothra--desc = Летайте, как некогда летала могучая легендарная Мотра.
+# machine draft
+obj-item-organ-wings-robotic--desc = Крошечные парящие двигатели, или «микрокрылья», как их называют в отрасли, поднимают по несколько граммов. Соберите их побольше — и поднимете внушительно большие вещи.
+# machine draft
+obj-item-organ-wings-skeleton--desc = Работают на чистых каракулях из тетрадки эджи-подростка. Шутка. Но серьёзно, как они держат вас в воздухе?!
+# machine draft
+obj-item-organ-wings-slime--desc = Как что-то настолько хлюпкое вообще летает?
+# machine draft
+obj-item-organ-zombie_infection--desc = Чёрная паутина из гноя и потрохов.

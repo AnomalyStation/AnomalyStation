@@ -16,3 +16,5 @@ you-adjust-the-ejection-force-on = Вы настраиваете силу выб
 ejection-force-maximized = сила выброса максимальна
 # machine draft
 is-ripped-free-from-the-floor = { CAPITALIZE(CASE($a1, "nom")) } вырван из пола!
+# machine draft
+an-led-image-of-a-speeding-bullet = На боку выхода горит светодиодное изображение летящей пули.

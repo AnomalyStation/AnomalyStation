@@ -26,3 +26,11 @@ disliked-bait = Нелюбимая наживка
 behavior = Поведение
 # machine draft
 illustration = Иллюстрация
+# machine draft
+fish-index = Каталог рыб от { $a1 }
+# machine draft
+to = от { $a1 } до { $a2 }
+# machine draft
+cm = { $a1 } см
+# machine draft
+kiloclam = { $a1 } килоклам

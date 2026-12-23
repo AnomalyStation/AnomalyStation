@@ -16,3 +16,5 @@ you-start-picking-up = Вы начинаете поднимать { CASE($a1, "a
 looks-like-this-used-to-be-some = {"\u000A"}Похоже, когда-то это был { $a1 }.
 # machine draft
 is-disintegrated-by = { CAPITALIZE(CASE($a1, "nom")) } дезинтегрируется { CASE($a2, "ins") }!
+# machine draft
+use-in-hand-to-place-a-alt = Используйте в руке, чтобы установить { $a1 }.{"\u000A"}Alt+клик — выбор цвета. Текущий цвет: { $a2 }.

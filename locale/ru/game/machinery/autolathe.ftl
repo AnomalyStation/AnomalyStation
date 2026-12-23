@@ -58,3 +58,5 @@ uploading-design = загрузка проекта...
 interrupted = прервано!
 # machine draft
 the-following-design-couldnt-be-imported = Следующие чертежи не удалось импортировать: { $a1 } { $a2 }
+# machine draft
+this-fabricator-does-not-have-the-necess = У этого фабрикатора нет ключей, необходимых для расшифровки этого чертежа.

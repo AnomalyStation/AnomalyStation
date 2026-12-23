@@ -32,3 +32,11 @@ you-flip-the-switch-on-the-underside = Вы переключаете тумбл�
 oh-god-code-eight-code-eight-its = О, Боже! Код Восемь! КОД ВОСЕМЬ! СЕЙЧАС ВЗОРВ-
 # BandaStation: code/game/objects/items/granters/martial_arts/cqc.dm
 explodes = { CAPITALIZE(CASE($a1, "nom")) } взрывается!
+# machine draft
+the-orion-trail-realism-edition = Орион Трейл: реалистичное издание
+# machine draft
+learn-how-our-ancestors-got-to-orion = Узнайте, как наши предки добирались до Ориона, и постарайтесь не погибнуть по пути!
+# machine draft
+this-is-ship-id-to-orion-port = Говорит корабль № { $a1 }, вызываем диспетчерскую порта Орион. Заходим на посадку, приём.
+# machine draft
+uh-port-having-some-issues-with-our = Э-э, порт? У нас тут проблемы с реактором, не могли бы взглянуть? Приём.

@@ -68,3 +68,7 @@ linked-silicon = синтетик привязан
 rack-connection-lost-recalculating-direc = Соединение со стойкой потеряно. Пересчёт директив...
 # machine draft
 this-is-your-module-rack = Это <b>ваша</b> стойка модулей.
+# machine draft
+if-you-got-a-bit-closer-you = Подойдя чуть ближе, вы, вероятно, сможете ({ $a1 }) увидеть, какие модули установлены.
+# machine draft
+slot = Слот { $a1 }

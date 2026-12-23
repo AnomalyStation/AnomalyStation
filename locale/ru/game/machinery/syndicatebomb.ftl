@@ -87,3 +87,5 @@ none-output-will-be-random = Нет, результат будет случай�
 set-to = установлено на { CASE($a1, "acc") }
 # machine draft
 found-triggered = Найдено: { $a1 }, сработало: { $a2 }.
+# machine draft
+alert-bomb-has-detonated-your-score-is = Внимание: бомба взорвалась. Ваш счёт теперь { $a1 } из { $a2 }. Сброс проводов...

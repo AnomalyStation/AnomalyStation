@@ -44,3 +44,5 @@ you-frame = Вы обрамляете { CASE($a1, "acc") }.
 you-need-a-reachable-wall-to-the = Вам нужна доступная стена { CASE($a1, "pre") } от этой, чтобы установить этот каркас!
 # machine draft
 theres-already-an-item-on-the-wall = На стене с { $a1 } стороны от этого уже есть предмет!
+# machine draft
+alt-click-to-change-select-a-new = <b>Alt-клик</b>, чтобы выбрать новый вид рамы этой картины.

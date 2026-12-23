@@ -52,3 +52,5 @@ you-begin-applying-the-contact-lenses-to = Вы начинаете надева�
 the-contacts-seamlessly-merge-with-your = Линзы бесшовно сливаются с вашей радужкой.
 # machine draft
 disintegrates-into-nothing = { CAPITALIZE(CASE($a1, "nom")) } распадается в ничто.
+# machine draft
+is-stabbing-into-eyes-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } втыкает { CASE($a2, "acc") } себе в глаза! Похоже на попытку самоубийства!

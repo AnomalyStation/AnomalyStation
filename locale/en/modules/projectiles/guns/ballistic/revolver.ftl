@@ -27,3 +27,6 @@ is-punished-for-trying-to-cheat-the = { $a1 } is punished for trying to cheat th
 youve-lost-the-gamble-not-only-is = You've lost the gamble! Not only is your soul forfeit, but it is whisked away for attempting to cheat death!
 somehow-manages-to-shoot-self-in-the = { $a1 } somehow manages to shoot { $a2 }self in the face!
 you-somehow-shoot-yourself-in-the-face = You somehow shoot yourself in the face! How the hell?!
+of-those-are-live-rounds = { $a1 } of those are live rounds.
+it-can-be-spun-with = It can be spun with { $a1 }.
+you-can-change-length-of-your-pause = You can change length of your pause before pulling the trigger with { $a1 }.

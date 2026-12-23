@@ -23,3 +23,5 @@ you-feel-like-you-could-walk-straight = Вы чувствуете, что теп
 turns-the-into = { CAPITALIZE(CASE($a1, "nom")) } превращает { CASE($a2, "acc") } в { CASE($a3, "acc") }!
 # machine draft
 points-at = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } на { CASE($a3, "acc") }!
+# machine draft
+you-just-recently-called-out-for-aid = Вы совсем недавно взывали о помощи. Не стоит раздражать духов!

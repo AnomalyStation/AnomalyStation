@@ -53,3 +53,7 @@ golems-can-see-dimly-in-the-dark = Големы слабо видят в тем�
 anima = Анима
 # machine draft
 maintaining-the-force-animating-stone-is = Поддержание силы, оживляющей камень, изнурительно. Литоиды должны часто есть, чтобы не вернуться в неживые статуи, и получают питание только от минералов.
+# machine draft
+golems-are-lithoid-creatures-who-eat-roc = Големы - каменные существа, которые едят камни и минералы, чтобы выживать и приспосабливаться.
+# machine draft
+consuming-minerals-can-grant-lithoids-te = Поглощая минералы, литоиды могут получать временные преимущества в зависимости от съеденного.

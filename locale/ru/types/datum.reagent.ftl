@@ -2552,3 +2552,14 @@ datum-reagent-zauker = Заукер
     .ins = Заукером
     .pre = Заукере
     .gender = male
+# machine draft
+datum-reagent-rdx = гексоген
+    .gen = гексогена
+    .dat = гексогену
+    .acc = гексоген
+    .ins = гексогеном
+    .pre = гексогене
+    .gender = male
+# machine draft
+datum-reagent-tatp = ТАТП
+    .gender = male

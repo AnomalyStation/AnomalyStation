@@ -24,3 +24,5 @@ mute-alerts = Отключить оповещения
 download = Скачать
 # machine draft
 upload = Загрузить
+# machine draft
+delete = Удалить

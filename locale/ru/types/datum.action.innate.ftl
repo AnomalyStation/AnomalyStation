@@ -1206,3 +1206,125 @@ datum-action-innate-vest_mode_swap = сменить режим жилета
     .ins = сменить режим жилета
     .pre = сменить режим жилета
     .gender = neuter
+# machine draft
+datum-action-innate-ai-ranged-power_apc--desc = Дистанционно запитать APC.
+# machine draft
+datum-action-innate-blade_counter--desc = Предугадать атаку врага и ответить ударом клинка из ножен.
+# machine draft
+datum-action-innate-blade_counter-gunpowered--desc = Предугадать атаку врага и попытаться ответить ударом, сильно рискуя собой. Из-за угла выстрела оружие нужно держать у бедра.
+# machine draft
+datum-action-innate-blobpop--desc = Выпустить массу!
+# machine draft
+datum-action-innate-brain_undeployment--desc = Прекратить управление оболочкой и вернуться к обычной работе ядра.
+# machine draft
+datum-action-innate-check_gondola_contents--desc = Узнать, сколько предметов сейчас лежит в вашей капсуле.
+# machine draft
+datum-action-innate-choose_modules--desc = Выберите что-нибудь из множества коварных модулей себе в помощь.
+# machine draft
+datum-action-innate-core_return--desc = Покинуть APC и вернуться к обычной работе ядра.
+# machine draft
+datum-action-innate-cult-blood_magic--desc = Подготовить кровавую магию, вырезая руны на своей плоти. С <b>руной усиления</b> это проще.
+# machine draft
+datum-action-innate-cult-blood_spell--desc = Бойтесь Древней крови.
+# machine draft
+datum-action-innate-cult-blood_spell-construction--desc = Наделяет вашу руку силой осквернять некоторые металлические объекты.<br><u>Преобразует:</u><br>Пласталь в рунический металл<br>50 металла в оболочку конструкта<br>Живых киборгов в конструктов спустя некоторое время<br>Оболочки киборгов в оболочки конструктов<br>Очищенные камни душ (вместе с тенями внутри) в камни душ культистов<br>Шлюзы в хрупкие рунические шлюзы спустя некоторое время (намерение вредить)
+# machine draft
+datum-action-innate-cult-blood_spell-dagger--desc = Позволяет призвать ритуальный кинжал, если вы потеряли выданный вам.
+# machine draft
+datum-action-innate-cult-blood_spell-emp--desc = Испускает мощный электромагнитный импульс.
+# machine draft
+datum-action-innate-cult-blood_spell-equipment--desc = Наделяет вашу руку силой призывать боевое снаряжение на культиста, которого вы коснётесь: броню культа, боло культа и меч культа. Не рекомендуется применять, пока присутствие кровавого культа не раскрыто.
+# machine draft
+datum-action-innate-cult-blood_spell-horror--desc = Насылает галлюцинации на далёкую цель. Беззвучное и невидимое заклинание.
+# machine draft
+datum-action-innate-cult-blood_spell-manipulation--desc = Наделяет вашу руку силой поглощать кровь для высших обрядов или лечить культиста прикосновением. Используйте заклинание в руке, чтобы провести высшие обряды.
+# machine draft
+datum-action-innate-cult-blood_spell-shackles--desc = Наделяет вашу руку силой при прикосновении заковывать жертву в наручники и, в случае успеха, лишать её речи.
+# machine draft
+datum-action-innate-cult-blood_spell-stun--desc = Наделяет вашу руку силой при прикосновении оглушать жертву и лишать её речи. Слабеет по мере роста числа культистов.
+# machine draft
+datum-action-innate-cult-blood_spell-teleport--desc = Наделяет вашу руку силой при прикосновении телепортировать вас или другого культиста к руне телепортации.
+# machine draft
+datum-action-innate-cult-blood_spell-veiling--desc = Поочерёдно скрывает и раскрывает ближайшие сооружения и руны культа.
+# machine draft
+datum-action-innate-cult-comm--desc = Шёпот, который слышат все культисты.<br><b>Внимание:</b> стоящие рядом непосвящённые всё равно могут вас услышать.
+# machine draft
+datum-action-innate-cult-comm-spirit--desc = Передаёт из мира духов послание, которое слышат все культисты.
+# machine draft
+datum-action-innate-cult-create_rune--desc = Призывает руну.
+# machine draft
+datum-action-innate-cult-create_rune-revive--desc = Призывает туда, где вы стоите, руну воскрешения, словно она всегда там была...
+# machine draft
+datum-action-innate-cult-create_rune-tele--desc = Призывает туда, где вы стоите, руну телепортации, словно она всегда там была...
+# machine draft
+datum-action-innate-cult-create_rune-wall--desc = Призывает туда, где вы стоите, активную руну барьера, словно она всегда там была...
+# machine draft
+datum-action-innate-cult-ghostmark--desc = Отмечает то, вокруг чего вы кружите, чтобы весь культ мог это отслеживать.
+# machine draft
+datum-action-innate-cult-halberd--desc = Призвать кровавую алебарду обратно в руку!
+# machine draft
+datum-action-innate-cult-master-cultmark--desc = Отмечает цель для культа.
+# machine draft
+datum-action-innate-cult-master-finalreck--desc = Одноразовое заклинание, переносящее весь культ к местонахождению мастера.
+# machine draft
+datum-action-innate-cult-master-pass_role--desc = Передать роль мастера другому согласному культисту. Сделать это можно лишь однажды!
+# machine draft
+datum-action-innate-cult-master-pulse--desc = Захватить собрата по культу или сооружение культа и телепортировать в место поблизости.
+# machine draft
+datum-action-innate-dash--desc = Телепортироваться в выбранное место.
+# machine draft
+datum-action-innate-dash-cult--desc = Мечом вспороть хлипкую ткань этой реальности и телепортироваться к цели.
+# machine draft
+datum-action-innate-deliver_gondola_package--desc = Открыть капсулу и выпустить всё, что в ней лежит.
+# machine draft
+datum-action-innate-deploy_last_shell--desc = Переподключиться к последней использованной оболочке ИИ.
+# machine draft
+datum-action-innate-deploy_shell--desc = Дистанционно управлять специальной оболочкой киборга.
+# machine draft
+datum-action-innate-exit_hivemind--desc = Навсегда покинуть разум улья генокрадов. Позже вас всё ещё могут оживить.
+# machine draft
+datum-action-innate-imaginary_hide--desc = Скрыться от глаз своего хозяина.
+# machine draft
+datum-action-innate-imaginary_join--desc = Присоединиться к хозяину и следовать за ним из глубин его разума.
+# machine draft
+datum-action-innate-integrate_extract--desc = Съесть экстракт слайма, чтобы воспользоваться его свойствами.
+# machine draft
+datum-action-innate-link_minds--desc = Подключить чей-то разум к вашей слаймовой связи, позволяя ему телепатически общаться с другими подключёнными.
+# machine draft
+datum-action-innate-listen_prayers--desc = Позволяет подслушивать молитвы из окружающего мира.
+# machine draft
+datum-action-innate-locate_rift--desc = Узнать, где может находиться разлом.
+# machine draft
+datum-action-innate-mimic_lock--desc = Включить или выключить запрет открывать и закрывать вас.
+# machine draft
+datum-action-innate-mmi_comp_disconnect--desc = Прекратить управлять интегральной схемой.
+# machine draft
+datum-action-innate-origami--desc = Включает и выключает способность складывать и ловить прочные бумажные самолётики.
+# machine draft
+datum-action-innate-project_thought--desc = Отправить личное телепатическое сообщение тому, кого вы видите.
+# machine draft
+datum-action-innate-proto_emitter-firing--desc = Излучатель будет стрелять только по вашей команде и в указанную вами цель.
+# machine draft
+datum-action-innate-seek_master--desc = Вас с хозяином связывают узы душ, сообщающие вам, где он находится.
+# machine draft
+datum-action-innate-seek_master-heretic--desc = Используйте прямую связь с Мансусом, чтобы почувствовать, где ваш хозяин, по стрелке в правом верхнем углу HUD.
+# machine draft
+datum-action-innate-seek_prey--desc = Никому не укрыться от Нар'Си: активируйте, чтобы выследить выжившего, пытающегося бежать от алой жатвы!
+# machine draft
+datum-action-innate-sign_language--desc = Позволяет общаться на языке жестов.
+# machine draft
+datum-action-innate-slime-evolve--desc = Позволяет эволюционировать из детёныша во взрослого слайма.
+# machine draft
+datum-action-innate-slime-reproduce--desc = Вы разделитесь на четырёх слаймов.
+# machine draft
+datum-action-innate-stop_projection--desc = Прекратить астральную проекцию и вернуться в тело.
+# machine draft
+datum-action-innate-timeout--desc = Отправляет человека на несколько секунд в тайм-аут.
+# machine draft
+datum-action-innate-toggle_passthrough--desc = Включает и выключает способность проходить сквозь всё, включая ваше снаряжение и несовместимые органы и конечности.
+# machine draft
+datum-action-innate-undeployment--desc = Прекратить управление оболочкой и вернуться к обычной работе ядра.
+# machine draft
+datum-action-innate-use_extract--desc = Воздействовать на экстракт слайма энергетическим желе, чтобы активировать его.
+# machine draft
+datum-action-innate-use_extract-major--desc = Воздействовать на экстракт слайма плазменным желе, чтобы активировать его.

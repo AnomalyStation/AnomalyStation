@@ -57,3 +57,5 @@ has-been-sealed-and-is-ready-to = { CAPITALIZE(CASE($a1, "nom")) } запеча�
         [neuter] о
         [plural] ы
     } принимать газы.
+# machine draft
+a-holographic-sticker-on-it-says-that = Голографическая наклейка на нём гласит, что максимальное безопасное давление: { $a1 }.

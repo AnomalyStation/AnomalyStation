@@ -12,3 +12,5 @@ is-about-to-detonate-their-explosive-imp = { CAPITALIZE(CASE($a1, "nom")) } во
 tick-tick-tick = Тик-так-тик...
 # machine draft
 doubles-over-in-pain = { CAPITALIZE(CASE($a1, "nom")) } сгибается от боли!
+# machine draft
+are-you-sure-you-want-to-activate = Вы уверены, что хотите активировать { CASE($a1, "acc") }? Это приведёт к вашему взрыву!

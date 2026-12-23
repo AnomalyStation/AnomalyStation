@@ -20,3 +20,5 @@ max-temperature = Макс. температура
 generated-power = Вырабатываемая мощность
 # machine draft
 parts-not-connected-close-all-mantainenc = Части не подключены, закройте все панели техобслуживания/используйте мультитул на роторе и повторите попытку
+# machine draft
+rpm = { $a1 } об/мин

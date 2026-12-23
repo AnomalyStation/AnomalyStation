@@ -279,7 +279,7 @@ public partial class datum_component_reskinable_item : datum_component
     [SignalHandler]
     public virtual void add_tags(atom source = null, mob user = null, DmList tags = null)
     {
-        tags["reskinnable"] = I18n.T(Tx.this_item_is_able_to_be_reskinned);
+        tags[I18n.T(Tx.reskinnable)] = I18n.T(Tx.this_item_is_able_to_be_reskinned);
     }
 
     /// Called when alt clicked and the item has unique reskin options

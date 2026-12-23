@@ -20,3 +20,5 @@ something-happened-to = Что-то случилось с { CASE($a1, "ins") }..
 s-torso-bursts-open-as-a-primate = Торс { CASE($a1, "gen") } разрывается, и из него появляется примат!
 # machine draft
 as-you-open-its-contents-rapidly-expand = Когда вы открываете { CASE($a1, "acc") }, его содержимое стремительно расширяется!
+# machine draft
+is-putting-in-mouth-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } кладёт { CASE($a2, "acc") } себе в рот! Похоже на попытку самоубийства!

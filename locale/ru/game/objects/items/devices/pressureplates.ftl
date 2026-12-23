@@ -10,3 +10,5 @@ you-cant-quite-seem-to-turn-this = Вам, похоже, никак не уда�
 you-turn-on = Вы включаете { CASE($a1, "acc") }.
 # machine draft
 you-turn-off = Вы выключаете { CASE($a1, "acc") }.
+# machine draft
+doesnt-seem-like-it-would-do-much = Вряд ли { CASE($a1, "nom") } хоть как-то пригодится внутри { CASE($a2, "gen") }...

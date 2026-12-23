@@ -16,3 +16,7 @@ unlinked = Отвязано!
 please-insert-a-silver-head-of-staff = Вставьте серебряную ID-карту главы отдела и нажмите, чтобы продолжить.
 # machine draft
 order = Заказать
+# machine draft
+cooldown = Перезарядка: { $a1 }.
+# machine draft
+ready-for-another-order-in = Следующий заказ будет доступен через { $a1 }...

@@ -23,3 +23,5 @@ you-see-how-the-changes-color-its = Вы видите, как { CAPITALIZE(CASE(
         [neuter] о
         [plural] ы
     } от давления.
+# machine draft
+the-crystal-can-only-be-used-on = Кристалл можно применить только к одежде и переносным атмосферным устройствам!

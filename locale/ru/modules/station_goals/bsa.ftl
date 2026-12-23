@@ -40,3 +40,5 @@ the-bsa-has-been-rotated-mid-deployment = БСА повернули во вре�
 rigged-to-explode = подстроен для взрыва
 # BandaStation: code/modules/station_goals/bsa.dm
 you-emag-and-hear-the-focusing-crystal = Вы емагаете { $a1 } и слышите, как замыкается кристалл фокусировки. У вас возникает ощущение, что было бы неразумно находиться рядом с { $a2 }, когда выстрелит БСА...
+# machine draft
+we-need-you-to-construct-bsa-artillery = Нам нужно, чтобы вы построили артиллерийскую позицию BSA-{ $a1 } на борту вашей станции.

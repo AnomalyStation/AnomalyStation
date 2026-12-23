@@ -232,7 +232,7 @@ public partial class turf_open : turf
     // tg: code/game/turfs/open/_open.dm:133
     public override object examine_descriptor(mob user = null)
     {
-        return "floor";
+        return I18n.T(Tx.floor);
     }
 
     // tg: code/game/turfs/open/_open.dm:136
@@ -241,7 +241,7 @@ public partial class turf_open : turf
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(leave_footprints) && (Dm.truthy(footprint_entrance_dirs) || Dm.truthy(footprint_exit_dirs)) && (Dm.truthy(LAZYLEN(footprint_shoe_types)) || Dm.truthy(LAZYLEN(footprint_species_types))))
         {
-            Dm.append(ref dot, "You recognise the footprints as belonging to:");
+            Dm.append(ref dot, I18n.T(Tx.you_recognise_the_footprints_as_belongin));
             foreach (object sole_path in Dm.each(footprint_shoe_types))
             {
                 Type sole = sole_path as Type;
@@ -254,7 +254,7 @@ public partial class turf_open : turf
             foreach (object species in Dm.each(footprint_species_types))
             {
                 Type species_type = GLOB.species_list[species] as Type;
-                Dm.append(ref dot, Dm.text("&bull; Some <b>[] feet</b>.", species_type != null ? format_text(Dm.initial(species_type, (datum_species p) => p.plural_form)) : "unknown"));
+                Dm.append(ref dot, I18n.T(Tx.some_feet, species_type != null ? format_text(Dm.initial(species_type, (datum_species p) => p.plural_form)) : "unknown"));
             }
         }
         return dot;

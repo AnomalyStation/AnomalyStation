@@ -95,9 +95,9 @@ public partial class datum_embedding : datum
     public virtual void examined_tags(obj_item source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(is_harmless()))
-            examine_list["sticky"] = I18n.T(Tx.looks_sticky_and_could_probably_get_stuc, parent);
+            examine_list[I18n.T(Tx.sticky)] = I18n.T(Tx.looks_sticky_and_could_probably_get_stuc, parent);
         else
-            examine_list["embeddable"] = I18n.T(Tx.has_a_fine_point_and_could_probably, parent);
+            examine_list[I18n.T(Tx.embeddable)] = I18n.T(Tx.has_a_fine_point_and_could_probably, parent);
     }
 
     /// Is passed victim a valid target for us to embed into?

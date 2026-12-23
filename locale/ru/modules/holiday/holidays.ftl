@@ -98,3 +98,9 @@ happy = С праздником, { $a1 }!
 hanukkah = Ханука
 # machine draft
 chanukah = Ханука
+# machine draft
+on-this-day-over-600-years-ago = В этот день более 600 лет назад товарищ Юрий Гагарин впервые отправился в космос!
+# machine draft
+ye-be-talkin-like-a-pirate-today = Нынче вы болтаете по-пиратски, иначе прогуляетесь по доске, салаги!
+# machine draft
+hola = Ола

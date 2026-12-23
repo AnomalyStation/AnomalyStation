@@ -14,3 +14,9 @@ health = Здоровье:
 hunger = Голод:
 # machine draft
 no-evolutions = Нет эволюций!
+# machine draft
+kiloclam = { $a1 } килоклам
+# machine draft
+cm = { $a1 } см
+# machine draft
+inheritance = Наследование: { $a1 }%{"\u000A"}{ $a2 }

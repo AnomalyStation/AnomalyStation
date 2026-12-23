@@ -100,3 +100,19 @@ tag-the-package = Пометьте посылку.
 stick-it-on-the-conveyor-and-let = Положите её на конвейер и доверьте дело системе.
 # machine draft
 pondering-something-not-included-here-wh = Задумались о чём-то, чего здесь нет? Если сомневаетесь, спросите квартирмейстера!
+# machine draft
+requests = Запросы ({ $a1 })
+# machine draft
+checkout = Оформить ({ $a1 })
+# machine draft
+items = { $a1 ->
+    [one] { $a1 } предмет
+    [few] { $a1 } предмета
+   *[other] { $a1 } предметов
+    }
+# machine draft
+shuttle-is-at = Шаттл находится: { $a1 }
+# machine draft
+private-x = [Личных: { $a1 }]
+# machine draft
+department-x = [Отдел: { $a1 }]

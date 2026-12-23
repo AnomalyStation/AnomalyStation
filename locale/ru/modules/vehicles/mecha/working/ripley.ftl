@@ -17,3 +17,9 @@ you-begin-attempting-a-breakout-this-wil = Вы начинаете попытк�
     } оставаться на месте.)
 # machine draft
 you-break-out-of-the = Вы вырываетесь из { CASE($a1, "gen") }.
+# machine draft
+has-managed-to-open-the-hatch-and = { CAPITALIZE(CASE($a1, "dat")) } удаётся открыть люк, и вы вываливаетесь наружу вместе с { GENDER($a1) ->
+        [female] ней
+        [plural] ними
+       *[male] ним
+    }. Вы свободны!

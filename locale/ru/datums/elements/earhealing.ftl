@@ -2,3 +2,5 @@
 it-protects-the-ears-from-flashbangs-and = Защищает уши от светошумовых гранат и других громких звуков.
 # machine draft
 it-provides-protection-against-flashbang = Обеспечивает { $a1 } защиту от светошумовых гранат и других громких звуков.
+# machine draft
+sound-proof = звуконепроницаемое

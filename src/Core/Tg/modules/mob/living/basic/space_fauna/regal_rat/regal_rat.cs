@@ -54,16 +54,16 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
 
         if (user is mob_living_basic_regal_rat)
         {
-            Dm.append(ref dot, span_warning("Who is this foolish false king? This will not stand!"));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.who_is_this_foolish_false_king_this)));
             return dot;
         }
 
         if (user is mob_living_basic_mouse)
         {
             if (Dm.truthy(user.faction_check_atom(this, exact_match: TRUE)))
-                Dm.append(ref dot, span_notice(Dm.text("This is your king. Long live [] majesty!", p_their())));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_is_your_king_long_live_majesty, p_their())));
             else
-                Dm.append(ref dot, span_warning(Dm.text("This is a false king! Strike [] down!", p_them())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.this_is_a_false_king_strike_down, p_them())));
             return dot;
         }
 

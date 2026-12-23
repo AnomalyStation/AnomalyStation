@@ -16,3 +16,7 @@ theres-already-stairs-built-here = Здесь уже построена лест
 you-start-adding-to = Вы начинаете добавлять { CASE($a1, "acc") } в { CASE($a2, "acc") }...
 # machine draft
 you-need-ten-sheets-to-do-this-2 = Для этого нужно десять листов!
+# machine draft
+the-frame-is-anchored-and-can-be = Каркас закреплён, и из него можно сделать настоящую лестницу, использовав 10 листов материала.
+# machine draft
+the-frame-will-need-to-be-secured = Прежде чем достроить каркас, его нужно закрепить гаечным ключом.

@@ -22,3 +22,5 @@ you-cannot-assume-control-of-this-until = Вы не можете взять уп
 you-feel-like-a-voice-just-exited = Вам кажется, что голос только что покинул ваш разум.
 # machine draft
 you-are-the-horrific-necktie-of-the = Вы - ужасный галстук призвавшего вас человека, единственного, кто вас слышит. Как голос в его голове, вы - его рассудок, его заместитель. Хорошо заботьтесь о нём.
+# machine draft
+you-look-down-at-and-feel-like = Вы смотрите на { CASE($a1, "acc") } и чувствуете, будто в ваш разум проникает чужой ход мыслей.

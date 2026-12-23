@@ -40,3 +40,5 @@ you-take-out-the-electronics-from-the = Вы достаёте электрони
 the-broken-glass-falls-out = Разбитое стекло выпадает.
 # machine draft
 you-disconnect-the-monitor = Вы отсоединяете монитор.
+# machine draft
+the-solar-array-will-only-accept-glass = Солнечная панель принимает только стекло или неармированные стеклянные сплавы.

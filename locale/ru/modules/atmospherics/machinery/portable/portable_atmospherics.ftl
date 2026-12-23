@@ -30,3 +30,5 @@ failed-to-connect-to-the-port = { CAPITALIZE(CASE($a1, "nom")) } не удало
 connects = { CAPITALIZE(CASE($a1, "nom")) } подключает { CASE($a2, "acc") }.
 # machine draft
 you-fasten-to-the-port = Вы присоединяете { CASE($a1, "acc") } к порту.
+# machine draft
+in-one-smooth-motion-you-pop-out = Одним плавным движением вы вынимаете { CASE($a1, "acc") } из разъёма { CASE($a2, "gen") } и заменяете на { CASE($a3, "acc") }.

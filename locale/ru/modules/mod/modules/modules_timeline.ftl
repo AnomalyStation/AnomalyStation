@@ -32,3 +32,5 @@ connection-lost = связь потеряна!
 it-appears-to-contain = Похоже, содержит { CASE($a1, "acc") }.
 # machine draft
 as-the-last-essence-of-your-being = Пока последняя сущность вашего бытия стирается из времени, вас переносит в самое приятное воспоминание. Вы чувствуете счастье...
+# machine draft
+deactivating-your-suit-while-inbetween-t = Отключать костюм, находясь между временными линиями, было бы очень плохой идеей.

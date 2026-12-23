@@ -45,3 +45,5 @@ it-doesnt-look-like-can-fit-into = Похоже, { CAPITALIZE(CASE($a1, "nom")) 
 you-need-to-raise-the-blade-before = Нужно поднять лезвие, прежде чем пристёгивать кого-то!
 # machine draft
 cant-unfasten-someones-strapped-in = Нельзя отстегнуть, кто-то пристёгнут!
+# machine draft
+doesnt-look-particularly-sharp-perhaps-a = {" "}выглядит не особенно острым. Возможно, его можно заточить точильным камнем.

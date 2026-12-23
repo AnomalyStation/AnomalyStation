@@ -64,3 +64,5 @@ you-start-assembling-the = Вы начинаете собирать { CASE($a1, 
 assembles-the = { CAPITALIZE(CASE($a1, "nom")) } собирает { CASE($a2, "acc") }!
 # machine draft
 you-assemble-the = Вы собираете { CASE($a1, "acc") }.
+# machine draft
+if-you-remove-the-cell-you-could = Если вынуть батарею, вероятно, можно установить другой источник питания...

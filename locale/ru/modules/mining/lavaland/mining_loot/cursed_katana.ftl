@@ -44,3 +44,5 @@ shatters-over = { CAPITALIZE(CASE($a1, "nom")) } разбивает { CASE($a2, 
 you-shatter-over = Вы разбиваете { CASE($a1, "acc") } о { CASE($a2, "acc") }!
 # machine draft
 shatters-over-you = { CAPITALIZE(CASE($a1, "nom")) } разбивает { CASE($a2, "acc") } о вас!
+# machine draft
+there-seem-to-be-inscriptions-on-it = <i>Похоже, на ней есть надписи... может, рассмотреть поближе?</i>

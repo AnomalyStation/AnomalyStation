@@ -57,3 +57,7 @@ followers-of-cannot-be-evil = Последователи { CASE($a1, "gen") } н
 members-of-security-are-uncorruptable-yo = Сотрудники службы безопасности неподкупны! Нельзя объявить ни одного из них злодеем!
 # machine draft
 text = { $a1 }! { $a2 }
+# machine draft
+if-you-truly-think-this-healer-is = Если вы действительно считаете, что этот лекарь не <b>невинен</b>, объявите его виновным.
+# machine draft
+by-the-divine-light-of-you-are = Божественным светом { CASE($a1, "gen") }, вы — зло этого мира, которое должно быть повержено!

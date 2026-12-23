@@ -18,3 +18,7 @@ close-program = Закрыть программу
 syndix-main-menu = Главное меню Syndix
 # machine draft
 ntos-main-menu = Главное меню NtOS
+# machine draft
+id-name = Имя на ID: { $a1 }
+# machine draft
+assignment = Должность: { $a1 }

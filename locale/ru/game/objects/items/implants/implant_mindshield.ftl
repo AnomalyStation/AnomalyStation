@@ -6,3 +6,5 @@ you-feel-something-interfering-with-your = Вы чувствуете, что ч�
 im-out-i-quit-whose-kidneys-are = Я ухожу! Я увольняюсь! Чьи это почки?
 # machine draft
 your-mind-suddenly-feels-terribly-vulner = Ваш разум внезапно кажется ужасно уязвимым. Вы больше не защищены от промывки мозгов.
+# machine draft
+you-feel-a-sense-of-peace-and = Вас охватывает чувство покоя и безопасности. Теперь вы защищены от промывки мозгов.

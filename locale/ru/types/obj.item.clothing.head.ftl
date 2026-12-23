@@ -3086,3 +3086,749 @@ obj-item-clothing-head-wizard-yellow = жёлтая шляпа волшебни�
     .ins = жёлтой шляпой волшебника
     .pre = жёлтой шляпе волшебника
     .gender = female
+# machine draft
+obj-item-clothing-head-beanie--desc = Стильная шапка-бини. Идеальный зимний аксессуар для тех, у кого тонкое чувство моды, и для тех, кто просто не выносит холодный ветер на голове.
+# machine draft
+obj-item-clothing-head-beanie-black-dboy--desc = Засаленная и рваная чёрная шапка. Это слизь или жир?
+# machine draft
+obj-item-clothing-head-beanie-durathread--desc = Шапка из дюраткани. Прочные волокна немного защищают владельца.
+# machine draft
+obj-item-clothing-head-beret--desc = Берет — любимый головной убор мима.
+# machine draft
+obj-item-clothing-head-beret-cargo--desc = Незачем что-то компенсировать, когда можно носить этот берет!
+# machine draft
+obj-item-clothing-head-beret-centcom_formal--desc = Иногда приходится искать компромисс между модой и защитой. Но благодаря новейшим наноусилениям прочности ткани от Nanotrasen это не тот случай.
+# machine draft
+obj-item-clothing-head-beret-durathread--desc = Берет из дюраткани: прочные волокна немного защищают владельца.
+# machine draft
+obj-item-clothing-head-beret-engi--desc = От радиации может и не защитить, зато точно защитит от немодного вида!
+# machine draft
+obj-item-clothing-head-beret-frenchberet--desc = Качественный берет, пропитанный ароматом дымящих одну за другой и хлещущих вино парижан. Почему-то вам меньше хочется участвовать в военных конфликтах.
+# machine draft
+obj-item-clothing-head-beret-highlander--desc = Это была белая ткань. <i>Была.</i>
+# machine draft
+obj-item-clothing-head-beret-medical--desc = Берет с медицинским привкусом — для доктора внутри вас!
+# machine draft
+obj-item-clothing-head-beret-medical-cmo--desc = Берет характерного хирургического бирюзового цвета!
+# machine draft
+obj-item-clothing-head-beret-medical-paramedic--desc = Чтобы находить трупы стильно!
+# machine draft
+obj-item-clothing-head-beret-militia--desc = Клич жителей Спинвардского сектора: герои в этих беретах сдерживают ужасы галактики. Позовите их, и они примчатся через минуту!
+# machine draft
+obj-item-clothing-head-beret-science--desc = Научный берет для наших трудолюбивых учёных.
+# machine draft
+obj-item-clothing-head-beret-science-rd--desc = Фиолетовый значок с эмблемой исследовательского директора. Для любителя перекладывать бумажки внутри вас!
+# machine draft
+obj-item-clothing-head-beret-sec--desc = Крепкий берет с эмблемой охраны. Армированная ткань даёт достаточную защиту.
+# machine draft
+obj-item-clothing-head-beret-sec-navyofficer--desc = Особый берет с эмблемой охраны. Для офицеров со вкусом.
+# machine draft
+obj-item-clothing-head-beret-sec-navywarden--desc = Особый берет с эмблемой смотрителя. Для смотрителей со вкусом.
+# machine draft
+obj-item-clothing-head-bio_hood--desc = Капюшон, защищающий голову и лицо от биологических загрязнений.
+# machine draft
+obj-item-clothing-head-bio_hood-plague--desc = Когда-то их носили чумные доктора. Эта шляпа лишь слегка защитит вас от Мора.
+# machine draft
+obj-item-clothing-head-caphat-beret--desc = Для капитанов, известных своим чувством моды.
+# machine draft
+obj-item-clothing-head-chameleon--desc = Бейсболка со вкусом подобранного серого цвета.
+# machine draft
+obj-item-clothing-head-chaplain-bishopmitre--desc = Роскошный головной убор, работающий как рация для связи с Богом. Или как громоотвод — смотря кого спросить.
+# machine draft
+obj-item-clothing-head-chaplain-clownmitre--desc = Прихожанам трудно заметить банановую кожуру на полу, когда они глазеют на ваш великолепный убор.
+# machine draft
+obj-item-clothing-head-chaplain-habit_veil--desc = Никаких монашеских глупостей.
+# machine draft
+obj-item-clothing-head-chaplain-kippah--desc = Знак того, что вы следуете еврейской Галахе. Голова прикрыта, а душа сверхортодоксальна.
+# machine draft
+obj-item-clothing-head-chaplain-medievaljewhat--desc = Нелепая шапка, предназначенная для голов угнетаемых религиозных меньшинств станции.
+# machine draft
+obj-item-clothing-head-chaplain-nun_hood--desc = Максимум благочестия в этой звёздной системе.
+# machine draft
+obj-item-clothing-head-chaplain-taqiyah-red--desc = Сверхмустахабный способ выразить преданность Аллаху.
+# machine draft
+obj-item-clothing-head-chaplain-taqiyah-white--desc = Сверхмустахабный способ выразить преданность Аллаху.
+# machine draft
+obj-item-clothing-head-collectable--desc = Редкая коллекционная шляпа.
+# machine draft
+obj-item-clothing-head-collectable-beret--desc = Коллекционный красный берет. Слабо пахнет чесноком.
+# machine draft
+obj-item-clothing-head-collectable-captain--desc = Коллекционная шляпа, в которой вы будете выглядеть как настоящий комдом!
+# machine draft
+obj-item-clothing-head-collectable-chef--desc = Редкий поварской колпак для коллекционеров шляп!
+# machine draft
+obj-item-clothing-head-collectable-flatcap--desc = Коллекционная фермерская кепка!
+# machine draft
+obj-item-clothing-head-collectable-hardhat--desc = ВНИМАНИЕ! Не даёт ни настоящей защиты, ни света, но, чёрт возьми, какая красивая!
+# machine draft
+obj-item-clothing-head-collectable-hop--desc = Теперь ваша очередь требовать горы бумаг, подписи, печати и нанимать ещё клоунов! Ваши документы!
+# machine draft
+obj-item-clothing-head-collectable-hos--desc = Теперь и вы можете избивать заключённых, назначать дурацкие сроки и арестовывать без причины!
+# machine draft
+obj-item-clothing-head-collectable-kitty--desc = Мех на ощупь... слишком уж настоящий.
+# machine draft
+obj-item-clothing-head-collectable-paper--desc = То, что выглядит как обычная бумажная шапка, на самом деле редкое и ценное коллекционное издание. Беречь от воды, огня и кураторов.
+# machine draft
+obj-item-clothing-head-collectable-petehat--desc = Слабо пахнет плазмой.
+# machine draft
+obj-item-clothing-head-collectable-pirate--desc = Из вас вышел бы отличный Грозный пират Синди Робертс!
+# machine draft
+obj-item-clothing-head-collectable-police--desc = Коллекционная фуражка полицейского. Она подчёркивает, что вы — ЗАКОН.
+# machine draft
+obj-item-clothing-head-collectable-rabbitears--desc = Не такие везучие, как лапка!
+# machine draft
+obj-item-clothing-head-collectable-slime--desc = Прямо как настоящий мозговой слизень!
+# machine draft
+obj-item-clothing-head-collectable-swat--desc = Это не настоящая кровь. Это красная краска.
+# machine draft
+obj-item-clothing-head-collectable-thunderdome--desc = Вперёд, Красные! То есть Зелёные! То есть Красные! Нет, Зелёные!
+# machine draft
+obj-item-clothing-head-collectable-tophat--desc = Цилиндр, который носят лишь самые именитые коллекционеры шляп.
+# machine draft
+obj-item-clothing-head-collectable-welding--desc = Коллекционная сварочная маска. Теперь свинца на 80% меньше! Не для настоящей сварки. Любая сварка в этом шлеме — на ваш страх и риск!
+# machine draft
+obj-item-clothing-head-collectable-wizard--desc = ПРИМЕЧАНИЕ: любые магические силы, полученные от ношения этой шляпы, — чистое совпадение.
+# machine draft
+obj-item-clothing-head-collectable-xenom--desc = Хсс-хсс-хсс!
+# machine draft
+obj-item-clothing-head-cone--desc = Этот конус пытается вас о чём-то предупредить!
+# machine draft
+obj-item-clothing-head-costume-allies--desc = Древний военный шлем, который носили храбрейшие из воинов. Это всего лишь копия и вряд ли от чего-нибудь защитит.
+# machine draft
+obj-item-clothing-head-costume-bearpelt--desc = Пушистая.
+# machine draft
+obj-item-clothing-head-costume-bronze--desc = Грубый шлем из бронзовых пластин. Защищает очень слабо.
+# machine draft
+obj-item-clothing-head-costume-bunnyhead--desc = Куда милее, чем «Фрэнк».
+# machine draft
+obj-item-clothing-head-costume-canada--desc = Пахнет свежими пончиковыми шариками. / <i>Il sent comme des trous de beignets frais.</i>
+# machine draft
+obj-item-clothing-head-costume-cardborg--desc = Шлем из коробки.
+# machine draft
+obj-item-clothing-head-costume-chicken--desc = Ко-ко!
+# machine draft
+obj-item-clothing-head-costume-constable--desc = Шлем британского вида.
+# machine draft
+obj-item-clothing-head-costume-crown--desc = Корона, достойная короля — разве что захудалого.
+# machine draft
+obj-item-clothing-head-costume-crown-fancy--desc = Корона, которую носят лишь величайшие императоры <s>земель</s> космоса.
+# machine draft
+obj-item-clothing-head-costume-cueball--desc = Большой белый шар без всяких деталей, надеваемый на голову. Как вообще из этой штуки что-то видно?
+# machine draft
+obj-item-clothing-head-costume-deckers--desc = Неоново-синие наушники. Выглядят неофутуристично.
+# machine draft
+obj-item-clothing-head-costume-delinquent--desc = Боже мой.
+# machine draft
+obj-item-clothing-head-costume-drfreezehat--desc = Крутой парик для крутых людей.
+# machine draft
+obj-item-clothing-head-costume-foilhat--desc = Лучи контроля мыслей, психотронное сканирование. Не обращайте внимания, я защищён, потому что сделал эту шапку.
+# machine draft
+obj-item-clothing-head-costume-garland--desc = Кто-то где-то голодает, нося это. И это точно не вы.
+# machine draft
+obj-item-clothing-head-costume-garland-lily--desc = Венок из листьев с пучком крупных белых лилий спереди.
+# machine draft
+obj-item-clothing-head-costume-garland-poppy--desc = Венок из ярко-красных маков.
+# machine draft
+obj-item-clothing-head-costume-garland-rainbowbunch--desc = Венок из цветов растения «радужный пучок».
+# machine draft
+obj-item-clothing-head-costume-garland-sunflower--desc = Яркий венок из подсолнухов, который точно поднимет настроение кому угодно!
+# machine draft
+obj-item-clothing-head-costume-griffin--desc = Почему не «орлиная голова»? Кто знает.
+# machine draft
+obj-item-clothing-head-costume-hairpin--desc = Изящная шпилька, обычно дополняющая традиционную одежду
+# machine draft
+obj-item-clothing-head-costume-hasturhood--desc = <i>Невыразимо</i> стильный.
+# machine draft
+obj-item-clothing-head-costume-irs--desc = Даже в космосе не скрыться от сборщиков налогов.
+# machine draft
+obj-item-clothing-head-costume-jackbros--desc = Хи-хо!
+# machine draft
+obj-item-clothing-head-costume-jester--desc = Шапка с бубенцами, чтобы добавить костюму веселья.
+# machine draft
+obj-item-clothing-head-costume-jesteralt--desc = Шапка с бубенцами, чтобы добавить костюму веселья.
+# machine draft
+obj-item-clothing-head-costume-justice--desc = Сражайся за правое дело!
+# machine draft
+obj-item-clothing-head-costume-kitty--desc = Кошачьи ушки. Мяу!
+# machine draft
+obj-item-clothing-head-costume-kitty-genuine--desc = Кошачьи ушки. На ярлычке внутри написано: «Сделано вручную из настоящих кошек».
+# machine draft
+obj-item-clothing-head-costume-knight--desc = Классический металлический шлем. Хотя этот уж очень явно поддельный...
+# machine draft
+obj-item-clothing-head-costume-lizard--desc = Сколько ящеров погибло ради этой шапки? Недостаточно.
+# machine draft
+obj-item-clothing-head-costume-lobsterhat--desc = Когда всё катится крабу под хвост, защитить голову — лучший выбор.
+# machine draft
+obj-item-clothing-head-costume-maid_headband--desc = Прямо как из тех китайских мультиков!
+# machine draft
+obj-item-clothing-head-costume-mailman--desc = Головной убор почтовой службы «<i>Точно в срок</i>».
+# machine draft
+obj-item-clothing-head-costume-nemes--desc = Пышная космическая гробница в комплект не входит.
+# machine draft
+obj-item-clothing-head-costume-nightcap-blue--desc = Синий ночной колпак для всех мечтателей и любителей вздремнуть.
+# machine draft
+obj-item-clothing-head-costume-nightcap-red--desc = Красный ночной колпак для всех сонь и любителей подремать.
+# machine draft
+obj-item-clothing-head-costume-nursehat--desc = Позволяет быстро опознать обученный медперсонал.
+# machine draft
+obj-item-clothing-head-costume-paper_hat--desc = Хлипкая бумажная шапка.
+# machine draft
+obj-item-clothing-head-costume-paper_hat-savior--desc = Древняя бумажная шапка. На ободке оранжевым маркером выведено «Спаситель Вселенной».{" "}
+# machine draft
+obj-item-clothing-head-costume-papersack--desc = Бумажный пакет с грубо прорезанными дырками для глаз. Полезен, чтобы скрыть личность или уродство.
+# machine draft
+obj-item-clothing-head-costume-papersack-smiley--desc = Бумажный пакет с грубо прорезанными дырками для глаз и корявой улыбкой спереди. Совсем не жутко.
+# machine draft
+obj-item-clothing-head-costume-pharaoh--desc = Ходи как египтянин.
+# machine draft
+obj-item-clothing-head-costume-pirate--desc = Йарр.
+# machine draft
+obj-item-clothing-head-costume-powdered_wig--desc = Напудренный парик.
+# machine draft
+obj-item-clothing-head-costume-rabbitears--desc = В них вы выглядите бесполезным и годным лишь своей сексуальной привлекательностью.
+# machine draft
+obj-item-clothing-head-costume-redcoat--desc = <i>«Похоже, это рыжий».</i>
+# machine draft
+obj-item-clothing-head-costume-rice_hat--desc = Добро пожаловать на рисовые поля, ублюдок.
+# machine draft
+obj-item-clothing-head-costume-santa--desc = В первый день Рождества мой работодатель подарил мне!
+# machine draft
+obj-item-clothing-head-costume-santa-gags--desc = В первый день Рождества мой работодатель подарил мне!
+# machine draft
+obj-item-clothing-head-costume-scarecrow_hat--desc = Простая соломенная шляпа.
+# machine draft
+obj-item-clothing-head-costume-shrine_wig--desc = Очищай стильно!
+# machine draft
+obj-item-clothing-head-costume-snakeeater--desc = Бандана. Внутри, кажется, вышит маленький карп, а также иероглиф «魚».
+# machine draft
+obj-item-clothing-head-costume-snowman--desc = Шар из белого пенопласта. Очень празднично.
+# machine draft
+obj-item-clothing-head-costume-sombrero--desc = Вы буквально чувствуете вкус фиесты.
+# machine draft
+obj-item-clothing-head-costume-sombrero-green--desc = Изящно, как танцующий кактус.
+# machine draft
+obj-item-clothing-head-costume-sombrero-shamebrero--desc = Если уж надел, то не снять.
+# machine draft
+obj-item-clothing-head-costume-spacepolice--desc = Синяя фуражка для ежедневного патрулирования.
+# machine draft
+obj-item-clothing-head-costume-tmc--desc = Маленькая красная бандана, повязанная тонкой лентой.
+# machine draft
+obj-item-clothing-head-costume-tv_head--desc = Загадочный головной убор из выпотрошенных останков статус-дисплея. Очень ретро-ретрофутуристично с вашей стороны.
+# machine draft
+obj-item-clothing-head-costume-ushanka--desc = Идеально для зимы в Сибири, да?
+# machine draft
+obj-item-clothing-head-costume-ushanka-polar--desc = Сшита вручную в Сибири из настоящих белых медведей.
+# machine draft
+obj-item-clothing-head-costume-ushanka-sec--desc = Тёплая и удобная ушанка, окрашенная, как гласит ярлык, «всеми натуральными ароматизаторами».
+# machine draft
+obj-item-clothing-head-costume-weddingveil--desc = Прозрачная белая фата.
+# machine draft
+obj-item-clothing-head-costume-whoopee--desc = Реликт архаичной технологии юмора.
+# machine draft
+obj-item-clothing-head-costume-witchwig--desc = Ииии-хихихихихихих!
+# machine draft
+obj-item-clothing-head-costume-xenos--desc = Шлем из хитиновой шкуры чужого.
+# machine draft
+obj-item-clothing-head-costume-yuri--desc = Странный белёсый шлем с 3 отверстиями для глаз.
+# machine draft
+obj-item-clothing-head-cowboy--desc = В моём городе никто не обманет палача.
+# machine draft
+obj-item-clothing-head-cowboy-black--desc = Не всякий с петлёй на шее будет повешен.
+# machine draft
+obj-item-clothing-head-cowboy-bounty--desc = Руки вверх, партнёр.
+# machine draft
+obj-item-clothing-head-cowboy-brown--desc = Руки вверх, партнёр.
+# machine draft
+obj-item-clothing-head-cowboy-grey--desc = Шляпа для ассистента без имени.
+# machine draft
+obj-item-clothing-head-cowboy-red--desc = Пусть кричащая расцветка вас не обманывает. Эта шляпа повидала страшное.
+# machine draft
+obj-item-clothing-head-cowboy-white--desc = В мире есть два типа людей: те, у кого пушки, и те, кто копает. Копаешь, о чём я?
+# machine draft
+obj-item-clothing-head-fedora--desc = Очень крутая шляпа, если вы мафиози. Очень жалкая, если нет.
+# machine draft
+obj-item-clothing-head-fedora-beige-press--desc = Бежевая федора с бумажкой «ПРЕССА», заткнутой за ленту.
+# machine draft
+obj-item-clothing-head-fedora-curator--desc = Сегодня тебе достался красный текст, малыш, но это не значит, что он должен тебе нравиться.
+# machine draft
+obj-item-clothing-head-fedora-det_hat--desc = Лишь один человек способен учуять зловонный смрад преступления, и он, вероятно, носит эту шляпу.
+# machine draft
+obj-item-clothing-head-fedora-det_hat-noir--desc = Лишь один человек способен безрассудно палить по людной улице, пытаясь остановить преступника, и он, вероятно, носит эту шляпу.
+# machine draft
+obj-item-clothing-head-fedora-human_leather--desc = Это их напугает. Все узнают мою силу.
+# machine draft
+obj-item-clothing-head-fedora-inspector_hat--desc = Лишь один человек может попытаться остановить злодея.
+# machine draft
+obj-item-clothing-head-flatcap--desc = Кепка рабочего человека.
+# machine draft
+obj-item-clothing-head-hats-bowler--desc = Джентльмен, на борту элита!
+# machine draft
+obj-item-clothing-head-hats-caphat--desc = Хорошо быть королём.
+# machine draft
+obj-item-clothing-head-hats-caphat-bicorne--desc = Зачем быть королём, если можно быть императором?
+# machine draft
+obj-item-clothing-head-hats-caphat-parade--desc = Носят только капитаны с избытком шика.
+# machine draft
+obj-item-clothing-head-hats-centcom_cap--desc = Носят лучшие из командиров ЦентКома. На подкладке фуражки виднеются два бледных инициала.
+# machine draft
+obj-item-clothing-head-hats-centhat--desc = Хорошо быть императором.
+# machine draft
+obj-item-clothing-head-hats-coordinator--desc = Кепка для организатора вечеринок, стильно!.
+# machine draft
+obj-item-clothing-head-hats-hopcap--desc = Символ подлинного бюрократического микроменеджмента.
+# machine draft
+obj-item-clothing-head-hats-hos--desc = Нашедшего просим связаться с костюмерным отделом Nanotrasen.
+# machine draft
+obj-item-clothing-head-hats-hos-beret--desc = Крепкий берет главы службы безопасности: стильный вид без ущерба для защиты.
+# machine draft
+obj-item-clothing-head-hats-hos-beret-navyhos--desc = Особый берет с эмблемой главы службы безопасности. Символ превосходства, знак отваги, отличие.
+# machine draft
+obj-item-clothing-head-hats-hos-beret-syndicate--desc = Чёрный берет с толстой бронеподкладкой внутри. Стильный и крепкий.
+# machine draft
+obj-item-clothing-head-hats-hos-cap--desc = Крепкая штатная фуражка главы службы безопасности. Чтобы показать офицерам, кто тут главный. Выглядит немного пузатой.
+# machine draft
+obj-item-clothing-head-hats-hos-cap-syndicate--desc = Чёрная фуражка, достойная высокопоставленного офицера Синдиката.
+# machine draft
+obj-item-clothing-head-hats-hos-shako--desc = В нём так и тянет заорать кому-нибудь: «Упал и отжался двадцать раз!»
+# machine draft
+obj-item-clothing-head-hats-intern--desc = Жуткая помесь шапки и мягкой кепки в зелёном цвете ЦентКома. Надо очень жаждать власти над коллегами, чтобы согласиться это носить.
+# machine draft
+obj-item-clothing-head-hats-tophat--desc = Шляпа амишского вида.
+# machine draft
+obj-item-clothing-head-hats-tophat-balloon--desc = Разноцветный цилиндр под стать вашей разноцветной личности.
+# machine draft
+obj-item-clothing-head-hats-warden--desc = Особая бронированная шляпа, выдаваемая смотрителю охраны. Защищает голову от ударов.
+# machine draft
+obj-item-clothing-head-hats-warden-drill--desc = Особая бронированная походная шляпа с эмблемой охраны. Армированная ткань даёт достаточную защиту.
+# machine draft
+obj-item-clothing-head-hats-warden-police--desc = Фуражка полицейского. Она подчёркивает, что вы — ЗАКОН.
+# machine draft
+obj-item-clothing-head-hats-warden-red--desc = Красная шляпа смотрителя. При взгляде на неё хочется держать людей в камерах как можно дольше.
+# machine draft
+obj-item-clothing-head-helmet--desc = Стандартное снаряжение охраны. Защищает голову от ударов.
+# machine draft
+obj-item-clothing-head-helmet-abductor--desc = Похищай стильно — в стиле с шипами. Не даёт отслеживать вас цифровыми средствами.
+# machine draft
+obj-item-clothing-head-helmet-alt--desc = Пуленепробиваемый боевой шлем, отлично защищающий от обычного огнестрельного оружия и, в меньшей степени, от взрывов.
+# machine draft
+obj-item-clothing-head-helmet-balloon--desc = Шлем из воздушных шариков. Подобные широко применялись в Великой войне клоунов и мимов. Удивительно огнестоек. Мимы творили невыразимое.
+# machine draft
+obj-item-clothing-head-helmet-blueshirt--desc = Надёжный синеватый шлем, напоминающий, что вы <i>всё ещё</i> должны тому инженеру пиво.
+# machine draft
+obj-item-clothing-head-helmet-changeling--desc = Жёсткий прочный покров из чёрного хитина с прозрачным хитином спереди.
+# machine draft
+obj-item-clothing-head-helmet-changeling_hivehead--desc = Странная восковая оболочка, покрывающая голову. Вызывает звон в ушах.
+# machine draft
+obj-item-clothing-head-helmet-changeling_hivehead-legion--desc = Странная костяная оболочка на голове с мясистой внутренностью. На удивление удобная.
+# machine draft
+obj-item-clothing-head-helmet-chaplain-adept--desc = Это ересь, только когда так делают другие.
+# machine draft
+obj-item-clothing-head-helmet-chaplain-ancient--desc = Никто не пройдёт!
+# machine draft
+obj-item-clothing-head-helmet-chaplain-cage--desc = Клетка, сковывающая волю, чтобы увидеть мирское таким, каково оно есть.
+# machine draft
+obj-item-clothing-head-helmet-chaplain-clock--desc = У него непреклонный взгляд навеки забытого бога.
+# machine draft
+obj-item-clothing-head-helmet-chaplain-heretic--desc = Скрывает ваши черты от тех, кто смотрит на вас в ответ.
+# machine draft
+obj-item-clothing-head-helmet-chaplain-witchunter_hat--desc = В своё время эта шляпа много послужила.
+# machine draft
+obj-item-clothing-head-helmet-dragoon--desc = Кольчужный шлем с драконьей чешуёй на костяной основе, усиленный пластинами мифрила в пепле.
+# machine draft
+obj-item-clothing-head-helmet-durability-barrelmelon--desc = Шлем из выдолбленного арбуза-бочонка. Прочен, как настоящее дерево, хотя жёсткая структура ломается быстрее.
+# machine draft
+obj-item-clothing-head-helmet-durability-holymelon--desc = Шлем из выдолбленной святой дыни. Пару ударов выдержит, но многого не ждите.
+# machine draft
+obj-item-clothing-head-helmet-durability-watermelon--desc = Шлем, вырезанный из арбуза. Пару ударов выдержит, но многого не ждите.
+# machine draft
+obj-item-clothing-head-helmet-durathread--desc = Шлем из дюраткани и кожи.
+# machine draft
+obj-item-clothing-head-helmet-elder_atmosian--desc = Превосходный шлем из самых прочных и редких материалов, доступных человеку.
+# machine draft
+obj-item-clothing-head-helmet-knight--desc = Классический металлический шлем.
+# machine draft
+obj-item-clothing-head-helmet-knight-greyscale--desc = Классический средневековый шлем; перевернув его, можно увидеть, что это на самом деле ведро.
+# machine draft
+obj-item-clothing-head-helmet-knight-warlord--desc = За этим шлемом нет человека, только ужасная мысль.
+# machine draft
+obj-item-clothing-head-helmet-marine--desc = Тактический чёрный шлем, защищённый от внешних угроз стеклянной пластиной и почти ничем больше.
+# machine draft
+obj-item-clothing-head-helmet-marine-pmc--desc = Тактический чёрный шлем для защиты головы от травм во время операций. Прекрасная живучесть компенсирует негодность для космоса
+# machine draft
+obj-item-clothing-head-helmet-marine-sulaco--desc = Тактический чёрный шлем, еле-еле защищённый от внешних угроз стеклянной пластиной и почти ничем больше. Защищает уже не так, как раньше, но вполне исправен.
+# machine draft
+obj-item-clothing-head-helmet-military--desc = Дешёвый шлем-капеллина с добавленным забралом для защиты глаз и рта.
+# machine draft
+obj-item-clothing-head-helmet-monkey_sentience--desc = Хрупкий шлем с микросхемами, повышающий интеллект обезьяны до более высокого уровня. Видны несколько предупредительных наклеек...
+# machine draft
+obj-item-clothing-head-helmet-old--desc = Штатный шлем охраны. Из-за износа забрало мешает видеть вдаль.
+# machine draft
+obj-item-clothing-head-helmet-perceptomatrix--desc = Этот головной убор использует энергию галлюциногенной аномалии, чтобы создавать безопасную аудиовизуальную копию -всех- внешних раздражителей прямо в коре головного мозга, давая практически полный иммунитет и к психическим угрозам, и ко всему, что влияет на восприятие, будь то повреждения ушей, глаз или даже мозга. Он также может резко выбросить эту энергию, вызывая галлюцинации у других.
+# machine draft
+obj-item-clothing-head-helmet-plate-crusader--desc = Коричневатый капюшон.
+# machine draft
+obj-item-clothing-head-helmet-plate-crusader-prophet--desc = Головной убор религиозного вида.
+# machine draft
+obj-item-clothing-head-helmet-press--desc = Синий шлем, чтобы отличать <i>некомбатантов</i> из «ПРЕССЫ» — как будто кому-то есть дело.
+# machine draft
+obj-item-clothing-head-helmet-roman--desc = Древний шлем из бронзы и кожи.
+# machine draft
+obj-item-clothing-head-helmet-roman-fake--desc = Древний шлем из пластика и кожи.
+# machine draft
+obj-item-clothing-head-helmet-roman-legionnaire--desc = Древний шлем из бронзы и кожи. Сверху красный гребень.
+# machine draft
+obj-item-clothing-head-helmet-roman-legionnaire-fake--desc = Древний шлем из пластика и кожи. Сверху красный гребень.
+# machine draft
+obj-item-clothing-head-helmet-rus_helmet--desc = В него помещается бутылка водки.
+# machine draft
+obj-item-clothing-head-helmet-rus_ushanka--desc = 100% медведь.
+# machine draft
+obj-item-clothing-head-helmet-skull--desc = Устрашающий племенной шлем, выглядит не слишком удобным.
+# machine draft
+obj-item-clothing-head-helmet-space--desc = Особый шлем с УФ-защитой от солнца, оберегающей глаза от вредных лучей.
+# machine draft
+obj-item-clothing-head-helmet-space-beret--desc = Бронированный берет, обычно носимый офицерами спецопераций. Передовая технология силового поля защищает голову от космоса.
+# machine draft
+obj-item-clothing-head-helmet-space-eva--desc = Лёгкий космический шлем с базовой способностью защищать от космического вакуума в аварийных ситуациях.
+# machine draft
+obj-item-clothing-head-helmet-space-fragile--desc = Громоздкий герметичный шлем для защиты в аварийных ситуациях. Выглядит не очень прочным.
+# machine draft
+obj-item-clothing-head-helmet-space-freedom--desc = Продвинутый космический шлем. Похоже, сделан по образцу орла из старого мира.
+# machine draft
+obj-item-clothing-head-helmet-space-nasavoid--desc = Старый тёмно-красный шлем скафандра конструкции отделения NASA при ЦентКоме.
+# machine draft
+obj-item-clothing-head-helmet-space-nasavoid-old--desc = Тёмно-красный инженерный шлем скафандра ЦентКома. Старый и пыльный, но всё ещё справляется.
+# machine draft
+obj-item-clothing-head-helmet-space-pirate--desc = Модифицированный шлем, чтобы космические пираты могли запугивать клиентов, не боясь пустоты. С дополнительной защитой.
+# machine draft
+obj-item-clothing-head-helmet-space-pirate-tophat--desc = Модифицированный шлем EVA с закреплённой сверху шляпой Lizzy Vuitton за пять тысяч кредитов — доказательство, что работа в глубоком космосе не повод быть бедным.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman--desc = Особый защитный шлем, позволяющий плазменным формам жизни безопасно жить в кислородной среде. Пригоден для космоса и совместим с прочим снаряжением EVA.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-atmospherics--desc = Пригодный для космоса шлем для атмосферных техников-плазмаменов; обычные фиолетовые полосы заменены атмосферным синим. Улучшенная теплозащита.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-bitrunner--desc = Энвиро-шлем с усиленными фильтрами синего света для битраннеров-плазмаменов.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-botany--desc = Зелёно-синий энвиро-шлем, выдающий в носящем ботаника. Хоть и не создан для этого, защитит от мелких травм, причинённых растениями.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-captain--desc = Особый защитный шлем капитана. Как ни стыдно, он слишком похож на шлем главы персонала, если не считать золотых полос. Ну да ладно. Золотые полосы исправят что угодно.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-cargo--desc = Энвиро-шлем плазмаменов для грузчиков и квартирмейстеров.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-centcom_commander--desc = Особый защитный шлем для высшего командования ЦентКома. Их существует немного, поскольку ЦентКом обычно не берёт плазмаменов на высокие должности из-за связанных с ними сложностей.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-centcom_intern--desc = Особый защитный шлем для персонала ЦентКома. Ну, чтобы пролитый кофе не убил беднягу.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-centcom_official--desc = Особый защитный шлем для персонала ЦентКома. Как же они любят свой зелёный.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-chaplain--desc = Энвиро-шлем только для самых набожных плазмаменов.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-chemist--desc = Энвиро-костюм плазмаменов для химиков с двумя оранжевыми полосами по лицевой части.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-chief_engineer--desc = Особый защитный шлем главного инженера; обычные фиолетовые полосы заменены зелёным цветом главы. Улучшенная теплозащита.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-chief_medical_officer--desc = Особый защитный шлем главного врача. Золотая полоса отличает его от прочего медперсонала.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-clown--desc = Грим нарисован краской, чудо, что он не облезает. <i>«ХОНК!»</i>
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-coroner--desc = Энвиро-шлем для коронеров-плазмаменов, более угловатый, чем обычная модель.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-curator--desc = Слегка переделанный традиционный шлем скафандра: первое решение Nanotrasen *логистических проблем*, связанных с наймом плазмаменов. Несмотря на ограничения, этими шлемами до сих пор пользуются историки и плазмамены старой закалки.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-engineering--desc = Пригодный для космоса шлем для инженеров-плазмаменов; обычные фиолетовые полосы заменены инженерным оранжевым.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-genetics--desc = Энвиро-шлем плазмаменов для генетиков.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-head_of_personnel--desc = Особый защитный шлем главы персонала. Как ни стыдно, он слишком похож на капитанский, если не считать красных полос.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-janitor--desc = Серый шлем с парой фиолетовых полос, выдающий в носящем уборщика.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-medical--desc = Энвиро-шлем для врачей-плазмаменов с двумя полосами по всей длине в знак этого.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-mime--desc = Грим нарисован краской, чудо, что он не облезает. Не слишком красочно.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-mining--desc = Хаки-шлем, выдаваемый шахтёрам-плазмаменам на Лаваленде.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-paramedic--desc = Энвиро-шлем для парамедиков-плазмаменов с более тёмными синими полосами, чем у медицинской модели.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-prisoner--desc = Защитный шлем плазмамена для заключённых.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-research_director--desc = Особый защитный шлем исследовательского директора. Светло-коричневый рисунок отличает его от прочих учёных.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-robotics--desc = Энвиро-шлем плазмаменов для робототехников.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-science--desc = Энвиро-шлем плазмаменов для учёных.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-security--desc = Защитный шлем плазмамена для офицеров охраны, не дающий им сгореть заживо и пострадать от прочих неприятностей.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-security-detective--desc = Особый защитный шлем для детективов, не дающий им сгореть заживо и пострадать от прочих неприятностей.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-security-head_of_security--desc = Особый защитный шлем главы службы безопасности. Пара золотых полос отличает его от других сотрудников охраны.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-security-warden--desc = Защитный шлем плазмамена для смотрителя. Пара белых полос отличает его от других сотрудников охраны.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-syndie--desc = Сомнений нет: этот шлем ставит вас выше ВСЕХ прочих плазмаменов. Если видите плазмамена в таком, значит, это либо такой же крутой товарищ, либо он убил одного из ваших и забрал шлем как трофей. В любом случае носящий его заслуживает хотя бы уважительного кивка.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-viro--desc = Шлем самых защищённых людей на станции — тех, кто полностью невосприимчив к создаваемым ими же чудовищам.
+# machine draft
+obj-item-clothing-head-helmet-space-plasmaman-white--desc = Обычный белый энвиро-шлем.
+# machine draft
+obj-item-clothing-head-helmet-space-santahat--desc = Хо-хо-хо. С Рррождеством!
+# machine draft
+obj-item-clothing-head-helmet-space-syndicate--desc = На нём бирка: «Совершенно точно не собственность вражеской корпорации, честно!»
+# machine draft
+obj-item-clothing-head-helmet-space-syndicate-contract--desc = Специализированный чёрно-золотой шлем компактнее стандартного синдикатского. Можно сверхсжать и засунуть в самое тесное место.
+# machine draft
+obj-item-clothing-head-helmet-swat--desc = Чрезвычайно крепкий космический шлем в злодейскую красно-чёрную полоску.
+# machine draft
+obj-item-clothing-head-helmet-swat-nanotrasen--desc = Чрезвычайно крепкий шлем с логотипом Nanotrasen на макушке.
+# machine draft
+obj-item-clothing-head-helmet-taghelm-blue--desc = Им понадобится больше людей.
+# machine draft
+obj-item-clothing-head-helmet-taghelm-red--desc = Они сами выбрали свой конец.
+# machine draft
+obj-item-clothing-head-helmet-thunderdome--desc = <i>«Да начнётся битва!»</i>
+# machine draft
+obj-item-clothing-head-helmet-toggleable-justice--desc = УИИИИУУУ. УИИИИИУУУ. УИИИИУУУУ.
+# machine draft
+obj-item-clothing-head-helmet-toggleable-justice-escape--desc = УИИИИУУУ. УИИИИИУУУ. СТОЙ, ОБЕЗЬЯНА. УИИИУУУУ.
+# machine draft
+obj-item-clothing-head-helmet-toggleable-riot--desc = Шлем, специально созданный для защиты от атак в ближнем бою.
+# machine draft
+obj-item-clothing-head-hooded-ablative--desc = Капюшон, надо думать, от абляционного плаща. С визором для крутовидения.
+# machine draft
+obj-item-clothing-head-hooded-bee_hood--desc = Капюшон, прикреплённый к костюму пчелы.
+# machine draft
+obj-item-clothing-head-hooded-berserker--desc = В этом тягостном шлеме будто таится тёмная сила, воющая от ярости и жаждущая бойни. Самогерметизирующиеся стержневые болты, делавшие шлем пригодным для космоса, давно проржавели. Однако заключённая в доспехе сущность словно жаждет угасающей жизненной силы, что остаётся в останках дрейков. Скармливая ей эти останки, можно усилить часть доспеха, но сами останки превратятся в безжизненный пепел.
+# machine draft
+obj-item-clothing-head-hooded-carp_hood--desc = Капюшон, прикреплённый к костюму карпа.
+# machine draft
+obj-item-clothing-head-hooded-carp_hood-spaceproof--desc = Пригоден для космоса и похож на голову космического карпа — да и пахнет так же.
+# machine draft
+obj-item-clothing-head-hooded-chaplain_hood--desc = Капюшон для прислужников капеллана.
+# machine draft
+obj-item-clothing-head-hooded-chaplain_hood-divine_archer--desc = Божественный капюшон в комплекте — вам ведь когда-нибудь било солнце в глаза при стрельбе из лука? Это просто ужас.
+# machine draft
+obj-item-clothing-head-hooded-chaplain_hood-leader--desc = Ну, вы не /обязаны/ искать блинг-воду. Просто я думаю, что стоит.
+# machine draft
+obj-item-clothing-head-hooded-cloakhood-drake--desc = Череп дракона.
+# machine draft
+obj-item-clothing-head-hooded-cloakhood-godslayer--desc = Рога и череп вендиго, скреплённые остатками ледяной энергии демонического шахтёра.
+# machine draft
+obj-item-clothing-head-hooded-cloakhood-goliath--desc = Защитный и скрывающий капюшон.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie--desc = Рваный пропылённый капюшон. Изнутри покрыт странными письменами.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-alt--desc = Бронированный капюшон последователей Нар'Си.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-cult_shield--desc = Усиленный шлем, создающий вокруг владельца мощный щит.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-eldritch--desc = Рваный пропылённый капюшон. Изнутри покрыт странными глазами.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-eldritch-ash--desc = Оставленный догорать в лохмотья, он стал лишь почерневшим эхом мантии Дозора. Но забитые сажей складки отводят клинок и пламя от тела внутри. Краткая передышка, прежде чем взор обратится внутрь.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-eldritch-blade--desc = Отточенные края этого древнего доспеха утверждают откровение, известное стремящимся к битве: настоящего воина не отличить от клинка, что он держит.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-eldritch-cosmic--desc = Сияющие самоцветы вызывают струйки силы, кружащие и озаряющие владельца тусклым свечением. Глядя на это одеяние, трудно не почувствовать, что вас заметили.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-eldritch-rust--desc = Прикосновение к складкам этого простого одеяния вселяет тревогу. Даже взгляд вызывает головокружение. Какая-то пульсация грозит затянуть вас внутрь.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-eldritch-void--desc = Сначала кажется, что пустое полотно этого одеяния мерцает слабым холодным светом. Но если внимательнее проследить за складками, вернее назвать это отсутствием такового.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-hardened--desc = Тяжелобронированный шлем воинов культа Нар'Си. Выдерживает открытый вакуум.
+# machine draft
+obj-item-clothing-head-hooded-cult_hoodie-void--desc = Чёрный, как дёготь, не отражает света. Снаружи покрыт рунами. С каждой вспышкой вы всё меньше понимаете, что видите.
+# machine draft
+obj-item-clothing-head-hooded-ethereal_rainhood--desc = Защищает от космического дождя.
+# machine draft
+obj-item-clothing-head-hooded-explorer--desc = Бронированный капюшон для исследования суровых мест.
+# machine draft
+obj-item-clothing-head-hooded-explorer-syndicate--desc = Бронированный капюшон для исследования суровых мест.
+# machine draft
+obj-item-clothing-head-hooded-flashsuit--desc = Вы научитесь бояться вспышки.
+# machine draft
+obj-item-clothing-head-hooded-hostile_environment--desc = Кросс-кинетический шлем враждебной среды: шлем, созданный выдерживать самые разные опасности Лаваленда. Прошлому владельцу этого не хватило.
+# machine draft
+obj-item-clothing-head-hooded-human_head--desc = Жутко раздутая и несуразная человеческая голова.
+# machine draft
+obj-item-clothing-head-hooded-ian_hood--desc = Капюшон в виде головы корги; собачьих галет не гарантирует.
+# machine draft
+obj-item-clothing-head-hooded-monkhabit--desc = Для тех, кто хочет прикрыть тонзуру.
+# machine draft
+obj-item-clothing-head-hooded-mysticrobe--desc = Равновесие реальности склоняется к порядку.
+# machine draft
+obj-item-clothing-head-hooded-shark_hood--desc = Капюшон, прикреплённый к костюму акулы.
+# machine draft
+obj-item-clothing-head-hooded-shork_hood--desc = Капюшон, прикреплённый к костюму акулёнка.
+# machine draft
+obj-item-clothing-head-hooded-techpriest--desc = Капюшон для тех, кто ОЧЕНЬ любит свои тостеры.
+# machine draft
+obj-item-clothing-head-hooded-winterhood--desc = Уютный зимний капюшон тёплой зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-cargo--desc = Серый капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-cargo-qm--desc = Тёмно-коричневый зимний капюшон
+# machine draft
+obj-item-clothing-head-hooded-winterhood-custom--desc = Плотный капюшон из «синтетического» меха животных, в выбранных цветах.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-engineering--desc = Жёлтый капюшон зимней куртки. Точно не замена каске.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-engineering-atmos--desc = Жёлто-синий капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-engineering-ce--desc = Белый капюшон зимней куртки. На удивление тяжёлый. На ярлыке сказано, что он небезопасен для детей.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-eva--desc = Толсто подбитый капюшон ещё более толстой куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-hydro--desc = Зелёный капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-janitor--desc = Фиолетовый капюшон, пахнущий космическим чистящим средством.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-medical--desc = Белый капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-medical-chemistry--desc = Белый капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-medical-cmo--desc = Синий капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-medical-coroner--desc = Белый капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-medical-paramedic--desc = Белый капюшон зимней куртки с синими знаками.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-medical-viro--desc = Белый капюшон зимней куртки с зелёными знаками.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-miner--desc = Пыльный капюшон зимней куртки.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-pullover--desc = Перекрашиваемое худи-пуловер.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-science--desc = Белый капюшон зимней куртки. Этот согреет ваш мозг. Примерно так же, как и прочие.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-science-genetics--desc = Белый капюшон зимней куртки. Тёплый.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-science-rd--desc = Белый капюшон зимней куртки. Слабо пахнет гелем для волос.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-science-robotics--desc = Чёрный капюшон зимней куртки. Натяните его на глаза и представьте, что вы — устаревшая версия футуристичной механизированной полиции образца конца 1980-х. Они вас починят. Они чинят всё.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-security--desc = Красный зимний капюшон с бронеподкладкой. Точно не пуленепробиваемый, особенно там, где лицо.
+# machine draft
+obj-item-clothing-head-hooded-winterhood-zipup--desc = Перекрашиваемое худи на молнии.
+# machine draft
+obj-item-clothing-head-hooded-wolf_coat_hoodie--desc = Капюшон из волчьего меха.
+# machine draft
+obj-item-clothing-head-mod--desc = Шлем для МОД-костюма.
+# machine draft
+obj-item-clothing-head-mothcap--desc = Стёганый кожаный шлем с очками, стандартный на флоте молей. Греет голову и бережёт эти большие глаза от мусора.
+# machine draft
+obj-item-clothing-head-mothcap-original--desc = Подлинный стёганый кожаный шлем с увеличительными очками, стандартный на флоте молей. Греет голову и бережёт эти большие глаза от мусора.
+# machine draft
+obj-item-clothing-head-peaceflower--desc = Чрезвычайно вызывающий привыкание цветок, полный магии мира.
+# machine draft
+obj-item-clothing-head-pillow_hood--desc = Последняя деталь подушечного джаггернаута
+# machine draft
+obj-item-clothing-head-rasta--desc = Идеально, чтобы убрать дреды.
+# machine draft
+obj-item-clothing-head-soft--desc = Бейсболка со вкусом подобранного коричневого цвета.
+# machine draft
+obj-item-clothing-head-soft-black--desc = Бейсболка безвкусного чёрного цвета.
+# machine draft
+obj-item-clothing-head-soft-blue--desc = Бейсболка безвкусного синего цвета.
+# machine draft
+obj-item-clothing-head-soft-fishing_hat--desc = Древний реликт ушедшей эпохи щедрых уловов и бесконечных рек. Спереди напечатано стихотворение:<i>{"\u000A"}Женщины боятся меня{"\u000A"}Рыбы боятся меня{"\u000A"}Мужчины отводят от меня глаза{"\u000A"}Когда я иду, ни один зверь не смеет издать звука в моём присутствии{"\u000A"}Я один на этой бесплодной Земле.</i>
+# machine draft
+obj-item-clothing-head-soft-green--desc = Бейсболка безвкусного зелёного цвета.
+# machine draft
+obj-item-clothing-head-soft-grey--desc = Бейсболка со вкусом подобранного серого цвета.
+# machine draft
+obj-item-clothing-head-soft-mime--desc = Бейсболка безвкусного белого цвета.
+# machine draft
+obj-item-clothing-head-soft-orange--desc = Бейсболка безвкусного оранжевого цвета.
+# machine draft
+obj-item-clothing-head-soft-paramedic--desc = Бейсболка тёмно-бирюзового цвета со светоотражающим крестом сверху.
+# machine draft
+obj-item-clothing-head-soft-propeller_hat--desc = Разноцветная шапочка с крутящимся пропеллером на макушке.
+# machine draft
+obj-item-clothing-head-soft-purple--desc = Бейсболка безвкусного фиолетового цвета.
+# machine draft
+obj-item-clothing-head-soft-rainbow--desc = Бейсболка всех ярких цветов радуги.
+# machine draft
+obj-item-clothing-head-soft-red--desc = Бейсболка безвкусного красного цвета.
+# machine draft
+obj-item-clothing-head-soft-sec--desc = Крепкая бейсболка со вкусом подобранного красного цвета.
+# machine draft
+obj-item-clothing-head-soft-veteran--desc = Крепкая бейсболка со вкусом подобранного чёрного цвета с золотой надписью «ПОМНИ».
+# machine draft
+obj-item-clothing-head-soft-yellow--desc = Бейсболка безвкусного жёлтого цвета.
+# machine draft
+obj-item-clothing-head-syndicatefake--desc = Пластиковая копия космического шлема агента Синдиката. В нём вы будете выглядеть как настоящий кровожадный агент Синдиката! Это игрушка, она не предназначена для использования в космосе!
+# machine draft
+obj-item-clothing-head-utility-beekeeper_head--desc = Не даёт мелким жужжащим паразитам лезть в глаза.
+# machine draft
+obj-item-clothing-head-utility-bomb_hood--desc = Использовать в случае бомбы.
+# machine draft
+obj-item-clothing-head-utility-chefhat--desc = Головной убор главнокомандующего повара.
+# machine draft
+obj-item-clothing-head-utility-chefhat-i_am_assuming_direct_control--desc = Головной убор главнокомандующего повара. При ближайшем рассмотрении внутри видны десятки крошечных рычажков, кнопок, дисков и экранов. Что за чёрт...?
+# machine draft
+obj-item-clothing-head-utility-hardhat--desc = Головной убор для защиты головы в опасных условиях труда. Со встроенным фонариком.
+# machine draft
+obj-item-clothing-head-utility-hardhat-cakehat--desc = Вы надеваете торт на голову. Гениально.
+# machine draft
+obj-item-clothing-head-utility-hardhat-cakehat-energycake--desc = Вы втыкаете энергетический меч в торт. Гениально.
+# machine draft
+obj-item-clothing-head-utility-hardhat-pumpkinhead--desc = Светильник Джека! Считается, что отгоняет злых духов.
+# machine draft
+obj-item-clothing-head-utility-hardhat-pumpkinhead-blumpkin--desc = Очень синий светильник Джека! Считается, что отгоняет мстительных химиков.
+# machine draft
+obj-item-clothing-head-utility-hardhat-red-upgraded--desc = Пожарный шлем с новейшей технологией освещения и фотохимической закалкой: эта каска защитит вас от робастных производственных опасностей.
+# machine draft
+obj-item-clothing-head-utility-hardhat-reindeer--desc = Фальшивые оленьи рога и очень фальшивый красный нос.
+# machine draft
+obj-item-clothing-head-utility-hardhat-welding--desc = Головной убор для защиты головы в опасных условиях труда. Со встроенным фонариком И сварочным щитком! Лампочка, впрочем, кажется поменьше.
+# machine draft
+obj-item-clothing-head-utility-hardhat-welding-atmos--desc = Шлем пожарного, сохраняющий прохладу в любой ситуации. С фонарём и сварочным щитком.
+# machine draft
+obj-item-clothing-head-utility-hardhat-welding-white--desc = Головной убор для защиты головы в опасных условиях труда. Со встроенным фонариком И сварочным щитком!
+# machine draft
+obj-item-clothing-head-utility-head_mirror--desc = Им врачи заглядывают пациентам в глаза, уши и рот. При нынешних технологиях не особо полезен, зато завершает образ.
+# machine draft
+obj-item-clothing-head-utility-radiation--desc = Капюшон с защитой от радиации. На этикетке: «Изготовлено со свинцом. Пожалуйста, не ешьте изоляцию».
+# machine draft
+obj-item-clothing-head-utility-radiation-cbrnhood--desc = Капюшон с защитой от радиации, кислот и биологических угроз. На этикетке: «Сделано из тонких свинцовых листов, пожалуйста, не ешьте».
+# machine draft
+obj-item-clothing-head-utility-surgerycap--desc = Синяя хирургическая шапочка, чтобы волосы хирурга не попали во внутренности пациента!
+# machine draft
+obj-item-clothing-head-utility-surgerycap-black--desc = Чёрная хирургическая шапочка, чтобы волосы хирурга не попали во внутренности пациента!
+# machine draft
+obj-item-clothing-head-utility-surgerycap-cmo--desc = Хирургическая шапочка главного врача, чтобы волосы не попали во внутренности пациента!
+# machine draft
+obj-item-clothing-head-utility-surgerycap-green--desc = Зелёная хирургическая шапочка, чтобы волосы хирурга не попали во внутренности пациента!
+# machine draft
+obj-item-clothing-head-utility-surgerycap-purple--desc = Бордовая хирургическая шапочка, чтобы волосы хирурга не попали во внутренности пациента!
+# machine draft
+obj-item-clothing-head-utility-welding--desc = Крепящийся на голове щиток, полностью защищающий от электроофтальмии в космосе.
+# machine draft
+obj-item-clothing-head-waldo--desc = Если вы собираетесь в кругосветный поход, вам понадобится защита от холода.
+# machine draft
+obj-item-clothing-head-wig--desc = Пучок волос без прилагающейся головы.
+# machine draft
+obj-item-clothing-head-wig-natural--desc = Пучок волос без прилагающейся головы. Этот меняет цвет под волосы владельца. Ничего натурального.
+# machine draft
+obj-item-clothing-head-wizard--desc = Странного вида головной убор, наверняка принадлежащий настоящему пользователю магии.
+# machine draft
+obj-item-clothing-head-wizard-black--desc = Странного вида чёрный головной убор, наверняка принадлежащий настоящему скелету. Жутковато.
+# machine draft
+obj-item-clothing-head-wizard-chanterelle--desc = Гигантская лисичка с выдолбленным местом для головы. Похожа на шляпу волшебника.
+# machine draft
+obj-item-clothing-head-wizard-fake--desc = Поперёк блёстками написано WIZZARD. В комплекте классная борода.
+# machine draft
+obj-item-clothing-head-wizard-magus--desc = Загадочный шлем, гудящий неземной силой.
+# machine draft
+obj-item-clothing-head-wizard-marisa--desc = Странного вида головной убор. Так и хочется метать огненные шары.
+# machine draft
+obj-item-clothing-head-wizard-red--desc = Странного вида красный головной убор, наверняка принадлежащий настоящему пользователю магии.
+# machine draft
+obj-item-clothing-head-wizard-santa--desc = Хо-хо-хо. С Рррождеством!
+# machine draft
+obj-item-clothing-head-wizard-tape--desc = Магически настроенная шляпа из одной лишь изоленты. Почти ничего не видно.
+# machine draft
+obj-item-clothing-head-wizard-tape-fake--desc = Шляпа из одной лишь изоленты. Почти ничего не видно.
+# machine draft
+obj-item-clothing-head-wizard-yellow--desc = Странного вида жёлтый головной убор, наверняка принадлежащий могущественному пользователю магии.

@@ -4,3 +4,5 @@ unknown-artifact = неизвестный артефакт
 lava-planet-artifact = артефакт лавовой планеты
 # machine draft
 ice-moon-artifact = артефакт ледяной луны
+# machine draft
+on-behalf-of-the-nanotrasen-rnd-division = {" "}От имени научного отдела Nanotrasen: благодарим за усердный труд.

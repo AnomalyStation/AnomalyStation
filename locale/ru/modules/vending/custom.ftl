@@ -62,3 +62,5 @@ s-consecrated-vendor = Освящённый торговый автомат { CA
 a-vending-machine-created-by = Торговый автомат, созданный { CASE($a1, "ins") }.
 # machine draft
 says-its-your-divine-right-to-buy = { CAPITALIZE(CASE($a1, "nom")) } говорит: Это ваше божественное право — покупать!
+# machine draft
+machine-is-id-locked-be-sure-to = Машина заблокирована по ID. Не забудьте отвязать её перед разборкой.

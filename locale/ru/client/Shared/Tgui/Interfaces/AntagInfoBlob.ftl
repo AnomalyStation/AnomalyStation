@@ -64,3 +64,7 @@ node-blobs = Узлы блоба
 blobs-which-grow-like-the-core-like = Блобы, которые растут, как ядро. Как и ядро, они могут активировать ресурсные блобы и фабрики.
 # machine draft
 objectives = Цели
+# machine draft
+your-blob-reagent-is = Ваш реагент блоба: { $a1 }
+# machine draft
+the-reagent = Реагент { $a1 }: { $a2 }

@@ -831,23 +831,23 @@ public partial class obj_item_gun_ballistic : obj_item_gun
     {
         object dot = await base.examine(user, __extra);
         bool count_chambered = !(bolt_type == BOLT_TYPE_NO_BOLT || bolt_type == BOLT_TYPE_OPEN);
-        Dm.append(ref dot, Dm.text("It has <b>[]</b> round\\s remaining.", get_ammo(count_chambered ? TRUE : FALSE)));
+        Dm.append(ref dot, I18n.T(Tx.it_has_round_remaining, get_ammo(count_chambered ? TRUE : FALSE)));
         if (chambered == null && !Dm.truthy(hidden_chambered))
-            Dm.append(ref dot, "It does not seem to have a round chambered.");
+            Dm.append(ref dot, I18n.T(Tx.it_does_not_seem_to_have_a));
         if (Dm.truthy(bolt_locked))
-            Dm.append(ref dot, Dm.text("The [] is locked back and needs to be released before firing or de-fouling.", bolt_wording));
+            Dm.append(ref dot, I18n.T(Tx.the_is_locked_back_and_needs_to, bolt_wording));
         if (suppressor != null)
-            Dm.append(ref dot, Dm.text("It has a suppressor []", Dm.truthy(can_unsuppress) ? "attached that can be removed with <b>alt+click</b>." : "that is integral or can't otherwise be removed."));
+            Dm.append(ref dot, I18n.T(Tx.it_has_a_suppressor, Dm.truthy(can_unsuppress) ? "attached that can be removed with <b>alt+click</b>." : "that is integral or can't otherwise be removed."));
         if (Dm.truthy(can_misfire))
         {
-            Dm.append(ref dot, span_danger("You get the feeling this might explode if you fire it..."));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.you_get_the_feeling_this_might_explode)));
             if (misfire_probability > 0)
-                Dm.append(ref dot, span_danger(Dm.text("Given the state of the gun, there is a []% chance it'll misfire.", misfire_probability)));
+                Dm.append(ref dot, span_danger(I18n.T(Tx.given_the_state_of_the_gun_there, misfire_probability)));
         }
         else if (misfire_probability > 0)
         {
-            Dm.append(ref dot, span_warning("You get a feeling this might explode if you fire it with the wrong ammunitions..."));
-            Dm.append(ref dot, span_warning(Dm.text("Given the state of the gun, there is a [] chance it'll misfire.", EXAMINE_HINT(Dm.text("[]%", misfire_probability)))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.you_get_a_feeling_this_might_explode)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.given_the_state_of_the_gun_there_2, EXAMINE_HINT(Dm.text("[]%", misfire_probability)))));
         }
         return dot;
     }

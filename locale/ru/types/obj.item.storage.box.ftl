@@ -1786,3 +1786,327 @@ obj-item-storage-box-zipties = коробка с запасными стяжка
     .ins = коробкой с запасными стяжками
     .pre = коробке с запасными стяжками
     .gender = female
+# machine draft
+obj-item-storage-box--desc = Обычная коробка.
+# machine draft
+obj-item-storage-box-actionfigure--desc = Новейший набор коллекционных фигурок.
+# machine draft
+obj-item-storage-box-alchemist_basic_chems--desc = Содержит набор базовых реагентов для всех ваших зельеварных нужд! Если бы вы их ещё подписали.
+# machine draft
+obj-item-storage-box-alchemist_chemistry_kit--desc = Содержит всё, что нужно начинающему химику, чтобы устраивать опасные химические происшествия, не выходя из дома.
+# machine draft
+obj-item-storage-box-alchemist_random_chems--desc = Особо нарядная коробка для сохранности готовых зелий.
+# machine draft
+obj-item-storage-box-alienhandcuffs--desc = Коробка, полная наручников.
+# machine draft
+obj-item-storage-box-aquarium_props--desc = Всё, чтобы ваш аквариум выглядел красиво.
+# machine draft
+obj-item-storage-box-balloons--desc = Совершенно случайная и чудаковатая коробка длинных шаров, собранных прямо на шариковых фермах планеты клоунов.
+# machine draft
+obj-item-storage-box-bandages--desc = Коробка гелевых бинтов DeForest для лечения ушибов.
+# machine draft
+obj-item-storage-box-beaconimp--desc = Набор имплантов маяка. Сбоку предупреждение всегда проверять безопасность точки телепортации и весёлый рисунок офицера охраны со словами «семь раз отмерь, один раз прыгни!»
+# machine draft
+obj-item-storage-box-beanbag--desc = Коробка травматических патронов для дробовика.
+# machine draft
+obj-item-storage-box-bodybags--desc = Судя по этикетке, внутри мешки для трупов.
+# machine draft
+obj-item-storage-box-breacherslug--desc = Коробка вышибных пулевых патронов для быстрого проникновения; против всего прочего не особо эффективны.
+# machine draft
+obj-item-storage-box-chemimp--desc = Коробка со всем для имплантации химикатов.
+# machine draft
+obj-item-storage-box-clown--desc = Разноцветная картонная коробка для клоуна.
+# machine draft
+obj-item-storage-box-coffeepack--desc = Пакет свежих сухих кофейных зёрен арабики. Этично добыты и упакованы Waffle Corp.
+# machine draft
+obj-item-storage-box-coffeepack-robusta--desc = Пакет свежих сухих кофейных зёрен робусты. Этично добыты и упакованы Waffle Corp.
+# machine draft
+obj-item-storage-box-collar_bomb--desc = Мелкий шрифт на обороте гласит: «Только для исследовательских целей. Обращаться осторожно. В экстренном случае звоните по номеру:»... остальное замарано маркером...
+# machine draft
+obj-item-storage-box-condimentbottles--desc = На ней большое пятно кетчупа.
+# machine draft
+obj-item-storage-box-cups--desc = На лицевой стороне нарисованы бумажные стаканчики.
+# machine draft
+obj-item-storage-box-cyber_implants--desc = Гладкая прочная коробка.
+# machine draft
+obj-item-storage-box-deputy--desc = Для выдачи тем, кто уполномочен быть помощником охраны.
+# machine draft
+obj-item-storage-box-dishdrive--desc = Здесь всё, чтобы собрать собственный дисковод для блюд!
+# machine draft
+obj-item-storage-box-disks--desc = Набор из 8 одобренных Nanotrasen дискет в индивидуальной упаковке.
+# machine draft
+obj-item-storage-box-donkpockets--desc = Инструкция: разогреть в микроволновке. Передовая технология Donk Co. сохранит продукт тёплым навсегда.
+# machine draft
+obj-item-storage-box-donkpockets-donkpocketshell--desc = Инструкция: НЕ разогревать в микроволновке. Передовая технология Donk Co. позволит продукту устранить все враждебные угрозы.
+# machine draft
+obj-item-storage-box-drinkingglasses--desc = На ней нарисованы стаканы.
+# machine draft
+obj-item-storage-box-emergencytank--desc = Коробка аварийных кислородных баллонов.
+# machine draft
+obj-item-storage-box-emps--desc = Коробка с 5 ЭМИ-гранатами.
+# machine draft
+obj-item-storage-box-engitank--desc = Коробка аварийных кислородных баллонов увеличенной ёмкости.
+# machine draft
+obj-item-storage-box-evidence--desc = Коробка, якобы содержащая пакеты для улик.
+# machine draft
+obj-item-storage-box-evilmeds--desc = Содержит множество мензурок с премиальными медикаментами. Прямиком от Interdyne Pharmaceutics!
+# machine draft
+obj-item-storage-box-exileimp--desc = Коробка имплантов изгнания. На ней нарисован клоун, которого пинком выпроваживают через Врата.
+# machine draft
+obj-item-storage-box-fakesyndiesuit--desc = Гладкая прочная коробка для игрушечных скафандров.
+# machine draft
+obj-item-storage-box-firecrackers--desc = Коробка, полная незаконных петард. И кто их только ещё делает?
+# machine draft
+obj-item-storage-box-fireworks--desc = Содержит ассортимент фейерверков.
+# machine draft
+obj-item-storage-box-fireworks-dangerous--desc = На коробке маленький ярлык: от Мародёров Горлекса. Внутри ассортимент «фейерверков».
+# machine draft
+obj-item-storage-box-firingpins--desc = Коробка стандартных ударников, чтобы новоразработанное огнестрельное оружие могло стрелять.
+# machine draft
+obj-item-storage-box-firingpins-paywall--desc = Коробка платных бойков, чтобы новоразработанное огнестрельное оружие стреляло только после оплаты по заданному тарифу.
+# machine draft
+obj-item-storage-box-firingpins-syndicate--desc = Коробка особых бойков Синдиката: оружие с ними могут использовать только оперативники Синдиката.
+# machine draft
+obj-item-storage-box-fish_revival_kit--desc = Станьте рыбьим доктором уже сегодня. Ярлык сбоку сообщает: для оживления рыбу нужно облить реагентом в количестве от двух до десяти единиц, в зависимости от размера.
+# machine draft
+obj-item-storage-box-fishing_lures--desc = Маленький ящичек со всеми рыболовными приманками, какие только понадобятся, чтобы обуздать случайность.
+# machine draft
+obj-item-storage-box-flashbangs--desc = <B>ВНИМАНИЕ: эти устройства чрезвычайно опасны и при многократном применении могут вызвать слепоту или глухоту.</B>
+# machine draft
+obj-item-storage-box-flashes--desc = <B>ВНИМАНИЕ: вспышки могут серьёзно повредить глаза, требуются защитные очки.</B>
+# machine draft
+obj-item-storage-box-flat--desc = Картонная коробка, сложенная так, чтобы её было удобнее прятать, а не хранить в ней вещи.
+# machine draft
+obj-item-storage-box-flat-fentanylpatches--desc = Маленькая коробочка с набором трансдермальных пластырей без маркировки.
+# machine draft
+obj-item-storage-box-floor_camo--desc = Благодарим за покупку в Camo-J's: наш уникальный камуфляжный костюм «отребье NT» под напольную плитку — это идеальная шпионская униформа, которую носят лучшие. Непревзойдённая гибкость благодаря нашим новейшим камо-нитям. Идеален для рискованных шпионских операций в коридорах. Приятного использования!
+# machine draft
+obj-item-storage-box-gloves--desc = Содержит стерильные латексные перчатки.
+# machine draft
+obj-item-storage-box-gorillacubes--desc = Кубы горилл от Waffle Corp. Не дразнить.
+# machine draft
+obj-item-storage-box-gum--desc = Упаковка, видимо, целиком на японском. Вы не можете разобрать ни слова.
+# machine draft
+obj-item-storage-box-gum-bubblegum--desc = Упаковка, видимо, целиком на демоническом. Кажется, даже открыть её было бы грехом.
+# machine draft
+obj-item-storage-box-gum-happiness--desc = Упаковка, похоже самодельная, со странным запахом. На ней странный рисунок улыбающегося лица с высунутым языком.
+# machine draft
+obj-item-storage-box-gum-nicotine--desc = Помогает разом справиться и с никотиновой зависимостью, и с оральной фиксацией, не разрушая лёгкие. Со вкусом мяты!
+# machine draft
+obj-item-storage-box-gum-wake_up--desc = Не спите долгими сменами в технических туннелях вместе с Activin! На упаковке красуется знак одобрения Кочевого флота мотыльков и длинный перечень предупреждений о здоровье и безопасности на мотыльковом и общегалактическом.
+# machine draft
+obj-item-storage-box-handcuffs--desc = Коробка, полная наручников.
+# machine draft
+obj-item-storage-box-heretic_box--desc = Коробка с игрушками, похожими на проколотые реальности.
+# machine draft
+obj-item-storage-box-hero--desc = Считается, что эта легендарная личность, историческая достоверность которой всё ещё сомнительна, была всемирно известным археологом, пустившимся в бесчисленные приключения в дальних странах со своим неизменным кнутом и шляпой-федорой.
+# machine draft
+obj-item-storage-box-hero-astronaut--desc = Маленький шаг для человека, гигантский скачок для человечества. Переживите заново начало освоения космоса с этим полностью исправным комплектом старинного снаряжения для выхода в космос.
+# machine draft
+obj-item-storage-box-hero-carphunter--desc = Несмотря на прозвище, этот знаток дикой природы был известен прежде всего как страстный эколог и защитник природы, часто вступавший в контакт с опасными животными, чтобы рассказать о красоте природы.
+# machine draft
+obj-item-storage-box-hero-etherealwarden--desc = О доблестных стражах троп рассказывают много фантастических историй, в том числе инопланетяне, избежавшие благодаря им преждевременной гибели на подчас коварных дорогах Спраута. На деле их работа куда больше связана с ходьбой и починкой дорог, чем с убийством драконов, но она не менее важна и уважаема: для многих поселений безопасные и ухоженные дороги — вопрос выживания.
+# machine draft
+obj-item-storage-box-hero-journalist--desc = Многие отважные люди рисковали жизнью, сообщая о событиях, которые правительство пыталось скрыть от общества, и заботясь о том, чтобы правда осталась погребённой и неуслышанной. Эти одеяния — копии одежды одного такого «журналиста», безмолвного часового в борьбе за правду.
+# machine draft
+obj-item-storage-box-hero-mothpioneer--desc = Некоторые утверждают, что инженеры флота напрямую ответственны за большинство современных достижений в конструировании космических кораблей. Хотя точные подробности их прошлых заслуг несколько туманны, их изобретательность по сей день остаётся непревзойдённой и неоспоримой.
+# machine draft
+obj-item-storage-box-hero-scottish--desc = Судя по всему, легендарный участник борьбы за независимость Шотландии; с этой исторической фигурой прочно связаны синяя боевая раскраска, большие мечи, странные мужские юбки и его бессмертный клич: «СВОБОДА!!»
+# machine draft
+obj-item-storage-box-holy_grenades--desc = Содержит несколько гранат для быстрого искоренения ереси.
+# machine draft
+obj-item-storage-box-hug--desc = Особая коробка для чувствительных людей.
+# machine draft
+obj-item-storage-box-hug-plushes--desc = Милая коробочка с мягкими симпатичными плюшевыми игрушками — идеально, чтобы успокоить тех, кто только что пережил травмирующее событие. По легенде, в аду есть особое место для медиков, забирающих коробку себе.
+# machine draft
+obj-item-storage-box-ids--desc = Столько пустых ID-карт.
+# machine draft
+obj-item-storage-box-injectors--desc = Похоже, в этой коробке инъекторы.
+# machine draft
+obj-item-storage-box-kronkdealer--desc = Коричневая коробка.
+# machine draft
+obj-item-storage-box-large_dart--desc = Коробка дротиков для дробовика с увеличенным объёмом для химикатов.
+# machine draft
+obj-item-storage-box-lasertagpins--desc = Коробка лазертаговых бойков, чтобы для стрельбы из новоразработанного огнестрельного оружия нужно было надеть пёструю пластиковую броню.
+# machine draft
+obj-item-storage-box-lethalshot--desc = Коробка летальных патронов для дробовика.
+# machine draft
+obj-item-storage-box-lights--desc = Внутри коробка устроена так, что в неё помещаются только лампы и лампочки.
+# machine draft
+obj-item-storage-box-masks--desc = В этой коробке стерильные медицинские маски.
+# machine draft
+obj-item-storage-box-matches--desc = Коробочка премиальных спичек «Почти, но не совсем плазма».
+# machine draft
+obj-item-storage-box-medigels--desc = Коробка аппликаторов медицинского геля с откручивающимися крышками и точными распылителями.
+# machine draft
+obj-item-storage-box-medipens--desc = Коробка медипенов с эпинефрином.
+# machine draft
+obj-item-storage-box-medipens-utility--desc = Коробка с несколькими медипенами-стимпаками для экономного шахтёра.
+# machine draft
+obj-item-storage-box-metalfoam--desc = Для быстрой герметизации пробоин в корпусе.
+# machine draft
+obj-item-storage-box-methdealer--desc = Коричневая коробка.
+# machine draft
+obj-item-storage-box-miner_modkits--desc = Содержит все модкиты и трофеи в игре.
+# machine draft
+obj-item-storage-box-minerdeathrattle--desc = Чтобы вы осознавали, что ваши коллеги мертвы, а не просто игнорируют связь. Требует ручной настройки. Работает только для смертей на открытых пустошах Лаваленда и Ледяной луны.
+# machine draft
+obj-item-storage-box-minertracker--desc = Чтобы находить тех, кто погиб на проклятом лавовом мире.
+# machine draft
+obj-item-storage-box-monkeycubes--desc = Кубы обезьян Drymate. Просто добавь воды!
+# machine draft
+obj-item-storage-box-monkeycubes-random--desc = Коробка с кучей случайных кубов. Добавьте воды и посмотрите, что получится!
+# machine draft
+obj-item-storage-box-monkeycubes-syndicate--desc = Кубы обезьян Waffle Corp. Просто добавьте воды и щепотку диверсии!
+# machine draft
+obj-item-storage-box-mothic_cans_sauces--desc = Коробка с ассортиментом мотыльковых консервов и готовых соусов.
+# machine draft
+obj-item-storage-box-mothic_goods--desc = Коробка с ассортиментом мотыльковых продуктов для готовки.
+# machine draft
+obj-item-storage-box-mothic_rations--desc = Коробка с несколькими пайками и жвачкой Activin, чтобы поддержать силы голодающего мотылька.
+# machine draft
+obj-item-storage-box-mousetraps--desc = <span class='alert'>Хранить в недоступном для детей месте.</span>
+# machine draft
+obj-item-storage-box-music_tapes--desc = Содержит несколько фирменных, одобренных компанией песен, чтобы врубать их на своём музыкальном автомате.
+# machine draft
+obj-item-storage-box-opiumdealer--desc = Коричневая коробка.
+# machine draft
+obj-item-storage-box-papersack--desc = Мешок, аккуратно сделанный из бумаги.
+# machine draft
+obj-item-storage-box-papersack-meat--desc = Слегка влажный и пахнет скотобойней.
+# machine draft
+obj-item-storage-box-papersack-wheat--desc = Немного пыльный и пахнет скотным двором.
+# machine draft
+obj-item-storage-box-party_poppers--desc = Превратите любое событие в праздник и обеспечьте уборщика работой.
+# machine draft
+obj-item-storage-box-pdas--desc = Коробка запасных микрокомпьютеров КПК.
+# machine draft
+obj-item-storage-box-petridish--desc = Коробка якобы содержит несколько чашек Петри с высоким бортиком.
+# machine draft
+obj-item-storage-box-pillbottles--desc = На лицевой стороне нарисованы флаконы для таблеток.
+# machine draft
+obj-item-storage-box-plastic--desc = Коробка с прочным пластиковым корпусом.
+# machine draft
+obj-item-storage-box-plumbing--desc = Содержит небольшой запас труб, рекуператоры воды и железо для подключения к остальной станции.
+# machine draft
+obj-item-storage-box-prisoner--desc = Отнимите у них последнюю каплю достоинства — их имя.
+# machine draft
+obj-item-storage-box-purity_seal_box--desc = Коробка с несколькими освящёнными печатями чистоты.
+# machine draft
+obj-item-storage-box-ramen_beef--desc = Коробка с брикетом сухого рамена и пакетиком говяжьей приправы.
+# machine draft
+obj-item-storage-box-rndboards--desc = Коробка с подарком для достойных големов.
+# machine draft
+obj-item-storage-box-rubbershot--desc = Коробка резиновых патронов для дробовика.
+# machine draft
+obj-item-storage-box-rxglasses--desc = В этой коробке очки для ботаников.
+# machine draft
+obj-item-storage-box-rxglasses-spyglasskit--desc = в этой коробке <i>крутые</i> очки для ботаников со встроенными дисплеями для просмотра подключённой камеры.
+# machine draft
+obj-item-storage-box-seccarts--desc = Коробка картриджей КПК, используемых службой безопасности.
+# machine draft
+obj-item-storage-box-shipping--desc = Содержит несколько сканеров и маркировщиков для отправки грузов. Обёрточная бумага не прилагается.
+# machine draft
+obj-item-storage-box-silver_ids--desc = Блестящие ID-карты для важных персон.
+# machine draft
+obj-item-storage-box-skillchips--desc = Содержит по одной копии каждого скиллчипа.
+# machine draft
+obj-item-storage-box-skillchips-engineering--desc = Содержит запасные скиллчипы всех инженерных профессий.
+# machine draft
+obj-item-storage-box-skillchips-science--desc = Содержит запасные скиллчипы всех научных профессий.
+# machine draft
+obj-item-storage-box-slugs--desc = Коробка летальных пулевых патронов для дробовика.
+# machine draft
+obj-item-storage-box-smart_metal_foam--desc = Для быстрой герметизации пробоин в корпусе. Эта разновидность подстраивается под стены помещения.
+# machine draft
+obj-item-storage-box-snappops--desc = Восемь фантиков веселья! От 8 лет. Не подходит для детей.
+# machine draft
+obj-item-storage-box-sparklers--desc = Коробка бенгальских огней Nanotrasen, горят жарко даже в холод космической зимы.
+# machine draft
+obj-item-storage-box-stamps--desc = Печати для всевозможных документов.
+# machine draft
+obj-item-storage-box-stickers--desc = Набор съёмных наклеек. Съёмных? Вот надувательство!<br>На обороте крупными буквами напечатано: <b>НЕ ДАВАТЬ КЛОУНУ!</b>
+# machine draft
+obj-item-storage-box-stickers-anti_skub--desc = Врагу, может, и дали скаб и рубашку, зато у меня больше наклеек! К тому же в упаковку влезает моя рубашка противника скаба.
+# machine draft
+obj-item-storage-box-stickers-chief_engineer--desc = С помощью такой наклейки сообщите экипажу, что штуковина в коридоре АБСОЛЮТНО БЕЗОПАСНА!
+# machine draft
+obj-item-storage-box-stickers-googly--desc = Превратите что угодно во что-то отдалённо живое!
+# machine draft
+obj-item-storage-box-stickers-skub--desc = Виниловый чехол для вашего скаба и рубашки сторонника скаба. Этикетка на обороте гласит: «Прилив скаба по всей станции».
+# machine draft
+obj-item-storage-box-stingbangs--desc = <B>ВНИМАНИЕ: эти устройства чрезвычайно опасны и при многократном применении могут вызвать тяжёлые травмы или смерть.</B>
+# machine draft
+obj-item-storage-box-stockparts-basic--desc = Содержит набор базовых компонентов.
+# machine draft
+obj-item-storage-box-stockparts-deluxe--desc = Содержит набор компонентов класса люкс.
+# machine draft
+obj-item-storage-box-survival-hug--desc = Особая коробка для чувствительных людей.
+# machine draft
+obj-item-storage-box-swab--desc = Содержит несколько стерильных тампонов для сбора микробиологических образцов.
+# machine draft
+obj-item-storage-box-syndicate-contract_kit--desc = Поставляется контрактникам Синдиката.
+# machine draft
+obj-item-storage-box-syndicate-contractor_loadout--desc = Поставляется контрактникам Синдиката и снабжает их специализированным скафандром и комбинезоном-хамелеоном.
+# machine draft
+obj-item-storage-box-syndicate-horse_box--desc = Набор из куба пони Синдиката и яблока для лучших ковбоев на диком западе станции! Не пеките яблочный пирог!
+# machine draft
+obj-item-storage-box-syndie_kit--desc = Гладкая прочная коробка.
+# machine draft
+obj-item-storage-box-syndie_kit-battle_royale--desc = Здесь всё, чтобы провести величайшее шоу в галактике — «Королевскую схватку».
+# machine draft
+obj-item-storage-box-syndie_kit-bee_grenades--desc = Гладкая прочная коробка, изнутри доносится жужжание. Ой-ой.
+# machine draft
+obj-item-storage-box-syndie_kit-core_gear--desc = Содержит всё необходимое для успеха любому ядерному оперативнику, не уверенному, что ему нужно для успеха в поле. Всё здесь ТОЧНО вам поможет.
+# machine draft
+obj-item-storage-box-syndie_kit-cowboy--desc = Здесь всё, чтобы стать тем самым лихим ковбоем, каким вы всегда мечтали быть. Играйте Одинокого рейнджера или выходите на дело со своей шайкой разбойников.
+# machine draft
+obj-item-storage-box-syndie_kit-imp_deathrattle--desc = Содержит восемь связанных имплантов предсмертного хрипа.
+# machine draft
+obj-item-storage-box-syndie_kit-induction_kit--desc = Здесь всё, чтобы познакомить нового товарища с Синдикатом и всеми его льготами для работников.
+# machine draft
+obj-item-storage-box-syndie_kit-induction_kit-clown--desc = Особый набор вербовки для вступления в цирк Синдиката.
+# machine draft
+obj-item-storage-box-syndie_kit-mail_counterfeit--desc = Коробка с фирменным знаком почтовой службы GLA. На ней красуется девиз: *Почту ничто не остановит*.
+# machine draft
+obj-item-storage-box-syndie_kit-nuke--desc = Коробка с оборудованием и инструкциями для извлечения плутониевых ядер из большинства ядерных боезарядов Nanotrasen.
+# machine draft
+obj-item-storage-box-syndie_kit-origami_bundle--desc = Коробка, полная весьма искусно сконструированных бумажных самолётиков, и руководство «Искусство оригами».
+# machine draft
+obj-item-storage-box-syndie_kit-pinata--desc = Содержит пиньяту оружейного класса и 2 пояса для переноски её содержимого.
+# machine draft
+obj-item-storage-box-syndie_kit-poster_box--desc = Содержит набор демотивирующих плакатов, обеспечивающих минимальную производительность экипажа любой станции Nanotrasen.
+# machine draft
+obj-item-storage-box-syndie_kit-rebarxbowsyndie--desc = Оружие с прицелом: слабо пробивает броню, зато губительно для плоти. Прилагается инструкция по изготовлению особых боеприпасов.
+# machine draft
+obj-item-storage-box-syndie_kit-shotgun_surplus--desc = Паршивая коробка флешеттных патронов 12-го калибра «Donk Spike» от Donk Co. Вопрос, лучше они или хуже обычных флешеттных, остаётся спорным. Donk Co. искренне верила, что за этим изделием будущее производства военных боеприпасов. Широкого распространения оно не получило лишь из-за недостатка веры в него. Вы верите в Донк? Пора это проверить.
+# machine draft
+obj-item-storage-box-syndie_kit-signaler--desc = Здесь всё, что нужно агенту для дистанционного подрыва своих бомб.
+# machine draft
+obj-item-storage-box-syndie_kit-sniper_surplus--desc = Паршивая коробка, полная излишков магазинов .50 BMG. Не такие мощные, но вполне годятся, чтобы свинец не переставал летать.
+# machine draft
+obj-item-storage-box-syndie_kit-supermatter--desc = Коробка с оборудованием и инструкциями для извлечения осколка суперматерии.
+# machine draft
+obj-item-storage-box-syringes--desc = Коробка, полная шприцев.
+# machine draft
+obj-item-storage-box-tail_pin--desc = От 10 лет. ...Откуда это вообще на космической станции? Не староваты ли вы для малышовых игр?
+# machine draft
+obj-item-storage-box-tape_wizard--desc = Коробка с костюмом легендарной звезды эстрады «Супер Мага Ленты». Он слегка застрял на выходе.
+# machine draft
+obj-item-storage-box-teargas--desc = <B>ВНИМАНИЕ: эти устройства чрезвычайно опасны и могут вызвать слепоту и раздражение кожи.</B>
+# machine draft
+obj-item-storage-box-teleport_blocker--desc = Коробка имплантов блюспейс-заземления. Сбоку рисунок: фигура в грозной мантии хмурится и роняет одну-единственную слезу.
+# machine draft
+obj-item-storage-box-tiziran_cans--desc = Коробка с ассортиментом тизиранских консервов — можно есть как есть или готовить с ними.
+# machine draft
+obj-item-storage-box-tiziran_goods--desc = Коробка с ассортиментом свежих тизиранских продуктов — идеально для блюд Империи ящеров.
+# machine draft
+obj-item-storage-box-tiziran_meats--desc = Коробка с ассортиментом свежезамороженного тизиранского мяса и рыбы — ключ к кухне ящеров.
+# machine draft
+obj-item-storage-box-trackimp--desc = Коробка с принадлежностями для слежки за всяким отребьем.
+# machine draft
+obj-item-storage-box-triage_cards--desc = Коробка сортировочных карточек для быстрой оценки тяжести состояния пациента.
+# machine draft
+obj-item-storage-box-wall_flash--desc = В этой коробке всё, чтобы собрать настенную вспышку. <B>ВНИМАНИЕ: вспышки могут серьёзно повредить глаза, требуются защитные очки.</B>
+# machine draft
+obj-item-storage-box-zipties--desc = Коробка, полная стяжек.

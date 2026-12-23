@@ -652,3 +652,77 @@ obj-effect-decal-remains-human-smokey-maintenance = дымящиеся оста�
     .ins = дымящимися останками
     .pre = дымящихся останках
     .gender = plural
+# machine draft
+obj-effect-decal-cleanable-ants--desc = Небольшая колония космических муравьёв. Они привыкли к космическому вакууму, так что лазают не очень.
+# machine draft
+obj-effect-decal-cleanable-ants-fire--desc = Уже не небольшая колония. Мы - народ огня.
+# machine draft
+obj-effect-decal-cleanable-blood--desc = Скользкое и липкое. Может, это стряпня повара?
+# machine draft
+obj-effect-decal-cleanable-blood-drip--desc = Брызги.
+# machine draft
+obj-effect-decal-cleanable-blood-footprints--desc = ЧЬИ ЭТО СЛЕДЫ?
+# machine draft
+obj-effect-decal-cleanable-blood-gibs--desc = Выглядят чрезвычайно жутко.
+# machine draft
+obj-effect-decal-cleanable-blood-gibs-bubblegum--desc = Густая разбрызганная кровь.
+# machine draft
+obj-effect-decal-cleanable-blood-gibs-old--desc = Боже космический, почему это никто не убрал? Воняет ужасно.
+# machine draft
+obj-effect-decal-cleanable-blood-gibs-robot_debris--desc = Бесполезная груда хлама... <i>или нет?</i>
+# machine draft
+obj-effect-decal-cleanable-blood-gibs-robot_debris-old--desc = Похоже, это давно никто не трогал.
+# machine draft
+obj-effect-decal-cleanable-blood-gibs-xeno--desc = Жуть...
+# machine draft
+obj-effect-decal-cleanable-blood-innards--desc = Отвратительная куча кишок и ошмётков.
+# machine draft
+obj-effect-decal-cleanable-blood-oil--desc = Чёрное и жирное. Похоже, Бипски опять напачкал.
+# machine draft
+obj-effect-decal-cleanable-blood-tracks--desc = Похоже на следы колёс.
+# machine draft
+obj-effect-decal-cleanable-blood-trail--desc = Кровавый след.
+# machine draft
+obj-effect-decal-cleanable-blood-trail_holder--desc = Инстинкт подсказывает, что идти по этим следам не стоит.
+# machine draft
+obj-effect-decal-cleanable-blood-xeno--desc = Зелёная и кислотная. Похоже на... <i>кровь?</i>
+# machine draft
+obj-effect-decal-cleanable-brimdust--desc = Пыль из бримдемона. Ценится за свои ботанические свойства.
+# machine draft
+obj-effect-decal-cleanable-concrete_dust--desc = Мелкий порошок, образующийся при разрушении бетонных конструкций.
+# machine draft
+obj-effect-decal-cleanable-crayon--desc = Граффити. Чёртова детвора.
+# machine draft
+obj-effect-decal-cleanable-food-egg_smudge--desc = Из этого, похоже, уже никто не вылупится.
+# machine draft
+obj-effect-decal-cleanable-food-flour--desc = Ещё годится. Правило четырёх секунд!
+# machine draft
+obj-effect-decal-cleanable-food-pie_smudge--desc = Крем от кремового пирога.
+# machine draft
+obj-effect-decal-cleanable-food-plant_smudge--desc = Хлорофилл? Скорее борофилл!
+# machine draft
+obj-effect-decal-cleanable-food-salt--desc = Приличная кучка поваренной соли. Кто-то, должно быть, расстроится.
+# machine draft
+obj-effect-decal-cleanable-food-squid_ink--desc = пятно какой-то чернильной субстанции...
+# machine draft
+obj-effect-decal-cleanable-food-tomato_smudge--desc = Оно красное.
+# machine draft
+obj-effect-decal-cleanable-fuel_pool--desc = Лужа горючего топлива. Разумно убрать её, пока что-нибудь её не подожгло...
+# machine draft
+obj-effect-decal-cleanable-greenglow-waste--desc = Лужа токсичных промышленных отходов. Разъедает пол, если не убрать.
+# machine draft
+obj-effect-decal-cleanable-leaper_sludge--desc = Небольшая лужица жижи со следами яда прыгуна.
+# machine draft
+obj-effect-decal-cleanable-traitor_rune--desc = Кажется, это будет... логотип Синдиката?
+# machine draft
+obj-effect-decal-fakelattice--desc = Лёгкая опорная решётка.
+# machine draft
+obj-effect-decal-hammerandsickle--desc = Коммунизм - могучая сила.
+# machine draft
+obj-effect-decal-remains-human--desc = Похоже на человеческие останки. От них веет чем-то странным.
+# machine draft
+obj-effect-decal-remains-human-smokey-maintenance--desc = Похоже на человеческие останки. От них веет чем-то странным и дымным... Ступайте рядом с ними осторожно.
+# machine draft
+obj-effect-decal-remains-robot--desc = Похоже на останки чего-то механического. От них веет чем-то странным.
+# machine draft
+obj-effect-decal-remains-xeno--desc = Похоже на останки чего-то... инопланетного. От них веет чем-то странным.

@@ -118,3 +118,11 @@ datum-objective_item-steal-traitor-rpd = быстрый раздатчик тр�
 datum-objective_item-steal-traitor-space_law = книга космического закона
 # BandaStation
 datum-objective_item-steal-traitor-telebaton = телескопическую дубинку главы отдела
+# machine draft
+datum-objective_item = дурацкий велосипедный клаксон! Хонк!
+    .gen = дурацкого велосипедного клаксона! Хонк!
+    .dat = дурацкому велосипедному клаксону! Хонк!
+    .acc = дурацкий велосипедный клаксон! Хонк!
+    .ins = дурацким велосипедным клаксоном! Хонк!
+    .pre = дурацком велосипедном клаксоне! Хонк!
+    .gender = male

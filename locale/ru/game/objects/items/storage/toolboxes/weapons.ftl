@@ -20,3 +20,5 @@ constructed = построено!
 bashes-with = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }!
 # machine draft
 you-bash-with = Вы бьёте { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }!
+# machine draft
+you-place-your-paw-on-the-paw = Вы кладёте лапу на сканер лап и слышите тихий щелчок: { CASE($a1, "nom") } открывается!

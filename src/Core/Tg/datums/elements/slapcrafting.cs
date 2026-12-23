@@ -174,7 +174,7 @@ public partial class datum_element_slapcrafting : datum_element
             Dm.append(ref string_results, Dm.list(I18n.T(Tx.text, result_name)));
         }
 
-        examine_list["crafting component"] = I18n.T(Tx.you_think_could_be_used_to_make, source, english_list(string_results));
+        examine_list[I18n.T(Tx.crafting_component)] = I18n.T(Tx.you_think_could_be_used_to_make, source, english_list(string_results));
     }
 
     /// Alerts any examiners to the details of the recipe.
@@ -185,7 +185,7 @@ public partial class datum_element_slapcrafting : datum_element
         foreach (Type recipe in Dm.each<Type>(slapcraft_recipes))
         {
             Type result = Dm.initial(recipe, (datum_crafting_recipe r) => r.result) as Type;
-            Dm.append(ref examine_list, Dm.text("<a href='byond://?src=[];check_recipe=[]'>See Recipe For []</a>", REF(source), REF(recipe), Dm.initial(result, (atom a) => a.name)));
+            Dm.append(ref examine_list, I18n.T(Tx.see_recipe_for, REF(source), REF(recipe), Dm.initial(result, (atom a) => a.name)));
         }
     }
 

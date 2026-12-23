@@ -26,3 +26,9 @@ you-feel-insecure-taking-on-attackers-bu = Вы чувствуете неуве�
 sneak-attack-avoided = скрытая атака предотвращена!
 # machine draft
 sneak-attack = внезапная атака!
+# machine draft
+is-killing-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } убивает себя { CASE($a3, "ins") }! Похоже на попытку приблизиться к богу!
+# machine draft
+is-killing-self-with-it-looks-like-2 = { CAPITALIZE(CASE($a1, "nom")) } убивает себя { CASE($a3, "ins") }! Похоже на попытку отдалиться от бога!
+# machine draft
+you-are-blessed-by-carp-sie-wild = Вас благословил Карп-Си. Дикие космические карпы больше не будут на вас нападать.

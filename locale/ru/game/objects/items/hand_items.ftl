@@ -196,3 +196,15 @@ theres-not-enough-nutrition-in-for-it = В { CASE($a1, "pre") } недостат
 you-deliver-a-chefs-kiss-over-declaring = Вы целуете кончики пальцев над { CASE($a1, "ins") }, объявляя блюдо идеальным.
 # machine draft
 delivers-a-chefs-kiss-over = { CAPITALIZE(CASE($a1, "nom")) } делает поцелуй шеф-повара над { CASE($a2, "ins") }.
+# machine draft
+looks-down-at-your-before-trying-to = { CAPITALIZE(CASE($a1, "nom")) } опускает взгляд на ваш предмет «{ $a2 }» и пытается отвести глаза, но слишком поздно!
+# machine draft
+sees-the-fear-in-your-eyes-as = <b>{ CAPITALIZE(CASE($a1, "nom")) } видит страх в ваших глазах, пока вы пытаетесь отвести взгляд от { CASE($a3, "gen") }!</b>
+# machine draft
+you-cant-bring-yourself-to-noogie-you = Вы не можете заставить себя сделать «крапивку» { CASE($a1, "dat") }! Вы не хотите никому навредить...
+# machine draft
+scoffs-at-s-advance-winds-up-and = { CAPITALIZE(CASE($a1, "nom")) } презрительно фыркает в ответ на попытку { CASE($a2, "gen") }, замахивается и с силой сбивает наглеца на пол!
+# machine draft
+the-nerve-you-wind-back-your-hand = Какая наглость! Вы замахиваетесь и бьёте { CASE($a1, "acc") } так сильно, что сбиваете с ног!
+# machine draft
+wait-a-second-you-didnt-make-this = Постойте, этот { $a1 } сделан не вами. Как можно выдавать его за свой?

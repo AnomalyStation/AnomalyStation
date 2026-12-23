@@ -26,3 +26,5 @@ grey-wait-isnt-it-supposed-to-be = серый - постойте, разве о�
 green = зеленым цветом
 # machine draft
 e-f-p-you-can-make-out-2 = "E, F, P..?" Вы различаете крупные буквы, но мелкие немного расплываются.
+# machine draft
+e-p-d-you-can-hardly-make = "Е, Р, Д..?" Вы едва различаете крупные буквы, не говоря уже о мелких.

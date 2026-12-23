@@ -10,3 +10,5 @@ need-to-unwrench = нужно отвернуть гаечным ключом!
 cant-rotate-in-that-direction = нельзя повернуть в этом направлении!
 # machine draft
 rotation-is-blocked = вращение заблокировано!
+# machine draft
+someone-is-on-it = этим уже кто-то занят!

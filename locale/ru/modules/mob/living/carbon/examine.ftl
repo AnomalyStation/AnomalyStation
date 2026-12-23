@@ -200,3 +200,13 @@ s-medical-sensors-are-sparking = Медицинские датчики { CASE($a
 text-11 = { $a1 } { $a2 } { $a3 }.
 # machine draft
 appear-to-be = { CAPITALIZE(CASE($a1, "nom")) } выглядит так: { $a3 }
+# machine draft
+appear-to-have-committed-suicide-there-i = Похоже, это самоубийство... надежды на спасение нет.
+# machine draft
+text-2 = <a href='byond://?src={ $a1 };embedded_object={ $a2 };embedded_limb={ $a3 }'>{ $a4 }</a>
+# machine draft
+appear-to-have-been-dissected-useless-fo = Похоже, тело уже вскрывали. Для осмотра оно бесполезно... <b><i>пока что.</i></b>
+# machine draft
+text-9 = <a href='byond://?src={ $a1 };hud=m;physical_status=1;examine_time={ $a2 }'>[{ $a3 }]</a>
+# machine draft
+text-10 = <a href='byond://?src={ $a1 };hud=m;mental_status=1;examine_time={ $a2 }'>[{ $a3 }]</a>

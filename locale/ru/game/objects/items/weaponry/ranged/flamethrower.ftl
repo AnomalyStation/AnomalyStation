@@ -16,3 +16,5 @@ secure-the-igniter-first = Сначала закрепите воспламен�
 you = Вы { $a1 } { $a2 }!
 # machine draft
 hits-the-fuel-tank-on-s-rupturing = { CAPITALIZE(CASE($a1, "nom")) } попадает в топливный бак { CASE($a2, "gen") } { CASE($a3, "gen") }, разрывая его! Какой выстрел!
+# machine draft
+you-cant-bring-yourself-to-fire-you = Вы не можете заставить себя выстрелить из { CASE($a1, "gen") }! Вы не хотите никому навредить...

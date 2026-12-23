@@ -1040,3 +1040,71 @@ obj-effect-mob_spawn-ghost_role-venus_human_trap = цветочный бутон
     .ins = цветочным бутоном
     .pre = цветочном бутоне
     .gender = male
+# machine draft
+obj-effect-mob_spawn-ghost_role-drone--desc = Оболочка ремонтного дрона: расходного робота для ремонта станции.
+# machine draft
+obj-effect-mob_spawn-ghost_role-drone-derelict--desc = Давно забытая оболочка дрона. Какая-то она... космически-русская.
+# machine draft
+obj-effect-mob_spawn-ghost_role-drone-snowflake--desc = Оболочка дрона-снежинки, ремонтного дрона со встроенным голографическим проектором для показа шляп и масок.
+# machine draft
+obj-effect-mob_spawn-ghost_role-drone-syndrone--desc = Оболочка синдрона, модифицированного ремонтного дрона для проникновения и уничтожения.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-actor--desc = Гудящая криокапсула. В человеке внутри вы узнаёте местную знаменитость в своём роде.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-director--desc = Гудящая криокапсула. В человеке внутри вы узнаёте местную знаменитость в своём роде.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-exile--desc = Хотя эта стазис-капсула похожа на медицинскую, она, кажется, предназначена хранить что-то очень долго.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-fugitive-bounty--desc = Небольшой слипер, в котором обычно чуть легче переносить дальние перелёты.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-fugitive-mi13--desc = Ваш уровень допуска не позволяет знать, что в этой капсуле и зачем она нужна.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-fugitive-psyker--desc = Криослипер, переделанный так, чтобы ум лежащего оставался острым. Уж как это работает...
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-fugitive-psyker-seer--desc = Обшарпанный, запущенный, но всё же самый заурядный криослипер.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-fugitive-russian--desc = Небольшой слипер, в котором обычно чуть легче переносить дальние перелёты.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-fugitive-spacepol--desc = Небольшой слипер, в котором обычно усыпляют людей для инструктажа по заданию.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-golem--desc = Человекоподобная фигура: пустая, безжизненная и полная возможностей.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-golem-adamantine--desc = Человекоподобная фигура: пустая, безжизненная и полная возможностей.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-hermit--desc = Гудящий слипер с силуэтом человека внутри. Функция стазиса сломана, и его, скорее всего, используют как кровать.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-hermit-icemoon--desc = Гудящий слипер с силуэтом человека внутри. Функция стазиса сломана, и его, скорее всего, используют как кровать.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-hotel_staff--desc = Слипер для долгого стазиса между визитами гостей.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-oldstation--desc = Гудящая криокапсула. Под наросшим льдом едва угадывается униформа. Машина пытается разбудить того, кто внутри.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-oldstation-eng--desc = Гудящая криокапсула. Под наросшим льдом едва угадывается униформа инженера. Машина пытается разбудить того, кто внутри.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-oldstation-sci--desc = Гудящая криокапсула. Под наросшим льдом едва угадывается униформа учёного. Машина пытается разбудить того, кто внутри.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-oldstation-sec--desc = Гудящая криокапсула. Под наросшим льдом едва угадывается униформа службы безопасности. Машина пытается разбудить того, кто внутри.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate--desc = Криослипер, слегка пахнущий ромом.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-grey--desc = Очень грязный криогенный слипер. Вы не уверены, что он вообще работает.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-interdyne--desc = Удивительно чистый криогенный слипер. В его боках видно ваше отражение!
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-irs--desc = Удивительно чистый криогенный слипер. В его боках видно ваше отражение!
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-lustrous--desc = Кристалл с мутировавшим этириалом внутри, он испускает зловещее свечение.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-medieval--desc = Мешок для трупов с дырками, служащий спальником. Кажется, внутри кто-то спит.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-silverscale--desc = Уютно. Хотя есть ощущение, что вам тут быть не положено...
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-pirate-siren--desc = Ранний прототип ныне запрещённых капсул клонирования, которыми пользовались руководители Nanotrasen. Интересно, он ещё работает?
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-prisoner_transport--desc = Слипер, погружающий лежащего в глубокую кому, из которой не выйти, пока слипер не отключится. Стекло этого треснуло, и наружу смотрит бледное спящее лицо.
+# machine draft
+obj-effect-mob_spawn-ghost_role-human-seed_vault--desc = Древняя машина, по-видимому, для хранения растительного материала. Стекло затянуто переплетением лоз.
+# machine draft
+obj-effect-mob_spawn-ghost_role-spider--desc = Кажется, в них слабо пульсирует внутренняя жизнь.
+# machine draft
+obj-effect-mob_spawn-ghost_role-venus_human_trap--desc = Большое пульсирующее растение...

@@ -148,7 +148,6 @@ public sealed partial class ServerHost
             // nothing of the old world stays with a session: its client would be deleted in the new world when its key joins again
             // (one client per key), and its objects would keep the whole old world alive (M10 slice J)
             s.Client = null;
-            s.Localized = false; // the next round's join says it again
             RefreshTextRecording();
             s.Login = null;
             s.HoverOutOfReach = null; // DV691: a thing of the old world
@@ -175,6 +174,7 @@ public sealed partial class ServerHost
                 LastSeenBefore = s.LastSeenBefore,
                 WindowSentMark = s.WindowSentMark,
                 WindowReceivedMark = s.WindowReceivedMark,
+                Localized = s.Localized,
             };
             AddSession(next);
             _byConnection[s.Connection.Id] = next;
@@ -263,7 +263,7 @@ public sealed partial class ServerHost
             if (s.State != SessionState.Joining) continue; // its connection dropped while it waited
             s.LastSeenBefore = _db?.FindPlayer(s.Ckey)?.LastSeen ?? s.LastSeenBefore; // the notes already shown are not shown again
             _db?.UpdatePlayerSeen(s.Ckey, s.Address, RoundId);
-            _queue.Enqueue(new QueuedCommand(world.Tick + 1, s.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, s.Key, WaitsForLoad: s.WaitsForLoad)); // its client builds the next round's world first (DV597)
+            _queue.Enqueue(new QueuedCommand(world.Tick + 1, s.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, s.Key, WaitsForLoad: s.WaitsForLoad, Localized: s.Localized)); // its client builds the next round's world first (DV597)
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"join #{s.Ordinal} {s.Key} at tick {world.Tick} (waited between rounds)"));
         }
         _waiting.Clear();

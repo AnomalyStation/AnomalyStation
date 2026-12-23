@@ -52,3 +52,7 @@ that-world-is-not-unlocked-yet = Этот мир ещё не разблокир�
 you-dont-have-enough-mp-to-heavy = У вас недостаточно MP для тяжёлой атаки!
 # machine draft
 you-dont-have-enough-mp-to-counterattack = У вас недостаточно MP для контратаки!
+# machine draft
+a-mesmerizing-rhumba-beat-starts-playing = Из динамиков игрового автомата начинает звучать завораживающий ритм румбы!
+# machine draft
+s-hand-brushes-the-remote-linked-to = Рука { CASE($a1, "gen") } касается пульта от бомбы, у вас замерло сердце.

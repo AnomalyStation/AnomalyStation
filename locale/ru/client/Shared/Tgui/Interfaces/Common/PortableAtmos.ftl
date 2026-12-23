@@ -26,3 +26,5 @@ eject = Извлечь
 label = Метка
 # machine draft
 no-holding-tank = Нет ёмкости хранения
+# machine draft
+kpa = { $a1 } кПа

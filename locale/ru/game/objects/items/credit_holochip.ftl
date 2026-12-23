@@ -20,3 +20,5 @@ holochip-2 = Голочип
 you-extract-into-a-new-holochip = Вы разделили { $a1 }{ $a2 } в новый голочип.
 # BandaStation: code/game/objects/items/credit_holochip.dm
 fizzles-and-disappears = { CASE($a1, "acc") } шипит и исчезает!
+# machine draft
+credit = кр.

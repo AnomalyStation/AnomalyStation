@@ -18,3 +18,5 @@ calibrating-estimated-wait-time-minutes = Калибровка... Ожидаем
     }.
 # machine draft
 its-still-calibrating = Всё ещё калибруется.
+# machine draft
+this-is-an-automated-message-system-cali = Это автоматическое сообщение. Калибровка системы начата в { $a1 } (PT: { $a2 }).

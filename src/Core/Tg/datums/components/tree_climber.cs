@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_tree_climber;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class datum_component_tree_climber : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_text = null)
     {
         if (current_tree != null)
-            Dm.append(ref examine_text, Dm.text("It is clinging to []!", current_tree));
+            Dm.append(ref examine_text, I18n.T(Tx.it_is_clinging_to, current_tree));
     }
 
     // tg: code/datums/components/tree_climber.dm:59

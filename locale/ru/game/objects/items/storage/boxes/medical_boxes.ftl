@@ -18,3 +18,7 @@ is-the-victim-bleeding-failing-to-follow = &bull; «Пострадавший и�
 otherwise-mark-as-delayed = &bull; В противном случае отметьте как <b>отложенное</b>.
 # machine draft
 card-attached = карта прикреплена
+# machine draft
+this-card-indicates-that-the-patient-is = Эта карточка означает, что пациент мёртв или не должен выжить.
+# machine draft
+there-is-a-guide-to-triage-on = На обороте карточки есть руководство по сортировке пострадавших, если <i>присмотреться</i>.

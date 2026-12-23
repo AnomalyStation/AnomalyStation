@@ -8,3 +8,5 @@ you-clicked-the-sword-again-its-still = Вы снова нажали на меч
 trying-to-click-the-sword-again-its = Пытаетесь снова нажать на меч? Это всё ещё меч.
 # machine draft
 select-cursor = Выбрать курсор
+# machine draft
+you-clicked-the-sword-times-its-still = Вы щёлкнули по мечу раз: { $a1 }... Это всё ещё меч.

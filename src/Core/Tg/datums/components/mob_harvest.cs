@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_mob_harvest;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,11 +97,11 @@ public partial class datum_component_mob_harvest : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (amount_ready < 1)
-            Dm.append(ref examine_list, span_notice(Dm.text("[] seems like they could use a bit more time.", parent)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.seems_like_they_could_use_a_bit, parent)));
         if (amount_ready > 1)
-            Dm.append(ref examine_list, span_notice(Dm.text("[] looks like they can be harvested about [] times.", parent, amount_ready)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.looks_like_they_can_be_harvested_about, parent, amount_ready)));
         if (amount_ready == 1)
-            Dm.append(ref examine_list, span_notice(Dm.text("[] looks ready to be harvested.", parent)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.looks_ready_to_be_harvested, parent)));
     }
 
     ///signal called on parent being attacked with an item

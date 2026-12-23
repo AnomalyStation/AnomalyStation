@@ -18,3 +18,5 @@ progress = Прогресс
 temperature = Температура
 # machine draft
 gases = Газы
+# machine draft
+moles = { $a1 } моль

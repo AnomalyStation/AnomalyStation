@@ -48,3 +48,15 @@ render-scale = Масштаб рендера
 draw-distance = Дальность прорисовки
 # machine draft
 object-distance = Дальность объектов
+# machine draft
+lamps-with-character-shadows = Лампы с тенями персонажей
+# machine draft
+n50-fastest = 50% (самое быстрое)
+# machine draft
+n100-native-no-upscaling = 100% (родное разрешение, без апскейлинга)
+# machine draft
+upscaler = Апскейлер
+# machine draft
+fsr-1-0-basic = FSR 1.0 (базовый)
+# machine draft
+fsr-2-2-sharper = FSR 2.2 (чётче)

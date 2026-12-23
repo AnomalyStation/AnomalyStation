@@ -26,3 +26,7 @@ the-remaining-trash-in-falls-out-onto = Оставшийся мусор из { C
 starts-fishing-around-inside = { CAPITALIZE(CASE($a1, "nom")) } начинает копаться внутри { CASE($a2, "gen") }.
 # machine draft
 you-start-digging-around-in-to-try = Вы начинаете копаться в { CASE($a1, "pre") }, пытаясь что-нибудь вытащить.
+# machine draft
+you-cant-fit-into-perhaps-you-should = { CAPITALIZE(CASE($a1, "nom")) } не помещается в { CASE($a2, "acc") }. Возможно, стоит сначала раздробить или найти ящик для руды.
+# machine draft
+puts-over-head-and-starts-chomping-at = { CAPITALIZE(CASE($a1, "nom")) } надевает { CASE($a2, "acc") } на голову и принимается жевать содержимое! Отвратительно!

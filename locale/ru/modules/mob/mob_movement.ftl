@@ -8,3 +8,7 @@ you-push-off-of-to-propel-yourself = Вы отталкиваетесь от { CA
 you-move-upwards = Вы двигаетесь вверх.
 # BandaStation: code/modules/mob/mob_movement.dm
 you-move-down = Вы двигаетесь вниз.
+# machine draft
+bars-your-passage = { CAPITALIZE(CASE($a1, "nom")) } преграждает вам путь!
+# machine draft
+some-strange-aura-is-blocking-the-way = Какая-то странная аура преграждает путь.

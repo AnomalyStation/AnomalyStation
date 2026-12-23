@@ -8,3 +8,5 @@ too-far = слишком далеко!
 begins-climbing-with = { CAPITALIZE(CASE($a1, "nom")) } начинает залезать на { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
 # machine draft
 you-get-to-work-on-properly-hooking = Вы берётесь за правильное подключение { CASE($a1, "gen") } и переходите { $a2 }.
+# machine draft
+then-click-solid-ground-or-lattice-catwa = Затем щёлкните по твёрдому полу (или решётке/мостику) рядом с отверстием над вами.

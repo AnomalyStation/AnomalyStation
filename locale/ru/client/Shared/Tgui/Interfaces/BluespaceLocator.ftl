@@ -6,3 +6,5 @@ no-active-tracking-implants-detected-wit = Активные имплантаты
 search-targets = Поиск целей...
 # machine draft
 no-targets-matching-search-criteria = Нет целей по критериям поиска
+# machine draft
+distance = Расстояние: { $a1 }

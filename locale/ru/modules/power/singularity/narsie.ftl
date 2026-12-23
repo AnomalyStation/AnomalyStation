@@ -10,3 +10,5 @@ narsie-has-lost-interest-in-you = НАР'СИ ПОТЕРЯЛА К ВАМ ИНТ�
 narsie-hungers-for-your-soul = НАР'СИ ЖАЖДЕТ ВАШЕЙ ДУШИ.
 # machine draft
 narsie-has-chosen-you-to-lead-her = НАР'СИ ВЫБРАЛА ВАС, ЧТОБЫ ПРИВЕСТИ ЕЁ К СЛЕДУЮЩЕЙ ТРАПЕЗЕ.
+# machine draft
+you-feel-conscious-thought-crumble-away = Вы смотрите на { CASE($a1, "acc") } и чувствуете, как ваше сознание мгновенно рассыпается...

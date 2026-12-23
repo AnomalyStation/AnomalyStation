@@ -14,3 +14,13 @@ you-do-a-sick-kickflip-catching-the = Вы делаете классный ки�
 on-cooldown = на перезарядке!
 # machine draft
 text = { $a1 } { $a2 }
+# machine draft
+loudly-honks = { CAPITALIZE(CASE($a1, "nom")) } громко сигналит!
+# machine draft
+you-press-s-horn = Вы жмёте на клаксон { CASE($a1, "gen") }.
+# machine draft
+you-flip-the-switch-for-the-vehicles = Вы щёлкаете выключателем фар.
+# machine draft
+starts-dumping-the-people-inside-of-it = { CAPITALIZE(CASE($a1, "nom")) } начинает выгружать тех, кто внутри.
+# machine draft
+you-prepare-to-thank-the-driver-only = Вы готовитесь поблагодарить водителя, но понимаете, что его не существует.

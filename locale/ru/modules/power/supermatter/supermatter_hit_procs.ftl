@@ -23,3 +23,9 @@ you-can-only-apply-to-that-is = Вы можете применить { CASE($a1,
 you-begin-to-attach-to = Вы начинаете прикреплять { CASE($a1, "acc") } к { CASE($a2, "dat") }...
 # machine draft
 snaps-onto = { CAPITALIZE(CASE($a1, "nom")) } защёлкивается на { CASE($a2, "pre") }.
+# machine draft
+a-horrible-screeching-fills-your-ears-an = Ваши уши наполняет ужасный визг, и вас накрывает волна ужаса...
+# machine draft
+you-fail-to-extract-a-sliver-from = Вам не удаётся извлечь осколок из { CASE($a1, "gen") }! { CAPITALIZE(CASE($a2, "nom")) } больше недостаточно остёр.
+# machine draft
+you-extract-a-sliver-from-begins-to = Вы извлекаете осколок из { CASE($a1, "gen") }. { CAPITALIZE(CASE($a2, "nom")) } начинает бурно реагировать!

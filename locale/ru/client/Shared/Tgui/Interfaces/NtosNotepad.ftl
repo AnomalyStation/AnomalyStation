@@ -50,3 +50,11 @@ this-product-is-licensed-under-the-nt = Этот продукт лицензир
 unknown = Неизвестно
 # machine draft
 ok = ОК
+# machine draft
+ln-col = Стр { $a1 }, стлб { $a2 }
+# machine draft
+do-you-want-to-save-changes-to = Сохранить изменения в { $a1 }?
+# machine draft
+version-7815696ecbf1c96e6894b779456d330e = Версия 7815696ecbf1c96e6894b779456d330e
+# machine draft
+notepad-2 = { $a1 } - Блокнот

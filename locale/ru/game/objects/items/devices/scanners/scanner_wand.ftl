@@ -8,3 +8,5 @@ targets-for-scanning = { CAPITALIZE(CASE($a1, "nom")) } выбирает { CASE(
 you-target-vitals = Вы целитесь в жизненно важные органы { CASE($a1, "gen") }.
 # machine draft
 you-clear-the-scanners-target = Вы очищаете цель сканера.
+# machine draft
+you-try-scanning-before-realizing-youre = Вы пытаетесь просканировать { CASE($a1, "acc") }, но понимаете, что держите сканер задом наперёд. Упс.

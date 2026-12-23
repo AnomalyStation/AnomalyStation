@@ -513,3 +513,97 @@ obj-item-radio-weather_monitor = шахтёрское погодное ради�
     .ins = шахтёрским погодным радио
     .pre = шахтёрском погодном радио
     .gender = neuter
+# machine draft
+obj-item-radio-entertainment-microphone-physical--desc = Без комментариев.
+# machine draft
+obj-item-radio-entertainment-speakers-physical--desc = Портативное одностороннее радио, навсегда настроенное на развлекательную частоту.
+# machine draft
+obj-item-radio-headset--desc = Обновлённый модульный интерком, надевающийся на голову. Принимает ключи шифрования.
+# machine draft
+obj-item-radio-headset-abductor--desc = Продвинутая инопланетная гарнитура для прослушки связи людских космических станций. Зачем ей микрофон? Никто не знает.
+# machine draft
+obj-item-radio-headset-heads-captain--desc = Гарнитура короля.
+# machine draft
+obj-item-radio-headset-heads-captain-alt--desc = Гарнитура босса. Защищает уши от светошумовых гранат.
+# machine draft
+obj-item-radio-headset-heads-ce--desc = Гарнитура парня, который отвечает за то, чтобы станция оставалась запитанной и целой.
+# machine draft
+obj-item-radio-headset-heads-cmo--desc = Гарнитура высококвалифицированного начальника медицины.
+# machine draft
+obj-item-radio-headset-heads-hop--desc = Гарнитура парня, который однажды станет капитаном.
+# machine draft
+obj-item-radio-headset-heads-hos--desc = Гарнитура человека, отвечающего за поддержание порядка и защиту станции.
+# machine draft
+obj-item-radio-headset-heads-hos-advisor--desc = Гарнитура человека, который когда-то отвечал за поддержание порядка и защиту станции...
+# machine draft
+obj-item-radio-headset-heads-hos-alt--desc = Гарнитура человека, отвечающего за поддержание порядка и защиту станции. Защищает уши от светошумовых гранат.
+# machine draft
+obj-item-radio-headset-heads-qm--desc = Гарнитура парня, который заведует отделом снабжения.
+# machine draft
+obj-item-radio-headset-heads-rd--desc = Гарнитура того, кто ведёт общество к технологической сингулярности.
+# machine draft
+obj-item-radio-headset-headset_cargo--desc = Гарнитура, которой пользуются рабы квартирмейстера.
+# machine draft
+obj-item-radio-headset-headset_cargo-mining--desc = Гарнитура шахтёров. В неё встроен аплинк шахтёрской сети, позволяющий быстро передавать команды товарищам и усиливающий голос в условиях низкого давления.
+# machine draft
+obj-item-radio-headset-headset_cent--desc = Гарнитура, которой пользуется высшее руководство Nanotrasen.
+# machine draft
+obj-item-radio-headset-headset_cent-alt--desc = Гарнитура специально для сотрудников экстренного реагирования. Защищает уши от светошумовых гранат.
+# machine draft
+obj-item-radio-headset-headset_com--desc = Гарнитура с командным каналом.
+# machine draft
+obj-item-radio-headset-headset_eng--desc = Для инженеров, которым хочется поболтать, как девчонкам.
+# machine draft
+obj-item-radio-headset-headset_med--desc = Гарнитура для обученного персонала медотсека.
+# machine draft
+obj-item-radio-headset-headset_medsci--desc = Гарнитура, плод союза медицины и науки.
+# machine draft
+obj-item-radio-headset-headset_rob--desc = Сделана специально для робототехников, которые никак не могут определиться с отделом.
+# machine draft
+obj-item-radio-headset-headset_sci--desc = Научная гарнитура. Как обычно.
+# machine draft
+obj-item-radio-headset-headset_sec--desc = Ею пользуются ваши элитные силы безопасности.
+# machine draft
+obj-item-radio-headset-headset_sec-alt--desc = Ею пользуются ваши элитные силы безопасности. Защищает уши от светошумовых гранат.
+# machine draft
+obj-item-radio-headset-headset_srv--desc = Гарнитура обслуживающего персонала, призванного держать станцию сытой, довольной и чистой.
+# machine draft
+obj-item-radio-headset-headset_srvent--desc = Гарнитура, позволяющая общаться по каналу обслуживания и вещать на развлекательный канал.
+# machine draft
+obj-item-radio-headset-headset_srvmed--desc = Гарнитура, позволяющая общаться с медотсеком и отделом обслуживания.
+# machine draft
+obj-item-radio-headset-headset_srvsec--desc = В гарнитуре уголовного правосудия ключ шифрования представляет две самостоятельные, но равно важные группы: СБ, которая расследует преступления, и отдел обслуживания, который оказывает услуги. Это их связь.
+# machine draft
+obj-item-radio-headset-psyker_seer--desc = Психическая гарнитура, созданная для элитных псайкеров-провидцев.
+# machine draft
+obj-item-radio-headset-silicon-human_ai--desc = Гарнитура, которую, по слухам, однажды вживят прямо в мозг в банке.
+# machine draft
+obj-item-radio-headset-syndicate-alt--desc = Гарнитура Синдиката, позволяющая слушать все радиочастоты. Защищает уши от светошумовых гранат.
+# machine draft
+obj-item-radio-intercom--desc = Верный станционный интерком, готовый вступить в дело, даже когда гарнитуры замолкают.
+# machine draft
+obj-item-radio-intercom-ai_private--desc = Интерком, который в основном служит для личной линии напрямую с ИИ станции.
+# machine draft
+obj-item-radio-intercom-ai_private-freerange--desc = Интерком, который в основном служит для личной линии напрямую с ИИ станции. Этот можно настроить на любую частоту в обход шифрования.
+# machine draft
+obj-item-radio-intercom-chapel--desc = Говорите сюда... чтобы исповедаться в своих многочисленных грехах. Скрывает ваш голос, чтобы сохранить их в тайне.
+# machine draft
+obj-item-radio-intercom-command--desc = Особый командный интерком со свободной частотой. Универсальный инструмент, который настраивается на любую частоту и открывает доступ к каналам, где вам быть не положено. Вдобавок у него есть встроенный усилитель голоса для кристально чистой связи.
+# machine draft
+obj-item-radio-intercom-departmental--desc = Станционный интерком, предназначенный в первую очередь для разговоров с сотрудниками отдела.
+# machine draft
+obj-item-radio-intercom-freerange--desc = Особый интерком, который можно настроить на любую частоту в обход шифрования.
+# machine draft
+obj-item-radio-intercom-interrogation-inside--desc = Интерком, транслирующий идущий допрос кому-то, кто, вероятно, делает пометки.
+# machine draft
+obj-item-radio-intercom-interrogation-outside--desc = Интерком для связи с тем, кто находится внутри комнаты допросов, искажающий голоса ради «конфиденциальности».
+# machine draft
+obj-item-radio-intercom-mi13--desc = Говорите сюда, чтобы поговорить с тем, кто находится на этом объекте вместе с вами.
+# machine draft
+obj-item-radio-intercom-prison--desc = Станционный интерком. Похоже, его переделали так, чтобы он не вёл передачу.
+# machine draft
+obj-item-radio-intercom-syndicate--desc = Несите сюда всякую чушь.
+# machine draft
+obj-item-radio-intercom-syndicate-freerange--desc = Изготовленный на заказ интерком Синдиката для передачи на всех частотах Nanotrasen. Особенно дорогой.
+# machine draft
+obj-item-radio-weather_monitor--desc = Метеорадио для враждебных сред. Подаёт звуковые предупреждения о приближении бурь. Имеет доступ к каналу снабжения.

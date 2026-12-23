@@ -68,3 +68,5 @@ rqst = ЗАПРОС
 doors = ДВЕРИ
 # machine draft
 busy = ЗАНЯТ
+# machine draft
+km-h = { $a1 } км/ч

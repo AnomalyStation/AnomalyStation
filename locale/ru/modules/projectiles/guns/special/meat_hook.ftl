@@ -14,3 +14,5 @@ stuffs-the-chain-of-the-down-the = { CAPITALIZE(CASE($a1, "nom")) } запихи
     } покончить с собой!
 # machine draft
 is-snagged-by-s-hook = { CAPITALIZE(CASE($a1, "nom")) } подцеплен крюком { CASE($a2, "gen") }!
+# machine draft
+is-using-the-on-their-head-it = { CAPITALIZE(CASE($a1, "nom")) } пускает в ход { CASE($a2, "acc") } против своей головы! Похоже на попытку самоубийства!

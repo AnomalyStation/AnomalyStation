@@ -171,3 +171,9 @@ not-yours-to-rename = не вам переименовывать!
 stabs-with-precision-s-electronics-with = { CAPITALIZE(CASE($a1, "nom")) } точными ударами повреждает электронику { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }!
 # machine draft
 you-stab-with-precision-s-electronics-wi = Вы точными ударами повреждаете электронику { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }!
+# machine draft
+text-2 = { $a1 ->
+        [anchored] закреплено
+        [unanchored] откреплено
+       *[other] { $a1 }
+    }

@@ -150,7 +150,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice("It can be linked to techfabs, circuit printers and protolathes with a multitool."));
+        dot.Add(span_notice(I18n.T(Tx.it_can_be_linked_to_techfabs_circuit)));
         dot.Add(span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
             dot.Add(span_notice(I18n.T(Tx.the_whole_machine_can_be_apart, EXAMINE_HINT("pried"))));

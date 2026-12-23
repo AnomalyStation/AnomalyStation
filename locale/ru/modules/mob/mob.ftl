@@ -53,3 +53,13 @@ its-too-dark-in-here-to-read = Здесь слишком темно, чтобы 
 you-have-no-mind = У вас нет разума!
 # machine draft
 you-have-to-be-in-the-current = {" "}Вы должны хотя бы в какой-то момент быть в текущем раунде, чтобы иметь его.
+# machine draft
+you-can-examine-closer = <i>Вы можете <a href=byond://?src={ $a1 };run_examinate={ $a2 }>осмотреть</a> { CASE($a3, "acc") } внимательнее...</i>
+# machine draft
+you-have-been-dead-for = Вы мертвы уже { $a1 }.
+# machine draft
+you-must-wait-to-respawn = Чтобы возродиться, нужно подождать { $a1 }!
+# machine draft
+an-intense-magical-aura-pulses-around-as = { CAPITALIZE($a1) }: вокруг пульсирует мощная магическая аура и рассеивается в воздухе!
+# machine draft
+a-feeling-of-cold-splashes-on-as = { CAPITALIZE($a1) }: по коже разливается холод - ваш лоб отражает магию, проникающую в разум!

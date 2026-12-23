@@ -12,3 +12,5 @@ error-in-meteorological-calculation-plea = Ошибка в метеоролог�
 a-storm-is-currently-active-please-seek = В настоящее время активен шторм, пожалуйста, не покидайте укрытие.
 # BandaStation: code/datums/components/weatherannouncer.dm
 the-next-storm-is-inbound-in = Следующий шторм ожидается через { $a1 }.
+# machine draft
+due-to-insufficient-radar-coverage-the-t = Из-за недостаточного покрытия радарами время в этом прогнозе может быть неточным.

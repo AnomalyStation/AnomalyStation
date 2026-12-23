@@ -312,3 +312,45 @@ mob-living-split_personality-traitor = Расщеплённая личность
     .ins = Расщеплённой личностью
     .pre = Расщеплённой личности
     .gender = female
+# machine draft
+mob-living-silicon-pai--desc = Обычный излучатель твердосветовой голограммы пИИ.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite--desc = Элитный монстр, обнаруженный в одной из странных опухолей на Лаваленде.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-broodmother--desc = Пример полового диморфизма: эта самка голиафа сильно отличается внешне от самцов своего вида. Однако она столь же опасна, если не опаснее.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-broodmother_child--desc = Молодой голиаф, недавно рождённый матерью. Хотя они вылупляются из яиц, эти яйца вынашиваются в теле матери, пока не придёт время родиться.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-herald--desc = Чудовищный зверь, стреляющий смертоносными снарядами по угрозам и добыче.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-herald-mirror--desc = Это дьявольское творение магии повторяет атаки вестника. Разбить его кажется логичным.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-legionnaire--desc = Высоченный скелет, воплощение ужасающей силы Легиона.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-legionnairehead--desc = Голова легионера, парящая сама по себе. Близко лучше не подходить, хотя, если она вас заметит, выбора у вас уже не будет.
+# machine draft
+mob-living-simple_animal-hostile-asteroid-elite-pandora--desc = Большой волшебный ящик, схожий с Иерофантом по силе и устройству. Стоит ему открыться, и закрыть его непросто.
+# machine draft
+mob-living-simple_animal-hostile-megafauna--desc = Бейте по слабому месту, чтобы нанести огромный урон.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-bubblegum--desc = Среди демонов резни подобие иерархии возглавляет именно он.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-bubblegum-hallucination--desc = Это точно всего лишь галлюцинация?
+# machine draft
+mob-living-simple_animal-hostile-megafauna-clockwork_defender--desc = Заводной рыцарь-предатель, переживший гибель своих создателей.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-colossus--desc = Чудовищное существо, защищённое мощным щитом.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-demonic_frost_miner--desc = Превосходно экипированный шахтёр, сошедший с ума или одержимый здешними демоническими силами. В любом случае это грозный противник.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-dragon--desc = Стражи некрополя.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-hierophant--desc = Массивная металлическая дубина, висящая в воздухе, словно чего-то ждёт. Она заставит вас плясать под свой ритм.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-legion--desc = Один из множества.
+# machine draft
+mob-living-simple_animal-hostile-megafauna-wendigo--desc = Мифическое легендарное существо-людоед. Его пустые глазницы следят за вами с неутолимым голодом.
+# machine draft
+mob-living-simple_animal-hostile-ooze-gelatinous--desc = Кубическая слизь родом с Шолуса VII.{"\u000A"}С наступлением эры космических полётов этот вид обосновался на станциях переработки отходов нескольких космических колоний.{"\u000A"}Из-за крайне агрессивного и хищного нрава его часто считают третьим по печальной известности инвазивным видом.
+# machine draft
+mob-living-simple_animal-hostile-ooze-grapes--desc = Гроздевидная слизь с Шолуса VII.{"\u000A"}Ксенобиологи считают её одним из самых спокойных и покладистых видов на планете, но о её поведении в дикой природе пока известно мало.{"\u000A"}Она успокаивающе колышется.

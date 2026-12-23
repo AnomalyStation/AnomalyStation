@@ -69,3 +69,11 @@ puts-head-into-and-begins-closing-it = { CAPITALIZE(CASE($a1, "nom")) } засо
         [neuter] ется
         [plural] ются
     } покончить с собой!
+# machine draft
+begins-rubbing-against-self-it-looks-lik = { CAPITALIZE(CASE($a1, "nom")) } начинает тереть { CASE($a2, "acc") } о себя! Похоже на попытку устроить пожар!
+# machine draft
+begins-hitting-neck-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает бить себя по шее { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+is-beating-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } избивает себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+is-putting-head-inside-the-it-looks = { CAPITALIZE(CASE($a1, "nom")) } засовывает голову в { CASE($a3, "acc") }, похоже на попытку самоубийства!

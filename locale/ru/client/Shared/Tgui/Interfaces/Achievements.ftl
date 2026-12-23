@@ -8,3 +8,7 @@ locked = Заблокировано
 unlocked = Открыто
 # machine draft
 score = Счёт
+# machine draft
+earned-times = Получено раз: { $a1 }
+# machine draft
+key = Ключ

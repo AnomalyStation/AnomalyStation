@@ -102,3 +102,5 @@ i-caress-as-squirm-under-my-touch = Я глажу { CASE($a1, "acc") }, когд
 why-am-i-gambling-my-time-and = Почему я трачу свои деньги и время на азартные игры?
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 ill-never-get-it-back = Я никогда финансово не восстановлюсь после этого...
+# machine draft
+some-scavenger-will-surely-find-a-use = Какой-нибудь мусорщик наверняка найдёт применение останкам { CASE($a1, "gen") }. Как практично.

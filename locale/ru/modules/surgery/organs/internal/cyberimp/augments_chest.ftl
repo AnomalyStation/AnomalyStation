@@ -28,3 +28,7 @@ you-feel-shearing-pain-as-your-body = Вы чувствуете режущую �
 core-already-installed = ядро уже установлено!
 # BandaStation: code/modules/surgery/organs/internal/heart/heart_anomalock.dm
 core-installed = ядро установлено
+# machine draft
+your-reviver-implant-shuts-down-and-star = Ваш имплант-реаниматор отключается и начинает перезарядку. Он снова будет готов через { $a1 }.
+# machine draft
+you-feel-a-faint-buzzing-as-your = Вы чувствуете слабое жужжание: имплант-реаниматор начинает латать ваши раны...

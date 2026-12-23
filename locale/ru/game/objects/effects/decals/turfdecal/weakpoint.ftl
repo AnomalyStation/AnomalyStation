@@ -17,3 +17,5 @@ a-strong-enough-explosion-will-cause-to = Достаточно сильный в
 a-new-crack-has-been-spawned-in = Новая трещина появилась в { CASE($a1, "pre") }.
 # machine draft
 weakpoint-created = Слабое место создано
+# machine draft
+is-fully-sealed-eliminating-the-risk-of = { CAPITALIZE(CASE($a1, "nom")) } полностью герметизируется, и слабое место больше не разрастётся.

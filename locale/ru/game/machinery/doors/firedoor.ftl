@@ -91,3 +91,5 @@ you-cut-into-metal = Вы вырезаете { CASE($a1, "acc") } из мета�
 circuit-installed = схема установлена
 # machine draft
 refuses-to-budge = отказывается поддаваться!
+# machine draft
+it-is-welded-shut-the-floor-bolts = Дверь <i>заварена</i>. Напольные болты зафиксированы <b>винтами</b>.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_cleanbot_cleanbot;
 
 namespace Anomaly.Core.Tg;
 
@@ -184,7 +185,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
             user.client.give_award(typeof(datum_award_achievement_misc_cleanboss), user);
         if (weapon == null)
             return dot;
-        Dm.append(ref dot, span_warning(Dm.text("Is that \\a [] taped to it...?", weapon)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.is_that_taped_to_it, weapon)));
         return dot;
     }
 

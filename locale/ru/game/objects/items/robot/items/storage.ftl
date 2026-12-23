@@ -35,3 +35,5 @@ alt-click-will-drop-the-currently-stored-4 = {" "}<i>Alt-клик</i> сброс
 this-circuit-board-doesnt-seem-to-have = У этой платы, похоже, нет стандартных штыревых отверстий для робота. Вы не можете её подобрать.
 # machine draft
 alt-click-will-drop-the-currently-secure = <i>Alt-клик</i> сбросит удерживаемый предмет.
+# machine draft
+your-manipulator-isnt-dexterous-enough-t = ваш манипулятор недостаточно ловок, чтобы нормально с этим работать.

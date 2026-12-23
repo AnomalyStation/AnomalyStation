@@ -197,3 +197,51 @@ obj-item-bedsheet-wiz = простыня волшебника
     .ins = простынёй волшебника
     .pre = простыне волшебника
     .gender = female
+# machine draft
+obj-item-bedsheet--desc = Удивительно мягкая льняная простыня.
+# machine draft
+obj-item-bedsheet-captain--desc = На ней символ Nanotrasen, а соткана она из революционной новой нити, гарантирующей проницаемость 0,01% для большинства нехимических веществ, — модно у большинства современных капитанов.
+# machine draft
+obj-item-bedsheet-ce--desc = Украшена эмблемой с гаечным ключом. Хорошо отражает свет и не пачкается, так что можно не бояться испортить её маслом.
+# machine draft
+obj-item-bedsheet-centcom--desc = Соткана из передовой нанонити для тепла и богато украшена — незаменима для любого чиновника.
+# machine draft
+obj-item-bedsheet-chaplain--desc = Одеяло, сотканное из сердец самих богов... Стоп, это же просто лён.
+# machine draft
+obj-item-bedsheet-clown--desc = Радужное одеяло с вытканной маской клоуна. Слегка пахнет бананами.
+# machine draft
+obj-item-bedsheet-cmo--desc = Стерильное одеяло с эмблемой креста. На нём немного кошачьей шерсти — вероятно, от Рантайма.
+# machine draft
+obj-item-bedsheet-cosmos--desc = Соткана из грёз тех, кто дивится звёздам.
+# machine draft
+obj-item-bedsheet-cult--desc = Если спать под ней, может присниться Нар'Си. Выглядит потрёпанной и светится потусторонним присутствием.
+# machine draft
+obj-item-bedsheet-gondola--desc = Драгоценная простыня из шкуры редкого и необычного зверька, находящегося под угрозой исчезновения.
+# machine draft
+obj-item-bedsheet-hop--desc = Украшена эмблемой с ключом. Для тех редких минут, когда можно отдохнуть и обнять Иана, пока никто не орёт вас по радио.
+# machine draft
+obj-item-bedsheet-hos--desc = Украшена эмблемой со щитом. Преступность не спит, а вы спите, но вы всё равно ЗАКОН!
+# machine draft
+obj-item-bedsheet-medical--desc = «Стерильное» одеяло, обычное для медотсека.
+# machine draft
+obj-item-bedsheet-mime--desc = Очень успокаивающее полосатое одеяло. Под ним весь шум будто стихает.
+# machine draft
+obj-item-bedsheet-nanotrasen--desc = На ней логотип Nanotrasen, и от неё веет долгом.
+# machine draft
+obj-item-bedsheet-patriot--desc = Вы никогда не чувствовали себя свободнее, чем засыпая на этом.
+# machine draft
+obj-item-bedsheet-pirate--desc = На ней эмблема «Весёлого Роджера» и лёгкий запах грога.
+# machine draft
+obj-item-bedsheet-qm--desc = Украшена эмблемой с ящиком на серебряной подкладке. Довольно грубая — самое то, чтобы лечь после тяжёлого дня перекладывания бумажек.
+# machine draft
+obj-item-bedsheet-rainbow--desc = Разноцветное одеяло. На самом деле это несколько разных простыней, разрезанных и сшитых вместе.
+# machine draft
+obj-item-bedsheet-rd--desc = Похоже, на ней эмблема мензурки, а сделана она из огнестойкого материала, хотя вряд ли защитит вас от привычных вам будничных пожаров.
+# machine draft
+obj-item-bedsheet-rd-royal_cape--desc = Величественно.
+# machine draft
+obj-item-bedsheet-rev--desc = Простыня, украденная из спальни чиновника Центрального командования и ставшая символом победы над тиранией Nanotrasen. Золотая эмблема спереди зачёркана.
+# machine draft
+obj-item-bedsheet-syndie--desc = На ней эмблема Синдиката, и от неё веет злом.
+# machine draft
+obj-item-bedsheet-wiz--desc = Особая ткань, зачарованная магией, чтобы ваша ночь была волшебной. Она даже светится!

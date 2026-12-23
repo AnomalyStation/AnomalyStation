@@ -146,3 +146,21 @@ you-trip-over-and-slam-into-it = Вы спотыкаетесь о { CASE($a1, "a
 goes-flying = { CAPITALIZE(CASE($a1, "nom")) } отлетает{ $a2 }!
 # machine draft
 dangerously-fast = {" "}опасно быстро
+# machine draft
+you-are-now-able-to-launch-tackles = Теперь вы можете делать захваты в прыжке! Для этого включите режим броска и{" "}
+# machine draft
+lands-an-expert-on-you-knocking-you = { CAPITALIZE(CASE($a1, "nom")) } мастерски проводит { $a2 } против вас, сильно сбивая вас с ног и удерживая пассивным захватом!
+# machine draft
+lands-a-monsterly-reckless-on-knocking-b = { CAPITALIZE(CASE($a1, "nom")) } проводит чудовищно безрассудный { $a2 } против { CASE($a3, "gen") }, и оба теряют сознание!
+# machine draft
+you-land-a-monsterly-reckless-on-knockin = Вы проводите чудовищно безрассудный { $a1 } против { CASE($a2, "gen") }, и вы оба теряете сознание!
+# machine draft
+lands-a-monsterly-reckless-on-you-knocki = { CAPITALIZE(CASE($a1, "nom")) } проводит чудовищно безрассудный { $a2 } против вас, и вы оба теряете сознание!
+# machine draft
+lands-a-monster-on-knocking-senseless-an = { CAPITALIZE(CASE($a1, "nom")) } проводит сокрушительный { $a2 } против { CASE($a3, "gen") }, оглушая жертву и применяя агрессивный захват!
+# machine draft
+you-land-a-monster-on-knocking-senseless = Вы проводите сокрушительный { $a1 } против { CASE($a2, "gen") }, оглушая жертву и применяя агрессивный захват!
+# machine draft
+lands-a-monster-on-you-knocking-you = { CAPITALIZE(CASE($a1, "nom")) } проводит сокрушительный { $a2 } против вас, оглушая вас и агрессивно прижимая!
+# machine draft
+slams-face-first-into-with-a-concerning = { CAPITALIZE(CASE($a1, "nom")) } врезается лицом в { CASE($a2, "acc") } с тревожным хлюпаньем и тут же обмякает!

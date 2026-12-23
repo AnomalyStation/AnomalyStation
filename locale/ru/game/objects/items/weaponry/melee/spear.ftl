@@ -17,3 +17,7 @@ not-dual-wielded = не в двух руках!
 s-cooldown = перезарядка { CASE($a1, "gen") }!
 # machine draft
 charging-up = зарядка...
+# machine draft
+begins-to-sword-swallow-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает глотать { CASE($a2, "acc") } на манер шпагоглотателя! Похоже на попытку самоубийства!
+# machine draft
+what-do-you-want-your-war-cry = Каким будет ваш боевой клич? Вы будете выкрикивать его, ударяя кого-нибудь в ближнем бою.

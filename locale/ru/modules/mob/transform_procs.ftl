@@ -12,3 +12,7 @@ you-are-job-banned-from-cyborg-appeal = <b>У вас имеется бан на 
 do-you-want-to-play-as = Хотите ли вы играть за - { $a1 }?
 # BandaStation: code/modules/mob/transform_procs.dm
 oh-god-sorry-we-cant-find-an = Мы очень извиняемся, но мы не нашли свободное место для спавна ИИ, потому мы вас поместим на место кого-нибудь.
+# machine draft
+you-are-now-an-alien-hiss = Теперь вы ксеноморф. Шшш.
+# machine draft
+you-are-now-a-slime-blorble = Теперь вы слайм. Бульк.

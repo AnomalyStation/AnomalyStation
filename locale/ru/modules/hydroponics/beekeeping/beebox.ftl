@@ -40,3 +40,5 @@ scrapes-honeycomb-off-of-the-frame = { CAPITALIZE(CASE($a1, "nom")) } соска
 there-is-no-queen-bee-to-remove = Нет королевы пчёл, чтобы её убрать!
 # machine draft
 removes-the-queen-from-the-apiary = { CAPITALIZE(CASE($a1, "nom")) } убирает матку из улья.
+# machine draft
+the-queen-bee-disappeared-disappearing-b = Пчелиная матка исчезла! В последнее время в новостях часто пишут об исчезновении пчёл...

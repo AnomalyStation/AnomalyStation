@@ -24,3 +24,5 @@ change-worn-style = Сменить стиль ношения
 no-tape = нет ленты!
 # machine draft
 nothing-playing = ничего не играет!
+# machine draft
+the-boombox-can-be-worn-in-hand = Бумбокс можно носить в руке или на плече. Alt-ПКМ, чтобы переключить.

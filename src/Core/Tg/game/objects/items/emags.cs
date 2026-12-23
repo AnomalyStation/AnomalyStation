@@ -256,7 +256,7 @@ public partial class obj_item_card_emag_doorjack : obj_item_card_emag
         {
             float timeleft = Dm.num(GlobalProcs.timeleft(charge_timers[i]));
             object loadingbar = num2loadingbar(timeleft / charge_time);
-            Dm.append(dot, span_notice(Dm.text("<b>CHARGE #[]: [] ([])</b>", i, loadingbar, DisplayTimeText(timeleft))));
+            Dm.append(dot, span_notice(I18n.T(Tx.charge, i, loadingbar, DisplayTimeText(timeleft))));
         }
         return dot;
     }

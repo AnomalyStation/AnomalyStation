@@ -4,3 +4,5 @@ youre-a-harmless-dog-bread-hybrid-that = { $a1 }<b> Вы - безобидный 
 you-are-a-bread-dog = Вы хлебная собака!
 # machine draft
 your-name-is-now = Теперь вас зовут <b>{ $a1 }</b>!
+# machine draft
+you-are-would-you-like-to-change = Вы — { $a1 }. Хотите сменить имя на другое?

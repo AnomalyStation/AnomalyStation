@@ -26,3 +26,7 @@ it-has-plasma-tank-and-oxygen-tank = Осталось <b>{ $a1 }</b> { $a1 ->
 it-has-tank-left = Осталось баллонов: <b>{ $a1 }.
 # machine draft
 tank-received = баллон получен
+# machine draft
+plasma = { $a1 }</b> с плазмой
+# machine draft
+oxygen = { $a1 }</b> с кислородом

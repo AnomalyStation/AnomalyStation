@@ -26,3 +26,5 @@ registered-to-group = зарегистрировано на группу { CASE(
 group-already-set = группа уже задана!
 # machine draft
 registered-to-new-group = зарегистрировано в новой группе { $a1 }
+# machine draft
+there-seems-to-be-something-inside-it = Кажется, внутри что-то есть, но отсюда не разобрать что...

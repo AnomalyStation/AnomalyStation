@@ -2761,3 +2761,27 @@ datum-crafting_recipe-wreath = Венок наблюдателя
     .ins = Венком наблюдателя
     .pre = Венке наблюдателя
     .gender = male
+# machine draft
+datum-crafting_recipe-aitater = интеллиКартошка
+    .gen = интеллиКартошки
+    .dat = интеллиКартошке
+    .acc = интеллиКартошку
+    .ins = интеллиКартошкой
+    .pre = интеллиКартошке
+    .gender = female
+# machine draft
+datum-crafting_recipe-aitater-aispook = интеллиФонарь
+    .gen = интеллиФонаря
+    .dat = интеллиФонарю
+    .acc = интеллиФонарь
+    .ins = интеллиФонарём
+    .pre = интеллиФонаре
+    .gender = male
+# machine draft
+datum-crafting_recipe-holosign--desc = Табличка, на ней можно написать что угодно! Теперь в разных цветах!
+# machine draft
+datum-crafting_recipe-jaws_of_recovery--desc = Работает как обычные гидравлические ножницы, позволяя вскрыть любую дверь, и не объявляет о том, какие двери вы вскрываете.
+# machine draft
+datum-crafting_recipe-rebarxbowforced--desc = Гораздо более быстрая перезарядка... ценой шанса подстрелить себя при выстреле.
+# machine draft
+datum-crafting_recipe-signboard--desc = Табличка, на ней можно написать что угодно!

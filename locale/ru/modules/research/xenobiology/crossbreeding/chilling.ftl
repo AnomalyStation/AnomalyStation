@@ -65,3 +65,11 @@ crystallizes-along-s-skin-turning-into-s = { CAPITALIZE(CASE($a1, "nom")) } кр
 blooms-into-a-beautiful-flower = { CAPITALIZE(CASE($a1, "nom")) } расцветает прекрасным цветком!
 # machine draft
 creaks-and-breaks-as-it-shifts-into = { CAPITALIZE(CASE($a1, "nom")) } скрипит и ломается, превращаясь в тяжёлый набор брони!
+# machine draft
+crumbles-into-icy-powder-leaving-behind = { CAPITALIZE(CASE($a1, "nom")) } рассыпается ледяной пылью, оставляя после себя несколько аварийных пайков!
+# machine draft
+lets-out-a-peaceful-ring-as-it = { CAPITALIZE(CASE($a1, "nom")) } разбивается с умиротворяющим звоном, и слаймы поблизости, похоже, успокаиваются.
+# machine draft
+lets-off-golden-light-as-it-melts = { CAPITALIZE(CASE($a1, "nom")) } испускает золотой свет, плавясь и принимая форму яйцевидного устройства!
+# machine draft
+reflects-an-array-of-dazzling-colors-and = { CAPITALIZE(CASE($a1, "nom")) } отражает россыпь ослепительных цветов и света, и энергия устремляется к ближайшим дверям!

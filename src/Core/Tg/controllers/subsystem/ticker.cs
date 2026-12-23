@@ -142,7 +142,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         {
             // for(var/client/C in GLOB.clients) window_flash(C, ignorepref = TRUE): the BYOND window's taskbar flash (the port's client
             // has none) //let them know lobby has opened up.
-            to_chat(world, span_notice(Dm.text("<b>Welcome to []!</b>", station_name())));
+            to_chat(world, span_notice(I18n.T(Tx.welcome_to, station_name())));
             // for(var/channel_tag in CONFIG_GET(str_list/channel_announce_new_game)) send2chat(...): the TGS chat relay
 
             current_state = GAME_STATE_PREGAME;
@@ -322,7 +322,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         log_world(Dm.text("Game start took []s", (world.timeofday - init_start) / 10));
         Waiting.Detach(SSdbcore.SetRoundStart()); // INVOKE_ASYNC(SSdbcore, TYPE_PROC_REF(/datum/controller/subsystem/dbcore,SetRoundStart))
 
-        to_chat(world, span_notice(span_bold(Dm.text("Welcome to [], enjoy your stay!", station_name()))));
+        to_chat(world, span_notice(span_bold(I18n.T(Tx.welcome_to_enjoy_your_stay, station_name()))));
         Dm.output_to(world, sound(((datum_centcom_announcer)SSstation.announcer).get_rand_welcome_sound())); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
 
         current_state = GAME_STATE_PLAYING;

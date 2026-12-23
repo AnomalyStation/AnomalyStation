@@ -70,3 +70,11 @@ successfully-authenticated = Аутентификация успешна
 send-announcement = Отправить объявление
 # machine draft
 discard-announcement = Отбросить объявление
+# machine draft
+requests-console = Консоль запросов: { $a1 }
+# machine draft
+called-reta-may-open-doors-in-area = Вызов: { $a1 }! РЕТА может открывать им двери в зоне.
+# machine draft
+you-have-new-unread-messages = { $a1 }{ $a2 }У вас есть новые непрочитанные сообщения
+# machine draft
+from = { $a1 } от { $a2 }, { $a3 }

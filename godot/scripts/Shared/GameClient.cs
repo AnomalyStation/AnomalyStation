@@ -29,6 +29,12 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     /// <summary>Version 97 (DV597): the Hello said this client loads the world first; its game scene sends Loaded when it has.</summary>
     public bool WaitsForLoad => _waitsForLoad;
+
+    /// <summary>
+    /// Version 125: the Hello says that this client shows a language other than English, so the texts of the join come with their keys.
+    /// A language chosen later is told by <see cref="PlaySession"/>.
+    /// </summary>
+    public bool Localized { get; init; } = Loc.Current != null;
     private DisconnectReason _closeCode;
     private Welcome? _welcome;
     private FeedPhase _phase = FeedPhase.Idle;
@@ -260,7 +266,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         _phase = FeedPhase.Connecting;
         try
         {
-            byte[] hello = Codec.Encode(new Hello(ProtocolVersion.Current, _name, _token, _loginToken, _waitsForLoad));
+            byte[] hello = Codec.Encode(new Hello(ProtocolVersion.Current, _name, _token, _loginToken, _waitsForLoad, Localized));
             _transport.Connect(_host, _port, hello);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)

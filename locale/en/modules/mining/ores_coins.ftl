@@ -26,3 +26,4 @@ the-coin-wont-flip-very-well-with = The coin won't flip very well with something
 flips-it-lands-on = { $a1 } flips { $a2 }. It lands on { $a3 }.
 you-flip-it-lands-on = You flip { $a1 }. It lands on { $a2 }.
 you-hear-the-clattering-of-loose-change = You hear the clattering of loose change.
+credit = credit{ $a1 }

@@ -4,3 +4,5 @@ reset = Сброс
 target = Цель
 # machine draft
 execute = ВЫПОЛНИТЬ
+# machine draft
+current-speed-gq-s = ТЕКУЩАЯ СКОРОСТЬ: { $a1 } GQ/с

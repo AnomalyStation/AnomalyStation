@@ -186,3 +186,5 @@ the-damaged-threads-on-your-chafe = Порванные нити на { CASE($a1,
 you-push-out-of-the-way = Вы убираете { $a1 }.
 # BandaStation: code/modules/clothing/clothing.dm
 you-push-back-into-place = Вы ставите обратно { $a1 }.
+# machine draft
+the-extremely-low-pressure-is-the-bigges = Главная опасность космического вакуума — крайне низкое давление.

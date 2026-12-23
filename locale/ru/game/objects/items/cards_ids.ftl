@@ -280,3 +280,9 @@ honorific-set-display-last-name = звание установлено: пока�
 honorific-set-start-of-full-name = звание установлено: начало полного имени
 # BandaStation: code/game/objects/items/cards_ids.dm
 honorific-set-end-of-full-name = звание установлено: конец полного имени
+# machine draft
+theres-a-holographic-stripe-that-reads-a = Вдоль нижнего края карты идёт голографическая полоса с надписью <b>{ $a1 }</b>.
+# machine draft
+recolored = перекрашенный
+# machine draft
+begins-to-swipe-neck-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } начинает проводить { CASE($a3, "ins") } по своей шее! Похоже, это попытка покончить с собой!

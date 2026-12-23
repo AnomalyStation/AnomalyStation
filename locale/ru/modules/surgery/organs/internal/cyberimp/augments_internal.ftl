@@ -40,3 +40,7 @@ copying-designs = копирование чертежей...
 your-surgical-processor-malfunctions-giv = Ваш хирургический процессор даёт сбой, вызывая непреодолимое желание резать, пилить и зашивать!
 # machine draft
 your-breathing-tube-suddenly-closes = Ваша дыхательная трубка внезапно закрывается!
+# machine draft
+load-surgeries-from-an-operating-compuer-2 = Загрузите операции с операционного компьютера или диска с хирургическими данными.
+# machine draft
+no-surgeries-loaded-surgeries-must-be-lo = Операции не загружены. Операции нужно загрузить <i>до</i> установки.

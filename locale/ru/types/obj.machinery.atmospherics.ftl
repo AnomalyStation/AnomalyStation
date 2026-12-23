@@ -166,3 +166,5 @@ obj-machinery-atmospherics-miner-zauker = Добытчик заукера
     .ins = Добытчиком заукера
     .pre = Добытчике заукера
     .gender = male
+# machine draft
+obj-machinery-atmospherics-miner--desc = Газы, добытые из газового гиганта внизу (вверху?), вытекают через эту огромную вентиляцию.

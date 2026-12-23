@@ -946,3 +946,225 @@ obj-item-ammo_casing-syringegun = пружина шприцемёта
     .ins = пружиной шприцемёта
     .pre = пружине шприцемёта
     .gender = female
+# machine draft
+obj-item-ammo_casing-a223--desc = Гильза .223.
+# machine draft
+obj-item-ammo_casing-a223-phasic--desc = Гильза фазового патрона .223.
+# machine draft
+obj-item-ammo_casing-a40mm--desc = Унитарный фугасный выстрел, который взрывается только после выстрела из гранатомёта.
+# machine draft
+obj-item-ammo_casing-a40mm-flak--desc = Увеличенная дробовая гильза. Старший брат картечи: выпускает плотные титановые поражающие элементы, нанося огромный урон и броне, и плоти.
+# machine draft
+obj-item-ammo_casing-a40mm-incendiary--desc = Унитарный зажигательно-фугасный выстрел, который взрывается только после выстрела из гранатомёта. Устраивает мощный пожар. Любимец инквизиторов.
+# machine draft
+obj-item-ammo_casing-a40mm-rubber--desc = Унитарная резиновая шайба. Старший брат травматической пули. Создана, чтобы остановить кого угодно на месте.
+# machine draft
+obj-item-ammo_casing-a40mm-tear_gas--desc = Унитарный выстрел со слезоточивым газом, который срабатывает только после выстрела из гранатомёта. При ударе выбрасывает в воздух много газа. Отлично подходит для подавления бунтов, протестов и дней рождения!
+# machine draft
+obj-item-ammo_casing-a50ae--desc = Гильза .50AE.
+# machine draft
+obj-item-ammo_casing-a75--desc = Гильза .75.
+# machine draft
+obj-item-ammo_casing-arrow--desc = Тычь-тычь!
+# machine draft
+obj-item-ammo_casing-arrow-ashen--desc = Стрела из жил и кости наблюдателя. Кажется необычайно смертоносной против тварей, из которых сделана.
+# machine draft
+obj-item-ammo_casing-arrow-holy--desc = Святой ныряльщик, ищущий свою цель.
+# machine draft
+obj-item-ammo_casing-arrow-holy-blazing--desc = Святой ныряльщик, ищущий свою цель, благословлённый огнём. Поджигает при попадании, уничтожая стрелу. Но что, если попасть в уже горящую цель...?
+# machine draft
+obj-item-ammo_casing-arrow-plastic--desc = Первые шахтёрские команды сектора Спинвард были довольно коренастыми предками нынешних поселенцев. Они часто не имели доступа к качественным материалам, которые сами добывали, чтобы чинить снаряжение, — всё увозили с объекта. Имея мало выбора и нуждаясь в защите во враждебных условиях Спинварда, они обратились к единственному материалу, которого было в избытке.
+# machine draft
+obj-item-ammo_casing-arrow-poison--desc = Отравленная стрела.
+# machine draft
+obj-item-ammo_casing-arrow-sticky--desc = Липкая стрела. Не острая, но отодрать её от себя после попадания будет довольно трудно и больно.
+# machine draft
+obj-item-ammo_casing-c10mm--desc = Гильза 10 мм.
+# machine draft
+obj-item-ammo_casing-c10mm-ap--desc = Гильза бронебойного патрона 10 мм.
+# machine draft
+obj-item-ammo_casing-c10mm-fire--desc = Гильза зажигательного патрона 10 мм.
+# machine draft
+obj-item-ammo_casing-c10mm-hp--desc = Гильза экспансивного патрона 10 мм.
+# machine draft
+obj-item-ammo_casing-c160smart--desc = Умная пуля .160 с небольшим зарядом разгонного топлива в донце.
+# machine draft
+obj-item-ammo_casing-c357--desc = Гильза .357.
+# machine draft
+obj-item-ammo_casing-c357-match--desc = Гильза .357, изготовленная по чрезвычайно высоким стандартам.
+# machine draft
+obj-item-ammo_casing-c38--desc = Гильза .38.
+# machine draft
+obj-item-ammo_casing-c38-dumdum--desc = Гильза патрона .38 DumDum.
+# machine draft
+obj-item-ammo_casing-c38-flare--desc = Гильза сигнального патрона .38.
+# machine draft
+obj-item-ammo_casing-c38-holy--desc = Счастливая гильза .38. Даже держать её — уже чувствуешь удачу.
+# machine draft
+obj-item-ammo_casing-c38-hotshot--desc = Гильза патрона .38 Hot Shot.
+# machine draft
+obj-item-ammo_casing-c38-iceblox--desc = Гильза патрона .38 Iceblox.
+# machine draft
+obj-item-ammo_casing-c38-match--desc = Гильза .38, изготовленная по чрезвычайно высоким стандартам.
+# machine draft
+obj-item-ammo_casing-c38-match-bouncy--desc = Гильза резинового патрона .38, изготовленная по чрезвычайно прыгучим стандартам.
+# machine draft
+obj-item-ammo_casing-c38-match-true--desc = Гильза патрона .38 True Strike.
+# machine draft
+obj-item-ammo_casing-c38-trac--desc = Гильза патрона .38 «TRAC».
+# machine draft
+obj-item-ammo_casing-c45--desc = Гильза .45.
+# machine draft
+obj-item-ammo_casing-c45-ap--desc = Гильза .45.
+# machine draft
+obj-item-ammo_casing-c45-hp--desc = Гильза .45.
+# machine draft
+obj-item-ammo_casing-c45-inc--desc = Гильза .45.
+# machine draft
+obj-item-ammo_casing-c45-reaper--desc = Гильза патрона «жнец» .45.
+# machine draft
+obj-item-ammo_casing-c46x30mm--desc = Гильза 4.6x30 мм.
+# machine draft
+obj-item-ammo_casing-c46x30mm-ap--desc = Гильза бронебойного патрона 4.6x30 мм.
+# machine draft
+obj-item-ammo_casing-c46x30mm-inc--desc = Гильза зажигательного патрона 4.6x30 мм.
+# machine draft
+obj-item-ammo_casing-c9mm--desc = Гильза 9 мм.
+# machine draft
+obj-item-ammo_casing-c9mm-ap--desc = Гильза бронебойного патрона 9 мм.
+# machine draft
+obj-item-ammo_casing-c9mm-fire--desc = Гильза зажигательного патрона 9 мм.
+# machine draft
+obj-item-ammo_casing-c9mm-hp--desc = Гильза экспансивного патрона 9 мм.
+# machine draft
+obj-item-ammo_casing-canister_shot--desc = Гигантская... ну, банка картечи. Для перезарядки картечного пулемёта Гатлинга.
+# machine draft
+obj-item-ammo_casing-chemgun--desc = Мощная пружина, соединённая с энергетическим синтезатором пробивающих дротиков.
+# machine draft
+obj-item-ammo_casing-dnainjector--desc = Мощная пружина, метающая ДНК-инъекторы.
+# machine draft
+obj-item-ammo_casing-energy--desc = Та часть оружия, что заставляет лазер делать «пиу».
+# machine draft
+obj-item-ammo_casing-foam_dart--desc = Либо Донк, либо никак! Для детей от 8 лет.
+# machine draft
+obj-item-ammo_casing-foam_dart-riot--desc = Чья это была умная идея — разгонять толпу игрушками? От 18 лет.
+# machine draft
+obj-item-ammo_casing-glockroach--desc = Гильза... 0,9 мм? Что?
+# machine draft
+obj-item-ammo_casing-junk--desc = Что в гильзе? Выстрелите и узнаете.
+# machine draft
+obj-item-ammo_casing-m7mm--desc = Гильза 7 мм.
+# machine draft
+obj-item-ammo_casing-m7mm-ap--desc = Гильза 7 мм с закалённым сердечником для пробития бронированных целей.
+# machine draft
+obj-item-ammo_casing-m7mm-bouncy--desc = Гильза резинового патрона 7 мм, изготовленная по неизменно катастрофическим стандартам: паля ею по коридору, можно изрядно разозлить кучу народу.
+# machine draft
+obj-item-ammo_casing-m7mm-hollow--desc = Гильза 7 мм, рассчитанная на больший урон по незащищённым целям.
+# machine draft
+obj-item-ammo_casing-m7mm-incen--desc = Гильза 7 мм с наполненной химикатами капсулой на кончике: лопаясь, она реагирует с атмосферой и порождает огненный шар, охватывающий цель пламенем.
+# machine draft
+obj-item-ammo_casing-m7mm-match--desc = Гильза 7 мм, изготовленная по неизменно высоким стандартам, — с такой можно проделывать крутые трюковые выстрелы.
+# machine draft
+obj-item-ammo_casing-magic--desc = А я и не знал, что магии нужны патроны...
+# machine draft
+obj-item-ammo_casing-magic-hook--desc = Крюк.
+# machine draft
+obj-item-ammo_casing-magic-tentacle--desc = Щупальце.
+# machine draft
+obj-item-ammo_casing-mm20x138--desc = Гильза 20x138 мм.
+# machine draft
+obj-item-ammo_casing-mm40--desc = Снаряд 40 мм.
+# machine draft
+obj-item-ammo_casing-n762--desc = Гильза 7.62x38 мм R.
+# machine draft
+obj-item-ammo_casing-p50--desc = Гильза .50 BMG.
+# machine draft
+obj-item-ammo_casing-p50-disruptor--desc = Гильза разрушающего патрона .50 BMG.
+# machine draft
+obj-item-ammo_casing-p50-incendiary--desc = Гильза зажигательного патрона .50 BMG.
+# machine draft
+obj-item-ammo_casing-p50-marksman--desc = Гильза снайперского патрона .50 калибра.
+# machine draft
+obj-item-ammo_casing-p50-penetrator--desc = Гильза пробивного патрона .50 BMG.
+# machine draft
+obj-item-ammo_casing-p50-surplus--desc = Гильза списанного патрона .50 BMG.
+# machine draft
+obj-item-ammo_casing-pea--desc = Странная гороховая пуля.
+# machine draft
+obj-item-ammo_casing-rebar--desc = Заточенный железный прут. Острый!
+# machine draft
+obj-item-ammo_casing-rebar-healium--desc = Да кому вообще нужен шприцемёт?
+# machine draft
+obj-item-ammo_casing-rebar-hydrogen--desc = Сверхострый прут из чистого металлического водорода. Брони будто и не существует.
+# machine draft
+obj-item-ammo_casing-rebar-paperball--desc = Дзынь!
+# machine draft
+obj-item-ammo_casing-rebar-supermatter--desc = Стоп, как арбалет может стрелять этим и не обратиться в прах?
+# machine draft
+obj-item-ammo_casing-rebar-syndie--desc = Железный прут с вырезанными зазубринами. Очень не хочется, чтобы он в вас застрял.
+# machine draft
+obj-item-ammo_casing-rebar-zaukerite--desc = Осколок кристалла заукерита. Из-за неровных зазубренных краёв извлекать застрявший осколок должен только обученный хирург.
+# machine draft
+obj-item-ammo_casing-rocket--desc = Фугасная ракета 84 мм. Стреляйте в людей и молитесь.
+# machine draft
+obj-item-ammo_casing-rocket-heap--desc = Фугасная ракета 84 мм общего назначения. Для тех случаев, когда нужно, чтобы чего-то просто не стало.
+# machine draft
+obj-item-ammo_casing-rocket-weak--desc = Фугасная ракета 84 мм. Эта не так разрушительна.
+# machine draft
+obj-item-ammo_casing-shotgun--desc = Свинцовая пуля 12-го калибра.
+# machine draft
+obj-item-ammo_casing-shotgun-beanbag--desc = Слабая травматическая пуля для подавления беспорядков.
+# machine draft
+obj-item-ammo_casing-shotgun-breacher--desc = Пуля 12-го калибра по материальным целям. Отлично подходит для быстрого и эффективного вскрытия шлюзов и окон.
+# machine draft
+obj-item-ammo_casing-shotgun-buckshot--desc = Картечный патрон 12-го калибра.
+# machine draft
+obj-item-ammo_casing-shotgun-buckshot-milspec--desc = Картечный патрон 12-го калибра, используемый разными военизированными формированиями и наёмниками.
+# machine draft
+obj-item-ammo_casing-shotgun-dart--desc = Дротик для дробовика. Можно заполнить 15 единицами любого химиката.
+# machine draft
+obj-item-ammo_casing-shotgun-dart-bioterror--desc = Улучшенный дротик для дробовика, наполненный смертоносными токсинами. Можно заполнить 30 единицами любого химиката.
+# machine draft
+obj-item-ammo_casing-shotgun-dart-large--desc = Дротик для дробовика. Можно заполнить 25 единицами любого химиката.
+# machine draft
+obj-item-ammo_casing-shotgun-dragonsbreath--desc = Дробовой патрон, стреляющий россыпью зажигательной дроби.
+# machine draft
+obj-item-ammo_casing-shotgun-executioner--desc = Свинцовая пуля 12-го калибра, созданная, чтобы уничтожать плоть при попадании.
+# machine draft
+obj-item-ammo_casing-shotgun-flechette--desc = Дробовой патрон, начинённый мелкими металлическими дротиками. Пробивает множество крохотных дырок и в мясе, и в кевларе. Полезен, чтобы вывернуть кому-нибудь внутренности наружу.
+# machine draft
+obj-item-ammo_casing-shotgun-flechette-donk--desc = Donk Co., желая создать новый захватывающий патрон для открытого рынка, изобрела то, что назвала «Донк Шип». Флешетта не из обычных чёрных металлов. А... из пластика. Это обернулось финансовым провалом из-за полного отсутствия доверия к продукту. Теперь миллионы этих штук лежат на свалках по всему сектору. Вот один из примеров. Выглядит как донк-покет! На вкус как смерть!
+# machine draft
+obj-item-ammo_casing-shotgun-frag12--desc = Фугасный пробивной патрон для дробовика 12-го калибра.
+# machine draft
+obj-item-ammo_casing-shotgun-incapacitate--desc = Дробовой патрон, начинённый... чем-то. Используется, чтобы обезвреживать цели.
+# machine draft
+obj-item-ammo_casing-shotgun-incendiary--desc = Пуля для дробовика с зажигательным покрытием.
+# machine draft
+obj-item-ammo_casing-shotgun-incendiary-no_trail--desc = Пуля для дробовика с зажигательным покрытием, особо обработанная, чтобы загораться только при ударе.
+# machine draft
+obj-item-ammo_casing-shotgun-ion--desc = Продвинутый дробовой патрон, который с помощью кристалла субпространственного ансибла даёт эффект, подобный стандартной ионной винтовке. Уникальные свойства кристалла дробят импульс на россыпь более слабых зарядов.
+# machine draft
+obj-item-ammo_casing-shotgun-meteorslug--desc = Дробовой патрон с технологией CMC, при выстреле выпускающий массивную пулю.
+# machine draft
+obj-item-ammo_casing-shotgun-milspec--desc = Армейская свинцовая пуля 12-го калибра.
+# machine draft
+obj-item-ammo_casing-shotgun-pulseslug--desc = Хрупкое устройство, которое можно зарядить в дробовик. Капсюль работает как кнопка, запускающая активную среду и выпускающая мощный энергетический разряд. Из-за жара и расхода энергии оно одноразовое, но позволяет поражать цели, с которыми баллистические боеприпасы справляются плохо.
+# machine draft
+obj-item-ammo_casing-shotgun-pulverizer--desc = Свинцовая пуля 12-го калибра, созданная, чтобы дробить кости при попадании.
+# machine draft
+obj-item-ammo_casing-shotgun-rubbershot--desc = Дробовой патрон, плотно набитый резиновыми шариками, чтобы обезвреживать толпы издалека.
+# machine draft
+obj-item-ammo_casing-shotgun-scatterlaser--desc = Продвинутый дробовой патрон, который с помощью микролазера воспроизводит действие рассеивающего лазерного оружия в баллистической упаковке.
+# machine draft
+obj-item-ammo_casing-shotgun-stunslug--desc = Оглушающая тазерная пуля.
+# machine draft
+obj-item-ammo_casing-shotgun-techshell--desc = Высокотехнологичный дробовой патрон, который можно заполнять материалами для получения необычных эффектов.
+# machine draft
+obj-item-ammo_casing-strilka310--desc = Гильза .310 Strilka. «Гильза» — некоторое лукавство: корпуса нет, это просто брусок красного пороха.
+# machine draft
+obj-item-ammo_casing-strilka310-phasic--desc = Гильза фазового патрона .310 Strilka.
+# machine draft
+obj-item-ammo_casing-strilka310-surplus--desc = Гильза .310 Strilka. «Гильза» — некоторое лукавство: корпуса нет, это просто брусок красного пороха. Притом отсыревшего.
+# machine draft
+obj-item-ammo_casing-syringegun--desc = Мощная пружина, метающая шприцы.

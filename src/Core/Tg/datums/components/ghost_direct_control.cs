@@ -101,7 +101,7 @@ public partial class datum_component_ghost_direct_control : datum_component
         mob_living our_mob = (mob_living)parent;
         if (our_mob.stat == DEAD || our_mob.key != null || Dm.truthy(awaiting_ghosts))
             return;
-        Dm.append(ref examine_text, span_boldnotice("You could take control of this mob by clicking on it."));
+        Dm.append(ref examine_text, span_boldnotice(I18n.T(Tx.you_could_take_control_of_this_mob)));
     }
 
     /// Send out a request for a brain

@@ -8,3 +8,5 @@ cheesed-to-meet-you = Рад сыр-тно познакомиться!
 um-cheesed-to-meet-you = Эм... рад-сыр познакомиться?
 # machine draft
 for-you-its-on-the-mouse = Для вас она на мыши.
+# machine draft
+pronoun-their-teeth-are-oddly-shaped-and = %PRONOUN_Their зубы странной формы и желтеют.

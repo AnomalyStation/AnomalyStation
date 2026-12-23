@@ -72,3 +72,9 @@ gags-and-spits-up-a-bit-of = { CAPITALIZE(CASE($a1, "nom")) } давится и 
 you-feel-a-pain-in-your-chest = Вы чувствуете боль в... груди? Там ничего нет там ничего нет нет нет н-
 # machine draft
 hurls-out-the-contents-of-their-stomach = { CAPITALIZE(CASE($a1, "nom")) } извергает содержимое своего желудка!
+# machine draft
+laying-eggs-and-shaping-resin-here-would = Если отложить здесь яйца или вылепить смолу, это перекроет доступ к { CASE($a1, "dat") }. Продолжить?
+# machine draft
+you-prepare-your-neurotoxin-gland-left-c = Вы готовите свою нейротоксиновую железу. <B>ЛКМ, чтобы выстрелить по цели!</B>
+# machine draft
+theres-nothing-in-your-stomach-what-exac = В вашем желудке ничего нет, что именно вы собрались выплёвывать?

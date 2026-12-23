@@ -176,3 +176,13 @@ install = Установить
 attempts-to-enable-the-module = Пытается включить модуль.
 # machine draft
 available-software = Доступное ПО
+# machine draft
+candidate = Кандидат { $a1 }
+# machine draft
+master = Хозяин
+# machine draft
+settings = Настройки: { $a1 }
+# machine draft
+syndicate = {" "}СИНДИКАТ
+# machine draft
+available-system-memory = Доступная память системы: { $a1 }

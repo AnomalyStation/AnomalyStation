@@ -40,3 +40,9 @@ nothing-weird-maybe-tool-must-be-broken = Ничего. Странно, може
 you-activate-tool-you-activate-tool-you = Вы активируете %TOOL%. Вы активируете %TOOL%. Вы активируете %TOOL%. Вы активируете %TOOL%. Вы активируете %TOOL%. Вы активируете %TOOL%. Вы активируете %TOOL%. Почему это не работает??
 # machine draft
 you-activate = Вы активируете { CASE($a1, "acc") }. { $a2 }
+# machine draft
+it-occurs-to-you-that-the-anomaly = До вас доходит, что аномалии, которую вы сканируете, на самом деле здесь нет.
+# machine draft
+something-happens-you-cant-tell-what-the = Что-то происходит. Что именно — непонятно. Интерфейс на %TOOL% остаётся пустым.
+# machine draft
+nothing-interesting-happens-are-you-sure = Ничего интересного не происходит. Вы уверены, что вообще применяете это к чему-нибудь?

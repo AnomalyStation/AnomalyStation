@@ -111,3 +111,7 @@ a-pair-of = {"\u0009"}Пара { $a1 }{ $a2 }.
 empty-eye-sockets = {"\u0009"}Пустые глазницы.
 # machine draft
 text = <i>{ $a1 }</i>
+# machine draft
+you-can-put-items-inside-and-get = Внутрь можно класть предметы и доставать их, произнеся фразу или используя в руке!
+# machine draft
+you-adjust-voice-circuit-but-nothing-hap = Вы настраиваете голосовую схему, но ничего не происходит — вероятно, она сломана.

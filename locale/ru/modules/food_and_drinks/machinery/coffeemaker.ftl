@@ -118,3 +118,9 @@ non-dried-beans-inside-of-coffee-pack = не высушенные зерна в 
 no-beans-added = нет зёрен!
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 took-cup = чашка взята!
+# machine draft
+there-coffee-cup-left = { $a2 ->
+    [one] Осталась { $a2 } кофейная чашка.
+    [few] Осталось { $a2 } кофейные чашки.
+   *[other] Осталось { $a2 } кофейных чашек.
+    }
