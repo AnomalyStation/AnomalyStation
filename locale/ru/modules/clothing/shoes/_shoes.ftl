@@ -24,7 +24,7 @@ begins-fastening-up-waaay-too-tightly-it = { CAPITALIZE(CASE($a1, "nom")) } на
 # machine draft
 is-bashing-own-head-in-with-aint = { CAPITALIZE(CASE($a1, "nom")) } разбивает себе голову с помощью { CASE($a3, "gen") }! Вот это удар по голове!
 # machine draft
-the-are = { $a1 } — { $a2 }.
+the-are = { CAPITALIZE($a1) } — { $a2 }.
 # machine draft
 the-are-all-knotted-together = { CAPITALIZE(CASE($a1, "nom")) } все спутаны вместе.
 # machine draft

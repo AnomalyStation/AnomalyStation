@@ -141,14 +141,14 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
                 {
                     worn_prisoner_id.points += stacking_machine.points;
                     stacking_machine.points = 0;
-                    await say("Points transferred.");
+                    await say(I18n.T(Tx.points_transferred));
                     return TRUE;
                 }
                 else
                 {
                     if (say_cooldown <= world.time) // COOLDOWN_FINISHED, inline (rules 11.1)
                     {
-                        await say("No valid id for point transfer detected.");
+                        await say(I18n.T(Tx.no_valid_id_for_point_transfer_detected));
                         say_cooldown = world.time + 2 * SECONDS;
                     }
                 }
@@ -160,7 +160,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
                 {
                     if (say_cooldown <= world.time)
                     {
-                        await say("Shuttle not found.");
+                        await say(I18n.T(Tx.shuttle_not_found));
                         say_cooldown = world.time + 2 * SECONDS;
                     }
                     return dot;
@@ -171,7 +171,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
                 {
                     if (say_cooldown <= world.time)
                     {
-                        await say("Prisoners may only be released one at a time.");
+                        await say(I18n.T(Tx.prisoners_may_only_be_released_one_at));
                         say_cooldown = world.time + 2 * SECONDS;
                     }
                     return dot;
@@ -182,21 +182,21 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
                     case 1:
                         if (say_cooldown <= world.time)
                         {
-                            await say("Shuttle not found.");
+                            await say(I18n.T(Tx.shuttle_not_found));
                             say_cooldown = world.time + 2 * SECONDS;
                         }
                         break;
                     case 2:
                         if (say_cooldown <= world.time)
                         {
-                            await say("Shuttle already at station.");
+                            await say(I18n.T(Tx.shuttle_already_at_station));
                             say_cooldown = world.time + 2 * SECONDS;
                         }
                         break;
                     case 3:
                         if (say_cooldown <= world.time)
                         {
-                            await say("No permission to dock could be granted.");
+                            await say(I18n.T(Tx.no_permission_to_dock_could_be_granted));
                             say_cooldown = world.time + 2 * SECONDS;
                         }
                         break;
@@ -210,7 +210,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
                             await aas_config_announce(typeof(datum_aas_config_entry_security_labor_stacker), Dm.list(Dm.kv("PERSON", user_mob.real_name)), this, Dm.list(RADIO_CHANNEL_SECURITY));
                         }
                         user_mob.log_message("has completed their labor points goal and is now sending the gulag shuttle back to the station.", LOG_GAME);
-                        await say("Labor sentence finished, shuttle returning.");
+                        await say(I18n.T(Tx.labor_sentence_finished_shuttle_returnin));
                         initiated_launch = TRUE;
                         return TRUE;
                 }
@@ -243,7 +243,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
         if (Dm.truthy(initiated_launch) && length(find_labor_shuttle_mobs()) > 1)
         {
             initiated_launch = FALSE;
-            Waiting.NoSleep(say("Takeoff aborted. Prisoners may only be released one at a time."));
+            Waiting.NoSleep(say(I18n.T(Tx.takeoff_aborted_prisoners_may_only_be_re)));
             return BLOCK_SHUTTLE_MOVE;
         }
         return null;
@@ -346,13 +346,13 @@ public partial class obj_machinery_mineral_labor_points_checker : obj_machinery_
 
         if (!Dm.truthy(prisoner_id.goal)) //no goal to reach
         {
-            await say("No goal required for this ID.");
+            await say(I18n.T(Tx.no_goal_required_for_this_id));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        await say(Dm.text("ID: [].", prisoner_id.registered_name));
-        await say(Dm.text("Points Collected: [] / [].", prisoner_id.points, prisoner_id.goal));
-        await say("Collect points by bringing smelted minerals to the Labor Shuttle stacking machine. Reach your quota to earn your release.");
+        await say(I18n.T(Tx.id, prisoner_id.registered_name));
+        await say(I18n.T(Tx.points_collected, prisoner_id.points, prisoner_id.goal));
+        await say(I18n.T(Tx.collect_points_by_bringing_smelted_miner));
         return ITEM_INTERACT_SUCCESS;
     }
 }

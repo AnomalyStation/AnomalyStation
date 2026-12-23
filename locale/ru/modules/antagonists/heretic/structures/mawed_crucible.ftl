@@ -52,3 +52,5 @@ crubile-fed = тигель накормлен ({ $a1 } / { $a2 })
 you-down-some-of-the-liquid-from = Вы отпиваете жидкости из { CASE($a1, "gen") }. От вкуса вас тошнит, а стекло исчезает.
 # machine draft
 you-drink-the-viscous-liquid-from-causin = Вы выпиваете вязкую жидкость из { CASE($a1, "gen") }, и стекло развеивается.
+# machine draft
+the = {"\u0009"}{ CAPITALIZE($a1) } - { $a2 }

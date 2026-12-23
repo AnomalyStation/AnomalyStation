@@ -17,10 +17,10 @@ buckles-to = { CAPITALIZE(CASE($a1, "nom")) } пристегивает { CASE($a
 # BandaStation: code/game/objects/buckling.dm
 buckles-you-to = { CAPITALIZE(CASE($a1, "nom")) } пристегивает вас к { CASE($a2, "dat") }!
 # BandaStation: code/game/objects/buckling.dm
-unbuckles-self-from = { $a1 } отстегивает себя от { CASE($a3, "gen") }.
+unbuckles-self-from = { CAPITALIZE($a1) } отстегивает себя от { CASE($a3, "gen") }.
 # BandaStation: code/game/objects/buckling.dm
 you-unbuckle-yourself-from = Вы отстегиваете себя от { CASE($a1, "gen") }.
 # BandaStation: code/game/objects/buckling.dm
-unbuckles-from = { $a1 } отстёгивает { CASE($a2, "acc") } от { CASE($a3, "gen") }.
+unbuckles-from = { CAPITALIZE($a1) } отстёгивает { CASE($a2, "acc") } от { CASE($a3, "gen") }.
 # BandaStation: code/game/objects/buckling.dm
-unbuckles-you-from = { $a1 } отстёгивает вас от { CASE($a2, "gen") }.
+unbuckles-you-from = { CAPITALIZE($a1) } отстёгивает вас от { CASE($a2, "gen") }.

@@ -5,17 +5,17 @@ the-patient-must-be-in-a-revivable = пациент должен быть в с�
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
 you-prepare-to-give-s-brain-the = Вы готовитесь дать мозгу { $a1 } искру жизни с помощью { CASE($a2, "acc") }.
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
-prepares-to-give-s-brain-the-spark = { $a1 } готовится дать мозгу { $a2 } искру жизни с помощью { CASE($a3, "acc") }.
+prepares-to-give-s-brain-the-spark = { CAPITALIZE($a1) } готовится дать мозгу { $a2 } искру жизни с помощью { CASE($a3, "acc") }.
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
-prepares-to-give-s-brain-the-spark-2 = { $a1 } готовится дать мозгу { $a2 } искру жизни.
+prepares-to-give-s-brain-the-spark-2 = { CAPITALIZE($a1) } готовится дать мозгу { $a2 } искру жизни.
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
 someone-is-trying-to-zap-your-brain = Кто‑то пытается дать разряд вашему мозгу.
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
 you-successfully-shock-s-brain-with = Вам удаётся успешно ударить мозг { $a1 } разрядом с помощью { CASE($a2, "acc") }...
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
-sends-a-powerful-shock-to-s-brain = { $a1 } посылает мощный разряд в мозг { $a2 } с помощью { CASE($a3, "acc") }...
+sends-a-powerful-shock-to-s-brain = { CAPITALIZE($a1) } посылает мощный разряд в мозг { $a2 } с помощью { CASE($a3, "acc") }...
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
-sends-a-powerful-shock-to-s-brain-2 = { $a1 } посылает мощный разряд в мозг { $a2 }...
+sends-a-powerful-shock-to-s-brain-2 = { CAPITALIZE($a1) } посылает мощный разряд в мозг { $a2 }...
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
 wakes-up-alive-and-aware = ...{ $a1 } приходит в себя - живой и в сознании!
 # machine draft

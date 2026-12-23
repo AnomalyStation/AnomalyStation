@@ -14,3 +14,5 @@ do-you-want-to-play-as = Хотите ли вы играть за - { $a1 }?
 you-have-been-noticed-by-a-ghost = Вас заметил призрак, и он вселился в вас!
 # machine draft
 your-mind-has-managed-to-go-unnoticed = Вашему разуму удалось остаться незамеченным в мире духов.
+# machine draft
+bolt-of-possession = заряд одержимости

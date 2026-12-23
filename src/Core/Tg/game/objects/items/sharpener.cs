@@ -76,7 +76,7 @@ public partial class obj_item_sharpener : obj_item
     // tg: code/game/objects/items/sharpener.dm:67
     public override object update_name(float? updates = null)
     {
-        name = I18n.Kept(Tx.text_2, !Dm.truthy(uses) ? "worn out " : null, Dm.initial(this, "name"));
+        name = I18n.Kept(Tx.text_2, !Dm.truthy(uses) ? I18n.T(Tx.worn_out_2) : null, Dm.initial(this, "name"));
         return base.update_name(updates);
     }
 }

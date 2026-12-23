@@ -37,3 +37,4 @@ insert-board = Insert board
 pry-out-components = Pry out components
 complete-frame = Complete frame
 insert-part = Insert part
+and-components = {" "}and components

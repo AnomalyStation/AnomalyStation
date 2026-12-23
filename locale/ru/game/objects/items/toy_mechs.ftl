@@ -117,7 +117,7 @@ destroys-and-walks-away-victorious = { CAPITALIZE(CASE($a1, "nom")) } уничт
 # machine draft
 you-raise-up-victoriously-over = Вы победно поднимаете { CASE($a1, "acc") } над { CASE($a2, "ins") }!
 # BandaStation: code/datums/martial/sleeping_carp.dm
-collapses = { $a1 } падает!
+collapses = { CAPITALIZE($a1) } падает!
 # machine draft
 demolishes-and-walks-away-victorious = { CAPITALIZE(CASE($a1, "nom")) } разносит { CASE($a2, "acc") } и уходит победителем!
 # machine draft

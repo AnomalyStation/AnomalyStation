@@ -110,7 +110,7 @@ public partial class mob_living_basic_mouse : mob_living_basic
         object cap = config.Get(typeof(datum_config_entry_number_ratcap));
         if (!Dm.truthy(aheal_included) && !Dm.truthy(ckey) && Dm.length(datum_controller_subsystem_mobs.cheeserats) >= Dm.num(cap))
         {
-            visible_message(span_warning(Dm.text("[] twitches, but does not continue moving due to the overwhelming rodent population on the station!", this)));
+            visible_message(span_warning(I18n.T(Tx.twitches_but_does_not_continue_moving_du, this)));
             return null;
         }
 
@@ -208,7 +208,7 @@ public partial class mob_living_basic_mouse : mob_living_basic
     public virtual void on_entered(datum source = null, atom_movable entered = null)
     {
         if (ishuman(entered) && !IS_UNCONSCIOUS_OR_CRIT(this))
-            to_chat(entered, span_notice(Dm.text("[] Squeak!", icon2html(this, entered))));
+            to_chat(entered, span_notice(I18n.T(Tx.squeak, icon2html(this, entered))));
     }
 
     /// Called when a mouse is hand-fed some cheese, it will stop being afraid of humans
@@ -231,8 +231,8 @@ public partial class mob_living_basic_mouse : mob_living_basic
         if (cheese is obj_item_food_cheese_royal)
         {
             visible_message(
-                span_warning(Dm.text("[] devours []! They morph into something... greater!", this, cheese)),
-                span_notice(Dm.text("You devour [], and start morphing into something... greater!", cheese))
+                span_warning(I18n.T(Tx.devours_they_morph_into_something_greate, this, cheese)),
+                span_notice(I18n.T(Tx.you_devour_and_start_morphing_into_somet, cheese))
             );
             await evolve_into_regal_rat();
             qdel(cheese);
@@ -244,8 +244,8 @@ public partial class mob_living_basic_mouse : mob_living_basic
         if (prob(90) || Dm.num(health) < Dm.num(maxHealth))
         {
             visible_message(
-                span_notice(Dm.text("[] nibbles [].", this, cheese)),
-                span_notice(Dm.text("You nibble [][].", cheese, Dm.num(health) < Dm.num(maxHealth) ? ", restoring your health" : ""))
+                span_notice(I18n.T(Tx.nibbles, this, cheese)),
+                span_notice(I18n.T(Tx.you_nibble, cheese, Dm.num(health) < Dm.num(maxHealth) ? I18n.T(Tx.restoring_your_health) : ""))
             );
             await adjust_brute_loss(-Dm.num(maxHealth));
         }
@@ -255,15 +255,15 @@ public partial class mob_living_basic_mouse : mob_living_basic
         else if (Dm.length(datum_controller_subsystem_mobs.cheeserats) >= Dm.num(cap))
         {
             visible_message(
-                span_warning(Dm.text("[] carefully eats [], hiding it from the [] mice on the station!", this, cheese, cap)),
-                span_notice(Dm.text("You carefully nibble [], hiding it from the [] other mice on board the station.", cheese, cap))
+                span_warning(I18n.T(Tx.carefully_eats_hiding_it_from_the_mice, this, cheese, cap)),
+                span_notice(I18n.T(Tx.you_carefully_nibble_hiding_it_from_the, cheese, cap))
             );
         }
         else
         {
             visible_message(
-                span_notice(Dm.text("[] nibbles through [], attracting another mouse!", this, cheese)),
-                span_notice(Dm.text("You nibble through [], attracting another mouse!", cheese))
+                span_notice(I18n.T(Tx.nibbles_through_attracting_another_mouse, this, cheese)),
+                span_notice(I18n.T(Tx.you_nibble_through_attracting_another_mo, cheese))
             );
             create_a_new_rat();
         }
@@ -278,7 +278,7 @@ public partial class mob_living_basic_mouse : mob_living_basic
         mob_living_basic_regal_rat_controlled regalrat = Dm.@new<mob_living_basic_regal_rat_controlled>(loc);
         if (mind != null)
             await mind.transfer_to(regalrat);
-        Waiting.Detach(regalrat.say("RISE, MY SUBJECTS! SCREEEEEEE!"));
+        Waiting.Detach(regalrat.say(I18n.T(Tx.rise_my_subjects_screeeeeee)));
         qdel(this);
     }
 
@@ -296,9 +296,9 @@ public partial class mob_living_basic_mouse : mob_living_basic
         if (Dm.truthy(cable.avail()) && !HAS_TRAIT(this, TRAIT_SHOCKIMMUNE) && prob(cable_zap_prob))
         {
             visible_message(
-                span_warning(Dm.text("[] chews through \\the []. It's toast!", this, cable)),
-                span_userdanger(Dm.text("As you bite deeply into [], you suddenly realize this may have been a bad idea.", cable)),
-                span_hear("You hear electricity crack.")
+                span_warning(I18n.T(Tx.chews_through_its_toast, this, cable)),
+                span_userdanger(I18n.T(Tx.as_you_bite_deeply_into_you_suddenly, cable)),
+                span_hear(I18n.T(Tx.you_hear_electricity_crack))
             );
             // Finely toasted
             ADD_TRAIT(this, TRAIT_BEING_SHOCKED, TRAIT_GENERIC);
@@ -310,8 +310,8 @@ public partial class mob_living_basic_mouse : mob_living_basic
         else
         {
             visible_message(
-                span_warning(Dm.text("[] chews through \\the [].", this, cable)),
-                span_notice(Dm.text("You chew through \\the [].", cable))
+                span_warning(I18n.T(Tx.chews_through, this, cable)),
+                span_notice(I18n.T(Tx.you_chew_through, cable))
             );
         }
 
@@ -455,7 +455,7 @@ public partial class obj_item_food_deadmouse : obj_item_food
         float trans_amount = Dm.num(own_reagents.maximum_volume) - Dm.num(own_reagents.total_volume) * (4f / 3);
         if (Dm.truthy(target_reagents.has_reagent(typeof(datum_reagent_fuel))) && Dm.truthy(await target_reagents.trans_to(this, trans_amount)))
         {
-            to_chat(user, span_notice(Dm.text("You dip [] into [].", this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dip_into, this, interacting_with)));
             return ITEM_INTERACT_SUCCESS;
         }
         return null;

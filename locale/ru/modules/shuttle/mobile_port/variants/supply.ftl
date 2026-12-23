@@ -22,3 +22,11 @@ goody-crate-purchased-by = ящик с подарками — куплен: { $a
 goody-case-purchased-by = кейс с подарками — куплен: { $a1 }
 # machine draft
 order-was-cancelled-due-to-insufficient = Заказ №{ $a1 } ({ $a2 }) отменён из-за нехватки материалов на рынке!
+# machine draft
+crate-order = { CASE($a1, "nom") } — №{ $a2 }
+    .gen = { CASE($a1, "gen") } — №{ $a2 }
+    .dat = { CASE($a1, "dat") } — №{ $a2 }
+    .acc = { CASE($a1, "acc") } — №{ $a2 }
+    .ins = { CASE($a1, "ins") } — №{ $a2 }
+    .pre = { CASE($a1, "pre") } — №{ $a2 }
+    .gender = { GENDER($a1) }

@@ -1,7 +1,7 @@
 # machine draft
 you-loosen-the-securing-screws-on-the = Вы ослабляете крепёжные винты сбоку, позволяя опустить направляющий край и достать провода.
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 you-add-the-pipe-cleaners-to-it = Вы добавляете очистители труб в { CASE($a1, "acc") }. Теперь там { $a2 }.
 # machine draft
@@ -21,3 +21,5 @@ is-empty = { CAPITALIZE(CASE($a1, "nom")) } пуст{ GENDER($a1) ->
     }!
 # machine draft
 you-attempt-to-loosen-the-securing-screw = Вы пытаетесь ослабить крепёжные винты сбоку, но всё разваливается!
+# machine draft
+color-changed-to = Цвет изменён: { $a1 }!

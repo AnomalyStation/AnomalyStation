@@ -27,3 +27,5 @@ points-at = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "a
 you-just-recently-called-out-for-aid = Вы совсем недавно взывали о помощи. Не стоит раздражать духов!
 # BandaStation: code/datums/elements/wall_tearer.dm
 interrupted = прервано!
+# machine draft
+spectral-blade = Призрачный клинок

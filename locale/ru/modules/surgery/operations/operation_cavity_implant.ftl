@@ -23,7 +23,7 @@ you-can-feel-something-being-inserted-in = Вы чувствуете, что ч�
 # BandaStation: code/modules/surgery/operations/operation_cavity_implant.dm
 you-cant-seem-to-fit-in-s = Вы не можете вместить { CASE($a1, "acc") } в грудь у { CASE($a2, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_cavity_implant.dm
-cant-seem-to-fit-in-s = { $a1 } не может вместить { CASE($a2, "acc") } в грудь у { CASE($a3, "gen") }!
+cant-seem-to-fit-in-s = { CAPITALIZE($a1) } не может вместить { CASE($a2, "acc") } в грудь у { CASE($a3, "gen") }!
 # machine draft
 you-stuff-into = Вы запихиваете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # BandaStation: code/modules/food_and_drinks/machinery/gibber.dm
@@ -45,7 +45,7 @@ you-feel-a-serious-pain-in-your = Вы чувствуете сильную бо�
 # machine draft
 you-find-nothing-to-remove-from = Вы не находите ничего, что можно убрать с { CASE($a1, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_implant_removal.dm
-finds-nothing-to-remove-from = { $a1 } не находит ничего, что можно было бы извлечь из { CASE($a2, "gen") }.
+finds-nothing-to-remove-from = { CAPITALIZE($a1) } не находит ничего, что можно было бы извлечь из { CASE($a2, "gen") }.
 # machine draft
 you-pull-out-of = Вы вытаскиваете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_parrot_parrot_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_strippable_item_parrot_headset : datum_strippable_ite
 
         if (equipping is not obj_item_radio_headset)
         {
-            to_chat(user, span_warning(Dm.text("[] won't fit!", equipping)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit, equipping)));
             return FALSE;
         }
 
@@ -57,7 +58,7 @@ public partial class datum_strippable_item_parrot_headset : datum_strippable_ite
 
         parrot_source.ears = radio;
 
-        to_chat(user, span_notice(Dm.text("You fit [] onto [].", radio, source)));
+        to_chat(user, span_notice(I18n.T(Tx.you_fit_onto, radio, source)));
         return null;
     }
 
@@ -74,7 +75,7 @@ public partial class datum_strippable_item_parrot_headset : datum_strippable_ite
         if (!IS_UNCONSCIOUS_OR_CRIT(parrot_source))
         {
             DmList list_of_channels = parrot_source.get_available_channels();
-            await parrot_source.say(Dm.text("[]BAWWWWWK LEAVE THE HEADSET BAWKKKKK!", list_of_channels != null ? Dm.text("[] ", pick(list_of_channels)) : null), forced: "attempted headset removal");
+            await parrot_source.say(I18n.T(Tx.bawwwwwk_leave_the_headset_bawkkkkk, list_of_channels != null ? Dm.text("[] ", pick(list_of_channels)) : null), forced: "attempted headset removal");
         }
 
         return TRUE;

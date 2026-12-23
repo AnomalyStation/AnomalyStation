@@ -5,9 +5,9 @@ i-hate-hugs = Ненавижу обниматься.
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 theyre-squeezing-me-too-tightly = Меня сжали в объятьях слишком сильно!
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
-is-nice-but-i-wish-theyd-stop = { $a1 } приятный человек, но мне хотелось бы, чтобы он перестал меня трогать
+is-nice-but-i-wish-theyd-stop = { CAPITALIZE($a1) } приятный человек, но мне хотелось бы, чтобы он перестал меня трогать
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
-is-way-too-nice-for-this-station = { $a1 } слишком приятный для этой станции.
+is-way-too-nice-for-this-station = { CAPITALIZE($a1) } слишком приятный для этой станции.
 # machine draft
 was-very-nice-to-me = { CAPITALIZE(CASE($a1, "nom")) } был{ GENDER($a1) ->
        *[male] {""}

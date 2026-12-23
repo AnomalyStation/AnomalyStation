@@ -116,7 +116,7 @@ public partial class datum_round_event_earthquake : datum_round_event
         notify_ghosts(
             I18n.T(Tx.the_earthquakes_epicenter_has_been_locat, get_area_name(epicenter)),
             source: epicenter,
-            header: "Rumble Rumble Rumble!"
+            header: I18n.T(Tx.rumble_rumble_rumble)
         );
         return null;
     }

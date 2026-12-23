@@ -63,7 +63,7 @@ public partial class datum_round_event_radiation_leak : datum_round_event
             location_descriptor = (area)get_area(the_source_of_our_problems);
 
         priority_announce(I18n.T(Tx.a_radiation_leak_has_been_detected_in,
-            (object)location_descriptor ?? "an unknown area", pick("mechanics", "engineers", "scientists", "interns", "sensors", "readings")),
+            (object)location_descriptor ?? I18n.T(Tx.an_unknown_area), pick("mechanics", "engineers", "scientists", "interns", "sensors", "readings")),
             I18n.T(Tx.engineering_division, command_name()));
     }
 

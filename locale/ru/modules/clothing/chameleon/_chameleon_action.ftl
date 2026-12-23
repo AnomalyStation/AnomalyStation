@@ -16,3 +16,7 @@ change-appearance = Изменить внешний вид { $a1 ->
         [Gun] оружия
        *[other] предмета
     }
+# machine draft
+chameleon-settings = Настройки хамелеона
+# machine draft
+select-to-change-into = Выберите облик для смены: { WORD($a1) }

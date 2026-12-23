@@ -380,7 +380,7 @@ public partial class obj_machinery_recycler : obj_machinery
             playsound(this, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
 
         if (iscarbon(living_mob) && !IS_UNCONSCIOUS_OR_CRIT(living_mob))
-            await living_mob.say("ARRRRRRRRRRRGH!!!", forced: "recycler grinding");
+            await living_mob.say(I18n.T(Tx.arrrrrrrrrrrgh), forced: "recycler grinding");
 
         if (!issilicon(living_mob))
         {

@@ -7,7 +7,7 @@ turn-on = включить
 # machine draft
 powers-on = { CAPITALIZE(CASE($a1, "nom")) } включается.
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
-shuts-down = { $a1 } выключается.
+shuts-down = { CAPITALIZE($a1) } выключается.
 # machine draft
 you-power-on = Вы включаете питание { CASE($a1, "gen") }.
 # machine draft

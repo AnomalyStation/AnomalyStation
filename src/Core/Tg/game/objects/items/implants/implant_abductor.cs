@@ -21,7 +21,7 @@ public partial class obj_item_implant_abductor : obj_item_implant
         object dot = await base.activate(__extra);
         if (Dm.truthy(on_cooldown))
         {
-            to_chat(imp_in, span_warning(Dm.text("You must wait [] seconds to use [] again!", Dm.num(timeleft(on_cooldown)) * 0.1f, this)));
+            to_chat(imp_in, span_warning(I18n.T(Tx.you_must_wait_seconds_to_use_again, Dm.num(timeleft(on_cooldown)) * 0.1f, this)));
             return null;
         }
 

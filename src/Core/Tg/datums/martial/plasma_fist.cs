@@ -66,7 +66,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
     // tg: code/datums/martial/plasma_fist.dm:42
     public virtual async DmTask<object> Tornado(mob_living attacker = null, mob_living defender = null)
     {
-        await attacker.say("TORNADO SWEEP!", forced: "plasma fist");
+        await attacker.say(I18n.T(Tx.tornado_sweep_2), forced: "plasma fist");
         // dance_rotate sets waitfor = FALSE (__HELPERS/mobs.dm)
         Waiting.Detach(dance_rotate(attacker, Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.playsound), attacker, "sound/items/weapons/punch1.ogg", 15, TRUE, -1)));
         await tornado_spell.cast(attacker);
@@ -87,7 +87,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
         playsound(defender, "sound/items/weapons/punch1.ogg", 50, TRUE, -1);
         var throw_target = get_edge_target_turf(defender, get_dir(defender, get_step_away(defender, attacker))) as atom;
         await defender.throw_at(throw_target, 200, 4, attacker);
-        await attacker.say("HYAH!", forced: "plasma fist");
+        await attacker.say(I18n.T(Tx.hyah), forced: "plasma fist");
         log_combat(attacker, defender, "threw back (Plasma Fist)");
         return TRUE;
     }
@@ -99,7 +99,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
 
         await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);
         playsound(defender, "sound/items/weapons/punch1.ogg", 50, TRUE, -1);
-        await attacker.say("PLASMA FIST!", forced: "plasma fist");
+        await attacker.say(I18n.T(Tx.plasma_fist), forced: "plasma fist");
         defender.visible_message(
             span_danger(I18n.T(Tx.hits_with_the_plasma_fist_technique, attacker, defender)),
             span_userdanger(I18n.T(Tx.youre_suddenly_hit_with_the_plasma_fist, attacker)),
@@ -141,7 +141,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
     // tg: code/datums/martial/plasma_fist.dm:105
     public virtual async DmTask<object> Apotheosis(mob_living user = null, mob_living target = null)
     {
-        await user.say("APOTHEOSIS!!", forced: "plasma fist");
+        await user.say(I18n.T(Tx.apotheosis_2), forced: "plasma fist");
         if (user is mob_living_carbon_human human_attacker)
         {
             human_attacker.set_species(typeof(datum_species_plasmaman));
@@ -210,7 +210,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
     // tg: code/datums/martial/plasma_fist.dm:158
     public override async DmTask<object> grab_act(mob_living attacker = null, mob_living defender = null)
     {
-        if (Dm.truthy(await defender.check_block(attacker, 0, Dm.text("[]'s grab", attacker), UNARMED_ATTACK)))
+        if (Dm.truthy(await defender.check_block(attacker, 0, I18n.T(Tx.s_grab, attacker), UNARMED_ATTACK)))
             return MARTIAL_ATTACK_FAIL;
 
         await add_to_streak("G", defender);
@@ -224,11 +224,11 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
 
         var martial = LAZYACCESS(holder.martial_arts, 1) as datum_martial_art_plasma_fist; // GET_ACTIVE_MARTIAL_ART(holder) (__DEFINES/combat.dm:353), inline
         Dm.append(dot, I18n.T(Tx.you_clench_your_fists_and_have_a));
-        Dm.append(dot, I18n.T(Tx.punch_punch_shove_repulses_opponent_and, span_notice("Tornado Sweep")));
+        Dm.append(dot, I18n.T(Tx.punch_punch_shove_repulses_opponent_and, span_notice(I18n.T(Tx.tornado_sweep))));
         Dm.append(dot, I18n.T(Tx.shove_punch_shove_throws_the_opponent_an, span_notice("Throwback")));
-        Dm.append(dot, I18n.T(Tx.punch_shove_shove_shove_punch_instantly, span_notice("The Plasma Fist"), Dm.truthy(martial.nobomb) ? "" : I18n.T(Tx.each_kill_with_this_grows_your_explosion, span_notice("Apotheosis"))));
+        Dm.append(dot, I18n.T(Tx.punch_shove_shove_shove_punch_instantly, span_notice(I18n.T(Tx.the_plasma_fist)), Dm.truthy(martial.nobomb) ? "" : I18n.T(Tx.each_kill_with_this_grows_your_explosion, span_notice(I18n.T(Tx.apotheosis)))));
         if (!Dm.truthy(martial.nobomb))
-            Dm.append(dot, I18n.T(Tx.use_on_yourself_sends_you_away_in, span_notice("Apotheosis"), span_notice("The Plasma Fist")));
+            Dm.append(dot, I18n.T(Tx.use_on_yourself_sends_you_away_in, span_notice(I18n.T(Tx.apotheosis)), span_notice(I18n.T(Tx.the_plasma_fist))));
         return dot;
     }
 }

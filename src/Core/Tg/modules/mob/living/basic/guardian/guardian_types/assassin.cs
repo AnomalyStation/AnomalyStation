@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_assassin;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class mob_living_basic_guardian_assassin : mob_living_basic_guard
         datum_action_cooldown_guardian_toggle_mode_assassin stealth_ability = Dm.locate_type(typeof(datum_action_cooldown_guardian_toggle_mode_assassin), actions) as datum_action_cooldown_guardian_toggle_mode_assassin;
         if (Dm.truthy(stealthed))
         {
-            to_chat(this, span_bolddanger("You exit stealth."));
+            to_chat(this, span_bolddanger(I18n.T(Tx.you_exit_stealth)));
             remove_status_effect(typeof(datum_status_effect_guardian_stealth));
             if (stealth_ability != null)
                 await stealth_ability.build_all_button_icons();
@@ -41,7 +42,7 @@ public partial class mob_living_basic_guardian_assassin : mob_living_basic_guard
         }
         if (!Dm.truthy(is_deployed()))
         {
-            to_chat(this, span_bolddanger("You have to be manifested to enter stealth!"));
+            to_chat(this, span_bolddanger(I18n.T(Tx.you_have_to_be_manifested_to_enter)));
             return;
         }
         await apply_status_effect(typeof(datum_status_effect_guardian_stealth));
@@ -54,7 +55,7 @@ public partial class mob_living_basic_guardian_assassin : mob_living_basic_guard
     [SignalHandler]
     public virtual void on_forced_unstealth(mob_living source = null)
     {
-        visible_message(span_danger(Dm.text("\\The [] suddenly appears!", this)));
+        visible_message(span_danger(I18n.T(Tx.suddenly_appears, this)));
         manifest_cooldown = world.time + 4 * SECONDS; // COOLDOWN_START, inline
         datum_action_cooldown_guardian_toggle_mode_assassin stealth_ability = Dm.locate_type(typeof(datum_action_cooldown_guardian_toggle_mode_assassin), actions) as datum_action_cooldown_guardian_toggle_mode_assassin;
         if (stealth_ability != null)
@@ -79,7 +80,7 @@ public partial class datum_status_effect_guardian_stealth : datum_status_effect
             basic_owner.wound_bonus = stealth_wound_bonus;
             basic_owner.obj_damage = 0;
         }
-        to_chat(owner, span_bolddanger("You enter stealth, empowering your next attack."));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_enter_stealth_empowering_your_next_a)));
         animate(owner, Dm.named("alpha", 15), Dm.named("time", 0.5f * SECONDS));
 
         RegisterSignals(owner, Dm.list(COMSIG_GUARDIAN_RECALLED, COMSIG_HOSTILE_POST_ATTACKINGTARGET), nameof(forced_exit));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_stray_bullet;
 
 namespace Anomaly.Core.Tg;
 
@@ -129,12 +130,12 @@ public partial class obj_projectile_hallucination : obj_projectile
     {
         if (hit_mob == parent.hallucinator)
         {
-            to_chat(parent.hallucinator, span_userdanger(Dm.text("[] is hit by \\a [] in the chest!", hit_mob, this)));
+            to_chat(parent.hallucinator, span_userdanger(I18n.T(Tx.is_hit_by_in_the_chest, hit_mob, this)));
             await apply_effect_to_hallucinator(parent.hallucinator);
         }
 
         else if (Dm.@in(hit_mob, view(parent.hallucinator)))
-            to_chat(parent.hallucinator, span_danger(Dm.text("[] is hit by \\a [] in the chest!", hit_mob, this)));
+            to_chat(parent.hallucinator, span_danger(I18n.T(Tx.is_hit_by_in_the_chest, hit_mob, this)));
 
         if (Dm.eq(damage_type, BRUTE))
         {

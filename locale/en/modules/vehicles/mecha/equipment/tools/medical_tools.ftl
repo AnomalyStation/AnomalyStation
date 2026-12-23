@@ -23,3 +23,4 @@ analyzing-reagents = Analyzing reagents...
 reagent-analyzed-identified-as-and-added = Reagent analyzed, identified as { $a1 } and added to database.
 analysis-complete = Analysis complete.
 reagent-processing-stopped = Reagent processing stopped.
+added-to-production = { $a1 } added to production

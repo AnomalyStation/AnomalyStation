@@ -30,7 +30,7 @@ public partial class obj_effect_mob_spawn_ghost_role_drone : obj_effect_mob_spaw
             notify_ghosts(
                 I18n.T(Tx.a_drone_shell_has_been_created_in, area.name),
                 source: this,
-                header: "Drone Shell Created",
+                header: I18n.T(Tx.drone_shell_created),
                 click_interact: TRUE,
                 ignore_key: POLL_IGNORE_DRONE,
                 notify_flags: GHOST_NOTIFY_IGNORE_MAPLOAD);
@@ -59,7 +59,7 @@ public partial class obj_effect_mob_spawn_ghost_role_drone : obj_effect_mob_spaw
             float minutes_left = required_playtime - Dm.num(current_playtime);
             string playtime_left = DisplayTimeText(minutes_left * (1 * MINUTES));
             if (!Dm.truthy(silent))
-                to_chat(user, span_danger(Dm.text("You need to play [] more as [] to spawn as a Maintenance Drone!", playtime_left, required_role)));
+                to_chat(user, span_danger(I18n.T(Tx.you_need_to_play_more_as_to, playtime_left, required_role)));
             return FALSE;
         }
         return base.allow_spawn(user, silent);

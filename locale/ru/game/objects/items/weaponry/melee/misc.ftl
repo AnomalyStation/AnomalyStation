@@ -55,11 +55,11 @@ you-finish-roasting = Вы заканчиваете жарить { CASE($a1, "ac
 # machine draft
 roasted = { $a1 }-жареный { $a2 }
 # machine draft
-it-has-been-cooked-to-perfection-on = { $a1 } Приготовлено до совершенства на { CASE($a2, "pre") }.
+it-has-been-cooked-to-perfection-on = { CAPITALIZE($a1) } Приготовлено до совершенства на { CASE($a2, "pre") }.
 # machine draft
 you-put-away = Вы убираете { CASE($a1, "acc") }.
 # machine draft
-its-handle-is-made-of = { $a1 } Его рукоять сделана из { CASE($a2, "gen") }.
+its-handle-is-made-of = { CAPITALIZE($a1) } Его рукоять сделана из { CASE($a2, "gen") }.
 # machine draft
 is-trying-to-impale-self-with-it = { CAPITALIZE(CASE($a1, "nom")) } пытается насадить { GENDER($a2) ->
        *[male] себя

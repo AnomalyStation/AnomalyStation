@@ -313,7 +313,7 @@ public partial class obj_item_pai_card : obj_item
         notify_ghosts(
             I18n.T(Tx.is_requesting_a_pai_companion_use_the, user.real_name),
             source: user,
-            header: "pAI Request!",
+            header: I18n.T(Tx.pai_request),
             alert_overlay: alert_overlay,
             notify_flags: NOTIFY_CATEGORY_NOFLASH,
             ignore_key: POLL_IGNORE_PAI);

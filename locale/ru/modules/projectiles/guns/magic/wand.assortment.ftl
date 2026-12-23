@@ -43,3 +43,11 @@ the-world-grows-large = Мир становится огромным...
 shrinks-into-nothing = { CAPITALIZE(CASE($a1, "nom")) } сжимается в ничто!
 # machine draft
 you-shrink-into-nothing = Вы сжимаетесь в ничто!
+# machine draft
+name-doubt = { CAPITALIZE(CASE($a1, "nom")) }?
+    .gen = { CASE($a1, "gen") }?
+    .dat = { CASE($a1, "dat") }?
+    .acc = { CASE($a1, "acc") }?
+    .ins = { CASE($a1, "ins") }?
+    .pre = { CASE($a1, "pre") }?
+    .gender = { GENDER($a1) }

@@ -10,7 +10,7 @@ is-not-compatible-with = { CAPITALIZE(CASE($a1, "nom")) } несовместим
         [plural] ы
     } с { CASE($a2, "ins") }.
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # BandaStation: code/modules/surgery/organs/autosurgeon.dm
 currently-has-no-implant-stored = { CAPITALIZE(CASE($a1, "nom")) } в данный момент не хранит имплантов.
 # BandaStation: code/modules/surgery/organs/autosurgeon.dm
@@ -42,4 +42,4 @@ text = { $a1 } ({ $a2 })
     .pre = { CASE($a1, "pre") } ({ $a2 })
     .gender = { GENDER($a1) }
 # machine draft
-looks-like-its-been-used-up = { $a1 } Похоже, он уже израсходован.
+looks-like-its-been-used-up = { CAPITALIZE($a1) } Похоже, он уже израсходован.

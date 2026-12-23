@@ -101,9 +101,9 @@ public partial class obj_item_guardian_creator : obj_item
         }
         used = TRUE;
         to_chat(user, use_message);
-        string guardian_type_name = Dm.truthy(random) ? "Random" : Dm.str(capitalize(Dm.initial(guardian_path, (mob_living_basic_guardian p) => p.creator_name)));
+        string guardian_type_name = Dm.truthy(random) ? I18n.T(Tx.random) : Dm.str(capitalize(Dm.initial(guardian_path, (mob_living_basic_guardian p) => p.creator_name)));
         mob chosen_one = await SSpolling.poll_ghost_candidates(
-            Dm.text("Do you want to play as [] []?", span_danger(Dm.text("[]'s", user.real_name)), span_notice(Dm.text("[] []", guardian_type_name, mob_name))),
+            I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.text("[]'s", user.real_name)), span_notice(Dm.text("[] []", guardian_type_name, mob_name))),
             check_jobban: ROLE_PAI,
             poll_time: 10 * SECONDS,
             ignore_category: POLL_IGNORE_HOLOPARASITE,

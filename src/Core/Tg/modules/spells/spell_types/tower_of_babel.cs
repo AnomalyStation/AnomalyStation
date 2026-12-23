@@ -31,7 +31,7 @@ public partial class datum_tower_of_babel : datum
             badmin.log_message("has stricken the station with the Tower of Babel!", LOG_GAME);
         }
         RegisterSignal(SSdcs, COMSIG_GLOB_CREWMEMBER_JOINED, nameof(handle_new_player));
-        deadchat_broadcast(Dm.text("The [] has stricken the station, people will struggle to communicate.", span_name("Tower of Babel")), message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.the_has_stricken_the_station_people_will, span_name(I18n.T(Tx.tower_of_babel))), message_type: DEADCHAT_ANNOUNCEMENT);
         foreach (var target in Dm.each<mob_living_carbon>(GLOB.player_list))
         {
             if (target.mind == null)
@@ -87,7 +87,7 @@ public partial class client
     {
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            await tgui_alert(usr, "The game hasn't started yet!");
+            await tgui_alert(usr, I18n.T(Tx.the_game_hasnt_started_yet));
             return;
         }
         GLOB.tower_of_babel = (datum_tower_of_babel)await Dm.new_async(typeof(datum_tower_of_babel), usr);
@@ -101,7 +101,7 @@ public partial class client
         message_admins(Dm.text("[] has cured the station from the effects of Tower of Babel!", ADMIN_LOOKUPFLW(usr)));
         log_admin(Dm.text("[] has cured the station from the effects of Tower of Babel.", key_name(usr)));
         usr.log_message("has cured the station from the effects of Tower of Babel!", LOG_GAME);
-        deadchat_broadcast(Dm.text("The [] has been cured, people will now communicate normally.", span_name("Tower of Babel")), message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.the_has_been_cured_people_will_now, span_name(I18n.T(Tx.tower_of_babel))), message_type: DEADCHAT_ANNOUNCEMENT);
         qdel(GLOB.tower_of_babel);
         GLOB.tower_of_babel = null;
     }

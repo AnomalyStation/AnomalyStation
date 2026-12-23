@@ -79,3 +79,5 @@ used = { GENDER($a1) ->
     .gender = { GENDER($a1) }
 # machine draft
 an-electrode-attached-to-a-small-circuit = Электрод, подключённый к небольшой коробке со схемой, которая показывает сведения о растворе. Можно включить вывод описания каждого реагента. На экране сейчас: объём: { $a1 }, pH: { $a2 }.
+# machine draft
+the-chemistry-meter-beeps-and-displays = <i>Химический измеритель пищит и показывает:</i>

@@ -21,3 +21,11 @@ of = { $a1 } шт.:
 a = а
 # machine draft
 set = задано
+# machine draft
+recipe = Рецепт
+# machine draft
+crafting-failed = Не удалось создать{ $a1 }
+# machine draft
+select-recipe = Выбор рецепта
+# machine draft
+power-failure = Отказ питания!

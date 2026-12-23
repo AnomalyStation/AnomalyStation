@@ -9,3 +9,5 @@ at-least-you-got-a-new-pirate = At least you got a new pirate-y look out of it..
 you-successfully-extract-s-eyeballs = You successfully extract { $a1 }'s eyeballs.
 it-has-been-used-up = It has been used up.
 applying-pressure = applying pressure...
+has-just-had-their-eyes-snatched = { $a1 } has just had their eyes snatched!
+ouch = Ouch!

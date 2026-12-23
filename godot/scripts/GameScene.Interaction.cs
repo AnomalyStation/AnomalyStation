@@ -466,7 +466,7 @@ public partial class GameScene
         if (named != null)
             return named;
         if (target.Kind == TargetKind.Entity && _feed.Replica.TryGet(target.Id, out ReplicaEntity e) && !string.IsNullOrEmpty(e.State.Name))
-            return e.State.Name;
+            return Loc.NameOf(_feed.Replica, e.Id, e.State.Name);
         if (target.Kind == TargetKind.Ceiling)
             return Tx.ceiling.Text; // the server names a ceiling only in reach (DV691)
         return string.Empty;

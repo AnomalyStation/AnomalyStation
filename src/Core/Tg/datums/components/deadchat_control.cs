@@ -241,13 +241,13 @@ public partial class datum_component_deadchat_control : datum_component
     // tg: code/datums/components/deadchat_control.dm:184
     public virtual async DmTask async_handle_vv_topic(mob user = null, DmList href_list = null)
     {
-        if (Dm.eq(await tgui_alert(user, Dm.text("Remove deadchat control from []?", parent), Dm.text("Deadchat Plays []", parent), Dm.list("Remove", "Cancel")), "Remove"))
+        if (Dm.eq(await tgui_alert(user, I18n.T(Tx.remove_deadchat_control_from, parent), I18n.T(Tx.deadchat_plays, parent), Dm.list("Remove", "Cancel")), "Remove"))
         {
             // Quick sanity check as this is an async call.
             if (QDELETED(this))
                 return;
 
-            to_chat(user, span_notice(Dm.text("Deadchat can no longer control [].", parent)));
+            to_chat(user, span_notice(I18n.T(Tx.deadchat_can_no_longer_control, parent)));
             log_admin(Dm.text("[] has removed deadchat control from []", key_name(user), parent));
             message_admins(span_notice(Dm.text("[] has removed deadchat control from []", key_name(user), parent)));
 
@@ -270,7 +270,7 @@ public partial class datum_component_deadchat_control : datum_component
         else if (Dm.truthy(Dm.bitand(deadchat_mode, ANARCHY_MODE)))
             Dm.append(ref examine_list, span_notice(I18n.T(Tx.type_a_command_into_chat_to_perform, Dm.num(input_cooldown) * 0.1f)));
 
-        string extended_examine = "<span class='notice'>Command list:";
+        string extended_examine = I18n.T(Tx.command_list);
 
         foreach (object possible_input in Dm.each(inputs))
             extended_examine += Dm.text(" []", possible_input);
@@ -288,7 +288,7 @@ public partial class datum_component_deadchat_control : datum_component
         mob ghost = get_mob_by_ckey(ghost_ckey) as mob;
         if (ghost == null || isliving(ghost))
             return;
-        to_chat(ghost, Dm.text("[] <span class='nicegreen'>Your deadchat control inputs for [] are no longer on cooldown.</span>", FOLLOW_LINK(ghost, parent), parent));
+        to_chat(ghost, I18n.T(Tx.your_deadchat_control_inputs_for_are_no, FOLLOW_LINK(ghost, parent), parent));
     }
 }
 

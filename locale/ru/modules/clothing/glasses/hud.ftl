@@ -21,4 +21,4 @@ valid-man-is-wanter-arrest-he = ВАЛИД МЭН ХОЧЕТ, ЧТОБЫ ЕГО 
 # BandaStation: code/modules/clothing/glasses/hud.dm
 why-is-there-a-bar-on-my = ПОЧЕМУ У МЕНЯ НАД ГОЛОВОЙ ПОЛОСА?!!
 # machine draft
-the-display-is-flickering-slightly = { $a1 } Дисплей слегка мерцает.
+the-display-is-flickering-slightly = { CAPITALIZE($a1) } Дисплей слегка мерцает.

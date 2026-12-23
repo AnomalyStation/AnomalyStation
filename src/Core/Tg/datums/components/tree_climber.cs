@@ -61,7 +61,7 @@ public partial class datum_component_tree_climber : datum_component
 
         if (!Dm.truthy(can_climb_tree(target as obj_structure_flora_tree))) //check if another animal is on the tree
         {
-            to_chat(source, span_warning(Dm.text("[] is blocked!", target)));
+            to_chat(source, span_warning(I18n.T(Tx.is_blocked, target)));
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
 

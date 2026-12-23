@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_pet_commands_pet_command;
 
 namespace Anomaly.Core.Tg;
 
@@ -297,7 +298,7 @@ public partial class datum_pet_command : datum
         await (parent.ai_controller as datum_ai_controller).cancel_current_plan();
         if (!Dm.truthy(await look_for_target(friend, potential_target)) || !Dm.truthy(await set_command_target(parent, potential_target)))
             return FALSE;
-        parent.visible_message(span_warning(Dm.text("[] follows []'s gesture towards [] []!", parent, friend, potential_target, pointed_reaction)));
+        parent.visible_message(span_warning(I18n.T(Tx.follows_s_gesture_towards, parent, friend, potential_target, pointed_reaction)));
         return TRUE;
     }
 }

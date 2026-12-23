@@ -55,7 +55,7 @@ public partial class obj_item_food_grown_banana : obj_item_food_grown
         await sleep(2.5f * SECONDS);
         if (user == null)
             return OXYLOSS;
-        await user.say("BANG!", forced: typeof(datum_reagent_consumable_banana));
+        await user.say(I18n.T(Tx.bang), forced: typeof(datum_reagent_consumable_banana));
         await sleep(2.5f * SECONDS);
         if (user == null)
             return OXYLOSS;

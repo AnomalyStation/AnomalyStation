@@ -70,7 +70,7 @@ public partial class mob_living_basic_goose : mob_living_basic
         if (!Dm.truthy(Waiting.NoSleep(food.has_material_type(typeof(datum_material_plastic)))))
             return NONE;
 
-        visible_message(span_boldwarning(Dm.text("[] is choking on \\the []!", this, food)));
+        visible_message(span_boldwarning(I18n.T(Tx.is_choking_on, this, food)));
         Waiting.NoSleep(food.forceMove(this));
         choke(food);
 
@@ -141,7 +141,7 @@ public partial class mob_living_basic_goose_vomit : mob_living_basic_goose
             if (eat_fail_feedback_cooldown <= world.time) // COOLDOWN_FINISHED, inline (rules 11.1)
             {
                 if (feeder != null)
-                    visible_message(span_notice(Dm.text("[] looks too full to eat \\the []!", this, food)));
+                    visible_message(span_notice(I18n.T(Tx.looks_too_full_to_eat, this, food)));
                 eat_fail_feedback_cooldown = world.time + 5 * SECONDS;
             }
             return COMSIG_MOB_TERMINATE_EAT;
@@ -172,8 +172,8 @@ public partial class mob_living_basic_goose_vomit : mob_living_basic_goose
             base.choke(not_food_after_all);
             return;
         }
-        visible_message(span_warning(Dm.text("[] is gagging on \\the []!", this, not_food_after_all)));
-        manual_emote("gags!");
+        visible_message(span_warning(I18n.T(Tx.is_gagging_on, this, not_food_after_all)));
+        manual_emote(I18n.T(Tx.gags));
         _addtimer(Dm.@new<datum_callback>(this, nameof(vomit)), 5 * SECONDS, file: "code/modules/mob/living/basic/farm_animals/goose/goose.dm", line: 147);
     }
 

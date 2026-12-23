@@ -134,7 +134,7 @@ public partial class obj_item_grenade_firecracker : obj_item_grenade
             update_appearance();
         }
         else
-            to_chat(user, span_danger("You've already removed all of the fuse!"));
+            to_chat(user, span_danger(I18n.T(Tx.youve_already_removed_all_of_the_fuse)));
         return null;
     }
 

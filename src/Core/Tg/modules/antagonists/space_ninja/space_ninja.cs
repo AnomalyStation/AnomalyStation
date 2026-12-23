@@ -52,7 +52,7 @@ public partial class datum_antagonist_ninja : datum_antagonist
         //Door jacks, flag will be set to complete on when the last door is hijacked
         var doorobjective = Dm.@new<datum_objective_door_jack>();
         doorobjective.doors_required = rand(15, 40);
-        doorobjective.explanation_text = I18n.T(Tx.use_your_gloves_to_doorjack_airlocks_on, doorobjective.doors_required);
+        doorobjective.explanation_text = I18n.Kept(Tx.use_your_gloves_to_doorjack_airlocks_on, doorobjective.doors_required);
         Dm.append(ref objectives, doorobjective);
 
         //Explosive plant, the bomb will register its completion on priming
@@ -67,7 +67,7 @@ public partial class datum_antagonist_ninja : datum_antagonist
         }
         if (bombobjective.detonation_location != null)
         {
-            bombobjective.explanation_text = I18n.T(Tx.detonate_your_starter_bomb_in_note_that, bombobjective.detonation_location);
+            bombobjective.explanation_text = I18n.Kept(Tx.detonate_your_starter_bomb_in_note_that, bombobjective.detonation_location);
             Dm.append(ref objectives, bombobjective);
         }
 

@@ -109,13 +109,13 @@ public partial class obj_machinery_quantum_server : obj_machinery
         Type chosen_role = forced_role ?? get_antagonist_role() as Type;
         string role_name = Dm.initial(chosen_role, (datum_antagonist_bitrunning_glitch p) => p.name);
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: "<span class='ooc'>A temporary antagonist role is spawning in the virtual domain.</span>\n<span class='boldnotice'>You will return to your previous body on conclusion.</span>",
+            question: I18n.T(Tx.a_temporary_antagonist_role_is_spawning),
             check_jobban: ROLE_GLITCH,
             poll_time: 20 * SECONDS,
             checked_target: mutation_target,
             ignore_category: POLL_IGNORE_GLITCH,
             alert_pic: mutation_target,
-            role_name_text: Dm.text("Malfunction: []", role_name)) as mob;
+            role_name_text: I18n.T(Tx.malfunction, role_name)) as mob;
         await spawn_glitch(chosen_role, mutation_target, chosen_one as mob_dead_observer);
         return mutation_target;
     }

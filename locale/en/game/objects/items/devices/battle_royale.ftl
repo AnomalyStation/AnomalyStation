@@ -7,3 +7,4 @@ implanted = implanted
 contestants-needed = { $a1 } contestants needed!
 already-linked = already linked!
 link-established = link established
+rumble-royale-pirate-broadcast-station = Rumble Royale Pirate Broadcast Station

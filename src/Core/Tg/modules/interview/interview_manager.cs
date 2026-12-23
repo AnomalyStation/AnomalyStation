@@ -157,7 +157,7 @@ public partial class datum_interview_manager : datum
             if (Dm.truthy(Dm.bitand(X.prefs.toggles, SOUND_ADMINHELP)))
                 Dm.output_to(X, sound(Dm.resource("sound/effects/adminhelp.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
             window_flash(X, ignorepref: TRUE);
-            to_chat(X, span_adminhelp(Dm.text("[] for [] enqueued for review. Current position in queue: []", to_queue.link_self(), ckey, to_queue.pos_in_queue)), confidential: TRUE);
+            to_chat(X, span_adminhelp(I18n.T(Tx.for_enqueued_for_review_current_position, to_queue.link_self(), ckey, to_queue.pos_in_queue)), confidential: TRUE);
         }
     }
 

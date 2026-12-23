@@ -84,7 +84,7 @@ public partial class obj_machinery_plumbing_bottler : obj_machinery_plumbing
             to_chat(user, span_warning(I18n.T(Tx.a_flashing_notification_on_the_screen_re)));
             return dot;
         }
-        object new_amount = await tgui_input_number(user, "Set Amount to Fill", "Desired Amount", max_value: ((datum_reagents)reagents).maximum_volume, round_value: TRUE);
+        object new_amount = await tgui_input_number(user, I18n.T(Tx.set_amount_to_fill), I18n.T(Tx.desired_amount), max_value: ((datum_reagents)reagents).maximum_volume, round_value: TRUE);
         if (!Dm.truthy(new_amount) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return dot;
         wanted_amount = Dm.num(new_amount);

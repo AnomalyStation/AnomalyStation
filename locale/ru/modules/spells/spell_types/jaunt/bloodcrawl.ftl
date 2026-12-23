@@ -5,7 +5,7 @@ you-are-unable-to-blood-crawl = Вы не можете ползти по кро�
 # machine draft
 starts-to-sink-into = { CAPITALIZE(CASE($a1, "nom")) } начинает погружаться в { CASE($a2, "acc") }!
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm
-sinks-into = { $a1 } погружается в { CASE($a2, "acc") }!
+sinks-into = { CAPITALIZE($a1) } погружается в { CASE($a2, "acc") }!
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm
 you-cannot-exit-yet = Вы еще не можете выйти!!
 # machine draft

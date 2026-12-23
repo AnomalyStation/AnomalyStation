@@ -1,5 +1,5 @@
 # machine draft
-there-is-space-for-envelope-inside = Свободные места для конвертов внутри: <b>{ $a2 }</b>
+there-is-space-for-envelope-inside = Мест для конвертов внутри{ $a1 }осталось: <b>{ $a2 }</b>
 # machine draft
 there-envelope-inside = Конвертов внутри: <b>{ $a2 ->
         [no] нет
@@ -60,3 +60,5 @@ reluctantly-spits-out = { CAPITALIZE(CASE($a1, "nom")) } неохотно вып
 is-stuck-to-your-hand-you-cannot = { CAPITALIZE(CASE($a1, "nom")) } застревает на вашей руке - нельзя переместить { CASE($a1, "acc") } в { CASE($a2, "acc") }!
 # machine draft
 you-change-s-i-o-settings-setting = Вы меняете настройки ввода-вывода { CASE($a1, "gen") }, задавая выход { $a2 }.
+# machine draft
+no-more = {" "}больше не{" "}

@@ -6,3 +6,4 @@ you-feel-psychic-energies-reflecting-off = You feel psychic energies reflecting 
 deflects-the-energy = { $a1 } deflects the energy!
 your-brain-feels-like-its-on-fire = Your brain feels like it's on fire!
 inserting = inserting...
+ma-fuckin-pancakes = Ma fuckin' pancakes!

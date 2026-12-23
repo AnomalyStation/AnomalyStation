@@ -18,3 +18,9 @@ you-let-out-one-last-wail-as = Вы издаёте последний вопль
 you-hear-ethereal-wailing = Вы слышите эфирный вой.
 # machine draft
 orbiting-this-anomaly-will-increase-the = Если кружить вокруг этой аномалии, размер и сила её эффектов возрастут.
+# machine draft
+anomaly-alert = Обнаружена аномалия
+# machine draft
+anomaly-has-reached-critical-mass-ectopl = Аномалия достигла критической массы. Обнаружен выброс эктоплазмы.
+# machine draft
+ghost-swarm = рой призраков

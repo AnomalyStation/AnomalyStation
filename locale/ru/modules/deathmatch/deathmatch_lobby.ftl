@@ -13,6 +13,8 @@ lobby-was-closed-due-to-not-starting = Лобби ({ $a1 }) закрыто, та
 # machine draft
 the-game-has-ended-the-winner-is = ИГРА ОКОНЧЕНА.<BR>ПОБЕДИТЕЛЬ: { $a1 }.
 # machine draft
-has-died-remain = { $a1 } ПОГИБАЕТ.<br>ОСТАЛОСЬ: { $a2 }.
+has-died-remain = { CAPITALIZE($a1) } ПОГИБАЕТ.<br>ОСТАЛОСЬ: { $a2 }.
 # machine draft
 not-enough-players-to-start-yet = Пока недостаточно игроков для начала.
+# machine draft
+no-one = никто

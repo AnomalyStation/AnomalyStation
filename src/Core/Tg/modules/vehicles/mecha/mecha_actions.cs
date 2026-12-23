@@ -310,7 +310,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
     public override async DmTask set_equipment(obj_item_mecha_parts_mecha_equipment passed_equipment = null)
     {
         await base.set_equipment(passed_equipment);
-        name = Dm.text("[]", equipment.name);
+        name = equipment.name;
     }
 
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:224
@@ -374,7 +374,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_extinguisher_ac
     public override async DmTask set_equipment(obj_item_mecha_parts_mecha_equipment passed_equipment = null)
     {
         await base.set_equipment(passed_equipment);
-        name = Dm.text("[]", equipment.name);
+        name = equipment.name;
     }
 
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:274

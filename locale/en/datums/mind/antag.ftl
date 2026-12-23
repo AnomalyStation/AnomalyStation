@@ -4,3 +4,6 @@ your-uplink-is-cunningly-disguised-as-yo = Your Uplink is cunningly disguised as
 simply-enter-the-code-into-the-ring = Simply enter the code "{ $a1 }" into the ring tone selection to unlock its hidden features.
 simply-speak-into-frequency-to-unlock-it = Simply speak "{ $a1 }" into frequency { $a2 } to unlock its hidden features.
 simply-twist-the-top-of-the-pen = Simply twist the top of the pen { $a1 } from its starting position to unlock its hidden features.
+despite-your-creators-current-allegiance = Despite your creator's current allegiances, your true master remains { $a1 }. If their loyalties change, so do yours. This will never change unless your creator's body is destroyed.
+your-current-objectives = Your current objectives:
+text = <B>{ $a1 } #{ $a2 }</B>: { $a3 }

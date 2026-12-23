@@ -3,7 +3,7 @@ the-machine-reads-that-it-has-stored = Машина показывает, что
 # machine draft
 mining-points = { $a1 } шахтёрских очков
 # machine draft
-to-manually-remove-a-stored-boulder = { $a1 }, чтобы вручную извлечь сохранённый валун.<br />
+to-manually-remove-a-stored-boulder = { CAPITALIZE($a1) }, чтобы вручную извлечь сохранённый валун.<br />
 # machine draft
 right-click = Правый клик
 # machine draft

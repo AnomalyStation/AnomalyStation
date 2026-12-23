@@ -1,0 +1,16 @@
+you-begin-tipping-over = You begin tipping over { $a1 }...
+begins-tipping-over = { $a1 } begins tipping over { $a2 }.
+begins-tipping-you-over = { $a1 } begins tipping you over!
+you-fail-to-tip-over = You fail to tip over { $a1 }.
+you-tip-over = You tip over { $a1 }.
+tips-over = { $a1 } tips over { $a2 }.
+you-are-tipped-over-by = You are tipped over by { $a1 }!
+you-begin-righting = You begin righting { $a1 }...
+begins-righting = { $a1 } begins righting { $a2 }.
+begins-righting-you = { $a1 } begins righting you.
+you-fail-to-right = You fail to right { $a1 }.
+you-right = You right { $a1 }.
+rights = { $a1 } rights { $a2 }.
+you-are-righted-by = You are righted by { $a1 }!
+rights-itself = { $a1 } rights itself.
+you-right-yourself = You right yourself.

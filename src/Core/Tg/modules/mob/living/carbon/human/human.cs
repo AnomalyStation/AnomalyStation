@@ -605,7 +605,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
             if (HAS_TRAIT_FROM(this, TRAIT_NOBREATH, DISEASE_TRAIT))
             {
-                to_chat(this, span_warning("you can't breathe!"));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_breathe)));
                 return FALSE;
             }
 
@@ -641,13 +641,13 @@ public partial class mob_living_carbon_human : mob_living_carbon
             log_combat(this, target, "CPRed");
 
             if (HAS_TRAIT(target, TRAIT_NOBREATH))
-                to_chat(target, span_unconscious("You feel a breath of fresh air... which is a sensation you don't recognise..."));
+                to_chat(target, span_unconscious(I18n.T(Tx.you_feel_a_breath_of_fresh_air)));
             else if (!Dm.truthy(target.get_organ_slot(ORGAN_SLOT_LUNGS)))
-                to_chat(target, span_unconscious("You feel a breath of fresh air... but you don't feel any better..."));
+                to_chat(target, span_unconscious(I18n.T(Tx.you_feel_a_breath_of_fresh_air_2)));
             else
             {
                 await target.adjust_oxy_loss(Dm.neg(Dm.min(target.get_oxy_loss(), 7)));
-                to_chat(target, span_unconscious("You feel a breath of fresh air enter your lungs... It feels good..."));
+                to_chat(target, span_unconscious(I18n.T(Tx.you_feel_a_breath_of_fresh_air_3)));
             }
 
             if (target.health <= target.crit_threshold)
@@ -1473,7 +1473,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         if (!HAS_TRAIT(this, TRAIT_HULK))
             return await base.cuff_resist(cuffs, breakouttime, cuff_break);
-        await say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"), forced: "hulk");
+        await say(pick(I18n.T(Tx.raaaaaaaargh), I18n.T(Tx.hnnnnnnnnnggggggh), I18n.T(Tx.gwaaaaaaaarrrhhh), I18n.T(Tx.nnnnnnnngggggggghh), I18n.T(Tx.aaaaaaarrrgh)), forced: "hulk");
         return await base.cuff_resist(cuffs, cuff_break: FAST_CUFFBREAK);
     }
 

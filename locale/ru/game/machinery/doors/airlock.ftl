@@ -201,7 +201,7 @@ text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
        *[other] заваривает
     } { CASE($a3, "acc") }.
 # machine draft
-you = Вы обрабатываете шлюз сваркой.
+you = Вы { $a1 }.
 # machine draft
 you-dont-have-the-dexterity-to-remove = У вас не хватает ловкости, чтобы снять пломбу!
 # machine draft
@@ -321,3 +321,21 @@ remove-shielding = Снять защиту
 cut-shielding = Разрезать защиту
 # machine draft
 raise-bolts = Поднять болты
+# machine draft
+weld-the-airlock-shut = завариваете шлюз
+# machine draft
+unweld-the-airlock = развариваете шлюз
+# machine draft
+headbutts-the-airlock = { CAPITALIZE(CASE($a1, "nom")) } бьётся головой о шлюз.
+# machine draft
+headbutts-the-airlock-good-thing-theyre = { CAPITALIZE(CASE($a1, "nom")) } бьётся головой о шлюз. Хорошо, что на голове шлем.
+# machine draft
+begins-removing-the-seal-from = { CAPITALIZE(CASE($a1, "nom")) } начинает снимать пломбу с { CASE($a2, "gen") }.
+# machine draft
+you-begin-removing-s-pneumatic-seal = Вы начинаете снимать пневмопломбу с { CASE($a1, "gen") }.
+# machine draft
+finishes-removing-the-seal-from = { CAPITALIZE(CASE($a1, "nom")) } снимает пломбу с { CASE($a2, "gen") }.
+# machine draft
+you-finish-removing-s-pneumatic-seal = Вы снимаете пневмопломбу с { CASE($a1, "gen") }.
+# machine draft
+wires-are-protected = Провода защищены!

@@ -24,3 +24,5 @@ you-flip-the-switch-for-the-vehicles = Вы щёлкаете выключате�
 starts-dumping-the-people-inside-of-it = { CAPITALIZE(CASE($a1, "nom")) } начинает выгружать тех, кто внутри.
 # machine draft
 you-prepare-to-thank-the-driver-only = Вы готовитесь поблагодарить водителя, но понимаете, что его не существует.
+# machine draft
+thank-you-for-the-fun-ride = Спасибо за весёлую поездку, { $a1 }!

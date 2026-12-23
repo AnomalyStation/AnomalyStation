@@ -132,3 +132,7 @@ cap-removed = колпачок снят
 how-did-you-get-this = Как это к вам попало?
 # machine draft
 shakes-up-with-a-rattle-and-lifts = { CAPITALIZE(CASE($a1, "nom")) } с дребезгом встряхивает { CASE($a2, "acc") } и подносит ко рту, но ничего не происходит!
+# machine draft
+mediocre = БЕЗДАРНОСТЬ!!!
+# machine draft
+witness-me = ОСВИДЕТЕЛЬСТВУЙТЕ МЕНЯ!!!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_dog_strippable_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class datum_strippable_item_pet_collar : datum_strippable_item
 
         if (equipping is not obj_item_clothing_neck_petcollar)
         {
-            to_chat(user, span_warning("That's not a collar."));
+            to_chat(user, span_warning(I18n.T(Tx.thats_not_a_collar)));
             return FALSE;
         }
 
@@ -126,7 +127,7 @@ public partial class datum_strippable_item_corgi_back : datum_strippable_item
 
         if (!ispath(equipping.dog_fashion, typeof(datum_dog_fashion_back)))
         {
-            to_chat(user, span_warning(Dm.text("You set [] on []'s back, but it falls off!", equipping, source)));
+            to_chat(user, span_warning(I18n.T(Tx.you_set_on_s_back_but_it, equipping, source)));
             await equipping.forceMove(source.drop_location() as atom);
             if (prob(25))
                 await step_rand(equipping);
@@ -186,7 +187,7 @@ public partial class datum_strippable_item_corgi_id : datum_strippable_item
 
         if (!isidcard(equipping))
         {
-            to_chat(user, span_warning(Dm.text("You can't pin [] to []!", equipping, source)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_pin_to, equipping, source)));
             return FALSE;
         }
 

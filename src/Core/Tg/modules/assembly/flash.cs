@@ -86,7 +86,7 @@ public partial class obj_item_assembly_flash : obj_item_assembly
     public override object update_name(float? updates = null)
     {
         updates ??= ALL;
-        name = Dm.text("[]", Dm.truthy(burnt_out) ? Dm.text("burnt-out []", Dm.initial(this, (obj_item_assembly_flash p) => p.name)) : Dm.text("[]", Dm.initial(this, (obj_item_assembly_flash p) => p.name)));
+        name = Dm.truthy(burnt_out) ? I18n.Kept(Tx.burnt_out, Dm.initial(this, (obj_item_assembly_flash p) => p.name)) : Dm.initial(this, (obj_item_assembly_flash p) => p.name);
         return base.update_name(updates);
     }
 

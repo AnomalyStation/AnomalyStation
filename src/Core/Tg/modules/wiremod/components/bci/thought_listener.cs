@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_bci_thought_listener;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class obj_item_circuit_component_thought_listener : obj_item_circ
     // tg: code/modules/wiremod/components/bci/thought_listener.dm:58
     public virtual async DmTask thought_listen(mob_living owner = null)
     {
-        object message = await tgui_input_text(owner, Dm.truthy(input_desc.value) ? input_desc.value : "", Dm.truthy(input_name.value) ? input_name.value : "Thought Listener", "", max_length: MAX_MESSAGE_LEN);
+        object message = await tgui_input_text(owner, Dm.truthy(input_desc.value) ? input_desc.value : "", Dm.truthy(input_name.value) ? input_name.value : I18n.T(Tx.thought_listener), "", max_length: MAX_MESSAGE_LEN);
         if (QDELETED(owner) || IS_UNCONSCIOUS_OR_CRIT(owner))
             return;
         output.set_output(message);

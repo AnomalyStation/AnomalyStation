@@ -12,3 +12,4 @@ departure-has-been-postponed-indefinitel = Departure has been postponed indefini
 hostile-environment-detected = Hostile Environment Detected
 you-have-to-board-the-emergency-shuttle = You have { $a1 } to board the emergency shuttle.
 hostile-environment-resolved = Hostile Environment Resolved
+you-must-provide-a-reason = You must provide a reason.

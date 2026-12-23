@@ -10,3 +10,4 @@ has-docked-with-the-station-you-have = { $a1 } has docked with the station. You 
 emergency-shuttle-arrival = Emergency Shuttle Arrival
 emergency-shuttle-uplink-alert = Emergency Shuttle Uplink Alert
 text = { $a1 } { $a2 } { $a3 }
+you-feel-reality-distort-for-a-moment = You feel reality distort for a moment...

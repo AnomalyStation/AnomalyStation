@@ -29,3 +29,5 @@ you-sharpen-making-it-much-more-deadly = Вы затачиваете { CASE($a1,
         [neuter] его
         [plural] их
     } гораздо смертоноснее прежнего.
+# machine draft
+worn-out-2 = изношенный{" "}

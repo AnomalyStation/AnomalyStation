@@ -6,3 +6,6 @@ recalibration-successful = Recalibration successful!
 home-gateway-is-not-responding = Home gateway is not responding!
 gateway = gateway
 a-mysterious-gateway-built-by-unknown-ha = A mysterious gateway built by unknown hands, it allows for faster than light travel to far-flung locations.
+rejecting-exile-implant-detected-in-cont = Rejecting { $a1 }: Exile implant detected in contained lifeform.
+rejecting-exile-implant-detected-in-clos = Rejecting { $a1 }: Exile implant detected in close proximity lifeform.
+this-gates-systems-have-been-fine-tuned = { $a1 }: \black This gate's systems have been fine tuned. Travel to this gate will now be on target.

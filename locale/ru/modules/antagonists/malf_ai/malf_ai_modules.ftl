@@ -31,7 +31,7 @@ anomaly-alert = Обнаружена аномалия
 # BandaStation: code/modules/antagonists/malf_ai/malf_ai_modules.dm
 doomsday-device-out-of-station-range-abo = УСТРОЙСТВО СУДНОГО ДНЯ ЗА ПРЕДЕЛАМИ СТАНЦИИ, ОТМЕНА
 # BandaStation: code/modules/antagonists/malf_ai/malf_ai_modules.dm
-seconds-until-doomsday-device-activation = { $a1 } СЕКУНД ДО АКТИВАЦИИ УСТРОЙСТВА СУДНОГО ДНЯ!
+seconds-until-doomsday-device-activation = { CAPITALIZE($a1) } СЕКУНД ДО АКТИВАЦИИ УСТРОЙСТВА СУДНОГО ДНЯ!
 # machine draft
 the-ai-cleansed-the-station-of-life = ИИ очистил станцию от жизни с помощью { CASE($a1, "gen") }!
 # BandaStation: code/modules/antagonists/malf_ai/malf_ai_modules.dm
@@ -139,3 +139,13 @@ inoperable = неработоспособно!
 falling-over = падает...
 # machine draft
 error-er0rr-r0rro-r41-f0e4 = ОШИБКА 0Ш1БКА $R0RRO$!R41.%%!!(%$^^__+ @#F0E4
+# machine draft
+send-arming-signal-true-arm-false-cancel = Отправить сигнал взведения? (true = взвести, false = отменить)
+# machine draft
+running-executable-selfdestruct = <span class='small bolddanger'>Запуск исполняемого файла 'selfdestruct'...</span>
+# machine draft
+has-activated-a-doomsday-device = { CAPITALIZE(CASE($a1, "nom")) } активирует устройство судного дня!
+# machine draft
+doooooom = РООООООК!!!
+# machine draft
+crackles-for-a-split-second = { CAPITALIZE(CASE($a1, "nom")) } на мгновение трещит.

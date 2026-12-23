@@ -38,3 +38,5 @@ painted-in-color = painted in { $a1 } color
 capped = capped
 cap-removed = cap removed
 how-did-you-get-this = How did you get this?
+mediocre = MEDIOCRE!!
+witness-me = WITNESS ME!!

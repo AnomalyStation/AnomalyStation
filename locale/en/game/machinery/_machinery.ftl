@@ -18,3 +18,5 @@ machine = machine
 network-alert-hacking-attempt-detected = Network Alert: Hacking attempt detected{ $a1 }.
 in = {" "}in { $a1 }
 unable-to-pinpoint-location = . Unable to pinpoint location
+who-do-you-wish-to-unbuckle = Who do you wish to unbuckle?
+unbuckle = Unbuckle

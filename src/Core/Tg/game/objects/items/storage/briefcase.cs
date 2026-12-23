@@ -62,7 +62,7 @@ public partial class obj_item_storage_briefcase : obj_item_storage
         }
 
         await stoplag(1 * SECONDS);
-        await user.say("ARGGHH, HOW WILL I GET THIS WORK DONE NOW?!!");
+        await user.say(I18n.T(Tx.argghh_how_will_i_get_this_work));
         user.visible_message(span_suicide(I18n.T(Tx.looks_overwhelmed_with_paperwork_it_look, user, user.p_theyre())));
         return OXYLOSS;
     }

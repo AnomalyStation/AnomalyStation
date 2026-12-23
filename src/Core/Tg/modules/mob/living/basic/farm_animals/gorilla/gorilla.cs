@@ -96,7 +96,7 @@ public partial class mob_living_basic_gorilla : mob_living_basic
         if (prob(paralyze_chance))
         {
             await target.Paralyze(2 * SECONDS);
-            visible_message(span_danger(Dm.text("[] knocks [] down!", this, target)));
+            visible_message(span_danger(I18n.T(Tx.knocks_down, this, target)));
         }
         else
             await target.throw_at(get_edge_target_turf(target, dir) as atom, rand(1, 2), 7, this);
@@ -123,7 +123,7 @@ public partial class mob_living_basic_gorilla : mob_living_basic
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:123
     public override object can_use_guns(obj_item G = null)
     {
-        to_chat(this, span_warning("Your meaty finger is much too large for the trigger guard!"));
+        to_chat(this, span_warning(I18n.T(Tx.your_meaty_finger_is_much_too_large)));
         return FALSE;
     }
 

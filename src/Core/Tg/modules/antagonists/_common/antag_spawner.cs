@@ -73,7 +73,7 @@ public partial class obj_item_antag_spawner_nuke_ops : obj_item_antag_spawner
 
         to_chat(user, span_notice(I18n.T(Tx.you_activate_and_wait_for_confirmation, this)));
         mob chosen_one = await SSpolling.poll_ghost_candidates(
-            Dm.text("Do you want to play as a reinforcement []?", special_role_name),
+            I18n.T(Tx.do_you_want_to_play_as_a, special_role_name),
             check_jobban: ROLE_OPERATIVE_MIDROUND,
             role: ROLE_OPERATIVE_MIDROUND,
             poll_time: 15 * SECONDS,

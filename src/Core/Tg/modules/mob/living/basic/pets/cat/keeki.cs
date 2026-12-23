@@ -45,7 +45,7 @@ public partial class mob_living_basic_pet_cat_cak : mob_living_basic_pet_cat
         candidate_mind.grab_ghost();
         to_chat(this, I18n.T(Tx.youre_a_harmless_cat_cake_hybrid_that, span_boldbig(I18n.T(Tx.you_are_a_cak))));
         object default_name = Dm.initial(this, (mob_living_basic_pet_cat_cak p) => p.name);
-        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.you_are_would_you_like_to_change, this), "Name change", default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
+        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.you_are_would_you_like_to_change, this), I18n.T(Tx.name_change), default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
         if (Dm.truthy(new_name))
         {
             to_chat(this, span_notice(I18n.T(Tx.your_name_is_now, new_name)));

@@ -16,3 +16,9 @@ ankle = лодыжка
 are-full = { CAPITALIZE(CASE($a1, "nom")) } полны!
 # machine draft
 slithers-into = { CAPITALIZE(CASE($a1, "nom")) } скользит в { CASE($a2, "acc") }.
+# machine draft
+hot-damn = Ну ты даёшь!
+# machine draft
+hoo-wee = Йи-ха!
+# machine draft
+got-dang = Чёрт подери!

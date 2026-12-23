@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_on_fire;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_hallucination_fire : datum_hallucination
 
         if (hallucinator.client != null)
             Dm.combine(hallucinator.client.images, fire_overlay);
-        to_chat(hallucinator, span_userdanger("You're set on fire!"));
+        to_chat(hallucinator, span_userdanger(I18n.T(Tx.youre_set_on_fire)));
         await hallucinator.add_mood_event("on_fire", typeof(datum_mood_event_on_fire));
         atom_movable_screen_alert_fire_fake alert = hallucinator.throw_alert(ALERT_FIRE, typeof(atom_movable_screen_alert_fire_fake), @override: TRUE) as atom_movable_screen_alert_fire_fake;
         alert.hallucination_weakref = WEAKREF(this) as datum_weakref;

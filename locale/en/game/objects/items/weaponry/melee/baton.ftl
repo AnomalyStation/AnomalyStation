@@ -39,3 +39,4 @@ you-place-firmly-into = You place \the { $a1 } firmly into \the { $a2 }.
 suddenly-appears-in-s-hand = { $a1 } suddenly appears in { $a2 }'s hand!
 suddenly-appears = { $a1 } suddenly appears!
 attack = Attack
+but-your-body-quickly-recovers = , but your body quickly recovers...

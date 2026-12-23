@@ -72,3 +72,9 @@ you-eject-from = Вы вытаскиваете { CASE($a1, "acc") } из { CASE(
 you-eject-from-onto-the-ground = Вы выбрасываете { CASE($a1, "acc") } из { CASE($a2, "gen") } на землю.
 # machine draft
 its-moored-firmly-to-the-floor-you = Он надёжно прикреплён к полу. Крепления можно снять с помощью <b>сварочного аппарата</b>.
+# machine draft
+already-working = Уже работает!
+# machine draft
+no-food-items-found = Пищевые продукты не найдены!
+# machine draft
+warning-attached-container-does-not-have = Внимание: в присоединённой ёмкости недостаточно свободного места!

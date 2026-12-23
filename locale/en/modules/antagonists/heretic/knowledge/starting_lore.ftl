@@ -13,3 +13,4 @@ yes-im-sure = Yes I'm sure
 no = No
 you-feel-something-invisible-tearing-awa = You feel something invisible tearing away at your very essence!
 your-ambition-is-ravaged-but-something-p = Your ambition is ravaged, but something powerful remains in its wake...
+rch-th-fsh = R'CH T'H F'SH!

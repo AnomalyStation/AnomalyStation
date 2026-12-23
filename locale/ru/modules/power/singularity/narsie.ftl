@@ -24,3 +24,13 @@ simulations-aborted-sensors-report-that = Моделирование прерв�
 simulations-on-acausal-dimensional-event = Моделирование акаузального межпространственного события завершено. Запускаем пакет решения. Расчётное время развёртывания: ОДНА МИНУТА.{" "}
 # machine draft
 normalization-detected-abort-the-solutio = Зафиксирована нормализация! Отменить пакет решения!
+# machine draft
+nooooo = Не-е-е-ет...
+# machine draft
+not-die-how = Не умру. Как-
+# machine draft
+die-mort = Умри. Смерт-
+# machine draft
+do-you-wish-to-become-an-occult = Хотите стать оккультным жнецом?
+# machine draft
+become-harvester = Стать жнецом?

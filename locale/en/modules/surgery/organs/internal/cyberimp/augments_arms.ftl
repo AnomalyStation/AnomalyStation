@@ -20,3 +20,4 @@ into = {" "}into { $a1 }
 youre-ed-by = You're { $a1 }ed by { $a2 }{ $a3 }!
 you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh hitting flesh!
 you = You { $a1 } { $a2 }{ $a3 }!
+s = { $a1 }'s' { $a2 }

@@ -189,3 +189,21 @@ you-dont-have-lungs = у вас нет лёгких!
 your-lungs-are-too-damaged = ваши лёгкие слишком повреждены!
 # machine draft
 you-fail-to-perform-cpr = СЛР не удалась!
+# machine draft
+you-cant-breathe = вы не можете дышать!
+# machine draft
+you-feel-a-breath-of-fresh-air = Вы чувствуете глоток свежего воздуха... ощущение, которое вам незнакомо...
+# machine draft
+you-feel-a-breath-of-fresh-air-2 = Вы чувствуете глоток свежего воздуха... но легче вам не становится...
+# machine draft
+you-feel-a-breath-of-fresh-air-3 = Вы чувствуете, как глоток свежего воздуха наполняет лёгкие... Как хорошо...
+# machine draft
+raaaaaaaargh = ;РААААААААРГХ!
+# machine draft
+hnnnnnnnnnggggggh = ;ХННННННННГГГГГГХ!
+# machine draft
+gwaaaaaaaarrrhhh = ;ГВААААААААРРРХХХ!
+# machine draft
+nnnnnnnngggggggghh = ННННННННГГГГГГГГХХ!
+# machine draft
+aaaaaaarrrgh = ;ААААААААРРРГХ!

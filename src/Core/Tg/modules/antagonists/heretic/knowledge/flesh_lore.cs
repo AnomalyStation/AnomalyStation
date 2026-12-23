@@ -159,7 +159,7 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_
                 checked_target: soon_to_be_ghoul,
                 alert_pic: mutable_appearance(Dm.resource("icons/mob/human/human.dmi"), "husk"),
                 jump_target: soon_to_be_ghoul,
-                role_name_text: "voiceless dead") as mob;
+                role_name_text: I18n.T(Tx.voiceless_dead)) as mob;
             if (chosen_one == null)
             {
                 loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_ghosts));

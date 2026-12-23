@@ -595,7 +595,7 @@ public partial class obj_item_organ_cyberimp_arm_strongarm : obj_item_organ_cybe
         if (ishuman(target))
         {
             mob_living_carbon_human human_target = (mob_living_carbon_human)target;
-            if (Dm.truthy(Waiting.NoSleep(human_target.check_block(source, potential_damage, Dm.text("[]'s' []", source, picked_hit_type)))))
+            if (Dm.truthy(Waiting.NoSleep(human_target.check_block(source, potential_damage, I18n.T(Tx.s, source, picked_hit_type)))))
             {
                 Waiting.NoSleep(source.do_attack_animation(target));
                 playsound(living_target.loc, Dm.resource("sound/items/weapons/punchmiss.ogg"), 25, TRUE, -1);

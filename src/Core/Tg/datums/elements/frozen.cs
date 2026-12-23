@@ -76,7 +76,7 @@ public partial class datum_element_frozen : datum_element
         obj obj_source = (obj)source;
         REMOVE_TRAIT(obj_source, TRAIT_FROZEN, ELEMENT_TRAIT(type));
         UnregisterSignal(obj_source, Dm.list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_THROW_LANDED, COMSIG_MOVABLE_IMPACT, COMSIG_OBJ_UNFREEZE));
-        obj_source.name = replacetext(obj_source.name, "frozen ", "");
+        obj_source.name = I18n.LeftOf(obj_source.name, replacetext(obj_source.name, "frozen ", ""));
         Waiting.NoSleep(obj_source.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, GLOB.freon_color_matrix));
         obj_source.alpha += 25;
 

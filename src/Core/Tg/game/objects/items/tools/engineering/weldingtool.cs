@@ -207,8 +207,8 @@ public partial class obj_item_weldingtool : obj_item
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_some_of_the_dents, user, attacked_humanoid == user ? user.p_their() : Dm.text("[]'s", attacked_humanoid), affecting.name)),
-            span_notice(I18n.T(Tx.you_start_fixing_some_of_the_dents, attacked_humanoid == user ? "your" : Dm.text("[]'s", attacked_humanoid), affecting.name)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_some_of_the_dents, user, attacked_humanoid == user ? user.p_their() : I18n.T(Tx.s, attacked_humanoid), affecting.name)),
+            span_notice(I18n.T(Tx.you_start_fixing_some_of_the_dents, attacked_humanoid == user ? I18n.T(Tx.your) : I18n.T(Tx.s, attacked_humanoid), affecting.name)));
         float use_delay = Dm.truthy(repeating) ? 1 * SECONDS : 0;
         if (user == attacked_humanoid)
             use_delay = 5 * SECONDS;

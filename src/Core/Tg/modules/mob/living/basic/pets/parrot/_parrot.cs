@@ -164,21 +164,21 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         obj_item held_item = get_active_held_item() as obj_item;
-        Dm.append(ref dot, I18n.T(Tx.it_appears_to, held_item == null ? "not be holding anything." : I18n.T(Tx.be_holding, held_item)));
+        Dm.append(ref dot, I18n.T(Tx.it_appears_to, held_item == null ? I18n.T(Tx.not_be_holding_anything) : I18n.T(Tx.be_holding, held_item)));
 
         if (stat != DEAD)
             return dot;
 
         if (HAS_MIND_TRAIT(user, TRAIT_NAIVE))
             Dm.append(ref dot, span_notice((string)pick(
-                "It seems tired and shagged out after a long squawk.",
-                "It seems to be pining for the fjords.",
-                "It's resting. It's a beautiful bird. Lovely plumage.")));
+                I18n.T(Tx.it_seems_tired_and_shagged_out_after),
+                I18n.T(Tx.it_seems_to_be_pining_for_the),
+                I18n.T(Tx.its_resting_its_a_beautiful_bird_lovely))));
         else
             Dm.append(ref dot, span_danger((string)pick(
-                "This is a late parrot.",
-                "This is an ex-parrot.",
-                "This parrot is no more.")));
+                I18n.T(Tx.this_is_a_late_parrot),
+                I18n.T(Tx.this_is_an_ex_parrot),
+                I18n.T(Tx.this_parrot_is_no_more))));
         return dot;
     }
 
@@ -319,7 +319,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
         if (!Dm.truthy(await target.buckle_mob(this, TRUE)))
             return FALSE;
 
-        to_chat(this, span_notice(Dm.text("You sit on []'s shoulder.", target)));
+        to_chat(this, span_notice(I18n.T(Tx.you_sit_on_s_shoulder, target)));
         toggle_perched(perched: TRUE);
         RegisterSignal(this, COMSIG_LIVING_SET_BUCKLED, nameof(on_unbuckle));
         return TRUE;
@@ -394,9 +394,9 @@ public partial class mob_living_basic_parrot : mob_living_basic
 
         if (Dm.truthy(await base.put_in_hand(target, hand_index, forced, ignore_anim, visuals_only)))
             visible_message(
-                span_notice(Dm.text("[] grabs []!", this, target)),
-                span_notice(Dm.text("You grab []!", target)),
-                span_hear("You hear the sounds of wings flapping furiously."));
+                span_notice(I18n.T(Tx.grabs, this, target)),
+                span_notice(I18n.T(Tx.you_grab, target)),
+                span_hear(I18n.T(Tx.you_hear_the_sounds_of_wings_flapping)));
         return TRUE;
     }
 
@@ -420,9 +420,9 @@ public partial class mob_living_basic_parrot : mob_living_basic
 
             await dropItemToGround(stealable);
             visible_message(
-                span_notice(Dm.text("[] wrestles [] out of []'s hand!", this, stealable, victim)),
-                span_notice(Dm.text("You wrestles [] out of []'s hand!", stealable, victim)),
-                span_hear("You hear the sounds of wings flapping furiously."));
+                span_notice(I18n.T(Tx.wrestles_out_of_s_hand, this, stealable, victim)),
+                span_notice(I18n.T(Tx.you_wrestles_out_of_s_hand, stealable, victim)),
+                span_hear(I18n.T(Tx.you_hear_the_sounds_of_wings_flapping)));
             return TRUE;
         }
 
@@ -447,7 +447,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     // tg: code/modules/mob/living/basic/pets/parrot/_parrot.dm:337
     public virtual object consume_cracker(obj_item thing = null)
     {
-        to_chat(this, span_notice(Dm.text("[] eagerly devours \\the [].", this, thing)));
+        to_chat(this, span_notice(I18n.T(Tx.eagerly_devours, this, thing)));
         if (thing is not obj_item_food_cracker)
             return TRUE; // we still ate it
 

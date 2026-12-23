@@ -94,3 +94,5 @@ this-factory-blob-is-too-damaged-to = Эта фабрика блоба слиш�
 you-attempt-to-produce-a-blobbernaut = Вы пытаетесь создать блобернаута.
 # machine draft
 you-could-not-conjure-a-sentience-for = Не удалось призвать разум для вашего блобернаута. Очки возвращены. Попробуйте позже.
+# machine draft
+blobbernaut = блобернаут

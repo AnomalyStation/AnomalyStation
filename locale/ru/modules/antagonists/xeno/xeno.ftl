@@ -7,9 +7,9 @@ survive-and-advance-the-hive = Выживайте и развивайте Уле
 # machine draft
 the-were-2 = { CAPITALIZE(CASE($a1, "nom")) } — это: <br>
 # machine draft
-while-trying-to-escape-captivity = { $a1 } при попытке сбежать из плена!
+while-trying-to-escape-captivity = { CAPITALIZE($a1) } при попытке сбежать из плена!
 # machine draft
-in-captivity = { $a1 } в плену!
+in-captivity = { CAPITALIZE($a1) } в плену!
 # machine draft
 and-managed-to = { CAPITALIZE(CASE($a1, "nom")) } и сумел{ GENDER($a1) ->
        *[male] {""}

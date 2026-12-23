@@ -7,3 +7,5 @@ unknown-object-detected-in-landing-zone = Unknown object detected in landing zon
 transit-location-designated = Transit location designated.
 jumped-to = Jumped to { $a1 }.
 old = Old { $a1 }
+choose-location-to-jump-to = Choose location to jump to
+locations = Locations

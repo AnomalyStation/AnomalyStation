@@ -229,7 +229,7 @@ public partial class mob_living_silicon : mob_living
         }
 
         //Ask the user to pick a channel from what it has available.
-        object chosen_channel = await tgui_input_list(usr, "Select a channel", "Channel Selection", Dm.add(Dm.list("Default", "None"), radio.channels) as DmList);
+        object chosen_channel = await tgui_input_list(usr, I18n.T(Tx.select_a_channel), I18n.T(Tx.channel_selection), Dm.add(Dm.list("Default", "None"), radio.channels) as DmList);
         if (chosen_channel == null)
             return;
         if (Dm.eq(chosen_channel, "Default")) //Autospeak on whatever frequency to which the radio is set, usually Common.

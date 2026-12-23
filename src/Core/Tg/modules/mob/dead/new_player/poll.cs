@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_new_player_poll;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class mob_dead_new_player
             return;
         if (admin_sql() == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return;
         }
         if (!poll_listed(poll))
@@ -318,7 +319,7 @@ public partial class mob_dead_new_player
         IAdminSql sql = admin_sql();
         if (sql == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return;
         }
         if (poll == null || href_list == null || client == null)
@@ -327,8 +328,8 @@ public partial class mob_dead_new_player
         {
             usr.log_message(Dm.text("attempted to rig the vote by voting as [].", key), LOG_ADMIN);
             message_admins(Dm.text("[] attempted to rig the vote by voting as [].", key_name_admin(usr), key));
-            to_chat(usr, span_danger(Dm.text("You don't seem to be [].", key)));
-            to_chat(this, span_danger("Something went horribly wrong processing your vote. Please contact an administrator, they should have gotten a message about this."));
+            to_chat(usr, span_danger(I18n.T(Tx.you_dont_seem_to_be, key)));
+            to_chat(this, span_danger(I18n.T(Tx.something_went_horribly_wrong_processing)));
             return;
         }
         string admin_rank;
@@ -343,7 +344,7 @@ public partial class mob_dead_new_player
         bool text = Dm.eq(poll.poll_type, POLLTYPE_TEXT);
         if (!Dm.truthy(poll.poll_id))
         {
-            to_chat(usr, span_danger("Selected poll is not open."));
+            to_chat(usr, span_danger(I18n.T(Tx.selected_poll_is_not_open)));
             return;
         }
         long sql_poll_id = (long)Dm.num(poll.poll_id);
@@ -356,13 +357,13 @@ public partial class mob_dead_new_player
         {
             if (vote_id != null && !Dm.truthy(poll.allow_revoting))
             {
-                to_chat(usr, span_danger("Poll revoting is disabled and you've already replied to this poll."));
+                to_chat(usr, span_danger(I18n.T(Tx.poll_revoting_is_disabled_and_youve_alre)));
                 return;
             }
         }
         else
         {
-            to_chat(usr, span_danger("Selected poll is not open."));
+            to_chat(usr, span_danger(I18n.T(Tx.selected_poll_is_not_open)));
             return;
         }
         bool vote_success = false;
@@ -390,7 +391,7 @@ public partial class mob_dead_new_player
                 poll.poll_votes = Dm.num(poll.poll_votes) + 1;
             if (poll_ballots != null)
                 Dm.remove(ref poll_ballots, REF(poll)); // the ballot is cast
-            to_chat(usr, span_notice("Vote successful."));
+            to_chat(usr, span_notice(I18n.T(Tx.vote_successful)));
         }
     }
 
@@ -402,7 +403,7 @@ public partial class mob_dead_new_player
     private bool poll_saved(bool saved)
     {
         if (!saved)
-            to_chat(this, span_danger("Your vote could not be saved."));
+            to_chat(this, span_danger(I18n.T(Tx.your_vote_could_not_be_saved)));
         return saved;
     }
 
@@ -415,7 +416,7 @@ public partial class mob_dead_new_player
         IAdminSql sql = admin_sql();
         if (sql == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return false;
         }
         if (Dm.truthy(IsAdminAdvancedProcCall()))
@@ -423,7 +424,7 @@ public partial class mob_dead_new_player
         datum_poll_option option = poll_option_voted(poll, href_list["voteoptionref"]);
         if (option == null)
         {
-            to_chat(this, span_danger("No option was selected."));
+            to_chat(this, span_danger(I18n.T(Tx.no_option_was_selected)));
             return false;
         }
         return poll_saved(sql.SavePollVotes(new[] { new PollVoteSave(vote_id, (long)Dm.num(sql_poll_id), (long)Dm.num(option.option_id), Dm.str(ckey), client_address(), Dm.str(admin_rank), null) }));
@@ -436,7 +437,7 @@ public partial class mob_dead_new_player
         IAdminSql sql = admin_sql();
         if (sql == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return false;
         }
         if (Dm.truthy(IsAdminAdvancedProcCall()))
@@ -445,7 +446,7 @@ public partial class mob_dead_new_player
         object reply_text = href_list["replytext"] == null ? null : html_encode(Dm.str(href_list["replytext"]));
         if (!Dm.truthy(reply_text) || Dm.num(length(reply_text)) > POLL_REPLY_MAX)
         {
-            to_chat(this, span_danger("The text you entered was blank or too long. Please correct the text and submit again."));
+            to_chat(this, span_danger(I18n.T(Tx.the_text_you_entered_was_blank_or)));
             return false;
         }
         return poll_saved(sql.SavePollReply(vote_id, (long)Dm.num(sql_poll_id), Dm.str(ckey), client_address(), Dm.str(reply_text), Dm.str(admin_rank)));
@@ -466,7 +467,7 @@ public partial class mob_dead_new_player
         IAdminSql sql = admin_sql();
         if (sql == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return false;
         }
         if (Dm.truthy(IsAdminAdvancedProcCall()))
@@ -494,7 +495,7 @@ public partial class mob_dead_new_player
         }
         if (sql_votes.Count == 0)
         {
-            to_chat(this, span_danger("No ratings were selected."));
+            to_chat(this, span_danger(I18n.T(Tx.no_ratings_were_selected)));
             return false;
         }
         return poll_saved(sql.SavePollVotes(sql_votes));
@@ -507,7 +508,7 @@ public partial class mob_dead_new_player
         IAdminSql sql = admin_sql();
         if (sql == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return false;
         }
         if (Dm.truthy(IsAdminAdvancedProcCall()))
@@ -515,7 +516,7 @@ public partial class mob_dead_new_player
         var keys = poll_form_keys(href_list).ToList();
         if (keys.Count == 0)
         {
-            to_chat(this, span_danger("No options were selected."));
+            to_chat(this, span_danger(I18n.T(Tx.no_options_were_selected)));
             return false; // DEVIATION(DV1064): tg goes on and runs into its own form's first two keys
         }
         long poll_id = (long)Dm.num(sql_poll_id);
@@ -526,7 +527,7 @@ public partial class mob_dead_new_player
         {
             if (Dm.truthy(poll.options_allowed) && vote_count == Dm.num(poll.options_allowed))
             {
-                to_chat(this, span_danger(Dm.text("Allowed option count exceeded, only the first [] selected options have been saved.", poll.options_allowed)));
+                to_chat(this, span_danger(I18n.T(Tx.allowed_option_count_exceeded_only_the_f, poll.options_allowed)));
                 break;
             }
             datum_poll_option option = poll_option_voted(poll, h);
@@ -537,7 +538,7 @@ public partial class mob_dead_new_player
         }
         if (sql_votes.Count == 0)
         {
-            to_chat(this, span_danger("No options were selected."));
+            to_chat(this, span_danger(I18n.T(Tx.no_options_were_selected)));
             return false;
         }
         /*with revoting and poll editing possible there can be an edge case where a poll is changed to allow less multiple choice options than a user has already voted on
@@ -554,7 +555,7 @@ public partial class mob_dead_new_player
         IAdminSql sql = admin_sql();
         if (sql == null)
         {
-            to_chat(this, span_danger("Failed to establish database connection."));
+            to_chat(this, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return false;
         }
         if (Dm.truthy(IsAdminAdvancedProcCall()))
@@ -562,7 +563,7 @@ public partial class mob_dead_new_player
         DmList votelist = splittext(Dm.str(href_list["IRVdata"]), ",");
         if (!Dm.truthy(length(votelist)))
         {
-            to_chat(this, span_danger("No ordering data found. Please try again or contact an administrator."));
+            to_chat(this, span_danger(I18n.T(Tx.no_ordering_data_found_please_try_again)));
             return false;
         }
 
@@ -575,7 +576,7 @@ public partial class mob_dead_new_player
             datum_poll_option option = Dm.locate_ref(o) as datum_poll_option;
             if (option == null || !Dm.@in(option, option_copy) || !Dm.truthy(option.option_id))
             {
-                to_chat(this, span_warning("invalid votes were trimmed from your ballot, please revote ."));
+                to_chat(this, span_warning(I18n.T(Tx.invalid_votes_were_trimmed_from_your_bal)));
                 continue;
             }
             Dm.remove(ref option_copy, option);
@@ -608,7 +609,7 @@ public partial class mob_dead_new_player
             datum_poll_question poll = poll_listed_ref(href_list["pollreply"]);
             if (poll == null || !Dm.eq(poll.poll_type, POLLTYPE_TEXT))
                 return;
-            object reply = await tgui_input_text(this, "Your reply:", Dm.text("Poll: []", poll.question), null, POLL_REPLY_MAX, TRUE, encode: FALSE);
+            object reply = await tgui_input_text(this, I18n.T(Tx.your_reply), I18n.T(Tx.poll, poll.question), null, POLL_REPLY_MAX, TRUE, encode: FALSE);
             if (!Dm.truthy(reply) || client == null || !Dm.@in(poll, GLOB.polls))
                 return;
             vote_on_poll_handler(poll, Dm.list(Dm.kv("src", REF(this)), Dm.kv("votepollref", REF(poll)), Dm.kv("replytext", reply)));

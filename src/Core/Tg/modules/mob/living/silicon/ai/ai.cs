@@ -162,7 +162,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                     continue;
                 if (!Dm.truthy(McMobby.binarycheck()))
                     continue;
-                to_chat(McMobby, span_binarysay(Dm.text("<span class=[]>\\[ SYSTEM \\] NEW REMOTE HOST HAS CONNECTED TO THIS CHANNEL -- ID: []</span>", SPAN_COMMAND, this)), type: MESSAGE_TYPE_RADIO);
+                to_chat(McMobby, span_binarysay(I18n.T(Tx.system_new_remote_host_has_connected_to, SPAN_COMMAND, this)), type: MESSAGE_TYPE_RADIO);
             }
         }
 
@@ -429,8 +429,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         object reason = await tgui_input_text(
             this,
-            Dm.text("What is the nature of your emergency? ([] characters required.)", CALL_SHUTTLE_REASON_LENGTH),
-            "Confirm Shuttle Call",
+            I18n.T(Tx.what_is_the_nature_of_your_emergency, CALL_SHUTTLE_REASON_LENGTH),
+            I18n.T(Tx.confirm_shuttle_call),
             max_length: MAX_MESSAGE_LEN,
             encode: FALSE
         );
@@ -843,7 +843,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             }
         }
         DmList old_network = network;
-        object chosen = await tgui_input_list(U, "Which network would you like to view?", "Camera Network", sort_list(cameralist) as DmList);
+        object chosen = await tgui_input_list(U, I18n.T(Tx.which_network_would_you_like_to_view), I18n.T(Tx.camera_network), sort_list(cameralist) as DmList);
 
         if (U.eyeobj == null)
         {
@@ -884,7 +884,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (Dm.truthy(incapacitated))
             return null;
 
-        ai_holocolor = await tgui_color_picker(usr, "Choose a color for your hologram", "Hologram Color");
+        ai_holocolor = await tgui_color_picker(usr, I18n.T(Tx.choose_a_color_for_your_hologram), I18n.T(Tx.hologram_color));
         if (Dm.truthy(ai_holocolor))
         {
             DmList ai_holo_hsv = rgb2hsv(ai_holocolor);
@@ -896,14 +896,14 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         }
 
         DmList choices = TgState.Current.mob_living_silicon_ai__hologram_choices ??= Dm.add(assoc_to_keys(GLOB.ai_hologram_category_options), HOLOGRAM_CHOICE_CHARACTER) as DmList;
-        object choice = await tgui_input_list(usr, "What kind of hologram do you want?", "Customize", choices);
+        object choice = await tgui_input_list(usr, I18n.T(Tx.what_kind_of_hologram_do_you_want), I18n.T(Tx.customize), choices);
         if (!Dm.truthy(choice))
             return null;
 
         if (Dm.eq(choice, HOLOGRAM_CHOICE_CHARACTER))
         {
             object character_type = await tgui_alert(usr,
-                "Would you like to base it off of your current character loadout, or a crewmember on the manifest?", "Customize",
+                I18n.T(Tx.would_you_like_to_base_it_off), I18n.T(Tx.customize),
                 Dm.list(CHARACTER_TYPE_CREWMEMBER, CHARACTER_TYPE_SELF)
             );
             if (Dm.eq(character_type, CHARACTER_TYPE_CREWMEMBER))
@@ -914,11 +914,11 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                     personnel_list[Dm.text("[]: []", record.name, record.rank)] = record.character_appearance; //Pull names, rank, and image.
                 if (!Dm.truthy(length(personnel_list)))
                 {
-                    await tgui_alert(usr, "No suitable records found. Aborting.");
+                    await tgui_alert(usr, I18n.T(Tx.no_suitable_records_found_aborting));
                     return null;
                 }
 
-                object input = await tgui_input_list(usr, "Select a crew member", "Station Member", sort_list(personnel_list) as DmList);
+                object input = await tgui_input_list(usr, I18n.T(Tx.select_a_crew_member), I18n.T(Tx.station_member), sort_list(personnel_list) as DmList);
                 if (input == null)
                     return null;
                 if (personnel_list[input] == null)
@@ -932,7 +932,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             else if (Dm.eq(character_type, CHARACTER_TYPE_SELF))
             {
                 object confirmation = await tgui_alert(usr,
-                    Dm.text("WARNING: Your AI hologram will take the appearance of your currently selected character ([]). Are you sure you want to proceed?", usr.client.prefs?.read_preference(typeof(datum_preference_name_real_name))), "Customize",
+                    I18n.T(Tx.warning_your_ai_hologram_will_take_the, usr.client.prefs?.read_preference(typeof(datum_preference_name_real_name))), I18n.T(Tx.customize),
                     Dm.list("Yes", "No")
                 );
                 if (Dm.eq(confirmation, "Yes"))
@@ -951,7 +951,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         else
         {
             DmList options = GLOB.ai_hologram_category_options[choice] as DmList;
-            object option = await tgui_input_list(usr, "Select a hologram", "Hologram", options);
+            object option = await tgui_input_list(usr, I18n.T(Tx.select_a_hologram), I18n.T(Tx.hologram), options);
             if (!Dm.truthy(option))
                 return null;
 
@@ -1100,7 +1100,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         await forceMove(card);
         card.AI = this;
         to_chat(this, I18n.T(Tx.you_have_been_downloaded_to_a_mobile));
-        to_chat(user, Dm.text("[]: [] ([].exe) removed from host terminal and stored within local memory.", span_boldnotice(I18n.T(Tx.transfer_successful)), name, rand(1000, 9999)));
+        to_chat(user, I18n.T(Tx.exe_removed_from_host_terminal_and_store, span_boldnotice(I18n.T(Tx.transfer_successful)), name, rand(1000, 9999)));
         return null;
     }
 
@@ -1356,7 +1356,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         }
 
         if (target == null || !Dm.@in(target, possible)) //If the AI is looking for a new shell, or its pre-selected shell is no longer valid
-            target = await tgui_input_list(this, "Which body to control?", "Direct Control", sort_names(possible) as DmList) as mob_living_silicon_robot;
+            target = await tgui_input_list(this, I18n.T(Tx.which_body_to_control), I18n.T(Tx.direct_control), sort_names(possible) as DmList) as mob_living_silicon_robot;
 
         if (target == null)
             return;
@@ -1450,7 +1450,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         var previous = _lens;
         object initial = cameras.Count > 0 ? cameras[1] : mode;
         cameras.Insert(1, mode);
-        object camera_tag = await tgui_input_list(this, "Choose which camera you want to view", "Cameras", cameras, initial);
+        object camera_tag = await tgui_input_list(this, I18n.T(Tx.choose_which_camera_you_want_to_view), I18n.T(Tx.cameras), cameras, initial);
         if (camera_tag == null || previous != _lens)
             return;
         if (Dm.eq(camera_tag, mode))

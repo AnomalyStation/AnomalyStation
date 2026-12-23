@@ -293,7 +293,7 @@ public partial class datum_sm_delam : datum
         {
             // special message for hijacks
             string shuttle_msg = I18n.T(Tx.navigation_protocol_set_to_reorienting_b,
-                Dm.truthy(SSshuttle.emergency.is_hijacked()) ? "[ERROR]" : "backup route");
+                Dm.truthy(SSshuttle.emergency.is_hijacked()) ? "[ERROR]" : I18n.T(Tx.backup_route));
             // garble the special message
             if (Dm.truthy(SSshuttle.emergency.is_hijacked()))
                 shuttle_msg = Dm.str(Gibberish(shuttle_msg, TRUE, 15));

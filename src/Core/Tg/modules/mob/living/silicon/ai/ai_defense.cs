@@ -158,14 +158,14 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             }
             if (mind != null)
             {
-                consent = await tgui_alert(this, Dm.text("[] is attempting to open your access panel, unlock the cover?", user), "AI Access Panel", Dm.list("Yes", "No"));
+                consent = await tgui_alert(this, I18n.T(Tx.is_attempting_to_open_your_access_panel, user), I18n.T(Tx.ai_access_panel), Dm.list("Yes", "No"));
                 if (Dm.eq(consent, "No") && !consent_override && !Dm.truthy(emagged))
                 {
                     to_chat(user, span_notice(I18n.T(Tx.refuses_to_unlock_its_access_panel, this)));
                     return ITEM_INTERACT_SUCCESS;
                 }
                 if (!Dm.eq(consent, "Yes") && (consent_override || Dm.truthy(emagged)))
-                    to_chat(user, span_warning(I18n.T(Tx.refuses_to_unlock_its_access_panel_so, this, !Dm.truthy(emagged) ? " swipe your ID and " : " ")));
+                    to_chat(user, span_warning(I18n.T(Tx.refuses_to_unlock_its_access_panel_so, this, !Dm.truthy(emagged) ? I18n.T(Tx.swipe_your_id_and) : " ")));
             }
             else
             {
@@ -175,7 +175,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                     return ITEM_INTERACT_SUCCESS;
                 }
                 else
-                    to_chat(user, span_notice(I18n.T(Tx.did_not_respond_to_your_request_to_2, this, !Dm.truthy(emagged) ? " swipe your ID and " : " ")));
+                    to_chat(user, span_notice(I18n.T(Tx.did_not_respond_to_your_request_to_2, this, !Dm.truthy(emagged) ? I18n.T(Tx.swipe_your_id_and) : " ")));
             }
         }
         balloon_alert(user, I18n.T(Tx.prying_open_access_panel));

@@ -24,3 +24,15 @@ the = <b>{ $a1 }</b> ({ $a2 }), { $a3 } ({ $a4 }){"\u000A"}
 ghosted = Ушёл в призраки
 # machine draft
 suicide = Самоубийство
+# machine draft
+starting-game = Запуск игры...
+# machine draft
+error-setting-up-game-reverting-to-pre = <B>Ошибка при подготовке игры.</B> Возврат в предыгровое лобби.
+# machine draft
+captainship-not-forced-on-anyone = Должность капитана никому не навязана.
+# machine draft
+the-alive-players-limit-has-been-release = Ограничение на количество живых игроков снято!<br><a href='byond://?src={ $a1 };late_join=override'>{ $a2 }</a>
+# machine draft
+a-slot-has-opened-you-have-approximately = Освободилось место! У вас примерно 20 секунд, чтобы присоединиться. <a href='byond://?src={ $a1 };late_join=override'>\>\>Войти в игру\<\<</a>
+# machine draft
+no-response-received-you-have-been-remov = Ответ не получен. Вы удалены из очереди.

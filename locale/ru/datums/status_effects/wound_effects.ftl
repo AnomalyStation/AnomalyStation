@@ -1,5 +1,5 @@
 # BandaStation: code/datums/status_effects/wound_effects.dm
-s-body-tenses-up-noticeably-gritting-aga = { $a1 } заметно напрягается, стиснув зубы от боли!
+s-body-tenses-up-noticeably-gritting-aga = { CAPITALIZE($a1) } заметно напрягается, стиснув зубы от боли!
 # BandaStation: code/datums/status_effects/wound_effects.dm
 your-senses-sharpen-as-your-body-tenses = <b>Ваши чувства обостряются, когда тело напрягается от полученных ран!</b>
 # machine draft

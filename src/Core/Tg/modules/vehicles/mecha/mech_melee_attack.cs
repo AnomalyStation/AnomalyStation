@@ -178,7 +178,7 @@ public partial class mob_living : mob
             await step_away(this, mecha_attacker, 15);
 
         float force = Dm.num(mecha_attacker.force);
-        if (Dm.truthy(await check_block(mecha_attacker, force * 3, Dm.text("the []", mecha_attacker.attack_verbs[1]), attack_type: OVERWHELMING_ATTACK)))
+        if (Dm.truthy(await check_block(mecha_attacker, force * 3, I18n.T(Tx.the, mecha_attacker.attack_verbs[1]), attack_type: OVERWHELMING_ATTACK)))
             return null;
 
         if (Dm.eq(mecha_attacker.damtype, BRUTE))

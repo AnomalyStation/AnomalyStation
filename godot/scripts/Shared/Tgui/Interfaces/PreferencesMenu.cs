@@ -97,7 +97,7 @@ public static partial class PreferencesMenu
         var sections = new UiNode(UiKind.Stack) { Vertical = true };
         foreach ((string category, var list) in rows)
         {
-            var shown = list.Where(r => search.Length < 2 || r.Name.Contains(search, StringComparison.OrdinalIgnoreCase)).OrderBy(r => r.Name, StringComparer.Ordinal).ToList();
+            var shown = list.Where(r => search.Length < 2 || Loc.Matches(search, r.Name)).OrderBy(r => r.Name, StringComparer.Ordinal).ToList();
             if (shown.Count > 0)
                 sections.With(new UiNode(UiKind.StackItem) { Key = "section:" + category }.With(new UiNode(UiKind.Section) { Title = category }.With(shown.Select(r => r.Row).ToArray())));
         }
@@ -820,7 +820,7 @@ public static partial class PreferencesMenu
         var grid = new UiNode(UiKind.Stack) { Key = "grid", Wrap = true };
         foreach (KeyValuePair<string, UiValue> entry in catalog.Get("icons").Fields)
         {
-            if (search.Length > 0 && !entry.Key.Contains(search, StringComparison.OrdinalIgnoreCase))
+            if (search.Length > 0 && !Loc.Matches(search, entry.Key))
                 continue; // tgui's createSearch
             string choice = entry.Key;
             grid.With(new UiNode(UiKind.StackItem) { Key = "choice:" + choice }.With(new UiNode(UiKind.Button)
@@ -1295,9 +1295,8 @@ public static partial class PreferencesMenu
         double maxPersonalities = c.Data.Num("max_personalities", 0);
 
         string searchQuery = c.UseState("personalitySearch", "");
-        Func<UiValue, bool> personalitySearch = TguiFormat.CreateSearch<UiValue>(searchQuery, p =>
-            p.Str("name") + p.Str("description") + p.Str("pos_gameplay_description") + p.Str("neg_gameplay_description") + p.Str("neut_gameplay_description"));
-        var filtered = personalities.Where(personalitySearch).ToList();
+        var filtered = personalities.Where(p => Loc.Matches(searchQuery.Trim(),
+            p.Str("name"), p.Str("description"), p.Str("pos_gameplay_description"), p.Str("neg_gameplay_description"), p.Str("neut_gameplay_description"))).ToList();
         // sortPersonalities: the selected first, then by name
         filtered.Sort((a, b) =>
         {

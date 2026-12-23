@@ -293,7 +293,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchl
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:241
     public override async DmTask<object> Activate(atom target = null)
     {
-        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will, cocoon_time / 10), "Mature", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will, cocoon_time / 10), I18n.T(Tx.mature), Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
             return null;
         if (!Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
@@ -328,7 +328,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juveni
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:277
     public override async DmTask<object> Activate(atom target = null)
     {
-        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will_2, cocoon_time / 10), "Mature", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will_2, cocoon_time / 10), I18n.T(Tx.mature), Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
             return null;
         if (!Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
@@ -382,7 +382,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:329
     public override async DmTask<object> Activate(atom target = null)
     {
-        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will_3, cocoon_time / 10, num_hatchlings + 1), "Reproduce", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will_3, cocoon_time / 10, num_hatchlings + 1), I18n.T(Tx.reproduce), Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
             return null;
         if (!Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
@@ -424,7 +424,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
             owner.balloon_alert(owner, I18n.T(Tx.no_candidates)); // We can't host this balloon alert on a deleted cocoon.
             return;
         }
-        if (num_candidates < num_hatchlings && !Dm.eq(await tgui_alert(owner, I18n.T(Tx.there_are_only_candidates_for_hatchlings, num_candidates, num_hatchlings), "Ghost Shortage", Dm.list("Yes", "No"), 10 * SECONDS), "Yes"))
+        if (num_candidates < num_hatchlings && !Dm.eq(await tgui_alert(owner, I18n.T(Tx.there_are_only_candidates_for_hatchlings, num_candidates, num_hatchlings), I18n.T(Tx.ghost_shortage), Dm.list("Yes", "No"), 10 * SECONDS), "Yes"))
         {
             await cancel();
             return;

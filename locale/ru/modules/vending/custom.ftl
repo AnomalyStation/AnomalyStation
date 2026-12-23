@@ -13,7 +13,7 @@ item-needs-to-have-a-custom-price = У предмета должна быть з
 # machine draft
 there-are-too-many-items-in-stock = На складе слишком много предметов.
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
-is-stuck-in-your-hand = { $a1 } застревает на руке!
+is-stuck-in-your-hand = { CAPITALIZE($a1) } застревает на руке!
 # machine draft
 theres-nothing-to-restock = Пополнять нечего!
 # machine draft

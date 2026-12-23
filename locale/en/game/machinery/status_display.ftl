@@ -15,3 +15,4 @@ no-backdrop-cant-broadcast = no backdrop, can't broadcast!
 feed-deactivated = feed deactivated
 feed-activated = feed activated
 speakers = { $a1 } speakers
+text-3 = \A { $a1 }

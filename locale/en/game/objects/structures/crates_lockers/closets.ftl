@@ -103,3 +103,7 @@ remove-reader = Remove Reader
 rename = Rename
 change-access = Change Access
 access-panel-2 = { $a1 } Access Panel
+tries-to = tries to{" "}
+try-to = try to{" "}
+set-access-type = Set Access Type
+access-type = Access Type

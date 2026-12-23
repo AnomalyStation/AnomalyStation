@@ -9,6 +9,8 @@ namespace Anomaly.Protocol;
 //   The client renders its language's text of that key with them; a part it has no translation for stays English.
 // - ContextHintsMessage.NameRecord: the same for the name of the thing at the crosshair.
 // - ContextHintsMessage.LabelRecords: the same for the labels of its actions.
+// - MessageId.EntityNames (server to client, State): the same for the names the client shows without asking: mobs' and items', and what the own
+//   hands and storages hold.
 // - RunechatMessage.Record: the same for a line above a head whose words are the game's (an emote, a machine's speech).
 
 /// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>
@@ -54,6 +56,15 @@ public readonly record struct TextRun(int Part, TextRecord Record);
 /// </summary>
 public readonly record struct KeyedText(string Type, string Html, TextRun[] Runs);
 
+/// <summary>The record behind the name of one thing; null when the thing has no such name any more.</summary>
+public readonly record struct EntityName(long Entity, TextRecord Record);
+
+/// <summary>
+/// The records of names that code made with values ("Ann's ID Card (Assistant)"), by the thing's world id: the name itself travels where it always
+/// does, in English. A name is told once, and again when it changes.
+/// </summary>
+public sealed record EntityNamesMessage(EntityName[] Names);
+
 /// <summary>The bounds of <see cref="KeyedText"/>.</summary>
 public static class TextRecords
 {
@@ -64,10 +75,14 @@ public static class TextRecords
     /// <summary>How many parts a line's walk may have for a run to name one.</summary>
     public const int MaxParts = 4096;
     public const int MaxGenderBytes = 16;
-    /// <summary>The largest <see cref="ContextHintsMessage.NameRecord"/> and <see cref="RunechatMessage.Record"/>; the sender leaves a larger one out.</summary>
+    /// <summary>The largest <see cref="ContextHintsMessage.NameRecord"/>, <see cref="RunechatMessage.Record"/> and <see cref="EntityName.Record"/>; the sender leaves a larger one out.</summary>
     public const int MaxNameRecordBytes = 2048;
     /// <summary>The most bytes the <see cref="ContextHintsMessage.LabelRecords"/> of one message take together; the sender leaves out what does not fit.</summary>
     public const int MaxLabelRecordsBytes = 2048;
+
+    /// <summary>The most names of one <see cref="EntityNamesMessage"/>; the sender sends more in several.</summary>
+    public const int MaxEntityNames = 64;
+    public const int MaxEntityNamesBytes = 1 + 1 + MaxEntityNames * (10 + 1 + MaxNameRecordBytes);
 
     /// <summary>At most how many bytes <paramref name="record"/> takes on the wire.</summary>
     public static int SizeOf(TextRecord record)

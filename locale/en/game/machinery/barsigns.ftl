@@ -10,3 +10,5 @@ need-two-cables = need two cables!
 repaired = repaired
 illegal-barsign-loaded = illegal barsign loaded
 needs-more-support = needs more support!
+available-signage = Available Signage
+bar-sign = Bar Sign

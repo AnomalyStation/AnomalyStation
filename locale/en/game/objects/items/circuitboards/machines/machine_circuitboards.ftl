@@ -42,3 +42,5 @@ you-the-boards-automatic-disposal-transm = You { $a1 } the board's automatic dis
 n3000 = { $a1 } 3000
 slime-processor = Slime Processor
 food-processor = Food Processor
+choose-a-new-brand = Choose a new brand
+select-an-item = Select an Item

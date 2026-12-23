@@ -9,3 +9,5 @@ sensor-overlay-deactivated = Sensor overlay deactivated.
 sensor-overlay-activated = Sensor overlay activated.
 you-cannot-view-law-changes-that-were = You cannot view law changes that were made while you were dead.
 this-person-is-not-currently-on-cameras = This person is not currently on cameras.
+select-a-channel = Select a channel
+channel-selection = Channel Selection

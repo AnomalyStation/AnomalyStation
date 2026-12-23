@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_deathmatch_deathmatch_modifier;
 
 namespace Anomaly.Core.Tg;
 
@@ -790,6 +791,6 @@ public partial class datum_deathmatch_modifier_martial_artistry
 
         await instantiated_art.teach(player);
 
-        to_chat(player, span_revenboldnotice(Dm.text("Your martial art is []!", uppertext(instantiated_art.name))));
+        to_chat(player, span_revenboldnotice(I18n.T(Tx.your_martial_art_is, uppertext(instantiated_art.name))));
     }
 }

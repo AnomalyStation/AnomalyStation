@@ -91,7 +91,7 @@ public partial class datum_objective_lunatic : datum_objective
             explanation_text = I18n.T(Tx.lead_your_lunatics_to_further_your_own);
             return;
         }
-        explanation_text = I18n.T(Tx.assist_your_ringleader_do_not_harm_fello, master);
+        explanation_text = I18n.Kept(Tx.assist_your_ringleader_do_not_harm_fello, master);
     }
 }
 

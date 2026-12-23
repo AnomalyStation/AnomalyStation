@@ -77,7 +77,7 @@ public partial class datum_action_innate_cult_blood_magic : datum_action_innate_
                 to_chat(owner, span_cult_italic(I18n.T(Tx.you_cannot_store_more_than_spells_pick, limit)));
             else
                 to_chat(owner, span_cult_bold_italic(I18n.T(Tx.you_cannot_store_more_than_spells_withou, RUNELESS_MAX_BLOODCHARGE)));
-            object nullify_spell = await tgui_input_list(owner, "Spell to remove", "Current Spells", spells);
+            object nullify_spell = await tgui_input_list(owner, I18n.T(Tx.spell_to_remove), I18n.T(Tx.current_spells), spells);
             if (nullify_spell == null)
                 return null;
             qdel(nullify_spell);
@@ -89,12 +89,12 @@ public partial class datum_action_innate_cult_blood_magic : datum_action_innate_
             possible_spells[cult_name] = I;
         }
         Dm.append(ref possible_spells, "(REMOVE SPELL)");
-        object entered_spell_name = await tgui_input_list(owner, "Blood spell to prepare", "Spell Choices", possible_spells);
+        object entered_spell_name = await tgui_input_list(owner, I18n.T(Tx.blood_spell_to_prepare), I18n.T(Tx.spell_choices), possible_spells);
         if (entered_spell_name == null)
             return null;
         if (Dm.eq(entered_spell_name, "(REMOVE SPELL)"))
         {
-            object nullify_spell = await tgui_input_list(owner, "Spell to remove", "Current Spells", spells);
+            object nullify_spell = await tgui_input_list(owner, I18n.T(Tx.spell_to_remove), I18n.T(Tx.current_spells), spells);
             if (nullify_spell == null)
                 return null;
             qdel(nullify_spell);
@@ -576,7 +576,7 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
             to_chat(user, span_cult_italic(I18n.T(Tx.you_are_not_in_the_right_dimension)));
             return null;
         }
-        object input_rune_key = await tgui_input_list(user, "Rune to teleport to", "Teleportation Target", potential_runes); //we know what key they picked
+        object input_rune_key = await tgui_input_list(user, I18n.T(Tx.rune_to_teleport_to), I18n.T(Tx.teleportation_target), potential_runes); //we know what key they picked
         if (input_rune_key == null)
             return null;
         if (potential_runes[input_rune_key] == null)
@@ -949,8 +949,8 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
             healing_cost = damage_healed * SELF_HEAL_PENALTY;
         }
         uses += Dm.round(healing_cost);
-        human_bloodbag.visible_message(span_warning(I18n.T(Tx.is_by_blood_magic, human_bloodbag, uses == 0 ? "partially healed" : "fully healed",
-            human_bloodbag == user ? human_bloodbag.p_their() + " " : Dm.text("[]'s ", human_bloodbag))));
+        human_bloodbag.visible_message(span_warning(I18n.T(Tx.is_by_blood_magic, human_bloodbag, uses == 0 ? I18n.T(Tx.partially_healed) : I18n.T(Tx.fully_healed),
+            human_bloodbag == user ? human_bloodbag.p_their() + " " : I18n.T(Tx.s, human_bloodbag))));
 
         bool need_mob_update = false;
         need_mob_update |= Dm.truthy(await human_bloodbag.adjust_oxy_loss(damage_healed * (Dm.num(human_bloodbag.get_oxy_loss()) / overall_damage), updating_health: FALSE));

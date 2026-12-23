@@ -11,7 +11,7 @@ unlocked = разблокирован
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 lock-destroyed = замок сломан
 # BandaStation: code/game/objects/items/storage/lockbox.dm
-swipes-over-breaking-it = { $a1 } проводит { $a2 } по { CASE($a3, "acc") }, ломая его!
+swipes-over-breaking-it = { CAPITALIZE($a1) } проводит { $a2 } по { CASE($a3, "acc") }, ломая его!
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 it-appears-to-be-broken = Похоже, он сломан.
 # machine draft

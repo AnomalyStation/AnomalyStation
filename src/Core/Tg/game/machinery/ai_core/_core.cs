@@ -124,7 +124,7 @@ public partial class obj_structure_ai_core : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_some_bolts_that_look, Dm.truthy(anchored) ? "tightened" : "loosened")));
-        Dm.append(ref dot, span_notice(I18n.T(Tx.save_this_core_to_a_multitools_buffer, Dm.truthy(is_station_level(z)) ? " to the station's core rack or" : "")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.save_this_core_to_a_multitools_buffer, Dm.truthy(is_station_level(z)) ? I18n.T(Tx.to_the_stations_core_rack_or) : "")));
 
         switch ((int)state)
         {
@@ -144,10 +144,10 @@ public partial class obj_structure_ai_core : obj_structure
                     Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_wires_which_could_be_hooked)));
                 break;
             case CORE_STATE_GLASSED:
-                Dm.append(ref dot, span_notice(I18n.T(Tx.the_monitor_can_be_screwed_in_the, (core_mmi?.brainmob?.mind != null && !suicide_check()) ? "and neural interface " : "")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_monitor_can_be_screwed_in_the, (core_mmi?.brainmob?.mind != null && !suicide_check()) ? I18n.T(Tx.and_neural_interface) : "")));
                 break;
             case CORE_STATE_FINISHED:
-                Dm.append(ref dot, span_notice(I18n.T(Tx.the_monitors_connection_can_be_cut, (core_mmi?.brainmob?.mind != null && !suicide_check()) ? " the neural interface can be <b>screwed</b> in." : ".")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_monitors_connection_can_be_cut, (core_mmi?.brainmob?.mind != null && !suicide_check()) ? I18n.T(Tx.the_neural_interface_can_be_screwed_in) : ".")));
                 break;
         }
         return dot;
@@ -192,7 +192,7 @@ public partial class obj_structure_ai_core : obj_structure
         mob_living_silicon_ai ai_mob = Dm.@new<mob_living_silicon_ai>(loc, the_brainmob, core_mmi.laws, default_link_ref?.resolve());
 
         ai_mob.posibrain_inside = Dm.eq(core_mmi.braintype, "Android") ? TRUE : FALSE;
-        deadchat_broadcast(Dm.text(" has been brought online at <b>[]</b>.", get_area_name(ai_mob, format_text: TRUE)), span_name(Dm.text("[]", ai_mob)), follow_target: ai_mob, message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.has_been_brought_online_at, get_area_name(ai_mob, format_text: TRUE)), span_name(Dm.text("[]", ai_mob)), follow_target: ai_mob, message_type: DEADCHAT_ANNOUNCEMENT);
         qdel(this);
         return ai_mob;
     }

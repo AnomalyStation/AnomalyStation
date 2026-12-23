@@ -111,7 +111,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
         if (Dm.truthy(Dm.bitand(spell_requirements, SPELL_REQUIRES_STATION)) && !Dm.truthy(is_station_level(caster_turf.z)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(Dm.text("You can't cast [] here!", this)));
+                to_chat(owner, span_warning(I18n.T(Tx.you_cant_cast_here, this)));
             return FALSE;
         }
 
@@ -122,7 +122,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
         {
             // In the future this can be moved out of spell checks exactly
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning("You must dedicate yourself to silence first!"));
+                to_chat(owner, span_warning(I18n.T(Tx.you_must_dedicate_yourself_to_silence_fi)));
             return FALSE;
         }
 
@@ -131,7 +131,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
         if (Dm.truthy(Dm.bitand(spell_requirements, SPELL_REQUIRES_NO_ANTIMAGIC)) && !Dm.truthy(owner.can_cast_magic(antimagic_flags)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(Dm.text("Some form of antimagic is preventing you from casting []!", this)));
+                to_chat(owner, span_warning(I18n.T(Tx.some_form_of_antimagic_is_preventing_you, this)));
             return FALSE;
         }
 
@@ -146,7 +146,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
                 if ((robe == null || !HAS_TRAIT(robe, TRAIT_CASTING_CLOTHING)) && !HAS_TRAIT(owner, TRAIT_LESSER_HUMANOID)) // Monkeys don't need robes to cast as they are inherently imbued with power from the banana dimension
                 {
                     if (Dm.truthy(feedback))
-                        to_chat(owner, span_warning("You don't feel strong enough without your robe!"));
+                        to_chat(owner, span_warning(I18n.T(Tx.you_dont_feel_strong_enough_without_your)));
                     return FALSE;
                 }
                 object hat = owner.get_item_by_slot(ITEM_SLOT_HEAD);
@@ -154,7 +154,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
                 if ((hat == null || !HAS_TRAIT(hat, TRAIT_CASTING_CLOTHING)) && (glasses == null || !HAS_TRAIT(glasses, TRAIT_CASTING_CLOTHING)))
                 {
                     if (Dm.truthy(feedback))
-                        to_chat(owner, span_warning("You don't feel strong enough without your hat!"));
+                        to_chat(owner, span_warning(I18n.T(Tx.you_dont_feel_strong_enough_without_your_2)));
                     return FALSE;
                 }
             }
@@ -165,7 +165,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
             if (Dm.truthy(Dm.bitand(spell_requirements, SPELL_REQUIRES_HUMAN)))
             {
                 if (Dm.truthy(feedback))
-                    to_chat(owner, span_warning(Dm.text("[] can only be cast by humans!", this)));
+                    to_chat(owner, span_warning(I18n.T(Tx.can_only_be_cast_by_humans, this)));
                 return FALSE;
             }
 
@@ -185,7 +185,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
                 if (!any_casting)
                 {
                     if (Dm.truthy(feedback))
-                        to_chat(owner, span_warning("You don't feel strong enough without your hat!"));
+                        to_chat(owner, span_warning(I18n.T(Tx.you_dont_feel_strong_enough_without_your_2)));
                     return FALSE;
                 }
             }
@@ -193,7 +193,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
             if (!Dm.truthy(Dm.bitand(spell_requirements, SPELL_CASTABLE_AS_BRAIN)) && isbrain(owner))
             {
                 if (Dm.truthy(feedback))
-                    to_chat(owner, span_warning(Dm.text("[] can't be cast in this state!", this)));
+                    to_chat(owner, span_warning(I18n.T(Tx.cant_be_cast_in_this_state, this)));
                 return FALSE;
             }
         }
@@ -273,7 +273,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
                 if (caster.get_organ_slot(ORGAN_SLOT_TONGUE) == null)
                 {
                     await invocation__proc(caster);
-                    to_chat(caster, span_warning(Dm.text("Your lack of tongue is making it difficult to say the correct words to cast []...", this)));
+                    to_chat(caster, span_warning(I18n.T(Tx.your_lack_of_tongue_is_making_it, this)));
                     if (caster.click_intercept == this)
                         await unset_click_ability(caster, refund_cooldown: TRUE);
                     StartCooldown(2 * SECONDS);
@@ -285,8 +285,8 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
                 if (Dm.num(caster.usable_hands) <= 0)
                 {
                     string arm_describer = Dm.num(caster.num_hands) >= 2 ? "arms limply" : (Dm.num(caster.num_hands) == 1 ? "arm wildly" : "arm stumps");
-                    caster.visible_message(span_warning(Dm.text("[] wiggles around [] [].", caster, caster.p_their(), arm_describer)), ignored_mobs: caster);
-                    to_chat(caster, span_warning(Dm.text("You can't position your hands correctly to invoke [][]...", this, Dm.num(caster.num_hands) > 0 ? "" : ", as you have none")));
+                    caster.visible_message(span_warning(I18n.T(Tx.wiggles_around, caster, caster.p_their(), arm_describer)), ignored_mobs: caster);
+                    to_chat(caster, span_warning(I18n.T(Tx.you_cant_position_your_hands_correctly_t, this, Dm.num(caster.num_hands) > 0 ? "" : I18n.T(Tx.as_you_have_none))));
                     if (caster.click_intercept == this)
                         await unset_click_ability(caster, refund_cooldown: TRUE);
                     StartCooldown(2 * SECONDS);
@@ -400,7 +400,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
         if (invoker == null)
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(Dm.text("You need to be living to invoke []!", this)));
+                to_chat(owner, span_warning(I18n.T(Tx.you_need_to_be_living_to_invoke, this)));
             return FALSE;
         }
 
@@ -413,14 +413,14 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
         if (invocation_type == INVOCATION_EMOTE && HAS_TRAIT(invoker, TRAIT_EMOTEMUTE))
         {
             if (Dm.truthy(feedback))
-                to_chat(invoker, span_warning(Dm.text("You can't position your hands correctly to invoke []!", this)));
+                to_chat(invoker, span_warning(I18n.T(Tx.you_cant_position_your_hands_correctly_t_2, this)));
             return FALSE;
         }
 
         if ((invocation_type == INVOCATION_WHISPER || invocation_type == INVOCATION_SHOUT) && !Dm.truthy(invoker.can_speak__proc()))
         {
             if (Dm.truthy(feedback))
-                to_chat(invoker, span_warning(Dm.text("You can't get the words out to invoke []!", this)));
+                to_chat(invoker, span_warning(I18n.T(Tx.you_cant_get_the_words_out_to, this)));
             return FALSE;
         }
 

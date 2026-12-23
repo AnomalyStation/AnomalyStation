@@ -48,3 +48,15 @@ insert-beaker = Вставить мензурку
 remove-beaker = Вынуть мензурку
 # machine draft
 replace-beaker = Заменить мензурку
+# machine draft
+name = Имя
+# machine draft
+the-buffer-is-locked-while-printing = Буфер заблокирован на время печати.
+# machine draft
+enter-amount-to-transfer = Введите количество для переноса
+# machine draft
+transfer-amount = Количество для переноса
+# machine draft
+no-reagent-container-is-inserted = Ёмкость с реагентами не вставлена.
+# machine draft
+container-name = Название ёмкости

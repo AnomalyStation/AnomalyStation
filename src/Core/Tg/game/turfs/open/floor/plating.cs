@@ -69,7 +69,7 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                to_chat(user, span_warning(I18n.T(Tx.repair_the_plating_first_use_a_welding, iscyborg(user) ? " or a plating repair tool" : "")));
+                to_chat(user, span_warning(I18n.T(Tx.repair_the_plating_first_use_a_welding, iscyborg(user) ? I18n.T(Tx.or_a_plating_repair_tool) : "")));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -100,7 +100,7 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool, iscyborg(user) ? "or plating repair " : ""));
+                balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool, iscyborg(user) ? I18n.T(Tx.or_plating_repair) : ""));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -135,7 +135,7 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool, iscyborg(user) ? "or plating repair " : ""));
+                balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool, iscyborg(user) ? I18n.T(Tx.or_plating_repair) : ""));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -159,7 +159,7 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                to_chat(user, span_warning(I18n.T(Tx.repair_the_plating_first_use_a_welding, iscyborg(user) ? " or a plating repair tool" : "")));
+                to_chat(user, span_warning(I18n.T(Tx.repair_the_plating_first_use_a_welding, iscyborg(user) ? I18n.T(Tx.or_a_plating_repair_tool) : "")));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -260,12 +260,12 @@ public partial class turf_open_floor_plating_foam : turf_open_floor_plating
         await user.do_attack_animation(this);
         if (prob(Dm.num(attacking_item.force) * 20 - 25))
         {
-            user.visible_message(span_danger(Dm.text(I18n.T(Tx.smashes_through), user, this)),
-                span_danger(Dm.text(I18n.T(Tx.you_smash_through_with), this, attacking_item)));
+            user.visible_message(span_danger(I18n.T(Tx.smashes_through, user, this)),
+                span_danger(I18n.T(Tx.you_smash_through_with, this, attacking_item)));
             await ScrapeAway(flags: CHANGETURF_INHERIT_AIR);
         }
         else
-            to_chat(user, span_danger(Dm.text(I18n.T(Tx.you_hit_to_no_effect), this)));
+            to_chat(user, span_danger(I18n.T(Tx.you_hit_to_no_effect, this)));
         return null;
     }
 

@@ -38,3 +38,21 @@ hologram = голограмма { $a1 }
     .gender = female
 # machine draft
 disconnect-all-active-calls = Отключить все активные вызовы
+# machine draft
+name-hologram = { CASE($a1, "nom") } (голограмма)
+    .gen = { CASE($a1, "gen") } (голограмма)
+    .dat = { CASE($a1, "dat") } (голограмма)
+    .acc = { CASE($a1, "acc") } (голограмма)
+    .ins = { CASE($a1, "ins") } (голограмма)
+    .pre = { CASE($a1, "pre") } (голограмма)
+    .gender = { GENDER($a1) }
+# machine draft
+choose-an-area-to-call = Выберите отсек для звонка
+# machine draft
+holocall = Голозвонок
+# machine draft
+image-feed-in-progress = { CAPITALIZE($a1) } Идёт передача изображения.
+# machine draft
+please-insert-the-disc-to-play-the = Вставьте диск, чтобы воспроизвести запись.
+# machine draft
+there-is-no-record-on-the-disc = На диске нет записи. Проверьте диск.

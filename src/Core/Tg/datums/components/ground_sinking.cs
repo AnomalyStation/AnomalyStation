@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_ground_sinking;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class datum_component_ground_sinking : datum_component
     // tg: code/datums/components/ground_sinking.dm:85
     public virtual async DmTask sinking_progress(mob_living_basic living_target = null)
     {
-        living_target.visible_message(span_notice(Dm.text("[] starts sinking into the ground!", living_target)));
+        living_target.visible_message(span_notice(I18n.T(Tx.starts_sinking_into_the_ground, living_target)));
         for (int i = 1; i <= 3; i++)
         {
             if (QDELETED(living_target))
@@ -144,7 +145,7 @@ public partial class datum_component_ground_sinking : datum_component
             return;
         if (Dm.eq(living_parent.health, living_parent.maxHealth))
             return;
-        living_parent.visible_message(span_notice(Dm.text("[]'s wounds begin to knit closed!", living_parent)));
+        living_parent.visible_message(span_notice(I18n.T(Tx.s_wounds_begin_to_knit_closed, living_parent)));
         START_PROCESSING(SSobj, this);
         if (!Dm.truthy(outline_colour))
             return;

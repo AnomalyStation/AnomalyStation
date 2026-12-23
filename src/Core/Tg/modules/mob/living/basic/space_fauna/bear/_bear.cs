@@ -111,7 +111,7 @@ public partial class mob_living_basic_bear_butter : mob_living_basic_bear //The 
         candidate_mind.grab_ghost();
         to_chat(this, I18n.T(Tx.youre_a_mostly_harmless_bear_butter_hybr, span_boldbig(I18n.T(Tx.you_are_a_butter_bear))));
         object default_name = "Terrygold";
-        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.you_are_would_you_like_to_change, this), "Name change", default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
+        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.you_are_would_you_like_to_change, this), I18n.T(Tx.name_change), default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
         if (Dm.truthy(new_name))
         {
             to_chat(this, span_notice(I18n.T(Tx.your_name_is_now, new_name)));
@@ -131,7 +131,7 @@ public partial class mob_living_basic_bear_butter : mob_living_basic_bear //The 
             return dot;
         await victim.Knockdown(20);
         playsound(loc, Dm.resource("sound/misc/slip.ogg"), 15);
-        victim.visible_message(span_danger(Dm.text("[] slips on []'s butter!", victim, this)));
+        victim.visible_message(span_danger(I18n.T(Tx.slips_on_s_butter, victim, this)));
         return dot;
     }
 }

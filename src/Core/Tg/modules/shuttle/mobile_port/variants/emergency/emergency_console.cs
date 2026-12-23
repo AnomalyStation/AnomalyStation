@@ -58,7 +58,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
     {
         if (!isidcard(tool))
             return NONE;
-        await say("Please equip your ID card into your ID slot to authenticate.");
+        await say(I18n.T(Tx.please_equip_your_id_card_into_your));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -124,7 +124,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
 
         if (get_area(this) is not area_shuttle_escape)
         {
-            await say("Error - Network connectivity: Console has lost connection to the shuttle.");
+            await say(I18n.T(Tx.error_network_connectivity_console_has_l));
             return null;
         }
 
@@ -134,13 +134,13 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
 
         if (ID == null)
         {
-            to_chat(user, span_warning("You don't have an ID."));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_an_id)));
             return dot;
         }
 
         if (!Dm.@in(ACCESS_COMMAND, ID.access))
         {
-            to_chat(user, span_warning("The access level of your card is not high enough."));
+            to_chat(user, span_warning(I18n.T(Tx.the_access_level_of_your_card_is)));
             return dot;
         }
 
@@ -269,7 +269,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
         if (Dm.truthy(hijack_announce))
             await announce_hijack_stage();
         hijack_last_stage_increase = world.time;
-        await say("Navigational protocol error! Rebooting systems.");
+        await say(I18n.T(Tx.navigational_protocol_error_rebooting_sy));
         if (Dm.eq(shuttle.mode, SHUTTLE_ESCAPE))
         {
             if (shuttle.hijack_status == HIJACK_COMPLETED)
@@ -302,7 +302,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
         area my_area = get_area(this) as area;
         if (my_area is not area_shuttle_escape)
         {
-            await say("Error - Network connectivity: Console has lost connection to the shuttle.");
+            await say(I18n.T(Tx.error_network_connectivity_console_has_l));
             return null;
         }
         if (!Dm.truthy(user?.mind?.get_hijack_speed()))
@@ -325,12 +325,12 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
         }
         if (hijack_last_stage_increase >= Dm.num(world.time) - hijack_stage_cooldown)
         {
-            await say("Error - Catastrophic software error detected. Input is currently on timeout.");
+            await say(I18n.T(Tx.error_catastrophic_software_error_detect));
             return null;
         }
         hijack_hacking = TRUE;
         to_chat(user, span_boldwarning(I18n.T(Tx.you_to_override_s_navigational_protocols, emergency.hijack_status == HIJACK_NOT_BEGUN ? I18n.T(Tx.begin) : I18n.T(Tx.@continue), this)));
-        await say("Software override initiated.");
+        await say(I18n.T(Tx.software_override_initiated));
         turf console_hijack_turf = get_turf(this);
 
         message_admins(Dm.text("[] is being overriden for hijack by [] in []", this, ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(console_hijack_turf)));

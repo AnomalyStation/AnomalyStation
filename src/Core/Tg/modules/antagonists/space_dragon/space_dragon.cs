@@ -327,7 +327,7 @@ public partial class datum_objective_summon_carp : datum_objective
             Dm.append(ref converted_names, possible_area.get_original_area_name());
 
         explanation_text = Dm.initial(this, (datum_objective_summon_carp p) => p.explanation_text);
-        explanation_text = Dm.text("[][]", explanation_text, I18n.T(Tx.your_possible_rift_locations_are, english_list(converted_names)));
+        explanation_text = I18n.Kept(Tx.text, explanation_text, I18n.T(Tx.your_possible_rift_locations_are, english_list(converted_names)));
     }
 }
 

@@ -50,7 +50,7 @@ public partial class obj_item_implant_explosive_battle_royale : obj_item_implant
             return dot;
         if (!Dm.truthy(special) && prob(removed_explode_chance))
         {
-            target.visible_message(span_boldwarning(Dm.text("[] beeps ominously.", this)));
+            target.visible_message(span_boldwarning(I18n.T(Tx.beeps_ominously, this)));
             playsound(loc, Dm.resource("sound/items/timer.ogg"), 50, vary: FALSE);
             await explode(target);
         }
@@ -82,7 +82,7 @@ public partial class obj_item_implant_explosive_battle_royale : obj_item_implant
             return;
         if (!Dm.truthy(Waiting.NoSleep(source.itch())) || prob(80))
             return;
-        to_chat(source, span_boldwarning("You feel a lump which shouldn't be there."));
+        to_chat(source, span_boldwarning(I18n.T(Tx.you_feel_a_lump_which_shouldnt_be)));
     }
 
     /// Start the battle royale
@@ -127,7 +127,7 @@ public partial class obj_item_implant_explosive_battle_royale : obj_item_implant
         if (Dm.truthy(is_type_in_list(get_area(source) as datum, limited_areas)))
             return;
         playsound(imp_in, Dm.resource("sound/items/timer.ogg"), 50, vary: FALSE);
-        to_chat(imp_in, span_boldwarning(Dm.text("You are out of bounds! Get to the [] quickly!", target_area_name)));
+        to_chat(imp_in, span_boldwarning(I18n.T(Tx.you_are_out_of_bounds_get_to, target_area_name)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(check_area_deadly)), 5 * SECONDS, TIMER_DELETE_ME, file: "code/game/objects/items/implants/implant_battle_royale.dm", line: 109);
     }
 

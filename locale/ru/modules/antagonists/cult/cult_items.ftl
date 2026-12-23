@@ -192,3 +192,15 @@ spirit = { $a1 ->
     }
 # machine draft
 system-failure = Отказ системы
+# machine draft
+parries-with-2 = { CAPITALIZE(CASE($a1, "nom")) } отражает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }
+# machine draft
+parries-with-in-their-offhand = { CAPITALIZE(CASE($a1, "nom")) } отражает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") } в другой руке
+# machine draft
+shines-a-dull-sickly-green-the-power = { CAPITALIZE(CASE($a1, "nom")) } тускло, болезненно светится зелёным, а исходящая оттуда сила явно скована рунами на клинке. Вы могли бы освободить её и овладеть её грозной мощью. Но стоит ли ослаблять оковы духа внутри?
+# machine draft
+flares-a-bright-and-malicious-pale-lime = { CAPITALIZE(CASE($a1, "nom")) } вспыхивает ярким и злобным бледно-лаймовым светом. Кто-то освободил духа внутри, и теперь в клинке отчётливо гудит сила, едва сдерживаемая и переполненная яростью. Можно попытаться вновь сковать его, запечатав этот ужас, или попробовать обуздать его силу в виде клинка.
+# machine draft
+are-you-sure-you-wish-to-unseal = Вы уверены, что хотите распечатать духа внутри?
+# machine draft
+sealed-evil-in-a-jar = Запечатанное зло в банке

@@ -15,15 +15,15 @@ day-started-voting-will-start-in-1 = <b>{ $a1 } день начался! Гол�
 # BandaStation: code/modules/mafia/controller.dm
 voting-started-vote-for-who-you-want = <b>Голосование началось! Проголосуйте за того, кого вы хотите видеть на суде сегодня.</b>
 # BandaStation: code/modules/mafia/controller.dm
-wins-the-day-vote-listen-to-their = { $a1 } был выбран голосованием, выслушайте его защиту и проголосуйте за НЕВИНОВЕН или ВИНОВЕН!
+wins-the-day-vote-listen-to-their = { CAPITALIZE($a1) } был выбран голосованием, выслушайте его защиту и проголосуйте за НЕВИНОВЕН или ВИНОВЕН!
 # BandaStation: code/modules/mafia/controller.dm
 not-enough-people-have-voted-to-put = <b>Недостаточно людей проголосовало, чтобы отдать кого-то под суд. Никто не будет линчеван сегодня.</b>
 # BandaStation: code/modules/mafia/controller.dm
-abstained = { $a1 } воздержался.
+abstained = { CAPITALIZE($a1) } воздержался.
 # BandaStation: code/modules/mafia/controller.dm
-voted-innocent = { $a1 } проголосовал за невиновность.
+voted-innocent = { CAPITALIZE($a1) } проголосовал за невиновность.
 # BandaStation: code/modules/mafia/controller.dm
-voted-guilty = { $a1 } проголосовал за виновность.
+voted-guilty = { CAPITALIZE($a1) } проголосовал за виновность.
 # BandaStation: code/modules/mafia/controller.dm
 guilty-wins-majority-has-been-lynched = <b>Голосовавшие за виновность победили, { $a1 } будет линчеван.</b>
 # BandaStation: code/modules/mafia/controller.dm
@@ -31,7 +31,7 @@ innocent-wins-majority-has-been-spared = <b>Голосовавшие за нев
 # BandaStation: code/modules/mafia/controller.dm
 draw = Ничья!</span>
 # BandaStation: code/modules/mafia/controller.dm
-victory = { $a1 } ПОБЕДИЛ!</span>
+victory = { CAPITALIZE($a1) } ПОБЕДИЛ!</span>
 # BandaStation: code/modules/mafia/controller.dm
 town-victory = ПОБЕДА ГОРОДА!</span>
 # BandaStation: code/modules/mafia/controller.dm
@@ -39,9 +39,9 @@ mafia-victory = ПОБЕДА МАФИИ!</span>
 # BandaStation: code/modules/mafia/controller.dm
 night-started-lockdown-will-end-in-40 = <b>{ $a1 } ночь началась! Блокировка закончится через 40 секунд.</b>
 # BandaStation: code/modules/mafia/controller.dm
-retracts-their-vote-for = { $a1 } отказывается от своего голоса за { $a2 }!
+retracts-their-vote-for = { CAPITALIZE($a1) } отказывается от своего голоса за { $a2 }!
 # BandaStation: code/modules/mafia/controller.dm
-voted-for = { $a1 } проголосовал за { $a2 }!
+voted-for = { CAPITALIZE($a1) } проголосовал за { $a2 }!
 # BandaStation: code/modules/mafia/controller.dm
 wait-for-the-round-to-start = Дождитесь начала раунда.
 # BandaStation: code/modules/mafia/controller.dm

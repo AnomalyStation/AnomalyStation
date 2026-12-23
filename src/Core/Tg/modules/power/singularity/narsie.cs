@@ -146,7 +146,7 @@ public partial class obj_narsie : obj
             }
         }
 
-        send_to_playing_players(span_narsie(span_bold(Dm.str(pick("Nooooo...", "Not die. How-", "Die. Mort-", "Sas tyen re-")))));
+        send_to_playing_players(span_narsie(span_bold(Dm.str(pick(I18n.T(Tx.nooooo), I18n.T(Tx.not_die_how), I18n.T(Tx.die_mort), I18n.T(Tx.sas_tyen_re))))));
         sound_to_playing_players("sound/effects/magic/demon_dies.ogg", 50);
     }
 
@@ -184,7 +184,7 @@ public partial class obj_narsie : obj
     {
         if (Dm.truthy(is_banned_from(user.ckey, ROLE_CULTIST)))
             return null;
-        if (Dm.eq(await tgui_alert(user, "Do you wish to become an occult harvester?", "Become Harvester?", Dm.list("Yes", "No"), timeout: 10 * SECONDS), "Yes"))
+        if (Dm.eq(await tgui_alert(user, I18n.T(Tx.do_you_wish_to_become_an_occult), I18n.T(Tx.become_harvester), Dm.list("Yes", "No"), timeout: 10 * SECONDS), "Yes"))
             await make_new_construct(typeof(mob_living_basic_construct_harvester), user, cultoverride: TRUE, loc_override: loc, ghost_activated: TRUE);
         return null;
     }

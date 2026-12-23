@@ -57,3 +57,5 @@ given-the-state-of-the-gun-there = Given the state of the gun, there is a { $a1 
 you-get-a-feeling-this-might-explode = You get a feeling this might explode if you fire it with the wrong ammunitions...
 given-the-state-of-the-gun-there-2 = Given the state of the gun, there is a { $a1 } chance it'll misfire.
 sawn-off = sawn-off { $a1 }
+attached-that-can-be-removed-with-alt = attached that can be removed with <b>alt+click</b>.
+that-is-integral-or-cant-otherwise-be = that is integral or can't otherwise be removed.

@@ -22,7 +22,7 @@ public partial class obj_item_ai_module_law_core_freeformcore : obj_item_ai_modu
     public override async DmTask<object> configure(mob user = null)
     {
         object dot = TRUE;
-        object targName = await tgui_input_text(user, "Enter a new core law for the AI.", "Freeform Law Entry", laws[1], max_length: config.Get(typeof(datum_config_entry_number_max_law_len)), multiline: TRUE);
+        object targName = await tgui_input_text(user, I18n.T(Tx.enter_a_new_core_law_for_the), I18n.T(Tx.freeform_law_entry), laws[1], max_length: config.Get(typeof(datum_config_entry_number_max_law_len)), multiline: TRUE);
         if (!Dm.truthy(targName) || !Dm.truthy(user.is_holding(this)))
             return dot;
         if (Dm.truthy(is_ic_filtered(targName)))
@@ -33,7 +33,7 @@ public partial class obj_item_ai_module_law_core_freeformcore : obj_item_ai_modu
         DmList soft_filter_result = is_soft_ooc_filtered(targName);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, Dm.text("Your law contains \"[]\". \"[]\", Are you sure you want to use it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), "Soft Blocked Word", Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_law_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return dot;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term for an AI law. Law: \"[]\"", ADMIN_LOOKUPFLW(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(targName)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term for an AI law. Law: \"[]\"", key_name(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], targName));
@@ -61,7 +61,7 @@ public partial class obj_item_ai_module_law_supplied_freeform : obj_item_ai_modu
     public override async DmTask<object> configure(mob user = null)
     {
         object dot = TRUE;
-        object targName = await tgui_input_text(user, "Enter a new law for the AI.", "Freeform Law Entry", laws[1], max_length: config.Get(typeof(datum_config_entry_number_max_law_len)), multiline: TRUE);
+        object targName = await tgui_input_text(user, I18n.T(Tx.enter_a_new_law_for_the_ai), I18n.T(Tx.freeform_law_entry), laws[1], max_length: config.Get(typeof(datum_config_entry_number_max_law_len)), multiline: TRUE);
         if (!Dm.truthy(targName) || !Dm.truthy(user.is_holding(this)))
             return dot;
         if (Dm.truthy(is_ic_filtered(targName)))
@@ -72,7 +72,7 @@ public partial class obj_item_ai_module_law_supplied_freeform : obj_item_ai_modu
         DmList soft_filter_result = is_soft_ooc_filtered(targName);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, Dm.text("Your law contains \"[]\". \"[]\", Are you sure you want to use it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), "Soft Blocked Word", Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_law_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return dot;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term for an AI law. Law: \"[]\"", ADMIN_LOOKUPFLW(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(targName)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term for an AI law. Law: \"[]\"", key_name(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], targName));

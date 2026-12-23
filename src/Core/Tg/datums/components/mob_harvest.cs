@@ -145,11 +145,11 @@ public partial class datum_component_mob_harvest : datum_component
     {
         if (amount_ready >= max_ready)
         {
-            to_chat(user, span_warning(Dm.text("[] looks too full to keep feeding!", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.looks_too_full_to_keep_feeding, parent)));
             return;
         }
         item_generation_time -= item_reduction_time;
-        to_chat(user, span_notice(Dm.text("You feed [].", parent)));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed, parent)));
     }
 
     // tg: code/datums/components/mob_harvest.dm:153
@@ -157,14 +157,14 @@ public partial class datum_component_mob_harvest : datum_component
     {
         if (amount_ready < 1)
         {
-            to_chat(user, span_warning(Dm.text("[] doesn't seem to have enough [] to harvest.", parent, produced_item_desc)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_seem_to_have_enough_to_harvest, parent, produced_item_desc)));
             return;
         }
-        to_chat(user, span_notice(Dm.text("You start to harvest [] from []...", produced_item_desc, parent)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_harvest_from, produced_item_desc, parent)));
         if (Dm.truthy(await do_after(user, item_harvest_time, target: parent)))
         {
             playsound(parent as atom, item_harvest_sound, 20, TRUE);
-            to_chat(user, span_notice(Dm.text("You harvest some [] from [].", produced_item_desc, parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_harvest_some_from, produced_item_desc, parent)));
             amount_ready--;
             if (!iscarbon(parent))
             {

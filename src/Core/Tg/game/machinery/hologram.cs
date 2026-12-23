@@ -366,7 +366,7 @@ public partial class obj_machinery_holopad : obj_machinery
                         }
                     }
                     Dm.remove(ref callnames, get_area(this));
-                    object result = await tgui_input_list(user, "Choose an area to call", "Holocall", sort_names(callnames) as DmList);
+                    object result = await tgui_input_list(user, I18n.T(Tx.choose_an_area_to_call), I18n.T(Tx.holocall), sort_names(callnames) as DmList);
                     if (result == null)
                         return null;
                     if (QDELETED(user) || outgoing_call != null)
@@ -642,7 +642,7 @@ public partial class obj_machinery_holopad : obj_machinery
         {
             if (AI != null && AI.current is obj_machinery_holopad)
             {
-                to_chat(user, Dm.text("[] \\black Image feed in progress.", span_danger(I18n.T(Tx.error))));
+                to_chat(user, I18n.T(Tx.image_feed_in_progress, span_danger(I18n.T(Tx.error))));
                 return null;
             }
 
@@ -1017,13 +1017,13 @@ public partial class obj_machinery_holopad : obj_machinery
     {
         if (disk == null)
         {
-            await say("Please insert the disc to play the recording.");
+            await say(I18n.T(Tx.please_insert_the_disc_to_play_the));
             return;
         }
 
         if (disk.record == null)
         {
-            await say("There is no record on the disc. Please check the disk.");
+            await say(I18n.T(Tx.there_is_no_record_on_the_disc));
             return;
         }
 
@@ -1146,7 +1146,7 @@ public partial class obj_machinery_holopad : obj_machinery
                     break;
                 }
                 case HOLORECORD_RENAME:
-                    replay_holo.name = Dm.str(entry[2]) + " (Hologram)";
+                    replay_holo.name = I18n.Kept(Tx.name_hologram, entry[2]);
                     break;
             }
             entry_number = entry_number + 1;

@@ -14,3 +14,7 @@ these-words-are-not-available-on-the = Этих слов нет в систем�
 text = ({ WORD($a1) })
 # machine draft
 announces = { $a1 } объявляет:
+# machine draft
+warning-misuse-of-this-verb-can-result = ВНИМАНИЕ: злоупотребление этой командой может привести к запрету должности. Подробнее в «Announcement Help»
+# machine draft
+announcement = Объявление

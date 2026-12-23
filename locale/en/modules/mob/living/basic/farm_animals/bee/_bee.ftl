@@ -10,3 +10,4 @@ you-inject-s-genome-with-mutating-its = You inject { $a1 }'s genome with { $a2 }
 eats-it-looks-like-trying-to-commit = { $a1 } eats { $a2 }! It looks like { $a3 } trying to commit suicide!
 invalid-creature = invalid creature!
 text = { $a1 } ({ $a2 })
+its-hip-to-eat-bees = IT'S HIP TO EAT BEES!

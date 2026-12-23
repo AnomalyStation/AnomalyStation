@@ -33,7 +33,7 @@ must-be-conscious-before-you-can-convert = { WORD($a1) } { GENDER($a1) ->
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
 s-mind-is-so-vacant-that-it = Разум { $a1 } настолько пуст, что не поддается влиянию!
 # BandaStation: code/modules/antagonists/revolution/revolution.dm
-seems-resistant-to = { $a1 } кажется устойчивым к { $a2 }!
+seems-resistant-to = { CAPITALIZE($a1) } кажется устойчивым к { $a2 }!
 # machine draft
 you-son-of-a-bitch-im-in = Ах ты сукин сын! Я внутри.
 # machine draft

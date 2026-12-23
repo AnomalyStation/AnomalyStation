@@ -48,3 +48,5 @@ requests-console-2 = консоль заявок
 a-console-intended-to-send-requests-to = Консоль для отправки запросов в разные отделы станции.
 # machine draft
 announcement = Оповещение: { $a1 }
+# machine draft
+made-a-station-announcement-from = {" "}делает объявление по станции из локации «{ $a1 }».

@@ -25,7 +25,7 @@ public partial class obj_docking_port_mobile_pod : obj_docking_port_mobile
             return FALSE;
         if (!(Dm.num(SSsecurity_level.get_current_level_as_number()) >= SEC_LEVEL_RED) && !Dm.truthy(Dm.bitand(connected_computer.obj_flags, EMAGGED)))
         {
-            to_chat(usr, span_warning("Escape pods will only launch during \"Code Red\" security alert."));
+            to_chat(usr, span_warning(I18n.T(Tx.escape_pods_will_only_launch_during_code)));
             return FALSE;
         }
         if (Dm.eq(launch_status, UNLAUNCHED))

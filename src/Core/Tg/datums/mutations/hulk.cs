@@ -80,7 +80,7 @@ public partial class datum_mutation_hulk : datum_mutation
     // tg: code/datums/mutations/hulk.dm:67
     public virtual async DmTask scream_attack(mob_living_carbon_human source = null)
     {
-        await source.say("WAAAAAAAAAAAAAAGH!", forced: "hulk");
+        await source.say(I18n.T(Tx.waaaaaaaaaaaaaagh), forced: "hulk");
     }
 
     // tg: code/datums/mutations/hulk.dm:70

@@ -457,7 +457,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
                 }
                 else if (Dm.eq(pressure, "input"))
                 {
-                    pressure = await tgui_input_number(World.Current.usr, message: "New release pressure", title: "Canister Pressure", @default: release_pressure, max_value: CAN_MAX_RELEASE_PRESSURE, min_value: CAN_MIN_RELEASE_PRESSURE, round_value: FALSE);
+                    pressure = await tgui_input_number(World.Current.usr, message: I18n.T(Tx.new_release_pressure), title: I18n.T(Tx.canister_pressure), @default: release_pressure, max_value: CAN_MAX_RELEASE_PRESSURE, min_value: CAN_MIN_RELEASE_PRESSURE, round_value: FALSE);
                     if (pressure != null)
                         dot = TRUE;
                 }

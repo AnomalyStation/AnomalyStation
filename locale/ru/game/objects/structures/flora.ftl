@@ -21,7 +21,7 @@ starts-to = { CAPITALIZE(CASE($a1, "nom")) } начинает { $a2 } { CASE($a3
 # machine draft
 you-start-to-with = Вы начинаете { $a1 } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }...
 # machine draft
-text = { $a1 } { $a2 }{ $a3 } { $a4 }.
+text = { CAPITALIZE($a1) } { $a2 }{ $a3 } { $a4 }.
 # machine draft
 you = Вы { $a1 } { $a2 }.
 # machine draft

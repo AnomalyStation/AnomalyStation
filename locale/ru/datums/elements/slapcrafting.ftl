@@ -16,3 +16,5 @@ required-tools = Необходимые инструменты:
 crafting-component = компонент для сборки
 # machine draft
 see-recipe-for = <a href='byond://?src={ $a1 };check_recipe={ $a2 }'>Посмотреть рецепт: { $a3 }</a>
+# machine draft
+unit-of = { $a1 }{ $a2 } ед. вещества «{ $a4 }»{"\u000A"}

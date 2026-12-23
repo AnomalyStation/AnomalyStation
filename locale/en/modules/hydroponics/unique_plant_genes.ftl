@@ -24,3 +24,6 @@ the-are-too-old-to-extract-sap = The { $a1 } are too old to extract sap from!
 the-have-already-been-harvested-for-sap = The { $a1 } have already been harvested for sap!
 carefully-slices-open-a-pod-extracting-a = { $a1 } carefully slices open a { $a2 } pod, extracting a sap.
 you-carefully-slice-the-s-pod-collecting = You carefully slice the { $a1 }'s pod, collecting the fragrant, alluring sap.
+smacks-with-flower-power = <font color='green'>{ $a1 } smacks { $a2 } with { $a3 } { $a4 }! <font color='orange'><b>FLOWER POWER!</b></font></font>
+smacks-you-with-flower-power = <font color='green'>{ $a1 } smacks you with { $a2 }!<font color='orange'><b>FLOWER POWER!</b></font></font>
+your-s-flower-power-strikes = <font color='green'>Your { $a1 }'s <font color='orange'><b>FLOWER POWER</b></font> strikes { $a2 }!</font>

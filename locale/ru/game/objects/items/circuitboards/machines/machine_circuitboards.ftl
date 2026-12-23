@@ -116,3 +116,7 @@ slime-processor = переработчик слаймов
     .ins = переработчиком слаймов
     .pre = переработчике слаймов
     .gender = male
+# machine draft
+select-an-item = Выберите предмет
+# machine draft
+choose-a-new-brand = Выберите новую марку

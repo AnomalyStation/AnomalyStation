@@ -46,7 +46,7 @@ public partial class datum_objective_spider : datum_objective
         object directive = Dm.arg(__extra, 0);
         await base.New(__extra);
         if (Dm.truthy(directive))
-            explanation_text = I18n.T(Tx.your_queen_has_given_you_a_directive, directive);
+            explanation_text = I18n.Kept(Tx.your_queen_has_given_you_a_directive, directive);
     }
 
     // tg: code/modules/antagonists/spiders/spiders.dm:31

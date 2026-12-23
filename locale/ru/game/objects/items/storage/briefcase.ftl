@@ -12,3 +12,5 @@ bashes-self-in-the-head-with-it = { CAPITALIZE(CASE($a1, "nom")) } бьёт се
 looks-overwhelmed-with-paperwork-it-look = { CAPITALIZE(CASE($a1, "nom")) } выглядит заваленным бумагами! Похоже на попытку самоубийства!
 # machine draft
 upon-closer-inspection-you-notice-a-hole = Присмотревшись, вы замечаете дыру в боку портфеля.
+# machine draft
+argghh-how-will-i-get-this-work = АРГХХ, КАК ЖЕ МНЕ ТЕПЕРЬ ЗАКОНЧИТЬ РАБОТУ?!!

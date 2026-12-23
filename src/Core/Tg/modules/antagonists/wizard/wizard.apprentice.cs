@@ -60,7 +60,7 @@ public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizar
         var protect = Dm.@new<datum_objective_protect>();
         protect.owner = owner;
         protect.target = master;
-        protect.explanation_text = I18n.T(Tx.protect_the_wizard, master.current.real_name);
+        protect.explanation_text = I18n.Kept(Tx.protect_the_wizard, master.current.real_name);
         objectives.Add(protect);
         return DmTask.CompletedTask;
     }

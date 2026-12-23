@@ -11,15 +11,15 @@ this-model-is-wireless-powered-by-portab = Эта модель беспрово�
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 the-cell-slot-is-empty = Слот для батарейки пуст.
 # machine draft
-to-remove-the-power-cell = { $a1 }, чтобы извлечь элемент питания.
+to-remove-the-power-cell = { CAPITALIZE($a1) }, чтобы извлечь элемент питания.
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 ctrl-click = Ктрл-Клик
 # machine draft
-to-change-default-mode = { $a1 }, чтобы изменить режим по умолчанию.
+to-change-default-mode = { CAPITALIZE($a1) }, чтобы изменить режим по умолчанию.
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 alt-click = Альт-Клик
 # machine draft
-to-start-cycle = { $a1 }, чтобы запустить { $a2 }.
+to-start-cycle = { CAPITALIZE($a1) }, чтобы запустить { $a2 }.
 # BandaStation: code/game/objects/structures/ladders.dm
 right-click = ПКМ
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
@@ -162,3 +162,5 @@ start = Начать { $a1 ->
         [charging] зарядку
        *[cooking] готовку
     }
+# machine draft
+hunger-games-catching-fire = Голодные игры: И вспыхнет пламя

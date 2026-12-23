@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_tippable;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,10 +104,10 @@ public partial class datum_component_tippable : datum_component
 
         if (Dm.num(tip_time) > 0)
         {
-            to_chat(tipper, span_warning(Dm.text("You begin tipping over []...", tipped_mob)));
+            to_chat(tipper, span_warning(I18n.T(Tx.you_begin_tipping_over, tipped_mob)));
             tipped_mob.visible_message(
-                span_warning(Dm.text("[] begins tipping over [].", tipper, tipped_mob)),
-                span_userdanger(Dm.text("[] begins tipping you over!", tipper)),
+                span_warning(I18n.T(Tx.begins_tipping_over, tipper, tipped_mob)),
+                span_userdanger(I18n.T(Tx.begins_tipping_you_over, tipper)),
                 ignored_mobs: tipper);
 
             if (!Dm.truthy(await do_after(tipper, Dm.num(tip_time), target: tipped_mob)))
@@ -116,7 +117,7 @@ public partial class datum_component_tippable : datum_component
                     tipped_mob.log_message(Dm.text("was attempted to tip over by []", key_name(tipper)), LOG_VICTIM, log_globally: FALSE);
                     tipper.log_message(Dm.text("failed to tip over []", key_name(tipped_mob)), LOG_ATTACK);
                 }
-                to_chat(tipper, span_danger(Dm.text("You fail to tip over [].", tipped_mob)));
+                to_chat(tipper, span_danger(I18n.T(Tx.you_fail_to_tip_over, tipped_mob)));
                 return;
             }
         }
@@ -139,15 +140,15 @@ public partial class datum_component_tippable : datum_component
         if (Dm.truthy(is_tipped)) // sanity check in case multiple people try to tip at the same time
             return;
 
-        to_chat(tipper, span_warning(Dm.text("You tip over [].", tipped_mob)));
+        to_chat(tipper, span_warning(I18n.T(Tx.you_tip_over, tipped_mob)));
         if (tipped_mob.client != null)
         {
             tipped_mob.log_message(Dm.text("has been tipped over by [].", key_name(tipper)), LOG_ATTACK);
             tipper.log_message(Dm.text("has tipped over [].", key_name(tipped_mob)), LOG_ATTACK);
         }
         tipped_mob.visible_message(
-            span_warning(Dm.text("[] tips over [].", tipper, tipped_mob)),
-            span_userdanger(Dm.text("You are tipped over by []!", tipper)),
+            span_warning(I18n.T(Tx.tips_over, tipper, tipped_mob)),
+            span_userdanger(I18n.T(Tx.you_are_tipped_over_by, tipper)),
             ignored_mobs: tipper);
 
         set_tipped_status(tipped_mob, TRUE);
@@ -173,15 +174,15 @@ public partial class datum_component_tippable : datum_component
     {
         if (Dm.num(untip_time) > 0)
         {
-            to_chat(untipper, span_notice(Dm.text("You begin righting []...", tipped_mob)));
+            to_chat(untipper, span_notice(I18n.T(Tx.you_begin_righting, tipped_mob)));
             tipped_mob.visible_message(
-                span_notice(Dm.text("[] begins righting [].", untipper, tipped_mob)),
-                span_notice(Dm.text("[] begins righting you.", untipper)),
+                span_notice(I18n.T(Tx.begins_righting, untipper, tipped_mob)),
+                span_notice(I18n.T(Tx.begins_righting_you, untipper)),
                 ignored_mobs: untipper);
 
             if (!Dm.truthy(await do_after(untipper, Dm.num(untip_time), target: tipped_mob)))
             {
-                to_chat(untipper, span_warning(Dm.text("You fail to right [].", tipped_mob)));
+                to_chat(untipper, span_warning(I18n.T(Tx.you_fail_to_right, tipped_mob)));
                 return;
             }
         }
@@ -204,10 +205,10 @@ public partial class datum_component_tippable : datum_component
         if (!Dm.truthy(is_tipped)) // sanity check in case multiple people try to untip at the same time
             return;
 
-        to_chat(untipper, span_notice(Dm.text("You right [].", tipped_mob)));
+        to_chat(untipper, span_notice(I18n.T(Tx.you_right, tipped_mob)));
         tipped_mob.visible_message(
-            span_notice(Dm.text("[] rights [].", untipper, tipped_mob)),
-            span_notice(Dm.text("You are righted by []!", untipper)),
+            span_notice(I18n.T(Tx.rights, untipper, tipped_mob)),
+            span_notice(I18n.T(Tx.you_are_righted_by, untipper)),
             ignored_mobs: untipper);
 
         if (Dm.truthy(self_untip_timer))
@@ -234,8 +235,8 @@ public partial class datum_component_tippable : datum_component
             await post_untipped_callback.Invoke();
 
         tipped_mob.visible_message(
-            span_notice(Dm.text("[] rights itself.", tipped_mob)),
-            span_notice("You right yourself."));
+            span_notice(I18n.T(Tx.rights_itself, tipped_mob)),
+            span_notice(I18n.T(Tx.you_right_yourself)));
     }
 
     /**

@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/game/say.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -480,7 +481,21 @@ public static partial class GlobalProcs
             speaker = radio.source;
         if (speaker is mob { ckey: not null } || words is not string text)
             return null;
-        return I18n.Find(text) ?? I18n.Find(html_decode(text)); // say() encodes what it is given
+        string plain = html_decode(text); // say() encodes what it is given
+        return I18n.Find(text) ?? I18n.Find(plain) ?? I18n.Find(mob_line(plain) as string);
+    }
+
+    /// <summary>
+    /// <paramref name="text"/>, a line that a mob says or an emote it does, known by its key when it is one of the types' data
+    /// (<c>misc/speech</c>: a dog's "Woof!"); any other text as it is.
+    /// </summary>
+    public static object mob_line(object text)
+    {
+        if (text is not string line || !I18n.IsRecording(World.CurrentOrNull) || I18n.IsVerbatim(line) || I18n.Find(line) != null)
+            return text;
+        Dictionary<string, TextKey> keys = TgState.Current.mob_line__keys
+            ??= TextKey.All([typeof(Texts.misc_speech)]).Values.ToDictionary(key => key.Text);
+        return keys.TryGetValue(line, out TextKey key) ? I18n.As(line, key) : text;
     }
 
     /**
@@ -702,4 +717,10 @@ public partial class atom_movable_virtualspeaker : atom_movable
     {
         return radio;
     }
+}
+
+public sealed partial class TgState
+{
+    // the keys of what mobs say and do by their types' data, by the text
+    internal Dictionary<string, TextKey> mob_line__keys;
 }

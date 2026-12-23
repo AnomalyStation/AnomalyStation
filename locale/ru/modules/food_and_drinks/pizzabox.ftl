@@ -1,13 +1,13 @@
 # machine draft
 it-is-sliced = . Нарезано
 # machine draft
-wait-what-it-has-inside = { $a1 } Что?! Внутри { $a2 }!
+wait-what-it-has-inside = { CAPITALIZE($a1) } Что?! Внутри { $a2 }!
 # machine draft
-the-bomb-seems-inert-use-your-other = { $a1 } Бомба кажется инертной. Используйте другую руку, чтобы активировать.
+the-bomb-seems-inert-use-your-other = { CAPITALIZE($a1) } Бомба кажется инертной. Используйте другую руку, чтобы активировать.
 # machine draft
-it-looks-like-its-about-to-go = { $a1 } Похоже, оно вот-вот сработает!
+it-looks-like-its-about-to-go = { CAPITALIZE($a1) } Похоже, оно вот-вот сработает!
 # machine draft
-the-s-tag-reads = { $a1 } На бирке { $a2 ->
+the-s-tag-reads = { CAPITALIZE($a1) } На бирке { $a2 ->
         [box] коробки
        *[other] верхней коробки
     } написано: { $a3 }.
@@ -80,7 +80,7 @@ this-pizza-box-is-anomalous-and-will = Эта коробка из-под пиц�
 # machine draft
 another-pizza-immediately-appears-in-the = В коробке тут же появляется ещё одна пицца, что за чёрт?
 # machine draft
-it-appears-to-have-inside-use-your = { $a1 } Похоже, внутри { CASE($a2, "nom") }{ $a3 }. Достаньте это другой рукой.
+it-appears-to-have-inside-use-your = { CAPITALIZE($a1) } Похоже, внутри { CASE($a2, "nom") }{ $a3 }. Достаньте это другой рукой.
 # machine draft
 a-pile-of-boxes-suited-for-pizzas = { $a1 ->
     [one] Стопка коробок для пиццы. Похоже, в стопке { $a1 } коробка.

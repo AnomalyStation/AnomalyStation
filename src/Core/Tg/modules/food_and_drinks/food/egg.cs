@@ -51,9 +51,9 @@ public partial class obj_item_food_egg : obj_item_food
             return;
         float spawned_chickens = prob(97) ? 1 : Dm.min(4, chickens_remaining); // We don't want to go over the limit
         if (spawned_chickens > 1) // Chicken jackpot!
-            visible_message(span_notice(Dm.text("[] chicks come out of the egg! Jackpot!", spawned_chickens)));
+            visible_message(span_notice(I18n.T(Tx.chicks_come_out_of_the_egg_jackpot, spawned_chickens)));
         else
-            visible_message(span_notice("A chick comes out of the cracked egg!"));
+            visible_message(span_notice(I18n.T(Tx.a_chick_comes_out_of_the_cracked)));
         for (int i = 1; i <= spawned_chickens; i++)
         {
             Dm.@new<mob_living_basic_chick>(spawn_turf);
@@ -69,10 +69,10 @@ public partial class obj_item_food_egg : obj_item_food
             object pigment = crayon.crayon_color;
             if (!Dm.@in(pigment, Dm.list("blue", "green", "mime", "orange", "purple", "rainbow", "red", "yellow")))
             {
-                to_chat(usr, span_notice(Dm.text("[] refuses to take on this colour!", this)));
+                to_chat(usr, span_notice(I18n.T(Tx.refuses_to_take_on_this_colour, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(usr, span_notice(Dm.text("You colour [] with [].", this, tool)));
+            to_chat(usr, span_notice(I18n.T(Tx.you_colour_with, this, tool)));
             icon_state = Dm.text("egg-[]", pigment);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -82,7 +82,7 @@ public partial class obj_item_food_egg : obj_item_food
             object clowntype = pick("grock", "grimaldi", "rainbow", "chaos", "joker", "sexy", "standard", "bobble",
                 "krusty", "bozo", "pennywise", "ronald", "jacobs", "kelly", "popov", "cluwne");
             icon_state = Dm.text("egg-clown-[]", clowntype);
-            to_chat(usr, span_notice(Dm.text("You stamp [] with [], creating an artistic and not remotely horrifying likeness of clown makeup.", this, tool)));
+            to_chat(usr, span_notice(I18n.T(Tx.you_stamp_with_creating_an_artistic_and, this, tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -92,11 +92,11 @@ public partial class obj_item_food_egg : obj_item_food
             if (!Dm.truthy(dunk_test_container.is_drainable()) || !Dm.truthy((dunk_test_container.reagents as datum_reagents).has_reagent(typeof(datum_reagent_water))))
                 return NONE;
 
-            to_chat(user, span_notice(Dm.text("You check if [] is rotten.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_check_if_is_rotten, this)));
             if (this is obj_item_food_egg_rotten)
-                to_chat(user, span_warning(Dm.text("[] floats in the []!", this, dunk_test_container)));
+                to_chat(user, span_warning(I18n.T(Tx.floats_in_the, this, dunk_test_container)));
             else
-                to_chat(user, span_notice(Dm.text("[] sinks into the []!", this, dunk_test_container)));
+                to_chat(user, span_notice(I18n.T(Tx.sinks_into_the, this, dunk_test_container)));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;

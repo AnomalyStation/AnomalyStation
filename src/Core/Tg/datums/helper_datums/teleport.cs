@@ -136,7 +136,7 @@ public static partial class GlobalProcs
             {
                 precision = Dm.max(rand(1, 100) * interference, 100);
                 if (isliving(teleatom))
-                    to_chat(teleatom, span_warning("The clashing pulls of bluespace interfere with your teleport!"));
+                    to_chat(teleatom, span_warning(I18n.T(Tx.the_clashing_pulls_of_bluespace_interfer)));
             }
             // if effects are not specified and not explicitly disabled, sparks
             if ((effectin == null || effectout == null) && !Dm.truthy(no_effects))
@@ -217,7 +217,7 @@ public static partial class GlobalProcs
 
                 if (get_turf(rider) != destturf) //precision made them teleport somewhere else
                 {
-                    to_chat(rider, span_warning(Dm.text("As you reorient your senses, you realize you aren't riding [] anymore!", teleatom)));
+                    to_chat(rider, span_warning(I18n.T(Tx.as_you_reorient_your_senses_you_realize, teleatom)));
                     continue;
                 }
 

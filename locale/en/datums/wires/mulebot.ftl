@@ -1,0 +1,11 @@
+the-motors-of-go-silent = The motors of { $a1 } go silent.
+the-motors-of-whir-to-life = The motors of { $a1 } whir to life!
+the-motors-of-speed-up = The motors of { $a1 } speed up!
+the-motors-of-whir = The motors of { $a1 } whir.
+the-motors-of-move-gently = The motors of { $a1 } move gently.
+something-inside-clicks-ominously = Something inside { $a1 } clicks ominously!
+the-charge-light-flickers = { $a1 } The charge light flickers.
+the-external-warning-lights-flash-briefl = { $a1 } The external warning lights flash briefly.
+the-load-platform-clunks = { $a1 } The load platform clunks.
+the-drive-motor-whines-briefly = { $a1 } The drive motor whines briefly.
+you-hear-a-radio-crackle = { $a1 } You hear a radio crackle.

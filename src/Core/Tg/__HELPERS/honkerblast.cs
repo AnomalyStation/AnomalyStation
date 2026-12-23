@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_honkerblast;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public static partial class GlobalProcs
             await victim.adjust_stutter(30 * SECONDS);
             await victim.set_jitter_if_lower(1000 * SECONDS);
             await victim.sound_damage(10, 30 * SECONDS);
-            to_chat(victim, "<font color='red' size='8'>HONK</font>");
+            to_chat(victim, I18n.T(Tx.honk));
             obj_item_clothing_shoes victim_shoes = victim.get_item_by_slot(ITEM_SLOT_FEET) as obj_item_clothing_shoes;
             if (victim_shoes == null || Dm.eq(victim_shoes.fastening_type, SHOES_SLIPON))
                 continue;
@@ -58,7 +59,7 @@ public static partial class GlobalProcs
             await victim.Stun(50);
             await victim.set_jitter_if_lower(500 * SECONDS);
             await victim.sound_damage(7, 20 * SECONDS);
-            to_chat(victim, "<font color='red' size='5'>HONK</font>");
+            to_chat(victim, I18n.T(Tx.honk_2));
         }
 
         foreach (mob_living_carbon victim in Dm.each<mob_living_carbon>(lightly_honked))
@@ -66,7 +67,7 @@ public static partial class GlobalProcs
             await victim.Knockdown(20);
             await victim.set_jitter_if_lower(200 * SECONDS);
             await victim.sound_damage(4, 10 * SECONDS);
-            to_chat(victim, "<font color='red' size='2'>HONK</font>");
+            to_chat(victim, I18n.T(Tx.honk_3));
         }
     }
 }

@@ -114,3 +114,4 @@ makes-a-sad-buzz-and-briefly-displays = { $a1 } makes a sad buzz and briefly dis
 scan-health = Scan health
 scan-wounds = Scan wounds
 scan-chemicals = Scan chemicals
+saline-glucose-solution = Saline-Glucose Solution

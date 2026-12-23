@@ -248,7 +248,7 @@ public partial class datum_status_effect_goose_choking : datum_status_effect
         UnregisterSignal(owner, COMSIG_LIVING_DEATH);
         if (Dm.num(duration) > 0)
             return null; // Saved by something, although probably by dying early
-        owner.death_message = Dm.text("lets out one final oxygen-deprived honk before [] go[] limp and lifeless..", owner.p_they(), owner.p_es());
+        owner.death_message = I18n.Kept(Tx.lets_out_one_final_oxygen_deprived_honk, owner.p_they(), owner.p_es());
         await owner.death();
         return null;
     }

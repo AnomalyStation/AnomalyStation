@@ -423,12 +423,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
             }
 
             defender.visible_message(
-                span_danger(I18n.T(Tx.strikes_s_jaw_with_their_hand, attacker, defender, disarmed_item != null ? Dm.text(", disarming [] of []", defender.p_them(), disarmed_item) : "")),
-                span_userdanger(I18n.T(Tx.strikes_your_jaw_leaving_you_disoriented, attacker, disarmed_item != null ? Dm.text(" disarming you of [] and", disarmed_item) : "")),
+                span_danger(I18n.T(Tx.strikes_s_jaw_with_their_hand, attacker, defender, disarmed_item != null ? I18n.T(Tx.disarming_of, defender.p_them(), disarmed_item) : "")),
+                span_userdanger(I18n.T(Tx.strikes_your_jaw_leaving_you_disoriented, attacker, disarmed_item != null ? I18n.T(Tx.disarming_you_of_and, disarmed_item) : "")),
                 span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T(Tx.you_strike_s_jaw_leaving_disoriented, defender, disarmed_item != null ? Dm.text(" disarming [] of [] and", defender.p_them(), disarmed_item) : "", defender.p_them())));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_strike_s_jaw_leaving_disoriented, defender, disarmed_item != null ? I18n.T(Tx.disarming_of_and, defender.p_them(), disarmed_item) : "", defender.p_them())));
             playsound(defender, "sound/items/weapons/cqchit1.ogg", 50, TRUE, -1);
             await defender.set_jitter_if_lower(4 * SECONDS);
             await defender.apply_damage(5, Dm.str(attacker.get_attack_type()));
@@ -456,10 +456,10 @@ public partial class datum_martial_art_cqc : datum_martial_art
         Dm.append(dot, I18n.T(Tx.you_try_to_remember_some_of_the));
 
         Dm.append(dot, I18n.T(Tx.grab_punch_slam_opponent_into_the_ground, span_notice("Slam")));
-        Dm.append(dot, I18n.T(Tx.punch_punch_knocks_opponent_away_knocks, span_notice("CQC Kick")));
+        Dm.append(dot, I18n.T(Tx.punch_punch_knocks_opponent_away_knocks, span_notice(I18n.T(Tx.cqc_kick))));
         Dm.append(dot, I18n.T(Tx.grab_grab_locks_opponents_into_a_restrai, span_notice("Restrain")));
         Dm.append(dot, I18n.T(Tx.shove_grab_decent_stamina_damage, span_notice("Pressure")));
-        Dm.append(dot, I18n.T(Tx.shove_shove_punch_mainly_offensive_move, span_notice("Consecutive CQC")));
+        Dm.append(dot, I18n.T(Tx.shove_shove_punch_mainly_offensive_move, span_notice(I18n.T(Tx.consecutive_cqc))));
 
         Dm.append(dot, I18n.T(Tx.in_addition_by_having_your_throw_mode));
         return dot;

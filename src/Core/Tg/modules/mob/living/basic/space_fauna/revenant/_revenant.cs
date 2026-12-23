@@ -681,7 +681,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
     public virtual async DmTask get_new_user()
     {
         message_admins("A poll for the reforming revenant was created.");
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_be_reforming, span_notice(name)), check_jobban: ROLE_REVENANT, role: ROLE_REVENANT, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: "reforming revenant", chat_text_border_icon: this) as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_be_reforming, span_notice(name)), check_jobban: ROLE_REVENANT, role: ROLE_REVENANT, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: I18n.T(Tx.reforming_revenant), chat_text_border_icon: this) as mob;
         if (chosen_one == null)
         {
             message_admins("No candidates were found for the new revenant.");

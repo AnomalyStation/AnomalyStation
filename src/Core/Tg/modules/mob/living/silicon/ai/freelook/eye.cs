@@ -275,7 +275,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         if (isturf(loc) && (QDELETED(eyeobj) || eyeobj.loc == null))
         {
-            to_chat(this, "ERROR: Eyeobj not found. Creating new eye...");
+            to_chat(this, I18n.T(Tx.error_eyeobj_not_found_creating_new_eye));
             stack_trace(Dm.text("AI eye object wasn't found! Location: [] / Eyeobj: [] / QDELETED: [] / Eye loc: []", loc, eyeobj, QDELETED(eyeobj) ? TRUE : FALSE, eyeobj?.loc), "code/modules/mob/living/silicon/ai/freelook/eye.dm", 188);
             QDEL_NULL(ref eyeobj);
             create_eye();
@@ -322,7 +322,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (Dm.truthy(incapacitated))
             return;
         acceleration = !Dm.truthy(acceleration) ? TRUE : FALSE;
-        to_chat(usr, Dm.text("Camera acceleration has been toggled [].", Dm.truthy(acceleration) ? "on" : "off"));
+        to_chat(usr, I18n.T(Tx.camera_acceleration_has_been_toggled, Dm.truthy(acceleration) ? "on" : "off"));
     }
 }
 

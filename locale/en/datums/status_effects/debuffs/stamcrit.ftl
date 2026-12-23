@@ -1,1 +1,3 @@
 starts-to-recover-from-the-exhaustion = { $a1 } starts to recover from the exhaustion!
+youre-too-exhausted-to-keep-going = You're too exhausted to keep going...
+you-start-to-recover-from-the-exhaustion = You start to recover from the exhaustion!

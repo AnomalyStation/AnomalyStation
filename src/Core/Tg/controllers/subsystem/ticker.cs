@@ -259,7 +259,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     // tg: code/controllers/subsystem/ticker.dm:216
     public virtual async DmTask<object> setup()
     {
-        to_chat(world, span_boldannounce("Starting game..."));
+        to_chat(world, span_boldannounce(I18n.T(Tx.starting_game)));
         float init_start = world.timeofday;
 
         DmList players_and_readiness = get_player_ready_states();
@@ -280,7 +280,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             if (!can_continue)
             {
                 log_game("Game failed pre_setup");
-                to_chat(world, "<B>Error setting up game.</B> Reverting to pre-game lobby.");
+                to_chat(world, I18n.T(Tx.error_setting_up_game_reverting_to_pre));
                 SSjob.reset_occupations();
                 return FALSE;
             }
@@ -600,7 +600,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             {
                 mob_living_carbon_human new_player_human = new_player_mob.new_character as mob_living_carbon_human;
                 if (new_player_human != null)
-                    to_chat(new_player_mob, span_notice("Captainship not forced on anyone."));
+                    to_chat(new_player_mob, span_notice(I18n.T(Tx.captainship_not_forced_on_anyone)));
                 CHECK_TICK();
             }
         }
@@ -650,7 +650,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             list_clear_nulls(queued_players);
             foreach (mob_dead_new_player new_player in Dm.each<mob_dead_new_player>(queued_players))
             {
-                to_chat(new_player, span_userdanger(Dm.text("The alive players limit has been released!<br><a href='byond://?src=[];late_join=override'>[]</a>", REF(new_player), html_encode(">>Join Game<<"))));
+                to_chat(new_player, span_userdanger(I18n.T(Tx.the_alive_players_limit_has_been_release, REF(new_player), html_encode(">>Join Game<<"))));
                 Dm.output_to(new_player, sound("sound/announcer/notice/notice1.ogg")); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
                 Waiting.Detach(GLOB.latejoin_menu.ui_interact(new_player));
             }
@@ -669,7 +669,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             {
                 if (next_in_line?.client != null)
                 {
-                    to_chat(next_in_line, span_userdanger(Dm.text("A slot has opened! You have approximately 20 seconds to join. <a href='byond://?src=[];late_join=override'>\\>\\>Join Game\\<\\<</a>", REF(next_in_line))));
+                    to_chat(next_in_line, span_userdanger(I18n.T(Tx.a_slot_has_opened_you_have_approximately, REF(next_in_line))));
                     Dm.output_to(next_in_line, sound("sound/announcer/notice/notice1.ogg")); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
                     Waiting.Detach(next_in_line.ui_interact(next_in_line));
                     return;
@@ -680,7 +680,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         }
         else if (queue_delay >= 25) //No response from the next in line when a vacancy exists, remove he
         {
-            to_chat(next_in_line, span_danger("No response received. You have been removed from the line."));
+            to_chat(next_in_line, span_danger(I18n.T(Tx.no_response_received_you_have_been_remov)));
             Dm.remove(ref queued_players, next_in_line);
             queue_delay = 0;
         }

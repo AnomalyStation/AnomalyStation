@@ -24,3 +24,9 @@ you-are-not-ignoring = You are not ignoring { $a1 }!
 you-are-no-longer-ignoring-on-the = You are no longer ignoring { $a1 } on the OOC channel.
 text = { $a1 }{"\u000A"} {"\u0009"} { $a2 }
 there-are-no-admin-notices-at-the = There are no admin notices at the moment.
+select-a-player = Select a player
+ignore = Ignore
+unignore = Unignore
+sorry-that-function-is-not-enabled-on = Sorry, that function is not enabled on this server.
+sorry-tracking-is-currently-disabled = Sorry, tracking is currently disabled.
+the-ooc-channel-has-been-globally = <span class='oocplain'><B>The OOC channel has been globally { $a1 }.</B></span>

@@ -17,3 +17,9 @@ human-resources-board-notice-of-personne = {"\u000A"}{"\u0009"}{"\u0009"}{"\u000
 central-command-personnel-update = Central Command Personnel Update
 welcome-to = <b>Welcome to { $a1 }!</b>
 welcome-to-enjoy-your-stay = Welcome to { $a1 }, enjoy your stay!
+starting-game = Starting game...
+error-setting-up-game-reverting-to-pre = <B>Error setting up game.</B> Reverting to pre-game lobby.
+captainship-not-forced-on-anyone = Captainship not forced on anyone.
+the-alive-players-limit-has-been-release = The alive players limit has been released!<br><a href='byond://?src={ $a1 };late_join=override'>{ $a2 }</a>
+a-slot-has-opened-you-have-approximately = A slot has opened! You have approximately 20 seconds to join. <a href='byond://?src={ $a1 };late_join=override'>\>\>Join Game\<\<</a>
+no-response-received-you-have-been-remov = No response received. You have been removed from the line.

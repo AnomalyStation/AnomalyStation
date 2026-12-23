@@ -87,9 +87,9 @@ public partial class obj_item_ammo_casing : obj_item
             return I18n.T(Tx.our_legal_team_has_determined_the_offens, span_warning(Dm.str(caliber)));
         // No dividing by 0
         if (initial_damage != 0)
-            Dm.append(ref readout, I18n.T(Tx.most_monkeys_our_legal_team_subjected_to, span_warning(Dm.str(caliber)), span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((initial_damage * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.text("[] shot\\s", pellets))));
+            Dm.append(ref readout, I18n.T(Tx.most_monkeys_our_legal_team_subjected_to, span_warning(Dm.str(caliber)), span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((initial_damage * proj_damage_mult) * Dm.num(pellets)))), span_warning(I18n.T(Tx.shot, pellets))));
         if (initial_stamina != 0)
-            Dm.append(ref readout, I18n.T(Tx.collapsed_from_exhaustion_after_of_these, readout.Count == 0 ? "Most monkeys" : "More fortunate monkeys", span_warning(Dm.text("[] impact\\s", HITS_TO_CRIT((initial_stamina * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.str(caliber))));
+            Dm.append(ref readout, I18n.T(Tx.collapsed_from_exhaustion_after_of_these, readout.Count == 0 ? I18n.T(Tx.most_monkeys) : I18n.T(Tx.more_fortunate_monkeys), span_warning(I18n.T(Tx.impact, HITS_TO_CRIT((initial_stamina * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.str(caliber))));
         return readout.Join("\n"); // Sending over a single string, rather than the whole list
     }
 
@@ -103,7 +103,7 @@ public partial class obj_item_ammo_casing : obj_item
     // tg: code/modules/projectiles/ammunition/_ammunition.dm:116
     public override object update_desc(float? updates = null)
     {
-        desc = I18n.Kept(Tx.text, Dm.initial(this, (obj_item_ammo_casing p) => p.desc), loaded_projectile != null ? null : " This one is spent.");
+        desc = I18n.Kept(Tx.text, Dm.initial(this, (obj_item_ammo_casing p) => p.desc), loaded_projectile != null ? null : I18n.T(Tx.this_one_is_spent));
         return base.update_desc(updates);
     }
 

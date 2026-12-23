@@ -35,11 +35,11 @@ you-lose-your-nerve-and-put-down = Вы теряете самообладани�
 # machine draft
 you-hear-a-click = Вы слышите щелчок!
 # machine draft
-aims-at-as-it-goes-off = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a3, "acc") } себе в { CASE($a5, "acc") }, и тут происходит выстрел!
+aims-at-as-it-goes-off = { CAPITALIZE(CASE($a1, "nom")) }{ $a2 } направляет { CASE($a3, "acc") } себе в { CASE($a5, "acc") }, и тут происходит выстрел!
 # machine draft
-you-aim-at-your-as-it-goes = Вы направляете { CASE($a2, "acc") } себе в { CASE($a3, "acc") }, и тут происходит выстрел!
+you-aim-at-your-as-it-goes = Вы{ $a1 } направляете { CASE($a2, "acc") } себе в { CASE($a3, "acc") }, и тут происходит выстрел!{ $a4 }
 # machine draft
-you-hear-a-grunt = Вы слышите кряхтение!
+you-hear-a-grunt = Вы слышите кряхтение{ $a1 }!
 # machine draft
 s-soul-is-captured-by = Душа { CASE($a1, "gen") } захвачена { CASE($a2, "ins") }!
 # machine draft
@@ -59,9 +59,9 @@ s-anti-combat-mechanism-prevents-you-fro = Антибоевой механизм
 # machine draft
 russian-roulette-is-stressful-enough-wit = Русская рулетка и без того достаточно нервное занятие, чтобы ещё сосредотачиваться на телекинезе!
 # machine draft
-points-at-pulls-the-trigger-and-nothing = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a3, "acc") } себе в { CASE($a5, "acc") }, спускает курок и... ничего не происходит!
+points-at-pulls-the-trigger-and-nothing = { CAPITALIZE(CASE($a1, "nom")) }{ $a2 } направляет { CASE($a3, "acc") } себе в { CASE($a5, "acc") }, спускает курок и... ничего не происходит!
 # machine draft
-you-point-at-your-pull-the-trigger = Вы направляете { CASE($a2, "acc") } себе в { CASE($a3, "acc") }, спускаете курок и... ничего не происходит!
+you-point-at-your-pull-the-trigger = Вы{ $a1 } направляете { CASE($a2, "acc") } себе в { CASE($a3, "acc") }, спускаете курок и... ничего не происходит!
 # machine draft
 of-those-are-live-rounds = { $a1 ->
         [None] Боевых патронов среди них нет.
@@ -71,3 +71,9 @@ of-those-are-live-rounds = { $a1 ->
 it-can-be-spun-with = Барабан можно прокрутить: <b>Альт-клик</b>.
 # machine draft
 you-can-change-length-of-your-pause = Длину паузы перед спуском курка можно изменить: <b>Alt + правый клик</b>.
+# machine draft
+cowardly = {" "}трусливо
+# machine draft
+everything-suddenly-goes-black = {" "}<b>Всё вдруг погружается во тьму.</b>
+# machine draft
+followed-by-a-thud = , а следом глухой удар

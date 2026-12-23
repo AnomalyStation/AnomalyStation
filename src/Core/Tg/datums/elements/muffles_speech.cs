@@ -61,7 +61,7 @@ public partial class datum_element_muffles_speech : datum_element
     {
         if (!Dm.truthy(emote.hands_use_check) && Dm.truthy(Dm.bitand(emote.emote_type, EMOTE_AUDIBLE)))
         {
-            source.audible_message(I18n.T(Tx.makes_a_noise, pick("strong ", "weak ", "")), audible_message_flags: Dm.bitor(EMOTE_MESSAGE, ALWAYS_SHOW_SELF_MESSAGE));
+            source.audible_message(I18n.T(Tx.makes_a_noise, pick(I18n.T(Tx.strong), I18n.T(Tx.weak), "")), audible_message_flags: Dm.bitor(EMOTE_MESSAGE, ALWAYS_SHOW_SELF_MESSAGE));
             return COMPONENT_CANT_EMOTE;
         }
         return NONE;

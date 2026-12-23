@@ -21,3 +21,5 @@ insert-cell = Insert cell
 remove-cell = Remove cell
 repair = Repair
 dismantle = Dismantle
+new-release-pressure = New release pressure
+canister-pressure = Canister Pressure

@@ -99,7 +99,7 @@ public partial class obj_item_circuitboard_machine_vendor : obj_item_circuitboar
         object dot = ITEM_INTERACT_FAILURE;
         if (Dm.truthy(all_products_free))
             return dot;
-        object choice = await tgui_input_list(user, "Choose a new brand", "Select an Item", sort_list(valid_vendor_names_paths) as DmList);
+        object choice = await tgui_input_list(user, I18n.T(Tx.choose_a_new_brand), I18n.T(Tx.select_an_item), sort_list(valid_vendor_names_paths) as DmList);
         if (choice == null)
             return dot;
         if (!Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
@@ -231,7 +231,7 @@ public partial class obj_item_circuitboard_machine_smartfridge : obj_item_circui
         build_path = smartfridge.base_build_path;
         if (!Dm.truthy(fridges_name_paths.Find(build_path)))
         {
-            name = Dm.text("[]", Dm.initial(smartfridge, (atom a) => a.name)); //if it's a unique type, give it a unique name.
+            name = Dm.initial(smartfridge, (atom a) => a.name); //if it's a unique type, give it a unique name.
             is_special_type = TRUE;
         }
         return await base.apply_default_parts(machine);

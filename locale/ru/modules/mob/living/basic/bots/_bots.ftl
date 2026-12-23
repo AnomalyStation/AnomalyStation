@@ -28,10 +28,10 @@ control-panel-is = Панель управления { $a2 ->
        *[unlocked] разблокирована
     }.
 # machine draft
-alt-click-to-control-panel = Используйте Alt-клик (или ID-карту), чтобы { $a3 ->
-        [unlock] разблокировать
-       *[lock] заблокировать
-    } панель управления.
+alt-click-to-control-panel = { $a3 ->
+        [unlock] Разблокировать
+       *[lock] Заблокировать
+    } панель управления: Alt-клик{ $a1 }
 # machine draft
 a-pai-device-installed = Установлено устройство пИИ.
 # machine draft
@@ -72,3 +72,65 @@ slot-inaccessible = слот недоступен!
 incompatible-firmware = несовместимая прошивка!
 # machine draft
 pai-is-inactive = пИИ неактивен!
+# machine draft
+or-use-your-id-on = {" "}или ID-карта{" "}
+# machine draft
+name-change = Смена имени
+# machine draft
+you-repair = Вы чините { CASE($a1, "acc") }.
+# machine draft
+you-eject-from = Вы вытаскиваете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
+# machine draft
+you-feel-yourself-fade-as-your-personali = Вы чувствуете, как угасаете: ваша матрица личности сбрасывается!
+# machine draft
+personality-matrix-reset = Матрица личности сброшена!
+# machine draft
+the-bots-personality-download-has-been-d = Загрузка личности в бота отключена!
+# machine draft
+new-personality-installed-successfully = Новая личность успешно установлена!
+# machine draft
+this-machine-is-designated-would-you-lik = Это устройство обозначено как { $a1 }. Хотите обновить регистрацию?
+# machine draft
+do-you-wish-to-be-renamed-to = Хотите, чтобы вас переименовали в { $a1 }?
+# machine draft
+blows-apart = { CAPITALIZE(CASE($a1, "nom")) } разлетается на части!
+# machine draft
+override-detected = (#$*#$^^( ОБНАРУЖЕНО ПЕРЕОПРЕДЕЛЕНИЕ
+# machine draft
+s-interface-is-not-responding = Интерфейс { CASE($a1, "gen") } не отвечает!
+# machine draft
+controls-are-now = Управление теперь { $a1 ->
+        [locked] заблокировано
+       *[unlocked] разблокировано
+    }.
+# machine draft
+the-maintenance-panel-is-locked = Техническая панель заблокирована!
+# machine draft
+the-maintenance-panel-is-now = Техническая панель теперь { $a1 ->
+        [opened] открыта
+       *[closed] закрыта
+    }.
+# machine draft
+repairs = { CAPITALIZE(CASE($a1, "nom")) } чинит { CASE($a2, "acc") }!
+# machine draft
+uses-to-pull-out-of = { CAPITALIZE(CASE($a1, "nom")) } вытаскивает { CASE($a3, "acc") } из { CASE($a4, "gen") } с помощью { CASE($a2, "gen") }!
+# machine draft
+you-pull-out-of-with = Вы вытаскиваете { CASE($a1, "acc") } из { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }.
+# machine draft
+flies-out-of = { CAPITALIZE(CASE($a1, "nom")) } вылетает из { CASE($a2, "gen") }!
+# machine draft
+you-are-forcefully-ejected-from = Вас с силой выбрасывает из { CASE($a1, "gen") }!
+# machine draft
+call-command-to-a-bot-has-been = Команда вызова бота сброшена.
+# machine draft
+you-overload-s = Вы перегружаете у { CASE($a1, "gen") } узел: { WORD($a2) }.
+# machine draft
+you-fail-to-repair-s = Вам не удаётся починить у { CASE($a1, "gen") } узел: { WORD($a2) }.
+# machine draft
+you-reset-the-s = Вы сбрасываете у { CASE($a1, "gen") } узел: { WORD($a2) }.
+# machine draft
+software-restored-to-standard = Программное обеспечение восстановлено до стандартного.
+# machine draft
+ejecting-personality-chip = Извлекаю чип личности.
+# machine draft
+responding = Отвечаю.

@@ -110,7 +110,7 @@ public partial class datum_action_chameleon_outfit : datum_action
         Dm.append(all_options, "--- Job outfits ---");
         Dm.append(all_options, outfit_options);
 
-        object selected = await tgui_input_list(user, "Select outfit to change into", "Chameleon Outfit", all_options);
+        object selected = await tgui_input_list(user, I18n.T(Tx.select_outfit_to_change_into), I18n.T(Tx.chameleon_outfit), all_options);
         if (selected == null || QDELETED(this) || QDELETED(user) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return FALSE;
 

@@ -273,7 +273,7 @@ public partial class client : datum
         players = sort_list(players) as DmList;
 
         // Request the player to ignore
-        object selection = await tgui_input_list(this, "Select a player", "Ignore", players);
+        object selection = await tgui_input_list(this, I18n.T(Tx.select_a_player), I18n.T(Tx.ignore), players);
 
         // Stop running if we didn't receieve a valid selection
         if (selection == null || !Dm.@in(selection, players))
@@ -315,7 +315,7 @@ public partial class client : datum
         }
 
         // Request the player to unignore
-        object selection = await tgui_input_list(this, "Select a player", "Unignore", prefs.ignoring);
+        object selection = await tgui_input_list(this, I18n.T(Tx.select_a_player), I18n.T(Tx.unignore), prefs.ignoring);
 
         // Stop running if we didn't receive a selection
         if (selection == null)
@@ -348,7 +348,7 @@ public partial class client : datum
     {
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
         {
-            to_chat(usr, span_notice("Sorry, that function is not enabled on this server."));
+            to_chat(usr, span_notice(I18n.T(Tx.sorry_that_function_is_not_enabled_on)));
             return;
         }
 
@@ -367,7 +367,7 @@ public partial class client : datum
     {
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
         {
-            to_chat(usr, span_notice("Sorry, tracking is currently disabled."));
+            to_chat(usr, span_notice(I18n.T(Tx.sorry_tracking_is_currently_disabled)));
             return;
         }
 
@@ -463,7 +463,7 @@ public static partial class GlobalProcs
         }
         else //otherwise just toggle it
             GLOB.ooc_allowed = Dm.truthy(GLOB.ooc_allowed) ? FALSE : TRUE;
-        to_chat(world, Dm.text("<span class='oocplain'><B>The OOC channel has been globally [].</B></span>", Dm.truthy(GLOB.ooc_allowed) ? "enabled" : "disabled"));
+        to_chat(world, I18n.T(Tx.the_ooc_channel_has_been_globally, Dm.truthy(GLOB.ooc_allowed) ? "enabled" : "disabled"));
     }
 
     // tg: code/modules/client/verbs/ooc.dm:141

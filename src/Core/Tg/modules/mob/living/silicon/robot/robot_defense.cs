@@ -724,7 +724,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     public override async DmTask<object> bullet_act(obj_projectile hitting_projectile = null, object def_zone = null, float? piercing_hit = null, float? blocked = null)
     {
         piercing_hit ??= FALSE;
-        if (Dm.truthy(await check_block(hitting_projectile, hitting_projectile.damage, Dm.text("\\the []", hitting_projectile), PROJECTILE_ATTACK, Dm.num(hitting_projectile.armour_penetration), hitting_projectile.damage_type)))
+        if (Dm.truthy(await check_block(hitting_projectile, hitting_projectile.damage, I18n.T(Tx.text, hitting_projectile), PROJECTILE_ATTACK, Dm.num(hitting_projectile.armour_penetration), hitting_projectile.damage_type)))
             return await base.bullet_act(hitting_projectile, def_zone, piercing_hit, 100);
         object dot = await base.bullet_act(hitting_projectile, def_zone, piercing_hit, blocked);
         if (prob(25) || !Dm.eq(dot, BULLET_ACT_HIT))

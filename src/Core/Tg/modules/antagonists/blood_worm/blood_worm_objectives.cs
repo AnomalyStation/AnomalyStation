@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_objectives;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_objective_blood_worm_consume : datum_objective_blood_
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:35
     public override void update_explanation_text()
     {
-        explanation_text = Dm.text("We must consume a total of at least [] units of real blood to sate our appetite.", blood_required);
+        explanation_text = I18n.Kept(Tx.we_must_consume_a_total_of_at, blood_required);
     }
 
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:38
@@ -83,7 +84,7 @@ public partial class datum_objective_blood_worm_multiply : datum_objective_blood
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:50
     public override void update_explanation_text()
     {
-        explanation_text = Dm.text("At least [] of us must reproduce to pave the way for our overwhelming numbers.", times_required);
+        explanation_text = I18n.Kept(Tx.at_least_of_us_must_reproduce_to, times_required);
     }
 
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:53
@@ -107,7 +108,7 @@ public partial class datum_objective_blood_worm_conquer : datum_objective_blood_
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:65
     public override void update_explanation_text()
     {
-        explanation_text = Dm.text("At least [] of us must escape alive on the emergency shuttle to conquer what is on the other side.", worms_required);
+        explanation_text = I18n.Kept(Tx.at_least_of_us_must_escape_alive, worms_required);
     }
 
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:68

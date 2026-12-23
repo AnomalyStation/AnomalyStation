@@ -27,3 +27,7 @@ open-panel = Открыть панель
 replace-beaker = Заменить мензурку
 # machine draft
 inject = Впрыснуть
+# machine draft
+no-beaker-found = Мензурка не найдена!
+# machine draft
+unable-to-find-in-beaker-to-draw = В мензурке нет реагента «{ $a1 }», из которого можно набрать! Вставьте мензурку с { CASE($a2, "ins") }.

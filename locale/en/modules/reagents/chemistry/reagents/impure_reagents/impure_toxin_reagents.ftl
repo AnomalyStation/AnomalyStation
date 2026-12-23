@@ -1,0 +1,10 @@
+clicks-with-tongue = clicks with { $a1 } tongue.
+noice = Noice.
+ah-that-was-a-mistake = Ah! That was a mistake!
+horrible = Horrible.
+watch-out-everybody-the-potato-is-really = Watch out everybody, the potato is really hot.
+when-i-was-six-i-ate-a = When I was six I ate a bag of plums.
+and-if-there-is-one-thing-i = And if there is one thing I can't stand it's tomatoes.
+and-if-there-is-one-thing-i-2 = And if there is one thing I love it's tomatoes.
+we-had-a-captain-who-was-so = We had a captain who was so strict, you weren't allowed to breathe in their station.
+the-unrobust-ones-just-used-to-keel = The unrobust ones just used to keel over and die, you'd hear them going down behind you.

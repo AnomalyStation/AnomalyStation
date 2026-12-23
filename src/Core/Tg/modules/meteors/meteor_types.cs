@@ -136,7 +136,7 @@ public partial class obj_effect_meteor : obj_effect
     {
         //first yell at mobs about them dying horribly
         foreach (mob_living thing in Dm.each<mob_living>(T))
-            thing.visible_message(span_warning(Dm.text("[] slams into [].", this, thing)), span_userdanger(Dm.text("[] slams into you!.", this)));
+            thing.visible_message(span_warning(I18n.T(Tx.slams_into, this, thing)), span_userdanger(I18n.T(Tx.slams_into_you, this)));
 
         //then, ram the turf
         if (hitpwr == EXPLODE_DEVASTATE)
@@ -371,7 +371,7 @@ public partial class obj_effect_meteor_banana : obj_effect_meteor
         foreach (mob_living slipped in Dm.each<mob_living>(get_turf(bumped)))
         {
             Waiting.Detach(slipped.slip(100, slipped.loc, Dm.bitor(-GALOSHES_DONT_HELP, SLIDE)));
-            slipped.visible_message(span_warning(Dm.text("[] honks [] to the floor!", this, slipped)), span_userdanger(Dm.text("[] harmlessly passes through you, knocking you over.", this)));
+            slipped.visible_message(span_warning(I18n.T(Tx.honks_to_the_floor, this, slipped)), span_userdanger(I18n.T(Tx.harmlessly_passes_through_you_knocking_y, this)));
         }
         Waiting.Detach(get_hit());
     }

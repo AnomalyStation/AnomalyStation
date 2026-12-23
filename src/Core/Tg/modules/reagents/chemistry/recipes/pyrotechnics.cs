@@ -451,7 +451,7 @@ public partial class datum_chemical_reaction_smoke_powder : datum_chemical_react
             return null;
         mob_living_carbon victim = holder.my_atom as mob_living_carbon;
         if (victim.stat != DEAD)
-            victim.visible_message(span_warning(Dm.text("[] starts violently coughing up smoke!", victim)));
+            victim.visible_message(span_warning(I18n.T(Tx.starts_violently_coughing_up_smoke, victim)));
         await victim.adjust_organ_loss(ORGAN_SLOT_LUNGS, Dm.num(created_volume) / 5);
         return null;
     }
@@ -474,7 +474,7 @@ public partial class datum_chemical_reaction_smoke_powder_smoke : datum_chemical
             return null;
         mob_living_carbon victim = holder.my_atom as mob_living_carbon;
         if (victim.stat != DEAD)
-            victim.visible_message(span_warning(Dm.text("[] starts violently coughing up smoke!", victim)));
+            victim.visible_message(span_warning(I18n.T(Tx.starts_violently_coughing_up_smoke, victim)));
         await victim.adjust_organ_loss(ORGAN_SLOT_LUNGS, Dm.num(created_volume) / 10);
         return null;
     }
@@ -580,7 +580,7 @@ public partial class datum_chemical_reaction_cryostylane : datum_chemical_reacti
             return await base.overheated(holder, equilibrium, step_volume_added, __extra);
         turf local_turf = get_turf(holder.my_atom);
         playsound(local_turf, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, 1);
-        local_turf.visible_message("The reaction frosts over, releasing its chilly contents!");
+        local_turf.visible_message(I18n.T(Tx.the_reaction_frosts_over_releasing_its_c));
         await freeze_radius(holder, null, holder.chem_temp * 2, Dm.clamp(Dm.num(cryostylane.volume) / 30, 2, 6), 120 * SECONDS, 2);
         await clear_reactants(holder, 15);
         holder.chem_temp += 100;
@@ -594,7 +594,7 @@ public partial class datum_chemical_reaction_cryostylane : datum_chemical_reacti
         datum_reagent_cryostylane cryostylane = holder.has_reagent(typeof(datum_reagent_cryostylane)) as datum_reagent_cryostylane;
         turf local_turf = get_turf(holder.my_atom);
         playsound(local_turf, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, 1);
-        local_turf.visible_message(Dm.text("The reaction furiously freezes up as a snowman suddenly rises out of \\the []!", holder.my_atom));
+        local_turf.visible_message(I18n.T(Tx.the_reaction_furiously_freezes_up_as_a, holder.my_atom));
         await freeze_radius(holder, equilibrium, holder.chem_temp, Dm.clamp(Dm.num(cryostylane.volume) / 15, 3, 10), 180 * SECONDS, 5);
         Dm.@new<obj_structure_statue_snow_snowman>(local_turf);
         await clear_reactants(holder);

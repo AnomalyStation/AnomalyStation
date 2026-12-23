@@ -552,7 +552,7 @@ public partial class obj_item_sales_tagger : obj_item
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
         // DEVIATION(DV340): BYOND's input() as num|null is tgui's number prompt
-        object potential_cut = await tgui_input_number(user, "How much would you like to pay out to the registered card?", Dm.text("Percentage Profit ([]% - []%)", round(Dm.num(cut_min) * 100), round(Dm.num(cut_max) * 100)));
+        object potential_cut = await tgui_input_number(user, I18n.T(Tx.how_much_would_you_like_to_pay), I18n.T(Tx.percentage_profit, round(Dm.num(cut_min) * 100), round(Dm.num(cut_max) * 100)));
         if (!Dm.truthy(potential_cut))
             cut_multiplier = Dm.num(Dm.initial(this, nameof(cut_multiplier)));
         cut_multiplier = Dm.clamp(round(Dm.num(potential_cut) / 100, Dm.num(cut_min)), Dm.num(cut_min), Dm.num(cut_max));

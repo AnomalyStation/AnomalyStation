@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_monkeys;
 
 namespace Anomaly.Core.Tg;
 
@@ -164,13 +165,13 @@ public partial class datum_action_item_action_organ_action_toggle_trip : datum_a
         {
             monkey_brain.tripping = FALSE;
             background_icon_state = "bg_default";
-            to_chat(monkey_brain.owner, span_notice("You will now avoid stumbling while colliding with people who are in combat mode."));
+            to_chat(monkey_brain.owner, span_notice(I18n.T(Tx.you_will_now_avoid_stumbling_while_colli)));
         }
         else
         {
             monkey_brain.tripping = TRUE;
             background_icon_state = "bg_default_on";
-            to_chat(monkey_brain.owner, span_notice("You will now stumble while colliding with people who are in combat mode."));
+            to_chat(monkey_brain.owner, span_notice(I18n.T(Tx.you_will_now_stumble_while_colliding_wit)));
         }
         await build_all_button_icons();
         return TRUE;

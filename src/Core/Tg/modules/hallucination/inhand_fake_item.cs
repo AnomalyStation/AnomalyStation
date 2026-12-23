@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_inhand_fake_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -148,7 +149,7 @@ public partial class datum_hallucination_fake_item_flashbang : datum_hallucinati
             // Yes this can break if someone changse grenade icon stuff
             hallucinated_item.icon_state = Dm.text("[]_active", hallucinated_item.icon_state);
             hallucinator.playsound_local(get_turf(hallucinator), Dm.resource("sound/items/weapons/armbomb.ogg"), 60, TRUE);
-            to_chat(hallucinator, span_warning(Dm.text("You prime []! 5 seconds!", hallucinated_item)));
+            to_chat(hallucinator, span_warning(I18n.T(Tx.you_prime_5_seconds, hallucinated_item)));
         }
 
         return hallucinated_item;

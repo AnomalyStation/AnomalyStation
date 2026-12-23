@@ -5,3 +5,4 @@ already-has = already has \a { $a1 }!
 attached = attached
 unscrewed = unscrewed { $a1 }
 bayonet-must-be-removed = bayonet must be removed!
+permanently = permanently{" "}

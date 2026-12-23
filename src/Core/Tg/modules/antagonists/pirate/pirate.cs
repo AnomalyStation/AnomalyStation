@@ -153,7 +153,7 @@ public partial class datum_objective_loot : datum_objective
         if (cargo_hold != null)
         {
             var storage_area = (area)get_area(cargo_hold);
-            explanation_text = I18n.T(Tx.acquire_loot_and_store_of_worth_in, target_value, MONEY_NAME, storage_area.name);
+            explanation_text = I18n.Kept(Tx.acquire_loot_and_store_of_worth_in, target_value, MONEY_NAME, storage_area.name);
         }
     }
 

@@ -3,7 +3,7 @@ left-click = ЛКМ
 # BandaStation: code/game/objects/structures/ladders.dm
 right-click = ПКМ
 # machine draft
-it-from-a-step-side-to-climb = { $a1 } по ней со стороны ступенек, чтобы забраться в открытое пространство сверху; { $a2 } по ней, чтобы сложить.
+it-from-a-step-side-to-climb = { CAPITALIZE($a1) } по ней со стороны ступенек, чтобы забраться в открытое пространство сверху; { $a2 } по ней, чтобы сложить.
 # machine draft
 not-unfolded = не разложена!
 # machine draft

@@ -3,3 +3,4 @@ build-golem-shells-in-the-autolathe-and = Build golem shells in the autolathe, a
 you-begin-prying-load-bearing-chunks-fro = You begin prying load-bearing chunks from the completed shell.
 the-golem-crumbles-in-on-itself = The Golem crumbles in on itself!
 serve-and-assist-in-completing-goals-at = Serve { $a1 }, and assist { $a2 } in completing { $a3 } goals at any cost.
+golem-shell = Golem Shell

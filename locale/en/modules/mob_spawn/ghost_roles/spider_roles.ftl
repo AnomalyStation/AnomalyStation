@@ -7,3 +7,4 @@ is-ready-to-hatch = { $a1 } is ready to hatch!
 is-not-ready-to-hatch-yet = \The { $a1 } is not ready to hatch yet!
 injection-of-u-per-bite = {" "}{ $a1 } injection of { $a2 }u per bite.
 does-not-inject = {" "}Does not inject { $a1 }.
+spider-infestation = Spider Infestation

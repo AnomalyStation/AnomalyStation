@@ -10,3 +10,4 @@ have-been-charged-to-your-bank-account = {" "}{ $a1 } { $a2 } have been charged 
 nobody-department-order = nobody (department order)
 goody-crate-purchased-by = goody crate - purchased by { $a1 }
 goody-case-purchased-by = goody case - purchased by { $a1 }
+crate-order = { $a1 } - #{ $a2 }

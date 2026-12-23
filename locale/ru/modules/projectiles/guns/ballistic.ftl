@@ -49,7 +49,7 @@ racked = взвод { $a1 }
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
 dropped = спуск { $a1 }
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
-doesnt-fit = { $a1 } не вставляется!
+doesnt-fit = { CAPITALIZE($a1) } не вставляется!
 # BandaStation: code/modules/projectiles/guns/special/syringe_gun.dm
 loaded = вставка { CASE($a1, "gen") }
 # machine draft
@@ -143,7 +143,7 @@ it-does-not-seem-to-have-a = Похоже, патрона в патронник�
 # machine draft
 the-is-locked-back-and-needs-to = { CAPITALIZE($a1) } на задержке: перед стрельбой или чисткой нагара нужно снять с задержки.
 # machine draft
-it-has-a-suppressor = Имеется глушитель.
+it-has-a-suppressor = Установлен глушитель, { $a1 }
 # machine draft
 you-get-the-feeling-this-might-explode = У вас такое чувство, что при выстреле эта штука может взорваться...
 # machine draft
@@ -190,3 +190,7 @@ sawn-off = { GENDER($a1) ->
        *[male] обрезанном
     } { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
+# machine draft
+attached-that-can-be-removed-with-alt = который можно снять с помощью <b>alt+click</b>.
+# machine draft
+that-is-integral-or-cant-otherwise-be = который встроен или по иной причине не снимается.

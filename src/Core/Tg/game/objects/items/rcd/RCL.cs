@@ -441,7 +441,7 @@ public partial class obj_item_rcl : obj_item
             if (current_color_index > colors.len)
                 current_color_index = 1;
             object cwname = colors[current_color_index];
-            to_chat(user, Dm.text("Color changed to []!", cwname));
+            to_chat(user, I18n.T(Tx.color_changed_to, cwname));
             if (Dm.truthy(loaded))
                 loaded.set_pipecleaner_color(colors[current_color_index]);
             if (Dm.truthy(wiring_gui_menu))

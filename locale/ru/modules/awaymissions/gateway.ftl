@@ -20,3 +20,9 @@ gateway = врата
     .gender = plural
 # machine draft
 a-mysterious-gateway-built-by-unknown-ha = Таинственные врата, построенные неведомыми руками, позволяют перемещаться быстрее света в далёкие уголки космоса.
+# machine draft
+rejecting-exile-implant-detected-in-cont = Отклонён объект «{ $a1 }»: у находящейся внутри формы жизни обнаружен имплант изгнания.
+# machine draft
+rejecting-exile-implant-detected-in-clos = Отклонён объект «{ $a1 }»: у находящейся поблизости формы жизни обнаружен имплант изгнания.
+# machine draft
+this-gates-systems-have-been-fine-tuned = { $a1 }: Системы этих врат точно настроены. Переход к этим вратам теперь будет точным.

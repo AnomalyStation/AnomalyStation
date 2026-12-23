@@ -266,7 +266,7 @@ public partial class datum_battle_royale_controller : datum
     /// An announcement from the pirate broadcast station
     private static void royale_announce(object text, string title, object sound)
     {
-        priority_announce(text: text, title: title, sound: sound, has_important_message: TRUE, sender_override: "Rumble Royale Pirate Broadcast Station", color_override: "red");
+        priority_announce(text: text, title: title, sound: sound, has_important_message: TRUE, sender_override: I18n.T(Tx.rumble_royale_pirate_broadcast_station), color_override: "red");
     }
 
     /// Start a battle royale with the list of provided implants

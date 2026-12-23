@@ -25,7 +25,7 @@ isnt-anchored = не закреплено!
 # machine draft
 processor-is-completely-useless = процессор совершенно бесполезен!
 # machine draft
-connected-monitor = монитор подключён
+connected-monitor = подключено: монитор{ $a1 }
 # machine draft
 processor-is-inactive = процессор неактивен!
 # machine draft
@@ -52,3 +52,9 @@ is-useless = { $a1 ->
     }!
 # machine draft
 needs-a-processor = нужен процессор!
+# machine draft
+and-neural-network = {" "}и нейросеть
+# machine draft
+this-is-inactive-would-you-like-to = Этот объект ({ $a1 }) неактивен. Создать неактивный ИИ?
+# machine draft
+installing-ai = Установка ИИ: { $a1 }

@@ -267,7 +267,7 @@ public partial class datum_terror_handler_startle : datum_terror_handler
         else if (sw__1 == 2)
         {
             await owner.emote("scream");
-            await owner.say("AAAAH!!", forced: "phobia");
+            await owner.say(I18n.T(Tx.aaaah), forced: "phobia");
             if (!prob(15 * (buildup / TERROR_BUILDUP_FEAR)))
                 return dot;
             var held_item = owner.get_active_held_item() as obj_item;

@@ -54,12 +54,12 @@ public partial class mob_living_basic_guardian_support : mob_living_basic_guardi
     {
         Waiting.NoSleep(do_attack_animation(healed, ATTACK_EFFECT_PUNCH));
         healed.visible_message(
-            message: span_notice(Dm.text("[] heals []!", this, healed)),
-            self_message: span_userdanger(Dm.text("[] heals you!", this)),
+            message: span_notice(I18n.T(Tx.heals, this, healed)),
+            self_message: span_userdanger(I18n.T(Tx.heals_you, this)),
             vision_distance: COMBAT_MESSAGE_RANGE,
             ignored_mobs: this
         );
-        to_chat(this, span_notice(Dm.text("You heal []!", healed)));
+        to_chat(this, span_notice(I18n.T(Tx.you_heal, healed)));
         playsound(healed, attack_sound, 50, TRUE, TRUE, frequency: -1); // play punch sound in REVERSE
     }
 }
@@ -96,7 +96,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
 
         if (beacon != null)
         {
-            beacon.visible_message(Dm.text("[] vanishes!", beacon));
+            beacon.visible_message(I18n.T(Tx.vanishes, beacon));
             Dm.@new<obj_effect_temp_visual_guardian_phase_out>(beacon.loc);
             qdel(beacon);
         }
@@ -108,7 +108,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
             await beacon.add_atom_colour(guardian_owner.guardian_colour, FIXED_COLOUR_PRIORITY);
         }
         RegisterSignal(beacon, COMSIG_QDELETING, nameof(on_beacon_deleted));
-        to_chat(this, span_bolddanger("Beacon placed! You may now warp targets and objects to it, including your user, via Alt+Click.")); // tg sends it to the action (src): nobody reads it
+        to_chat(this, span_bolddanger(I18n.T(Tx.beacon_placed_you_may_now_warp_targets))); // tg sends it to the action (src): nobody reads it
         StartCooldown();
         return TRUE;
     }
@@ -179,8 +179,8 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
         playsound(target, Dm.resource("sound/items/weapons/punch1.ogg"), 50, TRUE, TRUE, frequency: -1);
         source.balloon_alert(source, I18n.T(Tx.teleporting));
         target.visible_message(
-            span_danger(Dm.text("[] starts to glow faintly!", target)),
-            span_userdanger("You start to faintly glow, and you feel strangely weightless!"));
+            span_danger(I18n.T(Tx.starts_to_glow_faintly, target)),
+            span_userdanger(I18n.T(Tx.you_start_to_faintly_glow_and_you)));
         if (!Dm.truthy(await do_after(source, teleport_time, target)))
             return;
         Dm.@new<obj_effect_temp_visual_guardian_phase_out>(target.loc);
@@ -190,8 +190,8 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
             await living_target.flash_act();
         }
         target.visible_message(
-            span_danger(Dm.text("[] disappears in a flash of light!", target)),
-            span_userdanger("Your vision is obscured by a flash of light!"));
+            span_danger(I18n.T(Tx.disappears_in_a_flash_of_light, target)),
+            span_userdanger(I18n.T(Tx.your_vision_is_obscured_by_a_flash)));
         await do_teleport(target as atom_movable, beacon, precision: 0, channel: TELEPORT_CHANNEL_BLUESPACE);
         Dm.@new<obj_effect_temp_visual_guardian_phase>(get_turf(target));
     }

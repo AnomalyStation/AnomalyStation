@@ -105,8 +105,8 @@ public partial class datum_component_riding_creature : datum_component_riding
         if (dot || !Dm.truthy(consequences))
             return dot ? TRUE : FALSE;
 
-        rider.visible_message(span_warning(Dm.text("[] falls off of []!", rider, living_parent)),
-                        span_warning(Dm.text("You fall off of []!", living_parent)));
+        rider.visible_message(span_warning(I18n.T(Tx.falls_off_of, rider, living_parent)),
+                        span_warning(I18n.T(Tx.you_fall_off_of, living_parent)));
         Waiting.NoSleep(rider.Paralyze(1 * SECONDS));
         Waiting.NoSleep(rider.Knockdown(4 * SECONDS));
         Waiting.NoSleep(living_parent.unbuckle_mob(rider));
@@ -159,7 +159,7 @@ public partial class datum_component_riding_creature : datum_component_riding
         if (!Dm.truthy(keycheck(user)))
         {
             if (ispath(keytype, typeof(obj_item)))
-                to_chat(user, span_warning(Dm.text("You need a [] to ride []!", initial(keytype, "name"), movable_parent)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_a_to_ride, initial(keytype, "name"), movable_parent)));
             return COMPONENT_DRIVER_BLOCK_MOVE;
         }
         mob_living living_parent = parent as mob_living;
@@ -219,8 +219,8 @@ public partial class datum_component_riding_creature : datum_component_riding
         if (!iscyborg(movable_parent) && !isanimal_or_basicmob(movable_parent))
             return;
         turf target = get_edge_target_turf(movable_parent, movable_parent.dir) as turf;
-        rider.visible_message(span_warning(Dm.text("[] is thrown clear of []!", rider, movable_parent)),
-        span_warning(Dm.text("You're thrown clear of []!", movable_parent)));
+        rider.visible_message(span_warning(I18n.T(Tx.is_thrown_clear_of, rider, movable_parent)),
+        span_warning(I18n.T(Tx.youre_thrown_clear_of, movable_parent)));
         Waiting.Detach(rider.throw_at(target, Dm.num(throw_range), Dm.num(throw_speed), movable_parent, gentle: Dm.num(gentle)));
     }
 
@@ -275,13 +275,13 @@ public partial class datum_component_riding_creature : datum_component_riding
         if (!Dm.truthy(can_be_driven))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(Dm.text("[] cannot be driven around. Unbuckle from [] first.", movable_parent, movable_parent.p_them())));
+                to_chat(rider, span_warning(I18n.T(Tx.cannot_be_driven_around_unbuckle_from_fi, movable_parent, movable_parent.p_them())));
             return COMPONENT_RIDDEN_STOP_Z_MOVE;
         }
         if (!Dm.truthy(ride_check(rider, FALSE)))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(Dm.text("You're unable to ride [] right now!", movable_parent)));
+                to_chat(rider, span_warning(I18n.T(Tx.youre_unable_to_ride_right_now, movable_parent)));
             return COMPONENT_RIDDEN_STOP_Z_MOVE;
         }
         return COMPONENT_RIDDEN_ALLOW_Z_MOVE;
@@ -376,7 +376,7 @@ public partial class datum_component_riding_creature_human : datum_component_rid
             human_parent.visible_message(
                 span_danger(I18n.T(Tx.topples_off_of_as_they_both_fall, rider, human_parent)),
                 span_warning(I18n.T(Tx.you_fall_to_the_ground_bringing_with, rider)),
-                span_hear("You hear two consecutive thuds."),
+                span_hear(I18n.T(Tx.you_hear_two_consecutive_thuds)),
                 COMBAT_MESSAGE_RANGE,
                 ignored_mobs: rider,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);

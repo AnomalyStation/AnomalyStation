@@ -3,7 +3,7 @@ any-sharp-edged-item = Любой острый предмет
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
 you-begin-to-make-an-incision-in = Вы начинаете делать разрез на { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
-begins-to-make-an-incision-in = { $a1 } начинает делать разрез на { CASE($a2, "gen") }.
+begins-to-make-an-incision-in = { CAPITALIZE($a1) } начинает делать разрез на { CASE($a2, "gen") }.
 # machine draft
 you-feel-a-stabbing-in-your = Вы чувствуете колющую боль в { CASE($a1, "pre") }.
 # machine draft
@@ -23,7 +23,7 @@ the-limb-must-have-skin = конечность должна иметь кожу
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
 you-begin-to-mend-the-incision-in = Вы начинаете прижигать разрез на { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
-begins-to-mend-the-incision-in = { $a1 } начинает прижигать разрез на { CASE($a2, "gen") }.
+begins-to-mend-the-incision-in = { CAPITALIZE($a1) } начинает прижигать разрез на { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_generic.dm
 pinched = сшивать
 # BandaStation: code/modules/clothing/clothing.dm
@@ -51,7 +51,7 @@ you-feel-a-horrid-ache-spread-through = Вы чувствуете ужасную
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
 you-saw-open = Вы распилили кости { CASE($a1, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
-saws-open = { $a1 } распилил кости { CASE($a2, "gen") }!
+saws-open = { CAPITALIZE($a1) } распилил кости { CASE($a2, "gen") }!
 # machine draft
 it-feels-like-something-just-broke-in = Вам кажется, что в вашей { CASE($a1, "pre") } что-то только что сломалось!
 # BandaStation: code/modules/surgery/operations/operation_generic.dm

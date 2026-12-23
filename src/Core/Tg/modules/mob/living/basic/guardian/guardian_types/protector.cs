@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_protector;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class datum_status_effect_protector_shield : datum_status_effect
         MODIFY_PHYSIOLOGY(owner, TOX, 0.125f);
         MODIFY_PHYSIOLOGY(owner, OXY, 0.125f);
 
-        to_chat(owner, span_bolddanger("You enter protection mode."));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_enter_protection_mode)));
         RegisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS, nameof(on_update_overlays));
         RegisterSignals(owner, Dm.list(COMSIG_LIVING_ADJUST_BRUTE_DAMAGE, COMSIG_LIVING_ADJUST_BURN_DAMAGE, COMSIG_LIVING_ADJUST_OXY_DAMAGE, COMSIG_LIVING_ADJUST_TOX_DAMAGE), nameof(on_health_changed)); // COMSIG_LIVING_ADJUST_STANDARD_DAMAGE_TYPES (signals_mob_living.dm:95), a list literal
         owner.update_appearance(UPDATE_ICON);
@@ -126,7 +127,7 @@ public partial class datum_status_effect_protector_shield : datum_status_effect
         MODIFY_PHYSIOLOGY(owner, TOX, 8);
         MODIFY_PHYSIOLOGY(owner, OXY, 8);
 
-        to_chat(owner, span_bolddanger("You return to your normal mode."));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_return_to_your_normal_mode)));
         UnregisterSignal(owner, Dm.list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_LIVING_ADJUST_BRUTE_DAMAGE, COMSIG_LIVING_ADJUST_BURN_DAMAGE, COMSIG_LIVING_ADJUST_OXY_DAMAGE, COMSIG_LIVING_ADJUST_TOX_DAMAGE));
         owner.update_appearance(UPDATE_ICON);
         await DmTask.CompletedTask;

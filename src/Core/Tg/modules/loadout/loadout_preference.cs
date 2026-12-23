@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_loadout_loadout_preference;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,13 +65,13 @@ public partial class datum_preference_loadout : datum_preference
             if (!ispath(real_path, typeof(obj_item)))
             {
                 if (optional_loadout_owner != null)
-                    to_chat(optional_loadout_owner, span_boldnotice(Dm.text("The following invalid item path was found in your character loadout: []. It has been removed, renamed, or is otherwise missing - You may want to check your loadout settings.", Dm.truthy(real_path) ? real_path : "null")));
+                    to_chat(optional_loadout_owner, span_boldnotice(I18n.T(Tx.the_following_invalid_item_path_was_foun, Dm.truthy(real_path) ? real_path : "null")));
                 continue;
             }
             else if (GLOB.all_loadout_datums[real_path] is not datum_loadout_item)
             {
                 if (optional_loadout_owner != null)
-                    to_chat(optional_loadout_owner, span_boldnotice(Dm.text("The following invalid loadout item was found in your character loadout: []. It has been removed, renamed, or is otherwise missing - You may want to check your loadout settings.", Dm.truthy(real_path) ? real_path : "null")));
+                    to_chat(optional_loadout_owner, span_boldnotice(I18n.T(Tx.the_following_invalid_loadout_item_was_f, Dm.truthy(real_path) ? real_path : "null")));
                 continue;
             }
 
@@ -87,7 +88,7 @@ public partial class datum_preference_loadout : datum_preference
             {
                 data.Remove(INFO_GREYSCALE);
                 if (optional_loadout_owner != null)
-                    to_chat(optional_loadout_owner, span_boldnotice(Dm.text("The saved colors for [] in your character loadout were invalid and have been reset.", loadout_item.name)));
+                    to_chat(optional_loadout_owner, span_boldnotice(I18n.T(Tx.the_saved_colors_for_in_your_character, loadout_item.name)));
             }
             LAZYSET(ref sanitized_list, real_path, data);
         }

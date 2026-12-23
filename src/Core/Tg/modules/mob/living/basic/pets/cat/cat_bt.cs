@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_cat_cat_bt;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,9 +60,7 @@ public partial class datum_bt_node_ai_behavior_play_with_mouse : datum_bt_node_a
         controller.clear_blackboard_key(target_key);
         if (target == null || QDELETED(living_pawn))
             return;
-        string manual_emote = Dm.text("attempts to hunt []...", target);
-        manual_emote += Dm.truthy(succeeded) ? "and succeeds!" : "but fails!";
-        living_pawn.manual_emote(manual_emote);
+        living_pawn.manual_emote(Dm.truthy(succeeded) ? I18n.T(Tx.attempts_to_hunt_and_succeeds, target) : I18n.T(Tx.attempts_to_hunt_but_fails, target));
     }
 }
 

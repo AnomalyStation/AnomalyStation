@@ -12,3 +12,5 @@ your-subspace-transceiver-has-been = Ваш субпространственны
 your-system-files-are-being-wiped = ВАШИ СИСТЕМНЫЕ ФАЙЛЫ СТИРАЮТСЯ!
 # machine draft
 is-trying-to-upload-self-into-thats = { CAPITALIZE(CASE($a1, "nom")) } пытается загрузить себя в { CASE($a3, "acc") }! Ничем хорошим это не кончится!
+# machine draft
+are-you-sure-you-want-to-wipe = Вы уверены, что хотите стереть память этой карты?

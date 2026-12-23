@@ -8,3 +8,7 @@ stuck-to-your-hand = приклеилось к вашей руке!
 not-suitable = не подходит!
 # machine draft
 plops-down = плюхается
+# machine draft
+scoops-up = { CAPITALIZE(CASE($a1, "nom")) } подбирает { CASE($a2, "acc") }!
+# machine draft
+you-do-not-have-anymore = У вас больше нет: { $a1 }!

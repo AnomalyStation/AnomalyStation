@@ -53,7 +53,7 @@ public partial class datum_action_cooldown_mob_cooldown_ed209_charge : datum_act
             object throw_dir = victim.loc == owner.loc ? get_dir(owner, victim) : pick(GLOB.alldirs);
             turf throwtarget = get_edge_target_turf(victim, throw_dir) as turf;
             await victim.throw_at(target: throwtarget, range: 3, speed: 1);
-            victim.visible_message(span_warning(Dm.text("[] eats steel!", victim)));
+            victim.visible_message(span_warning(I18n.T(Tx.eats_steel, victim)));
         }
     }
 }

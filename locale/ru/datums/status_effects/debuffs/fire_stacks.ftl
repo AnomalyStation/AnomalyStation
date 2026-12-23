@@ -6,7 +6,7 @@ covered-in-something-flammable = { CAPITALIZE(WORD($a1)) } покрыт{ GENDER(
        *[male] {""}
     } чем-то горючим.
 # BandaStation: code/datums/status_effects/debuffs/fire_stacks.dm
-catches-fire = { $a1 } загорается!
+catches-fire = { CAPITALIZE($a1) } загорается!
 # BandaStation: code/datums/status_effects/debuffs/fire_stacks.dm
 youre-set-on-fire = Вы загорелись!
 # machine draft

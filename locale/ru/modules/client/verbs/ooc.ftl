@@ -48,3 +48,18 @@ you-are-no-longer-ignoring-on-the = Вы больше не игнорирует�
 there-are-no-admin-notices-at-the = Сейчас нет объявлений администрации.
 # machine draft
 text = { $a1 }{"\u000A"} {"\u0009"} { $a2 }
+# machine draft
+ignore = Игнорировать
+# machine draft
+select-a-player = Выберите игрока
+# machine draft
+unignore = Перестать игнорировать
+# machine draft
+sorry-that-function-is-not-enabled-on = Извините, эта функция отключена на этом сервере.
+# machine draft
+sorry-tracking-is-currently-disabled = Извините, отслеживание сейчас отключено.
+# machine draft
+the-ooc-channel-has-been-globally = <span class='oocplain'><B>Канал OOC глобально { $a1 ->
+        [enabled] включён
+       *[disabled] отключён
+    }.</B></span>

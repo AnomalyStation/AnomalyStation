@@ -4086,7 +4086,7 @@ into a blob tile, nor walking through it with `PASSBLOB`).
 
 ## 129. Version 125 (D476: game text in the client's language)
 
-`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Six additions, all for localization
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Seven additions, all for localization
 (`docs/ai/specs/localization.md` 3.4).
 
 The Hello's flags gain bit 3, `Hello.Localized`: the client shows a language other than English when it connects. The server
@@ -4123,8 +4123,8 @@ The server records while a connected client asks (`I18n.SetRecording` on the wor
 makes by a key with that key and its arguments, found again by the text's value, so the code that wraps a text in spans needs no
 change. A line going to a session that asked is walked as HTML (`LocaleHtml.Translate` with a lookup that only observes) and each
 part that is a recorded text becomes a run. A session that did not ask is sent the plain `ServerText`, as before, so an
-English client pays nothing. Only chat lines, `Output` lines, balloon alerts and the name and labels in the answer to a hover carry
-records; replicated names and tooltips do not. A name that code gave a thing long ago has its record still
+English client pays nothing. Chat lines, `Output` lines, balloon alerts, lines above heads, and the name and labels in the answer to a hover carry
+records, and `EntityNames` brings those of names shown with no hover; tooltips, window data and action buttons have none. A name that code gave a thing long ago has its record still
 (`I18n.OfString`).
 
 `ContextHintsMessage.NameRecord` is the name's: bit 5 (32) of the message's tail flags (section 100), set only for a session
@@ -4140,6 +4140,15 @@ themselves stay English, since both ends compare them. A label without values co
 
 `RunechatMessage` ends with one byte more: 1 when a record of the whole maptext follows, written as in a run, else 0. It is set for a
 session that asked, when the words above the head are the game's (an emote, what a machine says); a player's words never have one.
+
+`MessageId.EntityNames` (51, server to client, State) is sent after the tick's Delta or the join's Snapshot, before the messages that follow it:
+`[count 0..64] { [varuint entity >= 1] [u8 1, record] or [u8 0] }*`, several messages when there are more than `TextRecords.MaxEntityNames` (64). An
+entry gives the record behind the name of a thing, or says (0) that its name has none any more. Told are only names that code made with
+values, of the mobs and items the client holds as entities, and of what the own Hotbar's hands, the Storages message and the private images' holders
+name; each once, and again when the name changes. The client keeps them by the thing's id (`ReplicaWorld.NameRecordOf`), also while the thing is out of its
+sight, until the next Snapshot. A client that turns its language on in play is told those of all it has. The names themselves stay in
+`NetField.Name` and the other messages, in English, and are the same for every client. A record over `TextRecords.MaxNameRecordBytes` is left out. On
+MetaStation a join costs about 1.5 KB; a session that did not ask is sent nothing.
 
 A chat line's mentions are marked after the line was made, so the server looks a part up with the marks taken out (`ChatMentionMarks.Unmark`)
 and marks the `Verbatim` arguments of what it finds.

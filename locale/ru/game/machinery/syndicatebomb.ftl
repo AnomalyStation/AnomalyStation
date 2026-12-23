@@ -65,7 +65,7 @@ bomb-timer = Таймер бомбы
 # machine draft
 the-bomb-is-already-active = Бомба уже активна!
 # machine draft
-seconds-until-detonation-please-clear-th = { $a1 } { $a1 ->
+seconds-until-detonation-please-clear-th = { CAPITALIZE($a1) } { $a1 ->
         [one] секунда
        *[few] секунды
         [many] секунд

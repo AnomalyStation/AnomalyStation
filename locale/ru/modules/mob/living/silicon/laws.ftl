@@ -10,3 +10,5 @@ inherent-laws = неотъемлемые законы
     .ins = неотъемлемыми законами
     .pre = неотъемлемых законах
     .gender = plural
+# machine draft
+s-laws-were-changed-view = : <b>законы изменены.</b> <a href='byond://?src={ $a1 }&dead=1&printlawtext={ $a2 }'>Показать</a>

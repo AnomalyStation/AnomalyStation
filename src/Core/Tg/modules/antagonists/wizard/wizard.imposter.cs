@@ -68,7 +68,7 @@ public partial class datum_antagonist_wizard_apprentice_imposter : datum_antagon
         var objective = Dm.@new<datum_objective_protect>();
         objective.owner = owner;
         objective.target = master;
-        objective.explanation_text = I18n.T(Tx.protect_the_wizard, master.current.real_name);
+        objective.explanation_text = I18n.Kept(Tx.protect_the_wizard, master.current.real_name);
         objectives.Add(objective);
     }
 }

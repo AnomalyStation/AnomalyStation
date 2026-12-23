@@ -12,3 +12,5 @@ the-following-quirks-are-incompatible-wi = Следующие черты нес�
 your-quirks-have-been-reset = Ваши причуды сброшены.
 # machine draft
 the-name-cant-be-used-a-name = Имя «{ $a1 }» использовать нельзя. В имени можно использовать: { $a2 }, и должно быть не меньше двух букв.
+# machine draft
+select-new-color = Выберите новый цвет

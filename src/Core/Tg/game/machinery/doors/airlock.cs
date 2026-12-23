@@ -1194,7 +1194,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                 playsound(this, Dm.resource("sound/effects/bang.ogg"), 25, TRUE);
                 if (H.head is not obj_item_clothing_head_helmet)
                 {
-                    H.visible_message(span_danger(Dm.text("[] headbutts the airlock.", user)),
+                    H.visible_message(span_danger(I18n.T(Tx.headbutts_the_airlock, user)),
                         span_userdanger(I18n.T(Tx.you_headbutt_the_airlock)));
                     await H.Paralyze(100);
                     await H.apply_damage(10, BRUTE, BODY_ZONE_HEAD);
@@ -1202,7 +1202,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                 else
                 {
                     // GAP(lead): user.p_theyre() (__HELPERS/pronouns.dm) is not declared: the neutral "they're"
-                    visible_message(span_danger(Dm.text("[] headbutts the airlock. Good thing they're wearing a helmet.", user)));
+                    visible_message(span_danger(I18n.T(Tx.headbutts_the_airlock_good_thing_theyre, user)));
                 }
             }
         }
@@ -1603,7 +1603,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return;
         welded = Dm.not(welded);
         user.visible_message(span_notice(I18n.T(Tx.text, user, Dm.truthy(welded) ? "welds shut" : "unwelds", this)),
-            span_notice(I18n.T(Tx.you, Dm.truthy(welded) ? "weld the airlock shut" : "unweld the airlock")));
+            span_notice(I18n.T(Tx.you, Dm.truthy(welded) ? I18n.T(Tx.weld_the_airlock_shut) : I18n.T(Tx.unweld_the_airlock))));
         user.log_message(Dm.text("[] airlock [] with [].", Dm.truthy(welded) ? "welded" : "unwelded", this, tool), LOG_GAME);
         update_appearance();
     }
@@ -1633,7 +1633,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_remove)));
             return TRUE;
         }
-        user.visible_message(span_notice(Dm.text("[] begins removing the seal from [].", user, this)), span_notice(Dm.text("You begin removing []'s pneumatic seal.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_removing_the_seal_from, user, this)), span_notice(I18n.T(Tx.you_begin_removing_s_pneumatic_seal, this)));
         playsound(this, Dm.resource("sound/machines/airlock/airlockforced.ogg"), 30, TRUE);
         if (!Dm.truthy(await do_after(user, airlockseal.unseal_time, target: this)))
             return TRUE;
@@ -1641,7 +1641,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return TRUE;
         playsound(this, Dm.resource("sound/items/tools/jaws_pry.ogg"), 30, TRUE);
         await airlockseal.forceMove(get_turf(user) as atom);
-        user.visible_message(span_notice(Dm.text("[] finishes removing the seal from [].", user, this)), span_notice(Dm.text("You finish removing []'s pneumatic seal.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_removing_the_seal_from, user, this)), span_notice(I18n.T(Tx.you_finish_removing_s_pneumatic_seal, this)));
         seal = null;
         await modify_max_integrity(max_integrity / AIRLOCK_SEAL_MULTIPLIER);
         update_appearance();
@@ -2826,7 +2826,7 @@ public partial class obj_machinery_door_airlock
     {
         if (Dm.truthy(security_level))
         {
-            to_chat(user, span_warning("Wires are protected!"));
+            to_chat(user, span_warning(I18n.T(Tx.wires_are_protected)));
             return WIRE_INTERACTION_FAIL;
         }
         return await base.attempt_wire_interaction(user);

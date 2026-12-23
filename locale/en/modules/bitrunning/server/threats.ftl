@@ -6,3 +6,5 @@ criminals-still-remain-here-pilfering-yo = { $a1 } criminals still remain here, 
 quantum-server-critical-alert-unregister = QUANTUM SERVER CRITICAL ALERT: Unregistered mechanical entity deployed.
 queue-deletion = Queue Deletion
 the-server-is-resetting-oblivion-awaits = The server is resetting. Oblivion awaits.
+a-temporary-antagonist-role-is-spawning = <span class='ooc'>A temporary antagonist role is spawning in the virtual domain.</span>{"\u000A"}<span class='boldnotice'>You will return to your previous body on conclusion.</span>
+malfunction = Malfunction: { $a1 }

@@ -23,3 +23,7 @@ unlocked = разблокирован
 locked = заблокирован
 # BandaStation: code/modules/security_levels/keycard_authentication.dm
 weapons-systems-update = Обновление оружейных систем
+# machine draft
+triggered-at = {" "}— запрос «{ $a1 }», место: { $a2 }.
+# machine draft
+confirmed-at = {" "}— подтверждение «{ $a1 }», место: { $a2 }.

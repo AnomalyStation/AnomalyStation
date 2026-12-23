@@ -1,0 +1,9 @@
+repairs-complete-launching-soon = Repairs complete, launching soon.
+alert-hull-breach-detected = Alert, hull breach detected!
+initiating-emergency-docking-for-repairs = Initiating emergency docking for repairs!
+now-approaching = Now approaching: { $a1 }.
+launch-cancelled = Launch cancelled, { $a1 }.
+welcome-to-your-new-life-employees = Welcome to your new life, employees!
+departing-immediately-for-new-employee-p = Departing immediately for new employee pickup.
+shuttle-departing = Shuttle departing.
+calling-your-shuttle-one-moment = Calling your shuttle. One moment...

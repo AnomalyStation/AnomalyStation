@@ -36,7 +36,7 @@ public partial class obj_item_ai_module_law_supplied_safeguard : obj_item_ai_mod
     public override async DmTask<object> configure(mob user = null)
     {
         object dot = TRUE;
-        object targName = await tgui_input_text(user, "Subject to safeguard.", "Safeguard", user.name, max_length: MAX_NAME_LEN);
+        object targName = await tgui_input_text(user, I18n.T(Tx.subject_to_safeguard), I18n.T(Tx.safeguard), user.name, max_length: MAX_NAME_LEN);
         if (!Dm.truthy(targName) || !Dm.truthy(user.is_holding(this)))
             return dot;
         targetName = targName as string;

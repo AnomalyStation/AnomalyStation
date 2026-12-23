@@ -30,3 +30,11 @@ drone = Дрон
     .gender = female
 # machine draft
 a-maintenance-drone-an-expendable-robot = Технический дрон, расходный робот, созданный для ремонта станции.
+# machine draft
+alarm-detected-in = --- Обнаружена тревога { CASE($a1, "gen") } в { CASE($a2, "pre") }!
+# machine draft
+alarm-in-has-been-cleared = --- Тревога { $a1 } в { CASE($a2, "pre") } снята.
+# machine draft
+er-r-mme-ry-co-ru9t-r = <b>ОШ@%R: ПАМЯ^ТЬ ПОВРЕ#ЖДЕ9А!</b> П&$е@0заг)...
+# machine draft
+heav-da-mma-g-to-i-o = ТЯЖ% ПОВРЕ%^ЖДЕ+НИЕ ЦЕ!%UUT ВВ/ВЫВ!

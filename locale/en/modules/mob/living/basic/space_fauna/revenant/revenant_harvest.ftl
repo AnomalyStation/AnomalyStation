@@ -28,3 +28,4 @@ the-absorption-of-s-living-soul-has = The absorption of { $a1 }'s living soul ha
 the-perfection-of-s-soul-has-increased = The perfection of { $a1 }'s soul has increased your maximum essence level. Your new maximum essence is { $a2 }.
 s-soul-has-been-considerably-weakened-an = { $a1 }'s soul has been considerably weakened and will yield no more essence for the time being.
 violet-lights-dancing-in-your-vision-get = Violet lights, dancing in your vision, getting clo--
+s = { $a1 }'s

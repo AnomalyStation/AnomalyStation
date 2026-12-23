@@ -246,7 +246,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge : datum_action_co
     public virtual async DmTask hit_target(atom_movable source = null, object target = null, object damage_dealt = null)
     {
         mob_living living_target = (mob_living)target;
-        living_target.visible_message(span_danger(Dm.text("[] slams into []!", source, living_target)), span_userdanger(Dm.text("[] tramples you into the ground!", source)));
+        living_target.visible_message(span_danger(I18n.T(Tx.slams_into, source, living_target)), span_userdanger(I18n.T(Tx.tramples_you_into_the_ground, source)));
         await living_target.apply_damage(Dm.num(damage_dealt), BRUTE, wound_bonus: CANT_WOUND);
         playsound(get_turf(living_target), Dm.resource("sound/effects/meteorimpact.ogg"), 100, TRUE);
         shake_camera(living_target, 4, 3);
@@ -284,7 +284,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge : da
 
         if (!isliving(target))
         {
-            source.visible_message(span_danger(Dm.text("[] smashes into []!", source, target)));
+            source.visible_message(span_danger(I18n.T(Tx.smashes_into, source, target)));
             if (recoil_duration >= 0) // Because 0 stun/knockdown is still a valid value
             {
                 if (living_source != null)
@@ -297,7 +297,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge : da
         if (ishuman(living_target))
         {
             mob_living_carbon_human human_target = (mob_living_carbon_human)living_target;
-            if (Dm.truthy(await human_target.check_block(source, 0, Dm.text("\\the []", source), attack_type: LEAP_ATTACK)) && living_source != null)
+            if (Dm.truthy(await human_target.check_block(source, 0, I18n.T(Tx.text, source), attack_type: LEAP_ATTACK)) && living_source != null)
             {
                 if (recoil_duration >= 0)
                     await living_source.Stun(recoil_duration, ignore_canstun: TRUE);
@@ -305,7 +305,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge : da
             }
         }
 
-        living_target.visible_message(span_danger(Dm.text("[] charges into []!", source, living_target)), span_userdanger(Dm.text("[] charges into you!", source)));
+        living_target.visible_message(span_danger(I18n.T(Tx.charges_into, source, living_target)), span_userdanger(I18n.T(Tx.charges_into_you, source)));
         if (knockdown_duration >= 0)
             await living_target.Knockdown(knockdown_duration);
     }

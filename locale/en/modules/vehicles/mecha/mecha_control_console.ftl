@@ -12,3 +12,5 @@ unknown = Unknown
 used-cargo-space = Used Cargo Space:
 is-incompatible-with = { $a1 } is incompatible with { $a2 }.
 there-already-exists-a-version-of-attach = There already exists a version of { $a1 } attached to { $a2 }.
+input-message = Input message
+transmit-message = Transmit message

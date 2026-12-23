@@ -1,5 +1,5 @@
 # BandaStation: code/modules/mafia/abilities/protective/heal.dm
-cant-be-protected = { $a1 } не может быть защищен.
+cant-be-protected = { CAPITALIZE($a1) } не может быть защищен.
 # BandaStation: code/modules/mafia/abilities/protective/heal.dm
 you-were-attacked-last-night = На вас напали прошлой ночью.!
 # BandaStation: code/modules/mafia/abilities/protective/heal.dm

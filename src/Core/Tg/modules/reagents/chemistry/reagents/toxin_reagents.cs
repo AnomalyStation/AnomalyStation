@@ -1601,7 +1601,7 @@ public partial class datum_reagent_toxin_bonehurtingjuice : datum_reagent_toxin
     public override async DmTask on_mob_add(mob_living affected_mob = null, object amount = null)
     {
         await base.on_mob_add(affected_mob, amount);
-        Waiting.Detach(affected_mob.say("oof ouch my bones", forced: typeof(datum_reagent_toxin_bonehurtingjuice))); // INVOKE_ASYNC
+        Waiting.Detach(affected_mob.say(I18n.T(Tx.oof_ouch_my_bones), forced: typeof(datum_reagent_toxin_bonehurtingjuice))); // INVOKE_ASYNC
     }
 
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1408
@@ -1615,9 +1615,9 @@ public partial class datum_reagent_toxin_bonehurtingjuice : datum_reagent_toxin
             return dot;
         float sw__1 = rand(1, 3);
         if (sw__1 == 1)
-            await mob.say(pick("oof.", "ouch.", "my bones.", "oof ouch.", "oof ouch my bones."), forced: typeof(datum_reagent_toxin_bonehurtingjuice));
+            await mob.say(pick(I18n.T(Tx.oof), I18n.T(Tx.ouch), I18n.T(Tx.my_bones), I18n.T(Tx.oof_ouch), I18n.T(Tx.oof_ouch_my_bones_2)), forced: typeof(datum_reagent_toxin_bonehurtingjuice));
         else if (sw__1 == 2)
-            mob.manual_emote(pick("oofs silently.", Dm.text("looks like [] bones hurt.", mob.p_their()), Dm.text("grimaces, as though [] bones hurt.", mob.p_their())));
+            mob.manual_emote(pick(I18n.T(Tx.oofs_silently), I18n.T(Tx.looks_like_bones_hurt, mob.p_their()), I18n.T(Tx.grimaces_as_though_bones_hurt, mob.p_their())));
         else if (sw__1 == 3)
             to_chat(mob, span_warning(I18n.T(Tx.your_bones_hurt)));
         return dot;
@@ -1636,13 +1636,13 @@ public partial class datum_reagent_toxin_bonehurtingjuice : datum_reagent_toxin
             {
                 playsound(affected_mob, SFX_DESECRATION, 50, TRUE, -1);
                 affected_mob.visible_message(span_warning(I18n.T(Tx.s_bones_hurt_too_much, affected_mob)), span_danger(I18n.T(Tx.your_bones_hurt_too_much)));
-                await affected_mob.say("OOF!!", forced: type);
+                await affected_mob.say(I18n.T(Tx.oof_2), forced: type);
                 await affected_mob.apply_damage(20, BRUTE, BP, wound_bonus: rand(30, 130));
             }
             else //SUCH A LUST FOR REVENGE!!!
             {
                 to_chat(affected_mob, span_warning(I18n.T(Tx.a_phantom_limb_hurts)));
-                await affected_mob.say("Why are we still here, just to suffer?", forced: type);
+                await affected_mob.say(I18n.T(Tx.why_are_we_still_here_just_to), forced: type);
             }
         }
         return dot;

@@ -166,7 +166,7 @@ public partial class obj_item_throwing_star_stamina_ninja : obj_item_throwing_st
         Dm.@new<obj_effect_temp_visual_emp_pulse>(get_turf(this));
         Dm.@new<obj_effect_temp_visual_emp>(get_turf(hit_atom));
         playsound(this, Dm.resource("sound/effects/empulse.ogg"), 60, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE);
-        visible_message(Dm.text("[] emits an electromagnetic pulse upon impact!", this));
+        visible_message(I18n.T(Tx.emits_an_electromagnetic_pulse_upon_impa, this));
         if (isturf(loc)) // if we didn't embed in anything, go away
             qdel(this);
         return dot;
@@ -192,7 +192,7 @@ public partial class datum_embedding_throwing_star_stamina_energy : datum_embedd
         await owner.emp_act(EMP_LIGHT);
         emp_cd = world.time + 6 * SECONDS;
         playsound(owner, Dm.resource("sound/effects/empulse.ogg"), 30, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        owner.show_message(Dm.text("[] flares brightly, releasing an electromagnetic pulse!", parent), MSG_VISUAL);
+        owner.show_message(I18n.T(Tx.flares_brightly_releasing_an_electromagn, parent), MSG_VISUAL);
         Dm.@new<obj_effect_temp_visual_emp>(get_turf(owner));
         return null;
     }
@@ -307,17 +307,17 @@ public partial class obj_item_mod_module_weapon_recall : obj_item_mod_module
         await linked_weapon.forceMove(get_turf(this));
         string alert = "";
         if (Dm.truthy(await mod.wearer.put_in_hands(linked_weapon)))
-            alert = Dm.text("[] teleports to your hand", linked_weapon.name);
+            alert = I18n.T(Tx.teleports_to_your_hand, linked_weapon.name);
         else if (Dm.truthy(await mod.wearer.equip_to_slot_if_possible(linked_weapon, ITEM_SLOT_BELT, disable_warning: TRUE)))
-            alert = Dm.text("[] sheathes itself in your belt", linked_weapon.name);
+            alert = I18n.T(Tx.sheathes_itself_in_your_belt, linked_weapon.name);
         else
-            alert = Dm.text("[] teleports under you", linked_weapon.name);
+            alert = I18n.T(Tx.teleports_under_you, linked_weapon.name);
         if (Dm.truthy(caught))
         {
             if (Dm.truthy(mod.wearer.is_holding(linked_weapon)))
-                alert = Dm.text("you catch []", linked_weapon.name);
+                alert = I18n.T(Tx.you_catch, linked_weapon.name);
             else
-                alert = Dm.text("[] lands under you", linked_weapon.name);
+                alert = I18n.T(Tx.lands_under_you, linked_weapon.name);
         }
         else
             do_sparks(5, FALSE, linked_weapon);

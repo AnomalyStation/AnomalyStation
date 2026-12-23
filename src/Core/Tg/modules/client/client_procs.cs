@@ -306,7 +306,7 @@ public partial class client : datum
             {
                 DmList autoadmin_ranks = ranks_from_rank_name(config.Get(typeof(datum_config_entry_string_autoadmin_rank)));
                 if (autoadmin_ranks.len == 0)
-                    to_chat(world, "Autoadmin rank not found");
+                    to_chat(world, I18n.T(Tx.autoadmin_rank_not_found));
                 else
                     Dm.@new<datum_admins>(autoadmin_ranks, ckey);
             }
@@ -317,7 +317,7 @@ public partial class client : datum
             var localhost_rank = Dm.@new<datum_admin_rank>("!localhost!", RANK_SOURCE_LOCAL, R_EVERYTHING, R_DBRANKS, R_EVERYTHING); //+EVERYTHING -DBRANKS *EVERYTHING
             if (QDELETED(localhost_rank))
             {
-                to_chat(world, "Local admin rank creation failed, somehow?");
+                to_chat(world, I18n.T(Tx.local_admin_rank_creation_failed_somehow));
                 return dot;
             }
             Dm.@new<datum_admins>(Dm.list(localhost_rank), ckey, 1, 1);

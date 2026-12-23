@@ -531,6 +531,8 @@ public partial class mob : atom_movable
             return FALSE;
         if (log_emote == null)
             log_emote = Dm.num(client != null);
+        if (ckey == null)
+            text = mob_line(text); // an animal's emotes are texts of its type's data
         dot = base.manual_emote(text, log_emote);
         if (!Dm.truthy(dot))
             return FALSE;
@@ -597,7 +599,7 @@ public static partial class GlobalProcs
             {
                 if (ai_eye.ai == AI && Dm.truthy(ai_eye_turf_in_view(ai_eye, user_turf)))
                 {
-                    to_chat(AI, span_emote(Dm.text("You see how <b>[]</b> []", user, msg)));
+                    to_chat(AI, span_emote(I18n.T(Tx.you_see_how, user, msg)));
 
                     if (Dm.truthy(user.runechat_prefs_check(AI, EMOTE_MESSAGE)))
                         AI.create_chat_message(speaker: user, raw_message: msg, runechat_flags: EMOTE_MESSAGE);
@@ -611,7 +613,7 @@ public static partial class GlobalProcs
                 {
                     if (Dm.truthy(ai_eye_turf_in_view(other_eye, user_turf)))
                     {
-                        to_chat(AI, span_emote(Dm.text("You see how <b>[]</b> []", user, msg)));
+                        to_chat(AI, span_emote(I18n.T(Tx.you_see_how, user, msg)));
 
                         if (Dm.truthy(user.runechat_prefs_check(AI, EMOTE_MESSAGE)))
                             AI.create_chat_message(speaker: user, raw_message: msg, runechat_flags: EMOTE_MESSAGE);

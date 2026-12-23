@@ -18,3 +18,7 @@ a-new-soul-has-possessed = Новая душа вселилась в { CASE($a1,
 you-are-still-bound-to-serve-the = Вы по-прежнему обязаны служить культу{ $a1 }, выполнять приказы и любой ценой помогать достичь их целей.
 # machine draft
 you-are-still-bound-to-serve-your = Вы по-прежнему обязаны служить своему создателю ({ $a1 }), выполнять приказы и любой ценой помогать создателю достичь целей.
+# machine draft
+and = {" "}и { CASE($a1, "dat") }
+# machine draft
+inactive-construct = неактивный конструкт

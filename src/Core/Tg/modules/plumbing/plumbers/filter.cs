@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_filter;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class obj_machinery_plumbing_filter : obj_machinery_plumbing
             {
                 object which = @params["which"];
 
-                object selected_reagent = await tgui_input_list(usr, Dm.text("Select [] reagent", which), "Reagent", GLOB.name2reagent);
+                object selected_reagent = await tgui_input_list(usr, I18n.T(Tx.select_reagent, which), I18n.T(Tx.reagent), GLOB.name2reagent);
                 if (!Dm.truthy(selected_reagent))
                     return dot;
                 if (QDELETED(ui) || ui.status != UI_INTERACTIVE)

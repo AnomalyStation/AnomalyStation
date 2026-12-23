@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_json_savefile;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class datum_json_savefile : datum
 
         if (!Dm.truthy(text2file(json_encode(tree, JSON_PRETTY_PRINT), temporary_file_storage)))
         {
-            await tgui_alert(requester, "Failed to export preferences to JSON! You might need to try again later.", "Export Preferences JSON");
+            await tgui_alert(requester, I18n.T(Tx.failed_to_export_preferences_to_json_you), I18n.T(Tx.export_preferences_json));
             return;
         }
 
@@ -142,11 +143,11 @@ public partial class datum_json_savefile : datum
     {
         if (download_cooldown >= Dm.world.time) // !COOLDOWN_FINISHED
         {
-            await tgui_alert(requester, Dm.text("You must wait [] before exporting your preferences again!", DisplayTimeText(download_cooldown - Dm.world.time)), "Export Preferences JSON");
+            await tgui_alert(requester, I18n.T(Tx.you_must_wait_before_exporting_your_pref, DisplayTimeText(download_cooldown - Dm.world.time)), I18n.T(Tx.export_preferences_json));
             return FALSE;
         }
 
-        if (Dm.eq(await tgui_alert(requester, "Are you sure you want to export your preferences as a JSON file? This will save to a file on your computer.", "Export Preferences JSON", Dm.list("Cancel", "Yes")), "Yes"))
+        if (Dm.eq(await tgui_alert(requester, I18n.T(Tx.are_you_sure_you_want_to_export), I18n.T(Tx.export_preferences_json), Dm.list("Cancel", "Yes")), "Yes"))
             return TRUE;
 
         return FALSE;

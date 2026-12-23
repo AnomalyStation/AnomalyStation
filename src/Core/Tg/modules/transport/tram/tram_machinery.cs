@@ -129,7 +129,7 @@ public partial class obj_machinery_button_transport_tram : obj_machinery_button_
             return await attack_hand(user);
         if (Dm.truthy(in_range(user, this)))
             return await attack_hand(user);
-        to_chat(user, span_warning("You are too far away to activate the button!"));
+        to_chat(user, span_warning(I18n.T(Tx.you_are_too_far_away_to_activate)));
         return null;
     }
 

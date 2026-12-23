@@ -23,7 +23,7 @@ you-spit-a-burst-of-corrosive-blood = Вы выпускаете очередь �
 # machine draft
 not-restrained = вы не скованы!
 # machine draft
-too-tough = { CASE($a1, "nom") }: не расплавить!
+too-tough = { CAPITALIZE(CASE($a1, "nom")) }: не расплавить!
 # machine draft
 spit-corrosive-blood-all-over = { CAPITALIZE(CASE($a1, "nom")) } заплёвывает едкой кровью { CASE($a3, "acc") }!
 # machine draft

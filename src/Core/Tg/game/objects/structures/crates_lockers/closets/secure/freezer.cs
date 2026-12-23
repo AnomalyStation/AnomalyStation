@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_closets_secure_freezer;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_structure_closet_secure_closet_freezer_meat : obj_struc
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:86
     public override object update_name(float? updates = null)
     {
-        name = Dm.truthy(check_holidays(VEGAN_DAY)) ? "vegan fridge" : "meat fridge";
+        name = Dm.truthy(check_holidays(VEGAN_DAY)) ? I18n.T(Tx.vegan_fridge) : I18n.T(Tx.meat_fridge);
         return base.update_name(updates);
     }
 

@@ -97,9 +97,11 @@ obj-item-crowbar--desc = Небольшой лом...
   { CASE($a1, "gen") }`).
 - `locale/en/misc/names.ftl` holds names that no key gives (a variable, data) but a language has forms for; the client finds
   them by their English text.
-- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs`, `misc/jobs`, `misc/says` and `misc/channels` hold the small words code
-  passes into sentences (a pronoun, a body zone, an attack verb, a job's title and its superiors, a say verb, a radio channel). Their entries have forms and a gender as names have. A translation asks for
-  them with a function (3.5); they never translate a whole text.
+- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs`, `misc/jobs`, `misc/says`, `misc/channels` and `misc/phrases` hold the small words code
+  passes into sentences (a pronoun, a body zone, an attack verb, a job's title and its superiors, a say verb, a radio channel, a phrase of the types' data such as how a wound happens). Their entries have forms and a gender as names have. A translation asks for
+  them with a function (3.5); they never translate a whole text, but for a job's title where a control or a label of the interface shows it.
+- `misc/speech` holds whole lines that mobs without a player say and the emotes they do ("Woof!"), which the core finds by their English
+  (`mob_line`) and never for a player's mob; `misc/messages` holds messages of the types' data that are sent whole, which the client finds by their English.
 - `misc/emote_messages` holds the emotes' texts ("laughs.", "points at { $a1 }."), whole texts that the core finds by their English in the
   types' data (`misc/emotes` holds the emotes' names).
 
@@ -128,6 +130,7 @@ to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
   once.
 - `I18n.Kept(Tx.<name>, args...)` is the same for a text that something keeps: an atom's name or description made with values.
   Its record lasts as long as the string does (3.4).
+- `I18n.LeftOf(made, left)` gives what string work left of a kept name ("crowbar" of "frozen crowbar") the record it had inside it.
 - `I18n.Verbatim(text)` marks a string as what a player wrote, and `I18n.As(text, key, args...)` one as the text of a key whose English
   code changed before showing it (an emote's "their").
 - `I18n.T(string, ...)` stays only for text that has no key yet (text held in data and passed on); the tool lists
@@ -156,6 +159,10 @@ A line above a head (`RunechatMessage.Record`) carries the record of its text wh
 The answer to a hover carries the record of the name at the crosshair (`ContextHintsMessage.NameRecord`) and of the labels of what a click
 would do (`LabelRecords`), for the same clients.
 
+A name the client draws with no hover (a mob's tag, an item lying near, in a hand or in a storage, the thing a progress bar hangs on) is sent
+in English as before, and the record of a name made with values goes beside it once, by the thing's id (`EntityNames`), and again when
+the name changes. Snapshots and deltas are the same for every client.
+
 ### 3.5 On the client
 
 - One `FluentBundle` per group of keys with the functions `CASE(arg, form)`, `GENDER(arg)`, `WORD(arg)`,
@@ -170,18 +177,20 @@ would do (`LabelRecords`), for the same clients.
 - A keyed part is rendered by the language's message; a language that lacks the message shows English.
 - The interface is translated through Godot's translation server as now, until its own step (4.4) gives its
   strings keys.
-- Text that arrives with no key (labels in window data, a mob's name tag, an item's name in a storage) is still found by its
-  English text; each such channel gets keys in step 4.5.
+- A thing's name goes to drawing code through `Loc.NameOf(replica, id, english)`: rendered from the record the server sent for that thing,
+  else the English, which is looked up by its text as before.
+- Text that arrives with no key (labels and names in window data, an action button's name) is still found by its English text.
 
 ### 3.6 The tool (`tools/Anomaly.Tools.Locale`)
 
 | Command | What it does |
 |---|---|
 | `assign-keys` | Gives every `I18n.T("English", ...)` a key, writes its text into `en`, rewrites the call. The one-time rewrite, and the step after new code is written. Same text in one file shares a key. |
+| `unkeyed` | Lists the messages that a call shows to a player with no key (`build/locale/unkeyed.txt`: the place, the call, why it cannot take one, the code): a bare literal or a `Dm.text` in the shown argument of `to_chat`, `visible_message`, `say` and the like, a window's question and title, an examine list, or a variable that goes whole into one of them. Admin and debug code is left out. `--wrap` writes `I18n.T` around those whose text stays the same for certain; then run `assign-keys`. A step after new code is ported. |
 | `update` | Brings every language up to `en`: new keys listed as missing, a changed English text marks its translation `needs review` and keeps it, a removed key's translation is moved to an `obsolete` file, never deleted silently. |
 | `stats`, `check` | Coverage by human text, machine drafts and missing; broken entries (unknown arguments, HTML tags or `%TOKENS` that differ, mixed scripts, a term outside the glossary). `check` also runs in the test suite. |
 | `draft-export`, `draft-apply` | Lists for drafting and their return, marked as machine drafts. `--keys FILE` lists chosen keys with the Russian they have and their call sites; `--replace` puts an answer over a translation that is there. `--name` names the lists. |
-| `words` | Adds to `misc/verbs`, `misc/zones`, `misc/jobs`, `misc/says`, `misc/channels` and `misc/emote_messages` the attack verbs, zone names, job titles, say verbs, radio channels and emote texts of the types' data that they lack: run after the types are generated anew. |
+| `words` | Adds to `misc/verbs`, `misc/zones`, `misc/jobs`, `misc/says`, `misc/channels`, `misc/phrases` and `misc/emote_messages` the attack verbs (those of a touch and a push too), zone names, job titles, say verbs, radio channels, wounds' phrases and emote texts of the types' data that they lack, to `misc/speech` the lines and emotes of animals, robots and traders, to `misc/messages` the messages of the types' data that are sent whole (moods, quirks, mutations, brain traumas, reactions), and to `misc/labels` the values windows show that no entry has (programs, research nodes, circuit components and their ports, crate groups, accesses, design categories, wires, a vending machine's shelves and advertisements, the choices of a question): run after the types are generated anew. |
 | `pieces` | Lists the messages whose call passes a bare English word (`build/locale/pieces.txt`), for `draft-export --keys`. |
 | `import-banda` | BandaStation's text, by key. |
 
@@ -482,7 +491,8 @@ What the drafting turned up:
 - **Values the code composes in English** cannot be translated by any sentence: a possessive made in the call
   (`"[]'s"`, "their <name>", "his left arm"), `attack_text` ("Bob's chomp"), "N shots", and phrases with a space in
   them passed as a value (" and ready to strike", "n't ", "ghostly figure", "no one", "travelling upwards"). About
-  sixty sentences lose a detail or still show such a value; each needs a key, or one sentence per case, in code.
+  sixty sentences lose a detail or still show such a value; each needs a key, or one sentence per case, in code
+  (done, in the part "values that the code composed in English" below).
 - **Fragments with a key of their own** ("your", "low", "off", "out", "pinched", "burned") fit only some of the
   sentences they go into.
 - To compare with tg before touching, values that look wrong in the code: a hand count tested for legs, the
@@ -511,7 +521,6 @@ Left open:
 - Words the code passes as bare literals ("on"/"off", "un", "screwed") stay English in the code and are translated by a
   selector in each sentence. A value a selector cannot name (with a space, a dot or a tag in it, or an empty text) needs a
   key in code.
-- Not in the word files: the verbs of petting and pushing animals (`response_help_continuous` and its kin, 140 texts).
 - `pieces` reads the code by the names of its variables and by literals. A word that comes through a field or a
   parameter of another name is not listed, nor is a short text with a key of its own (`I18n.T(Tx.open)`) in a sentence that needs it in
   another form.
@@ -544,10 +553,9 @@ the Russian of 115 was copied from an entry with the same English, 106 of the wo
 coloured jumpsuits, the ID card, the PDA, the locker of a person, the station's jobs and all superiors), the rest have none.
 
 Still open:
-- **Names outside the examine box, messages and the crosshair**: a mob's name tag, an item in a storage's grid or in a hand, and
-  window data are sent as English text only and found by it, so a name with values shows in English there. The replicated
-  name would need a record beside it (`NetField.Name`, every snapshot), which is not small.
-- **Copies lose the record**: `Dm.text("[]", name)`, `replacetext`, `capitalize`, `+`. About 50 names are set so.
+- **Names outside the examine box, messages and the crosshair**: done for name tags, items near, hands and storages (the part "made
+  names where nobody hovers" below); window data is left.
+- **Copies lose the record**: `Dm.text("[]", name)`, `replacetext`, `capitalize`, `+`. Part of them is done, in the same part below.
 - Values of names that are English words: a pipe's colour, a quality ("sharpened"), an area's name, a reagent's, a material's.
 - A job title stays English in a sentence whose translation does not ask for it with `WORD` (memorials, moodlets, the arrival line).
 
@@ -678,6 +686,144 @@ name on the title card ("TEST ROOM", map data), the unit "kW", two nouns among t
 ("Вздох", "Крик"). Not localization, seen on the way: the minimap covers the start of the title card's lines; the
 port's duration arithmetic can print "0.999999 minutes" (a hand-made time of 2 h 1 min 5 s did); the HUD's pixel
 font draws "а" nearly as "о". Not seen: the security level announcement, a welded locker.
+
+**Done (2026-12-23): made names where nobody hovers.** What was measured on MetaStation with eight players:
+- An entity's name is sent when a client first gets the entity and when it changes, never in every snapshot. In two minutes of a quiet
+  round no name changed, and 4 of the 168 new things had a made name.
+- Of the 36,042 things on the map's tiles 5,291 (15%) have a name made with values, 49 bytes a record on average: 259 KB for the whole
+  map, and 1,017 names (49 KB) for one client at its join. More than half of them are pipes, whose name is only ever shown at the crosshair, where the
+  hover's answer brings the record.
+- Of mobs and items, the things whose name the client draws by itself, 412 on the whole map have such a name (16 KB), 42 for one
+  client at its join (1.5 KB). An ID card's record is 59 to 68 bytes.
+
+So the records go in a message of their own, `EntityNames` (protocol.md section 129), only for mobs, items and what the own hands, storages
+and progress bars show, once for each name, and only to a client that asked. An English client is sent nothing more. The record is known by the thing's
+id, so a name a player typed that reads the same as a made one stays as typed. A client that changes its language in play is told
+the names in its sight then. A made name without values ("light fixture") is not sent: its English text finds it.
+
+Copied names: ten assignments that copied a name with no change pass the string on now; eight that put something round it are keyed (a label's
+text on a thing, a planted tray and a graft, a burnt-out flash, the number on a cargo crate, the master research server, a
+recorded hologram, an animated wand).
+
+Still open here:
+- Names in window data: see the next part.
+- About 20 copied names of things a player sees are left: joined piece by piece (a door assembly, a signaller joined to an igniter, a fantasy weapon's prefixes and suffixes, a slime extract), or a player's text (a plaque, a painting). A
+  thing whose type's own name comes back is still found by its English.
+- The plant's name on a tray and the names of actions on the action buttons are English unless their whole text is known.
+- A name with no record is looked up by its English text, so a character called as a thing of the game ("Crowbar") has a translated tag.
+  This was so before.
+
+**Done (2026-12-23): names in window data.** No change of the wire. Every window is built by one renderer (`TguiRender`) out of Godot
+controls, and Godot's translation server looks each control's text up by its English when it is drawn (`LocaleTranslation`, `Loc.Find`). So a
+name from the data was shown in the language already where it stood alone (a Russian vending machine, chem dispenser); the data, the comparisons and what a
+window sends back stay English. What was missing was found by reading the 438 window files and the language files:
+- **Whole names.** About 650 places draw a text of the data as it is. Of the names of types (items, reagents, designs, crates, uplink items, recipes,
+  areas) 98 to 100% have Russian.
+- **Names in a joined text.** About 200 lines of code join a text of the data with something. `Loc.Find` takes such a label apart now:
+  `Name (Job)`, `Name | Job`, `A - B`, an amount before or after a name (`2x crowbar`, `water 10u`) and a list of names, which is translated only
+  when every name in it is known, for a sentence has commas too.
+- **Job titles** were words of sentences only. A control or a label shows them translated when they stand alone; a chat line does not, since there they
+  may be what a player said.
+- **Search boxes** find by the English and by what the player sees (`Loc.Matches`, also inside `TguiFormat.CreateSearch`).
+- **Labels of the data with no entry**: 958 added to `misc/labels` by the tool's `words` (access names, design categories, crate groups, programs, research
+  nodes, circuit components, wires, a vending machine's shelves and its slogans). They have no Russian yet: 2,122 of the 83,102 keys have none.
+- The price row of a vending machine's card is fitted by the width of the text shown, not of the English.
+
+Not covered by a lookup by text:
+- A name made with values (15% of the things on a map, mostly pipes; 412 mobs and items) shows in English in a window unless its whole text is known. It
+  would need the record in the window's data: a value of its own kind in the window protocol.
+- A player's text that reads exactly as a text of the game is translated in a window, and now also when it is one side of a joined text
+  ("Report (Engineering)" as a paper's title).
+- Lists stay sorted by the English. The search of the station records looks at the job by its English only. A list with one unknown name stays English whole.
+- Units and small words that windows join in code (" sheets", "cr", "u") are English.
+- Labels of the data with a quote or a bracket in them, and slogans with a space before them, are not collected or not found.
+
+**Done (2026-12-23): values that the code composed in English.** A list of the calls that build a value from words was made from the code: 215 values in calls
+without the admin and debug files. What was done:
+- **Texts of the types' data.** A word file of its own, `misc/phrases` (132): how a wound happens, looks and is treated, a wound's name in small letters
+  (written by hand, for a self-examination), the places a thing is put ("in your backpack"), what a magazine's rounds are called. The 99 verbs of
+  petting, pushing and hitting animals are in `misc/verbs`. `words` collects both. The sentences ask for them with `WORD`.
+- **Phrases built in a call** are keyed texts of their own, put into the same sentence: 183 calls, 156 new keys (" cowardly", "3 shots", a mirror's
+  thoughts, the names of martial moves, `thtotext`'s ordinals).
+- **Possessives.** `"[]'s"` is a keyed text, whose Russian is `{ CASE($a1, "gen") }`: the English sentence keeps its form and the Russian one shows
+  the owner in the genitive.
+- **What an attack is called when it is blocked** ("Bob's punch", "the crowbar") is a keyed text with all cases, so "блокирует удар Боба" and
+  "уворачивается от удара Боба" both come out.
+- **Names cut back.** `I18n.LeftOf` for unwielding, thawing and taking a label off; a stabilized anomaly and the freezer's names have keys.
+
+Still open:
+- The new words and fragments have no Russian, and 62 sentences leave a detail out that now arrives as a text of its own. Until they are drafted such a
+  value shows in English.
+- `attack_text ??= "the attack"`, a default that no caller was seen to reach, has no key. Wand, shower and energy gun modes, a magic school, an organ slot
+  and a drone's Roman number are English.
+- A plural made of a word and "s" ("rounds", "credits") is one text in English; a Russian sentence chooses the form by the number.
+- Lists joined with `english_list` keep an English "and" or "or" where the call gives its own.
+- Names: a door assembly's, a signaller's with an igniter, a fantasy weapon's, a slime extract's, a curse's suffix.
+- Messages that are given to a player as `Dm.text`, with no key at all: done in the next part.
+
+**Done (2026-12-23): the run after the made names, and the drafts of the labels and the composed words.** Seen in the game
+(Russian clients, the showroom map): name tags with a made name ("Обезьяна (652)", "Дрон (128)", "Киборг по умолчанию-776"),
+the progress bar's label ("Действие") and the name of the thing it hangs on, no stray capital in "с помощью механического
+ящика для инструментов", a welded locker's examine ("Он заварен."), the security level's announcement. What it showed, and
+what was done about it:
+- A monkey's name ("monkey (517)") was English inside sentences and Russian on its tag: the name its language gives had
+  no key, and a tag finds a name in parts where a sentence does not. The name has a key now, with Russian case forms, and
+  the numbered name of other living mobs takes the case and the gender of the name it was made from.
+- A wallet showing a card read as a sentence with a capital ("Кошелёк показывает ..."): it is "кошелёк с ID-картой ..." now.
+- A wound's text was English ("Ваша грудь sprays chips of bone ..."): the part above.
+- The lookup that windows use took a thing's name apart too, so an item a player had named "... (Assistant)" was shown half
+  translated. A thing's name with no record is found whole, or inside marks and numbers, as before the windows' change.
+- Left: the held-item bar shows no name when a thing has four action labels (a holochip, a survival box) and cuts a long
+  one; the names inside a storage's grid are shown on hover only and were not seen; the chat box's prompt is cut after
+  "Пишите здесь; Enter — отправить," (the English one is as long: to compare in the next run).
+
+The 958 labels of the windows' data and the 426 words, phrases and sentences of the part above have Russian drafts (20 labels
+that are a brand's or a program's name stay as they are). State: 14,030 human, 68,276 machine drafts, 1,184 missing of 83,490
+keys. Job titles among the labels read as the job word file has them.
+
+**Done (2026-12-23): messages that had no key at all.** The tool's new command `unkeyed` reads the code's syntax tree and lists what a call shows to a player
+with no key; without the admin and debug code it was 1,887 texts, three times the earlier rough count: 700 in `to_chat`, 440 in `visible_message`, 250 in
+`say`, 380 in the questions and titles of windows. What was done:
+- **1,944 calls name a key now, 1,802 new keys.** Nearly all were rewritten by `unkeyed --wrap` and `assign-keys`. `I18n.T` of a literal template gives letter for
+  letter what `Dm.text` gives (both end in the same renderer); a bare literal differs only when it holds `[` or `\`, and those two were written by hand.
+- **A message put together in a variable** (`msg += ", but misses"`) is one sentence that takes what was there before: `msg = I18n.T("[], but misses", msg)`.
+  A translation may reorder it.
+- **An objective** is `I18n.Kept`, since it is read long after it is set; 25 that had a key already lost their record too.
+- **A single word inside a message** ("open", "unwelds") stays a value that the translation chooses by; a phrase there has a key of its own.
+- **What animals, restaurant robots and traders say and do** is data: `misc/speech` (587). `game_words` and `manual_emote` find a line there by its English
+  when no player is in the mob. Their say verbs (`speak_emote`, 58) are in `misc/says`, what a dying mob does (56) in `misc/emote_messages`.
+- **Messages of the types' data that are sent whole**: `misc/messages` (1,277): moods, quirks, mutations, brain traumas, what a reaction looks like. The client
+  finds them by their English, so the code did not change.
+- **The choices of a question** stay literals in the code, which compares the answer with them; they and the ports of circuit components are in `misc/labels` (252).
+
+Still open:
+- The new keys have no Russian (`build/locale/unkeyed-to-draft.txt`).
+- `unkeyed` still lists 211 lines: 209 are made of values alone (a link and a message, a name and what it said), most of which need no key.
+- About 6,600 texts of the types' data have no entry: descriptions of reagents and others (1,750), tastes (400), names of crates and sheets, papers of ruins,
+  medical records. Those that windows show whole need only an entry (`words`).
+- Lines from the `strings/` files (brain damage, a heretic's whispers, a cow's wisdom), the ion laws, stated laws (they begin with the radio's prefix), text held in a
+  variable of a type and put into a sentence as a value (what a cow does when tamed), and what a text macro or `replacetext` changes before it is shown.
+- `unkeyed` follows a text through the variables of one method only, not through a parameter or a field.
+
+**Done (2026-12-24): what a Russian run showed after the windows, the composed values and the messages that had no key.** Seen
+in the game (Russian clients, the showroom map): a vending machine's window with Russian products, shelves and tabs, long
+names cut with a tooltip, and its search finding by a Russian word ("Чип"); the crew monitor's "Zelda Lewis (Ассистент)"; the
+autolathe's and the cargo console's lists; a wound's lines whole ("Грудь ... разбрызгивает осколки кости и покрывается жутким
+синяком!"); a monkey by its Russian name and case ("Вы атакуете обезьяну (600)", "от укуса обезьяны (810)"); what a corgi and a
+cat say and do, above their heads too ("Корги радостно гавкает!", "Вы гладите корги."); a question window with its title and
+buttons. Corrected after it:
+- **A word that is a verb and a noun.** "Вы порез ... в грудь с помощью клеймора!": "cut" is an attack verb and, since the
+  wounds' names, a noun, and the lookup took whichever came first. A sentence that asks for a word (`WORD`) gets the verb, one
+  that asks for a form or a gender (`CASE`, `GENDER`) the noun. Five English words are both ("burns", "cut", "cuts", "pump",
+  "puncture").
+- **A name passed on as what an attack is called** ("блокирует обезьяна (344)"): a text that is only its one value, with or
+  without an English article, is that value with its forms.
+- **A small letter at the start**: 502 Russian sentences began with a value as it is; they capitalise it now, as the others do.
+- Left: a parrot's own words ("Hello!", "Cracker?") are English; "1 000 credits" in the cargo console and a window's title in
+  small letters ("консоль снабжения"); the autolathe's content is wider than its window; the status panel's rows ("Round ID",
+  "Server Time", "Time Dilation"), "It is made out of glass", "Please Confirm", "Third person free look" have no Russian or no
+  key; the area names of the showroom map are the map's own text; the HUD's buttons (PULL, REST, RESIST) are pictures. The
+  chat box's prompt is cut in English too, so that is the box and no matter of the language.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

@@ -7,6 +7,6 @@ the-patient-must-not-have-been-autopsied = пациент ранее не дол
 # BandaStation: code/modules/surgery/operations/operation_autopsy.dm
 you-begin-performing-an-autopsy-on = Вы начинаете проводить вскрытие у { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_autopsy.dm
-uses-to-perform-an-autopsy-on = { $a1 } использует { CASE($a2, "acc") } для проведения вскрытия у { CASE($a3, "gen") }.
+uses-to-perform-an-autopsy-on = { CAPITALIZE($a1) } использует { CASE($a2, "acc") } для проведения вскрытия у { CASE($a3, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_autopsy.dm
-uses-on-s-chest = { $a1 } использует { CASE($a2, "acc") } на груди у { CASE($a3, "gen") }.
+uses-on-s-chest = { CAPITALIZE($a1) } использует { CASE($a2, "acc") } на груди у { CASE($a3, "gen") }.

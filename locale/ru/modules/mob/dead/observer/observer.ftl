@@ -32,3 +32,5 @@ points-to = <b>{ $a1 }</b> указывает на { CASE($a2, "acc") }.
 it-seems-extremely-obvious = Это кажется очевидным.
 # BandaStation: code/game/objects/items/cards_ids.dm
 you-examine-closer-and-note-the-followin = <i>Вы рассматриваете { CASE($a1, "acc") } ближе, и подмечаете...</i>
+# machine draft
+click-to-re-enter = <a href=byond://?src={ $a1 };reenter=1>(Нажмите, чтобы вернуться в тело)</a>

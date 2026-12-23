@@ -53,7 +53,7 @@ public partial class datum_action_innate_cult_create_rune : datum_action_innate_
         string chosen_keyword = null;
         if (Dm.truthy(Dm.initial(rune_type, (obj_effect_rune p) => p.req_keyword)))
         {
-            chosen_keyword = await tgui_input_text(owner, "Enter a keyword for the new rune.", "Words of Power", max_length: MAX_NAME_LEN) as string;
+            chosen_keyword = await tgui_input_text(owner, I18n.T(Tx.enter_a_keyword_for_the_new_rune), I18n.T(Tx.words_of_power), max_length: MAX_NAME_LEN) as string;
             if (string.IsNullOrEmpty(chosen_keyword) || !turf_check(T))
                 return null;
         }

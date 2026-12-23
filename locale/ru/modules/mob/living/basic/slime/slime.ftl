@@ -180,3 +180,24 @@ slime = { $a1 ->
     .gender = male
 # machine draft
 not-tasty = невкусно!
+# machine draft
+shocks = { CAPITALIZE(CASE($a1, "nom")) } бьёт током { CASE($a2, "acc") }!
+# machine draft
+shocks-you = { CAPITALIZE(CASE($a1, "nom")) } бьёт вас током!
+# machine draft
+fails-to-hurt = { CAPITALIZE(CASE($a1, "nom")) } не может навредить { CASE($a2, "dat") }!
+# machine draft
+failed-to-hurt-you = { CAPITALIZE(CASE($a1, "nom")) } не смо{ GENDER($a1) ->
+        [female] гла
+        [neuter] гло
+        [plural] гли
+       *[other] г
+    } вам навредить!
+# machine draft
+pulls-off = { CAPITALIZE(CASE($a1, "nom")) } отрывает { CASE($a2, "acc") }!
+# machine draft
+you-pull-off = Вы отрываете { CASE($a1, "acc") }!
+# machine draft
+shudders-its-mutated-core-consuming-the = { CAPITALIZE(CASE($a1, "nom")) } содрогается: мутировавшее ядро пожирает остальное тело!
+# machine draft
+the-mutated-core-shudders-and-collapses = Мутировавшее ядро содрогается и растекается лужей, не в силах сохранить форму.

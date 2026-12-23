@@ -135,7 +135,7 @@ public partial class obj_item_arrival_announcer : obj_item
             return dot;
         }
         object job = manifest_data.rank;
-        if (!Dm.eq(await tgui_alert(user, Dm.text("Announce arrival of [] as []?", name, job), "Are you ready?", Dm.list("Yes", "No"), timeout: 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.announce_arrival_of_as, name, job), I18n.T(Tx.are_you_ready), Dm.list("Yes", "No"), timeout: 30 * SECONDS), "Yes"))
             return dot;
         if (QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, interaction_flags_click)))
             return dot;

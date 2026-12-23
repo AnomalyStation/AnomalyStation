@@ -4,3 +4,4 @@ you-feel-dizzy = You feel dizzy.
 dry-heaves = dry heaves!
 coughs = coughs!
 splutters = splutters!
+text = { $a1 } { $a2 }

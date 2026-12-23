@@ -222,7 +222,7 @@ public partial class datum_element_slapcrafting : datum_element
             if (istype(valid_type, typeof(datum_reagent)))
             {
                 object reagent_amount = cur_recipe.reqs[valid_type];
-                string_ingredient_list += Dm.text("[] unit[] of []\n", reagent_amount, Dm.gt(reagent_amount, 1) ? "s" : "", Dm.get_var(valid_type, "name"));
+                string_ingredient_list = I18n.T(Tx.unit_of, string_ingredient_list, reagent_amount, Dm.gt(reagent_amount, 1) ? "s" : "", Dm.get_var(valid_type, "name"));
             }
 
             Type ingredient = valid_type as Type;

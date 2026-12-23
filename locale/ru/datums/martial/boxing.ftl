@@ -81,3 +81,17 @@ text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!
 no-grabbing-while-boxing = захваты в боксе запрещены!
 # machine draft
 unsportsmanlike-behaviour = неспортивное поведение!
+# machine draft
+s-punch = удар { CASE($a1, "gen") }
+    .gen = удара { CASE($a1, "gen") }
+    .dat = удару { CASE($a1, "gen") }
+    .acc = удар { CASE($a1, "gen") }
+    .ins = ударом { CASE($a1, "gen") }
+    .pre = ударе { CASE($a1, "gen") }
+    .gender = male
+# machine draft
+straight-punch = Прямой удар
+# machine draft
+left-right-hook = Левый/правый хук
+# machine draft
+sucker-punch = Удар исподтишка

@@ -235,7 +235,7 @@ public partial class datum_antagonist_malf_ai : datum_antagonist
             {
                 if (!Dm.truthy(objective.check_completion()))
                     malf_ai_won = false;
-                objectives_text += Dm.text("<br><B>Objective #[]</B>: [] []", count, objective.explanation_text, objective.get_roundend_success_suffix());
+                objectives_text = I18n.T(Tx.objective, objectives_text, count, objective.explanation_text, objective.get_roundend_success_suffix());
                 count++;
             }
         }

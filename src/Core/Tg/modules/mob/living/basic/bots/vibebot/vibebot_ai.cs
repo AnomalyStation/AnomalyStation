@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_vibebot_vibebot_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_bt_node_ai_behavior_vibebot_party : datum_bt_node_ai_
         if (ability != null)
             Waiting.Detach(ability.Trigger(null, null, living_target));
         mob_living living_pawn = controller.pawn as mob_living;
-        living_pawn.manual_emote(Dm.text("celebrates with []!", living_target));
+        living_pawn.manual_emote(I18n.T(Tx.celebrates_with, living_target));
         Waiting.Detach(living_pawn.emote("flip"));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }

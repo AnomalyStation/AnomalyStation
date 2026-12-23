@@ -514,11 +514,11 @@ public partial class datum_material_container : datum
                                 if (count > 1)
                                     to_chat(user, span_notice(I18n.T(Tx.worth_sheet_were_added_to, count, item.name, plural_s(item.name), amount, amount == 1 ? "" : "s", parent)));
                                 else
-                                    to_chat(user, span_notice(I18n.T(Tx.worth_sheet_added_to, Dm.text("\\The []", item), amount, amount == 1 ? "" : "s", item.p_were(), parent)));
+                                    to_chat(user, span_notice(I18n.T(Tx.worth_sheet_added_to, I18n.T(Tx.text, item), amount, amount == 1 ? "" : "s", item.p_were(), parent)));
                             }
                             break;
                         case MATERIAL_INSERT_ITEM_NO_SPACE: //no space
-                            to_chat(user, span_warning(I18n.T(Tx.has_no_space_to_accept, parent, Dm.text("\\the []", item))));
+                            to_chat(user, span_warning(I18n.T(Tx.has_no_space_to_accept, parent, I18n.T(Tx.text_2, item))));
                             break;
                         case MATERIAL_INSERT_ITEM_NO_MATS: //no materials inside these items
                             if (isstack(item))
@@ -527,7 +527,7 @@ public partial class datum_material_container : datum
                                 to_chat(user, span_warning(I18n.T(Tx.the_has_no_materials_that_can_be, stack.singular_name, parent)));
                             }
                             else
-                                to_chat(user, span_warning(I18n.T(Tx.no_materials_that_can_be_accepted_by, Dm.text("\\The []", item), count > 1 ? Dm.text("[] have", plural_s(item.name)) : Dm.text(" []", item.p_have()), parent)));
+                                to_chat(user, span_warning(I18n.T(Tx.no_materials_that_can_be_accepted_by, I18n.T(Tx.text, item), count > 1 ? Dm.text("[] have", plural_s(item.name)) : Dm.text(" []", item.p_have()), parent)));
                             break;
                         case MATERIAL_INSERT_ITEM_FAILURE: //could be because the material type was not accepted or other stuff
                             if (isstack(item))
@@ -536,7 +536,7 @@ public partial class datum_material_container : datum
                                 to_chat(user, span_warning(I18n.T(Tx.the_was_rejected_by, stack.singular_name, parent)));
                             }
                             else
-                                to_chat(user, span_warning(I18n.T(Tx.rejected_by, Dm.text("\\The []", item), count > 1 ? Dm.text("[] were", plural_s(item.name)) : Dm.text(" []", item.p_were()), parent)));
+                                to_chat(user, span_warning(I18n.T(Tx.rejected_by, I18n.T(Tx.text, item), count > 1 ? Dm.text("[] were", plural_s(item.name)) : Dm.text(" []", item.p_were()), parent)));
                             break;
                     }
                 }

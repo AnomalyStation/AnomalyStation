@@ -14,3 +14,4 @@ you-drop = You drop \the { $a1 }!
 you-lose-your-balance = You lose your balance!
 you-panic-and-focus-everything-into-roll = You panic, and focus everything into rolling the fire out!
 you-panic-and-immediately-drop-to-the = You panic and immediately drop to the ground, trying to roll the fire out!
+aaaah = AAAAH!!

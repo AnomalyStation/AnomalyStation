@@ -10,3 +10,5 @@ your-skin-melts-off = Ваша кожа плавится!
 starts-cooking-in-your-hands-it-may = начинает готовиться в ваших руках, скоро может взорваться!
 # BandaStation: code/game/objects/items/granters/martial_arts/cqc.dm
 explodes = { CAPITALIZE(CASE($a1, "nom")) } взрывается!
+# machine draft
+aaaaaaaaaaaahhhhhhhhhh = ААААААААААААХХХХХХХХХХ!!!!!!!!!!!!!!

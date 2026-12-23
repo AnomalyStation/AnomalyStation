@@ -32,7 +32,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mo
             notify_ghosts(
                 I18n.T(Tx.a_golem_shell_has_been_completed_in, init_area.name),
                 source: this,
-                header: "Golem Shell",
+                header: I18n.T(Tx.golem_shell),
                 click_interact: TRUE,
                 ignore_key: POLL_IGNORE_GOLEM,
                 notify_flags: NOTIFY_CATEGORY_NOFLASH);

@@ -13,8 +13,8 @@ whirrs-as-it-pumps = { CAPITALIZE(CASE($a1, "acc")) } гудит, пока ра�
 # BandaStation: code/modules/surgery/operations/operation_filter.dm
 you-screw-up-bruising-s-chest = Вы ошибаетесь, оставляя синяк на груди у { CASE($a1, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_filter.dm
-screws-up-bruising-s-chest = { $a1 } ошибается, оставляя синяк на груди у { CASE($a2, "gen") }!
+screws-up-bruising-s-chest = { CAPITALIZE($a1) } ошибается, оставляя синяк на груди у { CASE($a2, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
-screws-up = { $a1 } совершает ошибку!
+screws-up = { CAPITALIZE($a1) } совершает ошибку!
 # BandaStation: code/modules/surgery/operations/operation_filter.dm
 pings-as-it-reports-no-chemicals-detecte = { CAPITALIZE(CASE($a1, "acc")) } сигнализирует о том, что в крови у { CASE($a2, "gen") } не обнаружено химических веществ.

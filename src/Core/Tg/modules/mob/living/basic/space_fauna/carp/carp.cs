@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_carp_carp;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class mob_living_basic_carp : mob_living_basic
         if (!Dm.truthy(feedback))
             return;
         spin(spintime: 10f, speed: 1f);
-        visible_message(Dm.text("[] spins in a circle as it seems to bond with [].", this, tamer));
+        visible_message(I18n.T(Tx.spins_in_a_circle_as_it_seems, this, tamer));
     }
 
     /// Teleport when you right click away from you

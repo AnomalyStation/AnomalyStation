@@ -75,7 +75,7 @@ public static class ProgressBars
             if (!world.TryGetAppearance(image.Appearance, out AppearanceEntry entry))
                 continue;
             if (TryFraction(world.ResolveString(entry.IconState), out double fraction))
-                bars.Add(new ProgressBarInfo(image.Id, image.AttachedTo, fraction, image.Holder, image.HolderName));
+                bars.Add(new ProgressBarInfo(image.Id, image.AttachedTo, fraction, image.Holder, Loc.NameOf(world, image.Holder, image.HolderName)));
         }
         return bars;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_verbs;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     // tg: code/modules/mob/living/basic/guardian/guardian_verbs.dm:33
     public virtual async DmTask toggle_modes()
     {
-        to_chat(this, span_bolddanger("You don't have another mode!"));
+        to_chat(this, span_bolddanger(I18n.T(Tx.you_dont_have_another_mode)));
         await DmTask.CompletedTask;
     }
 
@@ -78,12 +79,12 @@ public partial class mob_living_basic_guardian : mob_living_basic
     {
         if (!Dm.truthy(light_on))
         {
-            to_chat(this, span_notice("You activate your light."));
+            to_chat(this, span_notice(I18n.T(Tx.you_activate_your_light)));
             Waiting.NoSleep(set_light_on(TRUE));
         }
         else
         {
-            to_chat(this, span_notice("You deactivate your light."));
+            to_chat(this, span_notice(I18n.T(Tx.you_deactivate_your_light)));
             Waiting.NoSleep(set_light_on(FALSE));
         }
     }
@@ -95,7 +96,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
         if (summoner == null)
             return;
         object sender_key = key;
-        object input = await tgui_input_text(this, "Enter a message to tell your summoner", "Guardian", max_length: MAX_MESSAGE_LEN);
+        object input = await tgui_input_text(this, I18n.T(Tx.enter_a_message_to_tell_your_summoner), I18n.T(Tx.guardian), max_length: MAX_MESSAGE_LEN);
         if (!Dm.eq(sender_key, key) || !Dm.truthy(input)) //guardian got reset, or did not enter anything
             return;
 
@@ -125,7 +126,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_comms : datum_a
     public override async DmTask<object> Activate(atom target = null)
     {
         StartCooldown(360 * SECONDS);
-        object input = await tgui_input_text(owner, "Enter a message to tell your guardian", "Message", max_length: MAX_MESSAGE_LEN);
+        object input = await tgui_input_text(owner, I18n.T(Tx.enter_a_message_to_tell_your_guardian), I18n.T(Tx.message), max_length: MAX_MESSAGE_LEN);
         StartCooldown();
         if (!Dm.truthy(input))
             return FALSE;
@@ -185,29 +186,29 @@ public partial class datum_action_cooldown_mob_cooldown_replace_guardian : datum
 
         if (!Dm.truthy(length(guardians)))
         {
-            to_chat(owner, span_holoparasite(Dm.text("You cannot reset [] yet.", length(guardians) > 1 ? "any of your guardians" : "your guardian")));
+            to_chat(owner, span_holoparasite(I18n.T(Tx.you_cannot_reset_yet, length(guardians) > 1 ? I18n.T(Tx.any_of_your_guardians) : I18n.T(Tx.your_guardian))));
             StartCooldown();
             return FALSE;
         }
 
-        mob_living_basic_guardian chosen_guardian = await tgui_input_list(owner, "Pick the guardian you wish to reset", "Guardian Reset", sort_names(guardians) as DmList) as mob_living_basic_guardian;
+        mob_living_basic_guardian chosen_guardian = await tgui_input_list(owner, I18n.T(Tx.pick_the_guardian_you_wish_to_reset), I18n.T(Tx.guardian_reset), sort_names(guardians) as DmList) as mob_living_basic_guardian;
         if (chosen_guardian == null)
         {
-            to_chat(owner, span_holoparasite(Dm.text("You decide not to reset [].", length(guardians) > 1 ? "any of your guardians" : "your guardian")));
+            to_chat(owner, span_holoparasite(I18n.T(Tx.you_decide_not_to_reset, length(guardians) > 1 ? I18n.T(Tx.any_of_your_guardians) : I18n.T(Tx.your_guardian))));
             StartCooldown();
             return FALSE;
         }
 
-        to_chat(owner, span_holoparasite(Dm.text("You attempt to reset <font color=\"[]\">[]</font>'s personality...", chosen_guardian.guardian_colour, span_bold(Dm.str(chosen_guardian.real_name)))));
-        mob chosen_one = await SSpolling.poll_ghost_candidates(Dm.text("Do you want to play as [] []?", span_danger(Dm.text("[]'s", owner.real_name)), span_notice(chosen_guardian.theme.name)), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, alert_pic: chosen_guardian, jump_target: owner, role_name_text: chosen_guardian.theme.name, amount_to_pick: 1) as mob;
+        to_chat(owner, span_holoparasite(I18n.T(Tx.you_attempt_to_reset_s_personality, chosen_guardian.guardian_colour, span_bold(Dm.str(chosen_guardian.real_name)))));
+        mob chosen_one = await SSpolling.poll_ghost_candidates(I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.text("[]'s", owner.real_name)), span_notice(chosen_guardian.theme.name)), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, alert_pic: chosen_guardian, jump_target: owner, role_name_text: chosen_guardian.theme.name, amount_to_pick: 1) as mob;
         if (chosen_one == null)
         {
-            to_chat(owner, span_holoparasite(Dm.text("Your attempt to reset the personality of <font color=\"[]\">[]</font> appears to have failed... Looks like you're stuck with it for now.", chosen_guardian.guardian_colour, span_bold(Dm.str(chosen_guardian.real_name)))));
+            to_chat(owner, span_holoparasite(I18n.T(Tx.your_attempt_to_reset_the_personality_of, chosen_guardian.guardian_colour, span_bold(Dm.str(chosen_guardian.real_name)))));
             StartCooldown();
             return FALSE;
         }
-        to_chat(chosen_guardian, span_holoparasite("Your user reset you, and your body was taken over by a ghost. Looks like they weren't happy with your performance."));
-        to_chat(owner, span_boldholoparasite(Dm.text("The personality of <font color=\"[]\">[]</font> has been successfully reset.", chosen_guardian.guardian_colour, chosen_guardian.theme.name)));
+        to_chat(chosen_guardian, span_holoparasite(I18n.T(Tx.your_user_reset_you_and_your_body)));
+        to_chat(owner, span_boldholoparasite(I18n.T(Tx.the_personality_of_has_been_successfully, chosen_guardian.guardian_colour, chosen_guardian.theme.name)));
         message_admins(Dm.text("[] has taken control of ([])", key_name_admin(chosen_one), ADMIN_LOOKUPFLW(chosen_guardian)));
         chosen_guardian.ghostize(FALSE);
         chosen_guardian.PossessByPlayer(chosen_one.key);

@@ -34,3 +34,5 @@ you-successfully-change = Вы успешно меняете { CASE($a2, "acc") 
         [your] вас
        *[other] { $a1 }
     }.
+# machine draft
+s = { CASE($a1, "gen") }

@@ -15,3 +15,4 @@ that-verb-is-currently-globally-disabled = That verb is currently globally disab
 points-to = <b>{ $a1 }</b> points to { $a2 }.
 it-seems-extremely-obvious = It seems extremely obvious.
 you-examine-closer-and-note-the-followin = <i>You examine { $a1 } closer, and note the following...</i>
+click-to-re-enter = <a href=byond://?src={ $a1 };reenter=1>(Click to re-enter)</a>

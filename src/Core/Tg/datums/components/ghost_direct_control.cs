@@ -142,17 +142,17 @@ public partial class datum_component_ghost_direct_control : datum_component
             return null;
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SPAWNER)))
         {
-            to_chat(hopeful_ghost, span_warning("Ghost roles have been temporarily disabled!"));
+            to_chat(hopeful_ghost, span_warning(I18n.T(Tx.ghost_roles_have_been_temporarily_disabl)));
             return null;
         }
         if (Dm.truthy(awaiting_ghosts))
         {
-            to_chat(hopeful_ghost, span_warning("Ghost candidate selection currently in progress!"));
+            to_chat(hopeful_ghost, span_warning(I18n.T(Tx.ghost_candidate_selection_currently_in_p)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            to_chat(hopeful_ghost, span_warning("You cannot assume control of this until after the round has started!"));
+            to_chat(hopeful_ghost, span_warning(I18n.T(Tx.you_cannot_assume_control_of_this_until)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         Waiting.Detach(attempt_possession(our_mob, hopeful_ghost));
@@ -163,7 +163,7 @@ public partial class datum_component_ghost_direct_control : datum_component
     // tg: code/datums/components/ghost_direct_control.dm:119
     public virtual async DmTask attempt_possession(mob our_mob = null, mob_dead_observer hopeful_ghost = null)
     {
-        object ghost_asked = await tgui_alert(usr ?? hopeful_ghost, Dm.text("Become []?", our_mob), "Are you sure?", Dm.list("Yes", "No"));
+        object ghost_asked = await tgui_alert(usr ?? hopeful_ghost, I18n.T(Tx.become, our_mob), I18n.T(Tx.are_you_sure), Dm.list("Yes", "No"));
         if (!Dm.eq(ghost_asked, "Yes") || QDELETED(our_mob))
             return;
         await assume_direct_control(hopeful_ghost);
@@ -175,7 +175,7 @@ public partial class datum_component_ghost_direct_control : datum_component
     {
         if (QDELETED(this))
         {
-            to_chat(harbinger, span_warning("Offer to possess creature has expired!"));
+            to_chat(harbinger, span_warning(I18n.T(Tx.offer_to_possess_creature_has_expired)));
             return;
         }
         if (Dm.truthy(is_banned_from(harbinger.ckey, Dm.list(ban_type))))
@@ -185,18 +185,18 @@ public partial class datum_component_ghost_direct_control : datum_component
         }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SPAWNER)))
         {
-            to_chat(harbinger, span_warning("Ghost roles have been temporarily disabled!"));
+            to_chat(harbinger, span_warning(I18n.T(Tx.ghost_roles_have_been_temporarily_disabl)));
             return;
         }
         mob_living new_body = (mob_living)parent;
         if (new_body.stat == DEAD)
         {
-            to_chat(harbinger, span_warning("This body has passed away, it is of no use!"));
+            to_chat(harbinger, span_warning(I18n.T(Tx.this_body_has_passed_away_it_is)));
             return;
         }
         if (new_body.key != null)
         {
-            to_chat(harbinger, span_warning(Dm.text("[] has already become sapient!", parent)));
+            to_chat(harbinger, span_warning(I18n.T(Tx.has_already_become_sapient, parent)));
             qdel(this);
             return;
         }

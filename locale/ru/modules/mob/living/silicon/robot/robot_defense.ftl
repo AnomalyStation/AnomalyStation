@@ -160,3 +160,11 @@ absorbed = поглощено!
 seems-to-be-controlled-remotely-emagging = Похоже, { CASE($a1, "nom") } управляется удалённо! Взлом интерфейса емагом может сработать не так, как ожидалось.
 # machine draft
 is-remotely-controlled-your-emag-attempt = { CAPITALIZE(CASE($a1, "nom")) } управляется удалённо! Ваша попытка взлома емагом вместо этого вызвала сброс системы!
+# machine draft
+text = { $a1 }
+    .gen = { CASE($a1, "gen") }
+    .dat = { CASE($a1, "dat") }
+    .acc = { CASE($a1, "acc") }
+    .ins = { CASE($a1, "ins") }
+    .pre = { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

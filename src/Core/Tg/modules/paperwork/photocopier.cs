@@ -482,12 +482,12 @@ public partial class obj_machinery_photocopier : obj_machinery
         else if (toner_cartridge.charges < toner_per_copy * amount)
         {
             amount = FLOOR(toner_cartridge.charges / toner_per_copy, 1);
-            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_2, this, amount >= 1 ? "full " : ""));
+            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_2, this, amount >= 1 ? I18n.T(Tx.full) : ""));
         }
         if (Dm.num(get_paper_count(created_paper)) < Dm.num(paper_use) * amount)
         {
             amount = FLOOR(Dm.num(get_paper_count(created_paper)) / Dm.num(paper_use), 1);
-            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_3, this, amount >= 1 ? "full " : ""));
+            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_3, this, amount >= 1 ? I18n.T(Tx.full) : ""));
         }
 
         copies_left = amount;

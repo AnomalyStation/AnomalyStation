@@ -50,7 +50,7 @@ public partial class mob_living_basic_bot_secbot_ed209 : mob_living_basic_bot_se
         if (!Dm.truthy(sheriffized) || !(shoot_cry <= world.time)) // COOLDOWN_FINISHED, inline
             return;
         shoot_cry = world.time + 30 * SECONDS; // COOLDOWN_START, inline
-        Waiting.Detach(say("YIPPIE-KI-YAY!"));
+        Waiting.Detach(say(I18n.T(Tx.yippie_ki_yay)));
     }
 
     // tg: code/modules/mob/living/basic/bots/ed209/ed209.dm:72
@@ -88,7 +88,7 @@ public partial class mob_living_basic_bot_secbot_ed209 : mob_living_basic_bot_se
         icon_state = Dm.text("ed209[]", Dm.bitand(bot_mode_flags, BOT_MODE_ON));
         await set_weapon();
         balloon_alert(user, I18n.T(Tx.safeties_disabled));
-        audible_message(span_bolddanger(Dm.text("[] buzzes menacingly!", this)));
+        audible_message(span_bolddanger(I18n.T(Tx.buzzes_menacingly, this)));
         return TRUE;
     }
 

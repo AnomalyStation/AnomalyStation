@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_laws_state_laws_ui;
 
 namespace Anomaly.Core.Tg;
 
@@ -154,7 +155,7 @@ public partial class datum_state_laws_ui : datum
         DmList to_state_cached = to_state.Copy();
 
         //"radiomod" is inserted before a hardcoded message to change if and how it is handled by an internal radio.
-        await owner.say(Dm.text("[] Current Active Laws:", owner.radiomod), forced: forced_log_message);
+        await owner.say(I18n.T(Tx.current_active_laws, owner.radiomod), forced: forced_log_message);
         await sleep(1 * SECONDS);
 
         if (Dm.truthy(lawcache_zeroth) && (Dm.truthy(force_all_laws) || Dm.@in(lawcache_zeroth, to_state_cached)))

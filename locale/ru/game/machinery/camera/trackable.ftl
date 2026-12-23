@@ -6,3 +6,7 @@ unable-to-reacquire-cancelling-track = Не удаётся вновь захва
 target-is-not-on-or-near-any = Цель не находится рядом с активными камерами. Слежение не удалось.
 # machine draft
 now-tracking-on-camera = Теперь отслеживается { CASE($a1, "acc") } на камере.
+# machine draft
+tracking = Слежение
+# machine draft
+select-a-target = Выберите цель

@@ -25,3 +25,4 @@ crubile-fed = crubile fed ({ $a1 } / { $a2 })
 you-down-some-of-the-liquid-from = You down some of the liquid from { $a1 }. The taste causes you to retch, and the glass vanishes.
 you-drink-the-viscous-liquid-from-causin = You drink the viscous liquid from { $a1 }, causing the glass to dematerialize.
 on-cooldown = on cooldown!
+the = {"\u0009"}The { $a1 } - { $a2 }

@@ -124,6 +124,6 @@ public partial class datum_objective_protect_valentine : datum_objective_protect
     // tg: code/modules/antagonists/valentines/valentine.dm:88
     public override void update_explanation_text()
     {
-        explanation_text = I18n.T(Tx.protect_your_date, target.name);
+        explanation_text = I18n.Kept(Tx.protect_your_date, target.name);
     }
 }

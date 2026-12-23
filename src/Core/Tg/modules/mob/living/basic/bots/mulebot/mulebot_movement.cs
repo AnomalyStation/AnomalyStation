@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot_movement;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,11 +25,11 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         if (Dm.truthy((wires as datum_wires).is_cut(WIRE_AVOIDANCE))) // usually just bumps, but if the avoidance wire is cut, knocks them over.
         {
             if (iscyborg(bumped_living))
-                visible_message(span_danger(Dm.text("[] bumps into []!", this, bumped_living)));
+                visible_message(span_danger(I18n.T(Tx.bumps_into, this, bumped_living)));
             else if (Dm.truthy(await bumped_living.Knockdown(8 * SECONDS)))
             {
                 log_combat(this, bumped_living, "knocked down");
-                visible_message(span_danger(Dm.text("[] knocks over []!", this, bumped_living)));
+                visible_message(span_danger(I18n.T(Tx.knocks_over, this, bumped_living)));
             }
         }
         return await base.MobBump(bumped_mob);
@@ -76,15 +77,15 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)) && !Dm.truthy((wires as datum_wires).is_cut(WIRE_AVOIDANCE)))
         {
             if (!Dm.truthy(has_status_effect(typeof(datum_status_effect_careful_driving))))
-                crushed.visible_message(span_notice(Dm.text("[] slows down to avoid crushing [].", this, crushed)));
+                crushed.visible_message(span_notice(I18n.T(Tx.slows_down_to_avoid_crushing, this, crushed)));
             await apply_status_effect(typeof(datum_status_effect_careful_driving));
             return; // Player mules must be emagged before they can trample
         }
 
         log_combat(this, crushed, "run over", addition: Dm.text("(DAMTYPE: [])", uppertext(BRUTE)));
         crushed.visible_message(
-            span_danger(Dm.text("[] drives over []!", this, crushed)),
-            span_userdanger(Dm.text("[] drives over you!", this)));
+            span_danger(I18n.T(Tx.drives_over, this, crushed)),
+            span_userdanger(I18n.T(Tx.drives_over_you, this)));
 
         playsound(this, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
 

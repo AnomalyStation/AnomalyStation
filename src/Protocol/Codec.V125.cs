@@ -1,6 +1,6 @@
 namespace Anomaly.Protocol;
 
-// Version 125: KeyedText (MessagesV125.cs).
+// Version 125: KeyedText and EntityNames (MessagesV125.cs).
 public static partial class Codec
 {
     /// <summary>Encodes a <see cref="KeyedText"/> for the Control channel.</summary>
@@ -27,6 +27,54 @@ public static partial class Codec
     {
         KeyedText copy = message;
         return EncodeToArray(Limits.MaxOutboundMessageBytes, (Span<byte> buffer) => Encode(copy, buffer));
+    }
+
+    /// <summary>Encodes an <see cref="EntityNamesMessage"/> for the State channel.</summary>
+    public static byte[] Encode(EntityNamesMessage message) => EncodeToArray(TextRecords.MaxEntityNamesBytes, buffer =>
+    {
+        var w = new WireWriter(buffer);
+        w.WriteMessageId(MessageId.EntityNames);
+        w.WriteCount(message.Names.Length, TextRecords.MaxEntityNames);
+        foreach (EntityName name in message.Names)
+        {
+            if (name.Entity < 1)
+                throw Bad("a name of no entity");
+            w.WriteVarUInt((ulong)name.Entity);
+            w.WriteByte(name.Record == null ? (byte)0 : (byte)1);
+            if (name.Record != null)
+                WriteRecord(ref w, name.Record, 1);
+        }
+        return Finish(ref w, TextRecords.MaxEntityNamesBytes);
+    });
+
+    /// <summary>Decodes an <see cref="EntityNamesMessage"/>.</summary>
+    public static bool TryDecode(ReadOnlySpan<byte> message, out EntityNamesMessage value, out ProtocolError error)
+    {
+        value = null;
+        if (!Begin(message, MessageId.EntityNames, TextRecords.MaxEntityNamesBytes, out error))
+            return false;
+        try
+        {
+            var r = new WireReader(message);
+            r.ReadMessageId();
+            var names = new EntityName[r.ReadCount(TextRecords.MaxEntityNames, 2)];
+            for (int i = 0; i < names.Length; i++)
+            {
+                long entity = ReadNonNegativeLong(ref r, "a named entity");
+                byte made = r.ReadByte();
+                if (entity == 0 || made > 1)
+                    throw Bad("a name of no entity or with an unknown flag");
+                names[i] = new EntityName(entity, made == 1 ? ReadRecord(ref r, 1) : null);
+            }
+            r.ExpectEnd();
+            value = new EntityNamesMessage(names);
+            return true;
+        }
+        catch (ProtocolException e)
+        {
+            error = e.Error;
+            return false;
+        }
     }
 
     private static void WriteRecord(ref WireWriter w, TextRecord record, int depth)

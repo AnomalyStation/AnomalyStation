@@ -9,3 +9,7 @@ the-virus-has-enhanced-your-system-overc = The virus has enhanced your system, o
 you-upload-the-virus-to-successfully = You upload the virus to { $a1 } successfully.
 broken-ai-module = Broken AI Module
 a-law-upload-module-it-is-broken = A law upload module, it is broken and non-functional.
+enter-a-new-law-for-the-ai = Enter a new law for the AI
+freeform-law-entry = Freeform Law Entry
+your-law-contains-are-you-sure-you = Your law contains "{ $a1 }". "{ $a2 }", Are you sure you want to use it?
+soft-blocked-word = Soft Blocked Word

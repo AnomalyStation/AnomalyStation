@@ -465,7 +465,7 @@ public partial class obj_item_grenade_chem_grenade_adv_release : obj_item_grenad
         if (Dm.truthy(active))
             return ITEM_INTERACT_BLOCKING;
 
-        object newspread = await tgui_input_number(user, "Please enter a new spread amount", "Grenade Spread", 5, 100, 5);
+        object newspread = await tgui_input_number(user, I18n.T(Tx.please_enter_a_new_spread_amount), I18n.T(Tx.grenade_spread), 5, 100, 5);
         if (!Dm.truthy(newspread) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return ITEM_INTERACT_BLOCKING;
 

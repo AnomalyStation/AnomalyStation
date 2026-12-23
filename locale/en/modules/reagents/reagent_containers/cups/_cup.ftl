@@ -58,3 +58,5 @@ detach-assembly = Detach assembly
 toggle-lid = Toggle lid
 attach-assembly = Attach assembly
 attach-cell = Attach cell
+you-add-to = You add { $a1 } to { $a2 }.
+s-contents-spill-all-over-you = { $a1 }'s contents spill all over you!

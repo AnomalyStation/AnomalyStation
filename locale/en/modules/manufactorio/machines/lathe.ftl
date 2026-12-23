@@ -4,3 +4,4 @@ it-needs = It needs:
 sheets-of = { $a1 } sheets of { $a2 }
 materials-dumped = materials dumped
 dump-all-contained-materials = Dump all contained materials
+select-design = Select Design

@@ -119,6 +119,12 @@ topples-over = { CAPITALIZE(CASE($a1, "nom")) } опрокидывается о�
 leaps-out-of-s-way = { CAPITALIZE(CASE($a1, "nom")) } выпрыгивает с пути { CASE($a2, "gen") }!
 # machine draft
 text = { $a1 } ({ $a2 })
+    .gen = { CASE($a1, "gen") } ({ $a2 })
+    .dat = { CASE($a1, "dat") } ({ $a2 })
+    .acc = { CASE($a1, "acc") } ({ $a2 })
+    .ins = { CASE($a1, "ins") } ({ $a2 })
+    .pre = { CASE($a1, "pre") } ({ $a2 })
+    .gender = { GENDER($a1) }
 # BandaStation: code/modules/mob/living/living.dm
 is-thrown-violently-into-smashing-throug = { CAPITALIZE(CASE($a1, "nom")) } с силой отбрасывается в { CASE($a2, "acc") }, пробиваясь насквозь!
 # BandaStation: code/modules/mob/living/living.dm
@@ -203,3 +209,27 @@ unknown-humanoid = неизвестный гуманоид
 one-of-your-crew-was-captured-by = Один из членов вашего экипажа был захвачен враждебной организацией, и нам пришлось заплатить за него выкуп. Согласно регламенту мы изъяли часть средств станции, чтобы покрыть расходы.
 # machine draft
 nanotrasen-asset-protection = Служба защиты активов Nanotrasen
+# machine draft
+scoops-up = { CAPITALIZE(CASE($a1, "nom")) } подбирает { CASE($a2, "acc") }!
+# machine draft
+your-hands-are-full = Ваши руки заняты!
+# machine draft
+is-too-big-to-pick-up = { CAPITALIZE(CASE($a1, "nom")) } слишком велик{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] и
+       *[other] {""}
+    }, чтобы поднять!
+# machine draft
+is-buckled-to-something = { CAPITALIZE(CASE($a1, "nom")) } пристёгнут{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[other] {""}
+    } к чему-то!
+# machine draft
+starts-trying-to-scoop-up = { CAPITALIZE(CASE($a1, "nom")) } пытается подхватить { CASE($a2, "acc") } на руки!
+# machine draft
+you-start-trying-to-scoop-up = Вы пытаетесь подхватить { CASE($a1, "acc") } на руки...
+# machine draft
+starts-trying-to-scoop-you-up = { CAPITALIZE(CASE($a1, "nom")) } пытается подхватить вас на руки!

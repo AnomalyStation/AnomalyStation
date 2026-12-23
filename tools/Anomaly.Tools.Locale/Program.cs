@@ -18,9 +18,10 @@ namespace Anomaly.Tools.Locale;
 ///               --name NAME names the lists, default messages). --keys FILE lists the keys of that file instead, translated or not,
 ///               each with the translation it has now
 /// draft-apply   put the answered lists (--name) into locale/&lt;code&gt;, marked as machine drafts; --replace: also over a translation that is there
-/// words         add the attack verbs, body zones, job titles, say verbs, radio channels and emote texts of the types' data that locale/en/misc lacks (after the types are generated anew)
+/// words         add the attack verbs, body zones, job titles, say verbs, radio channels, emote texts, mobs' lines and whole messages of the types' data that locale/en/misc lacks (after the types are generated anew)
 /// pieces        list the messages whose call passes a bare English word as a value, for draft-export --keys (build/locale/pieces.txt);
 ///               --keyed also takes a value that is a short text with a key of its own (build/locale/pieces-keyed.txt)
+/// unkeyed       list the messages the code shows to a player with no key (build/locale/unkeyed.txt); --wrap writes I18n.T around those that can take one, for assign-keys
 /// import-banda   not available until it is rewritten to fill the messages by key (--selftest checks its converter of DM literals)
 /// </code>
 /// Options: <c>--repo DIR</c> (default: found by walking up from the working folder), <c>--lang CODE</c> (default: all; ru for the drafts).
@@ -29,7 +30,7 @@ public static class Program
 {
     public static int Main(string[] args)
     {
-        if (args.Length == 0) { Console.Error.WriteLine("usage: Anomaly.Tools.Locale assign-keys [--client]|update|stats|check|draft-export|draft-apply|words|pieces|import-banda [--repo DIR] [--lang CODE]"); return 2; }
+        if (args.Length == 0) { Console.Error.WriteLine("usage: Anomaly.Tools.Locale assign-keys [--client]|update|stats|check|draft-export|draft-apply|words|pieces|unkeyed|import-banda [--repo DIR] [--lang CODE]"); return 2; }
         string repo = Option(args, "--repo") ?? FindRepo();
         string lang = Option(args, "--lang");
         string name = Option(args, "--name") ?? "messages";
@@ -43,6 +44,7 @@ public static class Program
             case "draft-apply": return Messages.DraftApply(repo, lang ?? "ru", drafts, name, args.Contains("--replace"));
             case "words": return Words.Collect(repo);
             case "pieces": return Words.Pieces(repo, Path.Combine(repo, "build", "locale", args.Contains("--keyed") ? "pieces-keyed.txt" : "pieces.txt"), args.Contains("--keyed"));
+            case "unkeyed": return Unkeyed.Run(repo, args.Contains("--wrap"));
             case "stats": return Messages.Stats(repo, lang);
             case "check": return Messages.Check(repo, lang);
             case "import-banda":

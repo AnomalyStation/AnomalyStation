@@ -148,7 +148,7 @@ public partial class obj_structure_mecha_wreckage : obj_structure
             to_chat(ai_pilot, span_notice(I18n.T(Tx.the_remains_of_your_file_system_have)));
         else //Give the AI a heads-up that it is probably going to get fixed.
             ai_pilot.notify_revival(I18n.T(Tx.you_have_been_recovered_from_the_wreckag), source: card);
-        to_chat(user, Dm.text("[]: [] ([].exe) salvaged from [] and stored within local memory.", span_boldnotice(I18n.T(Tx.backup_files_recovered)), ai_pilot.name, rand(1000, 9999), name));
+        to_chat(user, I18n.T(Tx.exe_salvaged_from_and_stored_within_loca, span_boldnotice(I18n.T(Tx.backup_files_recovered)), ai_pilot.name, rand(1000, 9999), name));
         ai_pilot = null;
         return null;
     }

@@ -160,7 +160,7 @@ public partial class datum_action_item_action_chameleon_change : datum_action_it
     // tg: code/modules/clothing/chameleon/_chameleon_action.dm:119
     public virtual async DmTask select_look(mob user = null)
     {
-        object picked_name = await tgui_input_list(user, Dm.text("Select [] to change into", chameleon_name), "Chameleon Settings", sort_list(chameleon_list, nameof(cmp_typepaths_asc)) as DmList);
+        object picked_name = await tgui_input_list(user, I18n.T(Tx.select_to_change_into, chameleon_name), I18n.T(Tx.chameleon_settings), sort_list(chameleon_list, nameof(cmp_typepaths_asc)) as DmList);
         if (picked_name == null || chameleon_list[picked_name] == null || QDELETED(this) || QDELETED(user) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return;
         Type picked_item = chameleon_list[picked_name] as Type;

@@ -397,8 +397,8 @@ public partial class obj_machinery_fax : obj_machinery
                     Dm.list(Dm.kv("paper", fax_paper), Dm.kv("destination_id", @params["id"]), Dm.kv("sender_name", fax_name)));
                 to_chat(GLOB.admins,
                     type: MESSAGE_TYPE_PRAYER,
-                    html: span_adminnotice(Dm.text("[]<b><font color=green>FAX REQUEST: </font>[]:</b> [] [] []", icon2html(this.icon, GLOB.admins),
-                        ADMIN_FULLMONTY(usr), span_linkify(Dm.text("sent a fax message from []/[][] to []", fax_name, fax_id, ADMIN_FLW(this), html_encode(@params["name"]))),
+                    html: span_adminnotice(I18n.T(Tx.fax_request, icon2html(this.icon, GLOB.admins),
+                        ADMIN_FULLMONTY(usr), span_linkify(I18n.T(Tx.sent_a_fax_message_from_to, fax_name, fax_id, ADMIN_FLW(this), html_encode(@params["name"]))),
                         ADMIN_SHOW_PAPER(fax_paper), ADMIN_PRINT_FAX(fax_paper, fax_name, @params["id"]))),
                     confidential: TRUE);
                 foreach (client staff in Dm.each<client>(GLOB.admins))

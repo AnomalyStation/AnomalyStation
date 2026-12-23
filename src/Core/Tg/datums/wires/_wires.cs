@@ -472,7 +472,7 @@ public partial class datum_wires
                             await A.forceMove(user.drop_location() as atom);
                         return TRUE;
                     }
-                    to_chat(user, span_warning("You cannot attach this assembly to these wires!"));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_attach_this_assembly_to_these)));
                 }
             }
             return null;
@@ -484,7 +484,7 @@ public partial class datum_wires
         obj_item tool = user.is_holding_tool_quality(quality) as obj_item;
         if (tool == null && !admin_ghost)
         {
-            to_chat(user, span_warning(Dm.eq(action, "cut") ? "You need wirecutters!" : "You need a multitool!"));
+            to_chat(user, span_warning(Dm.eq(action, "cut") ? I18n.T(Tx.you_need_wirecutters) : I18n.T(Tx.you_need_a_multitool)));
             return FALSE;
         }
         tool?.play_tool_sound(holder, 20);

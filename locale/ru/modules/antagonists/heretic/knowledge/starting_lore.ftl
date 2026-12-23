@@ -40,3 +40,5 @@ yes-im-sure = Да, я уверен
 you-feel-something-invisible-tearing-awa = Вы чувствуете, как нечто незримое раздирает саму вашу суть!
 # machine draft
 your-ambition-is-ravaged-but-something-p = Ваши амбиции растоптаны, но после этого остаётся нечто могущественное...
+# machine draft
+rch-th-fsh = Р'ЧЬ Т'Х Ф'Ш!

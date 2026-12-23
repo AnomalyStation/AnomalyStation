@@ -9,3 +9,5 @@ cant-wrap-while-anchored = can't wrap while anchored!
 wraps = { $a1 } wraps { $a2 }.
 floppy-disk-parcel = floppy disk parcel
 parcel = { $a1 } parcel
+select-a-base-color = Select a base color
+select-a-ribbon-color = Select a ribbon color

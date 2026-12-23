@@ -8,3 +8,6 @@ already-dead = already dead!
 one-of-your-soldiers = one of your soldiers!
 licked = licked
 you-feel-full = you feel full!
+starts-licking-passionately = { $a1 } starts licking { $a2 } passionately!
+you-start-licking = You start licking { $a1 }...
+you-hear-a-disgusting-slurping-sound = You hear a disgusting slurping sound...

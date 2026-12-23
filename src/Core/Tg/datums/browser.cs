@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_browser;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class datum_browser : datum
         if (window_id == null) //null check because this can potentially nuke goonchat
         {
             warning(Dm.text("Browser [] tried to open with a null ID in code/datums/browser.dm at line 123 src: [] usr: [].", title, this, usr)); // WARNING(MSG)
-            to_chat(user, span_userdanger(Dm.text("The [] browser you tried to open failed a sanity check! Please report this on GitHub!", title)));
+            to_chat(user, span_userdanger(I18n.T(Tx.the_browser_you_tried_to_open_failed, title)));
             return;
         }
 

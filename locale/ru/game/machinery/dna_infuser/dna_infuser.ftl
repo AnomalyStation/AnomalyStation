@@ -51,7 +51,7 @@ dings-as-it-records-the-results-of = { CAPITALIZE(CASE($a1, "nom")) } звяка
 # machine draft
 close-panel-first = сначала закройте панель!
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 s-door-wont-budge = Дверь { CASE($a1, "gen") } не поддаётся!
 # machine draft

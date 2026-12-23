@@ -142,7 +142,7 @@ public partial class obj_item_implant_chem : obj_item_implant
     // tg: code/game/objects/items/implants/security/implant_chem.dm:101
     public virtual void signaler_sync(obj_item_assembly_signaler syncing_signaler = null, mob_living user = null)
     {
-        to_chat(user, I18n.T(Tx.you_sync_to_s_code_frequency, this, syncing_signaler, Dm.truthy(frequency) ? "" : ", disabling other methods of activation"));
+        to_chat(user, I18n.T(Tx.you_sync_to_s_code_frequency, this, syncing_signaler, Dm.truthy(frequency) ? "" : I18n.T(Tx.disabling_other_methods_of_activation)));
         code = syncing_signaler.code;
         SSradio.remove_object(this, frequency);
         frequency = syncing_signaler.frequency;

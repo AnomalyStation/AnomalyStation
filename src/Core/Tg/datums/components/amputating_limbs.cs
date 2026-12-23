@@ -91,7 +91,7 @@ public partial class datum_component_amputating_limbs : datum_component
     public virtual async DmTask amputate(mob_living surgeon = null, mob_living_carbon victim = null, obj_item_bodypart to_remove = null)
     {
         if (Dm.num(surgery_time) > 0)
-            surgeon.visible_message(span_warning(Dm.text("[] is [] the [] off of []!", surgeon, surgery_verb, to_remove, victim)));
+            surgeon.visible_message(span_warning(I18n.T(Tx.is_the_off_of, surgeon, surgery_verb, to_remove, victim)));
         if (Dm.num(surgery_time) > 0 && !Dm.truthy(await do_after(surgeon, Dm.num(surgery_time), victim)))
             return;
         await to_remove.dismember();

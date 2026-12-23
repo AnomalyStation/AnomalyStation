@@ -72,7 +72,7 @@ public partial class mob_living_basic_hivebot_mechanic : mob_living_basic_hivebo
     {
         if (Dm.num(fixable.get_integrity()) >= Dm.num(fixable.max_integrity))
         {
-            to_chat(this, span_warning("Diagnostics indicate that this machine is at peak integrity."));
+            to_chat(this, span_warning(I18n.T(Tx.diagnostics_indicate_that_this_machine_i)));
             return;
         }
         if (repair_cooldown > world.time) // !COOLDOWN_FINISHED
@@ -82,7 +82,7 @@ public partial class mob_living_basic_hivebot_mechanic : mob_living_basic_hivebo
         }
         Waiting.NoSleep(fixable.repair_damage(Dm.num(fixable.max_integrity) - Dm.num(fixable.get_integrity())));
         do_sparks(3, TRUE, fixable);
-        to_chat(this, span_warning("Repairs complete!"));
+        to_chat(this, span_warning(I18n.T(Tx.repairs_complete)));
         repair_cooldown = world.time + 50 * SECONDS;
     }
 
@@ -91,7 +91,7 @@ public partial class mob_living_basic_hivebot_mechanic : mob_living_basic_hivebo
     {
         if (Dm.num(bot_target.health) >= Dm.num(bot_target.maxHealth))
         {
-            to_chat(this, span_warning("Diagnostics indicate that this unit is at peak integrity."));
+            to_chat(this, span_warning(I18n.T(Tx.diagnostics_indicate_that_this_unit_is_a)));
             return;
         }
         if (repair_cooldown > world.time) // !COOLDOWN_FINISHED
@@ -101,7 +101,7 @@ public partial class mob_living_basic_hivebot_mechanic : mob_living_basic_hivebo
         }
         await bot_target.revive(HEAL_ALL);
         do_sparks(3, TRUE, bot_target);
-        to_chat(this, span_warning("Repairs complete!"));
+        to_chat(this, span_warning(I18n.T(Tx.repairs_complete)));
         repair_cooldown = world.time + 50 * SECONDS;
     }
 }

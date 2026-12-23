@@ -164,7 +164,7 @@ public partial class datum_reagent_rat_spit : datum_reagent
         await base.on_mob_metabolize(affected_mob, __extra);
         if (HAS_TRAIT(affected_mob, TRAIT_AGEUSIA))
             return;
-        to_chat(affected_mob, span_notice("This food has a funny taste!"));
+        to_chat(affected_mob, span_notice(I18n.T(Tx.this_food_has_a_funny_taste)));
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:173
@@ -173,7 +173,7 @@ public partial class datum_reagent_rat_spit : datum_reagent
         await base.overdose_start(affected_mob, metabolization_ratio);
         if (affected_mob is mob_living_carbon victim && !Dm.truthy(victim.has_faction(FACTION_RAT)))
         {
-            to_chat(victim, span_userdanger("With this last sip, you feel your body convulsing horribly from the contents you've ingested. As you contemplate your actions, you sense an awakened kinship with rat-kind and their newly risen leader!"));
+            to_chat(victim, span_userdanger(I18n.T(Tx.with_this_last_sip_you_feel_your)));
             victim.add_faction(FACTION_RAT);
             await victim.vomit(VOMIT_CATEGORY_DEFAULT);
         }
@@ -187,12 +187,12 @@ public partial class datum_reagent_rat_spit : datum_reagent
         mob_living_carbon carbon_mob = affected_mob as mob_living_carbon;
         if (prob(15))
         {
-            to_chat(carbon_mob, span_notice("You feel queasy!"));
+            to_chat(carbon_mob, span_notice(I18n.T(Tx.you_feel_queasy)));
             carbon_mob.adjust_disgust(3);
         }
         else if (prob(10))
         {
-            to_chat(carbon_mob, span_warning("That food does not sit up well!"));
+            to_chat(carbon_mob, span_warning(I18n.T(Tx.that_food_does_not_sit_up_well)));
             carbon_mob.adjust_disgust(5);
         }
         else if (prob(5))

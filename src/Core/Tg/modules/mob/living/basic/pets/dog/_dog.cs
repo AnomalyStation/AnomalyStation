@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_dog__dog;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,7 +82,7 @@ public partial class mob_living_basic_pet_dog : mob_living_basic_pet
     {
         speech_data[BB_EMOTE_SAY] = string_list(Dm.list("YAP", "Woof!", "Bark!", "AUUUUUU"));
         speech_data[BB_EMOTE_HEAR] = string_list(Dm.list("barks!", "woofs!", "yaps.", "pants."));
-        speech_data[BB_EMOTE_SEE] = string_list(Dm.list(Dm.text("shakes [] head.", p_their()), Dm.text("chases [] tail.", p_their()), "shivers."));
+        speech_data[BB_EMOTE_SEE] = string_list(Dm.list(I18n.Kept(Tx.shakes_head, p_their()), I18n.Kept(Tx.chases_tail, p_their()), "shivers."));
     }
 
     /// Populates BB_BASIC_MOB_SPEAK_LINES with the dog's current speech data for BT random speech.
@@ -92,7 +93,7 @@ public partial class mob_living_basic_pet_dog : mob_living_basic_pet
         DmList speech_data = Dm.list();
         speech_data[BB_EMOTE_SAY] = Dm.list("YAP", "Woof!", "Bark!", "AUUUUUU");
         speech_data[BB_EMOTE_HEAR] = Dm.list("barks!", "woofs!", "yaps.", "pants.");
-        speech_data[BB_EMOTE_SEE] = Dm.list(Dm.text("shakes [] head.", p_their()), Dm.text("chases [] tail.", p_their()), "shivers.");
+        speech_data[BB_EMOTE_SEE] = Dm.list(I18n.Kept(Tx.shakes_head, p_their()), I18n.Kept(Tx.chases_tail, p_their()), "shivers.");
         speech_data[BB_SPEAK_CHANCE] = 1;
         controller.override_blackboard_key(BB_BASIC_MOB_SPEAK_LINES, speech_data);
     }
@@ -102,7 +103,7 @@ public partial class mob_living_basic_pet_dog : mob_living_basic_pet
     public override async DmTask tamed(mob_living tamer = null, obj_item food = null, params object[] __extra)
     {
         await base.tamed(tamer, food, __extra);
-        visible_message(span_notice(Dm.text("[] licks at [] in a friendly manner!", this, tamer)));
+        visible_message(span_notice(I18n.T(Tx.licks_at_in_a_friendly_manner, this, tamer)));
     }
 }
 

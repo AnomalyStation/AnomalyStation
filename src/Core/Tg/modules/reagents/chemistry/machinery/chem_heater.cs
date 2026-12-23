@@ -498,7 +498,7 @@ public partial class obj_machinery_chem_heater : obj_machinery
         //no beaker
         if (QDELETED(beaker))
         {
-            await say("No beaker found!");
+            await say(I18n.T(Tx.no_beaker_found));
             return FALSE;
         }
 
@@ -510,7 +510,7 @@ public partial class obj_machinery_chem_heater : obj_machinery
             if (!Dm.truthy(beaker_reagents.has_reagent(buffer_type)))
             {
                 object name = Dm.initial(buffer_type, (datum_reagent r) => r.name);
-                await say(Dm.text("Unable to find [] in beaker to draw from! Please insert a beaker containing [].", name, name));
+                await say(I18n.T(Tx.unable_to_find_in_beaker_to_draw, name, name));
                 return FALSE;
             }
             await beaker_reagents.trans_to(this, (buffer.maximum_volume / 2) - Dm.num(buffer.get_reagent_amount(buffer_type)), target_id: buffer_type);

@@ -31,3 +31,7 @@ is-incompatible-with = { CAPITALIZE(CASE($a1, "nom")) } несовместим{ 
     } с { CASE($a2, "ins") }.
 # machine draft
 there-already-exists-a-version-of-attach = Версия { CASE($a1, "gen") } уже прикреплена к { CASE($a2, "dat") }.
+# machine draft
+input-message = Введите сообщение
+# machine draft
+transmit-message = Передать сообщение

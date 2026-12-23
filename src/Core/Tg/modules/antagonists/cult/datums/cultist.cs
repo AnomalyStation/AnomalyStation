@@ -218,7 +218,7 @@ public partial class datum_antagonist_cult : datum_antagonist
         dot += Dm.num(await cult_give_item(typeof(obj_item_melee_cultblade_dagger), H as mob_living_carbon_human));
         if (Dm.truthy(metal ?? TRUE))
             dot += Dm.num(await cult_give_item(typeof(obj_item_stack_sheet_runed_metal_ten), H as mob_living_carbon_human));
-        to_chat(owner, "These will help you start the cult on this station. Use them well, and remember - you are not the only one.</span>");
+        to_chat(owner, I18n.T(Tx.these_will_help_you_start_the_cult));
         return dot;
     }
 

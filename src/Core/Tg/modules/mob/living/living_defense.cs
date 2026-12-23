@@ -432,7 +432,7 @@ public partial class mob_living : mob
             return GRAB_SKIP;
         if (Dm.truthy(Dm.bitand((!Dm.truthy(this._listen_lookup?[COMSIG_LIVING_GRAB]) ? (object)NONE : this._SendSignal(COMSIG_LIVING_GRAB, Dm.list(this, target))), Dm.bitor(COMPONENT_CANCEL_ATTACK_CHAIN, COMPONENT_SKIP_ATTACK))))
             return GRAB_FAILURE;
-        if (Dm.truthy(await target.check_block(this, 0, Dm.text("[]'s grab", this), UNARMED_ATTACK)))
+        if (Dm.truthy(await target.check_block(this, 0, I18n.T(Tx.s_grab, this), UNARMED_ATTACK)))
             return GRAB_FAILURE;
         await target.grabbedby(this);
         return GRAB_SUCCESS;
@@ -982,7 +982,7 @@ public partial class mob_living : mob
         if (!isitem(AM))
         {
             // Filled with made up numbers for non-items.
-            if (Dm.truthy(Dm.bitand(await check_block(AM, 30, Dm.text("\\the []", AM.name), THROWN_PROJECTILE_ATTACK, 0, BRUTE), SUCCESSFUL_BLOCK)))
+            if (Dm.truthy(Dm.bitand(await check_block(AM, 30, I18n.T(Tx.text_2, AM.name), THROWN_PROJECTILE_ATTACK, 0, BRUTE), SUCCESSFUL_BLOCK)))
             {
                 hitpush = FALSE;
                 skipcatch = TRUE;
@@ -1004,7 +1004,7 @@ public partial class mob_living : mob
         obj_item thrown_item = AM as obj_item;
         if (throwingdatum?.get_thrower() != this) //No throwing stuff at yourself to trigger hit reactions
         {
-            if (Dm.truthy(await check_block(AM, thrown_item.throwforce, Dm.text("\\the []", thrown_item.name), THROWN_PROJECTILE_ATTACK, 0, thrown_item.damtype)))
+            if (Dm.truthy(await check_block(AM, thrown_item.throwforce, I18n.T(Tx.text_2, thrown_item.name), THROWN_PROJECTILE_ATTACK, 0, thrown_item.damtype)))
             {
                 hitpush = FALSE;
                 skipcatch = TRUE;
@@ -1234,7 +1234,7 @@ public partial class mob_living : mob
             return FALSE;
         if (HAS_TRAIT(biter, TRAIT_PACIFISM))
         {
-            to_chat(biter, span_warning("You don't want to hurt anyone!"));
+            to_chat(biter, span_warning(I18n.T(Tx.you_dont_want_to_hurt_anyone)));
             return FALSE;
         }
 
@@ -1242,7 +1242,7 @@ public partial class mob_living : mob
             return FALSE;
         if (Dm.truthy(biter.is_mouth_covered(ITEM_SLOT_MASK)))
         {
-            to_chat(biter, span_warning("You can't bite with your mouth covered!"));
+            to_chat(biter, span_warning(I18n.T(Tx.you_cant_bite_with_your_mouth_covered)));
             return FALSE;
         }
 
@@ -1255,14 +1255,14 @@ public partial class mob_living : mob
             log_combat(biter, this, "attacked");
             playsound(loc, Dm.resource("sound/items/weapons/bite.ogg"), 50, TRUE, -1);
             visible_message(span_danger(I18n.T(Tx.bites, biter.name, this)),
-                            span_userdanger(I18n.T(Tx.bites_you, biter.name)), span_hear("You hear a chomp!"), COMBAT_MESSAGE_RANGE, biter);
+                            span_userdanger(I18n.T(Tx.bites_you, biter.name)), span_hear(I18n.T(Tx.you_hear_a_chomp)), COMBAT_MESSAGE_RANGE, biter);
             to_chat(biter, span_danger(I18n.T(Tx.you_bite, this)));
             return TRUE;
         }
         else
         {
             visible_message(span_danger(I18n.T(Tx.s_bite_misses, biter.name, this)),
-                            span_danger(I18n.T(Tx.you_avoid_s_bite, biter.name)), span_hear("You hear the sound of jaws snapping shut!"), COMBAT_MESSAGE_RANGE, biter);
+                            span_danger(I18n.T(Tx.you_avoid_s_bite, biter.name)), span_hear(I18n.T(Tx.you_hear_the_sound_of_jaws_snapping)), COMBAT_MESSAGE_RANGE, biter);
             to_chat(biter, span_warning(I18n.T(Tx.your_bite_misses, this)));
         }
 

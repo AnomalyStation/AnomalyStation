@@ -63,7 +63,7 @@ public partial class obj_machinery_chem_dispenser_chem_synthesizer : obj_machine
                 if (QDELETED(beaker))
                     return FALSE;
 
-                object selected_reagent = await tgui_input_list(ui.user, "Select reagent", "Reagent", GLOB.name2reagent);
+                object selected_reagent = await tgui_input_list(ui.user, I18n.T(Tx.select_reagent), I18n.T(Tx.reagent), GLOB.name2reagent);
                 if (!Dm.truthy(selected_reagent))
                     return FALSE;
 

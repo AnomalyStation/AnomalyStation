@@ -19,7 +19,7 @@ amputate-or-augment-limb-immediately-or = Ампутируйте или аугм
 # machine draft
 has-locked-up-completely-and-is-non = <B>{ CAPITALIZE(WORD($a1)) } { WORD($a2) } полностью не действует.</B>
 # machine draft
-text = { CAPITALIZE(WORD($a1)) } { WORD($a2) } { $a3 }
+text = { CAPITALIZE(WORD($a1)) } { WORD($a2) } { WORD($a3) }
 # BandaStation: code/datums/wounds/burns.dm
 nearly-ruined = почти спала
 # BandaStation: code/datums/wounds/burns.dm

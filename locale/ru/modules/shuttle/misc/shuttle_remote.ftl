@@ -40,3 +40,9 @@ away-dock-occupied = причал отправления занят!
 use = Использовать
 # machine draft
 change-shuttle-docks = Сменить стыковочный док шаттла
+# machine draft
+are-you-sure-you-want-to-send = Вы уверены, что хотите отправить { CASE($a1, "acc") } (назначение: { $a2 })?
+# machine draft
+are-you-sure-you-want-to-call = Вы уверены, что хотите вызвать { CASE($a1, "acc") } (назначение: { $a2 })?
+# machine draft
+custom-location-loaded-try-to-dock = { $a1 }{"\u000A"}{"\u000A"}Загружено своё место назначения, попробовать пристыковаться?

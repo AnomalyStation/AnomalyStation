@@ -372,7 +372,7 @@ public partial class obj_item_extinguisher : obj_item
         if (tool is not obj_item_bodypart_arm_left_robot && tool is not obj_item_bodypart_arm_right_robot)
             return NONE;
 
-        to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to, tool, this)));
         qdel(tool);
         obj_item_bot_assembly_firebot assembly = Dm.@new<obj_item_bot_assembly_firebot>(drop_location());
         object held_index = user.is_holding(this);

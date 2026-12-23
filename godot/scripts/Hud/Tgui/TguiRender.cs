@@ -1860,7 +1860,7 @@ public static class TguiRender
         if (labels.Count == 0)
             return;
         float gaps = Spacing * (labels.Count - 1);
-        float Total() => gaps + labels.Sum(l => l.GetThemeFont("font").GetStringSize(l.Text, HorizontalAlignment.Left, -1, l.GetThemeFontSize("font_size")).X);
+        float Total() => gaps + labels.Sum(l => l.GetThemeFont("font").GetStringSize(Loc.T(l.Text), HorizontalAlignment.Left, -1, l.GetThemeFontSize("font_size")).X);
         while (Total() > width && labels.Any(l => l.GetThemeFontSize("font_size") > 7))
             foreach (Label l in labels)
                 l.AddThemeFontSizeOverride("font_size", Math.Max(7, l.GetThemeFontSize("font_size") - 1));

@@ -39,7 +39,7 @@ carefully-removes-from = { CAPITALIZE(CASE($a1, "nom")) } аккуратно в�
 # machine draft
 carefully-removes-something-from = { CAPITALIZE(CASE($a1, "nom")) } осторожно что-то извлекает из { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_dental.dm
-grinds-their-teeth = { $a1 } скрипит зубами!
+grinds-their-teeth = { CAPITALIZE($a1) } скрипит зубами!
 # BandaStation: code/modules/surgery/operations/operation_dental.dm
 you-grit-your-teeth = вы стискиваете зубы
 # machine draft

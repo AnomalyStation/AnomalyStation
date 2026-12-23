@@ -19,4 +19,4 @@ error-aborted-unable-to-contact-departme = ОШИБКА: { $a1 } отменен�
 # BandaStation: code/modules/economy/account.dm
 error-aborted-departmental-funds-insuffi = ОШИБКА: { $a1 } отменена. Средств отдела недостаточно.
 # BandaStation: code/modules/economy/account.dm
-processed-account-now-holds = { $a1 } успешна. На аккаунте теперь { $a2 }{ $a3 }.
+processed-account-now-holds = { CAPITALIZE($a1) } успешна. На аккаунте теперь { $a2 }{ $a3 }.

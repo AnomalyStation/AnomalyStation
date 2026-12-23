@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_minebots_minebot_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,7 +120,7 @@ public partial class datum_bt_node_ai_behavior_repair_drone : datum_bt_node_ai_b
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         if (Dm.num(target.health) >= Dm.num(target.maxHealth) * Dm.num(repair_threshold))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
-        Waiting.Detach(living_pawn.say(Dm.text("REPAIRING []!", target))); // INVOKE_ASYNC
+        Waiting.Detach(living_pawn.say(I18n.T(Tx.repairing, target))); // INVOKE_ASYNC
         Waiting.Detach(controller.ai_interact(target)); // INVOKE_ASYNC
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }

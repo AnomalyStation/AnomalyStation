@@ -48,7 +48,7 @@ ash-walker = Пепельный ходок
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/assistant.toml
 assistant = Ассистент
-    .gen = {" "}ассистента
+    .gen = Ассистента
     .dat = Ассистенту
     .acc = Ассистента
     .ins = Ассистентом

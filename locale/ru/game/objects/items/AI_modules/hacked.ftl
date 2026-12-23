@@ -20,3 +20,11 @@ a-law-upload-module-it-is-broken = Модуль загрузки законов,
 you-can-use-this-on-an-ai = Примените это на ядре ИИ, чтобы заразить его вирусом и вызвать сбой.
 # machine draft
 you-can-only-use-this-on-an = Это можно применить только на ИИ или на подключённой к ИИ стойке модулей ядра.
+# machine draft
+soft-blocked-word = Слабо-допустимое слово
+# machine draft
+enter-a-new-law-for-the-ai = Введите новый закон для ИИ
+# machine draft
+freeform-law-entry = Ввод свободного закона
+# machine draft
+your-law-contains-are-you-sure-you = Ваш закон содержит «{ $a1 }». «{ $a2 }». Вы уверены, что хотите его использовать?

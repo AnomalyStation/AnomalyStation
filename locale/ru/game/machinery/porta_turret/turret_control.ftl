@@ -33,3 +33,7 @@ text = { $a1 ->
         [enabled] включено
        *[disabled] выключено
     }
+# machine draft
+shooting-borgs = Стреляет по боргам
+# machine draft
+not-shooting-borgs = Не стреляет по боргам

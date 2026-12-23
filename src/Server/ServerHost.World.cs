@@ -1186,8 +1186,8 @@ public sealed partial class ServerHost
             if (s.Connection == null || s.State != SessionState.Joined) return;
             // a name may start with DM's \improper mark, which no font draws and no lookup by text knows
             var message = new ContextHintsMessage { Name = name == null ? null : Truncate(ReplicatedFields.WireName(name), Limits.MaxContextNameBytes) };
-            if (s.Localized && I18n.OfString(name) is { } made && ChatRouter.Wire(made, 1) is { } record && TextRecords.SizeOf(record) <= TextRecords.MaxNameRecordBytes)
-                message.NameRecord = record;
+            if (s.Localized && I18n.OfString(name) is { } made)
+                message.NameRecord = NameRecord(made);
             // version 12: an item in a hand or slot is a screen target too; DV696: so is an item the player's carried storages show (hovered by its id)
             if (ClientSeam.IsScreenTarget(viewer, target) || IsStoredShown(viewer.mob, target))
             {
@@ -1501,6 +1501,10 @@ public sealed partial class ServerHost
         if (World != null) I18n.SetRecording(World, wanted);
     }
 
+    // The record of a name or a short text in the protocol's form; null when it is too large to send.
+    internal static TextRecord NameRecord(I18n.Record made)
+        => ChatRouter.Wire(made, 1) is { } record && TextRecords.SizeOf(record) <= TextRecords.MaxNameRecordBytes ? record : null;
+
     // tg chat for sessions, queued as ServerText and sent after the tick (on Control, once the session is Joined). It only
     // records: a sink never changes the world (presentation-seam.md).
     private sealed class ChatRouter : IMessageSink
@@ -1593,9 +1597,7 @@ public sealed partial class ServerHost
         {
             Session s = viewer is client c ? _host.SessionOfClient(c) : null;
             // only words of the game are worth their record: a player's stay as they are
-            TextRecord record = s is { Localized: true } && I18n.OfString(maptext) is { } made && made.Args[^1].Kind != I18n.ArgKind.Verbatim ? Wire(made, 1) : null;
-            if (record != null && TextRecords.SizeOf(record) > TextRecords.MaxNameRecordBytes)
-                record = null;
+            TextRecord record = s is { Localized: true } && I18n.OfString(maptext) is { } made && made.Args[^1].Kind != I18n.ArgKind.Verbatim ? NameRecord(made) : null;
             maptext = _host.BareMentions(maptext);
             // shortcut: a line over a turf (a turf speaker) or over what the replica does not show is dropped; no translated speaker is one yet
             if (s == null || string.IsNullOrEmpty(maptext) || Encoding.UTF8.GetByteCount(maptext) > Limits.MaxRunechatBytes

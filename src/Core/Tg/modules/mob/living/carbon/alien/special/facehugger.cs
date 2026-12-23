@@ -287,7 +287,7 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
             return;
 
         if (!IS_UNCONSCIOUS(victim)) //sorry bro you gotta be awake
-            await victim.say("AAAA!!"); //triggers muffled speech and also visual feedback i guess
+            await victim.say(I18n.T(Tx.aaaa)); //triggers muffled speech and also visual feedback i guess
         // early returns and validity checks done: attach.
         attached = Dm.num(attached) + 1;
         //ensure we detach once we no longer need to be attached

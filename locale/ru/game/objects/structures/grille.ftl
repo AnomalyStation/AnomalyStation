@@ -49,3 +49,11 @@ anchor = Закрепить
 deconstruct = Разобрать
 # machine draft
 unanchor = Открепить
+# machine draft
+some-things = кое-какие вещи
+    .gen = кое-каких вещей
+    .dat = кое-каким вещам
+    .acc = кое-какие вещи
+    .ins = кое-какими вещами
+    .pre = кое-каких вещах
+    .gender = plural

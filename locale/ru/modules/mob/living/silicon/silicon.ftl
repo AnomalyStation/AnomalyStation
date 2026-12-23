@@ -20,3 +20,7 @@ sensor-overlay-activated = Наложение датчиков включено.
 you-cannot-view-law-changes-that-were = Вы не можете просматривать изменения законов, сделанные, пока вы были мертвы.
 # machine draft
 this-person-is-not-currently-on-cameras = Этого человека сейчас нет на камерах.
+# machine draft
+select-a-channel = Выберите канал
+# machine draft
+channel-selection = Выбор канала

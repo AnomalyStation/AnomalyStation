@@ -122,7 +122,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:97
     public virtual async DmTask reject_implant(obj_item_implant implant = null)
     {
-        owner.visible_message(span_warning(Dm.text("[] vomits up a tiny mangled implant!", owner)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_a_tiny_mangled)));
+        owner.visible_message(span_warning(I18n.T(Tx.vomits_up_a_tiny_mangled_implant, owner)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_a_tiny_mangled)));
         await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
         await implant.removed(owner);
         qdel(implant);
@@ -131,7 +131,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:104
     public virtual async DmTask reject_cyberimp(obj_item_organ_cyberimp implant = null)
     {
-        owner.visible_message(span_warning(Dm.text("[] vomits up his []!", owner, implant.name)), span_userdanger(Dm.text("You suddenly vomit up your []!", implant.name)));
+        owner.visible_message(span_warning(I18n.T(Tx.vomits_up_his, owner, implant.name)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_your, implant.name)));
         await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
         await implant.Remove(owner);
         await implant.forceMove(owner.drop_location() as atom);
@@ -145,7 +145,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
             await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
             await appendix.Remove(owner);
             await appendix.forceMove(owner.drop_location() as atom);
-            owner.visible_message(span_warning(Dm.text("[] vomits up his []!", owner, appendix.name)), span_userdanger(Dm.text("You suddenly vomit up your []!", appendix.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.vomits_up_his, owner, appendix.name)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_your, appendix.name)));
         }
         else
         {
@@ -165,7 +165,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         if (liver != null)
         {
-            owner.visible_message(span_warning(Dm.text("[] vomits up his []!", owner, liver.name)), span_userdanger(Dm.text("You suddenly vomit up your []!", liver.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.vomits_up_his, owner, liver.name)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_your, liver.name)));
             await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
             await liver.Remove(owner);
             await liver.forceMove(owner.drop_location() as atom);
@@ -188,7 +188,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         if (lungs != null)
         {
-            owner.visible_message(span_warning(Dm.text("[] vomits up his []!", owner, lungs.name)), span_userdanger(Dm.text("You suddenly vomit up your []!", lungs.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.vomits_up_his, owner, lungs.name)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_your, lungs.name)));
             await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
             await lungs.Remove(owner);
             await lungs.forceMove(owner.drop_location() as atom);
@@ -211,7 +211,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         if (stomach != null)
         {
-            owner.visible_message(span_warning(Dm.text("[] vomits up his []!", owner, stomach.name)), span_userdanger(Dm.text("You suddenly vomit up your []!", stomach.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.vomits_up_his, owner, stomach.name)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_your, stomach.name)));
             await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
             await stomach.Remove(owner);
             await stomach.forceMove(owner.drop_location() as atom);
@@ -234,7 +234,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         if (eyes != null)
         {
-            owner.visible_message(span_warning(Dm.text("[]'s [] fall out of their sockets!", owner, eyes.name)), span_userdanger(Dm.text("Your [] fall out of their sockets!", eyes.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.s_fall_out_of_their_sockets, owner, eyes.name)), span_userdanger(I18n.T(Tx.your_fall_out_of_their_sockets, eyes.name)));
             playsound(owner, "sound/effects/splat.ogg", 50, TRUE);
             await eyes.Remove(owner);
             await eyes.forceMove(owner.drop_location() as atom);
@@ -256,7 +256,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
             eye_type = species.mutanteyes;
         var new_eyes = Dm.@new(eye_type) as obj_item_organ_eyes;
         await new_eyes.Insert(owner);
-        owner.visible_message(span_warning(Dm.text("A pair of new eyes suddenly inflates into []'s eye sockets!", owner)), span_userdanger(I18n.T(Tx.a_pair_of_new_eyes_suddenly_inflates)));
+        owner.visible_message(span_warning(I18n.T(Tx.a_pair_of_new_eyes_suddenly_inflates_2, owner)), span_userdanger(I18n.T(Tx.a_pair_of_new_eyes_suddenly_inflates)));
     }
 
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:199
@@ -264,13 +264,13 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         if (limb != null)
         {
-            owner.visible_message(span_warning(Dm.text("[]'s [] suddenly detaches from [] body!", owner, limb.plaintext_zone, owner.p_their())), span_userdanger(Dm.text("Your [] suddenly detaches from your body!", limb.plaintext_zone)));
+            owner.visible_message(span_warning(I18n.T(Tx.s_suddenly_detaches_from_body, owner, limb.plaintext_zone, owner.p_their())), span_userdanger(I18n.T(Tx.your_suddenly_detaches_from_your_body, limb.plaintext_zone)));
             playsound(owner, SFX_DESECRATION, 50, TRUE, -1);
             await limb.drop_limb();
         }
         else
         {
-            to_chat(owner, span_warning(Dm.text("You feel a weird tingle in your []... even if you don't have one.", parse_zone(body_zone))));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_weird_tingle_in_your, parse_zone(body_zone))));
         }
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(finish_replace_limb), body_zone), rand(15 * SECONDS, 30 * SECONDS), file: "code/modules/antagonists/abductor/equipment/glands/heal.dm", line: 208);
@@ -279,8 +279,8 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:210
     public virtual async DmTask finish_replace_limb(object body_zone = null)
     {
-        owner.visible_message(span_warning(Dm.text("With a loud snap, []'s [] rapidly grows back from [] body!", owner, parse_zone(body_zone), owner.p_their())),
-            span_userdanger(Dm.text("With a loud snap, your [] rapidly grows back from your body!", parse_zone(body_zone))),
+        owner.visible_message(span_warning(I18n.T(Tx.with_a_loud_snap_s_rapidly_grows, owner, parse_zone(body_zone), owner.p_their())),
+            span_userdanger(I18n.T(Tx.with_a_loud_snap_your_rapidly_grows, parse_zone(body_zone))),
             span_warning(I18n.T(Tx.your_hear_a_loud_snap)));
         playsound(owner, "sound/effects/magic/demon_consume.ogg", 50, TRUE);
         await owner.regenerate_limb(body_zone);
@@ -289,7 +289,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:218
     public virtual async DmTask replace_blood()
     {
-        owner.visible_message(span_warning(Dm.text("[] starts vomiting huge amounts of blood!", owner)), span_userdanger(I18n.T(Tx.you_suddenly_start_vomiting_huge_amounts)));
+        owner.visible_message(span_warning(I18n.T(Tx.starts_vomiting_huge_amounts_of_blood, owner)), span_userdanger(I18n.T(Tx.you_suddenly_start_vomiting_huge_amounts)));
         await keep_replacing_blood();
     }
 
@@ -325,7 +325,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         if (!Dm.truthy(IS_ORGANIC_LIMB(chest)))
         {
-            owner.visible_message(span_warning(Dm.text("[]'s [] rapidly expels its mechanical components, replacing them with flesh!", owner, chest.name)), span_userdanger(Dm.text("Your [] rapidly expels its mechanical components, replacing them with flesh!", chest.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.s_rapidly_expels_its_mechanical_componen, owner, chest.name)), span_userdanger(I18n.T(Tx.your_rapidly_expels_its_mechanical_compo, chest.name)));
             playsound(owner, "sound/effects/magic/clockwork/anima_fragment_attack.ogg", 50, TRUE);
             DmList dirs = GLOB.alldirs.Copy();
             for (float i = 1; i <= 3; i++)
@@ -336,7 +336,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         }
         else
         {
-            owner.visible_message(span_warning(Dm.text("[]'s [] sheds off its damaged flesh, rapidly replacing it!", owner, chest.name)), span_warning(Dm.text("Your [] sheds off its damaged flesh, rapidly replacing it!", chest.name)));
+            owner.visible_message(span_warning(I18n.T(Tx.s_sheds_off_its_damaged_flesh_rapidly, owner, chest.name)), span_warning(I18n.T(Tx.your_sheds_off_its_damaged_flesh_rapidly, chest.name)));
             playsound(owner, "sound/effects/splat.ogg", 50, TRUE);
             DmList dirs = GLOB.alldirs.Copy();
             for (float i = 1; i <= 3; i++)

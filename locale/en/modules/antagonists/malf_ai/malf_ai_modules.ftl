@@ -64,3 +64,11 @@ cannot-be-tilted = cannot be tilted!
 inoperable = inoperable!
 falling-over = falling over...
 error-er0rr-r0rro-r41-f0e4 = ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4
+send-arming-signal-true-arm-false-cancel = Send arming signal? (true = arm, false = cancel)
+purge-all-life = purge_all_life()
+run-o-a-selfdestruct = <span class='small bolddanger'>run -o -a 'selfdestruct'</span>
+running-executable-selfdestruct = <span class='small bolddanger'>Running executable 'selfdestruct'...</span>
+auth-akjv9c88asdf12nb = <span class='small bolddanger'>auth 'akjv9c88asdf12nb' { $a1 }</span>
+has-activated-a-doomsday-device = { $a1 } has activated a Doomsday Device!
+doooooom = DOOOOOOM!!!
+crackles-for-a-split-second = { $a1 } crackles for a split second.

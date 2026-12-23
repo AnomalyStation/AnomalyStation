@@ -4,3 +4,4 @@ too-many-crates = too many crates!
 crate-too-heavy = crate too heavy!
 grabbed-crate = grabbed crate
 dropped-crate = dropped crate
+a-crate = a crate

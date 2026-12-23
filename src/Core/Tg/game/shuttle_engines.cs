@@ -124,7 +124,7 @@ public partial class obj_machinery_power_shuttle_engine : obj_machinery_power
         if (Dm.eq(engine_state, ENGINE_WELDED))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(Dm.text("[] is welded to the floor!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_welded_to_the_floor, this)));
             return FAILED_UNFASTEN;
         }
         return base.can_be_unfasten_wrench(user, silent);
@@ -173,21 +173,21 @@ public partial class obj_machinery_power_shuttle_engine : obj_machinery_power
         await base.welder_act(user, tool);
         if (Dm.eq(engine_state, ENGINE_UNWRENCHED))
         {
-            to_chat(user, span_warning(Dm.text("\\The [] needs to be wrenched to the floor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_wrenched_to_the_floor, this)));
         }
         else if (Dm.eq(engine_state, ENGINE_WRENCHED))
         {
             if (!Dm.truthy(tool.tool_start_check(user, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                 return TRUE;
 
-            user.visible_message(span_notice(Dm.text("[] starts to weld \\the [] to the floor.", user.name, this)),
-                span_notice(Dm.text("You start to weld \\the [] to the floor...", this)),
-                span_hear("You hear welding."));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_weld_to_the_floor, user.name, this)),
+                span_notice(I18n.T(Tx.you_start_to_weld_to_the_floor, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
 
             if (Dm.truthy(await tool.use_tool(this, user, ENGINE_WELDTIME, volume: 50)))
             {
                 engine_state = ENGINE_WELDED;
-                to_chat(user, span_notice(Dm.text("You weld \\the [] to the floor.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_weld_to_the_floor, this)));
                 alter_engine_power(engine_power);
             }
         }
@@ -196,14 +196,14 @@ public partial class obj_machinery_power_shuttle_engine : obj_machinery_power
             if (!Dm.truthy(tool.tool_start_check(user, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                 return TRUE;
 
-            user.visible_message(span_notice(Dm.text("[] starts to cut \\the [] free from the floor.", user.name, this)),
-                span_notice(Dm.text("You start to cut \\the [] free from the floor...", this)),
-                span_hear("You hear welding."));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_cut_free_from_the_floor, user.name, this)),
+                span_notice(I18n.T(Tx.you_start_to_cut_free_from_the, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
 
             if (Dm.truthy(await tool.use_tool(this, user, ENGINE_WELDTIME, volume: 50)))
             {
                 engine_state = ENGINE_WRENCHED;
-                to_chat(user, span_notice(Dm.text("You cut \\the [] free from the floor.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_cut_free_from_the_floor, this)));
                 alter_engine_power(-engine_power);
             }
         }

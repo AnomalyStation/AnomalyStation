@@ -60,7 +60,7 @@ public partial class datum_component_crate_carrier : datum_component
     {
         float num_crates = Dm.length(crates_in_hand);
         if (num_crates > 0)
-            Dm.append(ref examine_list, span_notice(I18n.T(Tx.carrying, source.p_Theyre(), num_crates == 1 ? "a crate" : I18n.T(Tx.crates, num_crates))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.carrying, source.p_Theyre(), num_crates == 1 ? I18n.T(Tx.a_crate) : I18n.T(Tx.crates, num_crates))));
     }
 
     /// Signal proc for COMSIG_LIVING_UNARMED_ATTACK to allow mobs to pick up or drop crates

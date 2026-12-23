@@ -173,9 +173,9 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
             return FALSE;
 
         visible_message(
-            span_warning(Dm.text("[] starts licking [] passionately!", this, target)),
-            span_notice(Dm.text("You start licking []...", target)),
-            span_warning("You hear a disgusting slurping sound...")
+            span_warning(I18n.T(Tx.starts_licking_passionately, this, target)),
+            span_notice(I18n.T(Tx.you_start_licking, target)),
+            span_warning(I18n.T(Tx.you_hear_a_disgusting_slurping_sound))
         );
 
         if (!Dm.truthy(await do_after(this, 2 * SECONDS, target, interaction_key: REGALRAT_INTERACTION)))

@@ -26,3 +26,9 @@ panel-2 = { $a1 ->
  }
 # machine draft
 hack-panel-open = Вскрыть панель взлома
+# machine draft
+sparks-fly-from = Искры вылетают из панели замка!
+# machine draft
+you-hear-a-faint-electrical-spark = Вы слышите слабый электрический треск.
+# machine draft
+you-set-the-pincode-to = Вы устанавливаете для { CASE($a1, "gen") } пин-код { $a2 }.

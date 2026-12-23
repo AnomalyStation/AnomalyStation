@@ -62,7 +62,7 @@ public partial class datum_antagonist_wizard_minion : datum_antagonist
         var custom_objective = Dm.@new<datum_objective_custom>();
         custom_objective.owner = owner;
         custom_objective.name = I18n.Kept(Tx.serve, wiz_team.master_wizard?.owner);
-        custom_objective.explanation_text = I18n.T(Tx.serve, wiz_team.master_wizard?.owner);
+        custom_objective.explanation_text = I18n.Kept(Tx.serve, wiz_team.master_wizard?.owner);
         objectives.Add(custom_objective);
     }
 

@@ -573,7 +573,7 @@ public static partial class GlobalProcs
                 {
                     // "[/datum/reagent/medicine/salglu_solution::name]": GAP(P2/M8): the reagent type is not declared (reagents,
                     // M8); its name is written as tg's var default (reagents/medicine_reagents.dm: name = "Saline-Glucose Solution").
-                    Dm.append(ref recommendation, "Saline-Glucose Solution");
+                    Dm.append(ref recommendation, I18n.T(Tx.saline_glucose_solution));
                 }
                 if (Dm.truthy(length(recommendation)))
                     Dm.append(ref recommendation, I18n.T(Tx.transfusion, blood_type.get_blood_name()));

@@ -46,3 +46,7 @@ do-not-attempt-to-leave-the-station = Не пытайтесь покидать �
 must-have-maintenance-protocols-active-i = Для переноса у { CASE($a1, "gen") } должны быть активны протоколы обслуживания.
 # machine draft
 you-have-been-downloaded-to-a-mobile = Вас загрузили на мобильное устройство хранения данных. Беспроводное соединение отключено.
+# machine draft
+exe-removed-from-and-stored-within-local = { $a1 }: { $a2 } ({ $a3 }.exe) удалён из { CASE($a4, "gen") } и сохранён в локальной памяти.
+# machine draft
+exe-installed-and-executed-successfully = { $a1 }: { $a2 } ({ $a3 }.exe) успешно установлен и запущен. Локальная копия удалена.

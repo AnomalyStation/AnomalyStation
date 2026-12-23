@@ -26,3 +26,5 @@ text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
     .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
     .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
     .gender = { GENDER($a2) }
+# machine draft
+you-cannot-unwrench-turn-it-off-first = Нельзя открутить { CASE($a1, "acc") }, сначала выключите!

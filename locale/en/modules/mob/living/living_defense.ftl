@@ -76,3 +76,6 @@ caresses-with-its-scythe-like-arm = { $a1 } caresses { $a2 } with its scythe-lik
 caresses-you-with-its-scythe-like-arm = { $a1 } caresses you with its scythe-like arm.
 you-caress-with-your-scythe-like-arm = You caress { $a1 } with your scythe-like arm.
 you-dont-want-to-hurt = You don't want to hurt { $a1 }!
+s-grab = { $a1 }'s grab
+text-2 = \the { $a1 }
+you-cant-bite-with-your-mouth-covered = You can't bite with your mouth covered!

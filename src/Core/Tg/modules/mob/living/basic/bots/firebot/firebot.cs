@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_firebot_firebot;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,9 +108,9 @@ public partial class mob_living_basic_bot_firebot : mob_living_basic_bot
         if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)))
             return null;
 
-        to_chat(user, span_warning("You enable the very ironically named \"fighting with fire\" mode, and disable the targeting safeties.")); // heheehe. funny
+        to_chat(user, span_warning(I18n.T(Tx.you_enable_the_very_ironically_named_fig))); // heheehe. funny
 
-        audible_message(span_danger(Dm.text("[] buzzes oddly!", this)));
+        audible_message(span_danger(I18n.T(Tx.buzzes_oddly, this)));
         playsound(this, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
 
         internal_ext.chem = typeof(datum_reagent_clf3); //Refill the internal extinguisher with liquid fire

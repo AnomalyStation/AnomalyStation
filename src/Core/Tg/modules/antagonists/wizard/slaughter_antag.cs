@@ -33,7 +33,7 @@ public partial class datum_antagonist_slaughter : datum_antagonist
             var target = Dm.@new<datum_objective_assassinate>();
             target.owner = owner;
             target.target = summoner;
-            target.explanation_text = I18n.T(Tx.the_one_who_summoned_you, objective_verb, summoner.name);
+            target.explanation_text = I18n.Kept(Tx.the_one_who_summoned_you, objective_verb, summoner.name);
             objectives.Add(target);
         }
         var everyone = Dm.@new<datum_objective>();

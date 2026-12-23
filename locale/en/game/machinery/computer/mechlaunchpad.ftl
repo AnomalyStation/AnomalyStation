@@ -10,3 +10,5 @@ pads-are-nonfunctional = Pads are nonfunctional!
 pads-have-open-panels = Pads have open panels!
 detects-no-mecha-on-the-pad = { $a1 } detects no mecha on the pad!
 the-target-pad-does-not-allow-lifeforms = The target pad does not allow lifeforms!
+are-you-sure = Are you sure?
+unlink-orbital-pad = Unlink Orbital Pad

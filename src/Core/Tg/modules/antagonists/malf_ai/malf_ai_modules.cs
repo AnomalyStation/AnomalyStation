@@ -194,7 +194,7 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
             to_chat(owner, span_warning(I18n.T(Tx.you_cannot_activate_the_doomsday_device)));
             return null;
         }
-        if (!Dm.eq(await tgui_alert(owner, "Send arming signal? (true = arm, false = cancel)", "purge_all_life()", Dm.list("confirm = TRUE;", "confirm = FALSE;")), "confirm = TRUE;"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.send_arming_signal_true_arm_false_cancel), I18n.T(Tx.purge_all_life), Dm.list("confirm = TRUE;", "confirm = FALSE;")), "confirm = TRUE;"))
             return null;
         if (Dm.truthy(active) || owner_AI.stat == DEAD)
             return null; //prevent the AI from activating an already active doomsday or while they are dead
@@ -222,11 +222,11 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         //oh my GOD.
         message_admins(Dm.text("[][] has activated AI Doomsday.", key_name_admin(owner), ADMIN_FLW(owner)));
         string pass = prob(10) ? "******" : "hunter2";
-        to_chat(owner, "<span class='small bolddanger'>run -o -a 'selfdestruct'</span>");
+        to_chat(owner, I18n.T(Tx.run_o_a_selfdestruct));
         await sleep(0.5f * SECONDS);
         if (lost_link(owner))
             return;
-        to_chat(owner, "<span class='small bolddanger'>Running executable 'selfdestruct'...</span>");
+        to_chat(owner, I18n.T(Tx.running_executable_selfdestruct));
         await sleep(rand(10, 30));
         if (lost_link(owner))
             return;
@@ -243,7 +243,7 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         await sleep(0.3f * SECONDS);
         if (lost_link(owner))
             return;
-        to_chat(owner, Dm.text("<span class='small bolddanger'>auth 'akjv9c88asdf12nb' []</span>", pass));
+        to_chat(owner, I18n.T(Tx.auth_akjv9c88asdf12nb, pass));
         owner.playsound_local(owner, Dm.resource("sound/items/timer.ogg"), 50, 0, use_reverb: FALSE);
         await sleep(3 * SECONDS);
         if (lost_link(owner))
@@ -297,9 +297,9 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
                 P.switch_mode_to(TRACK_MALF_AI); //Pinpointers start tracking the AI wherever it goes
 
             notify_ghosts(
-                Dm.text("[] has activated a Doomsday Device!", owner_AI),
+                I18n.T(Tx.has_activated_a_doomsday_device, owner_AI),
                 source: owner_AI,
-                header: "DOOOOOOM!!!");
+                header: I18n.T(Tx.doooooom));
 
             qdel(this);
         }
@@ -664,7 +664,7 @@ public partial class datum_action_innate_ai_honk : datum_action_innate_ai
         {
             if (!Dm.truthy(found_intercom.is_on()) || !Dm.truthy(found_intercom.get_listening()) || Dm.truthy(found_intercom.wires.is_cut(WIRE_RX))) //Only operating intercoms play the honk
                 continue;
-            found_intercom.audible_message(message: Dm.text("[] crackles for a split second.", found_intercom), hearing_distance: 3);
+            found_intercom.audible_message(message: I18n.T(Tx.crackles_for_a_split_second, found_intercom), hearing_distance: 3);
             playsound(found_intercom, "sound/items/airhorn/airhorn.ogg", 100, TRUE);
             foreach (mob_living honk_victim in Dm.each<mob_living>(ohearers(6, found_intercom)))
             {

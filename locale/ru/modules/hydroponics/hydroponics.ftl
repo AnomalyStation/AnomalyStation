@@ -177,3 +177,21 @@ lock-mutation = Закрепить мутацию
 compost = В компост
 # machine draft
 activate-auto-grow = Включить автовыращивание
+# machine draft
+name-plant = { CASE($a1, "nom") } ({ $a2 })
+    .gen = { CASE($a1, "gen") } ({ $a2 })
+    .dat = { CASE($a1, "dat") } ({ $a2 })
+    .acc = { CASE($a1, "acc") } ({ $a2 })
+    .ins = { CASE($a1, "ins") } ({ $a2 })
+    .pre = { CASE($a1, "pre") } ({ $a2 })
+    .gender = { GENDER($a1) }
+# machine draft
+plant-trait-removal = Удаление свойства растения
+# machine draft
+mutation-to-lock = Мутация для блокировки
+# machine draft
+plant-mutation-locks = Блокировки мутаций растения
+# machine draft
+are-you-sure-you-wish-to-empty = Вы уверены, что хотите опустошить ёмкость с удобрениями в лотке?
+# machine draft
+empty-tray-nutrients = Опустошить удобрения лотка?

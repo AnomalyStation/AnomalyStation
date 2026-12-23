@@ -219,7 +219,7 @@ public partial class atom_movable
                 if (right_leg != null)
                     await right_leg.receive_damage(brute: 200);
                 if (left_leg != null || right_leg != null)
-                    carbon_target.visible_message(span_danger(I18n.T(Tx.s_legs_shatter_with_a_sickening_crunch, carbon_target)), span_userdanger("Your legs shatter with a sickening crunch!"));
+                    carbon_target.visible_message(span_danger(I18n.T(Tx.s_legs_shatter_with_a_sickening_crunch, carbon_target)), span_userdanger(I18n.T(Tx.your_legs_shatter_with_a_sickening_crunc)));
                 return TRUE;
             }
             case CRUSH_CRIT_PARAPLEGIC: // paralyze this binch
@@ -256,7 +256,7 @@ public partial class atom_movable
                 {
                     if (Dm.truthy(await carbon_head.dismember()))
                     {
-                        carbon_target.visible_message(span_danger(I18n.T(Tx.explodes_in_a_shower_of_gore_beneath, carbon_head, this)), span_userdanger("Oh f-"));
+                        carbon_target.visible_message(span_danger(I18n.T(Tx.explodes_in_a_shower_of_gore_beneath, carbon_head, this)), span_userdanger(I18n.T(Tx.oh_f)));
                         await carbon_head.drop_organs();
                         qdel(carbon_head);
                         Dm.@new<obj_effect_gibspawner_human_bodypartless>(get_turf(carbon_target), carbon_target);

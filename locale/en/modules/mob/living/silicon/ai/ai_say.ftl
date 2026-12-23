@@ -6,3 +6,5 @@ wireless-interface-disabled-unable-to-in = Wireless interface disabled, unable t
 these-words-are-not-available-on-the = These words are not available on the announcement system: { $a1 }.
 text = ({ $a1 })
 announces = { $a1 } announces:
+warning-misuse-of-this-verb-can-result = WARNING: Misuse of this verb can result in you being job banned. More help is available in 'Announcement Help'
+announcement = Announcement

@@ -193,10 +193,10 @@ public partial class obj_item_clothing_head_utility_chefhat : obj_item_clothing_
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         user.visible_message(span_suicide(I18n.T(Tx.is_donning_it_looks_like_trying_to, user, this, user.p_theyre())));
-        await user.say("Bork Bork Bork!", forced: "chef hat suicide");
+        await user.say(I18n.T(Tx.bork_bork_bork), forced: "chef hat suicide");
         await sleep(2 * SECONDS);
         user.visible_message(span_suicide(I18n.T(Tx.climbs_into_an_imaginary_oven, user)));
-        await user.say("BOOORK!", forced: "chef hat suicide");
+        await user.say(I18n.T(Tx.booork), forced: "chef hat suicide");
         playsound(user, Dm.resource("sound/machines/ding.ogg"), 50, TRUE);
         return FIRELOSS;
     }

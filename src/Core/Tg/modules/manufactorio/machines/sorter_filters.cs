@@ -54,7 +54,7 @@ public partial class datum_sortrouter_filter : datum
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:30
     public virtual async DmTask edit(mob user = null)
     {
-        to_chat(user, "This filter is not editable.");
+        to_chat(user, I18n.T(Tx.this_filter_is_not_editable));
     }
 
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:33
@@ -100,7 +100,7 @@ public partial class datum_sortrouter_filter_is_tagged : datum_sortrouter_filter
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:56
     public override async DmTask edit(mob user = null)
     {
-        object target = await tgui_input_list(user, "Select a tag", "Tag", (DmList)sort_list(GLOB.TAGGERLOCATIONS));
+        object target = await tgui_input_list(user, I18n.T(Tx.select_a_tag), I18n.T(Tx.tag), (DmList)sort_list(GLOB.TAGGERLOCATIONS));
         if (target == null || !Dm.truthy(await user.can_perform_action(sorter, ALLOW_SILICON_REACH)))
             return;
         value = GLOB.TAGGERLOCATIONS.Find(target);
@@ -131,7 +131,7 @@ public partial class datum_sortrouter_filter_name_contains : datum_sortrouter_fi
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:76
     public override async DmTask edit(mob user = null)
     {
-        object target = await tgui_input_text(user, "What should it contain?", "Name", value, 12);
+        object target = await tgui_input_text(user, I18n.T(Tx.what_should_it_contain), I18n.T(Tx.name), value, 12);
         if (target == null || !Dm.truthy(await user.can_perform_action(sorter, ALLOW_SILICON_REACH)))
             return;
         value = target;
@@ -160,7 +160,7 @@ public partial class datum_sortrouter_filter_is_path_specific : datum_sortrouter
         if (!Dm.truthy(currently_listening))
         {
             name = "awaiting item";
-            to_chat(user, "Hit the sorter with the item of choice to set the filter.");
+            to_chat(user, I18n.T(Tx.hit_the_sorter_with_the_item_of));
             sorter.balloon_alert(user, I18n.T(Tx.awaiting_item));
             currently_listening = TRUE;
             RegisterSignal(sorter, COMSIG_ATOM_ATTACKBY, nameof(sorter_hit));

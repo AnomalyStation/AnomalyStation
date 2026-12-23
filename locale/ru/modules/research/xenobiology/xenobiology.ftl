@@ -321,3 +321,5 @@ fireproofed = { GENDER($a1) ->
        *[male] огнеупорном
     } { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
+# machine draft
+intelligence-potion-2 = зелье интеллекта

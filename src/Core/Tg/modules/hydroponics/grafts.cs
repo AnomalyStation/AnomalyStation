@@ -70,7 +70,7 @@ public partial class obj_item_graft : obj_item
 
         // a graft made without a mother plant keeps the apple seed's path, and tg reads plantname of that path: a runtime in tg
         if (plant_dna is obj_item_seeds dna_seed)
-            name += Dm.text(" ([])", dna_seed.plantname);
+            name = I18n.Kept(Tx.name_plant, name, dna_seed.plantname);
 
         // tg: code/modules/hydroponics/grafts.dm:37  var/static/list/hovering_item_typechecks (a proc-level static, rules 10.6)
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_item_graft__Initialize__hovering_item_typechecks));

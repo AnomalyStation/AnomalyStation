@@ -16,3 +16,5 @@ you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2
 it-has-a-slot-installed-for-an-3 = Имеется слот для интелкарты, и он, похоже, занят.
 # machine draft
 safeties-prevent-you-from-removing-the-c = Предохранители не дают извлечь карту, пока не завершится восстановление...
+# machine draft
+your-core-files-are-being-restored = Ваши файлы ядра восстанавливаются!

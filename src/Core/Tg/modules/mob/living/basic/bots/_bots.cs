@@ -218,10 +218,10 @@ public partial class mob_living_basic_bot : mob_living_basic
             return;
         if (user != null)
             log_combat(user, this, Dm.text("ejected [] from control of [] ([]).", key_name(this), this, Dm.initial(this, (mob_living_basic_bot p) => p.name)));
-        to_chat(this, span_warning("You feel yourself fade as your personality matrix is reset!"));
+        to_chat(this, span_warning(I18n.T(Tx.you_feel_yourself_fade_as_your_personali)));
         ghostize(can_reenter_corpse: FALSE);
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-        speak("Personality matrix reset!");
+        speak(I18n.T(Tx.personality_matrix_reset));
         key = null;
     }
 
@@ -230,7 +230,7 @@ public partial class mob_living_basic_bot : mob_living_basic
     public virtual object check_possession(mob potential_possessor = null)
     {
         if (!Dm.truthy(can_be_possessed))
-            to_chat(potential_possessor, span_warning("The bot's personality download has been disabled!"));
+            to_chat(potential_possessor, span_warning(I18n.T(Tx.the_bots_personality_download_has_been_d)));
         return can_be_possessed;
     }
 
@@ -239,7 +239,7 @@ public partial class mob_living_basic_bot : mob_living_basic
     public virtual async DmTask post_possession()
     {
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-        speak("New personality installed successfully!");
+        speak(I18n.T(Tx.new_personality_installed_successfully));
         await rename(this);
     }
 
@@ -250,8 +250,8 @@ public partial class mob_living_basic_bot : mob_living_basic
         object new_name = await sanitize_name(
             reject_bad_text(await tgui_input_text(
                 user: user,
-                message: Dm.text("This machine is designated []. Would you like to update [] registration?", real_name, p_their()),
-                title: "Name change",
+                message: I18n.T(Tx.this_machine_is_designated_would_you_lik, real_name, p_their()),
+                title: I18n.T(Tx.name_change),
                 @default: real_name,
                 max_length: MAX_NAME_LEN)),
             allow_numbers: TRUE);
@@ -261,8 +261,8 @@ public partial class mob_living_basic_bot : mob_living_basic
         {
             object accepted = await tgui_alert(
                 this,
-                message: Dm.text("Do you wish to be renamed to []?", new_name),
-                title: "Name change",
+                message: I18n.T(Tx.do_you_wish_to_be_renamed_to, new_name),
+                title: I18n.T(Tx.name_change),
                 buttons: Dm.list("Yes", "No"));
             if (!Dm.eq(accepted, "Yes") || QDELETED(this))
                 return;
@@ -296,7 +296,7 @@ public partial class mob_living_basic_bot : mob_living_basic
     // tg: code/modules/mob/living/basic/bots/_bots.dm:316
     public virtual async DmTask explode()
     {
-        visible_message(span_boldnotice(Dm.text("[] blows apart!", this)));
+        visible_message(span_boldnotice(I18n.T(Tx.blows_apart, this)));
         do_sparks(3, TRUE, this);
         atom location_destroyed = drop_location() as atom;
         if (prob(50))
@@ -323,7 +323,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         set_mode_flags(Dm.bitand(bot_mode_flags, Dm.bitnot(BOT_MODE_REMOTE_ENABLED))); //Manually emagging the bot also locks the AI from controlling it.
         await bot_reset();
         turn_on(); //The bot automatically turns on when emagged, unless recently hit with EMP.
-        to_chat(this, span_userdanger("(#$*#$^^( OVERRIDE DETECTED"));
+        to_chat(this, span_userdanger(I18n.T(Tx.override_detected)));
         to_chat(this, span_boldnotice(get_emagged_message() as string));
         if (user != null)
             log_combat(user, this, "emagged");
@@ -354,7 +354,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         {
             Dm.append(ref dot, span_notice(I18n.T(Tx.control_panel_is, p_Their(), locked ? "locked" : "unlocked")));
             if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)) && (issilicon(user) || Dm.truthy(await user.Adjacent(this))))
-                Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_to_control_panel, issilicon(user) ? "" : "or use your ID on ", p_them(), locked ? "unlock" : "lock", p_their())));
+                Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_to_control_panel, issilicon(user) ? "" : I18n.T(Tx.or_use_your_id_on), p_them(), locked ? "unlock" : "lock", p_their())));
         }
         if (paicard == null)
             return dot;
@@ -402,7 +402,7 @@ public partial class mob_living_basic_bot : mob_living_basic
             await ui_interact(user);
             return null;
         }
-        to_chat(user, span_warning(Dm.text("[]'s interface is not responding!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.s_interface_is_not_responding, this)));
         return null;
     }
 
@@ -444,7 +444,7 @@ public partial class mob_living_basic_bot : mob_living_basic
             return null;
         }
         bot_access_flags = Dm.bitxor(bot_access_flags, BOT_COVER_LOCKED);
-        to_chat(user, span_notice(Dm.text("Controls are now [].", Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED)) ? "locked" : "unlocked")));
+        to_chat(user, span_notice(I18n.T(Tx.controls_are_now, Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED)) ? "locked" : "unlocked")));
         return TRUE;
     }
 
@@ -453,13 +453,13 @@ public partial class mob_living_basic_bot : mob_living_basic
     {
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED)))
         {
-            to_chat(user, span_warning("The maintenance panel is locked!"));
+            to_chat(user, span_warning(I18n.T(Tx.the_maintenance_panel_is_locked)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         tool.play_tool_sound(this);
         bot_access_flags = Dm.bitxor(bot_access_flags, BOT_COVER_MAINTS_OPEN);
-        to_chat(user, span_notice(Dm.text("The maintenance panel is now [].", Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)) ? "opened" : "closed")));
+        to_chat(user, span_notice(I18n.T(Tx.the_maintenance_panel_is_now, Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)) ? "opened" : "closed")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -486,7 +486,7 @@ public partial class mob_living_basic_bot : mob_living_basic
             return ITEM_INTERACT_SUCCESS;
 
         await heal_overall_damage(10);
-        user.visible_message(span_notice(Dm.text("[] repairs []!", user, this)), span_notice(Dm.text("You repair [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.repairs, user, this)), span_notice(I18n.T(Tx.you_repair, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -519,8 +519,8 @@ public partial class mob_living_basic_bot : mob_living_basic
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(Dm.text("[] uses [] to pull [] out of []!", user, tool, paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))),
-            span_notice(Dm.text("You pull [] out of [] with [].", paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name), tool)));
+            span_notice(I18n.T(Tx.uses_to_pull_out_of, user, tool, paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))),
+            span_notice(I18n.T(Tx.you_pull_out_of_with, paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name), tool)));
 
         await ejectpai(user);
         return ITEM_INTERACT_SUCCESS;
@@ -563,7 +563,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         if (paicard != null)
         {
             await paicard.emp_act(severity);
-            visible_message(span_notice(Dm.text("[] flies out of []!", paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))), span_warning(Dm.text("You are forcefully ejected from []!", Dm.initial(this, (mob_living_basic_bot p) => p.name))));
+            visible_message(span_notice(I18n.T(Tx.flies_out_of, paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))), span_warning(I18n.T(Tx.you_are_forcefully_ejected_from, Dm.initial(this, (mob_living_basic_bot p) => p.name))));
             await ejectpai();
         }
 
@@ -668,7 +668,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         mob_living ai_caller = calling_ai_ref.resolve() as mob_living;
         if (ai_caller == null)
             return;
-        to_chat(ai_caller, span_danger("Call command to a bot has been reset."));
+        to_chat(ai_caller, span_danger(I18n.T(Tx.call_command_to_a_bot_has_been)));
         calling_ai_ref = null;
     }
 
@@ -781,30 +781,30 @@ public partial class mob_living_basic_bot : mob_living_basic
                 {
                     bot_access_flags = Dm.bitor(bot_access_flags, Dm.bitor(BOT_COVER_LOCKED, Dm.bitor(BOT_COVER_EMAGGED, BOT_COVER_HACKED)));
                     emag_effects(the_user);
-                    to_chat(the_user, span_warning(Dm.text("You overload []'s [].", this, hackables)));
+                    to_chat(the_user, span_warning(I18n.T(Tx.you_overload_s, this, hackables)));
                     message_admins(Dm.text("Safety lock of [] was disabled by [] in []", ADMIN_LOOKUPFLW(this), ADMIN_LOOKUPFLW(the_user), ADMIN_VERBOSEJMP(the_user)));
                     the_user.log_message(Dm.text("disabled safety lock of []", the_user), LOG_GAME);
                     await bot_reset();
-                    to_chat(this, span_userdanger("(#$*#$^^( OVERRIDE DETECTED"));
+                    to_chat(this, span_userdanger(I18n.T(Tx.override_detected)));
                     to_chat(this, span_boldnotice(get_emagged_message() as string));
                     return null;
                 }
                 if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_HACKED)))
                 {
-                    to_chat(the_user, span_bolddanger(Dm.text("You fail to repair []'s [].", this, hackables)));
+                    to_chat(the_user, span_bolddanger(I18n.T(Tx.you_fail_to_repair_s, this, hackables)));
                     return null;
                 }
                 bot_access_flags = Dm.bitand(bot_access_flags, Dm.bitnot(Dm.bitor(BOT_COVER_EMAGGED, BOT_COVER_HACKED)));
-                to_chat(the_user, span_notice(Dm.text("You reset the []'s [].", this, hackables)));
+                to_chat(the_user, span_notice(I18n.T(Tx.you_reset_the_s, this, hackables)));
                 the_user.log_message(Dm.text("re-enabled safety lock of []", this), LOG_GAME);
                 await bot_reset();
-                to_chat(this, span_userdanger("Software restored to standard."));
+                to_chat(this, span_userdanger(I18n.T(Tx.software_restored_to_standard)));
                 to_chat(this, span_boldnotice(possessed_message));
                 break;
             case "eject_pai":
                 if (paicard == null)
                     return null;
-                to_chat(the_user, span_notice(Dm.text("You eject [] from [].", paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))));
+                to_chat(the_user, span_notice(I18n.T(Tx.you_eject_from, paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))));
                 await ejectpai(the_user);
                 break;
             case "toggle_personality":
@@ -944,7 +944,7 @@ public partial class mob_living_basic_bot : mob_living_basic
     {
         if (!Dm.truthy(await allowed__proc(user)) || paicard == null)
             return;
-        speak("Ejecting personality chip.", radio_channel);
+        speak(I18n.T(Tx.ejecting_personality_chip), radio_channel);
         await ejectpai(user);
     }
 
@@ -1024,7 +1024,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         (ai_controller as datum_ai_controller)?.set_blackboard_key(BB_BOT_SUMMON_TARGET, destination);
         DmList access_to_grant = Dm.truthy(grant_all_access) ? SSid_access.accesses_by_region[REGION_ALL_STATION] as DmList : Dm.add(user_access, initial_access) as DmList;
         access_card.set_access(access_to_grant);
-        speak("Responding.", radio_channel);
+        speak(I18n.T(Tx.responding), radio_channel);
         update_bot_mode(new_mode: BOT_SUMMON);
         if (client != null) //if we're sentient, we reset ourselves after a short period
             _addtimer(Dm.@new<datum_callback>(this, nameof(bot_reset)), SENTIENT_BOT_RESET_TIMER, file: "code/modules/mob/living/basic/bots/_bots.dm", line: 822);

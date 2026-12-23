@@ -18,3 +18,7 @@ cant-pass-as-employee = за сотрудника не сойти!
 records-already-exist = записи уже существуют!
 # machine draft
 no-records-found = записей не найдено!
+# machine draft
+announce-arrival-of-as = Объявить о прибытии { CASE($a1, "gen") } в должности «{ $a2 }»?
+# machine draft
+are-you-ready = Вы готовы?

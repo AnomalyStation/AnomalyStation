@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot_paranormal;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class mob_living_basic_bot_mulebot_paranormal : mob_living_basic_
     [SignalHandler]
     public virtual void ghost_moved()
     {
-        visible_message(span_notice("The ghostly figure vanishes..."));
+        visible_message(span_notice(I18n.T(Tx.the_ghostly_figure_vanishes)));
         UnregisterSignal(load, COMSIG_MOVABLE_MOVED);
         Waiting.NoSleep(unload());
     }

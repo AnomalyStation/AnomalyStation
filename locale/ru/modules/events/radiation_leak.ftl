@@ -36,7 +36,7 @@ analyzing-its-readings = проанализировать показатели
 # BandaStation: code/modules/events/radiation_leak.dm
 cutting-some-excess-wires = обрезать лишние провода
 # BandaStation: code/modules/events/radiation_leak.dm
-starts-to-emanate-a-horrible-green-gas = { $a1 } начинает испускать ужасный зеленый газ!
+starts-to-emanate-a-horrible-green-gas = { CAPITALIZE($a1) } начинает испускать ужасный зеленый газ!
 # machine draft
 its-emanating-a-green-gas-you-could = <i>Он испускает зелёный газ... Вероятно, вы можете остановить его с помощью { CASE($a1, "gen") }.</i>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -60,3 +60,5 @@ a-radiation-leak-has-been-detected-in = Обнаружена утечка рад
         [sensors] датчики показывают
        *[readings] приборы показывают
     }, что причиной служит находящийся там механизм. Почините его как можно скорее, чтобы остановить утечку.
+# machine draft
+an-unknown-area = неизвестная зона

@@ -11,3 +11,7 @@ wrench = wrench
 stack-full = stack full!
 overlapping-detected = overlapping { $a1 } detected!
 destroy-duct = Destroy duct
+select-a-layer = Select a layer
+layer = Layer
+select-a-color = Select a color
+color = Color

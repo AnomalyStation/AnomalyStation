@@ -5,11 +5,11 @@ the-patient-must-not-have-been-dissected = пациент ранее не дол
 # BandaStation: code/modules/surgery/operations/operation_dissection.dm
 you-begin-to-dissect = Вы начинаете вскрывать { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_dissection.dm
-begins-to-dissect = { $a1 } начинает вскрывать { CASE($a2, "gen") }.
+begins-to-dissect = { CAPITALIZE($a1) } начинает вскрывать { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_dissection.dm
 you-dissect-but-dont-find-anything-parti = Вы производите вскрытие { CASE($a1, "gen") }, но не находите ничего интересного.
 # BandaStation: code/modules/surgery/operations/operation_dissection.dm
-dissects = { $a1 } производит вскрытие { CASE($a2, "gen") }.
+dissects = { CAPITALIZE($a1) } производит вскрытие { CASE($a2, "gen") }.
 # machine draft
 you-dissect-discovering-point-of-data = Вы вскрываете { CASE($a1, "acc") }, получая { $a2 } { $a2 ->
         [one] единицу

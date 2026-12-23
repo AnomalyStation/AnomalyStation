@@ -207,7 +207,7 @@ is-too-close-to-use-on = { CAPITALIZE(CASE($a1, "nom")) } слишком бли�
 # machine draft
 are-stroking-the-head-of-with-a = { CAPITALIZE(CASE($a1, "nom")) } гладят { CASE($a2, "acc") } по голове банхаммером.
 # machine draft
-are-stroking-your-head-with-a-bangammer = { $a1 } гладят вас по голове банхаммером.
+are-stroking-your-head-with-a-bangammer = { CAPITALIZE($a1) } гладят вас по голове банхаммером.
 # machine draft
 you-hear-a-bangammer-stroking-a-head = Вы слышите, как банхаммер гладит чью-то голову.
 # machine draft

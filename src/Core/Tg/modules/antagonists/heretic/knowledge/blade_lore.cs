@@ -104,7 +104,7 @@ public partial class datum_heretic_knowledge_duel_stance : datum_heretic_knowled
     {
         var held_item = source.get_active_held_item() as obj_item;
         if (Dm.truthy(in_duelist_stance))
-            Dm.append(examine_list, span_warning(I18n.T(Tx.looks_unnaturally_poised, source, held_item != null && held_item.force >= 15 ? " and ready to strike out" : "")));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.looks_unnaturally_poised, source, held_item != null && held_item.force >= 15 ? I18n.T(Tx.and_ready_to_strike_out) : "")));
     }
 
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:152

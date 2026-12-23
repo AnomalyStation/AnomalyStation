@@ -241,7 +241,7 @@ public partial class mob_living_basic_bot_repairbot : mob_living_basic_bot
     {
         if (stack_to_use is not obj_item stack_item)
         {
-            to_chat(this, span_warning(Dm.text("You do not have anymore []!", stack_to_use)));
+            to_chat(this, span_warning(I18n.T(Tx.you_do_not_have_anymore, stack_to_use)));
             return;
         }
         await stack_item.melee_attack_chain(this, target);
@@ -459,7 +459,7 @@ public partial class mob_living_basic_bot_repairbot : mob_living_basic_bot
         await carried.set_bot(this);
         if (Dm.eq(carried.icon_state, "toolbox_default"))
             await carried.add_atom_colour(toolbox_color, FIXED_COLOUR_PRIORITY);
-        user.visible_message(span_warning(Dm.text("[] scoops up []!", user, this)));
+        user.visible_message(span_warning(I18n.T(Tx.scoops_up, user, this)));
         await user.put_in_hands(carried);
     }
 }

@@ -102,3 +102,39 @@ shuttle-blueprint-database = база данных чертежей шаттла
     .ins = базой данных чертежей шаттла ({ $a1 })
     .pre = базе данных чертежей шаттла ({ $a1 })
     .gender = female
+# machine draft
+tries-to-christen-the-shuttle-with = { CAPITALIZE(CASE($a1, "nom")) } пытается окрестить шаттл, орудие: { $a2 }
+# machine draft
+empty-fist = пустой кулак
+# machine draft
+you-try-to-christen-the-shuttle-with = Вы пытаетесь окрестить шаттл, орудие: { $a1 }
+# machine draft
+your-empty-fist = ваш пустой кулак
+# machine draft
+but-miss-hitting-instead = { $a1 }, но промахивается и попадает по { CASE($a3, "dat") }
+# machine draft
+but-miss-hitting-yourself-instead = { $a1 }, но промахиваетесь и попадаете по себе
+# machine draft
+what-a-klutz = { CAPITALIZE($a1) } Вот растяпа!
+# machine draft
+but-there-was-no-shuttle-to-christen = { CAPITALIZE($a1) }, но крестить оказалось нечего: шаттла нет!
+# machine draft
+but-youre-suppossed-to-do-that-outside = { CAPITALIZE($a1) }, но это надо делать <i>снаружи</i> шаттла!
+# machine draft
+but-miss-hitting-instead-2 = { CAPITALIZE($a1) }, но промахивается и попадает по { CASE($a3, "dat") }!
+# machine draft
+but-miss-hitting-instead-3 = { CAPITALIZE($a1) }, но промахиваетесь и попадаете по { CASE($a2, "dat") }!
+# machine draft
+which-isnt-a-glass-bottle = { CAPITALIZE($a1) } — а это не стеклянная бутылка!
+# machine draft
+thats-not-how-youre-supposed-to-do = { $a1 }! Так это не делается!
+# machine draft
+arent-you-supposed-to-use-a-glass = { $a1 }! Разве не нужна стеклянная бутылка?
+# machine draft
+but-theres-no-christening-fluid-in = { CAPITALIZE($a1) }, но в { CASE($a2, "pre") } нет жидкости для крещения!
+# machine draft
+but-no-right-to-do-so = { CAPITALIZE($a1) }, но не имеет на это права!
+# machine draft
+but-have-no-right-to-do-so = { CAPITALIZE($a1) }, но не имеете на это права!
+# machine draft
+though-the-dearth-of-christening-fluid-m = , хотя из-за нехватки крестильной жидкости зрелище вышло невпечатляющим

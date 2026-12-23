@@ -176,7 +176,7 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
         if (!Dm.truthy(can_deflect(attacker))) //allows for deniability
             return MARTIAL_ATTACK_INVALID;
 
-        if (Dm.truthy(await defender.check_block(attacker, 0, Dm.text("[]'s grab", attacker), UNARMED_ATTACK)))
+        if (Dm.truthy(await defender.check_block(attacker, 0, I18n.T(Tx.s_grab, attacker), UNARMED_ATTACK)))
             return MARTIAL_ATTACK_FAIL;
 
         await add_to_streak("G", defender);

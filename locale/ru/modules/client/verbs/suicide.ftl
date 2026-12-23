@@ -19,3 +19,7 @@ begins-to-fall-down-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начин�
     } волю к жизни.
 # machine draft
 you-hear-something-hitting-the-floor = Вы слышите, как что-то падает на пол.
+# machine draft
+are-you-sure-you-want-to-commit = Вы уверены, что хотите покончить с собой?
+# machine draft
+confirm-suicide = Подтверждение самоубийства

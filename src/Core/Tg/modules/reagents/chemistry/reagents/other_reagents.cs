@@ -667,7 +667,7 @@ public partial class datum_reagent_mulligan : datum_reagent
         if (affected_mob is not mob_living_carbon_human affected_human)
             return dot;
         to_chat(affected_human, span_boldwarning(I18n.T(Tx.you_grit_your_teeth_in_pain_as)));
-        affected_human.visible_message(Dm.text("<b>[]</b> suddenly transforms!", affected_human));
+        affected_human.visible_message(I18n.T(Tx.suddenly_transforms, affected_human));
         await randomize_human_normie(affected_human);
         return dot;
     }
@@ -1006,7 +1006,7 @@ public partial class datum_reagent_water_holywater : datum_reagent_water
             await mob.set_dizzy_if_lower(10 * SECONDS);
             if (Dm.truthy(IS_CULTIST(mob)) && SPT_PROB(10, seconds_per_tick))
             {
-                await mob.say(pick("Av'te Nar'Sie", "Pa'lid Mors", "INO INO ORA ANA", "SAT ANA!", "Daim'niodeis Arc'iai Le'eones", "R'ge Na'sie", "Diabo us Vo'iscum", "Eld' Mon Nobis"), forced: "holy water");
+                await mob.say(pick(I18n.T(Tx.avte_narsie), I18n.T(Tx.palid_mors), I18n.T(Tx.ino_ino_ora_ana), I18n.T(Tx.sat_ana), I18n.T(Tx.daimniodeis_arciai_leeones), I18n.T(Tx.rge_nasie), I18n.T(Tx.diabo_us_voiscum), I18n.T(Tx.eld_mon_nobis)), forced: "holy water");
                 if (prob(10))
                 {
                     mob.visible_message(span_danger(I18n.T(Tx.starts_having_a_seizure, mob)), span_userdanger(I18n.T(Tx.you_have_a_seizure)));
@@ -1284,7 +1284,7 @@ public partial class datum_reagent_spraytan : datum_reagent
             }
         }
         if (SPT_PROB(5, seconds_per_tick))
-            await affected_mob.say(pick("Shit was SO cash.", "You are everything bad in the world.", "What sports do you play, other than 'jack off to naked drawn Japanese people?'", "Don???t be a stranger. Just hit me with your best shot.", "My name is John and I hate every single one of you."), forced: typeof(datum_reagent_spraytan));
+            await affected_mob.say(pick(I18n.T(Tx.shit_was_so_cash), I18n.T(Tx.you_are_everything_bad_in_the_world), I18n.T(Tx.what_sports_do_you_play_other_than), I18n.T(Tx.don_t_be_a_stranger_just_hit), I18n.T(Tx.my_name_is_john_and_i_hate)), forced: typeof(datum_reagent_spraytan));
         return dot;
     }
 }
@@ -1885,7 +1885,7 @@ public partial class datum_reagent_carpet_royal : datum_reagent_carpet
                 if (SPT_PROB(5, seconds_per_tick))
                     to_chat(mob, I18n.T(Tx.you_feel_like_royalty));
                 if (SPT_PROB(2.5f, seconds_per_tick))
-                    await mob.say(pick("Peasants..", "This carpet is worth more than your contracts!", "I could fire you at any time..."), forced: "royal carpet");
+                    await mob.say(pick(I18n.T(Tx.peasants), I18n.T(Tx.this_carpet_is_worth_more_than_your), I18n.T(Tx.i_could_fire_you_at_any_time)), forced: "royal carpet");
             }
 
             // The quartermaster, as a semi-head, has a "pretender royal" metabolism
@@ -2202,7 +2202,7 @@ public partial class datum_reagent_royal_bee_jelly : datum_reagent
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         var mob = (mob_living_carbon)affected_mob;
         if (SPT_PROB(1, seconds_per_tick))
-            await mob.say(pick("Bzzz...", "BZZ BZZ", "Bzzzzzzzzzzz..."), forced: "royal bee jelly");
+            await mob.say(pick(I18n.T(Tx.bzzz), I18n.T(Tx.bzz_bzz), I18n.T(Tx.bzzzzzzzzzzz)), forced: "royal bee jelly");
         return dot;
     }
 }
@@ -2691,7 +2691,7 @@ public partial class datum_reagent_ants : datum_reagent
         if (SPT_PROB(5, seconds_per_tick))
         {
             if (SPT_PROB(5, seconds_per_tick)) //Super rare statement
-                await victim.say("AUGH NO NOT THE ANTS! NOT THE ANTS! AAAAUUGH THEY'RE IN MY EYES! MY EYES! AUUGH!!", forced: type);
+                await victim.say(I18n.T(Tx.augh_no_not_the_ants_not_the), forced: type);
             else
                 await victim.say(pick(ant_screams), forced: type);
         }

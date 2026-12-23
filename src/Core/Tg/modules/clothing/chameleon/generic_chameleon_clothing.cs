@@ -132,7 +132,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
         {
             if (Dm.truthy(SStts.tts_enabled))
             {
-                object popup_input = await tgui_input_list(user, "Choose Action", "Chameleon Mask", Dm.list("Spoof Crew Manifest Voice", "Spoof Any Voice", "Cancel"));
+                object popup_input = await tgui_input_list(user, I18n.T(Tx.choose_action), I18n.T(Tx.chameleon_mask), Dm.list("Spoof Crew Manifest Voice", "Spoof Any Voice", "Cancel"));
                 if (!Dm.truthy(popup_input) || !Dm.truthy(await after_input_check(user)))
                     return null;
                 if (Dm.eq(popup_input, "Spoof Crew Manifest Voice"))
@@ -144,7 +144,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
                             Dm.append(possible_voices, target.name);
                         CHECK_TICK();
                     }
-                    object voice_choice = await tgui_input_list(user, "Choose what voice to use as a disguise", "Voice Selection", possible_voices);
+                    object voice_choice = await tgui_input_list(user, I18n.T(Tx.choose_what_voice_to_use_as_a), I18n.T(Tx.voice_selection), possible_voices);
                     if (voice_choice == null || !Dm.truthy(await after_input_check(user)))
                     {
                         to_chat(user, span_warning(I18n.T(Tx.no_choice_selected_audible_voice_changin)));
@@ -165,7 +165,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
                 }
                 else if (Dm.eq(popup_input, "Spoof Any Voice"))
                 {
-                    object voice_choice = await tgui_input_list(user, "Choose what voice to use as a disguise", "Voice Selection", SStts.available_speakers);
+                    object voice_choice = await tgui_input_list(user, I18n.T(Tx.choose_what_voice_to_use_as_a), I18n.T(Tx.voice_selection), SStts.available_speakers);
                     if (voice_choice == null || !Dm.truthy(await after_input_check(user)))
                     {
                         to_chat(user, span_warning(I18n.T(Tx.no_choice_selected_audible_voice_changin)));

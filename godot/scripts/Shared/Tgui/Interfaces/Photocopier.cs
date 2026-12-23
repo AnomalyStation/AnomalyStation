@@ -205,7 +205,7 @@ public static class Photocopier
         string searchText = c.UseState("searchText", "");
         List<UiValue> sortedBlanks = c.Data.Arr("blanks").OrderBy(b => b.Str("name"), StringComparer.Ordinal).ToList();
         IEnumerable<UiValue> visibleBlanks = !string.IsNullOrEmpty(searchText)
-            ? sortedBlanks.Where(b => b.Str("name").Contains(searchText, StringComparison.OrdinalIgnoreCase))
+            ? sortedBlanks.Where(b => Loc.Matches(searchText, b.Str("name")))
             : selectedCategory == Tx.all_blanks.Text
                 ? sortedBlanks
                 : sortedBlanks.Where(b => b.Str("category") == selectedCategory);

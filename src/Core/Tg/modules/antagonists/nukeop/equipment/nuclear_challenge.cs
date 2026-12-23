@@ -45,8 +45,8 @@ public partial class obj_item_nuclear_challenge : obj_item
             return null;
 
         declaring_war = TRUE;
-        object are_you_sure = await tgui_alert(user, Dm.text("Consult your team carefully before you declare war on []. Are you sure you want to alert the enemy crew? You have [] to decide.",
-            station_name(), DisplayTimeText(CHALLENGE_TIME_LIMIT - world.time - Dm.num(SSticker.round_start_time))), "Declare war?", Dm.list("Yes", "No"));
+        object are_you_sure = await tgui_alert(user, I18n.T(Tx.consult_your_team_carefully_before_you_d,
+            station_name(), DisplayTimeText(CHALLENGE_TIME_LIMIT - world.time - Dm.num(SSticker.round_start_time))), I18n.T(Tx.declare_war), Dm.list("Yes", "No"));
         declaring_war = FALSE;
 
         if (!Dm.truthy(check_allowed(living)))
@@ -61,7 +61,7 @@ public partial class obj_item_nuclear_challenge : obj_item
         object war_declaration = I18n.T(Tx.a_syndicate_fringe_group_has_declared_th, station_name());
 
         declaring_war = TRUE;
-        object custom_threat = await tgui_alert(user, "Do you want to customize your declaration?", "Customize?", Dm.list("Yes", "No"));
+        object custom_threat = await tgui_alert(user, I18n.T(Tx.do_you_want_to_customize_your_declaratio), I18n.T(Tx.customize), Dm.list("Yes", "No"));
         declaring_war = FALSE;
 
         if (!Dm.truthy(check_allowed(living)))
@@ -70,7 +70,7 @@ public partial class obj_item_nuclear_challenge : obj_item
         if (Dm.eq(custom_threat, "Yes"))
         {
             declaring_war = TRUE;
-            war_declaration = I18n.Verbatim(await tgui_input_text(user, "Insert your custom declaration", "Declaration", max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE) as string);
+            war_declaration = I18n.Verbatim(await tgui_input_text(user, I18n.T(Tx.insert_your_custom_declaration), I18n.T(Tx.declaration), max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE) as string);
             declaring_war = FALSE;
         }
 
@@ -85,22 +85,22 @@ public partial class obj_item_nuclear_challenge : obj_item
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_challenge.dm:55
     public virtual async DmTask force_war()
     {
-        object are_you_sure = await tgui_alert(usr, Dm.text("Are you sure you wish to force a war declaration?[]",
-            GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? " Note, the player count is under the required limit." : ""), "Declare war?", Dm.list("Yes", "No"));
+        object are_you_sure = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_wish_to_force,
+            GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? I18n.T(Tx.note_the_player_count_is_under_the) : ""), I18n.T(Tx.declare_war), Dm.list("Yes", "No"));
 
         if (!Dm.eq(are_you_sure, "Yes"))
             return;
 
         object war_declaration = I18n.T(Tx.a_syndicate_fringe_group_has_declared_th, station_name());
 
-        object custom_threat = await tgui_alert(usr, "Do you want to customize the declaration?", "Customize?", Dm.list("Yes", "No"));
+        object custom_threat = await tgui_alert(usr, I18n.T(Tx.do_you_want_to_customize_the_declaration), I18n.T(Tx.customize), Dm.list("Yes", "No"));
 
         if (Dm.eq(custom_threat, "Yes"))
-            war_declaration = I18n.Verbatim(await tgui_input_text(usr, "Insert your custom declaration", "Declaration", max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE) as string);
+            war_declaration = I18n.Verbatim(await tgui_input_text(usr, I18n.T(Tx.insert_your_custom_declaration), I18n.T(Tx.declaration), max_length: MAX_MESSAGE_LEN, multiline: TRUE, encode: FALSE) as string);
 
         if (!Dm.truthy(war_declaration))
         {
-            await tgui_alert(usr, "Invalid war declaration.", "Poor Choice of Words");
+            await tgui_alert(usr, I18n.T(Tx.invalid_war_declaration), I18n.T(Tx.poor_choice_of_words));
             return;
         }
 
@@ -108,7 +108,7 @@ public partial class obj_item_nuclear_challenge : obj_item
         {
             if (Dm.truthy(board.challenge_start_time))
             {
-                await tgui_alert(usr, "War has already been declared!", "War Was Declared");
+                await tgui_alert(usr, I18n.T(Tx.war_has_already_been_declared), I18n.T(Tx.war_was_declared));
                 return;
             }
         }
@@ -264,8 +264,8 @@ public partial class obj_item_nuclear_challenge_literally_just_does_the_message 
     public override async DmTask war_was_declared(mob_living user = null, object memo = null)
     {
         // #ifndef TESTING: production builds ask the admin once more
-        object are_you_sure = await tgui_alert(user, "Last second reminder that fake war declarations is a horrible idea and yes, this does the whole shebang, so be careful what you're doing.",
-            "Don't do it", Dm.list("I'm sure", "You're right"));
+        object are_you_sure = await tgui_alert(user, I18n.T(Tx.last_second_reminder_that_fake_war_decla),
+            I18n.T(Tx.dont_do_it), Dm.list("I'm sure", "You're right"));
         if (!Dm.eq(are_you_sure, "I'm sure"))
             return;
 

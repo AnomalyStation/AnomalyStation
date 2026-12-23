@@ -3,7 +3,7 @@ you-could-adjust-its-corners-with-a = Подтяните <b>болты</b> дл�
 # BandaStation: code/game/turfs/closed/walls.dm
 the-outer-plating-is-welded-firmly-in = Внешняя обшивка накрепко <b>приварена</b> к каркасу.
 # BandaStation: code/game/turfs/closed/walls.dm
-smashes = { $a1 } крушит { CASE($a2, "acc") }!
+smashes = { CAPITALIZE($a1) } крушит { CASE($a2, "acc") }!
 # BandaStation: code/game/turfs/closed/walls.dm
 you-smash = Вы крушите { CASE($a1, "acc") }!
 # BandaStation: code/game/turfs/closed/walls.dm
@@ -36,3 +36,13 @@ you-adjust = Вы регулируете угол { CASE($a1, "acc") }.
 adjust-wall-corner = Изменить угол стены
 # machine draft
 build-wall-support = Построить опору стены
+# machine draft
+raaaaaaaargh = ;РРРААААААААРГХ!
+# machine draft
+hnnnnnnnnnggggggh = ;ХНННННННННГГГГГГХ!
+# machine draft
+gwaaaaaaaarrrhhh = ;ГВААААААААРРРХХХ!
+# machine draft
+nnnnnnnngggggggghh = ННННННННГГГГГГГГХХ!
+# machine draft
+aaaaaaarrrgh = ;АААААААРРРГХ!

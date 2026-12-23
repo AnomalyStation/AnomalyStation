@@ -63,3 +63,5 @@ reagent-processing-stopped = Обработка реагентов остано�
 will-not-fit-into-the-sleeper-because-2 = { CAPITALIZE(CASE($a1, "nom")) } не поместится в спальную капсулу: мешают прикреплённые существа!
 # machine draft
 the-might-be-lethally-chambered-you-dont = Возможно, в { CASE($a1, "pre") } смертельный заряд! Вы не хотите никому навредить...
+# machine draft
+added-to-production = { $a1 } — добавлено в производство

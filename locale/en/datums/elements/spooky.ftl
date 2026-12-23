@@ -7,3 +7,4 @@ a-new-life-and-identity-has-begun = A new life and identity has begun.{ $a1 } Yo
 the-spooky-gods-forgot-to-ship-your = The spooky gods forgot to ship your instrument. Better luck next unlife.
 enter-your-new-skeleton-name = Enter your new skeleton name
 spookifier = Spookifier
+help-your-fellow-skeletons-into-bringing = {" "}Help your fellow skeletons into bringing out the spooky-pocalypse.

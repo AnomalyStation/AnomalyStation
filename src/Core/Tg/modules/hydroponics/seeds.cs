@@ -539,7 +539,7 @@ public partial class obj_item_seeds : obj_item
         object dot = input;
         if (product != null && !Dm.truthy(productdesc))
             productdesc = Dm.initial(product, (obj_item p) => p.desc);
-        object newproductdesc = await tgui_input_text(user, "Write a new product description", "Product Description", productdesc, max_length: MAX_DESC_LEN);
+        object newproductdesc = await tgui_input_text(user, I18n.T(Tx.write_a_new_product_description), I18n.T(Tx.product_description), productdesc, max_length: MAX_DESC_LEN);
         if (newproductdesc == null)
             return dot;
         if (!Dm.truthy(await user.can_perform_action(this)))

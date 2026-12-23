@@ -338,6 +338,103 @@ public class KeyedTextGameplayTests
     }
 
     /// <summary>
+    /// The made names the client draws with no hover: a mob's tag, an item lying near, in a hand and in a storage. Alice's client joins in
+    /// another language, Carol's changes to it while she plays, Bob's stays English.
+    /// </summary>
+    [Fact]
+    public void Made_names_of_things_in_sight_and_carried_come_with_their_records()
+    {
+        var config = new ServerConfig { Seed = 19120, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19120, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        mob b = In(w, () => (GLOB.directory["bob"] as client).mob);
+        obj_item_card_id Card(object at, string owner)
+        {
+            var card = Dm.@new<obj_item_card_id_advanced>(at);
+            card.registered_name = owner;
+            card.assignment = "Assistant";
+            card.update_label();
+            return card;
+        }
+        (obj_item_card_id lying, mob mule, obj_item typed) = In(w, () =>
+        {
+            mob mouse = Dm.@new<mob_living_basic_mouse>(b.loc);
+            mouse.name = I18n.Kept(Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot.mulebot_2, "Zq7");
+            obj_item driver = Dm.@new<obj_item_screwdriver>(b.loc);
+            driver.name = new string("Zq Ann's ID Card (Assistant)"); // what a player typed
+            return (Card(b.loc, "Zq Ann"), mouse, driver);
+        });
+
+        var client = new GameClient(w.Network.CreateClient(), "127.0.0.1", w.Server.Port, "Alice") { Localized = true };
+        Assert.Equal(FeedPhase.Playing, w.Connect(client));
+        RealHeadlessWorld.Player alice = w.Adopt("Alice", client), carol = w.Join("Carol");
+        bool other = false;
+        carol.Session.ShowsAnotherLanguage = () => other;
+        bob.Session.ShowsAnotherLanguage = () => false;
+        ReplicaWorld seen = alice.Session.Replica;
+        w.Run(Second);
+        // Alice gets a card in a hand, a labelled tool in the other and a card in a backpack
+        (obj_item held, obj_item labelled, obj_item stored) = In(w, () =>
+        {
+            var body = (mob_living_carbon_human)(GLOB.directory["alice"] as client).mob;
+            foreach (object item in new object[] { body.back, body.get_item_for_held_index(1), body.get_item_for_held_index(2) })
+                if (item != null) GlobalProcs.qdel(item);
+            var backpack = Dm.@new<obj_item_storage_backpack>(body.loc);
+            Assert.True(Dm.truthy(Anomaly.Core.Kernel.Waiting.NoSleep(body.equip_to_slot_if_possible(backpack, ITEM_SLOT_BACK))));
+            obj_item inside = Card(backpack, "Zq Dan"), card = Card(body.loc, "Zq Eve"), tool = Dm.@new<obj_item_crowbar>(body.loc);
+            var label = Dm.@new<obj_item_screwdriver>(body.loc); // a label's text that reads as a name of the game
+            tool.name = I18n.Kept(Anomaly.Core.Tg.Texts.modules_paperwork_handlabeler.name_label, tool.name, I18n.Verbatim(label.name));
+            Anomaly.Core.Kernel.Waiting.NoSleep(body.put_in_hand(card, 1));
+            Anomaly.Core.Kernel.Waiting.NoSleep(body.put_in_hand(tool, 2));
+            return (card, tool, inside);
+        });
+        w.Run(Second);
+        StorageItem cell = seen.Storages.Storages.SelectMany(s => s.Items).Single(i => i.Entity == stored.dm_id);
+        Assert.Equal("Zq Dan's ID Card (Assistant)", cell.Name); // the English travels as it did
+        Assert.Equal(("Zq Eve's ID Card (Assistant)", "pocket crowbar (screwdriver)"), (seen.Hotbar.LeftHand, seen.Hotbar.RightHand));
+        Assert.Null(seen.NameRecordOf(typed.dm_id));
+
+        Loc.Set(new LocaleData { Code = "ru" }, new FluentMessages(Russian(), "ru", Loc.EntryOf, Loc.WordOf));
+        try
+        {
+            string Tag(ReplicaWorld replica, atom thing)
+            {
+                Assert.True(replica.TryGet(thing.dm_id, out ReplicaEntity e));
+                return Loc.T(Loc.NameOf(replica, e.Id, e.State.Name));
+            }
+            Assert.Equal("МУЛбот Zq7", Tag(seen, mule));
+            Assert.Equal("ID-карта «Zq Ann» (Ассистент)", Tag(seen, lying));
+            Assert.Equal("ID-карта «Zq Dan» (Ассистент)", Loc.NameOf(seen, cell.Entity, cell.Name));
+            Assert.Equal("ID-карта «Zq Eve» (Ассистент)", LiveHud.HintName(Loc.NameOf(seen, held.dm_id, seen.Hotbar.LeftHand), 1000, t => t.Length));
+            Assert.Equal("Карманный лом (screwdriver)", LiveHud.HintName(Loc.NameOf(seen, labelled.dm_id, seen.Hotbar.RightHand), 1000, t => t.Length));
+            Assert.Equal("Zq Ann's ID Card (Assistant)", Tag(seen, typed));
+
+            // the language chosen in play: what is in sight already is told then
+            ReplicaWorld carols = carol.Session.Replica;
+            Assert.Null(carols.NameRecordOf(mule.dm_id));
+            other = true;
+            w.Run(Second);
+            Assert.Equal("МУЛбот Zq7", Tag(carols, mule));
+
+            // a new name replaces the record, one a player gives takes it away
+            In(w, () =>
+            {
+                lying.registered_name = "Zq Fay";
+                lying.update_label();
+                mule.name = new string("Zq pet");
+                return 0;
+            });
+            w.Run(Second);
+            Assert.Equal("ID-карта «Zq Fay» (Ассистент)", Tag(seen, lying));
+            Assert.Equal("Zq pet", Tag(seen, mule));
+            Assert.Null(seen.NameRecordOf(mule.dm_id));
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally { Loc.Set(null); }
+        Assert.All(new atom[] { lying, mule, held, labelled, stored }, thing => Assert.Null(bob.Session.Replica.NameRecordOf(thing.dm_id)));
+    }
+
+    /// <summary>
     /// The labels of what a click would do, the announcements and a status display's line, shown in Russian with the language's own files; what a
     /// player wrote in an announcement stays as typed.
     /// </summary>

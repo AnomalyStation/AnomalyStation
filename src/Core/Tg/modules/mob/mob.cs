@@ -347,7 +347,7 @@ public partial class mob : atom_movable
         if (IS_UNCONSCIOUS(this))
         {
             if (Dm.truthy(Dm.bitand(type, MSG_AUDIBLE))) //audio
-                to_chat(this, "<I>... You can almost hear something ...</I>");
+                to_chat(this, I18n.T(Tx.you_can_almost_hear_something));
             return FALSE;
         }
         to_chat(this, msg, avoid_highlighting: avoid_highlighting);
@@ -1218,7 +1218,7 @@ public partial class mob : atom_movable
                 to_chat(usr, span_warning(I18n.T(Tx.you_must_wait_to_respawn, DisplayTimeText(required_delay, 1))));
                 return FALSE;
             }
-            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.you_have_been_dead_for_out_of, DisplayTimeText(death_time, 1), DisplayTimeText(required_delay, 1)), "Respawn", Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.you_have_been_dead_for_out_of, DisplayTimeText(death_time, 1), DisplayTimeText(required_delay, 1)), I18n.T(Tx.respawn), Dm.list("Yes", "No")), "Yes"))
                 return FALSE;
         }
         return TRUE;

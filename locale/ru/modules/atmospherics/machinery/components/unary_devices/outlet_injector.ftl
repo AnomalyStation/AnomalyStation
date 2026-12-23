@@ -18,3 +18,5 @@ volume-output-set-to-l-s = объёмный расход: { $a1 } л/с
 maximize-transfer-rate = Перекачка на максимум
 # machine draft
 log-to-link-later-with-air-sensor = Запомнить для привязки к датчику воздуха
+# machine draft
+you-cannot-unwrench-turn-it-off-first = Нельзя открутить { CASE($a1, "acc") }, сначала выключите!

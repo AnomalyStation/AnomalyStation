@@ -68,7 +68,7 @@ public partial class datum_element_wall_tearer : datum_element
         float rip_time = (istype(target, typeof(turf_closed_wall_r_wall)) ? Dm.num(tear_time) * Dm.num(reinforced_multiplier) : Dm.num(tear_time)) / 3;
         if (rip_time > 0)
         {
-            tearer.visible_message(span_warning(Dm.text("[] begins tearing through []!", tearer, target)));
+            tearer.visible_message(span_warning(I18n.T(Tx.begins_tearing_through, tearer, target)));
             playsound(tearer, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, vary: TRUE);
             target.balloon_alert(tearer, I18n.T(Tx.tearing));
             if (!Dm.truthy(await do_after(tearer, rip_time, target, interaction_key: do_after_key)))

@@ -31,8 +31,7 @@ public static class EmotePanel
             .Where(emote =>
                 emote.Str("key").Length > 0
                 && (searchText.Length > 0
-                    ? emote.Str("key").ToLowerInvariant().Contains(searchText.ToLowerInvariant(), StringComparison.Ordinal)
-                        || emote.Str("name").ToLowerInvariant().Contains(searchText.ToLowerInvariant(), StringComparison.Ordinal)
+                    ? Loc.Matches(searchText, emote.Str("key"), emote.Str("name"))
                     : true)
                 && (!filterVisible || emote.Truthy("visible"))
                 && (!filterAudible || emote.Truthy("audible"))

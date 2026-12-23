@@ -264,7 +264,7 @@ public partial class obj_item_gun : obj_item
         if (Dm.truthy(tk_firing(user)))
         {
             visible_message(
-                span_danger(I18n.T(Tx.fires_itself, this, Dm.truthy(pointblank) ? Dm.text(" point blank at []!", pbtarget) : "!")),
+                span_danger(I18n.T(Tx.fires_itself, this, Dm.truthy(pointblank) ? I18n.T(Tx.point_blank_at, pbtarget) : "!")),
                 blind_message: span_hear(I18n.T(Tx.you_hear_a_gunshot)),
                 vision_distance: COMBAT_MESSAGE_RANGE
             );

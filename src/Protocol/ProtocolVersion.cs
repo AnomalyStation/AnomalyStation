@@ -294,7 +294,7 @@ public static class ProtocolVersion
     /// (Limits.MaxUiStringBytes, as a resource), so the Antagonists page's three-figure pictures reach the client.
     /// Version 125 (docs/ai/specs/protocol.md section 129; MessagesV125.cs): game text in the client's language. The <see cref="ActionKind.Language"/>
     /// action tells the server that the client shows a language other than English, and the server then sends its chat lines as
-    /// <see cref="KeyedText"/>: the English line with the templates and arguments behind its parts.
+    /// <see cref="KeyedText"/>: the English line with the templates and arguments behind its parts. <see cref="EntityNamesMessage"/> does the same for things' names.
     public const ushort Current = 125;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>

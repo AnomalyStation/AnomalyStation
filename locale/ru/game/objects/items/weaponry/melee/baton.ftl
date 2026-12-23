@@ -65,7 +65,7 @@ prods-with-luckily-it-was-off = { CAPITALIZE(CASE($a1, "nom")) } тыкает { 
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 prods-you-with-luckily-it-was-off = { CAPITALIZE(CASE($a1, "nom")) } тыкает вас с помощью { CASE($a2, "gen") }. К счастью, оно было выключено.
 # machine draft
-your-muscles-seize-making-you-collapse = Ваши мышцы сводит судорогой, и вы падаете!
+your-muscles-seize-making-you-collapse = Ваши мышцы сводит судорогой, и вы падаете{ $a1 }
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 stuns-with = { CAPITALIZE(CASE($a1, "nom")) } оглушает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }!
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
@@ -90,3 +90,5 @@ is-putting-the-live-in-mouth-it = { CAPITALIZE(CASE($a1, "nom")) } засовы�
 you-cant-put-the-crystal-onto-the = Нельзя установить кристалл на оглушающий прут, пока в нём стоит батарея!
 # machine draft
 attack = Атаковать
+# machine draft
+but-your-body-quickly-recovers = , но ваше тело быстро приходит в себя...

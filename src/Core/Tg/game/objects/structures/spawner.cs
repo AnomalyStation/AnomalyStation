@@ -158,7 +158,7 @@ public partial class obj_structure_spawner_sentient : obj_structure_spawner
         notify_ghosts(
             I18n.T(Tx.a_has_been_created_in, name, get_area(this)),
             source: this,
-            header: "Sentient Spawner Created",
+            header: I18n.T(Tx.sentient_spawner_created),
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
         return dot;
     }

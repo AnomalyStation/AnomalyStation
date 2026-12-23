@@ -17,7 +17,7 @@ you-remove = Вы убираете { CASE($a1, "acc") }.
 # machine draft
 this-cant-support-a-power-cell = В { CASE($a1, "acc") } нельзя установить батарею!
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 there-is-a-power-cell-already-installed = Энергоячейка уже установлена!
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_lobby_menu_lobby_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -367,7 +368,7 @@ public partial class datum_lobby_menu : datum
         {
             if (!Dm.truthy(SSticker?.IsRoundInProgress()))
             {
-                to_chat(player, span_boldwarning("The round is either not ready, or has already finished..."));
+                to_chat(player, span_boldwarning(I18n.T(Tx.the_round_is_either_not_ready_or)));
                 return TRUE;
             }
 
@@ -384,13 +385,13 @@ public partial class datum_lobby_menu : datum
                 to_chat(player, span_danger(Dm.str(config.Get(typeof(datum_config_entry_string_hard_popcap_message)))));
                 float queue_position = SSticker.queued_players.Find(player);
                 if (queue_position == 1)
-                    to_chat(player, span_notice("You are next in line to join the game. You will be notified when a slot opens up."));
+                    to_chat(player, span_notice(I18n.T(Tx.you_are_next_in_line_to_join)));
                 else if (Dm.truthy(queue_position))
-                    to_chat(player, span_notice(Dm.text("There are [] players in front of you in the queue to join the game.", queue_position - 1)));
+                    to_chat(player, span_notice(I18n.T(Tx.there_are_players_in_front_of_you, queue_position - 1)));
                 else
                 {
                     Dm.append(ref SSticker.queued_players, player);
-                    to_chat(player, span_notice(Dm.text("You have been added to the queue to join the game. Your position in queue is [].", SSticker.queued_players.len)));
+                    to_chat(player, span_notice(I18n.T(Tx.you_have_been_added_to_the_queue, SSticker.queued_players.len)));
                 }
                 return TRUE;
             }
@@ -399,7 +400,7 @@ public partial class datum_lobby_menu : datum
 
             if (Dm.truthy(payload_list["ctrlClick"]))
             {
-                to_chat(player, span_warning("Opening emergency fallback late join menu! If THIS doesn't show, ahelp immediately!"));
+                to_chat(player, span_warning(I18n.T(Tx.opening_emergency_fallback_late_join_men)));
                 await GLOB.latejoin_menu.fallback_ui(player);
             }
             else
@@ -433,7 +434,7 @@ public partial class datum_lobby_menu : datum
                 return TRUE;
             SSticker.start_immediately = TRUE;
             if (Dm.eq(SSticker.current_state, GAME_STATE_STARTUP))
-                to_chat(player, span_admin("The server is still setting up, but the round will be started as soon as possible."));
+                to_chat(player, span_admin(I18n.T(Tx.the_server_is_still_setting_up_but)));
         }
         else if (Dm.eq(action, "sign_up"))
         {

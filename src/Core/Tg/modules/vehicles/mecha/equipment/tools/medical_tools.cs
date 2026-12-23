@@ -375,7 +375,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun : 
         if (!Dm.truthy(LAZYLEN(processed_reagents)))
             return;
 
-        message += " added to production";
+        message = I18n.T(Tx.added_to_production, message);
         START_PROCESSING(SSobj, this);
         to_chat(usr, message);
         to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_notice(I18n.T(Tx.reagent_processing_started))));

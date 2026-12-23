@@ -107,13 +107,13 @@ public partial class obj_item_disk_computer_virus_detomatix : obj_item_disk_comp
         }
 
         obj_item_modular_computer_pda original_host = source;
-        object fakename = await sanitize_name(await tgui_input_text(user, "Enter a name for the rigged message.", "Forge Message", max_length: MAX_NAME_LEN), allow_numbers: TRUE);
+        object fakename = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.enter_a_name_for_the_rigged_message), I18n.T(Tx.forge_message), max_length: MAX_NAME_LEN), allow_numbers: TRUE);
         if (!Dm.truthy(fakename) || source != original_host || !Dm.truthy(await user.can_perform_action(source)))
             return null;
-        object fakejob = await sanitize_name(await tgui_input_text(user, "Enter a job for the rigged message.", "Forge Message", max_length: MAX_NAME_LEN), allow_numbers: TRUE);
+        object fakejob = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.enter_a_job_for_the_rigged_message), I18n.T(Tx.forge_message), max_length: MAX_NAME_LEN), allow_numbers: TRUE);
         if (!Dm.truthy(fakejob) || source != original_host || !Dm.truthy(await user.can_perform_action(source)))
             return null;
-        bool attach_fake_photo = Dm.eq(await tgui_alert(user, "Attach a fake photo?", "Forge Message", Dm.list("Yes", "No")), "Yes");
+        bool attach_fake_photo = Dm.eq(await tgui_alert(user, I18n.T(Tx.attach_a_fake_photo), I18n.T(Tx.forge_message), Dm.list("Yes", "No")), "Yes");
 
         datum_computer_file_program_messenger app = Dm.locate<datum_computer_file_program_messenger>(source.stored_files);
         datum_computer_file_program_messenger target_app = Dm.locate<datum_computer_file_program_messenger>(target.stored_files);

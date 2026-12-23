@@ -8,3 +8,4 @@ is-your-cults-master-follow-orders-to = { $a1 } is your cult's Master! Follow { 
 you-are-the-cults-master-as-the = <span class='warningplain'>You are the cult's Master</span>. As the cult's Master, you have a unique title and loud voice when communicating, are capable of marking targets, such as a location or a noncultist, to direct the cult to them, and, finally, you are capable of summoning the entire living cult to your location <b><i>once</i></b>. Use these abilities to direct the cult to victory at any cost.
 you-have-been-demoted-from-being-the = You have been demoted from being the cult's Master, you are now a mere acolyte!
 the-cults-master-has-fallen-in = The Cult's Master, { $a1 }, has fallen in \the { $a2 }!
+these-will-help-you-start-the-cult = These will help you start the cult on this station. Use them well, and remember - you are not the only one.</span>

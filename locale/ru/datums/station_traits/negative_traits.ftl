@@ -1,7 +1,7 @@
 # BandaStation: code/datums/station_traits/negative_traits.dm
 despite-being-a-day-off-the-postal = Несмотря на выходной, почтовая система сегодня работает сверхурочно. Доставка почты будет осуществляться в эту смену.
 # machine draft
-it-seems-for-some-reason-we-put = { $a1 } - Похоже, по какой-то причине мы разместили неверную вакансию для резервной роли в эту смену... Надеюсь, вам нравится эта роль: { $a2 }.
+it-seems-for-some-reason-we-put = { CAPITALIZE($a1) } - Похоже, по какой-то причине мы разместили неверную вакансию для резервной роли в эту смену... Надеюсь, вам нравится эта роль: { $a2 }.
 # machine draft
 an-ion-storm = ионный шторм
 # machine draft

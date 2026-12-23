@@ -275,13 +275,13 @@ public partial class datum_component_pellet_cloud : datum_component
 
             if (num_hits > 1)
             {
-                target.visible_message(span_danger(Dm.text("[] is hit by [] [][][][]!", target, num_hits, proj_name, plural_s(proj_name), limb_hit_text, damage ? "" : ", without leaving a mark")), null, null, COMBAT_MESSAGE_RANGE, target);
-                to_chat(target, span_userdanger(Dm.text("You're hit by [] []s[]!", num_hits, proj_name, limb_hit_text)));
+                target.visible_message(span_danger(I18n.T(Tx.is_hit_by, target, num_hits, proj_name, plural_s(proj_name), limb_hit_text, damage ? "" : I18n.T(Tx.without_leaving_a_mark))), null, null, COMBAT_MESSAGE_RANGE, target);
+                to_chat(target, span_userdanger(I18n.T(Tx.youre_hit_by_s, num_hits, proj_name, limb_hit_text)));
             }
             else
             {
-                target.visible_message(span_danger(Dm.text("[] is hit by a [][][]!", target, proj_name, limb_hit_text, damage ? "" : ", without leaving a mark")), null, null, COMBAT_MESSAGE_RANGE, target);
-                to_chat(target, span_userdanger(Dm.text("You're hit by a [][]!", proj_name, limb_hit_text)));
+                target.visible_message(span_danger(I18n.T(Tx.is_hit_by_a, target, proj_name, limb_hit_text, damage ? "" : I18n.T(Tx.without_leaving_a_mark))), null, null, COMBAT_MESSAGE_RANGE, target);
+                to_chat(target, span_userdanger(I18n.T(Tx.youre_hit_by_a, proj_name, limb_hit_text)));
             }
         }
 

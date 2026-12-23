@@ -58,3 +58,4 @@ you-are-currently-tracking-in = You are currently tracking { $a1 } in { $a2 }
 take = Take { $a1 }
 examine = Examine
 jump-to = Jump To
+cancel = Cancel{" "}

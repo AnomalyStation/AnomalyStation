@@ -5,3 +5,7 @@ error-target-could-not-be-bombed = ERROR: Target could not be bombed.
 is-out-of-charges-its-refusing-to = { $a1 } is out of charges, it's refusing to accept { $a2 }.
 you-slot-into-the-next-time-its = You slot { $a1 } into { $a2 }. The next time it's used, it will also give telecrystals.
 success-the-unlock-code-to-the-target = Success! The unlock code to the target is: { $a1 }
+enter-a-name-for-the-rigged-message = Enter a name for the rigged message.
+forge-message = Forge Message
+enter-a-job-for-the-rigged-message = Enter a job for the rigged message.
+attach-a-fake-photo = Attach a fake photo?

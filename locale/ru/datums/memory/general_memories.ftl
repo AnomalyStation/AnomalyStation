@@ -9,13 +9,13 @@ being-operated-on-by = { CAPITALIZE(CASE($a1, "nom")) } оперирует { CAS
 # machine draft
 after-finishing = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } после завершения { CASE($a3, "gen") }.
 # machine draft
-as-a-blood-splatter-lands-on-s = { $a1 } { $a2 }, когда брызги крови попадают на лицо { CASE($a3, "gen") }.
+as-a-blood-splatter-lands-on-s = { CAPITALIZE($a1) } { $a2 }, когда брызги крови попадают на лицо { CASE($a3, "gen") }.
 # machine draft
 as-the-continues = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, пока { CASE($a3, "nom") } продолжается.
 # machine draft
-as-they-pick-apart = { $a1 } { $a2 }, разбирая { CASE($a3, "acc") }.
+as-they-pick-apart = { CAPITALIZE($a1) } { $a2 }, разбирая { CASE($a3, "acc") }.
 # machine draft
-as-they-tear-into = { $a1 } { $a2 }, вгрызаясь в { CASE($a3, "acc") }.
+as-they-tear-into = { CAPITALIZE($a1) } { $a2 }, вгрызаясь в { CASE($a3, "acc") }.
 # machine draft
 the-arming-of-by = Взведение { CASE($a1, "gen") } { CASE($a2, "ins") }
 # machine draft
@@ -27,9 +27,9 @@ being-armed-by = { CAPITALIZE(CASE($a1, "nom")) } взводится { CASE($a2,
 # machine draft
 and-begins-to-walk-away-from-it = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } и начинает уходить от этого.
 # machine draft
-as-it-begins-to-tick = { $a1 } { $a2 }, когда он начинает тикать.
+as-it-begins-to-tick = { CAPITALIZE($a1) } { $a2 }, когда он начинает тикать.
 # machine draft
-with-it-winding-down = { $a1 } { $a2 }, пока он замедляется.
+with-it-winding-down = { CAPITALIZE($a1) } { $a2 }, пока он замедляется.
 # machine draft
 beep-beep = бип... бип... { $a1 } { $a2 }.
 # machine draft
@@ -141,7 +141,7 @@ blowing-a-kiss-to = { CAPITALIZE(CASE($a1, "nom")) } посылает возду
 # machine draft
 as-the-kiss-lands-on-their-cheek = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, когда поцелуй попадает в щёку.
 # machine draft
-as-it-happen = { $a1 } { $a2 } как это произошло.
+as-it-happen = { CAPITALIZE($a1) } { $a2 } как это произошло.
 # machine draft
 a-delicious-ate = Вкусный { $a1 } { $a2 } съел
 # machine draft
@@ -183,7 +183,7 @@ s-being-shot-into-the-abyss = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen"
 # machine draft
 s-flinging-away = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } улетает прочь
 # machine draft
-after-losing = { $a1 } { $a2 } после потери { CASE($a3, "gen") }.
+after-losing = { CAPITALIZE($a1) } { $a2 } после потери { CASE($a3, "gen") }.
 # machine draft
 without = Без { CASE($a1, "gen") } { $a2 } { $a3 }.
 # machine draft
@@ -193,7 +193,7 @@ s-funeral-which-is-attended-by-a = Похороны { CASE($a1, "gen") }, на �
 # machine draft
 a-shallow-hole-with-inside = неглубокая яма, внутри { CASE($a1, "gen") }
 # machine draft
-without-2 = { $a1 } { $a2 } без { CASE($a3, "gen") }.
+without-2 = { CAPITALIZE($a1) } { $a2 } без { CASE($a3, "gen") }.
 # machine draft
 the-revolution-of-by = Вращение { CASE($a1, "gen") } — { CASE($a2, "ins") }.
 # machine draft
@@ -215,7 +215,7 @@ looking-at-a-camera-feed-of-rampaging = { CAPITALIZE(CASE($a1, "nom")) } смо�
 # machine draft
 a-poster-with-s-face-stratched-out = плакат с зачёркнутым лицом { CASE($a1, "gen") }
 # machine draft
-at-their-defeat = { $a1 } { $a2 } из-за своего поражения.
+at-their-defeat = { CAPITALIZE($a1) } { $a2 } из-за своего поражения.
 # machine draft
 the-defeat-of-at-the-hands-of-2 = Поражение { CASE($a1, "gen") } от рук Нанотрейзен
 # machine draft
@@ -223,7 +223,7 @@ the-end-of-s-glorious-revolution = Конец славной революции 
 # machine draft
 fleeing-in-shame-due-to-the-failure = { CAPITALIZE(CASE($a1, "nom")) } в стыде бежит от { CASE($a2, "gen") } из-за провала своей революции
 # machine draft
-over-the-defeat-of-the-revolution-by = { $a1 } { $a2 } из-за поражения революции от рук Нанотрейзен.
+over-the-defeat-of-the-revolution-by = { CAPITALIZE($a1) } { $a2 } из-за поражения революции от рук Нанотрейзен.
 # machine draft
 the-success-of-and-nanotrasen-over-the = Успех { CASE($a1, "gen") } и Нанотрейзен над ненавистной революцией
 # machine draft
@@ -254,9 +254,9 @@ standing-with-the-head-of-in-their = { CAPITALIZE(CASE($a1, "nom")) } стоит
 # machine draft
 the-killing-of-the-dangerous-megafauna-b = убийство { CASE($a1, "gen") }, опасной мегафауны, { CASE($a2, "ins") }
 # machine draft
-as-the-blood-lust-fades-from-their = { $a1 } { $a2 }, когда жажда крови угасает в их глазах.
+as-the-blood-lust-fades-from-their = { CAPITALIZE($a1) } { $a2 }, когда жажда крови угасает в их глазах.
 # machine draft
-as-they-search-the-corpse-for-valuables = { $a1 } { $a2 }, обыскивая труп в поисках ценностей.
+as-they-search-the-corpse-for-valuables = { CAPITALIZE($a1) } { $a2 }, обыскивая труп в поисках ценностей.
 # machine draft
 being-held-at-gunpoint = { CAPITALIZE(CASE($a1, "nom")) } держат на прицеле.
 # machine draft
@@ -264,7 +264,7 @@ with-pressed-to-their-skull-by = { CAPITALIZE(CASE($a3, "nom")) } прижима
 # machine draft
 whipping-out-and-pointing-it-at = { CAPITALIZE(CASE($a1, "nom")) } выхватывает { CASE($a2, "acc") } и направляет на { CASE($a3, "acc") }
 # machine draft
-as-they-are-faced-with-the-situation = { $a1 } { $a2 }, столкнувшись с этой ситуацией.
+as-they-are-faced-with-the-situation = { CAPITALIZE($a1) } { $a2 }, столкнувшись с этой ситуацией.
 # machine draft
 as-they-stare-down-s-barrel = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, глядя в ствол { CASE($a3, "gen") }.
 # machine draft
@@ -274,9 +274,9 @@ hits-s-lever-with-money-symbols-in = { CAPITALIZE(CASE($a1, "nom")) } дёрга
 # machine draft
 plays-a-jingle-as-pulls-the-lever = { CAPITALIZE(CASE($a1, "nom")) } играет мелодию, пока { CAPITALIZE(CASE($a2, "nom")) } дёргает рычаг.
 # machine draft
-as-they-collect-the-money-from-the = { $a1 } { $a2 }, забирая деньги из { CASE($a3, "gen") }.
+as-they-collect-the-money-from-the = { CAPITALIZE($a1) } { $a2 }, забирая деньги из { CASE($a3, "gen") }.
 # machine draft
-as-starts-spitting-out-money-with-a = { $a1 } { $a2 }, пока { CAPITALIZE(CASE($a3, "nom")) } с рёвом выплёвывает деньги.
+as-starts-spitting-out-money-with-a = { CAPITALIZE($a1) } { $a2 }, пока { CAPITALIZE(CASE($a3, "nom")) } с рёвом выплёвывает деньги.
 # machine draft
 exploding-into-bits = { CAPITALIZE(CASE($a1, "nom")) } разлетается на куски.
 # machine draft
@@ -308,7 +308,7 @@ as-they-are-reduced-to-atoms = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, рас�
 # machine draft
 no-one = никого
 # machine draft
-the-of-with = { $a1 } у { CASE($a2, "gen") } с { CASE($a3, "ins") }.
+the-of-with = { CAPITALIZE($a1) } у { CASE($a2, "gen") } с { CASE($a3, "ins") }.
 # machine draft
 waiting-for-to-start-the = { CAPITALIZE(CASE($a1, "nom")) } ждёт, пока { CASE($a2, "nom") } запустит { CASE($a3, "acc") }
 # machine draft
@@ -323,9 +323,9 @@ starts-shuffling-the-deck-for-the = { CAPITALIZE(CASE($a1, "nom")) } начин�
 # machine draft
 as-they-hold-the-for-the = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, держа { CASE($a3, "acc") } для { CASE($a4, "gen") }.
 # machine draft
-as-they-pickup-the = { $a1 } { $a2 }, поднимая { CASE($a3, "acc") }.
+as-they-pickup-the = { CAPITALIZE($a1) } { $a2 }, поднимая { CASE($a3, "acc") }.
 # machine draft
-as-they-put-down-the = { $a1 } { $a2 }, когда кладёт { CASE($a3, "acc") }.
+as-they-put-down-the = { CAPITALIZE($a1) } { $a2 }, когда кладёт { CASE($a3, "acc") }.
 # machine draft
 tricking-into-playing-52-pickup-with = { CAPITALIZE(CASE($a1, "nom")) } обманом заставляет { CASE($a2, "acc") } играть в 52 карты с { CASE($a3, "ins") }.
 # machine draft
@@ -349,7 +349,7 @@ the-revolver-has-rounds-loaded-in-the = В барабане револьвера
 # machine draft
 is-gambling-their-life-as-they-spin = { CAPITALIZE(CASE($a1, "nom")) } играет со своей жизнью, крутя барабан револьвера.
 # machine draft
-as-they-the-deadly-game-of-roulette = { $a1 } { $a2 }, когда { $a3 } смертельную игру в рулетку.
+as-they-the-deadly-game-of-roulette = { CAPITALIZE($a1) } { $a2 }, когда { $a3 } смертельную игру в рулетку.
 # machine draft
 absorbing-boundless-knowledge-through-el = { CAPITALIZE(CASE($a1, "nom")) } поглощает безграничные знания через мистические исследования.
 # machine draft
@@ -519,4 +519,4 @@ sweating-nervously-and-shielding-their-f = { $a1 } нервно потеет и 
 # machine draft
 sweating-nervously-and-shielding-their-f-2 = { $a1 } нервно потеет и прикрывает лицо, пока { $a2 } пронзительно пищит
 # machine draft
-becomes-more-as-their-dna-has-folded = { $a1 } становится всё более { $a2 }, по мере того как в ДНК вплетается { $a3 }.
+becomes-more-as-their-dna-has-folded = { CAPITALIZE($a1) } становится всё более { $a2 }, по мере того как в ДНК вплетается { $a3 }.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_shuttle_move_callbacks;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class turf : atom
                 if (living_thing.pulledby != null)
                     await living_thing.pulledby.stop_pulling();
                 await living_thing.stop_pulling();
-                living_thing.visible_message(span_warning(Dm.text("[] slams into []!", shuttle, living_thing)));
+                living_thing.visible_message(span_warning(I18n.T(Tx.slams_into, shuttle, living_thing)));
                 SSblackbox.record_feedback("tally", "shuttle_gib", 1, living_thing.type);
                 log_shuttle(Dm.text("[] was shuttle gibbed by [].", key_name(living_thing), shuttle));
                 living_thing.investigate_log(Dm.text("has been gibbed by [].", shuttle), INVESTIGATE_DEATHS);

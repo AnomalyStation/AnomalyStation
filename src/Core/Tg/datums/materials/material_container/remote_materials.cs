@@ -281,12 +281,12 @@ public partial class datum_remote_materials : datum
             return false;
         if (mat_container == null) //no silolink & local storage not supported
         {
-            Waiting.NoSleep(movable_parent.say("No access to material storage, please contact the quartermaster."));
+            Waiting.NoSleep(movable_parent.say(I18n.T(Tx.no_access_to_material_storage_please_con)));
             return false;
         }
         if (Dm.truthy(check_hold) && on_hold()) //silo on hold
         {
-            Waiting.NoSleep(movable_parent.say("Mineral access is on hold, please contact the quartermaster."));
+            Waiting.NoSleep(movable_parent.say(I18n.T(Tx.mineral_access_is_on_hold_please_contact)));
             return false;
         }
         if (Dm.truthy(movable_parent._listen_lookup?[COMSIG_ORE_SILO_PERMISSION_CHECKED])

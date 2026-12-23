@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_json_database;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_json_database : datum
         object filepath = Dm.arg(__extra, 0);
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            to_chat(usr, span_adminprefix(Dm.text("json_database creation, linking to [], was blocked.", html_encode(filepath))), confidential: TRUE);
+            to_chat(usr, span_adminprefix(I18n.T(Tx.json_database_creation_linking_to_was_bl, html_encode(filepath))), confidential: TRUE);
             return;
         }
 

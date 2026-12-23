@@ -8,3 +8,5 @@ landing-zone = зона высадки
     .ins = зоной высадки
     .pre = зоне высадки
     .gender = female
+# machine draft
+area-to-land = Место для посадки

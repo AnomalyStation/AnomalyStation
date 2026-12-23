@@ -605,14 +605,14 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
 
         if (!Dm.truthy(living_user.combat_mode))
         {
-            user.visible_message(span_notice(Dm.text("[] knocks on [].", user, this)),
-                span_notice(Dm.text("You knock on [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.knocks_on, user, this)),
+                span_notice(I18n.T(Tx.you_knock_on, this)));
             playsound(this, knock_sound, 50, TRUE);
         }
         else
         {
-            user.visible_message(span_warning(Dm.text("[] bashes []!", user, this)),
-                span_warning(Dm.text("You bash []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.bashes, user, this)),
+                span_warning(I18n.T(Tx.you_bash, this)));
             playsound(this, bash_sound, 100, TRUE);
         }
         return dot;
@@ -666,11 +666,11 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
     {
         if (!Dm.truthy(W.tool_start_check(user as mob_living, amount: 1)))
             return;
-        user.visible_message(span_notice(Dm.text("[] starts [] [].", user, Dm.truthy(welded) ? "unwelding" : "welding", this)), span_notice(Dm.text("You start welding [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts, user, Dm.truthy(welded) ? "unwelding" : "welding", this)), span_notice(I18n.T(Tx.you_start_welding, this)));
         if (Dm.truthy(await W.use_tool(this, user as mob_living, DEFAULT_STEP_TIME, volume: 50)))
         {
             welded = Dm.truthy(welded) ? FALSE : TRUE;
-            user.visible_message(span_danger(Dm.text("[] [] [].", user, Dm.truthy(welded) ? "welds" : "unwelds", this)), span_notice(Dm.text("You [] [].", Dm.truthy(welded) ? "weld" : "unweld", this)));
+            user.visible_message(span_danger(I18n.T(Tx.text_2, user, Dm.truthy(welded) ? "welds" : "unwelds", this)), span_notice(I18n.T(Tx.you, Dm.truthy(welded) ? "weld" : "unweld", this)));
             user.log_message(Dm.text("[] firedoor [] with [].", Dm.truthy(welded) ? "welded" : "unwelded", this, W), LOG_GAME);
             update_appearance();
             correct_state();

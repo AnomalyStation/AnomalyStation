@@ -124,7 +124,7 @@ public partial class mob_living_basic_guardian_dextrous : mob_living_basic_guard
     {
         if (!Dm.eq(slot, ITEM_SLOT_DEX_STORAGE))
         {
-            to_chat(this, span_danger("You are trying to equip this item to an unsupported inventory slot. Report this to a coder!"));
+            to_chat(this, span_danger(I18n.T(Tx.you_are_trying_to_equip_this_item)));
             return FALSE;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_slime_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,13 +34,13 @@ public partial class mob_living_basic_slime
 
         if (buckled == attacker ? prob(60) : prob(30)) //its easier to remove the slime from yourself
         {
-            attacker.visible_message(span_warning(Dm.text("[] attempts to wrestle \\the [] off [] !", attacker, defender_slime.name, buckled == attacker ? "" : buckled)),
-            span_danger(Dm.text("[] to wrestle \\the [] off []!", buckled == attacker ? "You attempt" : Dm.text("[] attempts", attacker), defender_slime.name, buckled == attacker ? "" : buckled)));
+            attacker.visible_message(span_warning(I18n.T(Tx.attempts_to_wrestle_off, attacker, defender_slime.name, buckled == attacker ? "" : buckled)),
+            span_danger(I18n.T(Tx.to_wrestle_off, buckled == attacker ? I18n.T(Tx.you_attempt) : I18n.T(Tx.attempts, attacker), defender_slime.name, buckled == attacker ? "" : buckled)));
             playsound(loc, Dm.resource("sound/items/weapons/punchmiss.ogg"), 25, TRUE, -1);
             return;
         }
 
-        attacker.visible_message(span_warning(Dm.text("[] manages to wrestle \\the [] off!", attacker, defender_slime.name)), span_notice(Dm.text("You manage to wrestle \\the [] off!", defender_slime.name)));
+        attacker.visible_message(span_warning(I18n.T(Tx.manages_to_wrestle_off, attacker, defender_slime.name)), span_notice(I18n.T(Tx.you_manage_to_wrestle_off, defender_slime.name)));
         playsound(loc, Dm.resource("sound/items/weapons/shove.ogg"), 50, TRUE, -1);
 
         defender_slime.discipline_slime();
@@ -78,7 +79,7 @@ public partial class mob_living_basic_slime
 
         await user.do_attack_animation(this);
         user.changeNext_move(CLICK_CD_MELEE);
-        to_chat(user, span_danger(Dm.text("[] passes right through []!", attacking_item, this)));
+        to_chat(user, span_danger(I18n.T(Tx.passes_right_through, attacking_item, this)));
         return TRUE;
     }
 
@@ -99,7 +100,7 @@ public partial class mob_living_basic_slime
     public virtual async DmTask use_sheet(obj_item_stack_sheet_mineral_plasma delicious_sheet = null, mob_living user = null)
     {
         await befriend(user);
-        to_chat(user, span_notice("You feed the slime the plasma. It chirps happily."));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_the_plasma_it)));
         await delicious_sheet.use(1);
         Dm.@new<obj_effect_temp_visual_heart>(loc);
     }
@@ -110,7 +111,7 @@ public partial class mob_living_basic_slime
     {
         if (!Dm.truthy(crossbreed_modification))
         {
-            to_chat(user, span_warning("The slime is not currently being mutated."));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_not_currently_being_mutated)));
             return;
         }
         bool has_output = false; //Have we outputted text?
@@ -126,7 +127,7 @@ public partial class mob_living_basic_slime
             }
             if (applied_crossbreed_amount >= SLIME_EXTRACT_CROSSING_REQUIRED)
             {
-                to_chat(user, span_notice("You feed the slime as many of the extracts from the bag as you can, and it mutates!"));
+                to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_as_many_of)));
                 playsound(this, Dm.resource("sound/effects/blob/attackblob.ogg"), 50, TRUE);
                 spawn_corecross();
                 has_output = true;
@@ -137,10 +138,10 @@ public partial class mob_living_basic_slime
         if (has_output)
             return;
         if (!has_found)
-            to_chat(user, span_warning("There are no extracts in the bag that this slime will accept!"));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_extracts_in_the_bag)));
         else
         {
-            to_chat(user, span_notice("You feed the slime some extracts from the bag."));
+            to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_some_extracts_from)));
             playsound(this, Dm.resource("sound/effects/blob/attackblob.ogg"), 50, TRUE);
         }
     }

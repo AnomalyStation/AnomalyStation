@@ -110,7 +110,7 @@ public partial class obj_vehicle_sealed_mecha
             AI.controlled_equipment = null;
             AI.remote_control = null;
             to_chat(AI, span_notice(I18n.T(Tx.you_have_been_downloaded_to_a_mobile)));
-            to_chat(user, Dm.text("[]: [] ([].exe) removed from [] and stored within local memory.", span_boldnotice(I18n.T(Tx.transfer_successful)), AI.name, rand(1000, 9999), name));
+            to_chat(user, I18n.T(Tx.exe_removed_from_and_stored_within_local, span_boldnotice(I18n.T(Tx.transfer_successful)), AI.name, rand(1000, 9999), name));
             return dot;
         }
         else if (Dm.eq(interaction, AI_MECH_HACK)) //Called by AIs on the mech
@@ -153,7 +153,7 @@ public partial class obj_vehicle_sealed_mecha
             }
             AI.set_control_disabled(FALSE);
             AI.radio_enabled = TRUE;
-            to_chat(user, Dm.text("[]: [] ([].exe) installed and executed successfully. Local copy has been removed.", span_boldnotice(I18n.T(Tx.transfer_successful)), AI.name, rand(1000, 9999)));
+            to_chat(user, I18n.T(Tx.exe_installed_and_executed_successfully, span_boldnotice(I18n.T(Tx.transfer_successful)), AI.name, rand(1000, 9999)));
             card.AI = null;
         }
         await ai_enter_mech(AI);

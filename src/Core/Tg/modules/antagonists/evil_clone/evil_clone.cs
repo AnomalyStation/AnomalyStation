@@ -62,7 +62,7 @@ public partial class datum_objective_accept_no_substitutes : datum_objective
     public virtual void set_target_name(object new_name = null)
     {
         target_name = new_name;
-        explanation_text = I18n.T(Tx.ensure_that_nobody_with_the_name_remains, target_name);
+        explanation_text = I18n.Kept(Tx.ensure_that_nobody_with_the_name_remains, target_name);
     }
 
     // tg: code/modules/antagonists/evil_clone/evil_clone.dm:46

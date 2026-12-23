@@ -70,7 +70,7 @@ public partial class obj_item_extraction_pack : obj_item
             return null;
         }
 
-        object chosen_beacon = await tgui_input_list(user, "Beacon to connect to", "Balloon Extraction Pack", sort_names(possible_beacons) as DmList);
+        object chosen_beacon = await tgui_input_list(user, I18n.T(Tx.beacon_to_connect_to), I18n.T(Tx.balloon_extraction_pack), sort_names(possible_beacons) as DmList);
         if (chosen_beacon == null)
             return null;
 
@@ -334,7 +334,7 @@ public partial class obj_item_extraction_pack_networked : obj_item_extraction_pa
             return null;
         }
 
-        object chosen_beacon = await tgui_input_list(user, "Beacon to connect to", "Balloon Extraction Pack", sort_names(possible_beacons) as DmList);
+        object chosen_beacon = await tgui_input_list(user, I18n.T(Tx.beacon_to_connect_to), I18n.T(Tx.balloon_extraction_pack), sort_names(possible_beacons) as DmList);
         if (chosen_beacon == null)
             return null;
 
@@ -432,7 +432,7 @@ public partial class obj_structure_extraction_point : obj_structure
     // tg: code/modules/mining/fulton.dm:321
     public virtual async DmTask poll_name(mob creator = null)
     {
-        object name_input = await tgui_input_text(creator, "What would you like to name the beacon?", "Fulton Beacon", @default: name, max_length: MAX_LABEL_LEN);
+        object name_input = await tgui_input_text(creator, I18n.T(Tx.what_would_you_like_to_name_the), I18n.T(Tx.fulton_beacon), @default: name, max_length: MAX_LABEL_LEN);
         if (Dm.truthy(name_input) && !QDELETED(this) && !QDELETED(creator) && Dm.truthy(await creator.Adjacent(this)))
             name = Dm.str(name_input);
     }

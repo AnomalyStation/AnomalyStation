@@ -105,7 +105,7 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
         }
         if (defib.paddles.loc != defib)
         {
-            to_chat(user, span_warning(I18n.T(Tx.holding_s_paddles, defib.paddles.loc == user ? "You are already" : "Someone else is", defib)));
+            to_chat(user, span_warning(I18n.T(Tx.holding_s_paddles, defib.paddles.loc == user ? I18n.T(Tx.you_are_already) : I18n.T(Tx.someone_else_is), defib)));
             return dot;
         }
         if (!in_range(this, user))

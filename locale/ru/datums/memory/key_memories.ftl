@@ -15,9 +15,9 @@ the-number-written-on-a-sticky-note = Число { $a1 }, написанное �
 # machine draft
 a-piece-of-paper-with-the-number = Листок бумаги с номером { $a1 } передаётся { CASE($a2, "dat") } фигурой в кроваво-красном МОД-костюме.
 # machine draft
-the-allergy-of = { $a1 } аллергия у { CASE($a2, "gen") }.
+the-allergy-of = { CAPITALIZE($a1) } аллергия у { CASE($a2, "gen") }.
 # machine draft
-sneezing-after-coming-into-contact-with = { $a1 } чихает после контакта с { CASE($a2, "ins") }.
+sneezing-after-coming-into-contact-with = { CAPITALIZE($a1) } чихает после контакта с { CASE($a2, "ins") }.
 # machine draft
 s-heirloom = Реликвия { CASE($a1, "gen") }: { $a2 }.
 # machine draft
@@ -50,7 +50,7 @@ buying-a-box-of-bottles = { CAPITALIZE(CASE($a1, "nom")) } покупает ко
 # machine draft
 fiending-for-some = { CAPITALIZE(CASE($a1, "nom")) } жаждет { CASE($a2, "gen") }.
 # machine draft
-as-they-drink-some = { $a1 } { $a2 }, когда пьёт { CASE($a3, "acc") }.
+as-they-drink-some = { CAPITALIZE($a1) } { $a2 }, когда пьёт { CASE($a3, "acc") }.
 # machine draft
 s-equipment-uplink-in-their-opened-via = Аплинк снаряжения { CASE($a1, "gen") } в { CASE($a2, "pre") }, открытый с помощью { CASE($a3, "gen") }.
 # machine draft
@@ -60,7 +60,7 @@ s-equipment-uplink-implanted-into-their = Аплинк снаряжения { CA
 # machine draft
 being-implanted-by-a-scientist = { CAPITALIZE(CASE($a1, "nom")) } имплантирует учёный.
 # machine draft
-having-surgery-done-on-them-by-a = { $a1 } проходит операцию у учёного.
+having-surgery-done-on-them-by-a = { CAPITALIZE($a1) } проходит операцию у учёного.
 # machine draft
 s-crime-of = преступление { CASE($a1, "gen") }: «{ $a2 }».
 # machine draft
@@ -76,6 +76,6 @@ poly-the-parrot-screaming-over-and-over = Попугай Поли снова и 
 # machine draft
 spilling-coffee-over-the-message-monitor = { CAPITALIZE(CASE($a1, "nom")) } проливает кофе на монитор сообщений, набирая { CASE($a2, "acc") }.
 # machine draft
-flexing-their-last-brain-cells-proudly-s = { $a1 } напрягает последние клетки мозга, гордо показывая счастливые числа { $a2 }.
+flexing-their-last-brain-cells-proudly-s = { CAPITALIZE($a1) } напрягает последние клетки мозга, гордо показывая счастливые числа { $a2 }.
 # machine draft
-writing-down-with-their-besides-them-so = { $a1 } записывает { $a2 }, а рядом лежит { $a3 }, чтобы не забыть.
+writing-down-with-their-besides-them-so = { CAPITALIZE($a1) } записывает { $a2 }, а рядом лежит { $a3 }, чтобы не забыть.

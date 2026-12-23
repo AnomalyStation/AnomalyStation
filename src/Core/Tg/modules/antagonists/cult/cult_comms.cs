@@ -39,7 +39,7 @@ public partial class datum_action_innate_cult_comm : datum_action_innate_cult
     public override async DmTask<object> Activate()
     {
         var user = owner as mob_living;
-        object input = await tgui_input_text(user, "Message to tell to the other acolytes", "Voice of Blood", max_length: MAX_MESSAGE_LEN);
+        object input = await tgui_input_text(user, I18n.T(Tx.message_to_tell_to_the_other_acolytes), I18n.T(Tx.voice_of_blood), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(input) || !Dm.truthy(await IsAvailable(TRUE)))
             return null;
 
@@ -53,7 +53,7 @@ public partial class datum_action_innate_cult_comm : datum_action_innate_cult
         DmList soft_filter_result = CAN_BYPASS_FILTER(user) ? null : is_soft_ic_filtered(input);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, Dm.text("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), "Soft Blocked Word", Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_message_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return null;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", ADMIN_LOOKUPFLW(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(input)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", key_name(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], input));
@@ -169,11 +169,11 @@ public partial class datum_action_innate_cult_master_pass_role : datum_action_in
             choices[team_member.current.real_name] = team_member;
         }
 
-        object new_master = await tgui_input_list(owner, "Select another cult member to pass the cult's Master role onto.", "Pass the Mantle", choices);
+        object new_master = await tgui_input_list(owner, I18n.T(Tx.select_another_cult_member_to_pass_the), I18n.T(Tx.pass_the_mantle), choices);
         if (!Dm.truthy(new_master) || !Dm.truthy(await IsAvailable()))
             return null;
 
-        object confirmation = await tgui_alert(owner, Dm.text("Are you sure that you want to make [] the new Master? This can only be done once!", new_master), "Pass the Mantle", Dm.list("Yes", "No"));
+        object confirmation = await tgui_alert(owner, I18n.T(Tx.are_you_sure_that_you_want_to, new_master), I18n.T(Tx.pass_the_mantle), Dm.list("Yes", "No"));
         if (!Dm.eq(confirmation, "Yes") || !Dm.truthy(await IsAvailable()))
             return null;
 
@@ -181,29 +181,29 @@ public partial class datum_action_innate_cult_master_pass_role : datum_action_in
         var master = master_mind.current as mob_living_carbon_human;
         if (master == null || Dm.eq(master.stat, DEAD) || master.client == null)
         {
-            to_chat(owner, span_cult(Dm.text("[] can no longer take on the role of a Master.", new_master)));
+            to_chat(owner, span_cult(I18n.T(Tx.can_no_longer_take_on_the_role, new_master)));
             return null;
         }
 
         var target_datum = master_mind.has_antag_datum(typeof(datum_antagonist_cult)) as datum_antagonist_cult;
         if (target_datum == null || owner_datum.cult_team != target_datum.cult_team)
         {
-            to_chat(owner, span_cult(Dm.text("[] can no longer take on the role of a Master.", new_master)));
+            to_chat(owner, span_cult(I18n.T(Tx.can_no_longer_take_on_the_role, new_master)));
             return null;
         }
 
         Dm.output_to(master, sound(Dm.resource("sound/effects/magic.ogg"), volume: 33)); // SEND_SOUND
-        confirmation = await tgui_alert(master, Dm.text("[] is offering their role as the cult's Master to you! Do you wish to accept it?", owner.real_name), "Take the Mantle", Dm.list("Yes", "No"));
+        confirmation = await tgui_alert(master, I18n.T(Tx.is_offering_their_role_as_the_cults, owner.real_name), I18n.T(Tx.take_the_mantle), Dm.list("Yes", "No"));
 
         if (!Dm.eq(confirmation, "Yes"))
         {
-            to_chat(owner, span_cult(Dm.text("[] has declined your offer.", new_master)));
+            to_chat(owner, span_cult(I18n.T(Tx.has_declined_your_offer, new_master)));
             return null;
         }
 
         if (!Dm.truthy(await IsAvailable()) || !Dm.truthy(master_mind.has_antag_datum(typeof(datum_antagonist_cult))) || master.client == null)
         {
-            to_chat(owner, span_cult(Dm.text("[] can no longer take on the role of a Master.", new_master)));
+            to_chat(owner, span_cult(I18n.T(Tx.can_no_longer_take_on_the_role, new_master)));
             return null;
         }
 
@@ -295,18 +295,18 @@ public partial class datum_action_innate_cult_master_finalreck : datum_action_in
         switch ((int)chant_number)
         {
             case 1:
-                Waiting.Detach(owner.say("C'arta forbici!", language: typeof(datum_language_common), forced: "cult invocation"));
+                Waiting.Detach(owner.say(I18n.T(Tx.carta_forbici), language: typeof(datum_language_common), forced: "cult invocation"));
                 break;
             case 2:
-                Waiting.Detach(owner.say("Pleggh e'ntrath!", language: typeof(datum_language_common), forced: "cult invocation"));
+                Waiting.Detach(owner.say(I18n.T(Tx.pleggh_entrath), language: typeof(datum_language_common), forced: "cult invocation"));
                 playsound(get_turf(owner), "sound/effects/magic/clockwork/narsie_attack.ogg", 50, TRUE);
                 break;
             case 3:
-                Waiting.Detach(owner.say("Barhah hra zar'garis!", language: typeof(datum_language_common), forced: "cult invocation"));
+                Waiting.Detach(owner.say(I18n.T(Tx.barhah_hra_zargaris), language: typeof(datum_language_common), forced: "cult invocation"));
                 playsound(get_turf(owner), "sound/effects/magic/clockwork/narsie_attack.ogg", 75, TRUE);
                 break;
             case 4:
-                Waiting.Detach(owner.say("N'ath reth sh'yro eth d'rekkathnor!!!", language: typeof(datum_language_common), forced: "cult invocation"));
+                Waiting.Detach(owner.say(I18n.T(Tx.nath_reth_shyro_eth_drekkathnor), language: typeof(datum_language_common), forced: "cult invocation"));
                 playsound(get_turf(owner), "sound/effects/magic/clockwork/narsie_attack.ogg", 100, TRUE);
                 break;
         }

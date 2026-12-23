@@ -1,1 +1,15 @@
 text = { $a1 }{ $a2 }
+you-cant-cast-here = You can't cast { $a1 } here!
+you-must-dedicate-yourself-to-silence-fi = You must dedicate yourself to silence first!
+some-form-of-antimagic-is-preventing-you = Some form of antimagic is preventing you from casting { $a1 }!
+you-dont-feel-strong-enough-without-your = You don't feel strong enough without your robe!
+you-dont-feel-strong-enough-without-your-2 = You don't feel strong enough without your hat!
+can-only-be-cast-by-humans = { $a1 } can only be cast by humans!
+cant-be-cast-in-this-state = { $a1 } can't be cast in this state!
+your-lack-of-tongue-is-making-it = Your lack of tongue is making it difficult to say the correct words to cast { $a1 }...
+wiggles-around = { $a1 } wiggles around { $a2 } { $a3 }.
+you-cant-position-your-hands-correctly-t = You can't position your hands correctly to invoke { $a1 }{ $a2 }...
+as-you-have-none = , as you have none
+you-need-to-be-living-to-invoke = You need to be living to invoke { $a1 }!
+you-cant-position-your-hands-correctly-t-2 = You can't position your hands correctly to invoke { $a1 }!
+you-cant-get-the-words-out-to = You can't get the words out to invoke { $a1 }!

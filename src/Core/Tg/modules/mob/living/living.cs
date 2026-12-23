@@ -2244,7 +2244,7 @@ public partial class mob_living : mob
         obj_item_mob_holder holder = Dm.@new(inhand_holder_type, get_turf(this), this, held_state, head_icon, held_lh, held_rh, worn_slot_flags) as obj_item_mob_holder;
         if (Dm.truthy(_listen_lookup?[COMSIG_LIVING_SCOOPED_UP]))
             _SendSignal(COMSIG_LIVING_SCOOPED_UP, Dm.list(this, user, holder));
-        user.visible_message(span_warning(Dm.text("[] scoops up []!", user, this)));
+        user.visible_message(span_warning(I18n.T(Tx.scoops_up, user, this)));
         await user.put_in_hands(holder);
     }
 
@@ -2365,24 +2365,24 @@ public partial class mob_living : mob
                 return null;
             if (Dm.num(user.mob_size) <= Dm.num(mob_size))
             {
-                to_chat(user, span_warning(Dm.text("[] is too big to pick up!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_big_to_pick_up, this)));
                 return null;
             }
         }
         if (!Dm.truthy(user.get_empty_held_indexes()))
         {
-            to_chat(user, span_warning("Your hands are full!"));
+            to_chat(user, span_warning(I18n.T(Tx.your_hands_are_full)));
             return FALSE;
         }
         if (buckled != null)
         {
-            to_chat(user, span_warning(Dm.text("[] is buckled to something!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_buckled_to_something, this)));
             return FALSE;
         }
         if (!Dm.truthy(instant))
         {
-            user.visible_message(span_warning(Dm.text("[] starts trying to scoop up []!", user, this)), span_danger(Dm.text("You start trying to scoop up []...", this)), null, null, this);
-            to_chat(this, span_userdanger(Dm.text("[] starts trying to scoop you up!", user)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_trying_to_scoop_up, user, this)), span_danger(I18n.T(Tx.you_start_trying_to_scoop_up, this)), null, null, this);
+            to_chat(this, span_userdanger(I18n.T(Tx.starts_trying_to_scoop_you_up, user)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return FALSE;
         }

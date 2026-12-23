@@ -22,3 +22,11 @@ feeding-started = кормление началось
 latch-failed = не удалось присосаться!
 # machine draft
 feeding-stopped = кормление прекращено
+# machine draft
+latches-onto = { CAPITALIZE(CASE($a1, "nom")) } присасывается к { CASE($a2, "dat") }!
+# machine draft
+i-start-feeding-on = <i>Я начинаю кормиться на { CASE($a1, "pre") }...</i>
+# machine draft
+lets-go-of = { CAPITALIZE(CASE($a1, "nom")) } отпускает { CASE($a2, "acc") }!
+# machine draft
+you-let-go-of = Вы отпускаете { CASE($a1, "acc") }

@@ -122,7 +122,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
 
         if (!Dm.truthy(await do_after(this, rand(15, 25) * DECISECONDS, target, timed_action_flags: IGNORE_HELD_ITEM))) //how about now
         {
-            to_chat(this, span_revenwarning(I18n.T(Tx.you_are_not_close_enough_to_siphon, target != null ? Dm.text("[]'s", target) : target_their)));
+            to_chat(this, span_revenwarning(I18n.T(Tx.you_are_not_close_enough_to_siphon, target != null ? I18n.T(Tx.s, target) : target_their)));
             return FALSE;
         }
 

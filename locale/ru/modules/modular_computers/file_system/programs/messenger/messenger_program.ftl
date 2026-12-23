@@ -25,3 +25,5 @@ error-server-is-not-responding = ОШИБКА: сервер не отвечае�
 pda-message-sent-to = Сообщение КПК отправлено { CASE($a1, "dat") }: «{ $a2 }»
 # machine draft
 pda-message-from = <b>Сообщение КПК от { $a1 }, </b>"{ $a2 }"{ $a3 } { $a4 }
+# machine draft
+nt-messaging = Сообщения NT{ $a1 }

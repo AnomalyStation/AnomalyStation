@@ -35,7 +35,7 @@ you-wire-the-air-alarm = Вы подключаете провода к трев�
 # machine draft
 you-insert-the-circuit = Вы вставляете схему.
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
-fabricates-a-circuit-and-places-it-into = { $a1 } создаёт плату и помещает в { CASE($a2, "acc") }.
+fabricates-a-circuit-and-places-it-into = { CAPITALIZE($a1) } создаёт плату и помещает в { CASE($a2, "acc") }.
 # machine draft
 you-adapt-an-air-alarm-circuit-and = Вы подгоняете схему воздушной тревоги и вставляете её в сборку.
 # machine draft

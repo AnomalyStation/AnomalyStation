@@ -44,3 +44,5 @@ you-cant-get-the-scent-of-garlic = Вы никак не можете избав�
 the-flour-seeps-into-painfully-drying-it = Мука проникает в { CASE($a1, "acc") }, болезненно высушивая рану и впитывая часть крови.
 # machine draft
 the-flour-seeps-into-painfully-drying-so = Мука проникает в { CASE($a1, "acc") }, болезненно подсушивая рану и впитывая немного крови.
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }

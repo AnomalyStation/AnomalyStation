@@ -678,7 +678,7 @@ public partial class obj_item_coin_gold_debug : obj_item_coin_gold
                     span_hear(I18n.T(Tx.you_hear_the_clattering_of_loose_change)));
             }
             await SSeconomy.fire();
-            to_chat(user, Dm.text("<span class='bounty'>[] is the inflation value.</span>", SSeconomy.inflation_value__proc()));
+            to_chat(user, I18n.T(Tx.is_the_inflation_value, SSeconomy.inflation_value__proc()));
         }
         return TRUE; //did the coin flip? useful for suicide_act
     }

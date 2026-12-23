@@ -50,3 +50,5 @@ the-orion-trail = игровой автомат "The Orion Trail"
     .ins = игровым автоматом "The Orion Trail"
     .pre = игровом автомате "The Orion Trail"
     .gender = male
+# machine draft
+warning-continued-antisocial-behavior-de = ВНИМАНИЕ: обнаружено продолжающееся антисоциальное поведение. Выдаётся литература по самопомощи.

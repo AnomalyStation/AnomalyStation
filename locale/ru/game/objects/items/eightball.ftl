@@ -14,3 +14,5 @@ what-is-your-question = Каков ваш вопрос?
 eightball = Магический шар
 # machine draft
 is-shaking-hoping-to-get-an-answer = { CAPITALIZE(CASE($a1, "nom")) } трясёт { CASE($a2, "acc") }, надеясь получить ответ на "{ $a3 }"
+# machine draft
+magic-eightball = Магический шар-восьмёрка

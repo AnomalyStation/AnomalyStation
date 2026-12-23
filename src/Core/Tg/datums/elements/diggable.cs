@@ -64,8 +64,8 @@ public partial class datum_element_diggable : datum_element
             Dm.@new<obj_item_food_bait_worm>(source);
 
         user.visible_message(
-            span_notice(Dm.text("[] [] [].", user, action_text_third_person, source)),
-            span_notice(Dm.text("You [] [].", action_text, source)));
+            span_notice(I18n.T(Tx.text, user, action_text_third_person, source)),
+            span_notice(I18n.T(Tx.you, action_text, source)));
 
         playsound(source, Dm.resource("sound/effects/shovel_dig.ogg"), 50, TRUE);
         Waiting.NoSleep(source.ScrapeAway(flags: CHANGETURF_INHERIT_AIR));

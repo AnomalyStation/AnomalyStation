@@ -91,8 +91,8 @@ as-best-as-can-while-clothing-on = {" "}насколько позволяет о
 # BandaStation: code/modules/surgery/operations/operation_healing.dm
 you-screwed-up = Вы ошибаетесь!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
-screws-up = { $a1 } совершает ошибку!
+screws-up = { CAPITALIZE($a1) } совершает ошибку!
 # BandaStation: code/modules/surgery/operations/operation_healing.dm
-fixes-some-of-s-wounds-2 = { $a1 } залечивает некоторые раны { CASE($a2, "gen") }.
+fixes-some-of-s-wounds-2 = { CAPITALIZE($a1) } залечивает некоторые раны { CASE($a2, "gen") }.
 # machine draft
 though-you-feel-like-youre-barely-making = , хотя кажется, что вы едва продвинулись в лечении { $a2 } тела

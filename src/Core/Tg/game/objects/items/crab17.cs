@@ -234,7 +234,7 @@ public partial class obj_structure_checkoutmachine : obj_structure
     {
         Waiting.NoSleep(stop_dumping());
         STOP_PROCESSING(SSfastprocess, this);
-        priority_announce(I18n.T(Tx.the_credit_deposit_machine_at_has_been, get_area(this)), sender_override: "CRAB-17 Protocol");
+        priority_announce(I18n.T(Tx.the_credit_deposit_machine_at_has_been, get_area(this)), sender_override: I18n.T(Tx.crab_17_protocol));
         if (Dm.truthy(internal_account.account_balance))
             Waiting.NoSleep(expel_cash());
         QDEL_NULL(ref internal_account);
@@ -367,7 +367,7 @@ public partial class obj_effect_dumpeet_target : obj_effect
     {
         DF = Dm.@new<obj_effect_dumpeet_fall>(drop_location());
         dump.setup_siphoning();
-        priority_announce(I18n.T(Tx.the_spacecoin_bubble_has_popped_get_to, get_area(this)), sender_override: "CRAB-17 Protocol");
+        priority_announce(I18n.T(Tx.the_spacecoin_bubble_has_popped_get_to, get_area(this)), sender_override: I18n.T(Tx.crab_17_protocol));
         animate(DF, Dm.named("pixel_z", -8), Dm.named("time", 5), Dm.named("easing", LINEAR_EASING));
         playsound(this, Dm.resource("sound/items/weapons/mortar_whistle.ogg"), 70, TRUE, 6);
         _addtimer(Dm.@new<datum_callback>(this, nameof(end_launch)), 5, TIMER_CLIENT_TIME, file: "code/game/objects/items/crab17.dm", line: 309); //Go onto the last step after a very short falling animation

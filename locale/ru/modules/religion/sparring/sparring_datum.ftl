@@ -23,7 +23,7 @@ the-match-was-flubd-no-winners-no = Матч сорван! Нет ни побе�
 # machine draft
 the-match-was-flubd-no-winners-no-2 = Матч сорван! Ни победителей, ни проигравших.
 # machine draft
-has-won = { $a1 } { $a2 } ПОБЕДИЛ{ GENDER($a2) ->
+has-won = { CAPITALIZE($a1) } { $a2 } ПОБЕДИЛ{ GENDER($a2) ->
        *[male] {""}
         [female] А
         [neuter] О

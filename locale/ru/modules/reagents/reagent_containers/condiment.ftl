@@ -39,17 +39,17 @@ you-tear-open-but-is-stacked-so = Вы вскрываете { CASE($a1, "acc") }
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 you-tear-open-above-and-the-condiments = Вы вскрываете { CASE($a1, "acc") } над { CASE($a2, "ins") } и добавляете содержимое в блюдо.
 # machine draft
-milk-enzyme-and-you-got-cheese = { $a1 } молоко, { $a2 } фермент — и вот вам сыр.
+milk-enzyme-and-you-got-cheese = { CAPITALIZE($a1) } молоко, { $a2 } фермент — и вот вам сыр.
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 remember-the-enzyme-isnt-used-up-so = Помните, что энзим лишь катализатор, не забудьте вернуть его в бутылку!
 # machine draft
-flour-sugar-and-either-egg-yolk-egg = { $a1 } муки, { $a2 } сахара и либо { $a3 } яичного желтка + { $a4 } яичного белка, либо { $a5 } соевого молока дают тесто для торта. Из него можно сделать тесто для пирога.
+flour-sugar-and-either-egg-yolk-egg = { CAPITALIZE($a1) } муки, { $a2 } сахара и либо { $a3 } яичного желтка + { $a4 } яичного белка, либо { $a5 } соевого молока дают тесто для торта. Из него можно сделать тесто для пирога.
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 you-retreat-inward-and-recall-the-teachi = <b><i>Вы копаетесь в своих мыслях и вспоминаете рецепт... теста...</i></b>
 # machine draft
-flour-egg-yolk-or-soy-milk-sugar = { $a1 } муки, { $a2 } яичного желтка (или соевого молока), { $a3 } сахара - получается тесто для торта. Из него можно сделать тесто для пирога.
+flour-egg-yolk-or-soy-milk-sugar = { CAPITALIZE($a1) } муки, { $a2 } яичного желтка (или соевого молока), { $a3 } сахара - получается тесто для торта. Из него можно сделать тесто для пирога.
 # machine draft
-flour-water-makes-normal-dough-you-can = { $a1 } муки и { $a2 } воды дают обычное тесто. Из него можно сделать плоское тесто.
+flour-water-makes-normal-dough-you-can = { CAPITALIZE($a1) } муки и { $a2 } воды дают обычное тесто. Из него можно сделать плоское тесто.
 # machine draft
 a-small-condiment-pack-it-is-empty = Маленький пакетик приправы. Он пуст.
 # machine draft

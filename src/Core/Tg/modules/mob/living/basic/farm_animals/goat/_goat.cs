@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_goat__goat;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,8 +66,8 @@ public partial class mob_living_basic_goat : mob_living_basic
         }
 
         living_target.visible_message(
-            span_warning(Dm.text("[] takes a big chomp out of []!", this, living_target)),
-            span_userdanger(Dm.text("[] takes a big chomp out of your []!", this, edible_bodypart ?? (object)"body"))
+            span_warning(I18n.T(Tx.takes_a_big_chomp_out_of, this, living_target)),
+            span_userdanger(I18n.T(Tx.takes_a_big_chomp_out_of_your, this, edible_bodypart ?? (object)"body"))
         );
 
         return COMPONENT_HOSTILE_NO_ATTACK;
@@ -79,7 +80,7 @@ public partial class mob_living_basic_goat : mob_living_basic
         if (!(gleam_cooldown <= world.time))
             return;
 
-        visible_message(span_danger(Dm.text("[] gets an evil-looking gleam in [] eye.", this, p_their())));
+        visible_message(span_danger(I18n.T(Tx.gets_an_evil_looking_gleam_in_eye, this, p_their())));
         gleam_cooldown = world.time + gleam_delay;
     }
 
@@ -139,7 +140,7 @@ public partial class mob_living_basic_goat : mob_living_basic
 
         if (eaten && prob(10))
         {
-            await say("Nom"); // bon appetit
+            await say(I18n.T(Tx.nom)); // bon appetit
             playsound(this, Dm.resource("sound/items/eatfood.ogg"), rand(30, 50), TRUE);
         }
     }

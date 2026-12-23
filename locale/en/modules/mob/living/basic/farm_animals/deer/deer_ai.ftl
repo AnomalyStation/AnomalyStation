@@ -1,0 +1,14 @@
+eats-the-grass = eats the grass!
+munches-down-the-grass = munches down the grass!
+chews-on-the-grass = chews on the grass!
+drinks-the-water = drinks the water!
+dances-in-the-water = dances in the water!
+splashes-around-happily = splashes around happily!
+marks-with-its-hooves = marks { $a1 } with its hooves!
+rests-its-legs = rests its legs...
+yawns-and-naps = yawns and naps...
+curls-up-and-rests = curls up and rests...
+text = { $a1 } { $a2 }!
+plays-with = plays with
+dances-with = dances with
+celebrates-with = celebrates with

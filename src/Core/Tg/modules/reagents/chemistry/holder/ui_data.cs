@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_holder_ui_data;
 
 namespace Anomaly.Core.Tg;
 
@@ -207,7 +208,7 @@ public partial class datum_reagents : datum
             datum_reagent reagent = glob_reagent_entry(ui_reagent_id);
             if (reagent == null)
             {
-                to_chat(user, "Could not find reagent!");
+                to_chat(user, I18n.T(Tx.could_not_find_reagent));
                 ui_reagent_id = null;
             }
             else
@@ -234,7 +235,7 @@ public partial class datum_reagents : datum
             datum_chemical_reaction reaction = GLOB.chemical_reactions_list[ui_reaction_id] as datum_chemical_reaction;
             if (reaction == null)
             {
-                to_chat(user, "Could not find reaction!");
+                to_chat(user, I18n.T(Tx.could_not_find_reaction));
                 ui_reaction_id = null;
                 return data;
             }
@@ -391,7 +392,7 @@ public partial class datum_reagents : datum
         DmList sub_reactions = GLOB.chemical_reactions_list_product_index[path] as DmList;
         if (!Dm.truthy(length(sub_reactions)))
         {
-            to_chat(usr, "There is no recipe associated with this product.");
+            to_chat(usr, I18n.T(Tx.there_is_no_recipe_associated_with_this));
             return FALSE;
         }
         if (ui_reaction_index > sub_reactions.len)
@@ -419,12 +420,12 @@ public partial class datum_reagents : datum
                 return TRUE;
             case "search_reagents":
             {
-                object input_reagent = await tgui_input_list(usr, "Select reagent", "Reagent", GLOB.name2reagent);
+                object input_reagent = await tgui_input_list(usr, I18n.T(Tx.select_reagent), I18n.T(Tx.reagent), GLOB.name2reagent);
                 input_reagent = get_reagent_type_from_product_string(input_reagent); //from string to type
                 datum_reagent reagent = glob_reagent_entry(input_reagent);
                 if (reagent == null)
                 {
-                    to_chat(usr, "Could not find reagent!");
+                    to_chat(usr, I18n.T(Tx.could_not_find_reagent));
                     return FALSE;
                 }
                 ui_reagent_id = reagent.type;
@@ -433,12 +434,12 @@ public partial class datum_reagents : datum
             case "search_recipe":
             {
                 // DEVIATION(DV217): input("Enter the name of product reagent", "Input") as text|null is tgui's text prompt
-                object input_reagent = await tgui_input_text(usr, "Enter the name of product reagent", "Input");
+                object input_reagent = await tgui_input_text(usr, I18n.T(Tx.enter_the_name_of_product_reagent), I18n.T(Tx.input));
                 input_reagent = get_reagent_type_from_product_string(input_reagent); //from string to type
                 datum_reagent reagent = glob_reagent_entry(input_reagent);
                 if (reagent == null)
                 {
-                    to_chat(usr, "Could not find product reagent!");
+                    to_chat(usr, I18n.T(Tx.could_not_find_product_reagent));
                     return null;
                 }
                 ui_reaction_id = get_reaction_from_indexed_possibilities(reagent.type);

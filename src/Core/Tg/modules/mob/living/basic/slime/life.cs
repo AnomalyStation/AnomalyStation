@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_slime_life;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class mob_living_basic_slime
         {
             if (!Dm.truthy(has_status_effect(typeof(datum_status_effect_grouped_stasis)))) //Check if we don't have the status effect yet
             {
-                to_chat(this, span_danger("Nerve gas in the air has put you in stasis!"));
+                to_chat(this, span_danger(I18n.T(Tx.nerve_gas_in_the_air_has_put)));
                 Waiting.NoSleep(apply_status_effect(typeof(datum_status_effect_grouped_stasis), STASIS_SLIME_BZ));
                 adjust_power_level(-SLIME_MAX_POWER);
                 (ai_controller as datum_ai_controller)?.clear_blackboard_key(BB_SLIME_RABID);
@@ -57,7 +58,7 @@ public partial class mob_living_basic_slime
         }
         else if (Dm.truthy(has_status_effect(typeof(datum_status_effect_grouped_stasis)))) //Check if we still have the status effect
         {
-            to_chat(this, span_notice("You wake up from the stasis."));
+            to_chat(this, span_notice(I18n.T(Tx.you_wake_up_from_the_stasis)));
             remove_status_effect(typeof(datum_status_effect_grouped_stasis), STASIS_SLIME_BZ);
         }
     }

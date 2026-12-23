@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_deer_deer_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_deer_graze : datum_bt
     // tg: code/modules/mob/living/basic/farm_animals/deer/deer_ai.dm:22
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
-        hunter.manual_emote(pick("eats the grass!", "munches down the grass!", "chews on the grass!"));
+        hunter.manual_emote(pick(I18n.T(Tx.eats_the_grass), I18n.T(Tx.munches_down_the_grass), I18n.T(Tx.chews_on_the_grass)));
         return null;
     }
 }
@@ -30,7 +31,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_deer_drink : datum_bt
     // tg: code/modules/mob/living/basic/farm_animals/deer/deer_ai.dm:32
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
-        hunter.manual_emote(pick("drinks the water!", "dances in the water!", "splashes around happily!"));
+        hunter.manual_emote(pick(I18n.T(Tx.drinks_the_water), I18n.T(Tx.dances_in_the_water), I18n.T(Tx.splashes_around_happily)));
         return null;
     }
 }
@@ -42,7 +43,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_deer_mark : datum_bt_
     // tg: code/modules/mob/living/basic/farm_animals/deer/deer_ai.dm:42
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
-        hunter.manual_emote(Dm.text("marks [] with its hooves!", hunted));
+        hunter.manual_emote(I18n.T(Tx.marks_with_its_hooves, hunted));
         (hunter.ai_controller as datum_ai_controller)?.set_blackboard_key(BB_DEER_TREEHOME, hunted);
         return null;
     }
@@ -65,7 +66,7 @@ public partial class datum_bt_node_ai_behavior_deer_rest : datum_bt_node_ai_beha
     {
         if (Dm.truthy(sleeping))
             return AI_BEHAVIOR_DELAY;
-        (controller.pawn as mob_living).manual_emote(pick("rests its legs...", "yawns and naps...", "curls up and rests..."));
+        (controller.pawn as mob_living).manual_emote(pick(I18n.T(Tx.rests_its_legs), I18n.T(Tx.yawns_and_naps), I18n.T(Tx.curls_up_and_rests)));
         sleeping = TRUE;
         return AI_BEHAVIOR_DELAY;
     }
@@ -92,7 +93,7 @@ public partial class datum_bt_node_ai_behavior_deer_play : datum_bt_node_ai_beha
         if (QDELETED(friend))
             return Dm.bitor(AI_BEHAVIOR_DELAY, AI_BEHAVIOR_FAILED);
         mob_living living_pawn = controller.pawn as mob_living;
-        living_pawn.manual_emote(Dm.text("[] []!", pick("plays with", "dances with", "celebrates with"), friend));
+        living_pawn.manual_emote(I18n.T(Tx.text, pick(I18n.T(Tx.plays_with), I18n.T(Tx.dances_with), I18n.T(Tx.celebrates_with)), friend));
         living_pawn.spin(4f, 1f);
         return Dm.bitor(AI_BEHAVIOR_DELAY, AI_BEHAVIOR_SUCCEEDED);
     }

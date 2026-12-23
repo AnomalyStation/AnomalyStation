@@ -1,5 +1,5 @@
 # BandaStation: code/datums/martial/cqc.dm
-violently-grabs = { $a1 } яростно хватает { CASE($a2, "acc") }!
+violently-grabs = { CAPITALIZE($a1) } яростно хватает { CASE($a2, "acc") }!
 # machine draft
 youre-violently-grabbed-by = { CAPITALIZE(CASE($a1, "nom")) } грубо хватает вас!
 # BandaStation: code/datums/martial/cqc.dm
@@ -32,3 +32,19 @@ you-with-such-inhuman-strength-that-it = Вы { $a1 ->
         [slam] швыряете
        *[hit] бьёте
     } { CASE($a2, "acc") } с такой нечеловеческой силой, что отбрасываете далеко назад!
+# machine draft
+s-grab = захват { CASE($a1, "gen") }
+    .gen = захвата { CASE($a1, "gen") }
+    .dat = захвату { CASE($a1, "gen") }
+    .acc = захват { CASE($a1, "gen") }
+    .ins = захватом { CASE($a1, "gen") }
+    .pre = захвате { CASE($a1, "gen") }
+    .gender = male
+# machine draft
+s-2 = атака { CASE($a1, "gen") }
+    .gen = атаки { CASE($a1, "gen") }
+    .dat = атаке { CASE($a1, "gen") }
+    .acc = атаку { CASE($a1, "gen") }
+    .ins = атакой { CASE($a1, "gen") }
+    .pre = атаке { CASE($a1, "gen") }
+    .gender = female

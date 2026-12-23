@@ -42,3 +42,5 @@ only-1-paper-has-left-refill-please = Остался всего 1 лист бу�
 requisition-cannot-be-printed-paper-stor = Заявку нельзя распечатать: закончилась бумага. Вставьте ещё бумаги!
 # machine draft
 order-processed-the-price-will-be-charge = Заказ оформлен. При доставке стоимость спишут с банковского счёта (владелец: { $a1 }).
+# machine draft
+none-provided = *Не указано*

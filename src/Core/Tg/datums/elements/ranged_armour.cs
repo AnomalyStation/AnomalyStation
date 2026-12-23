@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_ranged_armour;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,11 +60,11 @@ public partial class datum_element_ranged_armour : datum_element
             return null;
         if (Dm.num(below_projectile_multiplier) == 0)
         {
-            parent.visible_message(span_danger(Dm.text("[] seems unharmed by []!", parent, bullet)));
+            parent.visible_message(span_danger(I18n.T(Tx.seems_unharmed_by, parent, bullet)));
             return PROJECTILE_INTERRUPT_HIT;
         }
         bullet.damage = Dm.num(bullet.damage) * Dm.num(below_projectile_multiplier);
-        parent.visible_message(span_danger(Dm.text("[] seems resistant to []!", parent, bullet)));
+        parent.visible_message(span_danger(I18n.T(Tx.seems_resistant_to, parent, bullet)));
         return null;
     }
 
@@ -76,7 +77,7 @@ public partial class datum_element_ranged_armour : datum_element
             return null;
         if (Dm.num(((obj_item)hit_atom).throwforce) >= Dm.num(minimum_thrown_force))
             return null;
-        parent.visible_message(span_danger(Dm.text("[] [] []!", hit_atom, throw_blocked_message, parent)));
+        parent.visible_message(span_danger(I18n.T(Tx.text, hit_atom, throw_blocked_message, parent)));
         return COMSIG_HIT_PREVENTED;
     }
 }

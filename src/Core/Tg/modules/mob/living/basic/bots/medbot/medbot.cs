@@ -331,7 +331,7 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
     {
         medical_mode_flags = Dm.bitand(medical_mode_flags, Dm.bitnot(MEDBOT_DECLARE_CRIT));
         balloon_alert(user as mob, I18n.T(Tx.reagent_synthesis_circuits_shorted));
-        audible_message(span_danger(Dm.text("[] buzzes oddly!", this)));
+        audible_message(span_danger(I18n.T(Tx.buzzes_oddly, this)));
         flick_overlay_view(mutable_appearance(icon, Dm.text("[]_spark", base_icon_state)), 1 * SECONDS);
         playsound(this, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return TRUE;
@@ -376,7 +376,7 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
         tipper = WEAKREF(user) as datum_weakref;
         playsound(this, Dm.resource("sound/machines/warning-buzzer.ogg"), 50);
         if (prob(10))
-            speak(Dm.text("PSYCH ALERT: Crewmember [] recorded displaying antisocial tendencies torturing bots in []. Please schedule psych evaluation.", user.name, get_area(this)), radio_channel);
+            speak(I18n.T(Tx.psych_alert_crewmember_recorded_displayi, user.name, get_area(this)), radio_channel);
     }
 
     // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:317
@@ -431,13 +431,13 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
         {
             if ((Dm.eq(damage_type_healer, HEAL_ALL_DAMAGE) && Dm.num(patient.get_total_damage()) <= heal_threshold) || (!Dm.eq(damage_type_healer, HEAL_ALL_DAMAGE) && Dm.num(patient.get_current_damage_of_type(damage_type_healer)) <= heal_threshold))
             {
-                to_chat(this, Dm.text("[] is healthy! Your programming prevents you from tending the wounds of anyone with less than [] [] damage.", patient, heal_threshold + 1, Dm.eq(damage_type_healer, HEAL_ALL_DAMAGE) ? "total" : damage_type_healer));
+                to_chat(this, I18n.T(Tx.is_healthy_your_programming_prevents_you, patient, heal_threshold + 1, Dm.eq(damage_type_healer, HEAL_ALL_DAMAGE) ? "total" : damage_type_healer));
                 return;
             }
         }
 
         update_bot_mode(new_mode: BOT_HEALING, update_hud: FALSE);
-        patient.visible_message(Dm.text("[] is trying to tend the wounds of []", this, patient), span_userdanger(Dm.text("[] is trying to tend your wounds!", this)));
+        patient.visible_message(I18n.T(Tx.is_trying_to_tend_the_wounds_of, this, patient), span_userdanger(I18n.T(Tx.is_trying_to_tend_your_wounds, this)));
         if (!Dm.truthy(await do_after(this, delay: 2 * SECONDS, target: patient, interaction_key: TEND_DAMAGE_INTERACTION)))
         {
             update_bot_mode(new_mode: BOT_IDLE);
@@ -468,12 +468,12 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
                 done_healing = true;
         }
 
-        patient.visible_message(span_notice(Dm.text("[] tends the wounds of []!", this, patient)), span_infoplain(span_green(Dm.text("[] tends your wounds!", this))));
+        patient.visible_message(span_notice(I18n.T(Tx.tends_the_wounds_of, this, patient)), span_infoplain(span_green(I18n.T(Tx.tends_your_wounds, this))));
 
         if (done_healing)
         {
-            visible_message(span_infoplain(Dm.text("[] places [] tools back into [].", this, p_their(), p_themselves())));
-            to_chat(this, Dm.text("[] is now healthy!", patient));
+            visible_message(span_infoplain(I18n.T(Tx.places_tools_back_into, this, p_their(), p_themselves())));
+            to_chat(this, I18n.T(Tx.is_now_healthy, patient));
             update_bot_mode(new_mode: BOT_IDLE);
             return;
         }
@@ -490,7 +490,7 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
             return;
 
         heal_multiplier += Dm.num(design.additive_multiplier);
-        speak(Dm.text("New knowledge found! Surgical efficacy improved to []%!", round(heal_multiplier * 100)));
+        speak(I18n.T(Tx.new_knowledge_found_surgical_efficacy_im, round(heal_multiplier * 100)));
     }
 
     // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:401
@@ -501,7 +501,7 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
             return;
 
         heal_multiplier -= Dm.num(design.additive_multiplier);
-        speak(Dm.text("Error! Surgical efficacy decreased to []%!", round(heal_multiplier * 100)));
+        speak(I18n.T(Tx.error_surgical_efficacy_decreased_to, round(heal_multiplier * 100)));
     }
 }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_shock;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,8 +63,8 @@ public partial class datum_hallucination_shock : datum_hallucination
         SET_PLANE_EXPLICIT(shock_image, ABOVE_GAME_PLANE, hallucinator);
         SET_PLANE_EXPLICIT(electrocution_skeleton_anim, ABOVE_GAME_PLANE, hallucinator);
 
-        to_chat(hallucinator, span_userdanger("You feel a powerful shock course through your body!"));
-        hallucinator.visible_message(span_warning(Dm.text("[] falls to the ground, shaking!", hallucinator)), ignored_mobs: hallucinator);
+        to_chat(hallucinator, span_userdanger(I18n.T(Tx.you_feel_a_powerful_shock_course_through)));
+        hallucinator.visible_message(span_warning(I18n.T(Tx.falls_to_the_ground_shaking, hallucinator)), ignored_mobs: hallucinator);
         if (hallucinator.client != null)
         {
             Dm.combine(hallucinator.client.images, shock_image);

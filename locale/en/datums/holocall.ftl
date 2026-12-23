@@ -1,2 +1,11 @@
 has-no-record-on-it = { $a1 } has no record on it!
 you-copy-the-record-from-to-by = You copy the record from { $a1 } to { $a2 } by connecting the ports!
+auto-connection-refused-falling-back-to = Auto-connection refused, falling back to call mode.
+incoming-call = Incoming call.
+incoming-connection = Incoming connection.
+connection-failure = Connection failure.
+holopad-disconnected = { $a1 } holopad disconnected.
+disconnected = { $a1 } disconnected.
+call-rejected = Call rejected.
+connection-established = Connection established.
+no-answer-received = No answer received.

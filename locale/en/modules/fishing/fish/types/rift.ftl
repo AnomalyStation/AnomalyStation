@@ -40,3 +40,5 @@ so-thats-what-they-said-to-you = So <i>that's</i> what they said to you that one
 you-feel-significantly-more-mundane = You feel significantly more mundane.
 your-pop-as-they-protect-your-mind = Your { $a1 } pop as they protect your mind from psychic phenomena!
 your-suddenly-burst-apart = Your { $a1 } suddenly burst apart!
+err-umm-uhh-erm = Err, umm... uhh... erm...
+wails = wails!

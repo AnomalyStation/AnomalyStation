@@ -50,3 +50,21 @@ their-neck-has-already-been-already-cut = Горло уже перерезано
 combat-mode-butcher-limb = (Боевой режим) Разделать конечность
 # machine draft
 combat-mode-butcher = (Боевой режим) Разделать
+# machine draft
+you-dont-want-to-harm-other-living = Вы не хотите причинять вред другим живым существам!
+# machine draft
+you-begin-to-butcher = Вы начинаете разделывать { CASE($a1, "acc") }...
+# machine draft
+you-need-a-better-spot-to-butcher = Нужно место получше, чтобы разделать { CASE($a1, "acc") }!
+# machine draft
+doesnt-have-a = У { CASE($a1, "gen") } отсутствует { CASE($a2, "nom") }!
+# machine draft
+tries-to-butcher-but-it-vanishes = { CAPITALIZE(CASE($a1, "nom")) } пытается разделать { CASE($a2, "acc") }, но туша исчезает.
+# machine draft
+you-try-to-butcher-but-it-vanishes = Вы пытаетесь разделать { CASE($a1, "acc") }, но туша исчезает.
+# machine draft
+you-fail-to-harvest-some-of-the = Вам не удаётся добыть часть ресурса «{ $a1 }» из { CASE($a2, "gen") }.
+# machine draft
+you-harvest-some-extra-from = Вы добываете из { CASE($a2, "gen") } дополнительно: { $a1 }!
+# machine draft
+butchers-2 = { CAPITALIZE(CASE($a1, "nom")) } разделывает { CASE($a2, "acc") }.

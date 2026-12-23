@@ -35,7 +35,7 @@ you-hold-up-up-to-the-camera = Вы подносите { CASE($a1, "acc") } к �
 # machine draft
 holds-up-to-your-camera = { CAPITALIZE(CASE($a1, "nom")) } подносит <a href='byond://?_src_=usr;show_paper_note={ $a2 };'>{ CASE($a3, "acc") }</a> к вашей камере...
 # machine draft
-holds-up-to-one-of-your-cameras = { $a1 } подносит <a href='byond://?_src_=usr;{ $a2 };'>{ $a3 }</a> к одной из ваших камер...
+holds-up-to-one-of-your-cameras = { CAPITALIZE($a1) } подносит <a href='byond://?_src_=usr;{ $a2 };'>{ $a3 }</a> к одной из ваших камер...
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # machine draft
@@ -50,3 +50,11 @@ stopped-welding = { $a1 ->
     }
 # machine draft
 unwelded = разварено
+# machine draft
+part-removal = Удаление детали
+# machine draft
+which-networks-would-you-like-to-connect = К каким сетям подключить эту камеру? Разделяйте сети запятой. Без пробелов!{"\u000A"}Например: SS13,Security,Secret
+# machine draft
+set-network = Задать сеть
+# machine draft
+select-a-part-to-remove = Выберите деталь для извлечения

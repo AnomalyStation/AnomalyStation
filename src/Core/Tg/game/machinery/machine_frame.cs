@@ -447,7 +447,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         DmList leftover_components = components.Copy();
         Dm.remove(ref leftover_components, circuit_value);
         await dump_contents();
-        balloon_alert(user, I18n.T(Tx.circuit_board_removed, Dm.truthy(Dm.length(leftover_components)) ? " and components" : ""));
+        balloon_alert(user, I18n.T(Tx.circuit_board_removed, Dm.truthy(Dm.length(leftover_components)) ? I18n.T(Tx.and_components) : ""));
         // Circuit exited handles updating state
         return ITEM_INTERACT_SUCCESS;
     }

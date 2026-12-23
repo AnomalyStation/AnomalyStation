@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_portables_connector;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class obj_machinery_atmospherics_components_unary_portables_conne
         object dot = base.can_unwrench__proc(user);
         if (Dm.truthy(dot) && connected_device != null)
         {
-            to_chat(user, span_warning(Dm.text("You cannot unwrench [], detach [] first!", this, connected_device)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_unwrench_detach_first, this, connected_device)));
             return FALSE;
         }
         return dot;

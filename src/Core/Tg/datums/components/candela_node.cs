@@ -58,11 +58,11 @@ public partial class datum_component_candela_node : datum_component
     {
         Dm.append(ref examine_list, span_notice(I18n.T(Tx.a_candela_mining_navigation_node_capable, source.p_Theyre())));
         if (Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_BOOSTED)))
-            Dm.append(ref examine_list, span_notice(I18n.T(Tx.additionally_act_as_an_energy_booster_fo, source.p_They(), source.p_s(), Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_POWERED)) ? "keeping all connected beacons and equipment active and " : "")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.additionally_act_as_an_energy_booster_fo, source.p_They(), source.p_s(), Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_POWERED)) ? I18n.T(Tx.keeping_all_connected_beacons_and_equipm) : "")));
         else if (Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_POWERED)))
             Dm.append(ref examine_list, span_notice(I18n.T(Tx.additionally_act_as_a_power_source_for, source.p_They(), source.p_s())));
         else
-            Dm.append(ref examine_list, span_notice(I18n.T(Tx.the_network_is_currently, Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_POWERED)) ? I18n.T(Tx.fully_operational, Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_BOOSTED)) ? " and overclocked" : "") : "missing a power source")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.the_network_is_currently, Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_POWERED)) ? I18n.T(Tx.fully_operational, Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_BOOSTED)) ? I18n.T(Tx.and_overclocked) : "") : I18n.T(Tx.missing_a_power_source))));
     }
 
     // tg: code/datums/components/candela_node.dm:51

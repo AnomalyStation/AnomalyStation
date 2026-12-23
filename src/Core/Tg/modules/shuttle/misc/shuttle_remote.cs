@@ -91,7 +91,7 @@ public partial class obj_item_shuttle_remote : obj_item
         var away = SSshuttle.getDock(shuttle_away_id) as obj_docking_port_stationary;
         var dock = our_port.get_docked() as obj_docking_port_stationary;
 
-        string send_off_text = Dm.text("Are you sure you want to send off [] to []?", get_area_name(SSshuttle.getShuttle(our_computer.shuttleId) as atom), away.name);
+        string send_off_text = I18n.T(Tx.are_you_sure_you_want_to_send, get_area_name(SSshuttle.getShuttle(our_computer.shuttleId) as atom), away.name);
         DmList send_off_options = Dm.list("Yes", "No");
         object destination = null;
 
@@ -103,12 +103,12 @@ public partial class obj_item_shuttle_remote : obj_item
         }
         else if (away == dock)
         {
-            send_off_text = Dm.text("Are you sure you want to call [] to []?", get_area_name(SSshuttle.getShuttle(our_computer.shuttleId) as atom), home.name);
+            send_off_text = I18n.T(Tx.are_you_sure_you_want_to_call, get_area_name(SSshuttle.getShuttle(our_computer.shuttleId) as atom), home.name);
             foreach (DmList possible_destinations in Dm.each<DmList>(our_computer.get_valid_destinations()))
             {
                 if (Dm.eq(LAZYACCESS(possible_destinations, "id"), Dm.text("[]_custom", our_computer.shuttleId)))
                 {
-                    send_off_text += "\n\nCustom location loaded, try to dock?";
+                    send_off_text = I18n.T(Tx.custom_location_loaded_try_to_dock, send_off_text);
                     Dm.append(ref send_off_options, "Send to custom");
                     break;
                 }

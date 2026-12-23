@@ -26,3 +26,5 @@ hostile-environment-detected = Обнаружена враждебная обс�
 you-have-to-board-the-emergency-shuttle = Время на посадку в эвакуационный шаттл: { $a1 }.
 # machine draft
 hostile-environment-resolved = Враждебная обстановка устранена
+# machine draft
+you-must-provide-a-reason = Вы должны указать причину.

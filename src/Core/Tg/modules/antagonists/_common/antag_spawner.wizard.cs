@@ -66,7 +66,7 @@ public partial class obj_item_antag_spawner_contract : obj_item_antag_spawner
         polling = TRUE;
         var chosen = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as_s, teacher, school),
             check_jobban: ROLE_WIZARD_MIDROUND, role: ROLE_WIZARD_MIDROUND, poll_time: 150, checked_target: this,
-            alert_pic: typeof(obj_item_clothing_head_wizard_red), jump_target: this, role_name_text: "wizard apprentice",
+            alert_pic: typeof(obj_item_clothing_head_wizard_red), jump_target: this, role_name_text: I18n.T(Tx.wizard_apprentice),
             chat_text_border_icon: typeof(obj_item_clothing_head_wizard_red)) as mob;
         polling = FALSE;
         if (chosen == null)

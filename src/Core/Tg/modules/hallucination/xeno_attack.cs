@@ -87,7 +87,7 @@ public partial class datum_hallucination_xeno_attack : datum_hallucination
             return;
         }
 
-        to_chat(hallucinator, span_notice(Dm.text("[] begins climbing into the ventilation system...", fake_xeno.name)));
+        to_chat(hallucinator, span_notice(I18n.T(Tx.begins_climbing_into_the_ventilation_sys, fake_xeno.name)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(disappear), fake_xeno), 3 * SECONDS, file: "code/modules/hallucination/xeno_attack.dm", line: 63);
     }
 
@@ -98,7 +98,7 @@ public partial class datum_hallucination_xeno_attack : datum_hallucination
         if (QDELETED(this))
             return;
         if (!QDELETED(fake_xeno))
-            to_chat(hallucinator, span_notice(Dm.text("[] scrambles into the ventilation ducts!", fake_xeno.name)));
+            to_chat(hallucinator, span_notice(I18n.T(Tx.scrambles_into_the_ventilation_ducts, fake_xeno.name)));
 
         qdel(this);
     }
@@ -130,8 +130,8 @@ public partial class obj_effect_client_image_holder_hallucination_xeno : obj_eff
             return null;
         Waiting.NoSleep(hit_living.Paralyze(10 * SECONDS));
         hit_living.visible_message(
-            span_warning(Dm.text("[] flails around wildly.", hit_living)),
-            span_userdanger(Dm.text("[] pounces on you!", name)));
+            span_warning(I18n.T(Tx.flails_around_wildly, hit_living)),
+            span_userdanger(I18n.T(Tx.pounces_on_you, name)));
         return null;
     }
 

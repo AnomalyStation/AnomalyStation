@@ -521,7 +521,7 @@ public partial class mob_living : mob
         if (user != this)
         {
             // This doesn't factor in armor, or most damage modifiers (physiology). Your mileage may vary
-            if (Dm.truthy(await check_block(attacking_item, final_force, Dm.text("\\the []", attacking_item), MELEE_ATTACK, attacking_item.armour_penetration, attacking_item.damtype)))
+            if (Dm.truthy(await check_block(attacking_item, final_force, I18n.T(Tx.text_2, attacking_item), MELEE_ATTACK, attacking_item.armour_penetration, attacking_item.damtype)))
             {
                 LAZYSET(ref attack_modifiers, DAMAGE_DONE, 0);
                 return ATTACK_FAILED;

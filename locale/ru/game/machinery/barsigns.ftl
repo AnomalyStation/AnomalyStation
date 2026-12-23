@@ -28,3 +28,7 @@ need-two-cables = нужно два куска кабеля!
 illegal-barsign-loaded = загружена нелегальная вывеска
 # machine draft
 needs-more-support = нужна дополнительная опора!
+# machine draft
+available-signage = Доступные вывески
+# machine draft
+bar-sign = Вывеска бара

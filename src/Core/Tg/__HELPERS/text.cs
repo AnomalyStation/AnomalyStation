@@ -127,13 +127,13 @@ public static partial class GlobalProcs
         cap_after_symbols ??= TRUE;
         if (Dm.truthy(is_ic_filtered(target)) || Dm.truthy(is_soft_ic_filtered(target)))
         {
-            await tgui_alert(usr, "You cannot set a name that contains a word prohibited in IC chat!");
+            await tgui_alert(usr, I18n.T(Tx.you_cannot_set_a_name_that_contains));
             return "";
         }
         object result = reject_bad_name(target, allow_numbers: allow_numbers, strict: TRUE, cap_after_symbols: cap_after_symbols);
         if (!Dm.truthy(result))
         {
-            await tgui_alert(usr, "Invalid name.");
+            await tgui_alert(usr, I18n.T(Tx.invalid_name));
             return "";
         }
         return sanitize(result);
@@ -913,19 +913,19 @@ public static partial class GlobalProcs
             return null;
         return Dm.num(number) switch
         {
-            1 => "first",
-            2 => "second",
-            3 => "third",
-            4 => "fourth",
-            5 => "fifth",
-            6 => "sixth",
-            7 => "seventh",
-            8 => "eighth",
-            9 => "ninth",
-            10 => "tenth",
-            11 => "eleventh",
-            12 => "twelfth",
-            _ => Dm.text("[]\\th", number),
+            1 => I18n.T(Tx.first),
+            2 => I18n.T(Tx.second),
+            3 => I18n.T(Tx.third),
+            4 => I18n.T(Tx.fourth),
+            5 => I18n.T(Tx.fifth),
+            6 => I18n.T(Tx.sixth),
+            7 => I18n.T(Tx.seventh),
+            8 => I18n.T(Tx.eighth),
+            9 => I18n.T(Tx.ninth),
+            10 => I18n.T(Tx.tenth),
+            11 => I18n.T(Tx.eleventh),
+            12 => I18n.T(Tx.twelfth),
+            _ => I18n.T(Tx.text, number),
         };
     }
 }

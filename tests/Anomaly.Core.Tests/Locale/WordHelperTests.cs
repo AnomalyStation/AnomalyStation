@@ -57,6 +57,25 @@ public class WordHelperTests
         Assert.Subset(new HashSet<string>(words), new HashSet<string> { "he's", "she's", "it's", "they're", "they've", "eyes", "mouth", "left arm stump" });
         Assert.Equal(words.Length, words.Distinct().Count());
     }
+
+    /// <summary>The phrases of the types' data that sentences take have an entry of the same text.</summary>
+    [Fact]
+    public void ThePhrasesOfTheTypesDataHaveEntries()
+    {
+        var r = new AudioRoom(12, 9, seed: 8812);
+        r.In(() =>
+        {
+            HashSet<string> Texts(System.Type group) => [.. TextKey.All([group]).Values.Select(key => key.Text)];
+            HashSet<string> phrases = Texts(typeof(Anomaly.Core.Tg.Texts.misc_phrases)), verbs = Texts(typeof(Anomaly.Core.Tg.Texts.misc_verbs));
+            var wound = new datum_wound_blunt_bone_severe();
+            Assert.Subset(phrases, new HashSet<string> { Dm.str(wound.occur_text), Dm.str(wound.examine_desc), Dm.str(wound.treat_text), wound.name.ToLowerInvariant(), LOCATION_BACKPACK });
+            var corgi = Dm.@new<mob_living_basic_pet_dog_corgi>(locate(6, 5, 1));
+            Assert.Subset(verbs, new HashSet<string> { Dm.str(corgi.response_help_continuous), Dm.str(corgi.response_disarm_simple) });
+            Assert.Equal(("first", "13th"), (thtotext(1), thtotext(13)));
+            return 0;
+        });
+    }
+
     /// <summary>A duration is made of keyed texts and reads as tg writes it.</summary>
     [Fact]
     public void ADurationIsTgsEnglish()

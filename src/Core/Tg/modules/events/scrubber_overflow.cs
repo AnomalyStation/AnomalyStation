@@ -65,8 +65,8 @@ public partial class datum_round_event_scrubber_overflow : datum_round_event
             base.announce_deadchat(random, cause);
             return;
         }
-        deadchat_broadcast(Dm.text(" has just been[] triggered[]!", Dm.truthy(random) ? " randomly" : "", Dm.truthy(cause) ? Dm.text(" by []", cause) : ""),
-            Dm.text("<b>Scrubber Overflow: []</b>", Dm.initial(forced_reagent_type, "name")), message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.has_just_been_triggered, Dm.truthy(random) ? " randomly" : "", Dm.truthy(cause) ? I18n.T(Tx.by, cause) : ""),
+            I18n.T(Tx.scrubber_overflow, Dm.initial(forced_reagent_type, "name")), message_type: DEADCHAT_ANNOUNCEMENT);
     }
 
     // tg: code/modules/events/scrubber_overflow.dm:68

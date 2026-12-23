@@ -246,7 +246,7 @@ public partial class datum_antagonist : datum
             await greet();
             if (Dm.truthy(ui_name))
             {
-                to_chat(owner.current, span_boldnotice("For more info, read the panel. You can always come back to it using the button in the top left."));
+                to_chat(owner.current, span_boldnotice(I18n.T(Tx.for_more_info_read_the_panel_you)));
                 await info_button.Trigger();
             }
             object type_policy = get_policy(Dm.text("[]", type)); // path to text
@@ -311,7 +311,7 @@ public partial class datum_antagonist : datum
         mob chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: Dm.truthy(jobban_flag) ? jobban_flag : pref_flag, role: pref_flag, poll_time: 5 * SECONDS, checked_target: owner.current, alert_pic: owner.current, role_name_text: name) as mob;
         if (chosen_one != null)
         {
-            to_chat(owner, "Your mob has been taken over by a ghost! Appeal your job ban if you want to avoid this in the future!");
+            to_chat(owner, I18n.T(Tx.your_mob_has_been_taken_over_by));
             message_admins(Dm.text("[] has taken control of ([]) to replace antagonist banned player.", key_name_admin(chosen_one), key_name_admin(owner)));
             log_game(Dm.text("[] has taken control of ([]) to replace antagonist banned player.", key_name(chosen_one), key_name(owner)));
             owner.current.ghostize(FALSE);
@@ -363,7 +363,7 @@ public partial class datum_antagonist : datum
     {
         if (!Dm.truthy(silent))
         {
-            to_chat(owner.current, span_big(Dm.text("You are \\the [].", this)));
+            to_chat(owner.current, span_big(I18n.T(Tx.you_are, this)));
             play_stinger();
         }
     }
@@ -386,7 +386,7 @@ public partial class datum_antagonist : datum
     public virtual async DmTask farewell()
     {
         if (!Dm.truthy(silent) && owner.current != null)
-            to_chat(owner.current, span_userdanger(Dm.text("You are no longer \\the []!", this)));
+            to_chat(owner.current, span_userdanger(I18n.T(Tx.you_are_no_longer, this)));
     }
 
     /**
@@ -452,9 +452,9 @@ public partial class datum_antagonist : datum
         }
 
         if (objectives.len == 0 || objectives_complete)
-            Dm.append(ref report, Dm.text("<span class='greentext big'>The [] was successful!</span>", name));
+            Dm.append(ref report, I18n.T(Tx.the_was_successful, name));
         else
-            Dm.append(ref report, Dm.text("<span class='redtext big'>The [] has failed!</span>", name));
+            Dm.append(ref report, I18n.T(Tx.the_has_failed, name));
 
         return report.Join("<br>");
     }
@@ -584,7 +584,7 @@ public partial class datum_antagonist : datum
     // tg: code/modules/antagonists/_common/antag_datum.dm:515
     public virtual async DmTask edit_memory(mob user = null)
     {
-        object new_memo = await tgui_input_text(user, "Write a new memory", "Antag Memory", antag_memory, multiline: TRUE);
+        object new_memo = await tgui_input_text(user, I18n.T(Tx.write_a_new_memory), I18n.T(Tx.antag_memory), antag_memory, multiline: TRUE);
         if (new_memo == null)
             return;
         antag_memory = Dm.str(new_memo);
@@ -679,8 +679,8 @@ public partial class datum_antagonist : datum
         }
         object custom_objective_text = await tgui_input_text(
             owner_mob,
-            message: "Specify your new objective.",
-            title: "Custom Objective",
+            message: I18n.T(Tx.specify_your_new_objective),
+            title: I18n.T(Tx.custom_objective),
             @default: default_custom_objective,
             max_length: CUSTOM_OBJECTIVE_MAX_LENGTH);
         if (QDELETED(this) || QDELETED(owner_mob) || custom_objective_text == null)

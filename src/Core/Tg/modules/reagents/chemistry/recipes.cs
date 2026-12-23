@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_recipes;
 
 namespace Anomaly.Core.Tg;
 
@@ -236,7 +237,7 @@ public partial class datum_chemical_reaction : datum
         turf location = get_turf(holder.my_atom);
         foreach (mob_living living_mob in Dm.each<mob_living>(viewers(range, location)))
             await living_mob.flash_act(length: length);
-        holder.my_atom.visible_message(Dm.text("The [] suddenly lets out a bright flash!", holder.my_atom));
+        holder.my_atom.visible_message(I18n.T(Tx.the_suddenly_lets_out_a_bright_flash, holder.my_atom));
     }
 
     /*
@@ -288,7 +289,7 @@ public partial class datum_chemical_reaction : datum
             force_range = (sum_volume / 6) + 3;
         if (invert_reagents.reagent_list != null)
             await do_chem_smoke(force_range, holder.my_atom, holder.my_atom, carry: invert_reagents, log: TRUE);
-        holder.my_atom.audible_message(Dm.text("The [] suddenly explodes, launching the aerosolized reagents into the air!", holder.my_atom));
+        holder.my_atom.audible_message(I18n.T(Tx.the_suddenly_explodes_launching_the_aero, holder.my_atom));
         if (Dm.truthy(clear_reactants))
             await this.clear_reactants(holder);
         if (Dm.truthy(clear_products))
@@ -317,7 +318,7 @@ public partial class datum_chemical_reaction : datum
             force_range = (sum_volume / 6) + 3;
         if (reagents.reagent_list != null)
             await do_chem_smoke(force_range, holder: holder.my_atom, location: holder.my_atom, carry: reagents, log: TRUE);
-        holder.my_atom.audible_message(Dm.text("The [] suddenly explodes, launching the aerosolized reagents into the air!", holder.my_atom));
+        holder.my_atom.audible_message(I18n.T(Tx.the_suddenly_explodes_launching_the_aero, holder.my_atom));
         if (Dm.truthy(clear_reactants))
             await this.clear_reactants(holder);
         if (Dm.truthy(clear_products))
@@ -335,7 +336,7 @@ public partial class datum_chemical_reaction : datum
         turf this_turf = get_turf(holder.my_atom);
         if (Dm.truthy(sound_and_text))
         {
-            holder.my_atom.audible_message(Dm.text("The [] suddenly explodes, sending a shockwave rippling through the air!", holder.my_atom));
+            holder.my_atom.audible_message(I18n.T(Tx.the_suddenly_explodes_sending_a_shockwav, holder.my_atom));
             playsound(this_turf, Dm.resource("sound/effects/chemistry/shockwave_explosion.ogg"), 80, TRUE);
         }
         //Modified goonvortex
@@ -376,7 +377,7 @@ public partial class datum_chemical_reaction : datum
         range ??= 3;
         // explosion_cause = src: the reaction datum names the cause in the explosion's log; the port's slot takes an atom (logs, M10+)
         await explosion(holder.my_atom, flame_range: range);
-        holder.my_atom.audible_message(Dm.text("The [] suddenly errupts in flames!", holder.my_atom));
+        holder.my_atom.audible_message(I18n.T(Tx.the_suddenly_errupts_in_flames, holder.my_atom));
     }
 
     //Creates a ring of fire in a set range around the beaker location
@@ -550,7 +551,7 @@ public partial class datum_chemical_reaction : datum
                 continue;
             if (Dm.truthy(target.get_eye_protection()) && !Dm.truthy(ignore_eyes))
                 continue;
-            to_chat(target, Dm.text("The [] launches some of [] contents at you!", holder.my_atom.name, holder.p_their()));
+            to_chat(target, I18n.T(Tx.the_launches_some_of_contents_at_you, holder.my_atom.name, holder.p_their()));
             await (target.reagents as datum_reagents).add_reagent(reagent, vol);
         }
     }

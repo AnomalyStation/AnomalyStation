@@ -16,3 +16,4 @@ papers-storage-has-only-papers-refill-pl = Paper's storage has only { $a1 } pape
 only-1-paper-has-left-refill-please = Only 1 paper has left, refill please!
 requisition-cannot-be-printed-paper-stor = Requisition cannot be printed, paper storage is empty. Please insert more paper!
 order-processed-the-price-will-be-charge = Order processed. The price will be charged to { $a1 }'s bank account on delivery.
+none-provided = *None Provided*

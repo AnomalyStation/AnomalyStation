@@ -88,7 +88,7 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         Dm.append(dot, span_info(I18n.T(Tx.the_following_potions_can_be_brewed)));
         foreach (Type potion in Dm.each<Type>(subtypesof(typeof(obj_item_eldritch_potion))))
         {
-            string potion_string = span_info("\tThe " + Dm.initial(potion, (obj_item_eldritch_potion p) => p.name) + " - " + Dm.initial(potion, (obj_item_eldritch_potion p) => p.crucible_tip));
+            string potion_string = span_info(I18n.T(Tx.the, Dm.initial(potion, (obj_item_eldritch_potion p) => p.name), Dm.initial(potion, (obj_item_eldritch_potion p) => p.crucible_tip)));
             Dm.append(dot, potion_string);
         }
         return dot;

@@ -571,7 +571,7 @@ public partial class mob_eye_blob : mob_eye
             ignore_category: POLL_IGNORE_BLOB,
             alert_pic: blobbernaut_image,
             jump_target: factory,
-            role_name_text: "blobbernaut",
+            role_name_text: I18n.T(Tx.blobbernaut),
             chat_text_border_icon: blobbernaut_image) as mob;
         await on_poll_concluded(factory, chosen_one as mob_dead_observer);
     }

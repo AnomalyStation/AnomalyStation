@@ -15,6 +15,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - In Russian, body parts and pronouns inside many game messages are Russian words in the right form.
 - In Russian, the line around what someone says, radio channels, emotes and pop-up texts are shown in Russian; what players write stays as typed.
 - In Russian, the action hints at the crosshair and by the held item, station announcements and the round-start title are shown in Russian.
+- In Russian, ID cards, labelled things and other names the game puts together are Russian in hands, bags, the lists of near things and over heads too.
+- In Russian, names with a job, an amount or in a list are Russian in windows too, and search boxes find things by their Russian names.
 - A language is a folder of plain files (`assets/locale`), so another language can be added without changing the game.
 - Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
 - Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).

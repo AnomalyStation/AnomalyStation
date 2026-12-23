@@ -25,3 +25,7 @@ successfully-loaded = { CAPITALIZE(CASE($a1, "nom")) } успешно загру
     }.
 # machine draft
 you-have-been-moved-into-you-can = Вас переместили в { CASE($a1, "acc") }. При желании вы можете попытаться вырваться.
+# machine draft
+honk = { $a1 }<font color='red' size='5'>ХОНК</font>
+# machine draft
+honk-2 = <font color='red' size='7'>ХОНК</font>

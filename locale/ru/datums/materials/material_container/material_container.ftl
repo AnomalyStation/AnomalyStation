@@ -52,3 +52,7 @@ rejected-by = { CAPITALIZE(CASE($a3, "nom")) } не принимает: { $a1 }!
 insert = Вставить
 # machine draft
 insert-stack = Вставить стопку
+# machine draft
+text-2 = { $a1 }
+# machine draft
+text = { $a1 }

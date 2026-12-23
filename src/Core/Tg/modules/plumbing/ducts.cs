@@ -399,12 +399,12 @@ public partial class obj_item_stack_ducts : obj_item_stack
     // tg: code/modules/plumbing/ducts.dm:304
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object new_layer = await tgui_input_list(user, "Select a layer", "Layer", GLOB.plumbing_layers, GLOB.plumbing_layer_names[Dm.text("[]", duct_layer)]);
+        object new_layer = await tgui_input_list(user, I18n.T(Tx.select_a_layer), I18n.T(Tx.layer), GLOB.plumbing_layers, GLOB.plumbing_layer_names[Dm.text("[]", duct_layer)]);
         if (!Dm.truthy(user.is_holding(this)))
             return null;
         if (Dm.truthy(new_layer))
             duct_layer = Dm.num(GLOB.plumbing_layers[new_layer]);
-        object new_color = await tgui_input_list(user, "Select a color", "Color", GLOB.pipe_paint_colors, GLOB.pipe_color_name[duct_color]);
+        object new_color = await tgui_input_list(user, I18n.T(Tx.select_a_color), I18n.T(Tx.color), GLOB.pipe_paint_colors, GLOB.pipe_color_name[duct_color]);
         if (!Dm.truthy(user.is_holding(this)))
             return null;
         if (Dm.truthy(new_color))

@@ -161,7 +161,7 @@ public partial class obj_structure_grille : obj_structure
         if (!Dm.truthy(unanchored_items_on_tile))
             return TRUE;
 
-        to_chat(user, span_notice(I18n.T(Tx.you_move_out_of_the_way, unanchored_items_on_tile == 1 ? (object)Dm.text("[]", last_item_moved) : "some things")));
+        to_chat(user, span_notice(I18n.T(Tx.you_move_out_of_the_way, unanchored_items_on_tile == 1 ? (object)Dm.text("[]", last_item_moved) : I18n.T(Tx.some_things))));
 
         if (unanchored_items_on_tile - CLEAR_TILE_MOVE_LIMIT > 0)
         {

@@ -97,7 +97,7 @@ public partial class mob_living : mob
         if (!Dm.truthy(can_suicide()))
             return FALSE;
 
-        object confirm = await tgui_alert(this, "Are you sure you want to commit suicide?", "Confirm Suicide", Dm.list("Yes", "No"));
+        object confirm = await tgui_alert(this, I18n.T(Tx.are_you_sure_you_want_to_commit), I18n.T(Tx.confirm_suicide), Dm.list("Yes", "No"));
 
         // ensure our situation didn't change while we were sleeping waiting for the tgui_alert.
         if (!Dm.truthy(can_suicide()) || !Dm.eq(ckey, oldkey))

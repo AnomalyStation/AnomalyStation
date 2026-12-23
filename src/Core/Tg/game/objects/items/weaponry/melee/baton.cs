@@ -749,7 +749,7 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
     {
         bool trait_check = HAS_TRAIT(target, TRAIT_BATON_RESISTANCE); //var since we check it in out to_chat as well as determine stun duration
         if (!Dm.truthy(target.IsKnockdown()))
-            to_chat(target, span_warning(I18n.T(Tx.your_muscles_seize_making_you_collapse, trait_check ? ", but your body quickly recovers..." : "!")));
+            to_chat(target, span_warning(I18n.T(Tx.your_muscles_seize_making_you_collapse, trait_check ? I18n.T(Tx.but_your_body_quickly_recovers) : "!")));
 
         if (!trait_check)
             await target.Knockdown(knockdown_time);

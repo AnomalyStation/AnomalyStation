@@ -488,7 +488,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
             return;
         }
         object target_name = target.computer.saved_identification;
-        object input_message = await tgui_input_text(user, I18n.T(Tx.enter, Dm.truthy(mime_mode) ? "emojis" : "a message"), Dm.text("NT Messaging[]", Dm.truthy(target_name) ? Dm.text(" ([])", target_name) : ""), max_length: MAX_MESSAGE_LEN, encode: FALSE);
+        object input_message = await tgui_input_text(user, I18n.T(Tx.enter, Dm.truthy(mime_mode) ? "emojis" : "a message"), I18n.T(Tx.nt_messaging, Dm.truthy(target_name) ? Dm.text(" ([])", target_name) : ""), max_length: MAX_MESSAGE_LEN, encode: FALSE);
         await send_message(user, input_message, Dm.list(chat));
     }
 

@@ -11,3 +11,7 @@ a-message-repeatedly-flashes-on-its-disp = A message repeatedly flashes on its d
 a-message-repeatedly-flashes-on-its-disp-2 = A message repeatedly flashes on its display: "ERROR -- OFFLINE".
 drone = Drone
 a-maintenance-drone-an-expendable-robot = A maintenance drone, an expendable robot built to perform station repairs.
+er-r-mme-ry-co-ru9t-r = <b>ER@%R: MME^RY CO#RU9T!</b> R&$b@0tin)...
+heav-da-mma-g-to-i-o = HeAV% DA%^MMA+G TO I/O CIR!%UUT!
+alarm-detected-in = --- { $a1 } alarm detected in { $a2 }!
+alarm-in-has-been-cleared = --- { $a1 } alarm in { $a2 } has been cleared.

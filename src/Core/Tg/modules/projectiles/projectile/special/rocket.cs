@@ -45,7 +45,7 @@ public partial class obj_projectile_bullet_rocket : obj_projectile_bullet
             var gibbed_dude = target as mob_living;
             if (!IS_UNCONSCIOUS_OR_CRIT(gibbed_dude))
             {
-                await gibbed_dude.say("Is that a fucking ro-", forced: "hit by rocket");
+                await gibbed_dude.say(I18n.T(Tx.is_that_a_fucking_ro), forced: "hit by rocket");
                 random_crit_gib = true;
             }
         }

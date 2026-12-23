@@ -214,13 +214,13 @@ public partial class datum_latejoin_menu : datum
 
             if (!Dm.truthy(SSticker?.IsRoundInProgress()))
             {
-                await tgui_alert(owner, "The round is either not ready, or has already finished...", "Oh No!");
+                await tgui_alert(owner, I18n.T(Tx.the_round_is_either_not_ready_or), I18n.T(Tx.oh_no));
                 return TRUE;
             }
 
             if (lag_switch_measure(DISABLE_NON_OBSJOBS))
             {
-                await tgui_alert(owner, I18n.T(Tx.there_is_an_administrative_lock_on_enter), "Oh No!");
+                await tgui_alert(owner, I18n.T(Tx.there_is_an_administrative_lock_on_enter), I18n.T(Tx.oh_no));
                 return TRUE;
             }
 
@@ -237,7 +237,7 @@ public partial class datum_latejoin_menu : datum
             {
                 if (Dm.ge(living_player_count(), relevant_cap) || owner != SSticker.queued_players[1])
                 {
-                    await tgui_alert(owner, "The server is full!", "Oh No!");
+                    await tgui_alert(owner, I18n.T(Tx.the_server_is_full), I18n.T(Tx.oh_no));
                     return TRUE;
                 }
             }
@@ -285,7 +285,7 @@ public partial class datum_latejoin_menu : datum
 
         if (dept_data.len <= 0) //Congratufuckinglations
         {
-            await tgui_alert(owner, "There are literally no random jobs available for you on this server, ahelp for assistance.", "Oh No!");
+            await tgui_alert(owner, I18n.T(Tx.there_are_literally_no_random_jobs_avail), I18n.T(Tx.oh_no));
             return null;
         }
 
@@ -295,14 +295,14 @@ public partial class datum_latejoin_menu : datum
         {
             if (dept_data.len <= 0)
             {
-                await tgui_alert(owner, "It seems that there are no more random jobs available for you!", "Oh No!");
+                await tgui_alert(owner, I18n.T(Tx.it_seems_that_there_are_no_more), I18n.T(Tx.oh_no));
                 return null;
             }
 
             object random = pick_n_take(dept_data);
             DmList random_job_options = Dm.list(JOB_CHOICE_YES, JOB_CHOICE_REROLL, JOB_CHOICE_CANCEL);
 
-            random_job = await tgui_alert(owner, Dm.text("[]?", random), "Random Job", random_job_options);
+            random_job = await tgui_alert(owner, Dm.text("[]?", random), I18n.T(Tx.random_job), random_job_options);
 
             if (Dm.eq(random_job, JOB_CHOICE_CANCEL))
                 return null;

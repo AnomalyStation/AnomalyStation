@@ -95,7 +95,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spa
             notify_ghosts(
                 I18n.T(Tx.is_ready_to_hatch, this),
                 source: this,
-                header: "Spider Infestation",
+                header: I18n.T(Tx.spider_infestation),
                 click_interact: TRUE,
                 ignore_key: POLL_IGNORE_SPIDER,
                 notify_flags: notify_flags_to_pass);

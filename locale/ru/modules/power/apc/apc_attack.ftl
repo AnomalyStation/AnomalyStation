@@ -23,7 +23,7 @@ apc-is-full = ЛКП полностью заряжен!
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 out-of-charge = не хватает заряда!
 # BandaStation: code/modules/power/apc/apc_attack.dm
-removes-from = { $a1 } вытаскивает { CASE($a2, "acc") } из { CASE($a3, "gen") }!
+removes-from = { CAPITALIZE($a1) } вытаскивает { CASE($a2, "acc") } из { CASE($a3, "gen") }!
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 cell-removed-2 = батарея извлечена
 # BandaStation: code/modules/power/apc/apc_attack.dm

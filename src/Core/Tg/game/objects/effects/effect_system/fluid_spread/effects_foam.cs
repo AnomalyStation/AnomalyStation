@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_effect_system_fluid_spread_effects_foam;
 
 namespace Anomaly.Core.Tg;
 
@@ -493,7 +494,7 @@ public partial class obj_structure_foamedmetal : obj_structure
             return dot;
         user.changeNext_move(CLICK_CD_MELEE);
         await user.do_attack_animation(this, ATTACK_EFFECT_PUNCH);
-        to_chat(user, span_warning(Dm.text("You hit [] but bounce off it!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_hit_but_bounce_off_it, this)));
         playsound(loc, Dm.resource("sound/items/weapons/tap.ogg"), 100, TRUE);
         return dot;
     }
@@ -542,7 +543,7 @@ public partial class obj_structure_foamedmetal_resin : obj_structure_foamedmetal
             {
                 comp.welded = TRUE;
                 comp.update_appearance();
-                comp.visible_message(span_danger(Dm.text("[] sealed shut!", comp)));
+                comp.visible_message(span_danger(I18n.T(Tx.sealed_shut, comp)));
             }
         }
 

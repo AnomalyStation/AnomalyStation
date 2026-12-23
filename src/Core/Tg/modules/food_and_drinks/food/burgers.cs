@@ -83,7 +83,7 @@ public partial class obj_item_food_burger_ghost : obj_item_food_burger
             playsound(loc, Dm.resource("sound/misc/chain_rattling.ogg"), 300, TRUE);
         }
         else if (paranormal_activity >= 91 && paranormal_activity <= 96)
-            Waiting.NoSleep(say(pick("OoOoOoo.", "OoooOOooOoo!!")));
+            Waiting.NoSleep(say(pick(I18n.T(Tx.ooooooo), I18n.T(Tx.ooooooooooo))));
         else if (paranormal_activity >= 84 && paranormal_activity <= 90)
         {
             dir = Dm.num(pick(NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST));

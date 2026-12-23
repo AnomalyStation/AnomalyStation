@@ -144,7 +144,7 @@ public partial class datum_computer_file_program_ai_restorer : datum_computer_fi
                 if (A != null && Dm.num(A.health) < 100)
                 {
                     restoring = TRUE;
-                    A.notify_revival("Your core files are being restored!", source: computer);
+                    A.notify_revival(I18n.T(Tx.your_core_files_are_being_restored), source: computer);
                 }
                 return TRUE;
             }

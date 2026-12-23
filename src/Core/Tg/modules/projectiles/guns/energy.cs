@@ -114,7 +114,7 @@ public partial class obj_item_gun_energy : obj_item_gun
         if (ammo_type.Count == 0)
             return null;
         Type exam_proj;
-        Dm.append(ref readout, Dm.text("\n[]", I18n.T(Tx.standard_models_of_this_projectile_weapo, span_warning(Dm.text("[] mode\\s", ammo_type.Count)))));
+        Dm.append(ref readout, Dm.text("\n[]", I18n.T(Tx.standard_models_of_this_projectile_weapo, span_warning(I18n.T(Tx.mode, ammo_type.Count)))));
         Dm.append(ref readout, "Our heroic interns have shown that one can theoretically stay standing after...");
         if (projectile_damage_multiplier <= 0)
         {
@@ -128,9 +128,9 @@ public partial class obj_item_gun_energy : obj_item_gun
                 continue;
             if (Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) > 0) // Don't divide by 0!!!!!
             {
-                Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from, span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name), Dm.eq(Dm.initial(exam_proj, (obj_projectile p) => p.damage_type), STAMINA) ? "immense pain" : "their wounds"));
+                Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from, span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name), Dm.eq(Dm.initial(exam_proj, (obj_projectile p) => p.damage_type), STAMINA) ? I18n.T(Tx.immense_pain) : I18n.T(Tx.their_wounds)));
                 if (Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) > 0) // In case a projectile does damage AND stamina damage (Energy Crossbow)
-                    Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from_immense_p, span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name)));
+                    Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from_immense_p, span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name)));
             }
             else
             {

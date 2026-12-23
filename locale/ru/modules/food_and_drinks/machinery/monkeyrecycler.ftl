@@ -12,3 +12,11 @@ the-machine-needs-at-least-1-monkey = Чтобы изготовить кубик
 the-status-display-reads-producing-cubes = На дисплее состояния написано: производится <b>{ $a1 }</b> кубиков за каждую помещённую обезьяну.
 # BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
 saved-to-multitool-buffer = сохранён в буффер мультитула
+# machine draft
+the-monkey-is-struggling-far-too-much = Обезьяна слишком сильно сопротивляется, чтобы засунуть её в переработчик.
+# machine draft
+the-monkey-is-attached-to-something = Обезьяна к чему-то прикреплена.
+# machine draft
+you-stuff-the-monkey-into-the-machine = Вы запихиваете обезьяну в машину.
+# machine draft
+the-machine-hisses-loudly-as-it-condense = Машина громко шипит, спрессовывая перемолотое обезьянье мясо. Через мгновение она выдаёт новенький обезьяний кубик.

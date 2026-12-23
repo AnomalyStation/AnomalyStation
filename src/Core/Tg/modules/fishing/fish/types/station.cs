@@ -97,7 +97,7 @@ public partial class obj_item_fish_fryish : obj_item_fish
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         user.visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_trying_to, user, this, user.p_theyre())));
-        await user.say("Mmmm! Delicious!", forced: "fryfish suicide");
+        await user.say(I18n.T(Tx.mmmm_delicious), forced: "fryfish suicide");
         qdel(this);
         return OXYLOSS;
     }

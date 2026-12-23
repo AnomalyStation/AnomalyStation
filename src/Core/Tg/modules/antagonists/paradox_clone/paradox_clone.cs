@@ -89,7 +89,7 @@ public partial class datum_objective_paradox_clone_replace : datum_objective
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:66
     public override void update_explanation_text()
     {
-        explanation_text = I18n.T(Tx.take_s_place_avoid_collateral_damage_rem, Dm.truthy(name_and_job) ? name_and_job : I18n.T(Tx.someones));
+        explanation_text = I18n.Kept(Tx.take_s_place_avoid_collateral_damage_rem, Dm.truthy(name_and_job) ? name_and_job : I18n.T(Tx.someones));
     }
 
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:69

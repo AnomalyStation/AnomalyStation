@@ -38,13 +38,13 @@ public partial class mob_living_basic_rabbit_easter : mob_living_basic_rabbit
     {
         object dot = base.Initialize(mapload, __extra);
         object eggs_added_from_eating = rand(1, 4);
-        DmList feed_messages = Dm.list(Dm.text("[] nibble[] happily.", p_they(), p_s()), Dm.text("[] nom[] happily.", p_they(), p_s()));
+        DmList feed_messages = Dm.list(I18n.Kept(Tx.nibble_happily, p_they(), p_s()), I18n.Kept(Tx.nom_happily, p_they(), p_s()));
         Waiting.NoSleep(AddComponent(
             typeof(datum_component_egg_layer),
             typeof(obj_item_surprise_egg),
             Dm.list(typeof(obj_item_food_grown_carrotlike_carrot)),
             feed_messages,
-            Dm.list("hides an egg.", "scampers around suspiciously.", "begins making a huge racket.", "begins shuffling."),
+            Dm.list(I18n.T(Tx.hides_an_egg), I18n.T(Tx.scampers_around_suspiciously), I18n.T(Tx.begins_making_a_huge_racket), I18n.T(Tx.begins_shuffling)),
             initial_egg_amount,
             eggs_added_from_eating,
             max_eggs_held

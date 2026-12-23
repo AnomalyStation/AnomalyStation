@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_object_possession;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class datum_component_object_possession : datum_component
     {
         if (Dm.truthy(Dm.bitand(target.obj_flags, DANGEROUS_POSSESSION)) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_forbid_singulo_possession))))
         {
-            to_chat(parent, Dm.text("[] is too powerful for you to possess.", target), confidential: TRUE);
+            to_chat(parent, I18n.T(Tx.is_too_powerful_for_you_to_possess, target), confidential: TRUE);
             return false;
         }
 

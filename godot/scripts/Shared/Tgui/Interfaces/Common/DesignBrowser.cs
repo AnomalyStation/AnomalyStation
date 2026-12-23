@@ -102,7 +102,7 @@ public static class DesignBrowser
         {
             list = new UiNode(UiKind.Fragment) { Key = "results" }.With(root.Descendants.Values
                 .OrderBy(design => design.Str("name"), StringComparer.Ordinal)
-                .Where(design => (design.Str("name") ?? "").Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                .Where(design => Loc.Matches(searchText, design.Str("name")))
                 .Select(buildRecipeElement).ToArray());
         }
         else if (selectedCategory == AllCategory)

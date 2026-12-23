@@ -8,3 +8,5 @@ you-quickly-eat-the-leftover-paperwork-l = You quickly eat the leftover paperwor
 cant-pass-as-employee = can't pass as employee!
 records-already-exist = records already exist!
 no-records-found = no records found!
+announce-arrival-of-as = Announce arrival of { $a1 } as { $a2 }?
+are-you-ready = Are you ready?

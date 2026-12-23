@@ -14,3 +14,5 @@ the-was-rejected-by = The { $a1 } was rejected by { $a2 }!
 rejected-by = { $a1 }{ $a2 } rejected by { $a3 }!
 insert-stack = Insert stack
 insert = Insert
+text = \The { $a1 }
+text-2 = \the { $a1 }

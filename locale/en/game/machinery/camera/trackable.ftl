@@ -2,3 +2,5 @@ target-is-not-near-any-active-cameras = Target is not near any active cameras. A
 unable-to-reacquire-cancelling-track = Unable to reacquire, cancelling track...
 target-is-not-on-or-near-any = Target is not on or near any active cameras. Tracking failed.
 now-tracking-on-camera = Now tracking { $a1 } on camera.
+select-a-target = Select a target
+tracking = Tracking

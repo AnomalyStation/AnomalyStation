@@ -5,7 +5,7 @@ its-disconnected-from-the = Отключён в { $a1 }.
 # BandaStation: code/modules/power/terminal.dm
 must-expose-the-cable-terminal = необходимо обнажить клемму кабеля!
 # BandaStation: code/modules/power/terminal.dm
-dismantles-the-cable-terminal-from = { $a1 } демонтирует клемму с { CASE($a2, "gen") }.
+dismantles-the-cable-terminal-from = { CAPITALIZE($a1) } демонтирует клемму с { CASE($a2, "gen") }.
 # BandaStation: code/modules/power/terminal.dm
 cutting-the-cables = перерезаю провода...
 # BandaStation: code/modules/power/terminal.dm

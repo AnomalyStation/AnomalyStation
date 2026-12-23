@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_mob_transformation_simple;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class mob
         delete_old_mob ??= FALSE;
         if (isnewplayer(this))
         {
-            to_chat(usr, span_danger("Cannot convert players who have not entered yet."));
+            to_chat(usr, span_danger(I18n.T(Tx.cannot_convert_players_who_have_not_ente)));
             return null;
         }
 
@@ -33,13 +34,13 @@ public partial class mob
 
         if (!ispath(new_type))
         {
-            to_chat(usr, Dm.text("Invalid type path (new_type = []) in change_mob_type(). Contact a coder.", new_type));
+            to_chat(usr, I18n.T(Tx.invalid_type_path_new_type_in_change, new_type));
             return null;
         }
 
         if (ispath(new_type, typeof(mob_dead_new_player)))
         {
-            to_chat(usr, span_danger("Cannot convert into a new_player mob type."));
+            to_chat(usr, span_danger(I18n.T(Tx.cannot_convert_into_a_new_player_mob)));
             return null;
         }
 
@@ -63,7 +64,7 @@ public partial class mob
 
         if (!ismob(desired_mob))
         {
-            to_chat(usr, Dm.text("Type path is not a mob (new_type = []) in change_mob_type(). Contact a coder.", new_type));
+            to_chat(usr, I18n.T(Tx.type_path_is_not_a_mob_new, new_type));
             qdel(desired_mob);
             return null;
         }

@@ -67,7 +67,7 @@ public partial class obj_item_circuit_component_keyboard_shell : obj_item_circui
             return;
         }
 
-        object message = await tgui_input_text(user, "Input your text", "Keyboard", max_length: MAX_MESSAGE_LEN);
+        object message = await tgui_input_text(user, I18n.T(Tx.input_your_text), I18n.T(Tx.keyboard), max_length: MAX_MESSAGE_LEN);
         entity.set_output(user);
         output.set_output(message);
         signal.set_output(COMPONENT_SIGNAL);

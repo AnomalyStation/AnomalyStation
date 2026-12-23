@@ -11,3 +11,6 @@ dead = dead!
 unconscious = unconscious!
 in-critical = in critical!
 charging = charging...
+speak-with-the-voice-of-god = Speak with the Voice of God
+command = Command
+anomalous-crystal-activated = Anomalous crystal activated

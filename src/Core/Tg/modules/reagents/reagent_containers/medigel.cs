@@ -24,7 +24,7 @@ public partial class obj_item_reagent_containers_medigel : obj_item_reagent_cont
     public override void mode_change_message(mob user = null)
     {
         bool squirt_mode = Dm.eq(amount_per_transfer_from_this, Dm.initial(this, nameof(amount_per_transfer_from_this)));
-        to_chat(user, span_notice(I18n.T(Tx.you_will_now_apply_the_medigels_contents, squirt_mode ? "extended sprays" : "short bursts", amount_per_transfer_from_this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_will_now_apply_the_medigels_contents, squirt_mode ? I18n.T(Tx.extended_sprays) : I18n.T(Tx.short_bursts), amount_per_transfer_from_this)));
     }
 
     // tg: code/modules/reagents/reagent_containers/medigel.dm:66

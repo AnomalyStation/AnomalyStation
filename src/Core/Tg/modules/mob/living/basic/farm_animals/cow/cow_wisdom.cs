@@ -53,7 +53,7 @@ public partial class mob_living_basic_cow_wisdom : mob_living_basic_cow
     {
         if (!IS_UNCONSCIOUS_OR_CRIT(this) && !Dm.truthy((user as mob_living)?.combat_mode))
         {
-            to_chat(user, span_nicegreen(Dm.text("[] whispers you some intense wisdoms and then disappears!", this)));
+            to_chat(user, span_nicegreen(I18n.T(Tx.whispers_you_some_intense_wisdoms_and_th, this)));
             user.mind?.adjust_experience(granted_wisdom, granted_experience);
             await do_smoke(1, this, get_turf(this));
             qdel(this);

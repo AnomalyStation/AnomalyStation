@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_honkbots_honkbot;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,14 +75,14 @@ public partial class mob_living_basic_bot_secbot_honkbot : mob_living_basic_bot_
         icon_state = emagged ? Dm.text("[]-e", base_icon_state) : Dm.text("[]-c", base_icon_state);
         _addtimer(Dm.@new<datum_callback>(this, nameof(update_appearance)), 3 * SECONDS, Dm.bitor(TIMER_OVERRIDE, TIMER_UNIQUE), file: "code/modules/mob/living/basic/bots/honkbots/honkbot.dm", line: 71);
 
-        audible_message(span_danger(Dm.text("[] gives out an evil laugh!", this)));
+        audible_message(span_danger(I18n.T(Tx.gives_out_an_evil_laugh, this)));
         playsound(this, Dm.resource("sound/mobs/non-humanoids/honkbot/honkbot_evil_laugh.ogg"), 75, TRUE, -1); // evil laughter
     }
 
     // tg: code/modules/mob/living/basic/bots/honkbots/honkbot.dm:76
     public override void retrieve_emag_message()
     {
-        audible_message(span_danger(Dm.text("[] gives out an evil laugh!", this)));
+        audible_message(span_danger(I18n.T(Tx.gives_out_an_evil_laugh, this)));
         playsound(this, Dm.resource("sound/mobs/non-humanoids/honkbot/honkbot_evil_laugh.ogg"), 75, TRUE, -1); // evil laughter
     }
 

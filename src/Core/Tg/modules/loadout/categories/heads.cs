@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_loadout_categories_heads;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_loadout_item_head : datum_loadout_item
         {
             if (!Dm.truthy(visuals_only))
             {
-                to_chat(equipper, "Your loadout helmet was not equipped directly due to your species outfit.");
+                to_chat(equipper, I18n.T(Tx.your_loadout_helmet_was_not_equipped_dir));
                 LAZYADD(ref outfit.backpack_contents, item_path);
             }
         }

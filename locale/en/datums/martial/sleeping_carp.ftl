@@ -33,3 +33,4 @@ your-legs-give-out = Your legs give out!
 delivers-a-heavy-hit-to-s-head = { $a1 } delivers a heavy hit to { $a2 }'s head, knocking { $a3 } out cold!
 youre-knocked-unconscious-by = You're knocked unconscious by { $a1 }!
 you-deliver-a-heavy-hit-to-s = You deliver a heavy hit to { $a1 }'s head, knocking { $a2 } out cold!
+s-grab = { $a1 }'s grab

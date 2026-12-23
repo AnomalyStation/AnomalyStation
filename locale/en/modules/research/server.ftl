@@ -24,3 +24,4 @@ you-werent-trained-to-install-this = you weren't trained to install this!
 the-hdd-housing-is-completely-broken-it = the HDD housing is completely broken, it won't fit!
 the-hdd-housing-is-completely-broken-and = the HDD housing is completely broken and all the wires are cut!
 the-inside-is-scorched-and-all-the = the inside is scorched and all the wires are burned!
+master = \improper Master { $a1 }

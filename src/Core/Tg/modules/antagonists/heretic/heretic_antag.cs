@@ -843,8 +843,8 @@ public partial class datum_antagonist_heretic : datum_antagonist
         bool succeeded = true;
 
         Dm.append(parts, printplayer(owner));
-        Dm.append(parts, Dm.text("<b>Sacrifices Made:</b> []", total_sacrifices));
-        Dm.append(parts, Dm.text("The heretic's sacrifice targets were: [].", english_list(all_sac_targets, nothing_text: "No one")));
+        Dm.append(parts, I18n.T(Tx.sacrifices_made, total_sacrifices));
+        Dm.append(parts, I18n.T(Tx.the_heretics_sacrifice_targets_were, english_list(all_sac_targets, nothing_text: "No one")));
         if (objectives.len > 0)
         {
             int count = 1;
@@ -852,20 +852,20 @@ public partial class datum_antagonist_heretic : datum_antagonist
             {
                 if (!Dm.truthy(objective.check_completion()))
                     succeeded = false;
-                Dm.append(parts, Dm.text("<b>Objective #[]</b>: [] []", count, objective.explanation_text, objective.get_roundend_success_suffix()));
+                Dm.append(parts, I18n.T(Tx.objective, count, objective.explanation_text, objective.get_roundend_success_suffix()));
                 count++;
             }
         }
         if (Dm.truthy(feast_of_owls))
-            Dm.append(parts, span_greentext("Ascension Forsaken"));
+            Dm.append(parts, span_greentext(I18n.T(Tx.ascension_forsaken)));
         if (Dm.truthy(ascended))
-            Dm.append(parts, span_greentext(span_big("THE HERETIC ASCENDED!")));
+            Dm.append(parts, span_greentext(span_big(I18n.T(Tx.the_heretic_ascended))));
         else if (succeeded)
-            Dm.append(parts, span_greentext("The heretic was successful, but did not ascend!"));
+            Dm.append(parts, span_greentext(I18n.T(Tx.the_heretic_was_successful_but_did_not)));
         else
-            Dm.append(parts, span_redtext("The heretic has failed."));
+            Dm.append(parts, span_redtext(I18n.T(Tx.the_heretic_has_failed)));
 
-        Dm.append(parts, "<b>Knowledge Researched:</b> ");
+        Dm.append(parts, I18n.T(Tx.knowledge_researched));
 
         DmList string_of_knowledge = Dm.list();
 
@@ -1372,7 +1372,7 @@ public partial class datum_objective_minor_sacrifice : datum_objective
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = I18n.T(Tx.sacrifice_at_least_crewmembers, target_amount);
+        explanation_text = I18n.Kept(Tx.sacrifice_at_least_crewmembers, target_amount);
     }
 
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1117
@@ -1427,7 +1427,7 @@ public partial class datum_objective_heretic_research : datum_objective
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = I18n.T(Tx.research_at_least_knowledge_from_the_man, target_amount, GLOB.heretic_start_knowledge.len);
+        explanation_text = I18n.Kept(Tx.research_at_least_knowledge_from_the_man, target_amount, GLOB.heretic_start_knowledge.len);
     }
 
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1159

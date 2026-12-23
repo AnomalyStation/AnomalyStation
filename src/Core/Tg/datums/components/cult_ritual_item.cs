@@ -211,8 +211,8 @@ public partial class datum_component_cult_ritual_item : datum_component
     {
         if (Dm.truthy(rune.log_when_erased))
         {
-            object confirm = await tgui_alert(cultist, Dm.text("Erasing this [] rune may work against your goals.", rune.cultist_name),
-                Dm.text("Begin to erase the [] rune?", rune.cultist_name), Dm.list("Proceed", "Abort"));
+            object confirm = await tgui_alert(cultist, I18n.T(Tx.erasing_this_rune_may_work_against_your, rune.cultist_name),
+                I18n.T(Tx.begin_to_erase_the_rune, rune.cultist_name), Dm.list("Proceed", "Abort"));
             if (!Dm.eq(confirm, "Proceed"))
                 return;
 
@@ -271,7 +271,7 @@ public partial class datum_component_cult_ritual_item : datum_component
             return FALSE;
         }
 
-        entered_rune_name = await tgui_input_list(cultist, "Choose a rite to scribe", "Sigils of Power", GLOB.rune_types);
+        entered_rune_name = await tgui_input_list(cultist, I18n.T(Tx.choose_a_rite_to_scribe), I18n.T(Tx.sigils_of_power), GLOB.rune_types);
         if (entered_rune_name == null)
             return FALSE;
         if (!can_scribe_rune(tool, cultist))
@@ -286,7 +286,7 @@ public partial class datum_component_cult_ritual_item : datum_component
 
         if (Dm.truthy(Dm.initial(rune_to_scribe, (obj_effect_rune p) => p.req_keyword)))
         {
-            chosen_keyword = await tgui_input_text(cultist, "Keyword for the new rune", "Words of Power", max_length: MAX_NAME_LEN) as string;
+            chosen_keyword = await tgui_input_text(cultist, I18n.T(Tx.keyword_for_the_new_rune), I18n.T(Tx.words_of_power), max_length: MAX_NAME_LEN) as string;
             if (string.IsNullOrEmpty(chosen_keyword))
             {
                 drawing_a_rune = FALSE;
@@ -329,9 +329,9 @@ public partial class datum_component_cult_ritual_item : datum_component
 
         cultist.visible_message(
             span_warning(I18n.T(Tx.text, cultist, can_have_blood
-                ? Dm.text("cuts open [] arm and begins writing in [] own blood", cultist.p_their(), cultist.p_their())
-                : "begins sketching out a strange design")),
-            span_cult(I18n.T(Tx.you_begin_drawing_a_sigil_of_the, can_have_blood ? "slice open your arm and " : "")));
+                ? I18n.T(Tx.cuts_open_arm_and_begins_writing_in, cultist.p_their(), cultist.p_their())
+                : I18n.T(Tx.begins_sketching_out_a_strange_design))),
+            span_cult(I18n.T(Tx.you_begin_drawing_a_sigil_of_the, can_have_blood ? I18n.T(Tx.slice_open_your_arm_and) : "")));
 
         if (can_have_blood)
             await cultist.apply_damage(Dm.num(Dm.initial(rune_to_scribe, (obj_effect_rune p) => p.scribe_damage)), BRUTE, pick(GLOB.arm_zones), wound_bonus: CANT_WOUND); // *cuts arm* *bone explodes* ever have one of those days?
@@ -365,7 +365,7 @@ public partial class datum_component_cult_ritual_item : datum_component
         }
 
         cultist.visible_message(
-            span_warning(I18n.T(Tx.creates_a_strange_circle, cultist, can_have_blood ? Dm.text(" in [] own blood", cultist.p_their()) : "")),
+            span_warning(I18n.T(Tx.creates_a_strange_circle, cultist, can_have_blood ? I18n.T(Tx.in_own_blood, cultist.p_their()) : "")),
             span_cult(I18n.T(Tx.you_finish_drawing_the_arcane_markings_o)));
 
         cleanup_shields();
@@ -397,7 +397,7 @@ public partial class datum_component_cult_ritual_item : datum_component
             to_chat(cultist, span_cult_large(I18n.T(Tx.i_am_already_here_there_is_no)));
             return FALSE;
         }
-        object confirm_final = await tgui_alert(cultist, "This is the FINAL step to summon Nar'Sie; it is a long, painful ritual and the crew will be alerted to your presence.", "Are you prepared for the final battle?", Dm.list("My life for Nar'Sie!", "No"));
+        object confirm_final = await tgui_alert(cultist, I18n.T(Tx.this_is_the_final_step_to_summon), I18n.T(Tx.are_you_prepared_for_the_final_battle), Dm.list("My life for Nar'Sie!", "No"));
         if (Dm.eq(confirm_final, "No"))
         {
             to_chat(cultist, span_cult(I18n.T(Tx.you_decide_to_prepare_further_before_scr)));
@@ -417,9 +417,9 @@ public partial class datum_component_cult_ritual_item : datum_component
             LAZYADD(ref shields, Dm.@new<obj_structure_emergency_shield_cult_narsie>(shielded_turf));
 
         notify_ghosts(
-            Dm.text("[] has begun scribing a Nar'Sie rune!", cultist.real_name),
+            I18n.T(Tx.has_begun_scribing_a_narsie_rune, cultist.real_name),
             source: cultist,
-            header: "Maranax Infirmux!",
+            header: I18n.T(Tx.maranax_infirmux),
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
 
         return TRUE;

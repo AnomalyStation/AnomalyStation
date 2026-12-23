@@ -71,7 +71,7 @@ public partial class obj_item_clothing_shoes_cowboy : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/cowboy.dm:49
     public virtual async DmTask handle_table_slam(mob_living user = null)
     {
-        await user.say(pick("Hot damn!", "Hoo-wee!", "Got-dang!"), spans: Dm.list(SPAN_YELL), forced: TRUE);
+        await user.say(pick(I18n.T(Tx.hot_damn), I18n.T(Tx.hoo_wee), I18n.T(Tx.got_dang)), spans: Dm.list(SPAN_YELL), forced: TRUE);
         user.client?.give_award(typeof(datum_award_achievement_misc_hot_damn), user);
     }
 

@@ -22,3 +22,5 @@ you-have-been-uploaded-to-the-exosuits = You have been uploaded to the exosuits 
 press-the-middle-mouse-button-or-the = • Press the middle mouse button or the action button on your HUD panel to toggle equipment safety.
 clicks-with-safety-enabled-will-pass-ai = • Clicks with safety enabled will pass AI commands as usual.
 do-not-attempt-to-leave-the-station = Do not attempt to leave the station sector.
+exe-removed-from-and-stored-within-local = { $a1 }: { $a2 } ({ $a3 }.exe) removed from { $a4 } and stored within local memory.
+exe-installed-and-executed-successfully = { $a1 }: { $a2 } ({ $a3 }.exe) installed and executed successfully. Local copy has been removed.

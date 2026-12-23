@@ -160,9 +160,9 @@ stole-your = { CAPITALIZE(CASE($a1, "nom")) } украл{ GENDER($a1) ->
 # BandaStation: code/game/objects/items/hand_items.dm
 you-blow-at = Вы отправляете { CASE($a1, "acc") } { CASE($a2, "dat") }!
 # machine draft
-leans-in-slightly-offering-a-kiss = { CAPITALIZE(CASE($a1, "nom")) } слегка наклоняется, предлагая поцелуй!
+leans-in-slightly-offering-a-kiss = { CAPITALIZE(CASE($a1, "nom")) } слегка наклоняется, предлагая поцелуй{ $a2 }!
 # machine draft
-you-lean-in-slightly-indicating-youd-lik = Вы слегка наклоняетесь, показывая, что хотите предложить поцелуй!
+you-lean-in-slightly-indicating-youd-lik = Вы слегка наклоняетесь, показывая, что хотите предложить поцелуй{ $a1 }!
 # machine draft
 you-give = Вы дарите { CASE($a1, "dat") } { CASE($a2, "acc") }!
 # machine draft
@@ -211,3 +211,9 @@ scoffs-at-s-advance-winds-up-and = { CAPITALIZE(CASE($a1, "nom")) } презри
 the-nerve-you-wind-back-your-hand = Какая наглость! Вы замахиваетесь и бьёте { CASE($a1, "acc") } так сильно, что сбиваете с ног!
 # machine draft
 wait-a-second-you-didnt-make-this = Постойте, этот { $a1 } сделан не вами. Как можно выдавать его за свой?
+# machine draft
+on-the-cheek = {" "}в щёку
+# machine draft
+blows-at = <b>{ $a1 }</b> посылает { CASE($a2, "acc") } { CASE($a3, "dat") }!
+# machine draft
+gives = <b>{ $a1 }</b> дарит { CASE($a2, "dat") } { CASE($a3, "acc") }!!

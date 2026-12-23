@@ -386,7 +386,7 @@ public partial class obj_machinery_mineral_ore_redemption : obj_machinery_minera
                 }
                 if (user_id_card == null)
                 {
-                    await say("No ID card found.");
+                    await say(I18n.T(Tx.no_id_card_found));
                     return FALSE;
                 }
 
@@ -408,7 +408,7 @@ public partial class obj_machinery_mineral_ore_redemption : obj_machinery_minera
                     return dot;
                 else if (!Dm.truthy(await allowed__proc(usr))) //Check the ID inside, otherwise check the user
                 {
-                    to_chat(usr, span_warning("Required access not found."));
+                    to_chat(usr, span_warning(I18n.T(Tx.required_access_not_found)));
                     return dot;
                 }
 

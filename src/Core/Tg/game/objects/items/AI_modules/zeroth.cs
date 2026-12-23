@@ -27,7 +27,7 @@ public partial class obj_item_ai_module_law_zeroth_onehuman : obj_item_ai_module
     public override async DmTask<object> configure(mob user = null)
     {
         object dot = TRUE;
-        object targName = await tgui_input_text(user, "Enter the subject who is the only human.", "One Human", user.real_name, max_length: MAX_NAME_LEN);
+        object targName = await tgui_input_text(user, I18n.T(Tx.enter_the_subject_who_is_the_only), I18n.T(Tx.one_human), user.real_name, max_length: MAX_NAME_LEN);
         if (!Dm.truthy(targName) || !Dm.truthy(user.is_holding(this)))
             return dot;
         targetName = targName as string;

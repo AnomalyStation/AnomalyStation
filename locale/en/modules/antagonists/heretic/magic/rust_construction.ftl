@@ -10,3 +10,5 @@ a-beneath-your-feet-and-pushes-you = A { $a1 } { $a2 } beneath your feet and pus
 a-and-slams-into = A { $a1 } { $a2 } and slams into { $a3 }!
 a-beneath-your-feet-and-slams-into = A { $a1 } { $a2 } beneath your feet and slams into you!
 a = A { $a1 } { $a2 }!
+a-hand = a hand
+your-hands = your hands

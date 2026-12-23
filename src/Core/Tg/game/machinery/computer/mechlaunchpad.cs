@@ -323,7 +323,7 @@ public partial class obj_machinery_computer_mechpad : obj_machinery_computer
         }
         else if (Dm.eq(sw__1, "remove"))
         {
-            if (usr != null && Dm.eq(await tgui_alert(usr, "Are you sure?", "Unlink Orbital Pad", Dm.list("I'm Sure", "Abort")), "I'm Sure"))
+            if (usr != null && Dm.eq(await tgui_alert(usr, I18n.T(Tx.are_you_sure), I18n.T(Tx.unlink_orbital_pad), Dm.list("I'm Sure", "Abort")), "I'm Sure"))
             {
                 remove_pad(current_pad);
                 selected_id = null;

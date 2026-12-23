@@ -1,7 +1,7 @@
 # BandaStation: code/modules/research/rdconsole.dm
 a-technology-disk-is-already-loaded = Диск с технологией уже загружен!
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # BandaStation: code/modules/research/rdconsole.dm
 you-insert-into = Вы вставляете { $a1 } в { $a2 }!
 # BandaStation: code/modules/research/rdconsole.dm

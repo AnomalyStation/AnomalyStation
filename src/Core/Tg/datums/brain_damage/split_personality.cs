@@ -54,7 +54,7 @@ public partial class datum_brain_trauma_severe_split_personality : datum_brain_t
     public virtual async DmTask get_ghost()
     {
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.text("[]'s", owner.real_name)), span_notice(poll_role)),
+            question: I18n.T(Tx.do_you_want_to_play_as, span_danger(I18n.T(Tx.s, owner.real_name)), span_notice(poll_role)),
             check_jobban: ROLE_PAI,
             poll_time: poll_time,
             checked_target: owner,
@@ -294,7 +294,7 @@ public partial class datum_brain_trauma_severe_split_personality_brainwashing : 
     // The body of the set waitfor = FALSE wrapper above (waiting-model.md 5.4).
     private async DmTask get_ghost__body()
     {
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as_brainwashed, span_danger(Dm.text("[]'s", owner.real_name))), poll_time: 7.5f * SECONDS, checked_target: stranger_backseat, alert_pic: owner, role_name_text: "brainwashed mind") as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as_brainwashed, span_danger(I18n.T(Tx.s, owner.real_name))), poll_time: 7.5f * SECONDS, checked_target: stranger_backseat, alert_pic: owner, role_name_text: I18n.T(Tx.brainwashed_mind)) as mob;
         if (chosen_one != null)
             stranger_backseat.PossessByPlayer(chosen_one.ckey);
         else

@@ -37,3 +37,11 @@ text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
         [hit] бьёт
        *[other] { WORD($a2) }
     } { CASE($a3, "acc") }!
+# machine draft
+the = удар меха
+    .gen = удара меха
+    .dat = удару меха
+    .acc = удар меха
+    .ins = ударом меха
+    .pre = ударе меха
+    .gender = male

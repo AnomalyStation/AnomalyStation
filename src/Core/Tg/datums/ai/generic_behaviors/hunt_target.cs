@@ -258,8 +258,8 @@ public partial class datum_bt_node_ai_behavior_hunt_target_play_with_owner : dat
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
         DmList interactions_list = ((datum_ai_controller)hunter.ai_controller).blackboard[BB_INTERACTIONS_WITH_OWNER] as DmList;
-        object interaction_message = Dm.truthy(length(interactions_list)) ? pick(interactions_list) : "Plays with";
-        hunter.manual_emote(Dm.text("[] []!", interaction_message, hunted));
+        object interaction_message = Dm.truthy(length(interactions_list)) ? pick(interactions_list) : I18n.T(Tx.plays_with);
+        hunter.manual_emote(I18n.T(Tx.text, interaction_message, hunted));
         return null;
     }
 }

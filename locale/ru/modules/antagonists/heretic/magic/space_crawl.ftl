@@ -1,5 +1,5 @@
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm
-sinks-into = { $a1 } погружается в { CASE($a2, "acc") }!
+sinks-into = { CAPITALIZE($a1) } погружается в { CASE($a2, "acc") }!
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm
 you-cannot-exit-yet = Вы еще не можете выйти!!
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm

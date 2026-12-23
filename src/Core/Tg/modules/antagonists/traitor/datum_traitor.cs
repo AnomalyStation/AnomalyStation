@@ -339,7 +339,7 @@ public partial class datum_antagonist_traitor : datum_antagonist
             {
                 if (!Dm.truthy(objective.check_completion()))
                     traitor_won = false;
-                objectives_text += Dm.text("<br><B>Objective #[]</B>: [] []", count, objective.explanation_text, objective.get_roundend_success_suffix());
+                objectives_text = I18n.T(Tx.objective, objectives_text, count, objective.explanation_text, objective.get_roundend_success_suffix());
                 count++;
             }
         }
@@ -348,7 +348,7 @@ public partial class datum_antagonist_traitor : datum_antagonist
 
         if (uplink_owned)
         {
-            string uplink_text = Dm.text("(used [] TC) []", used_telecrystals, purchases);
+            string uplink_text = I18n.T(Tx.used_tc, used_telecrystals, purchases);
             if (Dm.eq(used_telecrystals, 0) && traitor_won)
             {
                 object badass = icon(Dm.resource("icons/ui/antags/badass.dmi"), "badass");
@@ -365,10 +365,10 @@ public partial class datum_antagonist_traitor : datum_antagonist
         object special_role_text = LOWER_TEXT(name);
 
         if (traitor_won)
-            Dm.append(result, span_greentext(Dm.text("The [] was successful!", special_role_text)));
+            Dm.append(result, span_greentext(I18n.T(Tx.the_was_successful, special_role_text)));
         else
         {
-            Dm.append(result, span_redtext(Dm.text("The [] has failed!", special_role_text)));
+            Dm.append(result, span_redtext(I18n.T(Tx.the_has_failed, special_role_text)));
             Dm.output_to(owner.current, Dm.resource("sound/ambience/misc/ambifailure.ogg")); // SEND_SOUND (__DEFINES/sound.dm: DIRECT_OUTPUT, rules 12)
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_capture_the_flag_ctf_game;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
         {
             if (user.client != null && user.client.holder != null)
             {
-                object response = await tgui_alert(user, "Enable this CTF game?", "CTF", Dm.list("Yes", "No"));
+                object response = await tgui_alert(user, I18n.T(Tx.enable_this_ctf_game), I18n.T(Tx.ctf), Dm.list("Yes", "No"));
                 if (Dm.eq(response, "Yes"))
                     await toggle_id_ctf(user, game_id);
                 return null;
@@ -61,7 +62,7 @@ public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
 
             if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_MINIGAME)))
             {
-                to_chat(user, span_warning("CTF has been temporarily disabled by admins."));
+                to_chat(user, span_warning(I18n.T(Tx.ctf_has_been_temporarily_disabled_by_adm)));
                 return null;
             }
             await get_ctf_voting_controller(game_id).vote(user);
@@ -69,7 +70,7 @@ public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
         }
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            to_chat(user, span_warning("Please wait until the round has started."));
+            to_chat(user, span_warning(I18n.T(Tx.please_wait_until_the_round_has_started)));
             return null;
         }
         if (Dm.@in(user.ckey, ctf_game.get_players(team)))
@@ -83,13 +84,13 @@ public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
                 if (Dm.truthy(ctf_player_component.can_respawn))
                     await spawn_team_member(new_team_member, ctf_player_component);
                 else
-                    to_chat(user, span_warning("You cannot respawn yet!"));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_respawn_yet)));
             }
             return null;
         }
         if (ctf_game.team_valid_to_join(team, user))
         {
-            to_chat(user, span_userdanger(Dm.text("You are now a member of []. Get the enemy flag and bring it back to your team's controller!", team)));
+            to_chat(user, span_userdanger(I18n.T(Tx.you_are_now_a_member_of_get, team)));
             ctf_game.add_player(team, user.ckey);
             client new_team_member = user.client;
             await spawn_team_member(new_team_member);
@@ -248,12 +249,12 @@ public partial class obj_item_ctf_flag : obj_item
         //pre normal check item stuff, this is for our special flag checks
         if (!is_ctf_target(user) && !Dm.truthy(anyonecanpickup))
         {
-            to_chat(user, span_warning("Non-players shouldn't be moving the flag!"));
+            to_chat(user, span_warning(I18n.T(Tx.non_players_shouldnt_be_moving_the_flag)));
             return null;
         }
         if (Dm.truthy(user.has_faction(team)))
         {
-            to_chat(user, span_warning("You can't move your own flag!"));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_move_your_own_flag)));
             return null;
         }
         if (loc == user)
@@ -272,7 +273,7 @@ public partial class obj_item_ctf_flag : obj_item
             return dot;
         }
         //passing means the user picked up the flag so we can now apply this
-        to_chat(user, span_userdanger(Dm.text("Take the [] to your team's controller!", Dm.initial(GetType(), (obj_item_ctf_flag p) => p.name))));
+        to_chat(user, span_userdanger(I18n.T(Tx.take_the_to_your_teams_controller, Dm.initial(GetType(), (obj_item_ctf_flag p) => p.name))));
         await user.set_anchored(TRUE);
         user.status_flags = Dm.bitand(user.status_flags, ~CANPUSH);
         return dot;
@@ -289,7 +290,7 @@ public partial class obj_item_ctf_flag : obj_item
         if (Dm.eq(flag.team, team))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_userdanger(Dm.text("Take the [] to your team's controller!", Dm.initial(flag.GetType(), (obj_item_ctf_flag p) => p.name))));
+        to_chat(user, span_userdanger(I18n.T(Tx.take_the_to_your_teams_controller, Dm.initial(flag.GetType(), (obj_item_ctf_flag p) => p.name))));
         user.playsound_local(get_turf(user), "sound/machines/buzz/buzz-sigh.ogg", 100, vary: FALSE, use_reverb: FALSE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -389,7 +390,7 @@ public partial class obj_machinery_ctf_control_point : obj_machinery_ctf
             datum_component_ctf_player ctf_player = user.mind.GetComponent(typeof(datum_component_ctf_player)) as datum_component_ctf_player;
             if (ctf_player == null)
             {
-                to_chat(user, span_warning("Non-players shouldn't be capturing control points"));
+                to_chat(user, span_warning(I18n.T(Tx.non_players_shouldnt_be_capturing_contro)));
                 return;
             }
             controlling_team = ctf_player.team;
@@ -424,7 +425,7 @@ public partial class obj_structure_trap_ctf : obj_structure_trap
             return;
         if (!Dm.truthy(living.has_faction(team)))
         {
-            to_chat(living, span_bolddanger("Stay out of the enemy spawn!"));
+            to_chat(living, span_bolddanger(I18n.T(Tx.stay_out_of_the_enemy_spawn)));
             living.investigate_log("has died from entering the enemy spawn in CTF.", INVESTIGATE_DEATHS);
             await living.apply_damage(200); //Damage instead of instant death so we trigger the damage signal.
         }
@@ -504,10 +505,10 @@ public static partial class GlobalProcs
             message_admins(Dm.text("[] is attempting to unload CTF.", key_name_admin(user)));
             if (loading == CTF_LOADING_UNLOADED)
             {
-                to_chat(user, span_warning("CTF cannot be unloaded if it was not loaded in the first place"));
+                to_chat(user, span_warning(I18n.T(Tx.ctf_cannot_be_unloaded_if_it_was)));
                 return null;
             }
-            to_chat(user, span_warning("CTF is being unloaded"));
+            to_chat(user, span_warning(I18n.T(Tx.ctf_is_being_unloaded)));
             ctf_controller.unload_ctf();
             log_admin(Dm.text("[] has unloaded CTF.", key_name_admin(user)));
             message_admins(Dm.text("[] has unloaded CTF.", key_name_admin(user)));
@@ -518,18 +519,18 @@ public static partial class GlobalProcs
         {
             if (GLOB.ctf_spawner == null)
             {
-                to_chat(user, span_boldwarning("Couldn't find a CTF spawner. Call a maintainer!"));
+                to_chat(user, span_boldwarning(I18n.T(Tx.couldnt_find_a_ctf_spawner_call_a)));
                 return null;
             }
 
-            to_chat(user, span_notice("Loading CTF..."));
+            to_chat(user, span_notice(I18n.T(Tx.loading_ctf)));
 
             TgState.Current.toggle_id_ctf__loading = CTF_LOADING_LOADING;
             if (Dm.eq(activated_id, CTF_GHOST_CTF_GAME_ID)) //Only ghost CTF supports map loading, if CTF is started by an admin elsewhere the map loader should not be used.
             {
                 if (!Dm.truthy(await GLOB.ctf_spawner.load_map(user as mob)))
                 {
-                    to_chat(user, span_warning("CTF loading was cancelled"));
+                    to_chat(user, span_warning(I18n.T(Tx.ctf_loading_was_cancelled)));
                     TgState.Current.toggle_id_ctf__loading = CTF_LOADING_UNLOADED;
                     return null;
                 }
@@ -538,7 +539,7 @@ public static partial class GlobalProcs
         }
         else if (loading == CTF_LOADING_LOADING)
         {
-            to_chat(user, span_warning("CTF is loading!"));
+            to_chat(user, span_warning(I18n.T(Tx.ctf_is_loading)));
 
             return null;
         }
@@ -556,18 +557,18 @@ public static partial class GlobalProcs
         {
             message_admins("CTF has finished a round and automatically restarted.");
             notify_ghosts(
-                Dm.text("CTF has automatically restarted after a round finished in []!", area_name),
+                I18n.T(Tx.ctf_has_automatically_restarted_after_a, area_name),
                 ghost_sound: "sound/effects/ghost2.ogg",
-                header: "CTF Restarted");
+                header: I18n.T(Tx.ctf_restarted));
         }
         else
             message_admins("The players have spoken! Voting has enabled CTF!");
         if (!Dm.truthy(automated))
         {
             notify_ghosts(
-                Dm.text("CTF has been [] in []!", ctf_enabled ? "enabled" : "disabled", area_name),
+                I18n.T(Tx.ctf_has_been_in, ctf_enabled ? "enabled" : "disabled", area_name),
                 ghost_sound: "sound/effects/ghost2.ogg",
-                header: Dm.text("CTF []", ctf_enabled ? "Enabled" : "Disabled"));
+                header: I18n.T(Tx.ctf_2, ctf_enabled ? "Enabled" : "Disabled"));
         }
         return null;
     }

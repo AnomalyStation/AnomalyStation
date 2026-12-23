@@ -8,14 +8,14 @@ is-split-open-causing-internal-organs-to = рассекается, вызыва�
 # BandaStation: code/datums/wounds/loss.dm
 is-split-open-causing-your-internal-orga = рассекается, вызывая выпадение ваших внутренних органов!
 # machine draft
-s = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } { $a3 }
+s = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } { WORD($a3) }
 # machine draft
 your = { GENDER($a1) ->
         [male] Ваш
         [neuter] Ваше
         [plural] Ваши
        *[female] Ваша
-    } { WORD($a1) } { $a2 }
+    } { WORD($a1) } { WORD($a2) }
 # BandaStation: code/datums/wounds/loss.dm
 is-outright-smashed-to-a-gross-pulp = разбивается в отвратительное месиво, отрываясь!
 # BandaStation: code/datums/wounds/loss.dm

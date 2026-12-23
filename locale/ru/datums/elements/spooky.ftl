@@ -16,3 +16,5 @@ enter-your-new-skeleton-name = Введите новое имя скелета
 spookifier = Спукифайер
 # machine draft
 the-spooky-gods-forgot-to-ship-your = Жуткие боги забыли прислать ваш инструмент. Повезёт в следующей нежизни.
+# machine draft
+help-your-fellow-skeletons-into-bringing = {" "}Помогите собратьям-скелетам устроить жуткокалипсис.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_language_monkey;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class datum_language_monkey : datum_language
     // tg: code/modules/language/monkey.dm:16
     public override object get_random_name(string gender = null, object name_count = null, object syllable_min = null, object syllable_max = null, float? force_use_syllables = null, params object[] __extra)
     {
-        return Dm.text("monkey ([])", rand(1, 999));
+        return I18n.Kept(Tx.monkey, rand(1, 999));
     }
 }
 

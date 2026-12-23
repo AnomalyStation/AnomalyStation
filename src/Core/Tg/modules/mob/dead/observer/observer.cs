@@ -508,7 +508,7 @@ public partial class mob_dead_observer : mob_dead
                 }
             }
         }
-        to_chat(this, span_ghostalert(Dm.text("<a href=byond://?src=[];reenter=1>(Click to re-enter)</a>", REF(this))));
+        to_chat(this, span_ghostalert(I18n.T(Tx.click_to_re_enter, REF(this))));
         if (Dm.truthy(sound))
             Dm.output_to(this, Dm.sound(sound)); // SEND_SOUND(src, sound(sound)) (DIRECT_OUTPUT, rules 12)
     }

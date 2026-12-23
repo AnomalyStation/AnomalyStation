@@ -73,3 +73,29 @@ you-feel-like-the-last-of-are = Вы чувствуете, что последн
 you-feel-an-evil-presence-inside-you = Вы чувствуете внутри себя злое присутствие!
 # machine draft
 for-a-moment-you-feel-like-your = На мгновение вам кажется, что всё вокруг движется, но это ваш желудок...
+# machine draft
+suddenly-transforms = <b>{ $a1 }</b> внезапно преображается!
+# machine draft
+shit-was-so-cash = Это было ПРОСТО офигенно.
+# machine draft
+you-are-everything-bad-in-the-world = Ты — всё плохое, что есть в этом мире.
+# machine draft
+what-sports-do-you-play-other-than = Каким спортом ты занимаешься, кроме «дрочить на нарисованных голых японцев»?
+# machine draft
+don-t-be-a-stranger-just-hit = Не будь чужим. Покажи, на что способен.
+# machine draft
+my-name-is-john-and-i-hate = Меня зовут Джон, и я ненавижу каждого из вас.
+# machine draft
+peasants = Холопы..
+# machine draft
+this-carpet-is-worth-more-than-your = Этот ковёр стоит дороже ваших контрактов!
+# machine draft
+i-could-fire-you-at-any-time = Я могу уволить тебя в любой момент...
+# machine draft
+bzzz = Бззз...
+# machine draft
+bzz-bzz = БЗЗ БЗЗ
+# machine draft
+bzzzzzzzzzzz = Бзззззззззззз...
+# machine draft
+augh-no-not-the-ants-not-the = АУГХ НЕТ, ТОЛЬКО НЕ МУРАВЬИ! ТОЛЬКО НЕ МУРАВЬИ! АААААУУУГХ, ОНИ У МЕНЯ В ГЛАЗАХ! МОИ ГЛАЗА! АУУГХ!!

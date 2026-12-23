@@ -5,3 +5,5 @@ safeties-disabled = safeties disabled
 attaching-knife = attaching knife...
 couldnt-attach = couldn't attach!
 attached = attached
+buzzes-oddly = { $a1 } buzzes oddly!
+sprays-hydrofluoric-acid-at = { $a1 } sprays hydrofluoric acid at { $a2 }!

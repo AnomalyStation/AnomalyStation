@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_secbot_super_beepsky_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,6 +22,6 @@ public partial class datum_ai_controller_basic_controller_bot_secbot_super_beeps
         mob_living_basic_bot_secbot_grievous super_beeps = (mob_living_basic_bot_secbot_grievous)pawn;
         if (!Dm.truthy(super_beeps.sword_active))
             Waiting.Detach(super_beeps.weapon.attack_self(super_beeps));
-        super_beeps.visible_message(Dm.text("<b>[]</b> points at []!", super_beeps, blackboard[BB_CURRENT_TARGET]));
+        super_beeps.visible_message(I18n.T(Tx.points_at, super_beeps, blackboard[BB_CURRENT_TARGET]));
     }
 }

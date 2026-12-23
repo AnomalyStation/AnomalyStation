@@ -9,3 +9,11 @@ the-voice-changer-is-now = Изменитель голоса теперь { $a1 
     }!
 # machine draft
 does-not-have-a-voice-changer = У { CASE($a1, "gen") } нет изменителя голоса.
+# machine draft
+choose-action = Выберите действия
+# machine draft
+chameleon-mask = Маска-хамелеон
+# machine draft
+choose-what-voice-to-use-as-a = Выберите голос для маскировки
+# machine draft
+voice-selection = Выбор голоса

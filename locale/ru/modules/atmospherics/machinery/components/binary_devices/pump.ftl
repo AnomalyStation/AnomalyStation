@@ -12,3 +12,5 @@ turn = { $a1 ->
     [off] Выключить
    *[on] Включить
  }
+# machine draft
+you-cannot-unwrench-turn-it-off-first = Нельзя открутить { CASE($a1, "acc") }, сначала выключите!

@@ -5,7 +5,7 @@ it-seems-that-the-blackbox-is-missing = Похоже, чёрный ящик от
 # machine draft
 theres-already-a-blackbox-in = В { CASE($a1, "pre") } уже есть чёрный ящик.
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 clicks-into = { CAPITALIZE(CASE($a1, "nom")) } защёлкивает { CASE($a2, "acc") } в { CASE($a3, "acc") }!
 # machine draft

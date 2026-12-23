@@ -74,3 +74,21 @@ mars-most-middling-rice-beer-brand-not = Самая средненькая ма�
 mars-underdog-rice-beer-brand-popular-am = Марка-аутсайдер среди марсианского рисового пива. Популярна у якудза по неизвестным причинам.
 # machine draft
 the-fuse-is-on-fire = фитиль горит!
+# machine draft
+now-outbomb-cuban-pete-that-was-a = Вот «Outbomb Cuban Pete» — это была ИГРА.
+# machine draft
+all-these-new-fangled-arcade-games-are = Все эти новомодные аркады слишком медленные. Я предпочитаю классику.
+# machine draft
+they-dont-make-em-like-orion-trail = Таких игр, как «Орион Трейл», больше не делают.
+# machine draft
+you-know-what-they-say-worst-day = Знаете, как говорят: худший день рыбалки на космокарпа лучше лучшего дня на работе.
+# machine draft
+they-dont-make-em-like-good-old = Таких старых добрых двигателей на сингулярности больше не делают.
+# machine draft
+another-day-another-dollar = Ещё один день, ещё один кредит.
+# machine draft
+i-wonder-if-i-should-hold = Интересно, стоит ли придержать?
+# machine draft
+diversifying-is-for-youngns = Диверсификация — это для молодняка.
+# machine draft
+yeap-times-were-good-back-then = Да уж, хорошие тогда были времена.

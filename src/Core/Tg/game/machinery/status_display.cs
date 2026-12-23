@@ -340,7 +340,7 @@ public partial class obj_machinery_status_display : obj_machinery
             {
                 foreach (atom_movable thing in Dm.each<atom_movable>(display.displaying))
                 {
-                    Dm.append(ref dot, span_notice(I18n.T(Tx.text, Dm.text("\\A []", thing.name))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.text, I18n.T(Tx.text_3, thing.name))));
                     has_any = TRUE;
                 }
             }

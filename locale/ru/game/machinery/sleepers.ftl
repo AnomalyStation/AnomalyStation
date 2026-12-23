@@ -1,5 +1,5 @@
 # BandaStation: code/modules/bitrunning/netpod/container.dm
-emerges-from = { $a1 } покидает { CASE($a2, "acc") }!
+emerges-from = { CAPITALIZE($a1) } покидает { CASE($a2, "acc") }!
 # BandaStation: code/modules/bitrunning/netpod/container.dm
 you-climb-out-of = Вы выбираетесь из { CASE($a1, "gen") }!
 # machine draft

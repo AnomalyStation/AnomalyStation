@@ -26,3 +26,5 @@ casing = { $a1 } casing
 unsecured = unsecured { $a1 }
 a-do-it-yourself = A do it yourself { $a1 }! { $a2 }
 an-unsecured-assembly = An unsecured { $a1 } assembly.
+please-enter-a-new-spread-amount = Please enter a new spread amount
+grenade-spread = Grenade Spread

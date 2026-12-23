@@ -25,3 +25,6 @@ no-candidates = no candidates!
 there-are-only-candidates-for-hatchlings = There are only { $a1 }/{ $a2 } candidates for hatchlings, want to proceed anyway?
 the-blood-worm-cocoon-you-rolled-a = The blood worm cocoon you rolled a hatchling spot for was canceled. Sorry.
 it-can-be-broken-to-prevent-the-3 = It can be broken to prevent the blood worm from reproducing, but it looks extremely tough.
+mature = Mature
+reproduce = Reproduce
+ghost-shortage = Ghost Shortage

@@ -206,7 +206,7 @@ public static partial class GlobalProcs
                 poll_time: 10 * SECONDS,
                 checked_target: newstruct,
                 alert_pic: newstruct,
-                role_name_text: "inactive construct",
+                role_name_text: I18n.T(Tx.inactive_construct),
                 ignore_category: POLL_IGNORE_SHADE) as mob;
 
             if (Dm.truthy(QDELETED(newstruct)))
@@ -232,7 +232,7 @@ public static partial class GlobalProcs
             await newstruct.mind.add_antag_datum(typeof(datum_antagonist_cult_construct));
         if (Dm.truthy(cultoverride) || (stoner != null && Dm.truthy(IS_CULTIST(stoner))))
             to_chat(newstruct, span_cult_bold(I18n.T(Tx.you_are_still_bound_to_serve_the,
-                stoner != null ? Dm.text(" and []", stoner) : "", stoner?.p_their() ?? "their", stoner?.p_them() ?? "them", stoner?.p_their() ?? "their")));
+                stoner != null ? I18n.T(Tx.and, stoner) : "", stoner?.p_their() ?? "their", stoner?.p_them() ?? "them", stoner?.p_their() ?? "their")));
         else if (stoner != null)
             to_chat(newstruct, span_boldwarning(I18n.T(Tx.you_are_still_bound_to_serve_your, stoner, stoner.p_their(), stoner.p_them(), stoner.p_their())));
         newstruct.clear_alert("bloodsense");

@@ -130,9 +130,9 @@ no-anchor-bolts = нет анкерных болтов!
 # machine draft
 nothing-to-anchor-to = не к чему закрепить!
 # machine draft
-stuff-into = { CAPITALIZE(CASE($a1, "nom")) } запихивает { CASE($a3, "acc") } в { CASE($a4, "acc") }.
+stuff-into = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }запихивает { CASE($a3, "acc") } в { CASE($a4, "acc") }.
 # machine draft
-you-stuff-into = Вы запихиваете { CASE($a2, "acc") } в { CASE($a3, "acc") }.
+you-stuff-into = Вы { $a1 }запихиваете { CASE($a2, "acc") } в { CASE($a3, "acc") }.
 # machine draft
 you-hear-clanging = Вы слышите лязг.
 # machine draft
@@ -204,9 +204,9 @@ s-locker = шкафчик ({ WORD($a1) })
     .pre = шкафчике ({ WORD($a1) })
     .gender = male
 # machine draft
-it-has-been-id-locked-to = { $a1 } Привязан к ID-карте: { $a2 }.
+it-has-been-id-locked-to = { CAPITALIZE($a1) } Привязан к ID-карте: { $a2 }.
 # machine draft
-it-has-been-access-locked-to-s = { $a1 } Доступ только по должности: { WORD($a2) }.
+it-has-been-access-locked-to-s = { CAPITALIZE($a1) } Доступ только по должности: { WORD($a2) }.
 # machine draft
 lock-broken-open = замок взломан
 # machine draft
@@ -244,3 +244,11 @@ remove-reader = Снять считыватель
 rename = Переименовать
 # machine draft
 change-access = Изменить доступ
+# machine draft
+tries-to = с усилием{" "}
+# machine draft
+try-to = с усилием{" "}
+# machine draft
+set-access-type = Задать тип доступа
+# machine draft
+access-type = Тип доступа

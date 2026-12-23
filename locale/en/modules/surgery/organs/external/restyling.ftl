@@ -7,3 +7,4 @@ you-try-to-change = You try to change { $a1 } { $a2 }.
 your = your
 successfully-changes = { $a1 } successfully changes { $a2 } { $a3 }.
 you-successfully-change = You successfully change { $a1 } { $a2 }.
+s = { $a1 }'s

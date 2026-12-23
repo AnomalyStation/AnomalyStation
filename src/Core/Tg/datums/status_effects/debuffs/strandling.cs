@@ -81,8 +81,8 @@ public partial class datum_status_effect_strandling : datum_status_effect
         if (Dm.truthy(user.incapacitated) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
             return null;
 
-        object whose = owner == user ? owner.p_their() : Dm.text("[]'s", owner);
-        object whose_to_user = owner == user ? "your" : Dm.text("[]'s", owner);
+        object whose = owner == user ? owner.p_their() : I18n.T(Tx.s, owner);
+        object whose_to_user = owner == user ? I18n.T(Tx.your) : I18n.T(Tx.s, owner);
         user.visible_message(
             span_notice(I18n.T(Tx.attempts_to_the_strand_from_around_neck, user, tool != null ? "cut" : "remove", whose)),
             span_notice(I18n.T(Tx.you_attempt_to_the_strand_from_around, tool != null ? "cut" : "remove", whose_to_user)));

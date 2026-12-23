@@ -20,3 +20,5 @@ you-have-unread-updates-in-the-changelog = You have unread updates in the change
 has-disconnected = {" "}has disconnected.
 someone-awarded-you-a-heart = Someone awarded you a heart!
 statpanel-failed-to-load-click-here-to = Statpanel failed to load, click <a href='byond://?src={ $a1 };reload_statbrowser=1'>here</a> to reload the panel{" "}
+autoadmin-rank-not-found = Autoadmin rank not found
+local-admin-rank-creation-failed-somehow = Local admin rank creation failed, somehow?

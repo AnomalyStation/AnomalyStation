@@ -196,7 +196,7 @@ public partial class datum_component_lockable_storage : datum_component
         if (Dm.truthy(Dm.bitand(source.obj_flags, EMAGGED)))
             return FALSE;
 
-        source.visible_message(span_warning(Dm.text("Sparks fly from []!", source)), blind_message: span_hear("You hear a faint electrical spark."));
+        source.visible_message(span_warning(I18n.T(Tx.sparks_fly_from, source)), blind_message: span_hear(I18n.T(Tx.you_hear_a_faint_electrical_spark)));
         source.balloon_alert(user, I18n.T(Tx.lock_destroyed));
         playsound(source, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         break_lock();
@@ -226,7 +226,7 @@ public partial class datum_component_lockable_storage : datum_component
         source.update_appearance();
 
         if (user != null && Dm.truthy(new_code))
-            to_chat(user, span_notice(Dm.text("You set the [] pincode to [].", source, lock_code)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_the_pincode_to, source, lock_code)));
 
         return TRUE;
     }

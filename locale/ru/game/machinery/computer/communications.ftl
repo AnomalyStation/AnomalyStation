@@ -58,3 +58,37 @@ the-safe-code-has-already-been-requested-2 = Код от сейфа уже за�
 due-to-unforseen-circumstances-shuttle-p = В связи с непредвиденными обстоятельствами покупка шаттлов больше недоступна.
 # machine draft
 routing-circuits-scrambled = цепи маршрутизации перепутаны
+# machine draft
+intercomms-recharging-please-stand-by = Интерком перезаряжается. Ожидайте.
+# machine draft
+you-need-to-swipe-your-id = Нужно провести вашей ID-картой!
+# machine draft
+you-are-not-authorized-to-do-this = У вас нет на это полномочий!
+# machine draft
+central-command-has-placed-a-lock-on = Центральное командование заблокировало уровень тревоги из-за угрозы конца света!
+# machine draft
+authorization-confirmed-modifying-securi = Авторизация подтверждена. Изменение уровня тревоги.
+# machine draft
+syserr-l-19833-of-transmit-dm-message = SYSERR @l(19833)of(transmit.dm): !@$ СООБЩЕНИЕ ОТПРАВЛЕНО КОМАНДОВАНИЮ СИНДИКАТА.
+# machine draft
+message-transmitted-to-syndicate-command = Сообщение отправлено командованию Синдиката.
+# machine draft
+message-transmitted-to-central-command = Сообщение отправлено Центральному командованию.
+# machine draft
+backup-routing-data-restored = Резервные данные маршрутизации восстановлены.
+# machine draft
+lets-out-a-quiet-alarm-as-its = { CAPITALIZE(CASE($a1, "nom")) } издаёт тихий сигнал тревоги: вход в систему перехвачен.
+# machine draft
+this-was-your-last-free-use-without = Это было последнее бесплатное использование без перезарядки, снова воспользоваться этим можно будет через { $a1 }.
+# machine draft
+emergency-access-is-still-in-cooldown-fo = Аварийный доступ всё ещё перезаряжается: { $a1 }!
+# machine draft
+message-to-announce-to-the-station-crew = Сообщение для объявления экипажу станции
+# machine draft
+announcement = Объявление
+# machine draft
+holds-down-s-announcement-button-leaving = { CAPITALIZE(CASE($a1, "nom")) } зажимает кнопку объявления ({ $a2 }), оставляя микрофон включённым в неловкой тишине.
+# machine draft
+you-leave-the-mic-on-in-awkward = Вы оставляете микрофон включённым в неловкой тишине...
+# machine draft
+you-hear-an-awkward-silence-somehow = Вы каким-то образом слышите неловкую тишину.

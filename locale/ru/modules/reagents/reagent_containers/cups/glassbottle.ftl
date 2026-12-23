@@ -109,7 +109,7 @@ text = { $a2 } «{ $a1 }»
     .pre = { CASE($a2, "pre") } «{ $a1 }»
     .gender = { GENDER($a2) }
 # machine draft
-inc = { $a1 } { $a2 } Inc.
+inc = { CAPITALIZE($a1) } { $a2 } Inc.
 # machine draft
 fluffy-tail-sake = саке «Пушистый хвост»
     .gen = саке «Пушистый хвост»

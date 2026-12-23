@@ -430,7 +430,7 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
         object psychic_speech = await tgui_input_text(user, message: I18n.T(Tx.say_something), title: I18n.T(Tx.what_are_your_last_words), timeout: 15 * SECONDS);
         if (!Dm.truthy(psychic_speech) || !Dm.@in(this, user.get_contents()))
         {
-            await user.say("Err, umm... uhh... erm...", forced: "blustering like a moron due to babbelfish suicide");
+            await user.say(I18n.T(Tx.err_umm_uhh_erm), forced: "blustering like a moron due to babbelfish suicide");
             visible_message(span_suicide(I18n.T(Tx.dies_from_shame, user)));
             return OXYLOSS;
         }
@@ -490,7 +490,7 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/rift.dm:630
     public virtual async DmTask psy_wail()
     {
-        manual_emote("wails!");
+        manual_emote(I18n.T(Tx.wails));
         playsound(this, Dm.resource("sound/mobs/non-humanoids/fish/fish_psyblast.ogg"), 100);
         DmList mobs_in_range = get_hearers_in_range(7, this) as DmList;
         foreach (mob_living screeched in Dm.each<mob_living>(mobs_in_range))

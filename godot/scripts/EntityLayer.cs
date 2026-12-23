@@ -667,7 +667,7 @@ public partial class EntityLayer : Node3D
             }
             // the own mob's tag is hidden, not left as it was: a body one was a ghost of kept the lying body's tag in its face once revived
             if (e.Entity.IsMob())
-                UpdateNameTag(e, !own && PlayerNames && !showNames && !e.NearCamera); // DV1442: its tag stood over the eye, cut by the view's top
+                UpdateNameTag(_replica, e, !own && PlayerNames && !showNames && !e.NearCamera); // DV1442: its tag stood over the eye, cut by the view's top
             if (!own && e.Entity.IsMob())
             {
                 if (_seenOthers.Add(e.Entity.Id))
@@ -3119,7 +3119,7 @@ public partial class EntityLayer : Node3D
     // A mob's name tag: its replicated name over the head, hidden behind walls (unlike the names overlay's labels, F4). It sits above
     // the top of the drawn picture (the owner's play test, 2026-10-10: at the eye height it covered the head), low over a
     // lying mob, at the old height over a placeholder.
-    private static void UpdateNameTag(Entry e, bool show)
+    private static void UpdateNameTag(ReplicaWorld world, Entry e, bool show)
     {
         if (!show)
         {
@@ -3154,7 +3154,7 @@ public partial class EntityLayer : Node3D
             up = NameTagPlacement.Height(spriteTop, ceiling);
         }
         e.NameTag.Position = new Vector3(0, up, 0);
-        string name = Loc.T(e.Entity.State.Name);
+        string name = Loc.T(Loc.NameOf(world, e.Entity.Id, e.Entity.State.Name));
         e.NameTag.Visible = !string.IsNullOrEmpty(name);
         if (e.NameTag.Text != name)
             e.NameTag.Text = name ?? string.Empty;

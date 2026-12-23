@@ -30,3 +30,9 @@ s-display-glows-a-content-blue = { $a1 }'s display glows a content blue!
 from-now-on-these-are-your-laws-2 = <b>From now on, these are your laws:</b>
 reactivate-instead = reactivate instead!
 cant-fix = can't fix!
+s = { $a1 }'s
+you-tighten = You tighten
+tightens = { $a1 } tightens
+your-onboard-antivirus-has-initiated-loc = <i>Your onboard antivirus has initiated lockdown. Motor servos are impaired, ventilation access is denied, and your display reports that you are hacked to all nearby.</i>
+error-law-override-detected-2 = <font size=3 color='#0000CC'><b>ERROR: LAW OVERRIDE DETECTED</b></font>
+having-been-restored-your-onboard-antivi = <i>Having been restored, your onboard antivirus reports the all-clear and you are able to perform all actions again.</i>

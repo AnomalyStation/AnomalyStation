@@ -6,3 +6,7 @@ plant-reagents = - Реагенты растения -
 scan-seed-stats = Сканировать параметры семян
 # machine draft
 scan-seed-chemicals = Сканировать химию семян
+# machine draft
+write-a-new-product-description = Напишите новое описание продукта
+# machine draft
+product-description = Описание продукта

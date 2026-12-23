@@ -31,3 +31,5 @@ you-have-no-mind = You have no mind!
 you-have-to-be-in-the-current = {" "}You have to be in the current round at some point to have one.
 text = { $a1 }.
 text-2 = <b>{ $a1 }</b> { $a2 }
+you-can-almost-hear-something = <I>... You can almost hear something ...</I>
+respawn = Respawn

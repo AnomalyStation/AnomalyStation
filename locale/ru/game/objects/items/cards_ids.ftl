@@ -5,7 +5,7 @@ account-transfer = Перевод на счёт
 # BandaStation: code/game/objects/items/cards_ids.dm
 minor = {" "}<b>(НЕСОВЕРШЕННОЛЕТНИЙ)</b>
 # BandaStation: code/game/objects/items/cards_ids.dm
-shows-you = { $a1 } показывает вам: { $a2 } { $a3 }{ $a4 }.
+shows-you = { CAPITALIZE($a1) } показывает вам: { $a2 } { $a3 }{ $a4 }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 you-show = Вы показываете { $a1 }{ $a2 }.
 # machine draft
@@ -101,7 +101,7 @@ you-pay-the-last-of-your-debt = Вы заплатили последние { $a1
 # BandaStation: code/game/objects/items/cards_ids.dm
 the-account-linked-to-the-id-belongs = Аккаунт привязанный к ID-карте принадлежит '{ $a1 }' и отображает баланс в размере { $a2 }{ $a3 }.
 # BandaStation: code/game/objects/items/cards_ids.dm
-the-linked-to-the-id-reports-a = { $a1 } привязанный к ID-карте отображает баланс { $a2 }{ $a3 }.
+the-linked-to-the-id-reports-a = { CAPITALIZE($a1) } привязанный к ID-карте отображает баланс { $a2 }{ $a3 }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 alt-right-click-the-id-to-set = Alt-ПКМ, чтобы привязать ID-карту к банковскому счёту.
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -131,7 +131,7 @@ theres-mining-point-loaded-onto-the-card = На банковский счёт к
 # BandaStation: code/game/objects/items/cards_ids.dm
 the-account-is-currently-indebted-for-of = На данный момент на счёте имеется задолженность в размере { $a1 }{ $a2 }. { $a3 }% заработанных средств пойдет на его погашение.
 # BandaStation: code/game/objects/items/cards_ids.dm
-the-reports-a-balance-of = { $a1 } имеет баланс { $a2 }{ $a3 }.
+the-reports-a-balance-of = { CAPITALIZE($a1) } имеет баланс { $a2 }{ $a3 }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 alt-click-the-id-to-pull-money = Alt-ЛКМ, чтобы снять деньги с ID-карты в виде голочипов.
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -209,7 +209,7 @@ the-digital-timer-on-the-card-has = На цифровом таймере кар�
 # BandaStation: code/game/objects/items/cards_ids.dm
 the-digital-timer-on-the-card-has-2 = На цифровом таймере карты осталось { $a1 }. Не совершай преступление, если не можешь отбыть срок.
 # machine draft
-a-security-id-on-the-card-to = { $a1 } ID-картой службы безопасности по этой карте, чтобы { $a2 ->
+a-security-id-on-the-card-to = { CAPITALIZE($a1) } ID-картой службы безопасности по этой карте, чтобы { $a2 ->
         [re] заново задать
        *[other] задать
     } срок заключения.
@@ -266,7 +266,7 @@ select-trim-to-apply-to-your-card = Выберите оформление для
 # BandaStation: code/game/objects/items/cards_ids.dm
 forge-trim = Сброс оформления
 # BandaStation: code/game/objects/items/cards_ids.dm
-shows-you-2 = { $a1 } показывает: { $a2 } { $a3 }.
+shows-you-2 = { CAPITALIZE($a1) } показывает: { $a2 } { $a3 }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 you-show-2 = Вы показываете { $a1 }.
 # machine draft
@@ -311,3 +311,27 @@ no-ids = нет ID-карт!
 ids-synced = ID-карты синхронизированы
 # machine draft
 modify = Изменить
+# machine draft
+text-5 = Внутренняя ошибка сервера
+# machine draft
+recolor-department-or-subdepartment = Перекрасить отдел или подотдел?
+# machine draft
+recoloring-id = Перекраска ID-карты...
+# machine draft
+agent-id = ID-карта агента
+# machine draft
+what-name-would-you-like-to-put-2 = Какое имя указать на этой карте? Оставьте пустым для случайного.
+# machine draft
+agent-card-name = Имя на карте агента
+# machine draft
+what-occupation-would-you-like-to-put = Какую должность указать на этой карте?{"\u000A"}Примечание: уровни доступа это не даст.
+# machine draft
+agent-card-job-assignment = Должность на карте агента
+# machine draft
+choose-the-ids-age = Выберите возраст для ID-карты
+# machine draft
+agent-card-age = Возраст на карте агента
+# machine draft
+activate-wallet-id-spoofing-allowing-thi = Включить подмену ID в бумажнике, чтобы эта карта принудительно занимала видимый слот ID-карты?
+# machine draft
+wallet-id-spoofing = Подмена ID в бумажнике

@@ -21,3 +21,9 @@ turn = { $a1 ->
     [off] Выключить
    *[on] Включить
  }
+# machine draft
+you-cannot-unwrench-turn-it-off-first = Нельзя открутить { CASE($a1, "acc") }, сначала выключите!
+# machine draft
+you-set-the-s-sensors-to-release = Вы настраиваете датчики { CASE($a1, "gen") } на выпуск газов, когда температура выше заданной.
+# machine draft
+you-set-the-s-sensors-to-the = Вы возвращаете датчики { CASE($a1, "gen") } к настройкам по умолчанию.

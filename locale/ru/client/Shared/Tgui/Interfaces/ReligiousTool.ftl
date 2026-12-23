@@ -9,9 +9,9 @@ sect-select = Выбор секты
 # machine draft
 invoke = Вызвать
 # machine draft
-doesnt-want-any-sacrifices = { $a1 } не желает жертв.
+doesnt-want-any-sacrifices = { CAPITALIZE($a1) } не желает жертв.
 # machine draft
-wishes-for = { $a1 } желает: { $a2 }.
+wishes-for = { CAPITALIZE($a1) } желает: { $a2 }.
 # machine draft
 select = Выбрать: { $a1 }
 # machine draft

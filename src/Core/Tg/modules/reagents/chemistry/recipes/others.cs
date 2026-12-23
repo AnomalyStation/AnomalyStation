@@ -620,7 +620,7 @@ public partial class datum_chemical_reaction_eigenstate : datum_chemical_reactio
             }
         }
         await clear_products(holder, Dm.num(step_volume_added));
-        holder.my_atom.audible_message(span_notice(Dm.text("[] The reaction gives out a fizz, teleporting items everywhere!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)))));
+        holder.my_atom.audible_message(span_notice(I18n.T(Tx.the_reaction_gives_out_a_fizz_teleportin, icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)))));
         return null;
     }
 }

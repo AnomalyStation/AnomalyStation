@@ -22,3 +22,4 @@ window-already-here = window already here!
 deconstruct = Deconstruct
 unanchor = Unanchor
 anchor = Anchor
+some-things = some things

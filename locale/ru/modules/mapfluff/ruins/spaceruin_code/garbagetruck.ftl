@@ -20,3 +20,7 @@ it-has-been-used-up = Предмет израсходован.
 something-penetrates-your-skull-horribly = Что-то пробивает ваш череп, чудовищно калеча глаза! Твою мать!
 # machine draft
 applying-pressure = нагнетание давления...
+# machine draft
+ouch = Ай!
+# machine draft
+has-just-had-their-eyes-snatched = У { CASE($a1, "gen") } только что выхватили глаза!

@@ -133,3 +133,27 @@ you-hand-over-the-to-and-watch = Вы отдаёте { CASE($a1, "acc") } { CASE
         [neuter] оно
         [plural] они
     } ест...
+# machine draft
+you = ТЫ.
+# machine draft
+ratvar = Ратвар?!
+# machine draft
+die = УМРИ.
+# machine draft
+rot = ГНИЙ.
+# machine draft
+nooooo = Неееееет...
+# machine draft
+not-die-to-y = Не умру. От т-
+# machine draft
+die-ratv = Умри. Ратв-
+# machine draft
+sas-tyen-re = Сас тьен ре-
+# machine draft
+no-i-will-not-be-banished-again = НЕТ! Меня не изгонят снова...
+# machine draft
+ha = Ха.
+# machine draft
+rasha-fonn-dest = Ра'ша фонн дест.
+# machine draft
+you-fool-to-come-here = Глупец. Явился сюда.

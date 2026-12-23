@@ -140,7 +140,7 @@ public partial class mob_living_basic_mining_goldgrub : mob_living_basic_mining
             typeof(datum_component_egg_layer),
             typeof(obj_item_food_egg_green_grub_egg),
             Dm.list(typeof(obj_item_stack_ore_bluespace_crystal)),
-            Dm.named("lay_messages", Dm.list("lays an egg.", "squats down and croons.", "begins making a huge racket.", "begins clucking raucously.")), // EGG_LAYING_MESSAGES (__DEFINES/botany.dm:101)
+            Dm.named("lay_messages", Dm.list(I18n.T(Tx.lays_an_egg), I18n.T(Tx.squats_down_and_croons), I18n.T(Tx.begins_making_a_huge_racket), I18n.T(Tx.begins_clucking_raucously))), // EGG_LAYING_MESSAGES (__DEFINES/botany.dm:101)
             Dm.named("eggs_left", 0),
             Dm.named("eggs_added_from_eating", 1),
             Dm.named("max_eggs_held", 1)));

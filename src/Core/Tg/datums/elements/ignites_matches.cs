@@ -39,8 +39,8 @@ public partial class datum_element_ignites_matches : datum_element
             return NONE;
         if (HAS_TRAIT(source, TRAIT_COMBAT_MODE_SKIP_INTERACTION) && Dm.truthy(user.combat_mode)) // SHOULD_SKIP_INTERACTION (__DEFINES/tools.dm:62), inline
             return NONE;
-        object over_what_tp = source.loc == user ? Dm.text("[] []", user.p_their(), source.name) : source;
-        object over_what_fp = source.loc == user ? Dm.text("your []", source.name) : source;
+        object over_what_tp = source.loc == user ? I18n.T(Tx.text, user.p_their(), source.name) : source;
+        object over_what_fp = source.loc == user ? I18n.T(Tx.your, source.name) : source;
         if (prob(10))
         {
             user.visible_message(

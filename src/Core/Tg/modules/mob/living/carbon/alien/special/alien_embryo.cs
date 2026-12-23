@@ -143,7 +143,7 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
             checked_target: this,
             ignore_category: POLL_IGNORE_ALIEN_LARVA,
             alert_pic: owner,
-            role_name_text: "alien larva",
+            role_name_text: I18n.T(Tx.alien_larva),
             chat_text_border_icon: typeof(mob_living_carbon_alien_larva)) as mob;
         await on_poll_concluded(gib_on_success, chosen_one as mob_dead_observer);
     }

@@ -9,3 +9,4 @@ furiously-claws-at = { $a1 } furiously claws at { $a2 }!
 you-manage-to-clear-away-the-stuff = You manage to clear away the stuff blocking the scrubber.
 you-hear-loud-scraping-noises = You hear loud scraping noises.
 text = \proper { $a1 } { $a2 } { $a3 }
+you-cannot-unwrench-turn-it-off-first = You cannot unwrench { $a1 }, turn it off first!

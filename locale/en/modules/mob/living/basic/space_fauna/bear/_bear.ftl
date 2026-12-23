@@ -2,3 +2,5 @@ youre-a-mostly-harmless-bear-butter-hybr = { $a1 }<b> You're a mostly harmless b
 you-are-a-butter-bear = You are a butter bear!
 you-are-would-you-like-to-change = You are \the { $a1 }. Would you like to change your name to something else?
 your-name-is-now = Your name is now <b>{ $a1 }</b>!
+name-change = Name change
+slips-on-s-butter = { $a1 } slips on { $a2 }'s butter!

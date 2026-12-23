@@ -112,3 +112,5 @@ forgot-nt-actually-a-janicart-thats-a = { CAPITALIZE(CASE($a1, "nom")) } заб�
         [plural] и
        *[male] {""}
     } не уборочная тележка! За это — по жопе!
+# machine draft
+vroom-vroom = Врум-врум!!

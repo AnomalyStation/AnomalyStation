@@ -66,3 +66,7 @@ please = Please!
 end-it = End it!
 cease = Cease!
 ah = Ah!
+unstun = unstun
+heal = heal
+aggressive = aggressive
+neutral = neutral

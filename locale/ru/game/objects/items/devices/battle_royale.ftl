@@ -16,3 +16,5 @@ target-too-boring = цель слишком скучная!
 contestants-needed = нужно ещё участников: { $a1 }!
 # machine draft
 link-established = связь установлена
+# machine draft
+rumble-royale-pirate-broadcast-station = Пиратская радиостанция «Королевская битва»

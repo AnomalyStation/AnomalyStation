@@ -21,3 +21,4 @@ already-labelled = already labelled!
 label-renamed = label renamed
 label-removed = label removed
 it-has-a-label-with-some-words = It has a label with some words written on it. Use a hand labeler to remove it.
+name-label = { $a1 } ({ $a2 })

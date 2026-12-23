@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_blood_flow;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_hallucination_blood_flow : datum_hallucination
         RegisterSignals(bleeding_bodypart, Dm.list(COMSIG_QDELETING, COMSIG_BODYPART_REMOVED), nameof(stop_bleeding));
         RegisterSignal(hallucinator, COMSIG_LIVING_UPDATE_BLOOD_STATUS, nameof(stop_bleeding));
 
-        to_chat(hallucinator, span_warning(Dm.text("Your [] looses a spray of blood!", bleeding_bodypart.plaintext_zone)));
+        to_chat(hallucinator, span_warning(I18n.T(Tx.your_looses_a_spray_of_blood, bleeding_bodypart.plaintext_zone)));
         float bleed_duration = rand(16 * SECONDS, 40 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(stop_bleeding)), bleed_duration, file: "code/modules/hallucination/blood_flow.dm", line: 40);
         if (prob(25))
@@ -78,7 +79,7 @@ public partial class datum_hallucination_blood_flow : datum_hallucination
         if (QDELETED(this) || QDELETED(hallucinator) || QDELETED(bleeding_bodypart))
             return;
 
-        to_chat(hallucinator, span_warning(Dm.text("The blood doesn't stop flowing, yet [] doesn't seem to hurt...", bleeding_bodypart.plaintext_zone)));
+        to_chat(hallucinator, span_warning(I18n.T(Tx.the_blood_doesnt_stop_flowing_yet_doesnt, bleeding_bodypart.plaintext_zone)));
     }
 
     // tg: code/modules/hallucination/blood_flow.dm:65
@@ -96,7 +97,7 @@ public partial class datum_hallucination_blood_flow : datum_hallucination
         UnregisterSignal(bleeding_bodypart, Dm.list(COMSIG_QDELETING, COMSIG_BODYPART_REMOVED));
         UnregisterSignal(hallucinator, COMSIG_LIVING_UPDATE_BLOOD_STATUS);
         if (!QDELETED(bleeding_bodypart))
-            to_chat(hallucinator, span_warning(Dm.text("Your [] stops bleeding.", bleeding_bodypart.plaintext_zone)));
+            to_chat(hallucinator, span_warning(I18n.T(Tx.your_stops_bleeding, bleeding_bodypart.plaintext_zone)));
         if (!QDELETED(this))
             qdel(this);
     }

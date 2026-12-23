@@ -18,3 +18,5 @@ removes-a-frame-from-the-apiary = { $a1 } removes a frame from the apiary.
 scrapes-honeycomb-off-of-the-frame = { $a1 } scrapes { $a2 } honeycomb{ $a3 } off of the frame.
 there-is-no-queen-bee-to-remove = There is no queen bee to remove!
 removes-the-queen-from-the-apiary = { $a1 } removes the queen from the apiary.
+which-piece-do-you-wish-to-remove = Which piece do you wish to remove?
+apiary-adjustment = Apiary Adjustment

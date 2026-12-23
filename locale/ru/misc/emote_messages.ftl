@@ -410,3 +410,115 @@ squeaks-silently = бесшумно пищит?
 sticks-their-tongue-out = показывает язык.
 # machine draft
 warbles-happily = радостно щебечет!
+# machine draft
+s-arms-reach-out-before-it-falls = {" "}тянет руки вперёд и разваливается на полу без признаков жизни
+# machine draft
+s-lights-flicker-before-its-top-part = {" "}мигает огнями, после чего верхняя часть отваливается.
+# machine draft
+explodes-into-a-pool-of-blood = Взрывается лужей крови!
+# machine draft
+begins-to-shudder-as-it-becomes-transpar = начинает содрогаться, становясь прозрачным...
+# machine draft
+blows-apart = разлетается на части!
+# machine draft
+collapses-in-a-shattered-heap = рушится грудой осколков.
+# machine draft
+collapses-into-a-pile-of-bones = рассыпается в груду костей!
+# machine draft
+collapses-into-a-pile-of-bones-its = рассыпается в груду костей, плоть сползает с них.
+# machine draft
+collapses-into-a-pile-of-bones-its-2 = рассыпается в груду костей, снаряжение с лязгом падает на землю!
+# machine draft
+collapses-into-a-pile-of-bones-its-3 = рассыпается в груду костей, снаряжение падает на пол!
+# machine draft
+collapses-into-a-pile-of-bones-their = рассыпается в груду костей, а костюм растворяется в плазме!
+# machine draft
+collapses-into-a-pile-of-goo = растекается кучей слизи!
+# machine draft
+collapses-into-bits-of-plant-matter = распадается на растительные ошмётки.
+# machine draft
+collapses-on-its-side = заваливается набок.
+# machine draft
+collapses-to-the-ground = падает на землю!
+# machine draft
+crumbles-away = рассыпается в прах!
+# machine draft
+deflates-and-spills-its-vital-juices = сдувается, выплёскивая жизненные соки!
+# machine draft
+disintegrates-leaving-a-glowing-core-in = распадается, оставляя после себя светящееся ядро.
+# machine draft
+explodes-into-a-cloud-of-gas = взрывается облаком газа!
+# machine draft
+explodes-into-gore = взрывается кровавыми ошмётками!
+# machine draft
+fades-as-the-energies-that-tied-it = тает по мере того, как рассеиваются силы, привязывавшие к этому миру.
+# machine draft
+fades-out-of-existence = растворяется в небытии!
+# machine draft
+fades-out-as-all-of-its-friends = тает, когда все друзья освобождаются из тюрьмы объятий.
+# machine draft
+fainted = теряет сознание!
+# machine draft
+falls-apart-into-a-fine-dust = рассыпается мелкой пылью.
+# machine draft
+falls-to-the-ground-in-a-bloody = падает на землю окровавленной грудой, сотрясая арену.
+# machine draft
+falls-to-the-ground-decaying-into-glowin = падает на землю, распадаясь на светящиеся частицы.
+# machine draft
+falls-to-the-ground-decaying-into-plasma = падает на землю, распадаясь на частицы плазмы.
+# machine draft
+falls-to-the-ground-its-shard-dulling = падает на землю, осколок тускнеет до жалкого серого!
+# machine draft
+falls-to-the-ground = падает на землю.
+# machine draft
+falls-quickly-decaying-into-centuries-ol = падает и стремительно рассыпается вековой пылью.
+# machine draft
+gets-his-head-split-open = получает удар, раскалывающий голову.
+# machine draft
+implodes-into-itself = схлопывается внутрь себя.
+# machine draft
+is-hacked-into-pieces = разрублен на куски!
+# machine draft
+is-pulped-into-bugmash = раздавлен в насекомую кашицу.
+# machine draft
+is-smashed-into-pieces = разбит вдребезги!
+# machine draft
+lets-out-a-final-hiss = издаёт последнее шипение...
+# machine draft
+lets-out-a-waning-guttural-screech-green = издаёт затухающий утробный визг, из пасти пузырится зелёная кровь...
+# machine draft
+loses-her-false-life-and-collapses = теряет свою ложную жизнь и падает!
+# machine draft
+loses-its-false-life-and-collapses = теряет свою ложную жизнь и падает!
+# machine draft
+malfunctions = выходит из строя!
+# machine draft
+rapidly-decays-into-a-pile-of-bones = стремительно истлевает в груду костей!
+# machine draft
+screams-in-agony-as-it-sublimates-into = кричит в агонии, испаряясь в серный дым.
+# machine draft
+screeches-in-agony-as-it-collapses-to = визжит в агонии, падая на пол, и жизнь угасает.
+# machine draft
+seizes-up-and-falls-limp-slowly-receedin = цепенеет и обмякает, с предсмертным бульканьем медленно уползая в нору...
+# machine draft
+shatters-and-vanishes-releasing-a-gust-o = разбивается и исчезает, выпуская порыв холодного воздуха.
+# machine draft
+shatters-violently = с грохотом разлетается вдребезги!
+# machine draft
+sinks-into-a-pool-of-blood-fleeing = погружается в лужу крови, сбегая с поля боя. Вы победили — пока что...{" "}
+# machine draft
+snarls-its-last-and-perishes = издаёт последний рык и погибает.
+# machine draft
+stops-moving-as-green-liquid-oozes-from = замирает, из туши сочится зелёная жидкость!
+# machine draft
+vanishes-into-thin-air-it-was-a = растворяется в воздухе! Это была подделка!
+# machine draft
+wails-as-infernal-energy-escapes-from-it = воет, пока адская энергия вырывается из ран, оставляя пустую оболочку.
+# machine draft
+wails-as-it-is-torn-back-to = воет, когда неведомая сила утаскивает обратно в родной мир!
+# machine draft
+wails-as-its-form-turns-into-a = воет, а тело превращается в кашеобразное месиво.
+# machine draft
+wails-in-chorus-and-dissolves-into-quive = воет хором и растворяется в дрожащую плоть.
+# machine draft
+wails-disintegrating-into-a-pile-of-ecto = воет, распадаясь в груду эктоплазмы!

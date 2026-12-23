@@ -8,3 +8,5 @@ used-slime-extract = использованный экстракт слайма
     .gender = male
 # machine draft
 this-extract-has-been-used-up = Этот экстракт израсходован.
+# machine draft
+s-power-is-consumed-in-the-reaction = { CAPITALIZE($a1) } Сила { CASE($a2, "gen") } расходуется в реакции.

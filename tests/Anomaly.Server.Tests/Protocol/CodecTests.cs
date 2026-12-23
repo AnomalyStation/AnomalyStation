@@ -808,7 +808,9 @@ public class CodecTests
         Assert.Equal(MessageId.InventoryFits, fits);
         Assert.True(Codec.TryPeekId(new byte[] { 50 }, out MessageId keyedText)); // version 125
         Assert.Equal(MessageId.KeyedText, keyedText);
-        Assert.False(Codec.TryPeekId(new byte[] { 51 }, out _));
+        Assert.True(Codec.TryPeekId(new byte[] { 51 }, out MessageId entityNames));
+        Assert.Equal(MessageId.EntityNames, entityNames);
+        Assert.False(Codec.TryPeekId(new byte[] { 52 }, out _));
         Assert.False(Codec.TryPeekId(new byte[] { 255 }, out _));
 
         // Each decoder refuses every other message as WrongMessage, an unknown id as UnknownMessage, and nothing as Truncated.

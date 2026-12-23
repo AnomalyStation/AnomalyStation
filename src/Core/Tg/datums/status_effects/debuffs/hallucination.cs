@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_hallucination;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class datum_status_effect_hallucination : datum_status_effect
         if (Dm.num(scanpower) <= SCANPOWER_BASIC)
             return;
         Dm.append(render_list, "<span class='info ml-1'>");
-        Dm.append(render_list, conditional_tooltip("Subject is hallucinating.", Dm.text("Supply antipsychotic medication, such as [] or [].", Dm.initial(typeof(datum_reagent_medicine_haloperidol), (datum_reagent p) => p.name), Dm.initial(typeof(datum_reagent_medicine_synaptizine), (datum_reagent p) => p.name)), tochat));
+        Dm.append(render_list, conditional_tooltip(I18n.T(Tx.subject_is_hallucinating), I18n.T(Tx.supply_antipsychotic_medication_such_as, Dm.initial(typeof(datum_reagent_medicine_haloperidol), (datum_reagent p) => p.name), Dm.initial(typeof(datum_reagent_medicine_synaptizine), (datum_reagent p) => p.name)), tochat));
         Dm.append(render_list, "</span><br>");
     }
 

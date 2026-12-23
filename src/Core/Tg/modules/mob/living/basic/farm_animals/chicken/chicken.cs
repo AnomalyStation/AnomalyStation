@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_chicken_chicken;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,8 +43,8 @@ public partial class mob_living_basic_chicken : mob_living_basic
             typeof(datum_component_egg_layer),
             typeof(obj_item_food_egg_organic),
             Dm.list(typeof(obj_item_food_grown_wheat)),
-            Dm.list("She clucks contently."),
-            Dm.list("lays an egg.", "squats down and croons.", "begins making a huge racket.", "begins clucking raucously."), // EGG_LAYING_MESSAGES (__DEFINES/botany.dm:101)
+            Dm.list(I18n.T(Tx.she_clucks_contently)),
+            Dm.list(I18n.T(Tx.lays_an_egg), I18n.T(Tx.squats_down_and_croons), I18n.T(Tx.begins_making_a_huge_racket), I18n.T(Tx.begins_clucking_raucously)), // EGG_LAYING_MESSAGES (__DEFINES/botany.dm:101)
             0f,
             rand(1, 4),
             8f,

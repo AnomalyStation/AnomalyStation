@@ -15,6 +15,6 @@ your-skin-feels-like-its-coming-off = Кажется, будто кожа сле
 # machine draft
 your-body-feels-like-its-melting-togethe = Кажется, будто ваше тело сплавляется воедино
 # machine draft
-as-the-layer-of-slime-eats-away = { $a1 }, пока слой слизи разъедает вас!
+as-the-layer-of-slime-eats-away = { CAPITALIZE($a1) }, пока слой слизи разъедает вас!
 # machine draft
 covered-in-bubbling-slime = Всё тело покрыто пузырящейся слизью!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_gravitokinetic;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class mob_living_basic_guardian_gravitokinetic : mob_living_basic
     {
         await base.recall_effects();
         if (Dm.truthy(length(gravity_targets)))
-            to_chat(this, span_bolddanger("You have released your gravitokinetic powers!"));
+            to_chat(this, span_bolddanger(I18n.T(Tx.you_have_released_your_gravitokinetic_po)));
         clear_gravity();
     }
 
@@ -69,9 +70,9 @@ public partial class mob_living_basic_guardian_gravitokinetic : mob_living_basic
         object dot = await base.melee_attack(target, modifiers, ignore_cooldown);
         if (!Dm.truthy(dot) || !isliving(target) || target == this || target == summoner || Dm.truthy(shares_summoner(target as mob_living_basic_guardian)) || Dm.truthy(gravity_targets[target]))
             return dot;
-        to_chat(this, span_bolddanger(Dm.text("Your punch has applied heavy gravity to []!", target)));
+        to_chat(this, span_bolddanger(I18n.T(Tx.your_punch_has_applied_heavy_gravity_to, target)));
         await add_gravity(target, punch_gravity);
-        to_chat(target, span_userdanger("Everything feels really heavy!"));
+        to_chat(target, span_userdanger(I18n.T(Tx.everything_feels_really_heavy)));
         return TRUE;
     }
 
@@ -92,7 +93,7 @@ public partial class mob_living_basic_guardian_gravitokinetic : mob_living_basic
     {
         if (!isopenturf(slammed) || isgroundlessturf(slammed))
             return;
-        visible_message(span_danger(Dm.text("[] slams their fist into the []!", this, slammed)), span_notice(Dm.text("You amplify gravity around the [].", slammed)));
+        visible_message(span_danger(I18n.T(Tx.slams_their_fist_into_the, this, slammed)), span_notice(I18n.T(Tx.you_amplify_gravity_around_the, slammed)));
         await do_attack_animation(slammed);
         await add_gravity(slammed, turf_gravity);
     }
@@ -126,7 +127,7 @@ public partial class mob_living_basic_guardian_gravitokinetic : mob_living_basic
         if (gravity_targets[target] == null)
             return;
         if (Dm.truthy(too_far))
-            to_chat(this, span_bolddanger(Dm.text("You are too far away from [] to amplify gravity's hold on them!", target)));
+            to_chat(this, span_bolddanger(I18n.T(Tx.you_are_too_far_away_from_to, target)));
         UnregisterSignal(target, COMSIG_MOVABLE_MOVED);
         target.RemoveElement(typeof(datum_element_forced_gravity), gravity_targets[target]);
         Dm.remove(gravity_targets, target);

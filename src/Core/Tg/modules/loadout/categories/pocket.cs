@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_loadout_categories_pocket;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_loadout_item_pocket_items_lipstick : datum_loadout_it
             DmList their_loadout = manager.preferences.read_preference(typeof(datum_preference_loadout)) as DmList;
             object saved_style = (their_loadout?[item_path] as DmList)?[INFO_LAYER];
             object old_style = Dm.truthy(saved_style) ? saved_style : MIDDLE_LIP;
-            object chosen = await tgui_input_list(user, "Pick a lipstick style. (This determines where it sits on your sprite.)", "Pick a style", Dm.list(UPPER_LIP, MIDDLE_LIP, LOWER_LIP), old_style);
+            object chosen = await tgui_input_list(user, I18n.T(Tx.pick_a_lipstick_style_this_determines_wh), I18n.T(Tx.pick_a_style), Dm.list(UPPER_LIP, MIDDLE_LIP, LOWER_LIP), old_style);
             their_loadout = manager.preferences.read_preference(typeof(datum_preference_loadout)) as DmList; // after sleep: sanity check
             if (Dm.truthy(their_loadout?[item_path])) // Validate they still have it equipped
             {
@@ -135,7 +136,7 @@ public partial class datum_loadout_item_pocket_items_lipstick : datum_loadout_it
             DmList their_loadout = manager.preferences.read_preference(typeof(datum_preference_loadout)) as DmList;
             object saved_color = (their_loadout?[item_path] as DmList)?[INFO_GREYSCALE];
             object old_color = Dm.truthy(saved_color) ? saved_color : Dm.initial(typeof(obj_item_lipstick), (obj_item_lipstick p) => p.lipstick_color);
-            object chosen = await tgui_color_picker(user, "Pick a lipstick color.", "Pick a color", old_color);
+            object chosen = await tgui_color_picker(user, I18n.T(Tx.pick_a_lipstick_color), I18n.T(Tx.pick_a_color), old_color);
             their_loadout = manager.preferences.read_preference(typeof(datum_preference_loadout)) as DmList; // after sleep: sanity check
             if (Dm.truthy(their_loadout?[item_path])) // Validate they still have it equipped
             {

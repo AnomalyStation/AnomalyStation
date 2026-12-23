@@ -74,3 +74,7 @@ you-lean-on-the-back-of-and = Вы наваливаетесь на заднюю 
 begins-tagging-final-destination-it-look = { CAPITALIZE(CASE($a1, "nom")) } начинает маркировать свой конечный пункт назначения! Похоже на попытку самоубийства!
 # machine draft
 profit-split-on-sale-is-currently-set = Доля прибыли с продажи сейчас составляет { $a1 }%. <b>Alt-клик</b>, чтобы изменить.
+# machine draft
+how-much-would-you-like-to-pay = Сколько вы хотите выплатить на зарегистрированную карту?
+# machine draft
+percentage-profit = Процент прибыли ({ $a1 }% - { $a2 }%)

@@ -42,11 +42,11 @@ public partial class obj_item_encryptionkey : obj_item
             string langstring = Dm.text("[]", ((datum_language)GLOB.language_datum_instances[lang]).name);
             float understood = Dm.num(language_data[lang]);
             if (understood >= 25 && understood <= 50)
-                langstring = Dm.text("[] (poor)", langstring);
+                langstring = I18n.T(Tx.poor, langstring);
             else if (understood >= 50 && understood <= 75)
-                langstring = Dm.text("[] (average)", langstring);
+                langstring = I18n.T(Tx.average, langstring);
             else if (understood >= 75 && understood <= 100)
-                langstring = Dm.text("[] (good)", langstring);
+                langstring = I18n.T(Tx.good, langstring);
             Dm.append(ref language_text_list, langstring);
         }
 

@@ -51,3 +51,11 @@ you-hypno-flash = Вы гипновспышкой бьёте { CASE($a1, "acc") 
 the-light-makes-you-feel-oddly-relaxed = Свет вызывает у вас странное расслабление...
 # machine draft
 raises-up-to-eyes-and-activates-it = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к глазам и включает... но всё перегорело!
+# machine draft
+burnt-out = перегоревшая { CASE($a1, "nom") }
+    .gen = перегоревшей { CASE($a1, "gen") }
+    .dat = перегоревшей { CASE($a1, "dat") }
+    .acc = перегоревшую { CASE($a1, "acc") }
+    .ins = перегоревшей { CASE($a1, "ins") }
+    .pre = перегоревшей { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

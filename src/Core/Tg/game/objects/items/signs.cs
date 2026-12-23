@@ -38,9 +38,9 @@ public partial class obj_item_picket_sign : obj_item
             return null;
         picket_sign_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START
         if (Dm.truthy(label))
-            user.manual_emote(Dm.text("waves around \\the \"[]\" sign.", label));
+            user.manual_emote(I18n.T(Tx.waves_around_sign, label));
         else
-            user.manual_emote("waves around a blank sign.");
+            user.manual_emote(I18n.T(Tx.waves_around_a_blank_sign));
         float direction = prob(50) ? -1 : 1;
         if (Dm.truthy(NSCOMPONENT(user.dir))) //So signs are waved horizontally relative to what way the player waving it is facing.
         {

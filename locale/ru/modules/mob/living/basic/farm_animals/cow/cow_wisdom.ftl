@@ -6,3 +6,5 @@ unwise-cow = неразумная корова
     .ins = неразумной коровой
     .pre = неразумной корове
     .gender = female
+# machine draft
+whispers-you-some-intense-wisdoms-and-th = { CAPITALIZE(CASE($a1, "nom")) } нашёптывает вам великую мудрость и исчезает!

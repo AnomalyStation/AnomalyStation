@@ -6,8 +6,8 @@ cant-carry-in-one-hand = нельзя взять в одну руку!
 not-enough-hands = не хватает рук!
 # machine draft
 you-start-picking-up = Вы начинаете поднимать { CASE($a1, "acc") }...
-# BandaStation: code/game/objects/items.dm
-blocks-with = { CAPITALIZE(CASE($a1, "nom")) } блокирует { $a2 } с помощью { CASE($a3, "gen") }!
+# machine draft
+blocks-with = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }!
 # machine draft
 lights-with = { CAPITALIZE(CASE($a1, "nom")) } поджигает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
 # BandaStation: code/modules/mob/living/inhand_holder.dm

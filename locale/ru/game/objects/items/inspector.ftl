@@ -12,7 +12,7 @@ already-has-a-cell-installed = В { CASE($a1, "pre") } уже установле
 # machine draft
 you-successfully-install-into = Вы успешно устанавливаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # BandaStation: code/modules/power/apc/apc_attack.dm
-removes-from = { $a1 } вытаскивает { CASE($a2, "acc") } из { CASE($a3, "gen") }!
+removes-from = { CAPITALIZE($a1) } вытаскивает { CASE($a2, "acc") } из { CASE($a3, "gen") }!
 # machine draft
 you-remove = Вы убираете { CASE($a1, "acc") }.
 # machine draft

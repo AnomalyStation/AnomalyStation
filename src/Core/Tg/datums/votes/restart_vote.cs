@@ -63,7 +63,7 @@ public partial class datum_vote_restart_vote : datum_vote
     // tg: code/datums/votes/restart_vote.dm:38
     public virtual void async_alert_about_admins(mob vote_creator = null)
     {
-        Waiting.Detach(tgui_alert(vote_creator, "Note: Regardless of the results of this vote, the round will not automatically restart because an active admin is online.")); // set waitfor = FALSE
+        Waiting.Detach(tgui_alert(vote_creator, I18n.T(Tx.note_regardless_of_the_results_of_this))); // set waitfor = FALSE
     }
 
     // tg: code/datums/votes/restart_vote.dm:43

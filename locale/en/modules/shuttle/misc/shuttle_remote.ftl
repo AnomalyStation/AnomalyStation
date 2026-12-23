@@ -19,3 +19,6 @@ home-dock-occupied = home dock occupied!
 away-dock-occupied = away dock occupied!
 use = Use
 change-shuttle-docks = Change Shuttle Docks
+are-you-sure-you-want-to-send = Are you sure you want to send off { $a1 } to { $a2 }?
+are-you-sure-you-want-to-call = Are you sure you want to call { $a1 } to { $a2 }?
+custom-location-loaded-try-to-dock = { $a1 }{"\u000A"}{"\u000A"}Custom location loaded, try to dock?

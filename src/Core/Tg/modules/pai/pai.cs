@@ -426,8 +426,8 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         }
         object new_laws = await tgui_input_text(
             user,
-            "Enter any additional directives you would like your pAI personality to follow. Note that these directives will not override the personality's allegiance to its imprinted master. Conflicting directives will be ignored.",
-            "pAI Directive Configuration",
+            I18n.T(Tx.enter_any_additional_directives_you_woul),
+            I18n.T(Tx.pai_directive_configuration),
             laws.inherent[1],
             max_length: 300
         );
@@ -483,7 +483,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     // tg: code/modules/pai/pai.dm:443
     public virtual async DmTask<object> wipe_pai(mob user = null)
     {
-        if (!Dm.eq(await tgui_alert(user, "Are you certain you wish to delete the current personality? This action cannot be undone.", "Personality Wipe", Dm.list("Yes", "No")), "Yes"))
+        if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.are_you_certain_you_wish_to_delete), I18n.T(Tx.personality_wipe), Dm.list("Yes", "No")), "Yes"))
             return FALSE;
         to_chat(this, span_warning(I18n.T(Tx.you_feel_yourself_slipping_away_from_rea)));
         to_chat(this, span_danger(I18n.T(Tx.byte_by_byte_you_lose_your_sense)));

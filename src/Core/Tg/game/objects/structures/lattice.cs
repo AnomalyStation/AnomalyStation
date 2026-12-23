@@ -257,11 +257,11 @@ public partial class obj_structure_lattice_catwalk_lava : obj_structure_lattice_
         var attacking_tiles = (obj_item_stack_tile_iron)tool;
         if (!Dm.truthy(await attacking_tiles.use(1)))
         {
-            to_chat(user, span_warning(Dm.text("You need one floor tile to build atop [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_one_floor_tile_to_build, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(Dm.text("You construct new plating with [] as support.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_construct_new_plating_with_as_suppor, this)));
         playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
 
         var @base = get_turf(this);

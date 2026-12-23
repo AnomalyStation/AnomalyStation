@@ -12,7 +12,7 @@ you-switch-the-health-analyzer-to-check = Вы переключаете анал
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 you-switch-the-health-analyzer-to-report = Вы переключаете анализатор здоровья на отображение дополнительной информации о ранах.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-analyzes-s-vitals = { $a1 } анализирует жизненные показатели { CASE($a2, "gen") }!
+analyzes-s-vitals = { CAPITALIZE($a1) } анализирует жизненные показатели { CASE($a2, "gen") }!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 you-stupidly-try-to-analyze-s-vitals = Вы глупо пытаетесь проанализировать жизненные показатели { CASE($a1, "gen") }!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -26,7 +26,7 @@ body-temperature = <span class='info ml-1'>Температура тела: { $a
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 s-biological-structure-is-too-complex-fo = Биологическая структура { CASE($a1, "gen") } слишком сложна для анализатора здоровья.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-analyzes-s-vitals-2 = { $a1 } анализирует жизненные показатели { CASE($a2, "gen") }.
+analyzes-s-vitals-2 = { CAPITALIZE($a1) } анализирует жизненные показатели { CASE($a2, "gen") }.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 analyzing-vitals = анализ жизненных показателей
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -162,7 +162,7 @@ discharge-into-nearest-undercapacity-apc = разрядка в ближайши�
 # machine draft
 preparation-for-violent-electrocardiac-d = подготовка к бурному электрокардиальному разряду
 # machine draft
-followed-with-toxins-treatment = { $a1 }, затем лечение токсинов.
+followed-with-toxins-treatment = { CAPITALIZE($a1) }, затем лечение токсинов.
 # machine draft
 electrical-charge = <span class='{ $a1 } ml-1'>Электрический заряд: { $a2 }</span><br>
 # machine draft
@@ -219,7 +219,7 @@ displays-an-eerily-high-definition-frown = На экране { CASE($a1, "gen") 
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 makes-a-disappointed-buzz-and-pricks-you = { CAPITALIZE(CASE($a1, "nom")) } разочарованно жужжит и колет вас за жадность. Ай!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-scans-for = { $a1 } сканирует { CASE($a2, "acc") } на { $a3 }.
+scans-for = { CAPITALIZE($a1) } сканирует { CASE($a2, "acc") } на { $a3 }.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 you-scan-for = Вы сканируете { CASE($a1, "acc") } на { $a2 }.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
@@ -238,3 +238,5 @@ scan-health = Проверить здоровье
 scan-wounds = Проверить раны
 # machine draft
 scan-chemicals = Проверить химикаты
+# machine draft
+saline-glucose-solution = Физиологический раствор с глюкозой

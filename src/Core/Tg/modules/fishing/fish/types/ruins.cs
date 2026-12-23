@@ -70,7 +70,7 @@ public partial class obj_item_fish_mastodon : obj_item_fish
         await user.spawn_gibs();
         await user.drop_everything(del_on_drop: FALSE, force: FALSE, del_if_nodrop: FALSE);
         user.set_species(typeof(datum_species_skeleton));
-        await user.say("AAAAAAAAAAAAHHHHHHHHHH!!!!!!!!!!!!!!", forced: "mastodon fish suicide");
+        await user.say(I18n.T(Tx.aaaaaaaaaaaahhhhhhhhhh), forced: "mastodon fish suicide");
         await user.AddComponent(typeof(datum_component_omen)); // the curse of the fish
         if (prob(75)) // rare so less likely (the curse keeps you alive)
         {

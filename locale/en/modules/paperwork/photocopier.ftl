@@ -43,3 +43,4 @@ you-put-onto-the-photocopier = You put { $a1 } onto the photocopier.
 is-shoved-out-of-the-way-by = { $a1 } is shoved out of the way by { $a2 }!
 the-ink-level-gauge-on-the-side = The ink level gauge on the side reads { $a1 }%
 no-images-saved = no images saved!
+full = full{" "}

@@ -30,3 +30,5 @@ you-lose-your-balance = Вы теряете равновесие!
 you-panic-and-focus-everything-into-roll = Вы паникуете и направляете все силы на то, чтобы сбить огонь перекатом!
 # machine draft
 you-panic-and-immediately-drop-to-the = Вы впадаете в панику и тут же падаете на пол, пытаясь сбить пламя, катаясь!
+# machine draft
+aaaah = АААААА!!

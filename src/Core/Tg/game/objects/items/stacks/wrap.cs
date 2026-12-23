@@ -67,8 +67,8 @@ public partial class obj_item_stack_wrapping_paper : obj_item_stack
     // tg: code/game/objects/items/stacks/wrap.dm:55
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object new_base = await tgui_color_picker(user, "", "Select a base color", color);
-        object new_ribbon = await tgui_color_picker(user, "", "Select a ribbon color", color);
+        object new_base = await tgui_color_picker(user, "", I18n.T(Tx.select_a_base_color), color);
+        object new_ribbon = await tgui_color_picker(user, "", I18n.T(Tx.select_a_ribbon_color), color);
         if (!Dm.truthy(new_base) || !Dm.truthy(new_ribbon))
             return CLICK_ACTION_BLOCKING;
 

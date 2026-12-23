@@ -2,3 +2,4 @@ youre-a-harmless-dog-bread-hybrid-that = { $a1 }<b> You're a harmless dog/bread 
 you-are-a-bread-dog = You are a bread dog!
 you-are-would-you-like-to-change = You are \the { $a1 }. Would you like to change your name to something else?
 your-name-is-now = Your name is now <b>{ $a1 }</b>!
+name-change = Name change

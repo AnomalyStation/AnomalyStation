@@ -14,3 +14,4 @@ no-dna-detected = no dna detected!
 not-being-carried-2 = not being carried!
 no-master-detected = no master detected!
 master-out-of-range = master out of range!
+checking-dna = Checking DNA

@@ -123,7 +123,7 @@ public partial class obj_item_assembly_prox_sensor : obj_item_assembly
             return FALSE;
         next_activate = world.time + (3 * SECONDS); // this must happen before anything else
         await pulse();
-        audible_message(span_infoplain(Dm.text("[] *beep* *beep* *beep*", icon2html(this, hearers(this)))), null, hearing_range);
+        audible_message(span_infoplain(I18n.T(Tx.beep_beep_beep, icon2html(this, hearers(this)))), null, hearing_range);
         foreach (mob hearing_mob in Dm.each<mob>(get_hearers_in_view(hearing_range, this)))
             hearing_mob.playsound_local(get_turf(this), Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
 

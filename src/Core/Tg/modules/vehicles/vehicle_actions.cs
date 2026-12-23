@@ -543,7 +543,7 @@ public partial class datum_action_vehicle_sealed_thank : datum_action_vehicle_se
             return dot;
         }
         mob clown = pick(drivers) as mob;
-        await owner.say(Dm.text("Thank you for the fun ride, []!", clown.name));
+        await owner.say(I18n.T(Tx.thank_you_for_the_fun_ride, clown.name));
         clown_car.increment_thanks_counter();
         return dot;
     }

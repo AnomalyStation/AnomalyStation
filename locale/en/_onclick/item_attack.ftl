@@ -17,3 +17,4 @@ you-yourself-with = You { $a1 } yourself{ $a2 } with { $a3 }.
 text = { $a1 }
 someone-hits-you = Someone hits you{ $a1 }!
 in-the = {" "}in the { $a1 }
+text-2 = \the { $a1 }

@@ -417,7 +417,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
 
         if (length(trim(call_reason)) < CALL_SHUTTLE_REASON_LENGTH && Dm.num(SSsecurity_level.get_current_level_as_number()) > SEC_LEVEL_GREEN)
         {
-            to_chat(user, span_alert("You must provide a reason."));
+            to_chat(user, span_alert(I18n.T(Tx.you_must_provide_a_reason)));
             return;
         }
 

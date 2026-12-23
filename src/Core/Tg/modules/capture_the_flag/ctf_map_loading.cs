@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_capture_the_flag_ctf_map_loading;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class obj_effect_landmark_ctf : obj_effect_landmark
                 object mapname = Dm.initial(map, (datum_map_template p) => p.name);
                 map_choices[mapname] = map;
             }
-            chosen_map = await tgui_input_list(user, "Select a map", "Choose CTF Map", Dm.bitor(Dm.list("Random"), sort_list(map_choices)) as DmList);
+            chosen_map = await tgui_input_list(user, I18n.T(Tx.select_a_map), I18n.T(Tx.choose_ctf_map), Dm.bitor(Dm.list("Random"), sort_list(map_choices)) as DmList);
             if (chosen_map == null)
                 return FALSE;
             else

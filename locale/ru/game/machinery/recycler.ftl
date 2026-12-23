@@ -19,3 +19,5 @@ on = включить
 fades-away = { CAPITALIZE(CASE($a1, "nom")) } исчезает!
 # machine draft
 safeties-disabled = предохранители отключены
+# machine draft
+arrrrrrrrrrrgh = АРРРРРРРРРРРГХ!!!

@@ -49,7 +49,7 @@ you-add-to-2 = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "ac
 # machine draft
 removing-cables = снятие кабелей...
 # machine draft
-circuit-board-removed = печатная плата извлечена
+circuit-board-removed = извлечено: плата{ $a1 }
 # BandaStation: code/modules/food_and_drinks/machinery/stove.dm
 cant-add-that = нельзя это добавить!
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
@@ -79,3 +79,5 @@ pry-out-components = Выломать компоненты
 complete-frame = Завершить сборку
 # machine draft
 insert-part = Вставить деталь
+# machine draft
+and-components = {" "}и компоненты

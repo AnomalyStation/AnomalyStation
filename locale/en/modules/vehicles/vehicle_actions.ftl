@@ -11,3 +11,4 @@ starts-dumping-the-people-inside-of-it = { $a1 } starts dumping the people insid
 you-prepare-to-thank-the-driver-only = You prepare to thank the driver, only to realize that they don't exist.
 on-cooldown = on cooldown!
 text = { $a1 } { $a2 }
+thank-you-for-the-fun-ride = Thank you for the fun ride, { $a1 }!

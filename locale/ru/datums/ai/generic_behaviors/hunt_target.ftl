@@ -8,3 +8,7 @@ enjoys-the-sweet-scent-eminating-from = Наслаждается сладким 
 playfully-headbutts-s-legs = игриво бодает ноги { CASE($a1, "gen") }!
 # machine draft
 has-been-latched-onto-by = { CAPITALIZE(CASE($a2, "nom")) } присосался к { CASE($a1, "dat") }!
+# machine draft
+plays-with = Тормошит
+# machine draft
+text = { CAPITALIZE($a1) } { CASE($a2, "acc") }!

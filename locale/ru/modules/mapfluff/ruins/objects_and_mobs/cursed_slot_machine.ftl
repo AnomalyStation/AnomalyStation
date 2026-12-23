@@ -11,7 +11,7 @@ youve-hit-the-jackpot-laughter-echoes-ar = Вы сорвали джекпот!!!
 # machine draft
 opens-the-bag-and-removes-a-die = { CAPITALIZE(CASE($a1, "nom")) } открывает мешочек и достаёт игральную кость.
 # machine draft
-but-all-you-see-is-a-bag = { $a1 } Но всё, что вы видите, - мешок, полный игральных костей. Растерявшись, вы берёте одну...
+but-all-you-see-is-a-bag = { CAPITALIZE($a1) } Но всё, что вы видите, - мешок, полный игральных костей. Растерявшись, вы берёте одну...
 # machine draft
 you-open-the-bag = Вы открываете сумку...!
 # machine draft

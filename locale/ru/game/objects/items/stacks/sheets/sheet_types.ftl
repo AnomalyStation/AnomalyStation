@@ -42,7 +42,10 @@ girder-created = балка создана
 # machine draft
 starts-to-fix-their = { CAPITALIZE(CASE($a1, "nom")) } начинает чинить свой { CASE($a2, "acc") }.
 # machine draft
-you-start-fixing = Вы начинаете чинить { CASE($a2, "acc") }.
+you-start-fixing = Вы начинаете чинить { CASE($a2, "acc") } { $a1 ->
+        [your] у себя
+       *[other] у { $a1 }
+    }.
 # machine draft
 you-stamp-the-cardboard-its-a-clown = Вы штампуете картон! Это коробка клоуна! Хонк!
 # machine draft
@@ -51,3 +54,7 @@ you-stamp-the-cardboard-in-a-sinister = Вы зловеще штампуете �
 craft-iron-rods = Создать железные прутья
 # machine draft
 craft-floor-tiles = Создать напольную плитку
+# machine draft
+s = { CASE($a1, "gen") }
+# machine draft
+your = свой

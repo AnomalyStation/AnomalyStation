@@ -11,3 +11,4 @@ jammed = jammed!
 turn = Turn { $a1 }
 maximize-transfer-rate = Maximize transfer rate
 able-pressure-limits = { $a1 }able pressure limits
+you-cannot-unwrench-turn-it-off-first = You cannot unwrench { $a1 }, turn it off first!

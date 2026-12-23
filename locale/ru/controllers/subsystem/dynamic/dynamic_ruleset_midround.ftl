@@ -23,7 +23,7 @@ pirates = Пираты!
 # machine draft
 pirate-spawn-here = Здесь появятся пираты!
 # machine draft
-has-become-a-blob-host = { $a1 } становится носителем блоба!
+has-become-a-blob-host = { CAPITALIZE($a1) } становится носителем блоба!
 # machine draft
 so-bulbous = Такой бугристый...
 # machine draft
@@ -33,7 +33,7 @@ clone-of = клон: { $a1 } ({ $a2 })
 # machine draft
 do-you-wish-to-be-considered-for-2 = Хотите ли вы, чтобы вас рассмотрели в группу: { $a1 }?
 # machine draft
-has-awoken = { $a1 } пробуждается: { $a2 }!
+has-awoken = { CAPITALIZE($a1) } пробуждается: { $a2 }!
 # machine draft
 come-look = Идите посмотрите!
 # machine draft

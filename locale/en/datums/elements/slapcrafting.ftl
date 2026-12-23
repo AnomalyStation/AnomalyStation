@@ -7,3 +7,4 @@ extra-ingredients = Extra Ingredients:
 required-tools = Required Tools:
 crafting-component = crafting component
 see-recipe-for = <a href='byond://?src={ $a1 };check_recipe={ $a2 }'>See Recipe For { $a3 }</a>
+unit-of = { $a1 }{ $a2 } unit{ $a3 } of { $a4 }{"\u000A"}

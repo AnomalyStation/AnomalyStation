@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_snake_snake;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class mob_living_basic_snake : mob_living_basic
         object dot = await base.befriend(new_friend);
         if (!Dm.truthy(dot))
             return dot;
-        visible_message(Dm.text("[] hisses happily as it seems to bond with [].", this, new_friend));
+        visible_message(I18n.T(Tx.hisses_happily_as_it_seems_to_bond, this, new_friend));
         return dot;
     }
 }

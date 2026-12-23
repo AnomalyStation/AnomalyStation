@@ -71,8 +71,8 @@ public partial class mob_living_basic_snail : mob_living_basic
         if (stat == DEAD)
             return;
         visible_message(
-            span_danger(Dm.text("[] shows a strong reaction after tasting some salt!", this)),
-            span_userdanger("You show a strong reaction after tasting some salt.")
+            span_danger(I18n.T(Tx.shows_a_strong_reaction_after_tasting_so, this)),
+            span_userdanger(I18n.T(Tx.you_show_a_strong_reaction_after_tasting))
         );
         Waiting.NoSleep(apply_damage(500)); //ouch
     }

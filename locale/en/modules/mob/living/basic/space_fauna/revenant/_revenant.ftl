@@ -31,3 +31,4 @@ gained-e = Gained { $a1 }E { $a2 }.
 lost-e = Lost { $a1 }E { $a2 }.
 do-you-want-to-be-reforming = Do you want to be { $a1 } (reforming)?
 a-blue-dust-appears-from-thin-air = A blue dust appears from thin air and settles down.
+reforming-revenant = reforming revenant

@@ -456,10 +456,10 @@ public partial class obj_effect_rune_convert : obj_effect_rune
         }
 
         convertee.visible_message(
-            span_warning(Dm.text("[] writhes in pain []!", convertee, (brutedamage != 0 || burndamage != 0)
-                ? Dm.text("even as [] wounds heal and close", convertee.p_their())
-                : Dm.text("as the markings below [] glow a bloody red", convertee.p_them()))),
-            span_cult_large("<i>AAAAAAAAAAAAAA-</i>"));
+            span_warning(I18n.T(Tx.writhes_in_pain, convertee, (brutedamage != 0 || burndamage != 0)
+                ? I18n.T(Tx.even_as_wounds_heal_and_close, convertee.p_their())
+                : I18n.T(Tx.as_the_markings_below_glow_a_bloody, convertee.p_them()))),
+            span_cult_large(I18n.T(Tx.aaaaaaaaaaaaaa)));
 
         // We're not guaranteed to be a human but we'll cast here since we use it in a few branches
         var human_convertee = convertee as mob_living_carbon_human;
@@ -475,7 +475,7 @@ public partial class obj_effect_rune_convert : obj_effect_rune
         if (Dm.truthy(check_holidays(APRIL_FOOLS)) && prob(10))
         {
             await convertee.Paralyze(10 * SECONDS);
-            await convertee.say("You son of a bitch! I'm in.", forced: "That son of a bitch! They're in. (April Fools)");
+            await convertee.say(I18n.T(Tx.you_son_of_a_bitch_im_in), forced: "That son of a bitch! They're in. (April Fools)");
         }
         else
         {
@@ -701,7 +701,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
             return;
         }
 
-        object input_rune_key = await tgui_input_list(user, "Rune to teleport to", "Teleportation Target", potential_runes); //we know what key they picked
+        object input_rune_key = await tgui_input_list(user, I18n.T(Tx.rune_to_teleport_to), I18n.T(Tx.teleportation_target), potential_runes); //we know what key they picked
         if (input_rune_key == null)
             return;
         if (potential_runes[input_rune_key] == null)
@@ -766,11 +766,11 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
             }
             if (movesuccess)
             {
-                visible_message(span_warning(I18n.T(Tx.there_is_a_sharp_crack_of_inrushing)), null, "<i>You hear a sharp crack.</i>");
-                to_chat(user, span_cult(Dm.text("You[].", moveuserlater ? "r vision blurs, and you suddenly appear somewhere else" : " send everything above the rune away")));
+                visible_message(span_warning(I18n.T(Tx.there_is_a_sharp_crack_of_inrushing)), null, I18n.T(Tx.you_hear_a_sharp_crack));
+                to_chat(user, span_cult(I18n.T(Tx.you, moveuserlater ? I18n.T(Tx.r_vision_blurs_and_you_suddenly_appear) : I18n.T(Tx.send_everything_above_the_rune_away))));
             }
             else
-                to_chat(user, span_cult(Dm.text("You[].", moveuserlater ? "r vision blurs briefly, but nothing happens" : " try send everything above the rune away, but the teleportation fails")));
+                to_chat(user, span_cult(I18n.T(Tx.you, moveuserlater ? I18n.T(Tx.r_vision_blurs_briefly_but_nothing_happe) : I18n.T(Tx.try_send_everything_above_the_rune_away))));
             if (Dm.truthy(is_mining_level(z)) && !Dm.truthy(is_mining_level(target.z))) //No effect if you stay on lavaland
                 await actual_selected_rune.handle_portal("lava");
             else
@@ -780,7 +780,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
                     await actual_selected_rune.handle_portal("space", T);
             }
             if (movesuccess)
-                target.visible_message(span_warning(I18n.T(Tx.there_is_a_boom_of_outrushing_air)), null, "<i>You hear a boom.</i>");
+                target.visible_message(span_warning(I18n.T(Tx.there_is_a_boom_of_outrushing_air)), null, I18n.T(Tx.you_hear_a_boom));
         }
         else
             await fail_invoke();
@@ -937,7 +937,7 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
 
         if (potential_revive_mobs.len > 1 && user.mind != null)
         {
-            mob_to_revive = await tgui_input_list(user, "Cultist to revive", "Revive Cultist", potential_revive_mobs) as mob_living;
+            mob_to_revive = await tgui_input_list(user, I18n.T(Tx.cultist_to_revive), I18n.T(Tx.revive_cultist), potential_revive_mobs) as mob_living;
             if (mob_to_revive == null)
                 return;
         }
@@ -967,10 +967,10 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
 
         if (mob_to_revive.client == null || Dm.truthy(mob_to_revive.client.is_afk()))
         {
-            var chosen_one = await SSpolling.poll_ghosts_for_target(Dm.text("Do you want to play as [], an []?", span_danger(Dm.str(mob_to_revive.real_name)), span_notice("inactive blood cultist")), check_jobban: ROLE_CULTIST, role: ROLE_CULTIST, poll_time: 5 * SECONDS, checked_target: mob_to_revive, alert_pic: mob_to_revive, role_name_text: "inactive cultist") as mob;
+            var chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as_an, span_danger(Dm.str(mob_to_revive.real_name)), span_notice(I18n.T(Tx.inactive_blood_cultist))), check_jobban: ROLE_CULTIST, role: ROLE_CULTIST, poll_time: 5 * SECONDS, checked_target: mob_to_revive, alert_pic: mob_to_revive, role_name_text: I18n.T(Tx.inactive_cultist)) as mob;
             if (chosen_one != null)
             {
-                to_chat(mob_to_revive.mind, "Your physical form has been taken over by another soul due to your inactivity! Ahelp if you wish to regain your form.");
+                to_chat(mob_to_revive.mind, I18n.T(Tx.your_physical_form_has_been_taken_over));
                 message_admins(Dm.text("[] has taken control of ([]) to replace an AFK player.", key_name_admin(chosen_one), key_name_admin(mob_to_revive)));
                 mob_to_revive.ghostize(FALSE);
                 mob_to_revive.PossessByPlayer(chosen_one.key);
@@ -1075,7 +1075,7 @@ public partial class obj_effect_rune_summon : obj_effect_rune
             await fail_invoke();
             return;
         }
-        var cultist_to_summon = await tgui_input_list(user, Dm.text("Who do you wish to call to []?", this), "Followers of the Geometer", cultists) as mob_living;
+        var cultist_to_summon = await tgui_input_list(user, I18n.T(Tx.who_do_you_wish_to_call_to, this), I18n.T(Tx.followers_of_the_geometer), cultists) as mob_living;
         string fail_logmsg = Dm.text("Summon Cultist rune activated by [] at [] failed - ", user, COORD(this));
         if (!Dm.truthy(await Adjacent(user)) || this == null || QDELETED(this) || Dm.truthy(user.incapacitated))
             return;
@@ -1233,7 +1233,7 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
         await base.invoke(invokers);
         var user = invokers[1] as mob_living;
         var T = get_turf(this);
-        object choice = await tgui_alert(user, "You tear open a connection to the spirit realm...", "Spirit Realm", Dm.list("Summon a Cult Ghost", "Ascend as a Dark Spirit"));
+        object choice = await tgui_alert(user, I18n.T(Tx.you_tear_open_a_connection_to_the), I18n.T(Tx.spirit_realm), Dm.list("Summon a Cult Ghost", "Ascend as a Dark Spirit"));
         if (Dm.eq(choice, "Summon a Cult Ghost"))
         {
             if (!Dm.truthy(is_station_level(T.z)))
@@ -1249,9 +1249,9 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
                 return;
             }
             notify_ghosts(
-                Dm.text("Manifest rune invoked in [].", get_area(this)),
+                I18n.T(Tx.manifest_rune_invoked_in, get_area(this)),
                 source: this,
-                header: "Manifest rune",
+                header: I18n.T(Tx.manifest_rune),
                 ghost_sound: Dm.resource("sound/effects/ghost2.ogg"));
             DmList ghosts_on_rune = Dm.list();
             foreach (mob_dead_observer O in Dm.each<mob_dead_observer>(T.contents))

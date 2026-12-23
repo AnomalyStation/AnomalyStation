@@ -1,4 +1,4 @@
 # machine draft
-displaying = { CAPITALIZE(CASE($a1, "nom")) } показывает { CASE($a2, "acc") }
+displaying = { CASE($a1, "nom") } с { CASE($a2, "ins") }
 # machine draft
 alt-click-to-remove-the-id = Alt-клик, чтобы извлечь ID.

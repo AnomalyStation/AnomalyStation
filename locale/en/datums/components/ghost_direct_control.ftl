@@ -1,2 +1,10 @@
 you-are-banned-from-playing-as-this = You are banned from playing as this role!
 you-could-take-control-of-this-mob = You could take control of this mob by clicking on it.
+ghost-roles-have-been-temporarily-disabl = Ghost roles have been temporarily disabled!
+ghost-candidate-selection-currently-in-p = Ghost candidate selection currently in progress!
+you-cannot-assume-control-of-this-until = You cannot assume control of this until after the round has started!
+become = Become { $a1 }?
+are-you-sure = Are you sure?
+offer-to-possess-creature-has-expired = Offer to possess creature has expired!
+this-body-has-passed-away-it-is = This body has passed away, it is of no use!
+has-already-become-sapient = { $a1 } has already become sapient!

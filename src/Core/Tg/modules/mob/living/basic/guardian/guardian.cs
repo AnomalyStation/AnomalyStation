@@ -156,14 +156,14 @@ public partial class mob_living_basic_guardian : mob_living_basic
             return FALSE;
         if (summoner == null)
         {
-            to_chat(this, span_boldholoparasite("For some reason, somehow, you have no summoner. Please report this bug immediately."));
+            to_chat(this, span_boldholoparasite(I18n.T(Tx.for_some_reason_somehow_you_have_no)));
             stack_trace("Guardian created with client but no summoner.", "code/modules/mob/living/basic/guardian/guardian.dm", 133);
         }
         else
         {
-            to_chat(this, span_holoparasite(Dm.text("You are a <b>[]</b>, bound to serve [].", theme.name, summoner.real_name)));
-            to_chat(this, span_holoparasite(Dm.text("You are capable of manifesting or recalling to your master with the buttons on your HUD. You will also find a button to communicate with [] privately there.", summoner.p_them())));
-            to_chat(this, span_holoparasite(Dm.text("While personally invincible, you will die if [] does, and any damage dealt to you will have a portion passed on to [] as you feed upon [] to sustain yourself.", summoner.real_name, summoner.p_them(), summoner.p_them())));
+            to_chat(this, span_holoparasite(I18n.T(Tx.you_are_a_bound_to_serve, theme.name, summoner.real_name)));
+            to_chat(this, span_holoparasite(I18n.T(Tx.you_are_capable_of_manifesting_or_recall, summoner.p_them())));
+            to_chat(this, span_holoparasite(I18n.T(Tx.while_personally_invincible_you_will_die, summoner.real_name, summoner.p_them(), summoner.p_them())));
         }
         to_chat(this, playstyle_string);
         if (guardian_colour != null)
@@ -181,7 +181,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
         await base.mind_initialize();
         if (summoner == null)
         {
-            to_chat(this, span_boldholoparasite("For some reason, somehow, you have no summoner. Please report this bug immediately."));
+            to_chat(this, span_boldholoparasite(I18n.T(Tx.for_some_reason_somehow_you_have_no)));
             return;
         }
         await mind.enslave_mind_to_creator(summoner); // Once our mind is created, we become enslaved to our summoner. cant be done in the first run of set_summoner, because by then we dont have a mind yet.
@@ -193,10 +193,10 @@ public partial class mob_living_basic_guardian : mob_living_basic
     {
         if (client == null)
             return null;
-        object chosen_guardian_colour = await tgui_color_picker(this, "What would you like your colour to be?", "Choose Your Colour", COLOR_WHITE);
+        object chosen_guardian_colour = await tgui_color_picker(this, I18n.T(Tx.what_would_you_like_your_colour_to), I18n.T(Tx.choose_your_colour), COLOR_WHITE);
         if (chosen_guardian_colour == null) //redo proc until we get a color
         {
-            to_chat(this, span_warning("Invalid colour, please try again."));
+            to_chat(this, span_warning(I18n.T(Tx.invalid_colour_please_try_again)));
             return await guardian_recolour();
         }
         await set_guardian_colour(chosen_guardian_colour);
@@ -221,13 +221,13 @@ public partial class mob_living_basic_guardian : mob_living_basic
         if (client == null)
             return null;
 
-        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, "What would you like your name to be?", "Choose Your Name", generate_random_name(), MAX_NAME_LEN)));
+        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.what_would_you_like_your_name_to), I18n.T(Tx.choose_your_name), generate_random_name(), MAX_NAME_LEN)));
         if (!Dm.truthy(new_name)) //redo proc until we get a good name
         {
-            to_chat(this, span_warning("Invalid name, please try again."));
+            to_chat(this, span_warning(I18n.T(Tx.invalid_name_please_try_again)));
             return await guardian_rename();
         }
-        to_chat(this, span_notice(Dm.text("Your new name [] anchors itself in your mind.", span_name(Dm.str(new_name)))));
+        to_chat(this, span_notice(I18n.T(Tx.your_new_name_anchors_itself_in_your, span_name(Dm.str(new_name)))));
         await fully_replace_character_name(null, new_name, log_new_name: TRUE);
         return null;
     }
@@ -262,7 +262,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     {
         if (!QDELETED(summoner))
         {
-            to_chat(summoner, span_bolddanger(Dm.text("Your [] died somehow!", name)));
+            to_chat(summoner, span_bolddanger(I18n.T(Tx.your_died_somehow, name)));
             await summoner.dust();
         }
         return await base.death(gibbed, __extra);
@@ -422,9 +422,9 @@ public partial class mob_living_basic_guardian : mob_living_basic
         await cut_summoner();
         if (former_owner.loc != null)
             await forceMove(former_owner.loc);
-        to_chat(this, span_danger("Your summoner has died!"));
-        visible_message(span_bolddanger(Dm.text("\\The [] dies along with its user!", this)));
-        former_owner.visible_message(span_bolddanger(Dm.text("[]'s body is completely consumed by the strain of sustaining []!", former_owner, this)));
+        to_chat(this, span_danger(I18n.T(Tx.your_summoner_has_died)));
+        visible_message(span_bolddanger(I18n.T(Tx.dies_along_with_its_user, this)));
+        former_owner.visible_message(span_bolddanger(I18n.T(Tx.s_body_is_completely_consumed_by_the, former_owner, this)));
         await former_owner.dust(drop_items: TRUE);
     }
 
@@ -434,11 +434,11 @@ public partial class mob_living_basic_guardian : mob_living_basic
     {
         if (QDELETED(this) || QDELETED(summoner) || Dm.num(amount) <= 2)
             return;
-        to_chat(summoner, span_bolddanger(Dm.text("[] is under attack! You take damage!", name)));
-        summoner.visible_message(span_bolddanger(Dm.text("Blood sprays from [] as [] takes damage!", summoner, this)));
+        to_chat(summoner, span_bolddanger(I18n.T(Tx.is_under_attack_you_take_damage, name)));
+        summoner.visible_message(span_bolddanger(I18n.T(Tx.blood_sprays_from_as_takes_damage, summoner, this)));
         if (summoner.stat >= HARD_CRIT)
         {
-            to_chat(summoner, span_bolddanger(Dm.text("Your head pounds, you can't take the strain of sustaining [] in this condition!", this)));
+            to_chat(summoner, span_bolddanger(I18n.T(Tx.your_head_pounds_you_cant_take_the, this)));
             await summoner.adjust_organ_loss(ORGAN_SLOT_BRAIN, Dm.num(amount) * 0.5f);
         }
     }
@@ -449,7 +449,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     public virtual void on_summoner_deletion(mob_living source = null)
     {
         Waiting.NoSleep(cut_summoner());
-        to_chat(this, span_danger("Your summoner is gone, you feel yourself fading!"));
+        to_chat(this, span_danger(I18n.T(Tx.your_summoner_is_gone_you_feel_yourself)));
         ghostize(FALSE);
         qdel(this);
     }
@@ -460,7 +460,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     public virtual void on_summoner_wabbajacked(mob_living source = null, mob_living new_mob = null)
     {
         Waiting.NoSleep(set_summoner(new_mob));
-        to_chat(this, span_holoparasite("Your summoner has changed form!"));
+        to_chat(this, span_holoparasite(I18n.T(Tx.your_summoner_has_changed_form)));
     }
 
     /// Signal proc for [COMSIG_LIVING_SHAPESHIFTED], when our summoner is shapeshifted we should change to the new mob
@@ -469,7 +469,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     public virtual void on_summoner_shapeshifted(mob_living source = null, mob_living new_shape = null)
     {
         Waiting.NoSleep(set_summoner(new_shape));
-        to_chat(this, span_holoparasite(Dm.text("Your summoner has shapeshifted into that of a []!", new_shape)));
+        to_chat(this, span_holoparasite(I18n.T(Tx.your_summoner_has_shapeshifted_into_that, new_shape)));
     }
 
     /// Signal proc for [COMSIG_LIVING_UNSHAPESHIFTED], when our summoner unshapeshifts go back to that mob
@@ -478,7 +478,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     public virtual void on_summoner_unshapeshifted(mob_living source = null, mob_living old_summoner = null)
     {
         Waiting.NoSleep(set_summoner(old_summoner));
-        to_chat(this, span_holoparasite("Your summoner has shapeshifted back into their normal form!"));
+        to_chat(this, span_holoparasite(I18n.T(Tx.your_summoner_has_shapeshifted_back_into)));
     }
 
     /// Signal proc for [COMSIG_ATOM_STOPPING_TIME] - when our summoner timestops, we should share their immunity.
@@ -509,7 +509,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     // tg: code/modules/mob/living/basic/guardian/guardian.dm:374
     public override async DmTask<object> wabbajack(object what_to_randomize = null, float? change_flags = null)
     {
-        visible_message(span_warning(Dm.text("[] resists the polymorph!", this))); // Ha, no
+        visible_message(span_warning(I18n.T(Tx.resists_the_polymorph, this))); // Ha, no
         await DmTask.CompletedTask;
         return null;
     }

@@ -182,7 +182,7 @@ public partial class obj_effect_anomaly : obj_effect
         anchor ??= FALSE;
         has_core ??= TRUE;
         immortal = TRUE;
-        name = (Dm.truthy(has_core) ? "stable " : "hollow ") + name;
+        name = Dm.truthy(has_core) ? I18n.Kept(Tx.stable, name) : I18n.Kept(Tx.hollow, name);
         if (!Dm.truthy(has_core))
         {
             QDEL_NULL(ref anomaly_core_value);

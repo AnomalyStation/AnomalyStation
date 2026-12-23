@@ -84,10 +84,10 @@ public partial class datum_element_cuffsnapping : datum_element
         string examine_string;
         if (snap_time_weak == null)
             return;
-        examine_string = Dm.text("It looks like it could be used to cut zipties or cable restraints off someone in [] seconds", snap_time_weak);
+        examine_string = I18n.T(Tx.it_looks_like_it_could_be_used, snap_time_weak);
 
         if (snap_time_strong != null)
-            examine_string += Dm.text(", and handcuffs in [] seconds.", snap_time_strong);
+            examine_string = I18n.T(Tx.and_handcuffs_in_seconds, examine_string, snap_time_strong);
         else
             examine_string += ".";
 

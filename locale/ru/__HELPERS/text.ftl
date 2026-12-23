@@ -16,3 +16,105 @@ this-item-can-fit-into-pockets-boxes = Этот предмет помещает�
 this-item-can-fit-into-backpacks = Этот предмет помещается в рюкзаки.
 # machine draft
 this-item-is-too-large-to-fit = Этот предмет слишком велик для любого обычного хранилища.
+# machine draft
+first = первый
+    .gen = первого
+    .dat = первому
+    .acc = первый
+    .ins = первым
+    .pre = первом
+    .gender = male
+# machine draft
+second = второй
+    .gen = второго
+    .dat = второму
+    .acc = второй
+    .ins = вторым
+    .pre = втором
+    .gender = male
+# machine draft
+third = третий
+    .gen = третьего
+    .dat = третьему
+    .acc = третий
+    .ins = третьим
+    .pre = третьем
+    .gender = male
+# machine draft
+fourth = четвёртый
+    .gen = четвёртого
+    .dat = четвёртому
+    .acc = четвёртый
+    .ins = четвёртым
+    .pre = четвёртом
+    .gender = male
+# machine draft
+fifth = пятый
+    .gen = пятого
+    .dat = пятому
+    .acc = пятый
+    .ins = пятым
+    .pre = пятом
+    .gender = male
+# machine draft
+sixth = шестой
+    .gen = шестого
+    .dat = шестому
+    .acc = шестой
+    .ins = шестым
+    .pre = шестом
+    .gender = male
+# machine draft
+seventh = седьмой
+    .gen = седьмого
+    .dat = седьмому
+    .acc = седьмой
+    .ins = седьмым
+    .pre = седьмом
+    .gender = male
+# machine draft
+eighth = восьмой
+    .gen = восьмого
+    .dat = восьмому
+    .acc = восьмой
+    .ins = восьмым
+    .pre = восьмом
+    .gender = male
+# machine draft
+ninth = девятый
+    .gen = девятого
+    .dat = девятому
+    .acc = девятый
+    .ins = девятым
+    .pre = девятом
+    .gender = male
+# machine draft
+tenth = десятый
+    .gen = десятого
+    .dat = десятому
+    .acc = десятый
+    .ins = десятым
+    .pre = десятом
+    .gender = male
+# machine draft
+eleventh = одиннадцатый
+    .gen = одиннадцатого
+    .dat = одиннадцатому
+    .acc = одиннадцатый
+    .ins = одиннадцатым
+    .pre = одиннадцатом
+    .gender = male
+# machine draft
+twelfth = двенадцатый
+    .gen = двенадцатого
+    .dat = двенадцатому
+    .acc = двенадцатый
+    .ins = двенадцатым
+    .pre = двенадцатом
+    .gender = male
+# machine draft
+text = { $a1 }-й
+# machine draft
+you-cannot-set-a-name-that-contains = Вы не можете задать имя, содержащее слово, запрещённое в IC-чате!
+# machine draft
+invalid-name = Недопустимое имя.

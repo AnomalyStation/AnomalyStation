@@ -11,3 +11,5 @@ replace-beaker = Replace beaker
 insert-beaker = Insert beaker
 open-panel = Open panel
 deconstruct = Deconstruct
+no-beaker-found = No beaker found!
+unable-to-find-in-beaker-to-draw = Unable to find { $a1 } in beaker to draw from! Please insert a beaker containing { $a2 }.

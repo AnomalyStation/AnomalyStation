@@ -73,7 +73,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     // tg: code/modules/power/apc/apc_malf.dm:41
     public virtual async DmTask malfshunt(mob_living_silicon_ai malf = null)
     {
-        object confirm = await tgui_alert(malf, "Are you sure that you want to shunt? This will take you out of your core!", Dm.text("Shunt to []?", name), Dm.list("Yes", "No"));
+        object confirm = await tgui_alert(malf, I18n.T(Tx.are_you_sure_that_you_want_to), I18n.T(Tx.shunt_to, name), Dm.list("Yes", "No"));
         if (!Dm.eq(confirm, "Yes"))
             return;
         malf.ShutOffDoomsdayDevice();
@@ -170,7 +170,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         user.visible_message(span_notice(I18n.T(Tx.slots_into, user, card, this)), span_notice(I18n.T(Tx.transfer_process_initiated_sending_reque)));
         playsound(this, "sound/machines/click.ogg", 50, TRUE);
         Dm.output_to(occupier, sound("sound/announcer/notice/notice2.ogg")); //To alert the AI that someone's trying to card them if they're tabbed out
-        if (Dm.eq(await tgui_alert(occupier, Dm.text("[] is attempting to transfer you to \\a []. Do you consent to this?", user, card.name), "APC Transfer", Dm.list("Yes - Transfer Me", "No - Keep Me Here")), "No - Keep Me Here"))
+        if (Dm.eq(await tgui_alert(occupier, I18n.T(Tx.is_attempting_to_transfer_you_to_do, user, card.name), I18n.T(Tx.apc_transfer), Dm.list("Yes - Transfer Me", "No - Keep Me Here")), "No - Keep Me Here"))
         {
             to_chat(user, span_danger(I18n.T(Tx.ai_denied_transfer_request_process_termi)));
             playsound(this, "sound/machines/buzz/buzz-sigh.ogg", 50, TRUE);

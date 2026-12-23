@@ -134,13 +134,13 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
     {
         object sw__1 = type;
         if (Dm.eq(sw__1, MSG_TYPE_NOTICE))
-            visible_message(span_notice(Dm.text("[] []", this, message)));
+            visible_message(span_notice(I18n.T(Tx.text, this, message)));
         else if (Dm.eq(sw__1, MSG_TYPE_WARNING))
-            visible_message(span_warning(Dm.text("[] []", this, message)));
+            visible_message(span_warning(I18n.T(Tx.text, this, message)));
         else if (Dm.eq(sw__1, MSG_TYPE_DANGER))
-            visible_message(span_danger(Dm.text("[] []", this, message)));
+            visible_message(span_danger(I18n.T(Tx.text, this, message)));
         else
-            visible_message(span_notice(Dm.text("[] []", this, message)));
+            visible_message(span_notice(I18n.T(Tx.text, this, message)));
     }
 
     // tg: code/modules/research/experimentor/experimentor.dm:120

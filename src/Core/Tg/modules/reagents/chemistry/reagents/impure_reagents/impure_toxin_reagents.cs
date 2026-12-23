@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_impure_reagents_impure_toxin_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,11 +83,11 @@ public partial class datum_reagent_impurity_rosenol : datum_reagent_impurity
             return dot;
         if (SPT_PROB(4.0f, seconds_per_tick))
         {
-            owner.manual_emote(Dm.text("clicks with [] tongue.", owner.p_their()));
-            await owner.say("Noice.", forced: typeof(datum_reagent_impurity_rosenol));
+            owner.manual_emote(I18n.T(Tx.clicks_with_tongue, owner.p_their()));
+            await owner.say(I18n.T(Tx.noice), forced: typeof(datum_reagent_impurity_rosenol));
         }
         if (SPT_PROB(2.0f, seconds_per_tick))
-            await owner.say(pick("Ah! That was a mistake!", "Horrible.", "Watch out everybody, the potato is really hot.", "When I was six I ate a bag of plums.", "And if there is one thing I can't stand it's tomatoes.", "And if there is one thing I love it's tomatoes.", "We had a captain who was so strict, you weren't allowed to breathe in their station.", "The unrobust ones just used to keel over and die, you'd hear them going down behind you."), forced: typeof(datum_reagent_impurity_rosenol));
+            await owner.say(pick(I18n.T(Tx.ah_that_was_a_mistake), I18n.T(Tx.horrible), I18n.T(Tx.watch_out_everybody_the_potato_is_really), I18n.T(Tx.when_i_was_six_i_ate_a), I18n.T(Tx.and_if_there_is_one_thing_i), I18n.T(Tx.and_if_there_is_one_thing_i_2), I18n.T(Tx.we_had_a_captain_who_was_so), I18n.T(Tx.the_unrobust_ones_just_used_to_keel)), forced: typeof(datum_reagent_impurity_rosenol));
         return dot;
     }
 }

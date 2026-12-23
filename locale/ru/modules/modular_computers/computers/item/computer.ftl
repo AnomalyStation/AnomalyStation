@@ -65,11 +65,11 @@ displays-a-notification = { CAPITALIZE(CASE($a1, "nom")) } показывает 
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 s-screen-shows-i-o-error-unable = Монитор { CASE($a1, "gen") } показывает предупреждение "ОШИБКА ВВОДА/ВЫВОДА - Невозможно запустить программу".
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
-displays-a-maximal-cpu-load-reached-unab = { $a1 } показывает ошибку "Максимальная нагрузка на ЦП. Не удаётся запустить другую программу.".
+displays-a-maximal-cpu-load-reached-unab = { CAPITALIZE($a1) } показывает ошибку "Максимальная нагрузка на ЦП. Не удаётся запустить другую программу.".
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
-s-screen-shows-unable-to-connect-to = { $a1 } показывает предупреждение "Не удаётся подключиться к NTNet. Пожалуйста, повторите попытку. Если проблема не устраняется, обратитесь к своему системному администратору.".
+s-screen-shows-unable-to-connect-to = { CAPITALIZE($a1) } показывает предупреждение "Не удаётся подключиться к NTNet. Пожалуйста, повторите попытку. Если проблема не устраняется, обратитесь к своему системному администратору.".
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
-shuts-down = { $a1 } выключается.
+shuts-down = { CAPITALIZE($a1) } выключается.
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 disrupted = сбой!
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
@@ -79,7 +79,7 @@ no-cell = нет батареи!
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 disassembled = разобрано
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
-does-not-require-repairs = { $a1 } не требует починки.
+does-not-require-repairs = { CAPITALIZE($a1) } не требует починки.
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 you-begin-repairing-damage-to = Вы начинаете чинить повреждения { CASE($a1, "acc") }...
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
@@ -109,7 +109,7 @@ empty-bin = корзина пуста!
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 added-in-new-sheets-you-now-have = Добавлено { $a1 } новых листов. У вас теперь { $a2 } / { $a3 } сохранённой бумага для печати.
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
-breaks-apart = { $a1 } распадается на части!
+breaks-apart = { CAPITALIZE($a1) } распадается на части!
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 removed-pai = пИИ извлечён
 # machine draft

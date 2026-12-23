@@ -50,3 +50,5 @@ you-cant-see-eyes = {"\u0009"}You can't see { $a1 } eyes.
 a-pair-of = {"\u0009"}A pair of { $a1 }{ $a2 }.
 empty-eye-sockets = {"\u0009"}Empty eye sockets.
 text = <i>{ $a1 }</i>
+bork-bork-bork = Bork Bork Bork!
+booork = BOOORK!

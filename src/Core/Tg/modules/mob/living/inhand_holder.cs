@@ -92,7 +92,7 @@ public partial class obj_item_mob_holder : obj_item
             return null;
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_notice(Dm.text("You set [] down gently on the ground.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_down_gently_on_the_ground, this)));
             await release();
             return null;
         }
@@ -126,7 +126,7 @@ public partial class obj_item_mob_holder : obj_item
         {
             mob_living captor = loc as mob_living;
             if (Dm.truthy(display_messages))
-                to_chat(captor, span_warning(Dm.text("[] wriggles free!", released_mob)));
+                to_chat(captor, span_warning(I18n.T(Tx.wriggles_free, released_mob)));
             await captor.dropItemToGround(this);
         }
         else
@@ -134,7 +134,7 @@ public partial class obj_item_mob_holder : obj_item
         await released_mob.reset_perspective();
         await released_mob.setDir(SOUTH);
         if (Dm.truthy(display_messages))
-            released_mob.visible_message(span_warning(Dm.text("[] uncurls!", released_mob)));
+            released_mob.visible_message(span_warning(I18n.T(Tx.uncurls, released_mob)));
         if (!QDELETED(this))
             qdel(this);
         return TRUE;
@@ -166,8 +166,8 @@ public partial class obj_item_mob_holder : obj_item
     {
         if (held_mob != null && Dm.truthy(held_mob.will_escape_storage()))
         {
-            to_chat(finder, span_warning(Dm.text("\\A [] pops out! ", held_mob.name)));
-            finder.visible_message(span_warning(Dm.text("\\A [] pops out of the container [] is opening!", held_mob.name, finder)), ignored_mobs: finder);
+            to_chat(finder, span_warning(I18n.T(Tx.pops_out, held_mob.name)));
+            finder.visible_message(span_warning(I18n.T(Tx.pops_out_of_the_container_is_opening, held_mob.name, finder)), ignored_mobs: finder);
             await release(display_messages: FALSE);
         }
         return null;

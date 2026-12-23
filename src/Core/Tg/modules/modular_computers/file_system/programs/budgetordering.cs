@@ -244,7 +244,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 if (Dm.truthy(Dm.bitand(pack.order_flags, ORDER_EMAG_ONLY | ORDER_POD_ONLY | ORDER_CONTRABAND)) || (Dm.truthy(Dm.bitand(pack.order_flags, ORDER_SPECIAL)) && !Dm.truthy(Dm.bitand(pack.order_flags, ORDER_SPECIAL_ENABLED))))
                     return null;
 
-                object name = "*None Provided*";
+                object name = I18n.T(Tx.none_provided);
                 object rank = "*None Provided*";
                 object ckey = user.ckey;
                 mob_living_carbon_human hwoman = null;

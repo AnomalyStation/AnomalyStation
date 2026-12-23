@@ -6,3 +6,5 @@ you-are-a-bread-dog = Вы хлебная собака!
 your-name-is-now = Теперь вас зовут <b>{ $a1 }</b>!
 # machine draft
 you-are-would-you-like-to-change = Вы — { $a1 }. Хотите сменить имя на другое?
+# machine draft
+name-change = Смена имени

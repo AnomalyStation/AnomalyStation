@@ -1,0 +1,12 @@
+attempts-to-wrestle-off = { $a1 } attempts to wrestle \the { $a2 } off { $a3 } !
+to-wrestle-off = { $a1 } to wrestle \the { $a2 } off { $a3 }!
+you-attempt = You attempt
+attempts = { $a1 } attempts
+manages-to-wrestle-off = { $a1 } manages to wrestle \the { $a2 } off!
+you-manage-to-wrestle-off = You manage to wrestle \the { $a1 } off!
+passes-right-through = { $a1 } passes right through { $a2 }!
+you-feed-the-slime-the-plasma-it = You feed the slime the plasma. It chirps happily.
+the-slime-is-not-currently-being-mutated = The slime is not currently being mutated.
+you-feed-the-slime-as-many-of = You feed the slime as many of the extracts from the bag as you can, and it mutates!
+there-are-no-extracts-in-the-bag = There are no extracts in the bag that this slime will accept!
+you-feed-the-slime-some-extracts-from = You feed the slime some extracts from the bag.

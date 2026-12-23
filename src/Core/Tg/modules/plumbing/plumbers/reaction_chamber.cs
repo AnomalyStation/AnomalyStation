@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_reaction_chamber;
 
 namespace Anomaly.Core.Tg;
 
@@ -142,7 +143,7 @@ public partial class obj_machinery_plumbing_reaction_chamber : obj_machinery_plu
         {
             case "add":
             {
-                object selected_reagent = await tgui_input_list(ui.user, "Select reagent", "Reagent", GLOB.name2reagent);
+                object selected_reagent = await tgui_input_list(ui.user, I18n.T(Tx.select_reagent), I18n.T(Tx.reagent), GLOB.name2reagent);
                 if (!Dm.truthy(selected_reagent))
                     return FALSE;
                 if (QDELETED(ui) || ui.status != UI_INTERACTIVE)

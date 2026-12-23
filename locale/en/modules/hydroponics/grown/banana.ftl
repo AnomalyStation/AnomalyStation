@@ -5,3 +5,4 @@ is-deliberately-slipping-on-it-looks-lik = { $a1 } is deliberately slipping on {
 theres-a-banana-label-on-one-of = There's a banana label on one of the 'nanas you can't quite make out the details of.
 the-banana-label-on-this-bunch-indicates = The banana label on this bunch indicates that monkeys can use this as a sonic grenade with a 3 second timer!
 you-dont-really-know-what-to-do = You don't really know what to do with this.
+bang = BANG!

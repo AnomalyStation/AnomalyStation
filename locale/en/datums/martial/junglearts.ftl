@@ -10,3 +10,4 @@ s-violently = { $a1 } { $a2 }s { $a3 } violently!
 youre-viciously-ed-by = You're viciously { $a1 }ed by { $a2 }!
 you-hear-a-violent-gnawing-sound = You hear a violent gnawing sound!
 you-with-vicious-force = You { $a1 } { $a2 } with vicious force!
+s = { $a1 }'s { $a2 }

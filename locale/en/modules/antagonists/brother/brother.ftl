@@ -12,3 +12,5 @@ is-no-longer-your-brother = { $a1 } is no longer your brother!
 text = { $a1 }
 has-been-converted-to-aid-you-as = { $a1 } has been converted to aid you as your brother!
 you-cannot-recruit-any-more-brothers = You cannot recruit any more brothers.
+how-many-more-people-should-be-able = How many more people should be able to be recruited?
+adjust-conversions-remaining = Adjust Conversions Remaining

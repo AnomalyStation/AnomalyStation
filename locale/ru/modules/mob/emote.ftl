@@ -7,11 +7,11 @@ available-emotes-you-can-use-them-with = Доступные эмоции, их �
 # BandaStation: code/modules/mob/emote.dm
 note-emotes-highlighted-in-blue-play-a = Примечание - помеченные синим эмоциии имеют звук {"\u000A"}{"\u000A"}
 # BandaStation: code/modules/mob/emote.dm
-attempts-to-do-a-flip-and-falls = { $a1 } пытается сделать сальто и падает. Вот болван!
+attempts-to-do-a-flip-and-falls = { CAPITALIZE($a1) } пытается сделать сальто и падает. Вот болван!
 # BandaStation: code/modules/mob/emote.dm
 you-attempt-to-do-a-flip-while = Вы пытаетесь сделать сальто, не восстановив баланс после предыдущего, и падаете!
 # BandaStation: code/modules/mob/emote.dm
-stumbles-a-bit-after-their-flip = { $a1 } немного покачивается после сальто.
+stumbles-a-bit-after-their-flip = { CAPITALIZE($a1) } немного покачивается после сальто.
 # BandaStation: code/modules/mob/emote.dm
 you-stumble-a-bit-from-still-being = Вы немного пошатываетесь, всё ещё не восстановив равновесие после прошлого сальто.
 # machine draft

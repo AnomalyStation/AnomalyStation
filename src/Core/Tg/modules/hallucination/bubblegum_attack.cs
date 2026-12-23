@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_bubblegum_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -129,8 +130,8 @@ public partial class datum_hallucination_oh_yeah : datum_hallucination
             await hallucinator.Move(get_step_away(hallucinator, fake_bubbles)); // step_away(hallucinator, fake_bubbles): BYOND's step away, as a move onto the tile away from it
             shake_camera(hallucinator, 4, 3);
             hallucinator.visible_message(
-                span_warning(Dm.text("[] jumps backwards, falling on the ground!", hallucinator)),
-                span_userdanger(Dm.text("[] slams into you!", fake_bubbles)));
+                span_warning(I18n.T(Tx.jumps_backwards_falling_on_the_ground, hallucinator)),
+                span_userdanger(I18n.T(Tx.slams_into_you, fake_bubbles)));
             QDEL_IN_HALLUCINATION(this, 3 * SECONDS, "code/modules/hallucination/bubblegum_attack.dm", 99);
         }
 

@@ -35,7 +35,7 @@ public partial class datum_martial_art_mushpunch : datum_martial_art
 
         float final_damage = rand(15, 30);
         string atk_verb = Dm.str(pick("punch", "smash", "crack"));
-        if (Dm.truthy(await defender.check_block(attacker, final_damage, Dm.text("[]'s []", attacker, atk_verb), UNARMED_ATTACK)))
+        if (Dm.truthy(await defender.check_block(attacker, final_damage, I18n.T(Tx.s, attacker, atk_verb), UNARMED_ATTACK)))
             return;
 
         await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);

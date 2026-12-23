@@ -48,7 +48,7 @@ public partial class datum_grand_finale : datum
         var goal = Dm.@new<datum_objective_assassinate>();
         goal.owner = crewmate;
         goal.target = wizard;
-        goal.explanation_text = I18n.T(Tx.kill_the_one_who_did_this, wizard.current.name);
+        goal.explanation_text = I18n.Kept(Tx.kill_the_one_who_did_this, wizard.current.name);
         vendetta.objectives.Add(goal);
         to_chat(crewmate.current, span_warning(I18n.T(Tx.no_this_isnt_right)));
         await crewmate.announce_objectives();

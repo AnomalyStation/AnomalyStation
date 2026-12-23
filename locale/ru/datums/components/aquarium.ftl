@@ -27,7 +27,7 @@ to-close-the-control-and-feed-panel = { CAPITALIZE(CASE($a1, "nom")) }, чтоб
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 alt-click = Альт-Клик
 # machine draft
-to-open-the-control-and-feed-panel = { $a1 }, чтобы открыть панель управления и подачи.
+to-open-the-control-and-feed-panel = { CAPITALIZE($a1) }, чтобы открыть панель управления и подачи.
 # machine draft
 you-can-use-a-plunger-to-empty = Вы можете опустошить хранилище корма вантузом.
 # machine draft

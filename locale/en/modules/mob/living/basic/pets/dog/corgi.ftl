@@ -1,3 +1,27 @@
 there-appears-to-be-pinned-to = There appears to be { $a1 } \a { $a2 } pinned to { $a3 }.
 at-a-ripe-old-age-of-ians = At a ripe old age of { $a1 }, Ian's not as spry as he used to be, but he'll always be the HoP's beloved corgi.
 already-wearing-a-hat = already wearing a hat!
+you-cant-shave-this-corgi-already-been = You can't shave this corgi, { $a1 } { $a2 } already been shaved!
+you-cant-shave-this-corgi-nt-have = You can't shave this corgi, { $a1 } { $a2 }n't have a fur coat!
+starts-to-shave-using = { $a1 } starts to shave { $a2 } using \the { $a3 }.
+you-start-to-shave-using = You start to shave { $a1 } using \the { $a2 }...
+you-hear-electric-buzzing = You hear electric buzzing.
+shaves-s-hair-using = { $a1 } shaves { $a2 }'s hair using \the { $a3 }.
+pets = { $a1 } pets { $a2 }.
+you-rest-your-hand-on-s-head = You rest your hand on { $a1 }'s head for a moment.
+is-stuck-to-your-hand-you-cannot = \The { $a1 } is stuck to your hand, you cannot put it on { $a2 }'s head!
+you-set-on-s-head-but-it = You set { $a1 } on { $a2 }'s head, but it falls off!
+there-is-merely-a-dull-lifeless-look = There is merely a dull, lifeless look in { $a1 }'s eyes as you put \the { $a2 } on { $a3 }.
+puts-on-s-head-looks-at-and = { $a1 } puts { $a2 } on { $a3 }'s head. { $a4 } looks at { $a5 } and barks once.
+you-put-on-s-head-gives-you = You put { $a1 } on { $a2 }'s head. { $a3 } gives you a peculiar look, then wags { $a4 } tail once and barks.
+you-hear-a-friendly-sounding-bark = You hear a friendly-sounding bark.
+barks = barks!
+woofs = woofs!
+yaps = yaps.
+pants = pants.
+puts-on-own-head-somehow = { $a1 } puts { $a2 } on { $a3 } own head, somehow.
+vigorously-shakes-head-dropping-to-the-g = { $a1 } vigorously shakes { $a2 } head, dropping { $a3 } to the ground.
+dark-magic-resonating-from-devours = Dark magic resonating from { $a1 } devours { $a2 }!
+delicious-souls = <span class='cult big bold'>DELICIOUS SOULS</span>
+arises-again-revived-by-the-dark-magicks = { $a1 } arises again, revived by the dark magicks!
+rise = RISE

@@ -97,7 +97,7 @@ public partial class obj_item_soulscythe : obj_item
             checked_target: this,
             ignore_category: POLL_IGNORE_POSSESSED_BLADE,
             alert_pic: this,
-            role_name_text: "soulscythe soul",
+            role_name_text: I18n.T(Tx.soulscythe_soul),
             chat_text_border_icon: this) as mob;
         on_poll_concluded(user as mob_living, chosen_one as mob_dead_observer);
         return null;

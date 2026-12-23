@@ -3,3 +3,7 @@ the-machine-now-has-monkey-worth-of = The machine now has { $a1 } monkey{ $a2 } 
 the-machines-display-flashes-that-it-has = The machine's display flashes that it has { $a1 } monkeys worth of material left.
 the-machine-needs-at-least-1-monkey = The machine needs at least 1 monkey worth of material to produce a monkey cube. It currently has { $a1 }.
 saved-to-multitool-buffer = saved to multitool buffer
+the-monkey-is-struggling-far-too-much = The monkey is struggling far too much to put it in the recycler.
+the-monkey-is-attached-to-something = The monkey is attached to something.
+you-stuff-the-monkey-into-the-machine = You stuff the monkey into the machine.
+the-machine-hisses-loudly-as-it-condense = The machine hisses loudly as it condenses the ground monkey meat. After a moment, it dispenses a brand new monkey cube.

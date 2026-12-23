@@ -21,11 +21,11 @@ slides-out-of-a-fold-in-spacetime = выскальзывает из складк
 # BandaStation: code/datums/brain_damage/special.dm
 you-try-to-align-with-the-bluespace = Вы пытаетесь приспособиться к потоку блюспейса...
 # machine draft
-text = { $a1 } { $a2 }.
+text = { CAPITALIZE($a1) } { $a2 }.
 # BandaStation: code/datums/brain_damage/special.dm
 and-find-your-way-to-the-other = ...и найти дорогу на другую сторону.
 # machine draft
-ending-up-exactly-where-they-left = { $a1 } { $a2 }, оказываясь ровно там, откуда { GENDER($a1) ->
+ending-up-exactly-where-they-left = { CAPITALIZE($a1) } { $a2 }, оказываясь ровно там, откуда { GENDER($a1) ->
          [female] исчезла
          [neuter] исчезло
          [plural] исчезли
@@ -139,3 +139,11 @@ end-it = Покончи с этим!
 cease = Прекрати!
 # BandaStation: code/datums/brain_damage/special.dm
 ah = Ах!
+# machine draft
+heal = исцеляете
+# machine draft
+unstun = снятие оглушения
+# machine draft
+aggressive = агрессивная
+# machine draft
+neutral = нейтральная

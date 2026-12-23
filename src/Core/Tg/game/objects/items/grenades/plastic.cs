@@ -133,7 +133,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
     // tg: code/game/objects/items/grenades/plastic.dm:99
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object newtime = await tgui_input_number(user, "Please set the timer", "C4 Timer", minimum_timer, maximum_timer, minimum_timer);
+        object newtime = await tgui_input_number(user, I18n.T(Tx.please_set_the_timer), I18n.T(Tx.c4_timer), minimum_timer, maximum_timer, minimum_timer);
         if (!Dm.truthy(newtime) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await ((mob)World.Current.usr).can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         det_time = Dm.num(newtime);
@@ -224,7 +224,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         if (!Dm.truthy(player))
             throw Dm.CRASH(Dm.text("[] proc shout_syndicate_crap called without a mob to shout crap from!", this), "code/game/objects/items/grenades/plastic.dm", 159);
 
-        object final_message = "FOR NO RAISIN!!";
+        object final_message = I18n.T(Tx.for_no_raisin);
         if (Dm.truthy(player.mind))
         {
             // Give our list of antag datums a shuffle and pick the first one with a suicide_cry to use as our shout.

@@ -133,6 +133,34 @@ public class ClientLocTests
         });
     }
 
+    /// <summary>What windows make of the names in their data: a job alone or after a name, amounts, lists. Names nobody knows stay.</summary>
+    [Fact]
+    public void NamesInWindowData_AreShownInTheLanguageAndFoundByIt()
+        => WithLanguage(folder =>
+        {
+            Write(folder, Anomaly.Core.Tg.Texts.misc_jobs.assistant, "Ассистент зк");
+            Write(folder, Anomaly.Core.Tg.Texts.types_obj_item.obj_item_crowbar, "зк лом");
+            Write(folder, Anomaly.Core.Tg.Texts.types_obj_item.obj_item_wrench, "зк ключ");
+        }, () =>
+        {
+            string crowbar = Anomaly.Core.Tg.Texts.types_obj_item.obj_item_crowbar.Shown, wrench = Anomaly.Core.Tg.Texts.types_obj_item.obj_item_wrench.Shown;
+            Assert.Equal("Ассистент зк", Loc.T("Assistant"));
+            Assert.Equal("Zq Bell (Ассистент зк)", Loc.T("Zq Bell (Assistant)"));
+            Assert.Equal("Zq Bell | Ассистент зк", Loc.T("Zq Bell | Assistant"));
+            Assert.Equal("<i>Assistant</i>", Loc.Html("<i>Assistant</i>")); // in a chat line it may be what someone said
+
+            Assert.Equal("3x зк лом", Loc.T("3x " + crowbar));
+            Assert.Equal("зк лом 2.5u", Loc.T(crowbar + " 2.5u"));
+            Assert.Equal("зк лом (12)", Loc.T(crowbar + " (12)"));
+            Assert.Equal("зк лом 2x, зк ключ", Loc.T($"{crowbar} 2x, {wrench}"));
+            Assert.Null(Loc.Find($"Zq take it, {wrench}")); // a sentence, not a list of names
+
+            Assert.True(Loc.Matches("ЛОМ", crowbar));
+            Assert.True(Loc.Matches(crowbar.ToUpperInvariant(), wrench, crowbar));
+            Assert.False(Loc.Matches("лом", wrench, null));
+            Assert.Equal([crowbar], new[] { crowbar, wrench }.Where(Anomaly.Client.Shared.Tgui.TguiFormat.CreateSearch<string>(" лом ", name => name)));
+        });
+
     [Fact]
     public void AnEmotesName_IsFoundByItsEnglish()
         => WithLanguage(folder => Write(folder, Anomaly.Core.Tg.Texts.misc_emotes.airguitar, "зк гитарист"), () =>
@@ -257,6 +285,10 @@ public class ClientLocTests
             Write(folder, kicks, "{ GENDER($a1) }: { WORD($a1) } { WORD($a2) }");
             Write(folder, pulses, "{ $a1 }: { CASE($a2, \"pre\") }");
             Write(folder, stop, "зк стой\n    .pre = зк стое");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.cut, "зк режете");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_phrases.cut, "зк порез\n    .pre = зк порезе");
+            Write(folder, Anomaly.Core.Tg.Texts.modules_language_monkey.monkey, "зк обезьяна ({ $a1 })\n    .pre = зк обезьяне ({ $a1 })\n    .gender = female");
+            Write(folder, Anomaly.Core.Tg.Texts.modules_mob_living_living.text, "{ $a1 } ({ $a2 })\n    .pre = { CASE($a1, \"pre\") } ({ $a2 })\n    .gender = { GENDER($a1) }");
         }, () =>
         {
             Assert.Equal("male: Зк он зк режет", Line(kicks, Raw("He"), Raw("slashes")));
@@ -265,9 +297,24 @@ public class ClientLocTests
             Assert.Equal("male: Зк он зк зря зк режет", Line(kicks, Raw("He"), Raw("ineffectively slashes")));
             Assert.Equal("male: Зк он , зк без следа!", Line(kicks, Raw("He"), Raw(", without leaving a mark!")));
             Assert.Equal("male: Зк он .", Line(kicks, Raw("He"), Raw(".")));
+            // a word that is a verb and a noun: the verb where the sentence asks for a word, the noun where it asks for a form
+            Assert.Equal("male: Зк он зк режете", Line(kicks, Raw("He"), Raw("cut")));
+            Assert.Equal("chest: зк порезе", Line(pulses, Raw("chest"), Raw("cut")));
             // a text with a key of its own gives the forms of that key's entry
             Assert.Equal("chest: зк стое", Line(pulses, Raw("chest"),
                 new(Anomaly.Protocol.TextArgKind.Nested, "Stop!", Nested: new Anomaly.Protocol.TextRecord(stop.Hash, []))));
+            // a name code made with a number has its forms with the number in them, and those of the name it was made from
+            var monkey = new Anomaly.Protocol.TextArg(Anomaly.Protocol.TextArgKind.Nested, "monkey (517)", Nested: new Anomaly.Protocol.TextRecord(
+                Anomaly.Core.Tg.Texts.modules_language_monkey.monkey.Hash, [new(Anomaly.Protocol.TextArgKind.Number, "517", 517)]));
+            Assert.Equal("chest: зк обезьяне (517)", Line(pulses, Raw("chest"), monkey));
+            Assert.Equal("female: зк обезьяна (517) зк режет", Line(kicks, monkey, Raw("slashes")));
+            // a text that is only its value passes the value's forms on
+            Assert.Equal("\\the []", Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_defense.text.Template);
+            Assert.Equal("chest: зк обезьяне (517)", Line(pulses, Raw("chest"), new(Anomaly.Protocol.TextArgKind.Nested, "monkey (517)",
+                Nested: new Anomaly.Protocol.TextRecord(Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_defense.text.Hash, [monkey]))));
+            var numbered = new Anomaly.Protocol.TextArg(Anomaly.Protocol.TextArgKind.Nested, "chest (3)", Nested: new Anomaly.Protocol.TextRecord(
+                Anomaly.Core.Tg.Texts.modules_mob_living_living.text.Hash, [Raw("chest"), new(Anomaly.Protocol.TextArgKind.Number, "3", 3)]));
+            Assert.Equal("chest: зк груди (3)", Line(pulses, Raw("chest"), numbered));
             foreach (string word in new[] { "he", "He", "chest", "slashes" })
             {
                 Assert.Null(Loc.Find(word));

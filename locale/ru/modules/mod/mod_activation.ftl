@@ -83,4 +83,4 @@ activated-welcome = АКТИВИРОВАНЫ. ДОБРО ПОЖАЛОВАТЬ
 # machine draft
 deactivated-goodbye = ДЕАКТИВИРОВАНЫ. ПРОЩАЙТЕ
 # machine draft
-text = { $a1 } { $a2 }.
+text = { CAPITALIZE($a1) } { $a2 }.

@@ -266,7 +266,7 @@ public partial class obj_machinery_navbeacon : obj_machinery
                 return TRUE;
             case "set_location":
             {
-                object input_text = await tgui_input_text(user, "Enter the beacon's location tag", "Beacon Location", location, max_length: 20);
+                object input_text = await tgui_input_text(user, I18n.T(Tx.enter_the_beacons_location_tag), I18n.T(Tx.beacon_location), location, max_length: 20);
                 if (!Dm.truthy(input_text) || Dm.eq(location, input_text))
                     return dot;
                 glob_lists_deregister();
@@ -277,7 +277,7 @@ public partial class obj_machinery_navbeacon : obj_machinery
             case "set_patrol_next":
             {
                 object next_patrol = codes[NAVBEACON_PATROL_NEXT];
-                object input_text = await tgui_input_text(user, "Enter the tag of the next patrol location", "Beacon Location", next_patrol, max_length: 20);
+                object input_text = await tgui_input_text(user, I18n.T(Tx.enter_the_tag_of_the_next_patrol), I18n.T(Tx.beacon_location), next_patrol, max_length: 20);
                 if (!Dm.truthy(input_text) || Dm.eq(location, input_text))
                     return dot;
                 codes[NAVBEACON_PATROL_NEXT] = input_text;

@@ -10,3 +10,7 @@ cuts-s-restraints-with = { CAPITALIZE(CASE($a1, "nom")) } перерезает �
 cut-restraints = Разрезать путы
 # machine draft
 remove-binds-from-item = Снять путы с предмета
+# machine draft
+it-looks-like-it-could-be-used = Похоже, этим можно перерезать стяжки или кабельные стяжки на ком-то за { $a1 } с
+# machine draft
+and-handcuffs-in-seconds = { CAPITALIZE($a1) }, а наручники — за { $a2 } с.

@@ -77,7 +77,7 @@ public partial class mob_living_basic_paper_wizard_copy : mob_living_basic_paper
         if (!Dm.truthy(Dm.bitand(attack_flags, Dm.bitor(ATTACKER_STAMINA_ATTACK, ATTACKER_SHOVING))))
         {
             Waiting.NoSleep(attacker.adjust_brute_loss(20));
-            to_chat(attacker, span_warning("The clone casts a spell to damage you before he dies!"));
+            to_chat(attacker, span_warning(I18n.T(Tx.the_clone_casts_a_spell_to_damage)));
         }
     }
 
@@ -103,7 +103,7 @@ public partial class obj_effect_temp_visual_paperwiz_dying : obj_effect_temp_vis
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        visible_message(span_bolddanger("The wizard cries out in pain as a gate appears behind him, sucking him in!"));
+        visible_message(span_bolddanger(I18n.T(Tx.the_wizard_cries_out_in_pain_as)));
         playsound(get_turf(this), Dm.resource("sound/effects/magic/mandswap.ogg"), 50, vary: TRUE, pressure_affected: TRUE);
         playsound(get_turf(this), Dm.resource("sound/effects/hallucinations/wail.ogg"), 50, vary: TRUE, pressure_affected: TRUE);
         RegisterSignal(this, COMSIG_PREQDELETED, nameof(on_delete));

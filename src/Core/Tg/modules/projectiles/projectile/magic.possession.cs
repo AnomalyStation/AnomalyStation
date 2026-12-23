@@ -46,7 +46,7 @@ public partial class obj_projectile_magic_wipe : obj_projectile_magic
         if (roles?.len > 0)
             whom += I18n.T(Tx.status, span_boldnotice(Dm.str(english_list(roles))));
         var chosen = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, whom), check_jobban: ROLE_PAI,
-            poll_time: 100, checked_target: target, alert_pic: target, role_name_text: "bolt of possession") as mob;
+            poll_time: 100, checked_target: target, alert_pic: target, role_name_text: I18n.T(Tx.bolt_of_possession)) as mob;
         if (Dm.eq(target.stat, DEAD))
             return;
         if (chosen != null)

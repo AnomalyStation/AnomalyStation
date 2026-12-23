@@ -28,3 +28,7 @@ you-sign-up-for-basketball = Вы записываетесь на баскетб
 you-must-sign-up-to-start-the = Чтобы начать игру, нужно записаться.
 # machine draft
 wait-for-current-basketball-game-to-fini = Дождитесь окончания текущей баскетбольной игры.
+# machine draft
+basketball-minigame-is-about-to-start = Баскетбольная мини-игра вот-вот начнётся!
+# machine draft
+basketball-minigame = Баскетбольная мини-игра

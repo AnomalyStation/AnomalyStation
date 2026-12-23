@@ -142,7 +142,7 @@ public partial class datum_action_repairbot_resources : datum_action
                     return null;
                 if (Dm.truthy(is_type_in_typecache(my_sheet, eject_blacklist)))
                 {
-                    to_chat(owner, span_warning(Dm.text("You're unable to eject []!", my_sheet)));
+                    to_chat(owner, span_warning(I18n.T(Tx.youre_unable_to_eject, my_sheet)));
                     return null;
                 }
 

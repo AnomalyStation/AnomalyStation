@@ -1,7 +1,7 @@
 # machine draft
 text = { $a1 } { $a2 }
 # BandaStation: code/game/machinery/slotmachine.dm
-spits-your-coin-back-out = { $a1 } выплевывает монету обратно!
+spits-your-coin-back-out = { CAPITALIZE($a1) } выплевывает монету обратно!
 # BandaStation: code/game/machinery/slotmachine.dm
 coin-inserted = монета вставлена
 # BandaStation: code/game/machinery/slotmachine.dm
@@ -39,7 +39,7 @@ the-bank-account-of-does-not-have = На банковском счёте { CASE(
 # machine draft
 not-enough-energy = Не хватает энергии!
 # BandaStation: code/game/machinery/slotmachine.dm
-pulls-the-lever-and-the-slot-machine = { $a1 } тянет рычаг и слот-машина начинает крутиться!
+pulls-the-lever-and-the-slot-machine = { CAPITALIZE($a1) } тянет рычаг и слот-машина начинает крутиться!
 # BandaStation: code/game/machinery/slotmachine.dm
 no-power = нет энергии!
 # BandaStation: code/game/machinery/slotmachine.dm

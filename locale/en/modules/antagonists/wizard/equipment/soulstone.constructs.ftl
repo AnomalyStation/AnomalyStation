@@ -8,3 +8,5 @@ there-were-no-spirits-willing-to-become = There were no spirits willing to becom
 a-new-soul-has-possessed = A new soul has possessed { $a1 }!
 you-are-still-bound-to-serve-the = You are still bound to serve the cult{ $a1 }, follow { $a2 } orders and help { $a3 } complete { $a4 } goals at all costs.
 you-are-still-bound-to-serve-your = You are still bound to serve your creator, { $a1 }, follow { $a2 } orders and help { $a3 } complete { $a4 } goals at all costs.
+and = {" "}and { $a1 }
+inactive-construct = inactive construct

@@ -630,13 +630,13 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
         {
             case CHANGE_HAIR:
             case CHANGE_BEARD:
-                to_chat(user, span_hypnophrase(I18n.T(Tx.the_hair_yes_the_hair_is_wrong, I18n.T(Dm.str(pick("it can be improved", "it needs to be changed", "it must be different"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.the_hair_yes_the_hair_is_wrong, I18n.T(Dm.str(pick(I18n.T(Tx.it_can_be_improved), I18n.T(Tx.it_needs_to_be_changed), I18n.T(Tx.it_must_be_different)))))));
                 user.set_hairstyle(random_hairstyle(user.gender));
                 user.set_facial_hairstyle(random_facial_hairstyle(user.gender));
                 break;
             case CHANGE_RACE:
             {
-                to_chat(user, span_hypnophrase(I18n.T(Tx.the_body_no_the_body_is_all, I18n.T(Dm.str(pick("I must become anew", "I need to be different", "I want to be something else"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.the_body_no_the_body_is_all, I18n.T(Dm.str(pick(I18n.T(Tx.i_must_become_anew), I18n.T(Tx.i_need_to_be_different), I18n.T(Tx.i_want_to_be_something_else)))))));
                 DmList options = Dm.sub(assoc_to_values(selectable_races), (user.dna.species as datum_species).GetType()) as DmList;
                 var newrace = GLOB.species_prototypes[pick(options)] as datum_species;
                 await on_species_change(user, newrace);
@@ -652,11 +652,11 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
                 break;
             }
             case CHANGE_EYES:
-                to_chat(user, span_hypnophrase(I18n.T(Tx.my_eyes_i_cannot_see_clearly, I18n.T(Dm.str(pick("They're simply not right", "they must be replaced", "they are both wrong"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.my_eyes_i_cannot_see_clearly, I18n.T(Dm.str(pick(I18n.T(Tx.theyre_simply_not_right), I18n.T(Tx.they_must_be_replaced), I18n.T(Tx.they_are_both_wrong)))))));
                 await user.set_eye_color(random_eye_color());
                 break;
             case CHANGE_NAME: // not enabled by default but for badmin support
-                to_chat(user, span_hypnophrase(I18n.T(Tx.my_name_it_doesnt_fit_me, I18n.T(Dm.str(pick("Something else would be better", "it must be changed", "Something more appropriate would be good"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.my_name_it_doesnt_fit_me, I18n.T(Dm.str(pick(I18n.T(Tx.something_else_would_be_better), I18n.T(Tx.it_must_be_changed), I18n.T(Tx.something_more_appropriate_would_be_good)))))));
                 user.real_name = Dm.str(user.generate_random_mob_name());
                 user.update_visible_name();
                 break;

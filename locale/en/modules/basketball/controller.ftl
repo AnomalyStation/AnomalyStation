@@ -13,3 +13,5 @@ you-unregister-from-basketball = You unregister from basketball.
 you-sign-up-for-basketball = You sign up for basketball.
 you-must-sign-up-to-start-the = You must sign up to start the game.
 wait-for-current-basketball-game-to-fini = Wait for current basketball game to finish.
+basketball-minigame-is-about-to-start = Basketball minigame is about to start!
+basketball-minigame = Basketball Minigame

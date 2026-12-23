@@ -250,7 +250,7 @@ public partial class datum_deathmatch_lobby
                 winner = winner_info["mob"] as mob; //only one should remain anyway but incase of a draw
         }
 
-        announce(span_reallybig(I18n.T(Tx.the_game_has_ended_the_winner_is, winner != null ? winner.real_name : "no one")));
+        announce(span_reallybig(I18n.T(Tx.the_game_has_ended_the_winner_is, winner != null ? winner.real_name : I18n.T(Tx.no_one))));
 
         foreach (object ckey in Dm.each(players))
         {

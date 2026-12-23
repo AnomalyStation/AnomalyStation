@@ -64,7 +64,7 @@ adds-a-circuit-to = { CAPITALIZE(CASE($a1, "nom")) } добавляет схем
 # machine draft
 you-insert-and-secure = Вы вставляете и закрепляете { CASE($a1, "acc") }.
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
-fabricates-a-circuit-and-places-it-into = { $a1 } создаёт плату и помещает в { CASE($a2, "acc") }.
+fabricates-a-circuit-and-places-it-into = { CAPITALIZE($a1) } создаёт плату и помещает в { CASE($a2, "acc") }.
 # machine draft
 you-adapt-a-firelock-circuit-and-slot = Вы подгоняете схему пожарного шлюза и вставляете её в сборку.
 # machine draft
@@ -100,7 +100,7 @@ refuses-to-budge = отказывается поддаваться!
 # machine draft
 it-is-welded-shut-the-floor-bolts = Дверь <i>заварена</i>. Напольные болты зафиксированы <b>винтами</b>.
 # machine draft
-this-one-looks-a-bit-sus = { $a1 } Выглядит как-то подозрительно...
+this-one-looks-a-bit-sus = { CAPITALIZE($a1) } Выглядит как-то подозрительно...
 # machine draft
 text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
     .gen = { CASE($a2, "gen") } { $a3 } ({ $a1 })
@@ -133,3 +133,28 @@ open-permanently = Открыть насовсем
 unfasten-bolts = Открутить болты
 # machine draft
 unlock-bolts = Разблокировать болты
+# machine draft
+knocks-on = { CAPITALIZE(CASE($a1, "nom")) } стучит в { CASE($a2, "acc") }.
+# machine draft
+you-knock-on = Вы стучите в { CASE($a1, "acc") }.
+# machine draft
+bashes = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a2, "acc") }!
+# machine draft
+you-bash = Вы бьёте { CASE($a1, "acc") }!
+# machine draft
+starts = { CAPITALIZE(CASE($a1, "nom")) } начинает { $a2 ->
+        [welding] заваривать
+       *[unwelding] разваривать
+    } { CASE($a3, "acc") }.
+# machine draft
+you-start-welding = Вы начинаете сваривать { CASE($a1, "acc") }.
+# machine draft
+you = Вы { $a1 ->
+        [weld] завариваете
+       *[unweld] развариваете
+    } { CASE($a2, "acc") }.
+# machine draft
+text-2 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [welds] заваривает
+       *[unwelds] разваривает
+    } { CASE($a3, "acc") }.

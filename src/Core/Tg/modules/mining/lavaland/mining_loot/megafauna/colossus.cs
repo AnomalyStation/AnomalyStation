@@ -98,7 +98,7 @@ public partial class datum_action_item_action_organ_action_colossus : datum_acti
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:45
     public override async DmTask<object> do_effect(object trigger_flags = null)
     {
-        object command = await tgui_input_text(owner, "Speak with the Voice of God", "Command", max_length: MAX_MESSAGE_LEN);
+        object command = await tgui_input_text(owner, I18n.T(Tx.speak_with_the_voice_of_god), I18n.T(Tx.command), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(command))
             return FALSE;
         if (QDELETED(this) || QDELETED(owner))
@@ -396,7 +396,7 @@ public partial class obj_machinery_anomalous_crystal_helpers : obj_machinery_ano
             notify_ghosts(
                 I18n.T(Tx.an_anomalous_crystal_has_been_activated, get_area(this)),
                 source: this,
-                header: "Anomalous crystal activated",
+                header: I18n.T(Tx.anomalous_crystal_activated),
                 click_interact: TRUE,
                 ghost_sound: Dm.resource("sound/effects/ghost2.ogg")
             );

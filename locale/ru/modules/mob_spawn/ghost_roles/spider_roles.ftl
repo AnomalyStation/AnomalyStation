@@ -16,3 +16,5 @@ is-not-ready-to-hatch-yet = { CAPITALIZE(CASE($a1, "nom")) }: вылуплять
 injection-of-u-per-bite = {" "}Впрыскивает за укус { $a2 } ед. вещества { $a1 }.
 # machine draft
 does-not-inject = {" "}Не впрыскивает вещество { $a1 }.
+# machine draft
+spider-infestation = Нашествие пауков

@@ -13,3 +13,4 @@ text = { $a1 } { $a2 } { $a3 }!
 you = { $a1 } { $a2 } you!
 you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh { $a1 } flesh!
 you-2 = You { $a1 } { $a2 }!
+the = the { $a1 }

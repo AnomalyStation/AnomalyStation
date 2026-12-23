@@ -5,3 +5,6 @@ toe = toe
 ankle = ankle
 are-full = { $a1 } are full!
 slithers-into = { $a1 } slithers into { $a2 }.
+hot-damn = Hot damn!
+hoo-wee = Hoo-wee!
+got-dang = Got-dang!
